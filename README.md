@@ -14,34 +14,34 @@ The SDRF specification lives in [`bigbio/proteomics-sample-metadata`](https://gi
 <!-- STATS:START -->
 ## Resource at a glance
 
-_Auto-generated from curated `datasets/` on 2026-11-28T18:10:30Z. Sandbox drafts are excluded._
+_Auto-generated from curated `datasets/` on 2026-11-29T10:17:32Z. Sandbox drafts are excluded._
 
 | Metric | Count |
 | --- | ---: |
-| Accessions | 22,855 |
-| SDRF files | 24,197 |
-| Accessions with a declared template | 22,830 |
-| Samples (unique `source name` per file) | 1,119,748 |
-| Runs (unique `comment[data file]` per file) | 1,458,181 |
-| Assay rows | 2,135,519 |
-| Merged PRs that changed curated datasets | 3,880 |
-| ... adding new datasets | 3,571 (92%) |
-| ... modifying existing datasets | 309 (8%) |
+| Accessions | 22,899 |
+| SDRF files | 24,244 |
+| Accessions with a declared template | 22,874 |
+| Samples (unique `source name` per file) | 1,119,856 |
+| Runs (unique `comment[data file]` per file) | 1,458,288 |
+| Assay rows | 2,135,696 |
+| Merged PRs that changed curated datasets | 3,898 |
+| ... adding new datasets | 3,585 (92%) |
+| ... modifying existing datasets | 313 (8%) |
 | Human contributors | 44 |
 | AI agents (named fingerprints) | 10 |
 | Foundation models identified | 23 |
-| AI-assisted accessions | 22,855 |
-| Unidentified agent | 1,561 |
-| Multi-agent accessions | 6,204 |
+| AI-assisted accessions | 22,899 |
+| Unidentified agent | 1,599 |
+| Multi-agent accessions | 6,209 |
 | Distinct instruments | 246 |
 | Median runs per accession | 13 |
-| Accessions with modification parameters | 16,024 |
-| ProteomeXchange coverage | 22,784 / 58,711 (38.8%) |
-| PRIDE coverage | 20,317 / 42,987 (47.3%) |
+| Accessions with modification parameters | 16,030 |
+| ProteomeXchange coverage | 22,828 / 58,711 (38.9%) |
+| PRIDE coverage | 20,694 / 42,988 (48.1%) |
 | MassIVE coverage | 212 / 3,797 (5.6%) |
 | iProX coverage | 2,234 / 8,571 (26.1%) |
 
-**Highlights:** most common organism is **Homo sapiens**; **293,165** DIA assay rows; **573,900** TMT and **1,248,335** LFQ assay rows; **90** single-cell, **4,084** cell-line, and **662** metaproteomics accessions; sample-field completeness (applicable samples): disease 38%, age 10%; all **22,855** accessions are AI-assisted (**44** human contributors, **10** named AI agents); identified fingerprints are mostly **DeepSeek**; **1,561** accessions have no vendor fingerprint (typical of Claude Code committed as the reviewer); **553** accessions have Codex evidence (`codex/` PR branches); **6,204** accessions were touched by more than one agent (most common handoff **Cursor → Codex**); **3,880** merged PRs have changed curated datasets — **3,571** (92%) added brand-new datasets and **309** (8%) refined existing annotations; most common instrument is **Q Exactive**; most common modification is **Carbamidomethyl**; **38.8%** of public ProteomeXchange datasets have a curated SDRF here; **47.3%** of PRIDE projects are annotated.
+**Highlights:** most common organism is **Homo sapiens**; **293,187** DIA assay rows; **573,900** TMT and **1,248,432** LFQ assay rows; **90** single-cell, **4,086** cell-line, and **662** metaproteomics accessions; sample-field completeness (applicable samples): disease 38%, age 10%; all **22,899** accessions are AI-assisted (**44** human contributors, **10** named AI agents); identified fingerprints are mostly **DeepSeek**; **1,599** accessions have no vendor fingerprint (typical of Claude Code committed as the reviewer); **553** accessions have Codex evidence (`codex/` PR branches); **6,209** accessions were touched by more than one agent (most common handoff **Cursor → Codex**); **3,898** merged PRs have changed curated datasets — **3,585** (92%) added brand-new datasets and **313** (8%) refined existing annotations; most common instrument is **Q Exactive**; most common modification is **Carbamidomethyl**; **38.9%** of public ProteomeXchange datasets have a curated SDRF here; **48.1%** of PRIDE projects are annotated.
 
 ![How much of public proteomics is annotated](docs/stats/plots/coverage.png)
 

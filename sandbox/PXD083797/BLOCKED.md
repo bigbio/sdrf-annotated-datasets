@@ -20,4 +20,4 @@ Inferring the conditions from protein abundances in the results would be circula
 - **Modifications** (from the PD exports): Carbamidomethyl C (fixed or variable is not recorded), Oxidation M, and Met-loss at the protein N-term.
 - **Cell line:** T3M-4 from Cellosaurus: male, 64Y, Japanese ancestry, pancreatic ductal adenocarcinoma, lymph-node metastasis.
 
-**To unblock:** an author-provided or published mapping of runs 183, 184 and 185 to FUT3 knockdown, control and IgG (if present).
+**To unblock:** an author-provided or published mapping of runs 183, 184 and 185 to FUT3 knockdown, control and IgG (if present). Also confirm the digestion enzyme and whether carbamidomethyl (C) was searched as a fixed or variable modification, since both are currently inferred or unrecorded.

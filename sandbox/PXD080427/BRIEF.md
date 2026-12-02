@@ -1,0 +1,5 @@
+# PXD080427 — sandbox SDRF
+
+The [PRIDE project](https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD080427) describes 193 mid-lactation mares in high- and low-yield groups. Its file list has exactly 193 distinct `.raw` files: 96 with H codes and 97 with L codes, across unprefixed, CS, and YZ name families. The SDRF maps one file to one source and treats H/L as high/low yield; this code interpretation is supported by the project design but is not stated in a deposited sample key. CS and YZ are retained in source names without interpreting them.
+
+The project title calls the material serum, while the sample protocol and structured organism-part field call it blood plasma. The SDRF follows the specific protocol and field. This discrepancy needs submitter confirmation before contribution. No publication is linked in the PRIDE record. The use of a plain `Data-independent acquisition` value follows the DIA template's allowed values; the ontology-backed `NT=...;AC=...` equivalent triggered an erroneous value-list rejection in the installed validator.

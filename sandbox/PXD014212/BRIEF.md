@@ -1,0 +1,5 @@
+# PXD014212 — apple microshoot chloroplasts across growth temperatures
+
+The [PRIDE record](https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD014212) describes 30 separate chloroplast preparations from Malus domestica microshoots. Its deposited [metadata.txt](https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/10/PXD014212/metadata.txt) maps each [RAW archive](https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD014212/files?page=0&pageSize=100) to low temperature (4 °C, n=9), control (22 °C, n=12), or high temperature (30 °C, n=9). The SDRF encodes those groups as both growth condition and study factor.
+
+The project specifies Bruker maXis DDA/CID, trypsin digestion, and label-free quantification. The deposited [MaxQuant parameter summary](https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/10/PXD014212/maxquant_parameters.txt) supports a 40 ppm TOF fragment mass tolerance. Each numbered preparation derives from pooled shoots, which is marked explicitly in the SDRF. The cultivar, individual pooled shoot identities, precursor tolerance, and complete search-modification set are not specified at sample level and are omitted.

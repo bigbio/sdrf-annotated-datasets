@@ -1,0 +1,14 @@
+# PXD037813 annotation blocked
+
+PXD037813 ("Mouse osteoclast secretory lysosomes nLC-ESI-MS/MS - WT vs Slc37a2 KO", Pavlos lab, UWA; Orbitrap Fusion; label-free, 10 gel fractions per sample) deposits 59 .raw files, re-derived from the PRIDE FTP index (https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/01/PXD037813/) and the PX JSON file list: 30 `SLyso_BioRep{1,2,3}_WT_Fraction{1..10}.raw`, 10 `3K1-3K10`, 10 `5K1-5K10`, and 9 `6K1-4, 6K5_6, 6K7-10`. Also deposited: one .msf (26 GB) and one .mgf (9.1 GB) named `AR_20200309_Bio_Trip_Endolyso_pooled_normalized`. No sample sheet.
+
+Paper: Ng et al., Nat Commun 2023, PMID 36810735, PMC9945426, DOI 10.1038/s41467-023-36484-2. Its Data availability statement cites PXD037813 (verified in the Europe PMC XML, together with PXD037006 and PXD037910), so the link is correct.
+
+Why blocked: the run-to-sample key for 29 of 59 runs is not stated anywhere I could read.
+- The 30 `SLyso_..._WT_...` files carry biological replicate, genotype (WT) and fraction in the file name, but the 29 files `3K*`, `5K*`, `6K*` carry no genotype, replicate or sample-type information. The paper's Methods describe only WT homogenate and SL-F2 triplicates; the strings "3K", "5K", "6K" do not occur in the full text. The Results mention label-free proteomes of SLs from Slc37a2-/- and WT osteoclasts, so these are plausibly KO biological replicates (the sibling PXD037910 annotation made that same inference for its H3K/H5K/H6K files), but that is inference from a naming pattern, not evidence. Whether they are SLyso or homogenate, KO or WT, and which replicate is which, is unknown. `6K5_6` is one file for what would be fractions 5 and 6 (pooled, or a naming accident), unexplained.
+- The deposited .msf (PD 2.3) is 26 GB and could not be range-read from this environment, so its input-file/study-factor tables, which might label the runs, were not inspected.
+- Annotating only the 30 WT SLyso rows would drop 29 deposited runs that have a sample, contrary to the campaign scope rule, so no partial SDRF was written.
+
+Evidence checked: PX/PROXI record (title, description, files, instrument), PRIDE FTP index, PMC9945426 full-text XML (Data availability, proteomic sample preparation, LC-MS/MS, data analysis, search for 3K/5K/6K), sibling annotations PXD037006 and PXD037910 (consistency only).
+
+To unblock: (a) the authors' sample sheet mapping 3K/5K/6K (and 6K5_6) to genotype, sample type and replicate; or (b) the PD study/input-file tables from the .msf (SQLite `WorkflowInputFiles`/`StudyDefinition`) read by HTTP range; or (c) the paper's Source Data / Supplementary files if they name these runs. If 3K/5K/6K are confirmed as Slc37a2 KO SLyso replicates, the dataset is then annotatable as ms-proteomics + vertebrates (+ clinical-metadata for genotype) following the PXD037006 layout.

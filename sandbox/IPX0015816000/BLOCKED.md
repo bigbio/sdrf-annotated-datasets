@@ -46,3 +46,14 @@ acetyl + Met oxidation variable, LFQ). 45 deposited raw files in one iProX subpr
 The paper's Methods and Supporting Information, or any sample sheet, defining what A, C, F, S and
 con denote; what 1, 3t and 10t measure; which runs are Dox-treated and which are re-injections; and
 the reason for 45 deposited runs versus the stated 52 data points.
+
+## Additional evidence (from the deposited MaxQuant tables)
+
+The deposited search outputs were fetched and parsed. `R5305 peptides_NCL.txt` names 24 experiments
+for batch 5305 (`5305-con1-4`, `5305-con-Dox1-4`, `5305-A-3t1-4`, `5305-A-3t_Dox1-4`, `5305-A-10t1-4`,
+`5305-A-10t_Dox1-4`), `R5305 peptides_FGFR.txt` names another set for the same batch
+(`5305-con-FGFR1-4`, `5305-F-3t1-4`, `5305-F-10t1-4` and their FGFR arms), and `R4055 peptides.txt`
+names `R4055-A-1-*`, `R4055-A-T1-*`, `R4055-C-1-*`, `R4055-C-T*`, `R4055-S-*` and `R4055-S-T2-*`.
+These experiment names do not correspond one-to-one with the 45 deposited raw files (only a subset of
+the search experiments has a deposited raw), so the deposit is a mixture whose processed tables
+reference runs that are not deposited. That removes the last route to a run-to-sample map.

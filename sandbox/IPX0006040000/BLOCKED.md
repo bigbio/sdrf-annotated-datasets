@@ -6,7 +6,8 @@
 
 ## Status
 
-**BLOCKED — no SDRF generated.** The run names cannot be mapped to the samples the paper describes.
+**BLOCKED — no SDRF generated.** Most of the design is now resolved from the deposited MaxQuant
+outputs, but the cell-line-to-run-series binding and the IP versus IgG letters are not.
 
 ## Dataset
 
@@ -14,22 +15,30 @@ MAGE-D2 in triple-negative breast cancer. Three subprojects: label-free proteomi
 knockdown (60 runs), IP-MS (6 runs), crosslink MS (3 runs); Orbitrap Fusion Lumos/Fusion,
 MaxQuant 1.6.3.3, pLink2.0.
 
-## Why it is blocked
+## What is resolved
 
-1. **Label-free runs.** The paper states three biological replicates of two pairs of cell groups
-   (knockdown 231 vs 231, knockdown 157 vs 157) = 12 samples, and 30 fractions pooled into 5, which
-   matches the 60 deposited runs. The names, however, use six letters (A-F) and two five-run numeric
-   series (6-10, 45-49), and nothing states which letter is knockdown vs control, which series is
-   MDA-MB-231 vs MDA-MB-157, or which letter is replicate 1/2/3.
-2. **IP-MS runs.** Six files A-F plus IP- and IgG-proteinGroups outputs imply 3 IP + 3 IgG, but no
-   source says which letters are IP and which IgG.
-3. **XL-MS runs.** S1-S3 are described only by protocol prose; the deposit gives no group label.
-4. **The mapping files are unreachable.** The `proteinGroups.txt` headers (the only run-to-group
-   evidence) sit on the iProX download hosts, which fail from here, and the www.iprox.cn file API
-   redirects to a CAS login; the PMC supplementary (mmc1-mm8) also cannot be fetched.
+The 60 label-free runs form six letters (A-F) x two five-run numeric series (6-10 and 45-49). The
+paper states three biological replicates of two pairs of cell groups (knockdown 231 vs 231,
+knockdown 157 vs 157) and 30 fractions pooled into 5, i.e. 12 samples x 5 fractions = 60 runs. The
+deposited `157-proteinGroups.txt` and `231-proteinGroups.txt` each carry experiments A-F with five
+fraction columns, and the MAGE-D2 (Q9UNF1) LFQ intensities identify the knockdown arms directly:
+
+- 157: A-C 772-774 (control), D-F 107-118 (knockdown)
+- 231: A-C 142-171 (knockdown), D-F 700-773 (control)
+
+(units 1e6; the letter sets therefore differ between the two cell lines, which is why the condition
+could not be assumed.)
+
+## Why it is still blocked
+
+1. **Cell line to numeric series is not stated.** Nothing in the deposit or the paper says whether
+   runs `A6`-`F10` are MDA-MB-231 and `A45`-`F49` MDA-MB-157 or the reverse; both proteinGroups files
+   name the same experiments A-F, so the file names cannot bind them either.
+2. **The IP-MS letters are unassigned.** Six runs `A`-`F` plus IP- and IgG-proteinGroups outputs
+   imply 3 IP + 3 IgG, but no source says which letters are which.
+3. **The XL-MS runs carry no group label.** `S1`-`S3` are described only by protocol prose.
 
 ## What would unblock it
 
-The `proteinGroups.txt` headers, or a sample sheet giving letter -> cell line, letter ->
-knockdown/control, letter -> replicate, numeric series -> cell line, the IP vs IgG letters, and
-confirmation that S1-S3 are the three XL-MS replicates.
+A sample sheet, or the MaxQuant `summary.txt` (raw file to experiment), giving: numeric series to cell
+line, and the IP versus IgG letters.

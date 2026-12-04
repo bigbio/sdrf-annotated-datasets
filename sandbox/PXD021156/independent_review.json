@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "artifact": "results/caribbean/sandbox/PXD021156.sdrf.tsv",
+  "dataset": "PXD021156",
+  "verdict": "FAIL",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer context; no producer transcript or verdict read."
+  },
+  "evidence_manifest": "results/caribbean/sandbox/PXD021156.evidence.json",
+  "artifact_sha256": "597cf939b969c95b54bf1f1f84d589c70230a8c30d9922e4e5499f16569ef211",
+  "summary": "FAIL for contribution; sandbox status appropriate. The deposited sample key assigns two different RAW files to one biological/technical coordinate, and the local structural check rejects noncontiguous technical replicate numbers inherited from the key.",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Declared ms-proteomics v1.1.0: parse_sdrf validate-sdrf -t ms-proteomics --use_ols_cache_only exited 0. The optional invertebrates template was separately tested and exited 1 for missing disease, developmental stage, and strain or breed; it is not declared active."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official validator passed with local OLS cache for the declared ms-proteomics template; sdrf-tools check --offline exited 0 with no hallucinated, mismatched, or wrong-ontology terms. Controlled MS terms are PRIDE:0000627, MS:1001911, and MS:1001251 and match PRIDE acquisition/instrument/protocol."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "Deposited file_descriptions.txt lines 17 and 19 both label RAW stems _18 and _26 as time point 6, 2:00, copepod 1, technical replicate 2. File naming does not resolve whether one coordinate is a source typo."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 45 SDRF data files occur exactly once among 45 PXD021156 PRIDE RAW entries; all files.json records identify PXD021156. The deposited key has 61 entries; 16 are absent from this project file list and correctly excluded."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "Both _18 and _26 occupy time point 6 / biological replicate 1 / technical replicate 2 despite a synthetic source-name suffix on _26. sdrf-tools structure exits 1: technical-replicate-not-contiguous for 8 samples, reflecting missing key-assigned runs and the synthetic split."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "The key-to-SDRF intersection has no mismatched time point, time of day, copepod replicate, or technical replicate values; 16 nondeposited key entries are omitted rather than represented as data files."
+    },
+    "deterministic_validation": {
+      "status": "fail",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics exited 0; sdrf-tools check --offline exited 0; score exited 0 (87/100); sdrf-tools structure exited 1 (technical-replicate-not-contiguous). The invertebrates template union exited 1 due three missing columns, but that template is not declared active."
+    }
+  },
+  "findings": [
+    {
+      "severity": "blocker",
+      "category": "source evidence and design",
+      "location": "results/caribbean/sandbox/PXD021156.sdrf.tsv:14,16; results/caribbean/sources/PXD021156.deposited_file_descriptions.txt:17,19",
+      "message": "Two distinct RAW files share the same deposited time point, copepod replicate, and technical replicate coordinate; the _26 source-name suffix is a bookkeeping invention and does not establish a distinct biological sample.",
+      "evidence": "_18 and _26 both say time point 6, 2:00, copepod 1, technical replicate 2 in deposited key.",
+      "correction_criterion": "Obtain depositor or primary evidence resolving the two run identities, then make source and technical replicate mapping reflect that evidence."
+    },
+    {
+      "severity": "important",
+      "category": "structure",
+      "location": "comment[technical replicate], eight source names",
+      "message": "Technical replicate numbers are noncontiguous within eight source names under the local structural contract.",
+      "evidence": "sdrf-tools structure exits 1 and cites examples time5_copepod3 [1,3], time5_copepod2 [2,3], and synthetic time6_copepod1_duplicate_key_26 [2].",
+      "correction_criterion": "Resolve source identity and numbering from source evidence or obtain an approved representation that preserves deposited identifiers while satisfying structural validation."
+    }
+  ]
+}

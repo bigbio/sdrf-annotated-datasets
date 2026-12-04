@@ -11,7 +11,7 @@
 
 Accession not found
 
-The accession returns HTTP 404 on PRIDE and PROXI and is not resolvable in iProX.
+The PXD accession 404s on PRIDE and PROXI, but the project resolves through its iProX id IPX0002864000.
 
 ## Why it is blocked
 

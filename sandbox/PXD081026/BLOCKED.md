@@ -1,6 +1,6 @@
 # (PROXI only) (PXD081026) — BLOCKED
 
-- iProX: not resolvable ((PROXI only))
+- iProX: IPX0018347000 - https://www.iprox.cn/page/project.html?id=IPX0018347000
 - ProteomeXchange: PXD081026 — https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD081026
 
 ## Status
@@ -15,7 +15,7 @@ MUC1-MAPK-Elk-1-PD-L1 axis with γδ T cell membrane-camouflaged nanoparticles
 
 ## Why it is blocked
 
-The iProX API fails for this accession and the only file list available is PROXI's, which gives run names with single-letter group prefixes and no statement of what A, B, D and E are; the publication is pending, so the groups cannot be resolved.
+The subproject IPX0018347001 holds 24 runs named A1-A6, B1-B6, D1-D6 and E1-E6, but no file states what the A, B, D and E arms are (C is absent); the publication is pending, so the groups cannot be resolved.
 
 ## What would unblock it
 

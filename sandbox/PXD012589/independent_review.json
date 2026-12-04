@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "artifact": "results/caribbean/sandbox/PXD012589.sdrf.tsv",
+  "dataset": "PXD012589",
+  "verdict": "FAIL",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer context; no producer transcript or verdict read."
+  },
+  "evidence_manifest": "results/caribbean/sandbox/PXD012589.evidence.json",
+  "artifact_sha256": "41ff6b1cf0b3638cf05dee1bd6c01de6597efb17352ee9c6a3176198ca30f448",
+  "summary": "FAIL under the local review contract; sandbox status appropriate. The scientific six-workflow-by-six-passage design and RAW mapping are supported, but every passage repeats the local row coordinate six times.",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Declared ms-proteomics v1.1.0: parse_sdrf validate-sdrf -t ms-proteomics --use_ols_cache_only exited 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official validator passed with local OLS cache; sdrf-tools check --offline exited 0 with no hallucinated, mismatched, or wrong-ontology terms. PRIDE identifies LTQ Orbitrap Velos, DDA, and trypsin processing."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE project data-processing protocol explicitly maps glycoproteome codes 1\u20136 to passages 17, 19, 24, 240, 242, 244; sample-processing protocol describes phospho and glyco enrichment and oxidation controls. File prefixes distinguish workflows."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 36 SDRF data files occur exactly once among 36 PXD012589 PRIDE RAW entries; all files.json records identify PXD012589."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "Six passage sources each have six preparation workflows, but the (source name, biological replicate, technical replicate, fraction identifier) coordinate is identical for all six workflows per passage. sdrf-tools structure exits 1 with 30 duplicate rows."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Six passages each have one global, one phosphopeptide, and four glycoprotein preparation files. The SDRF does not assert individual animal/culture IDs unsupported by PRIDE."
+    },
+    "deterministic_validation": {
+      "status": "fail",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics exited 0; sdrf-tools check --offline exited 0; score exited 0 (83/100); sdrf-tools structure exited 1 (duplicate-row-coordinate)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "structure",
+      "location": "all 36 rows; source name, characteristics[biological replicate], comment[technical replicate], comment[fraction identifier]",
+      "message": "Each passage repeats one row coordinate across six distinct preparation workflows, violating the local structural uniqueness rule. This is a representation issue, not evidence that the deposited six-workflow design is wrong.",
+      "evidence": "sdrf-tools structure exits 1: 30 rows repeat coordinates; ERG_p17 through ERG_p244 each occur six times with technical replicate 1 and fraction 1.",
+      "correction_criterion": "Find an evidence-faithful, approved representation of distinct preparation assays that passes the local structural rule; do not relabel preparation workflows as chromatography fractions or independent technical replicates without evidence."
+    }
+  ]
+}

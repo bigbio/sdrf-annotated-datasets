@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD010355/PXD010355.sdrf.tsv",
+  "artifact_sha256": "fa15212c7dd0edbf80153a5076b346603b4570bfd31e34264934ec883a4e0879",
+  "verdict": "FAIL",
+  "summary": "Independent review found supported donor and tissue-of-origin metadata omitted or incorrectly marked unavailable in both THP-1 rows.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer context; no producer transcript or reasoning consulted."
+  },
+  "evidence_manifest": "sandbox/PXD010355/evidence_manifest.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and base/sample-metadata/ms-proteomics/human/cell-lines YAML; official parse_sdrf validation for active templates exited 0; row shape and required columns checked."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official validator with OLS cache exited 0; sdrf-tools check --offline found 0 hallucinations, label mismatches, wrong ontology, or UNIMOD swaps. Cellosaurus CVCL_0006 and MOD:01223 were independently checked against official indexed records."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "PRIDE PXD010355 project protocol and Cellosaurus CVCL_0006 support core annotations, but source anatomy, sex, and donor age conflict with explicit unavailable/not applicable entries."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PXD010355 files.json has projectAccessions PXD010355 for every entry; both deposited .wiff primary files and their two matching .wiff.scan sidecars are mapped exactly once. Other mzXML and result files are derived, not additional raw acquisitions."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Two acquisition rows represent Tryp and GluC libraries, one .wiff each; biological replicate 1 and technical replicate 1 per library; no fabricated additional replicate or fraction."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "Both rows suppress known THP-1 donor age/sex and blood tissue of origin despite including Cellosaurus-derived disease and accession."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines --use_ols_cache_only exited 0; sdrf-tools score exited 0, 93/100; sdrf-tools check --offline exited 0 CLEAN. Online check could not run because DNS for www.ebi.ac.uk is unavailable."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "rows 2-3, characteristics[age] and characteristics[sex]",
+      "message": "Known THP-1 donor metadata is marked not available.",
+      "evidence": "Cellosaurus CVCL_0006 reports Sex of cell: Male and Age at sampling: 1Y (https://www.cellosaurus.org/CVCL_0006). The human template defines age as donor age at collection and sex as donor sex.",
+      "correction_criterion": "Use 1Y and male in both rows, or provide a source-backed reason these THP-1 preparations cannot inherit the authenticated line\u2019s donor metadata."
+    },
+    {
+      "severity": "important",
+      "category": "omission_safety",
+      "location": "rows 2-3, characteristics[organism part]",
+      "message": "Tissue of origin is marked not applicable although blood is explicitly recorded.",
+      "evidence": "PRIDE PXD010355 project.json lists BTO:0000089 Blood in organismParts and sampleAttributes. Cellosaurus CVCL_0006 identifies peripheral blood as THP-1 source. The cell-lines template describes organism part and sampling site as tissue-of-origin context.",
+      "correction_criterion": "Annotate a supported normalized blood anatomy term in organism part, optionally adding peripheral blood as sampling site, or document why not applicable is correct despite both sources."
+    }
+  ]
+}

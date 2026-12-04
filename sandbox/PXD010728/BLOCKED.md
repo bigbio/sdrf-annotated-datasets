@@ -15,7 +15,7 @@ Heterosis in hybrid yellow catfish
 
 ## Why it is blocked
 
-The runs belong to a nine-plex labelling, but the channel-to-sample map (parental species and hybrid, replicates) is not in the PROXI record and no iProX/PRIDE file list is available.
+The twelve deposited runs belong to a nine-plex isobaric labelling (run token 9Plex), and no file states which channel holds which parental species or hybrid replicate; the iProX subproject carries the raw files only.
 
 ## What would unblock it
 

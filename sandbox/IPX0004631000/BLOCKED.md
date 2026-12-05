@@ -1,13 +1,16 @@
-# BLOCKED: IPX0004631000 (PXD034926) — TMT channel → sample map does not exist
+# BLOCKED: IPX0004631000 (PXD034926)
 
-No SDRF is deposited for this dataset.
+# SDRF annotation report — PXD034926
 
-## Deposit
+**Dataset:** PXD034926 (iProX IPX0004631000)
+**Title:** TMT hypothalamus study
+**Artifact:** none — BLOCKED on TMT channel → sample map does not exist
 
-TMT hypothalamus study
+## Why no SDRF was produced
 
 10 TMT fractions (BP2021107-F1..F10) of one TMT experiment; only a msfView is deposited, no channel-to-sample design.
 
-## Outcome
+## Unblock
 
-A faithful SDRF cannot be written without inventing channel/sample identity; `PXD034926.report.md` records the same finding.
+A design file (PD study, mqpar with experiments, or channel key) mapping each reporter channel to a sample.
+

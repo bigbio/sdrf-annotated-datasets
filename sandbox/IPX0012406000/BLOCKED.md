@@ -5,9 +5,9 @@
 
 ## Status
 
-**BLOCKED — no SDRF generated.** The 24 deposited runs resolve to 3 acquisition sets of 8
-temperature positions, but the quantified matrix names only 2 groups (Blank, Cmpd1); nothing in
-the record says which set is which, or what the third set is.
+**BLOCKED — no SDRF generated.** The 24 deposited runs form 3 acquisition sets of 8, but the
+quantified matrix names only 2 groups (Blank, Cmpd1); nothing in the record says which set is
+which, or what the third set is.
 
 ## Dataset
 
@@ -33,10 +33,10 @@ from method `DIA_ionopticks_100SPD_15min_240K_2Th_3ms_0521.meth`: 15 min, MS1 Or
 2. **The raw headers expose the set structure but not the condition.** The Thermo sample-extension
    block preserves the original acquisition names and sequence rows:
    `7S44-1-1` = `1_8` (row 8, vial B8), `7S44-1-2` = `1_7` (row 7, vial B7),
-   `7S44-1-24` = `3_8` (row 24, vial D8). So the deposit is 3 sets (`1_*`, `2_*`, `3_*`) × 8
-   temperature positions, laid out on plate rows B–D. The original names encode only set number and
-   temperature position — never Blank versus Cmpd — and the `Sample Name` / Study / Client fields are
-   empty. Which set is Blank, which is Cmpd1, and what the third set is remain unstated.
+   `7S44-1-24` = `3_8` (row 24, vial D8). So the deposit is 3 sets (`1_*`, `2_*`, `3_*`) × 8 runs;
+   set 1 sits in plate row B and set 3 in row D. The original names encode only set number and an
+   index 1–8, never Blank versus Cmpd or the temperature, and the `Sample Name` / Study / Client
+   fields are empty. Which set is Blank, which is Cmpd1, and what the third set is remain unstated.
 3. **Deposit numbering is not acquisition order.** `7S44-1-1` is sequence row 8 and `7S44-1-2` is
    row 7, so `<n>` cannot be read as a run order either. File sizes (5.58–6.33 GiB) form no 16/8
    split, and the upload timestamps are sequential in deposit order.
@@ -67,4 +67,4 @@ from method `DIA_ionopticks_100SPD_15min_240K_2Th_3ms_0521.meth`: 15 min, MS1 Or
 
 The TPP sample sheet or Spectronaut run table mapping each of the 24 raw runs to its group
 (Blank versus H43/Cmpd1, plus the identity of the third set) and temperature — i.e. the plate
-layout behind rows B–D.
+layout behind the B and D vial rows.

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD015383.sdrf.tsv",
+  "artifact_sha256": "dde9aee1eb97693931118ef75c8cc22c9b5de748108e763bfad0370b343d46bc",
+  "verdict": "FAIL",
+  "summary": "The linked primary publication identifies the experimental trout as juvenile, but the required developmental-stage column says not available in all 102 rows.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer agent; producer transcript and reasoning were not consulted."
+  },
+  "evidence_manifest": "annotations/PXD015383.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Independently selected ms-proteomics and vertebrates v1.1.0 from the specimen and template manifest. Official parse_sdrf validate-sdrf with both templates and OLS cache exited 0; 102 rows have 25 columns and unique assay names."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official cache-only template validation exited 0. sdrf-tools check --offline reported CLEAN, 0 hallucinations, 0 label mismatches, and 0 wrong-ontology terms; unique controlled values were checked against the active template requirements and local cache."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "The accession-matched cached PRIDE project record supports organism, muscle tissue, tag/treatment mapping, 2 biological replicates per group, fractionation, LTQ Orbitrap XL, trypsin and IAA. The study paper (DOI 10.1016/j.cbd.2019.100627) explicitly describes the experimental fish as juvenile, contradicting the manifest's claim that stage was unavailable."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Every cached PRIDE file-list item has projectAccessions [PXD015383]. All 17 deposited RAW names F1-F17 occur in the SDRF; each occurs six times for six iTRAQ channels. The sole other deposited file, database.xlsx, is not a raw MS acquisition and is correctly excluded."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "102 rows = 17 fractions x 6 channels. Six unique sources correspond to two biological replicates each in control, cortisol, and cortisol-BSA; channel and factor counts are balanced at 17 rows per channel and 34 rows per treatment."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The accession-linked paper was omitted from the evidence manifest. Its Methods section says juvenile rainbow trout were used. This material developmental-stage evidence was not carried into the required characteristics[developmental stage] field."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD015383.sdrf.tsv -t ms-proteomics -t vertebrates --use_ols_cache_only: exit 0. sdrf-tools check --offline: exit 0, CLEAN. sdrf-tools score: exit 0, 84/100. Online sdrf-tools check could not resolve www.ebi.ac.uk in this sandbox; offline result used."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "omission_safety",
+      "location": "characteristics[developmental stage], rows 1-102; annotations/PXD015383.evidence.json limitations",
+      "message": "Replace 'not available' with the supported juvenile developmental-stage term in every row, and cite the primary paper in the evidence manifest. Verify the term against the EFO requirement before resubmitting for a new independent review.",
+      "evidence": "The accession-linked paper by Aedo et al., DOI 10.1016/j.cbd.2019.100627, says 'Juvenile rainbow trout' in the in vivo assay Methods snippet and again in the physiological/proteomic response section: https://centroincar.cl/en/2019/12/25/quantitative-proteomics-analysis-of-membrane-glucocorticoid-receptor-activation-in-rainbow-trout-skeletal-muscle/ . The vertebrates v1.1.0 template marks developmental stage required and allows EFO terms."
+    }
+  ]
+}

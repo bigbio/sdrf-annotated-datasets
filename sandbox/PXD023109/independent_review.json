@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD023109.sdrf.tsv",
+  "artifact_sha256": "cfdb96c378cfb9edfc7faac9fa1d6bb59619b64be275005c9f35c3953da1345c",
+  "verdict": "FAIL",
+  "summary": "The P2 long-gradient row carries preparation and acquisition details documented only for P1; this sample-specific transfer needs evidence or less specific annotation.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer; no producer transcript or reasoning consulted."
+  },
+  "evidence_manifest": "annotations/PXD023109.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read v1.1.0 base, sample-metadata, and ms-proteomics YAML plus TERMS.tsv; ms-proteomics is the active usable template. Official parse_sdrf validation exited 0; 14 rows have unique assay/data-file combinations."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official cached ontology validation exited 0; sdrf-tools check --offline reported zero hallucinations, label mismatches, wrong ontology, or UNIMOD swaps. Unique controlled values include NCBITaxon species, PRIDE DDA and label-free sample, MS LTQ FT and Trypsin, and UNIMOD:4."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "PRIDE PXD023109 project record and published Methods describe P1 MudPIT preparation. The paper states the proteins of P1 prototypes were precipitated, reduced, alkylated, and digested with trypsin; its proteomics section describes P1. P2 appears in the deposited long-gradient filename, but no P2-specific proteomic preparation or acquisition protocol was found."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Asserted projectAccessions=[PXD023109] for all 20 accession-scoped PRIDE file records; 14 .raw filenames match the 14 SDRF data files exactly, with no extras or duplicates."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 12 MudPIT fractions for P1, one P1 long-gradient run, and one P2 long-gradient run. Two source names, one nominal biological replicate per source, and 14 unique assays. Fraction IDs are ordinal 1-12 for MudPIT and 1 for long-gradient runs."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The P2 row copies P1-specific preparation and instrument/acquisition claims from the project-level protocol without file-specific confirmation."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD023109.sdrf.tsv -t ms-proteomics --use_ols_cache_only: exit 0. sdrf-tools check annotations/PXD023109.sdrf.tsv --offline: exit 0 CLEAN. sdrf-tools score: exit 0, 96/100 (factor value lacks corresponding characteristic/comment column)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "SDRF row 14 (AUSTRAL005_P2_longgrad.raw), comment[cleavage agent details], comment[modification parameters], comment[proteomics data acquisition method], comment[instrument], comment[precursor mass tolerance], comment[fragment mass tolerance]",
+      "message": "P2-specific technical annotations are copied from a protocol that explicitly describes P1 proteomics. The P2 filename supports a distinct P2 run, but does not establish that its preparation, digestion, instrument, acquisition, or search parameters matched P1.",
+      "evidence": "PRIDE project sampleProcessingProtocol says \u201cThe samples corresponding to prototype 1 (P1)\u201d were loaded for MudPIT; Pontigo et al., Frontiers in Immunology 2021 Methods, Sample Preparation for Proteomics Analysis, says \u201cThe proteins of P1 prototypes\u201d before the trypsin digestion steps. Evidence manifest acknowledges P2 long-gradient is evidenced only by filename.",
+      "correction_criterion": "Find P2-specific raw header, method, search result, or publication evidence for these values; otherwise use allowed unknown/not-applicable values where permitted and avoid presenting P1-specific settings as confirmed for P2."
+    },
+    {
+      "severity": "minor",
+      "category": "design_consistency",
+      "location": "factor value[vaccine prototype] column",
+      "message": "The experimental factor has no matching characteristics or comment column, reducing the deterministic design score to 75/100.",
+      "evidence": "sdrf-tools score reports this exact design issue.",
+      "correction_criterion": "If useful, add a corresponding sample characteristic for vaccine prototype or document why the factor-only representation is intentional."
+    }
+  ]
+}

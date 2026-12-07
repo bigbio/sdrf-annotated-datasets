@@ -26,10 +26,10 @@ from method `DIA_ionopticks_100SPD_15min_240K_2Th_3ms_0521.meth`: 15 min, MS1 Or
 
 ## Why it is blocked
 
-1. **The run count does not match the quantified design.** The protocol aliquots 8 Blank and 8
-   compound samples (16), and `search.txt` carries exactly 16 sample columns — `blank_37` …
-   `blank_67` and `cmpd1_37` … `cmpd1_67` (22 columns: 6 metadata + 16 quantities over 3928 protein
-   groups). The deposit holds **24** raw runs, i.e. three sets of eight, not two.
+1. **The run count does not match the quantified design.** `search.txt` carries exactly 16 sample
+   columns — `blank_37` … `blank_67` and `cmpd1_37` … `cmpd1_67`, a 2 × 8 grid (22 columns: 6
+   metadata + 16 quantities over 3928 protein groups). The deposit holds **24** raw runs, i.e.
+   three sets of eight, not two.
 2. **The raw headers expose the set structure but not the condition.** The Thermo sample-extension
    block preserves the original acquisition names and sequence rows:
    `7S44-1-1` = `1_8` (row 8, vial B8), `7S44-1-2` = `1_7` (row 7, vial B7),

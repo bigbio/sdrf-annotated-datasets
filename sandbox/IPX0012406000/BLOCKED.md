@@ -6,25 +6,42 @@
 ## Status
 
 **BLOCKED — no SDRF generated.** The 24 deposited runs cannot be mapped to the 16 quantified TPP
-conditions.
+conditions, and eight runs are unaccounted for.
 
 ## Dataset
 
-Thermal proteome profiling (TPP) of ASK1-homodimerisation disruption: mouse cells treated with DMSO
-(Blank) or compound, eight temperature points (37-67 C), 24 raw runs named `7S44-1-1` to `7S44-1-24`
-on an Orbitrap Astral.
+Thermal proteome profiling (TPP) of an allosteric ASK1-homodimerisation disruptor. The project
+description names the compound: **H43**, an allosteric disruptor of ASK1 homodimerisation with
+anti-inflammatory activity in endotoxaemia and MASH models. Protocol: cells treated with DMSO
+(Blank) or compound at 10 uM, split into 8 temperature points (37, 42, 46, 50, 54, 58, 62, 67 C),
+bead-based LysC/trypsin digestion, TPP melting-curve fitting. Mouse; Orbitrap Astral; 24 raw runs
+named `7S44-1-1` to `7S44-1-24` (each ~5.6-6.3 MB).
 
 ## Why it is blocked
 
-1. The deposited `search.txt` matrix has exactly 16 sample columns (`blank_37`..`blank_67`,
-   `cmpd1_37`..`cmpd1_67`), while 24 raw runs are deposited; eight runs are unaccounted for and
-   nothing says what they are.
-2. All runs share the `7S44-1-` prefix and differ only by a trailing number; no file states which
-   number is which group and temperature, so a run-to-condition map would be guesswork.
-3. PROXI records the publication as pending, and Europe PMC searches for this study return unrelated
-   ASK1 papers.
+1. **24 runs against a 16-condition design.** The protocol aliquots 8 Blank and 8 compound samples
+   (16), and the deposited `search.txt` carries exactly 16 sample columns: `blank_37` … `blank_67`
+   and `cmpd1_37` … `cmpd1_67` (22 columns total: 6 metadata + 16 quantities). The deposit holds 24
+   raw files, so eight runs belong to something the record never names (repeat injections, a second
+   replicate set, or runs outside the TPP analysis).
+2. **No run-to-condition token anywhere.** Every run is `7S44-1-<n>`; the XML carries 24 raw URIs and
+   no SampleList; `search.txt` has no run-name column; file sizes (5.6-6.3 MB) form no 16/8 split and
+   upload timestamps are sequential in deposit order. Nothing states which `<n>` is Blank or Cmpd, or
+   which temperature it belongs to.
+3. **No publication.** PROXI records the publication as pending. Targeted Europe PMC searches — the
+   exact title, "ASK1 homodimerization", "thermal proteome profiling" AND ASK1, "H43" AND ASK1, and
+   ASK1/allosteric/homodimer — return no paper for this study, so Methods cannot supply the map.
+
+## Sources exhausted
+
+- iProX project and subproject records (full protocols, all 24 file entries with sizes and timestamps)
+- Deposited `search.txt` (all 22 columns enumerated; 3928 protein groups; 16 TPP conditions)
+- Deposited `IPX0012406001.xml` (24 raw URIs, no sample list)
+- PROXI record (species mouse, instrument Orbitrap Astral, publication pending)
+- Europe PMC: five targeted queries (title, ASK1 homodimerisation, TPP+ASK1, H43+ASK1, allosteric
+  homodimer) — no matching publication
 
 ## What would unblock it
 
-A sample sheet or the TPP run table mapping each raw run to its group (Blank/compound) and
-temperature, and identifying the eight extra runs.
+A sample sheet or the TPP/Spectronaut run table mapping each of the 24 raw runs to its group
+(Blank versus H43) and temperature, and stating what the eight extra runs are.

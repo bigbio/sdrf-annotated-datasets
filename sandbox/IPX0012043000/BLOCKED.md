@@ -1,17 +1,31 @@
-# PXD064278 / IPX0012043000 - BLOCKED
+# IPX0012043000 (PXD064278)
 
-**Project:** LUAD patient and IP mass spectrometry data (human lung, timsTOF Pro, PEAKS Studio 11).
-**Subproject IPX0012043001:** proteomics in human tissue and immunoprecipitation.
+BLOCKED: the four runs are named only by FPEP serial and slot, and no source maps them to the A/B/C
+(LUAD patient) and D (immunoprecipitation) samples used in the deposited quantitative table. No SDRF
+is provided.
 
-## What the deposit contains
-- Four RAW archives with only FPEP codes: `TIMS-TOF_FPEP250067629-1A` ... `FPEP250067632-1A`.
-- A PEAKS `Pro_Pep.xlsx` whose sample columns are only `A_1`, `B_1`, `C_1`, `D_1`.
-- Protocol: co-IP with anti-CDK2, anti-GADD45GIP1, anti-HA and control IgG; whole-cell lysates; lung tissue.
+- iProX: IPX0012043000 — https://www.iprox.cn/page/project.html?id=IPX0012043000
+- ProteomeXchange: PXD064278 —
+  https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD064278
+- Organism: Homo sapiens, lung. Instrument: timsTOF Pro (DIA-PASEF per the .d method).
+- Publication: none linked.
 
-## Why no SDRF is proposed
-The deposit does not map A/B/C/D (or the four FPEP runs) to the tissue versus IP samples, to the antibodies/controls, or to tumour versus normal lung. It is not even stated how many biological samples the four runs represent.
+## What is known
 
-Without that run-to-sample table, any SDRF factor (tissue vs IP, antibody, disease) would be invented.
+- Four `TIMS-TOF_FPEP250067629/630/631/632-1A_Slot1-24/25/26/27_…d.zip` runs.
+- Project description: "Data ABC refers to LUAD patient and Data D refers to Immunoprecipitation data."
+- The deposited `Pro_Pep.xlsx` has protein columns `A_1`, `B_1`, `C_1`, `D_1` — four samples.
+- Range-reading a `.d` archive shows a `SampleInfo.xml` whose `SampleID` is the FPEP number only
+  (`TIMS-TOF_FPEP250067629-1A`), no A/B/C/D, and a DIA-PASEF method.
+
+## Why blocked
+
+1. **No run → sample map.** The quantitative table is labelled A–D, but nothing ties A/B/C/D to the
+   four FPEP runs; inferring it from slot order would be a guess.
+2. **Two sample types in one design.** Three of the runs are LUAD tissue and one is an
+   immunoprecipitation; without the run-level identity the treatment/group cannot be encoded.
 
 ## What would unblock it
-A run-to-sample table for the four FPEP runs / A-D columns: tissue vs IP, antibody (CDK2, GADD45GIP1, HA, IgG) and tumour/normal origin.
+
+- The run → A/B/C/D table (or the Proteome Discoverer/DIA-NN sample sheet) and the antibody/target
+  of the immunoprecipitation sample.

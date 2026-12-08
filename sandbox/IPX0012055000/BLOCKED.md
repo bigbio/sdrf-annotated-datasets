@@ -1,16 +1,33 @@
-# PXD064319 / IPX0012055000 - BLOCKED
+# IPX0012055000 (PXD064319)
 
-**Project:** Probiotics regulate lipid metabolism (mouse liver proteome, LTQ Orbitrap).
-**Subproject IPX0012055001:** proteomic dataset of mouse liver.
+BLOCKED: the subproject is a TMTpro-labelled, fractionated experiment but deposits no channel →
+sample map, and the raw list is the 14 fractions F1–F14. No SDRF is provided.
 
-## What the deposit contains
-- Fourteen RAW files named only `F1.raw` ... `F14.raw`; one mouse UniProt FASTA.
-- No protocol text, no sample sheet, no group definitions.
+- iProX: IPX0012055000 — https://www.iprox.cn/page/project.html?id=IPX0012055000
+- ProteomeXchange: PXD064319 —
+  https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD064319
+- Organism: Mus musculus, liver. Instrument: Orbitrap Astral per the informatics protocol
+  (the subproject field says LTQ Orbitrap).
+- Publication: none linked.
 
-## Why no SDRF is proposed
-The runs are bare fraction numbers (`F1`-`F14`). The deposit never says whether these are 14 samples, fractions of one sample, or a group series (control vs probiotic treatment), nor how many biological groups exist. Nothing maps a run to a condition or replicate.
+## What is known
 
-Any SDRF design would be invented.
+- Subproject IPX0012055001 declares `fixedModiVal = "Carbamidomethyl (C), TMTpro (K), TMTpro
+  (Peptide N-term)"` and `variableModiVal = "Oxidation (M), Acetyl (Protein N-term)"`.
+- The informatics protocol describes Proteome Discoverer/CHIMERYS on an Orbitrap Astral; the protocol
+  says livers were pooled from 12 individuals, and the sample list contains 14 RAW fractions
+  `F1.raw` … `F14.raw` (an earlier file listing showed only F1–F12).
 
-## What would unblock it
-A run-to-sample table for F1-F14 (group/treatment, biological replicate, and whether they are fractions).
+## Why blocked
+
+1. **TMTpro but no channel map.** A TMTpro experiment assigns one sample per channel; the deposit
+   never states the plex design (how many samples, which channel holds which, whether the pooled
+   liver is one channel or spread over channels). Without it no row can be attributed.
+2. **Fraction series and sample count conflict.** 14 fractions for one pooled sample cannot be
+   reconciled with a TMTpro plex design without the design file.
+3. **No design document.** The record has no sample/replicate/quantification fields and no
+   publication.
+
+## What would unblock
+
+- The TMTpro channel → sample table (or the Proteome Discoverer study file) and the fraction list.

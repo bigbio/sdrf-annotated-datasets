@@ -1,18 +1,32 @@
-# PXD085341 / IPX0020075000 - BLOCKED
+# IPX0020075000 (PXD085341)
 
-**Project:** Proteome of *Paracoccus denitrificans* SD1 under low C/N, sufficient C/N, and low C/N with mycelia addition.
-**Subproject IPX0020075001:** same title (Orbitrap Astral, DIA-PASEF).
+BLOCKED: the deposit exposes a single 13.7 GB `raw data.d.zip` and the nine runs inside it are named
+only `MKK2606431_P1_1_B-H4` … `MKK2606439_P9_9_B-H12`; no source maps them to the three C/N
+conditions. No SDRF is provided.
 
-## What the deposit contains
-- One 13.7 GB archive `raw data.d.zip` containing nine Bruker `.d` runs:
-  `MKK2606431_P1_1_B-H4`, `MKK2606432_P2_2_B-H5`, ..., `MKK2606439_P9_9_B-H12`.
-- A `peptides.zip` search output.
-- No run-level files are exposed outside the archive.
+- iProX: IPX0020075000 — https://www.iprox.cn/page/project.html?id=IPX0020075000
+- ProteomeXchange: PXD085341 —
+  https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD085341
+- Organism: Paracoccus denitrificans SD1. Instrument: Orbitrap Astral.
+- Publication: none linked.
 
-## Why no SDRF is proposed
-The nine run names carry only `P1`-`P9` and `B-H4`-`B-H12`, with no condition label. The project names three conditions (low C/N, sufficient C/N, low C/N + mycelia) but does not say which runs belong to which condition, how many replicates exist, or what `P`/`B-H` mean. The inner `SampleInfo.xml` files are the only possible source, but no sample sheet or group table is deposited.
+## What is known
 
-With 9 runs and 3 conditions, any 3+3+3 assignment (sequential, interleaved, etc.) would be a guess.
+- One RAW entry `raw data.d.zip` (13 707 024 522 bytes). Range-reading its ZIP64 central directory
+  (216 members) lists nine Bruker `.d` folders: `MKK2606431_P1_1_B-H4_1_12472.d` … `MKK2606439_P9_9_B-H12_1_12480.d`.
+- Each `.d` carries `analysis.tdf`, a `DIAParameters.txt`, a `SCPdiaPASEF.layout` and a PASEF/DIA method.
+- Project description: proteome of P. denitrificans under low C/N, sufficient C/N, and low C/N with
+  mycelia addition.
+
+## Why blocked
+
+1. **No per-run deposited file.** `comment[data file]` must name a deposited raw file; the deposit
+   has one archive and the runs exist only as members inside it.
+2. **No run → condition map.** The nine names carry a serial `P1..P9` and a plate position; nothing
+   states which three belong to low C/N, sufficient C/N or the mycelia addition.
+3. **No publication or sample sheet** is linked, and the archive cannot be split anonymously.
 
 ## What would unblock it
-A run-to-condition table for the nine `.d` runs (low C/N / sufficient C/N / low C/N + mycelia, replicates), or the sample metadata from `SampleInfo.xml`.
+
+- Per-run raw files deposited individually (or a documented archive-member → run mapping), plus the
+  run → condition/replicate table.

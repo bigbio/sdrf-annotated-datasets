@@ -1,17 +1,33 @@
-# PXD029554 / IPX0003646000 - BLOCKED
+# IPX0003646000 (PXD029554)
 
-**Project:** TMT proteomic analysis of *Haloferax mediterranei* ATCC 33500 (salinity / magnetic-field response, PHA/EPS production).
-**Subproject IPX0003646001:** "TMT proteomic analysis of Haloferax mediterranei-1".
+BLOCKED: the ten runs are fractions `Ed06GZL_bjhb1_1`…`_10` of one TMT experiment, and no source
+gives the TMT channel-to-sample assignment. No SDRF is provided.
 
-## What the deposit contains
-- Ten RAW fractions `Ed06GZL_bjhb1_1.raw` ... `_10.raw`, plus PD `.pep.xml`/`.prot.xml` search outputs.
-- Protocol: TMT-labelled peptides, Orbitrap Exploris 480, DDA, PD 2.4; TMT on N-terminus and lysine as fixed modification.
-- Project description: proteomic response to salinity / magnetic-field conditions.
+- iProX: IPX0003646000 — https://www.iprox.cn/page/project.html?id=IPX0003646000
+- ProteomeXchange: PXD029554 —
+  https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD029554
+- Organism: Haloferax mediterranei ATCC 33500. Instrument: Orbitrap Exploris 480.
+- Publication: none linked.
 
-## Why no SDRF is proposed
-The ten files are fractions of one TMT experiment. The deposit gives **no TMT plex size and no channel-to-sample table**: it is not stated which TMT channel holds which salinity or magnetic-field condition, how many conditions there are, or how replicates are arranged. The search outputs do not define the channel map either.
+## What is known
 
-An SDRF would need one row per TMT channel per fraction with `comment[label]` and the condition assignment; both are absent.
+- Ten raw files named `Ed06GZL_bjhb1_1.raw` … `_10.raw`, one PD `pep.xml`/`prot.xml` pair
+  searched together (the pep.xml Workflow "Spectrum Files RC" lists all ten as one experiment).
+- The pep.xml states reporter-ion quantification (TMT workflow), DDA with HCD, trypsin, 20 ppm /
+  0.02 Da, carbamidomethyl C and TMT on N-term/Lys.
+- Project description: proteomic response of H. mediterranei to salinity, with increased PHA and EPS
+  production in a magnetic-field environment.
+
+## Why blocked
+
+1. **No channel → sample map.** A TMT experiment has one sample per channel; the deposit never says
+   which channel is the control, the magnetic-field condition, or any salinity level a replicate
+   belongs to. The file names are fraction numbers only.
+2. **No design text.** The subproject has no summary, sample count, replicate or quantification
+   fields; the project description names no groups or replicates.
+3. **The search output cannot resolve it.** The PD exports carry reporter ratios, not sample
+   labels, and no design file is deposited.
 
 ## What would unblock it
-The TMT design (plex size, channel -> condition/replicate) and confirmation that bjhb1_1..10 are fractions of that plex.
+
+- The TMT plex design (channel → sample, group, replicate) and the fraction-to-run statement.

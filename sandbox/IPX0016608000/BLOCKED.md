@@ -1,14 +1,33 @@
-# PXD076851 / IPX0016608000 - BLOCKED
+# IPX0016608000 (PXD076851)
 
-**Project:** Exogenous calcium preconditioning attenuates ischemic stroke injury via VDAC1 D132 (MCAO/R rats).
-**Subproject IPX0016608002:** ABPP-based chemical proteomic profiling of brain tissues in MCAO/R SD rats.
+BLOCKED: the subproject deposits three runs named `c1`, `c2`, `c3` with no protocol, no sample
+description and no run → group map. No SDRF is provided.
 
-## What the deposit contains
-- Three RAW files `c1.raw`, `c2.raw`, `c3.raw` and one `C1pQuant.proteins.list`.
-- No protocol text, no sample sheet, no group definitions.
+- iProX: IPX0016608000 — https://www.iprox.cn/page/project.html?id=IPX0016608000
+- ProteomeXchange: PXD076851 —
+  https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD076851
+- Organism: Rattus norvegicus, brain. Instrument: Q Exactive Plus.
+- Publication: none linked.
 
-## Why no SDRF is proposed
-There are only three `c` runs and no `t`/treated or sham counterpart deposited. It is not stated whether c1-c3 are control replicates of an ABPP experiment whose treatment arm is missing, or something else, and the subproject has no design table. A single-arm SDRF with no comparison would not represent the study, and assigning a treatment would be invented.
+## What is known
+
+- Subproject IPX0016608002 "ABPP-based Chemical Proteomic Profiling of Brain Tissues in MCAO/R SD
+  Rats": three `.raw` files `c1`, `c2`, `c3`, one `C1pQuant.proteins.list`, one XML.
+- Detail objects: Trypsin, brain, Rattus norvegicus. No experiment protocol, no summary, no
+  otherinfo.
+- Project description mentions global proteomics and chemical proteomics of a calcium
+  preconditioning / VDAC1 study.
+
+## Why blocked
+
+1. **No condition labels.** Nothing says whether `c1`–`c3` are replicates of one condition or the
+   sham / MCAO / calcium arms; the subproject has no protocol or sample metadata.
+2. **Only a protein list.** The deposited search file is a single `C1pQuant.proteins.list`; it
+   cannot reveal a design.
+3. **The global-proteomics part is not deposited** in this subproject, so the dataset cannot be
+   reconstructed from the record.
 
 ## What would unblock it
-The full ABPP design: what c1-c3 represent (sham/MCAO/calcium-preconditioned), the compound/probe used, and the missing comparison arm if any.
+
+- A sample/condition table for `c1`–`c3` (and the global-proteomics runs if they belong to this
+  dataset), plus the ABPP probe/conditions.

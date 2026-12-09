@@ -14,34 +14,34 @@ The SDRF specification lives in [`bigbio/proteomics-sample-metadata`](https://gi
 <!-- STATS:START -->
 ## Resource at a glance
 
-_Auto-generated from curated `datasets/` on 2026-12-08T09:18:05Z. Sandbox drafts are excluded._
+_Auto-generated from curated `datasets/` on 2026-12-09T06:40:35Z. Sandbox drafts are excluded._
 
 | Metric | Count |
 | --- | ---: |
-| Accessions | 30,791 |
-| SDRF files | 32,519 |
-| Accessions with a declared template | 30,766 |
-| Samples (unique `source name` per file) | 1,313,854 |
-| Runs (unique `comment[data file]` per file) | 1,750,187 |
-| Assay rows | 2,926,550 |
-| Merged PRs that changed curated datasets | 4,104 |
+| Accessions | 30,812 |
+| SDRF files | 32,540 |
+| Accessions with a declared template | 30,787 |
+| Samples (unique `source name` per file) | 1,323,038 |
+| Runs (unique `comment[data file]` per file) | 1,758,110 |
+| Assay rows | 2,935,892 |
+| Merged PRs that changed curated datasets | 4,105 |
 | ... adding new datasets | 3,751 (91%) |
-| ... modifying existing datasets | 353 (9%) |
-| Human contributors | 45 |
+| ... modifying existing datasets | 354 (9%) |
+| Human contributors | 46 |
 | AI agents (named fingerprints) | 10 |
 | Foundation models identified | 23 |
-| AI-assisted accessions | 30,791 |
-| Unidentified agent | 2,925 |
+| AI-assisted accessions | 30,812 |
+| Unidentified agent | 2,946 |
 | Multi-agent accessions | 6,290 |
-| Distinct instruments | 257 |
+| Distinct instruments | 258 |
 | Median runs per accession | 14 |
-| Accessions with modification parameters | 23,046 |
-| ProteomeXchange coverage | 30,717 / 59,131 (51.9%) |
-| PRIDE coverage | 26,555 / 43,215 (61.4%) |
+| Accessions with modification parameters | 23,049 |
+| ProteomeXchange coverage | 30,738 / 59,131 (52.0%) |
+| PRIDE coverage | 27,067 / 43,229 (62.6%) |
 | MassIVE coverage | 214 / 3,828 (5.6%) |
 | iProX coverage | 3,919 / 8,724 (44.9%) |
 
-**Highlights:** most common organism is **Homo sapiens**; **337,877** DIA assay rows; **1,088,373** TMT and **1,463,210** LFQ assay rows; **102** single-cell, **6,306** cell-line, and **698** metaproteomics accessions; sample-field completeness (applicable samples): disease 41%, age 12%; all **30,791** accessions are AI-assisted (**45** human contributors, **10** named AI agents); identified fingerprints are mostly **DeepSeek**; **2,925** accessions have no vendor fingerprint (typical of Claude Code committed as the reviewer); **553** accessions have Codex evidence (`codex/` PR branches); **6,290** accessions were touched by more than one agent (most common handoff **Cursor → Codex**); **4,104** merged PRs have changed curated datasets — **3,751** (91%) added brand-new datasets and **353** (9%) refined existing annotations; most common instrument is **Q Exactive**; most common modification is **Carbamidomethyl**; **51.9%** of public ProteomeXchange datasets have a curated SDRF here; **61.4%** of PRIDE projects are annotated.
+**Highlights:** most common organism is **Homo sapiens**; **344,812** DIA assay rows; **1,090,057** TMT and **1,470,868** LFQ assay rows; **122** single-cell, **6,306** cell-line, and **700** metaproteomics accessions; sample-field completeness (applicable samples): disease 41%, age 12%; all **30,812** accessions are AI-assisted (**46** human contributors, **10** named AI agents); identified fingerprints are mostly **DeepSeek**; **2,946** accessions have no vendor fingerprint (typical of Claude Code committed as the reviewer); **553** accessions have Codex evidence (`codex/` PR branches); **6,290** accessions were touched by more than one agent (most common handoff **Cursor → Codex**); **4,105** merged PRs have changed curated datasets — **3,751** (91%) added brand-new datasets and **354** (9%) refined existing annotations; most common instrument is **Q Exactive**; most common modification is **Carbamidomethyl**; **52.0%** of public ProteomeXchange datasets have a curated SDRF here; **62.6%** of PRIDE projects are annotated.
 
 ![How much of public proteomics is annotated](docs/stats/plots/coverage.png)
 

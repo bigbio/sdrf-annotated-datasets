@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD010355/PXD010355.sdrf.tsv",
+  "artifact_sha256": "5e4e042ec2b01e00cb4a96059e92ab9c5df70e70449385549092d4042ebfeda3",
+  "verdict": "FAIL",
+  "summary": "Independent review found three important source-supported metadata omissions; deterministic validation passes but the annotation is not ready for approval.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated subagent given original request and artifact paths; producer transcript and reasoning were not consulted."
+  },
+  "evidence_manifest": "sandbox/PXD010355/evidence_manifest.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Read TERMS.tsv, templates.yaml and active base/sample-metadata/ms-proteomics/human/cell-lines YAML. Two rows have matching shapes and the official v1.1.0 validator reports 'Everything seems to be fine.'"},
+    "ontology_integrity": {"status": "pass", "evidence": "sdrf-tools check --offline checked six controlled terms: two verified, zero hallucinations, label mismatches, wrong ontology, or UNIMOD swaps. Remaining controlled values are documented template literals or PRIDE instrument/processing accessions."},
+    "source_evidence": {"status": "pass", "evidence": "Read accession-matched scratchpad/PXD010355/project.json and files.json; PRIDE states THP1 lysate, trypsin/GluC libraries, TripleTOF 5600 IDA, tolerances, and static modifications. Cellosaurus CVCL_0006 identifies THP-1 as human with childhood acute monocytic leukemia."},
+    "file_mapping": {"status": "pass", "evidence": "Both SDRF .wiff names exactly match the two PRIDE RAW acquisition files. The two additional RAW .wiff.scan files are companion scan streams for the same acquisitions, not separate runs; no duplicate acquisition was found. All file records assert projectAccessions=['PXD010355']."},
+    "design_consistency": {"status": "pass", "evidence": "Two rows represent one Tryp and one GluC peptide-library preparation, each with a unique assay and RAW .wiff file. No independent biological or technical replication is claimed beyond identifiers 1."},
+    "omission_safety": {"status": "fail", "evidence": "Cellosaurus CVCL_0006 directly supplies accession and leukemia origin despite 'not available' and 'not applicable' entries. PRIDE dataProcessingProtocol explicitly lists N-terminal thioacylation +88.00 Da and identifiedPTMStrings gives MOD:01223, while SDRF has only two modification columns."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -s sandbox/PXD010355/PXD010355.sdrf.tsv -t ms-proteomics -t human -t cell-lines --use_ols_cache_only exited 0; sdrf-tools check --offline exited 0 CLEAN; sdrf-tools score exited 0 with 92/100."}
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "rows 2-3, characteristics[cellosaurus accession]",
+      "message": "The accession is recorded as 'not available' although the cited Cellosaurus record identifies THP-1 as CVCL_0006.",
+      "evidence": "https://www.cellosaurus.org/CVCL_0006; cell-lines v1.1.0 requires the accession field and directs lookup. Correction criterion: use CVCL_0006 in both rows, unless evidence shows a different THP-1 derivative."
+    },
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "rows 2-3, characteristics[disease]",
+      "message": "'not applicable' obscures the known disease of the donor tissue from which THP-1 was derived.",
+      "evidence": "Cellosaurus CVCL_0006 reports childhood acute monocytic leukemia (NCIT:C9163); cell-lines v1.1.0 explicitly defines this field as disease of donor tissue. Correction criterion: annotate the supported leukemia term in both rows."
+    },
+    {
+      "severity": "important",
+      "category": "omission_safety",
+      "location": "rows 2-3, comment[modification parameters]",
+      "message": "The deposited search used three static modifications but the SDRF lists only two, omitting peptide N-terminal thioacylation (+88.00 Da).",
+      "evidence": "PRIDE PXD010355 dataProcessingProtocol explicitly states thioacylation of peptide amino termini (+88.00 Da); its identifiedPTMStrings includes MOD:01223. ms-proteomics v1.1.0 permits PSI-MOD in modification parameters. Correction criterion: add a third modification column using the verified PSI-MOD term and site/MT syntax, or document a demonstrated representation incompatibility."
+    }
+  ]
+}

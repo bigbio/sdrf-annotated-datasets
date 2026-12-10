@@ -8,7 +8,7 @@ over the SDRF files given as arguments.
 Canonical logic lives in the sdrf-harness package (validator.py); this is a
 vendored, dependency-light copy so CI needs only sdrf-pipelines.
 
-Usage: python sdrf_review.py [--baseline <dir>] <file.sdrf.tsv> [more...]
+Usage: python sdrf_review.py [--baseline <dir>] [--record-labels | --strict-record-labels] <file.sdrf.tsv> [more...]
 Exit 0 if all clean (warnings allowed), 1 if any defect.
 
 With --baseline <dir>, structural and content defects are
@@ -16,10 +16,17 @@ reported only when the file INTRODUCES them: a file that already had N collision
 the base branch (a copy of which lives at <dir>/<path>) and still has <= N is not
 flagged, so a change that never touches the coordinate columns is not blocked by a
 pre-existing defect. parse_sdrf validity is always checked in full.
+
+--record-labels also compares the file's labelling (label free, TMT, iTRAQ, SILAC) with the
+quantification method and modifications the PRIDE record states, and reports a contradiction
+as an advisory. --strict-record-labels makes that contradiction a defect. A record that
+cannot be fetched is skipped.
 """
+import json
 import re
 import subprocess
 import sys
+import urllib.request
 from collections import Counter
 from pathlib import Path
 
@@ -75,11 +82,80 @@ def structural_check(path):
 #   faithful to the data that exists and there is no vendor RAW to point at
 # - a factor value is recommended, not required: a single-condition descriptive
 #   study has no contrast to encode and a placeholder would be worse than none
-ADVISORY = {"peak_list_data_file", "no_factor_value"}
+ADVISORY = {"peak_list_data_file", "no_factor_value", "labelled_without_label_modification",
+            "label_contradicts_record"}
 
 SENTINELS = {"not available", "not applicable"}
 RESERVED = SENTINELS | {"pooled", "normal"}
 PEAK_LIST = (".mgf", ".mzml", ".mzxml")
+
+# Labelling classes. Dimethylation is left out on purpose: "dimethyl" in a modification list
+# is almost always the methylation PTM, not the labelling reagent, so it cannot settle the label.
+LABEL_CLASSES = (
+    ("tmt", re.compile(r"tmt|tandem mass tag", re.I)),
+    ("itraq", re.compile(r"itraq", re.I)),
+    ("silac", re.compile(r"silac|label:(?:13c|15n|2h)|\b(?:lys|arg)\s?(?:4|6|8|10)\b", re.I)),
+)
+
+
+def is_label_free(cell):
+    """A comment[label] value that states no labelling (label free, or nothing)."""
+    v = (cell or "").strip().lower()
+    return not v or "label free" in v or "label-free" in v or v in SENTINELS
+
+
+def label_classes(text):
+    """Labelling classes (tmt, itraq, silac) named in a label or modification string."""
+    return {name for name, rx in LABEL_CLASSES if rx.search(text or "")}
+
+
+def record_label_classes(record):
+    """Labelling classes the PRIDE record states in its structured fields.
+
+    Only `quantificationMethods` and `identifiedPTMStrings` count: they are chosen by the
+    submitter, unlike free text, where a method is often mentioned only to be contrasted.
+    """
+    if not record:
+        return set()
+    names = [str(q.get("name", "")) for q in record.get("quantificationMethods") or []]
+    names += [str(p.get("name", p)) if isinstance(p, dict) else str(p)
+              for p in record.get("identifiedPTMStrings") or []]
+    return label_classes(" ".join(names))
+
+
+def fetch_record(accession):
+    """The PRIDE project record, or None when it cannot be read (never blocks a review)."""
+    try:
+        url = f"https://www.ebi.ac.uk/pride/ws/archive/v3/projects/{accession}"
+        return json.load(urllib.request.urlopen(url, timeout=30))
+    except Exception:
+        return None
+
+
+def sdrf_label_classes(path):
+    """Labelling classes named in the file's comment[label] column. An empty set means label
+    free; None means labelled with a generic term that names no reagent."""
+    lines = Path(path).read_text(encoding="utf-8", errors="ignore").splitlines()
+    if not lines:
+        return set()
+    H = [c.strip().lower() for c in lines[0].split("\t")]
+    li = [i for i, c in enumerate(H) if c == "comment[label]"]
+    cells = [c[i] for c in (ln.split("\t") for ln in lines[1:] if ln.strip()) for i in li if i < len(c)]
+    classes = label_classes(" ".join(cells))
+    # a generic value such as "isotope labeling" is labelled without naming the reagent
+    if not classes and any(not is_label_free(c) for c in cells):
+        return None
+    return classes
+
+
+def record_label_defect(path, record_classes):
+    """The SDRF's labelling class shares nothing with what the record states."""
+    if not record_classes:
+        return {}
+    classes = sdrf_label_classes(path)
+    if classes is None or classes & record_classes:
+        return {}
+    return {"label_contradicts_record": 1}
 
 # A vendor's acquisition software writes its own container format, so an instrument that
 # could not physically have produced the deposited files is a hard contradiction -- one that
@@ -261,6 +337,18 @@ def content_check(path):
         if bad:
             d["instrument_cannot_write_data_file"] = bad
 
+    # the label column and the modification columns describe the same reagent
+    mi = [i for i, c in enumerate(H) if c == "comment[modification parameters]"]
+    li = [i for i, c in enumerate(H) if c == "comment[label]"]
+    if mi and li:
+        mods = label_classes(" ".join(cell(r, i) for i in mi for r in rows))
+        cells = [cell(r, i) for i in li for r in rows]
+        labelled = label_classes(" ".join(cells))
+        if all(is_label_free(c) for c in cells) and mods:
+            d["label_free_with_label_modification"] = 1
+        elif labelled - mods:
+            d["labelled_without_label_modification"] = 1
+
     # factor value: must exist and must encode an actual contrast
     fi = [i for i, c in enumerate(H) if c.startswith("factor value[")]
     if not fi:
@@ -332,6 +420,10 @@ def parse_sdrf_ok(path):
 
 def main(argv):
     baseline = None
+    strict = "--strict-record-labels" in argv
+    check_record = strict or "--record-labels" in argv
+    argv = [a for a in argv if a not in ("--record-labels", "--strict-record-labels")]
+    records = {}
     if "--baseline" in argv:
         i = argv.index("--baseline")
         baseline = argv[i + 1]
@@ -358,6 +450,14 @@ def main(argv):
             bp = _baseline_path(baseline, f)
             if bp.exists() and bp.stat().st_size > 0:
                 base_cont = content_check(bp)
+        if check_record:
+            acc = Path(f).parent.name
+            if re.fullmatch(r"PXD\d+", acc):
+                if acc not in records:
+                    records[acc] = record_label_classes(fetch_record(acc))
+                cont.update(record_label_defect(f, records[acc]))
+                if baseline and bp.exists() and bp.stat().st_size > 0:
+                    base_cont.update(record_label_defect(str(bp), records[acc]))
         new_cont = {k: v - base_cont.get(k, 0) for k, v in cont.items()
                     if v - base_cont.get(k, 0) > 0}
         ok, last = parse_sdrf_ok(f)
@@ -369,7 +469,8 @@ def main(argv):
             problems.append(f"{new_ragged} new ragged rows")
         advisories = []
         for k, v in sorted(new_cont.items()):
-            (advisories if k in ADVISORY else problems).append(f"{v} {k}")
+            soft = k in ADVISORY and not (strict and k == "label_contradicts_record")
+            (advisories if soft else problems).append(f"{v} {k}")
         if baseline:
             lost, base_runs = dropped_runs(f, baseline)
             if base_runs and lost / base_runs >= DROPPED_RUNS_ADVISE:

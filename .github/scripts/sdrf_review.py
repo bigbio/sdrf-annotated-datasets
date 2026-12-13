@@ -397,24 +397,16 @@ def declared_templates(path):
 
 
 def parse_sdrf_ok(path):
-    """Validate against the templates the file declares, not an assumed one.
-
-    Hard-coding ms-proteomics fails any non-MS dataset for columns its template never
-    defines: an affinity-proteomics file has no comment[instrument] or
-    comment[cleavage agent details], and was reported as missing required columns.
-    `--template` takes a single value, so each declared template is checked in its own
-    run and all must pass. Files that declare nothing keep the previous behaviour.
-    """
+    """Validate declared technology and sample templates together in one invocation."""
     templates = declared_templates(path) or ["ms-proteomics"]
-    last = ""
-    for tmpl in templates:
-        cmd = ["parse_sdrf", "validate-sdrf", "--sdrf_file", str(path),
-               "-t", tmpl, "--use_ols_cache_only"]
-        out = subprocess.run(cmd, capture_output=True, text=True)
-        lines = (out.stdout + out.stderr).strip().splitlines()
-        last = lines[-1] if lines else ""
-        if out.returncode != 0:
-            return False, f"[{tmpl}] {last[:180]}"
+    cmd = ["parse_sdrf", "validate-sdrf", "--sdrf_file", str(path), "--use_ols_cache_only"]
+    for template in templates:
+        cmd.extend(["-t", template])
+    out = subprocess.run(cmd, capture_output=True, text=True)
+    lines = (out.stdout + out.stderr).strip().splitlines()
+    last = lines[-1] if lines else ""
+    if out.returncode != 0:
+        return False, f"[{', '.join(templates)}] {last[:180]}"
     return True, last[:200]
 
 

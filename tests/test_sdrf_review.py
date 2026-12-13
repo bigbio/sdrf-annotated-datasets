@@ -339,6 +339,30 @@ class TestLabelModificationConsistency:
         p = write_sdrf(self.HEADER, [with_mod(SILAC_MOD)])
         assert gate.content_check(str(p))["label_free_with_label_modification"] == 1
 
+    def test_unlabelled_targeted_sample_can_include_heavy_standard(self, gate, write_sdrf):
+        header = BASE_HEADER + ["comment[sdrf template]", MOD]
+        p = write_sdrf(header, [
+            row() + ["NT=targeted-proteomics;VV=v1.0.0",
+                     "NT=Label:13C(6)15N(2);AC=UNIMOD:259;TA=K;MT=Variable"],
+            row(src="PXD000001-Sample-2", data="r2.raw") + [
+                "targeted-proteomics v1.0.0",
+                "NT=Label:13C(6)15N(4);AC=UNIMOD:267;TA=R;MT=Variable"],
+        ])
+        assert "label_free_with_label_modification" not in gate.content_check(p)
+
+    def test_targeted_template_does_not_exempt_a_different_rows_label(self, gate, write_sdrf):
+        p = write_sdrf(self.HEADER, [
+            with_mod(SILAC_MOD, template="NT=targeted-proteomics;VV=v1.0.0"),
+            with_mod(SILAC_MOD, src="PXD000001-Sample-2", data="r2.raw"),
+        ])
+        assert gate.content_check(p)["label_free_with_label_modification"] == 1
+
+    def test_targeted_template_does_not_exempt_a_tmt_label(self, gate, write_sdrf):
+        p = write_sdrf(self.HEADER, [
+            with_mod(TMT_MOD, template="NT=targeted-proteomics;VV=v1.0.0"),
+        ])
+        assert gate.content_check(p)["label_free_with_label_modification"] == 1
+
     def test_label_free_file_with_ordinary_modifications_is_clean(self, gate, write_sdrf):
         p = write_sdrf(self.HEADER, [with_mod(CARB)])
         assert "label_free_with_label_modification" not in gate.content_check(str(p))

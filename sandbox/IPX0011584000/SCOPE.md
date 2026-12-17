@@ -61,10 +61,12 @@ variable modification set changed. This note was then updated to match the shipp
 connection resets. Bounded, byte-verified range reads obtained:
 
 * `IPX0011584001.xml` (6.4 KB) and `proxi_PXD062712.json` — complete.
-* `Search_result.zip` — first 848 KB of 119 MB, enough to inflate the first member only
-  (`combined_peptide.tsv`, 6.7 MB): run-level spectral counts / intensities / MaxLFQ for the six
-  runs, but **no modification tokens** (plain sequences). Mods and tolerances rest on the
-  FragPipe parameter file inside the same archive, not on the record prose.
+* `Search_result.zip` — the producer read the first 848 KB of 119 MB, enough to inflate the
+  first member only (`combined_peptide.tsv`, 6.7 MB): run-level spectral counts / intensities /
+  MaxLFQ for the six runs, but **no modification tokens** (plain sequences). The independent
+  review later read a second range: the `fragger.params` member at local header offset
+  2,085,473 (3,654 B deflate -> 10,064 B), which is the cited source for the tolerances and
+  modification set in the table above, not the record prose.
 * `DP1_GFP_1.d.zip` — first 1.57 MB of 3.0 GB, enough for the zip header chain: the archive holds
   the nanoElute run folder `2024-07-04_16-27-16_One-column-separation/` (column_setpoint,
   column_temperature, execution-log, flowsensor-a/b, pump-a/b_*, sample-tray, setflow-a/b).
@@ -81,5 +83,6 @@ warnings, both values permitted by TERMS.tsv but absent from the offline OLS cac
 five axes; `parse_sdrf convert-openms -t2` SUCCESS 0 warnings (2 conditions, 3 files each);
 `sdrf-tools reconcile` — every value agrees with the record; repo CI `sdrf_review.py` 1/1 clean.
 
-Independent review is **not** done here: the orchestrator dispatches a fresh reviewer
-(status REVIEW_PENDING).
+Reviewed and approved under the hash-bound receipt `independent-IPX0011584000-r2` at
+`f604af4b539fa63edc99adbf6f7eb98df12e42cf22335e89d93514610a8892ae`; the receipt is stored in
+the review gate's state, outside this repository.

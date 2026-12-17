@@ -1,7 +1,8 @@
 # SCOPE — IPX0018876000 / PXD082388 (mouse liver, mPGES-2 HepKO vs Flox, Astral DIA)
 
-Status: **ANNOTATED — REVIEW_PENDING** (independent reviewer not run here; the producer never
-approves its own file).
+Status: **ANNOTATED — approved** under the hash-bound receipt `independent-IPX0018876000`
+(stored in the review gate's state, outside this repository; the producer never approves its
+own file).
 6 rows × 42 columns, lf-normalised sha256 `a9c0998bba83757106275ec41ba8dd44c7805301ff22b35b946c572c7eb86cc2`.
 File: `datasets/IPX0018876000/IPX0018876000.sdrf.tsv`. Templates: ms-proteomics@1.1.0 +
 vertebrates@1.1.0 + dia-acquisition@1.1.0.

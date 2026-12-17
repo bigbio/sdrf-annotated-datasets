@@ -23,9 +23,11 @@ cell-for-cell, including the sentinel.
   sentence — "K. vulgare + B. pumilus18 (tags 113 and 114) and … 40 (tags 115 and 116)" —
   plus iProX sample/replicate counts. To re-check when the host is healthy: enumerate the
   deposited Proteome Discoverer exports with `sdrf-tools iprox-files IPX0005659000 --mode all`,
-  download them over HTTP Range, and read the per-channel quant columns of each workbook. If
-  they disagree with the published tag-pair sentence, rebuild the channel map from those
-  columns rather than editing the shipped SDRF in place.
+  download them over HTTP Range, read the per-channel quant columns of each workbook, and
+  compare **all eight channels (113-121)** with the shipped SDRF. The published sentence
+  describes only tags 113-116, so it cannot settle 117-121; if any channel disagrees with the
+  shipped map, rebuild that map from the workbook columns rather than editing the shipped SDRF
+  in place.
 - Raw headers unread: the exact Q Exactive variant was not confirmed from the file; four
   deposited sources name plain Q Exactive (MS:1001911).
 - `characteristics[organism]` = `mixed culture` (coculture broth; the template carries one

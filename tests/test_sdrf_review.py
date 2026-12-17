@@ -319,6 +319,9 @@ TMT_LABEL = "NT=TMT126;AC=MS:1002616"
 TMT_MOD = "NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Fixed"
 CARB = "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed"
 SILAC_MOD = "NT=Label:13C(6);AC=UNIMOD:188;TA=K;MT=Fixed"
+HEAVY_K = "NT=Label:13C(6)15N(2);AC=UNIMOD:259;TA=K;MT=Variable"
+TARGETED = "NT=targeted-proteomics;VV=v1.0.0"
+SPIKE = "characteristics[spiked compound]"
 
 
 def with_mod(mod, **kw):
@@ -340,26 +343,40 @@ class TestLabelModificationConsistency:
         assert gate.content_check(str(p))["label_free_with_label_modification"] == 1
 
     def test_unlabelled_targeted_sample_can_include_heavy_standard(self, gate, write_sdrf):
-        header = BASE_HEADER + ["comment[sdrf template]", MOD]
+        header = BASE_HEADER + ["comment[sdrf template]", MOD, SPIKE]
         p = write_sdrf(header, [
-            row() + ["NT=targeted-proteomics;VV=v1.0.0",
-                     "NT=Label:13C(6)15N(2);AC=UNIMOD:259;TA=K;MT=Variable"],
+            row() + [TARGETED, HEAVY_K, "CT=mixture;CN=SIS peptides"],
             row(src="PXD000001-Sample-2", data="r2.raw") + [
                 "targeted-proteomics v1.0.0",
-                "NT=Label:13C(6)15N(4);AC=UNIMOD:267;TA=R;MT=Variable"],
+                "NT=Label:13C(6)15N(4);AC=UNIMOD:267;TA=R;MT=Variable",
+                "CT=mixture;CN=SIS peptides"],
         ])
         assert "label_free_with_label_modification" not in gate.content_check(p)
 
+    def test_targeted_template_alone_does_not_exempt_a_heavy_label(self, gate, write_sdrf):
+        p = write_sdrf(BASE_HEADER + ["comment[sdrf template]", MOD],
+                       [row() + [TARGETED, HEAVY_K]])
+        assert gate.content_check(p)["label_free_with_label_modification"] == 1
+
+    @pytest.mark.parametrize("spike", ["not applicable", "not available", ""])
+    def test_every_heavy_row_needs_a_named_spiked_compound(self, gate, write_sdrf, spike):
+        header = BASE_HEADER + ["comment[sdrf template]", MOD, SPIKE]
+        p = write_sdrf(header, [
+            row() + [TARGETED, HEAVY_K, "CT=mixture;CN=SIS peptides"],
+            row(src="PXD000001-Sample-2", data="r2.raw") + [TARGETED, HEAVY_K, spike],
+        ])
+        assert gate.content_check(p)["label_free_with_label_modification"] == 1
+
     def test_targeted_template_does_not_exempt_a_different_rows_label(self, gate, write_sdrf):
-        p = write_sdrf(self.HEADER, [
-            with_mod(SILAC_MOD, template="NT=targeted-proteomics;VV=v1.0.0"),
-            with_mod(SILAC_MOD, src="PXD000001-Sample-2", data="r2.raw"),
+        p = write_sdrf(self.HEADER + [SPIKE], [
+            with_mod(SILAC_MOD, template=TARGETED) + ["CT=mixture;CN=SIS peptides"],
+            with_mod(SILAC_MOD, src="PXD000001-Sample-2", data="r2.raw") + ["CT=mixture;CN=SIS peptides"],
         ])
         assert gate.content_check(p)["label_free_with_label_modification"] == 1
 
     def test_targeted_template_does_not_exempt_a_tmt_label(self, gate, write_sdrf):
-        p = write_sdrf(self.HEADER, [
-            with_mod(TMT_MOD, template="NT=targeted-proteomics;VV=v1.0.0"),
+        p = write_sdrf(self.HEADER + [SPIKE], [
+            with_mod(TMT_MOD, template=TARGETED) + ["CT=mixture;CN=SIS peptides"],
         ])
         assert gate.content_check(p)["label_free_with_label_modification"] == 1
 

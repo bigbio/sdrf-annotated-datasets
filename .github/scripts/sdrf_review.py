@@ -346,9 +346,12 @@ def content_check(path):
         if all(is_label_free(c) for c in cells) and mods:
             # Targeted proteomics records isotope labels on spiked standards as
             # modifications, while comment[label] describes the sample itself.
+            # The named standard separates this from a mislabelled SILAC sample.
             ti = [i for i, c in enumerate(H) if c == "comment[sdrf template]"]
-            targeted_standards = mods == {"silac"} and bool(ti) and all(
+            si = [i for i, c in enumerate(H) if c == "characteristics[spiked compound]"]
+            targeted_standards = mods == {"silac"} and all(
                 any(_template_name(cell(r, i)) == "targeted-proteomics" for i in ti)
+                and any(cell(r, i) and cell(r, i).lower() not in SENTINELS for i in si)
                 for r in rows if label_classes(" ".join(cell(r, i) for i in mi))
             )
             if not targeted_standards:

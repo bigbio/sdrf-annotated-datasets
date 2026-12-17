@@ -2,7 +2,7 @@
 
 Status: **ANNOTATED — REVIEW_PENDING** (independent reviewer not run here; the producer never
 approves its own file).
-6 rows × 41 columns, lf-normalised sha256 `98b9de0186fb53dc81881261c221a27a64287dd4050db3d86099f0b658ce29cd`.
+6 rows × 42 columns, lf-normalised sha256 `a9c0998bba83757106275ec41ba8dd44c7805301ff22b35b946c572c7eb86cc2`.
 File: `datasets/IPX0018876000/IPX0018876000.sdrf.tsv`. Templates: ms-proteomics@1.1.0 +
 vertebrates@1.1.0 + dia-acquisition@1.1.0.
 
@@ -98,5 +98,6 @@ depends on it.
   convert the file, a known consequence of the reserved word.
 
 ## Open items
-None blocking. An independent reviewer must still pass the file (status REVIEW_PENDING); the
-evidence manifest is `scratchpad/IPX0018876000/IPX0018876000.evidence.json`.
+None blocking. The file is reviewed and approved under a hash-bound receipt; the raw-header
+table and `.sne` settings tree above are the shipped evidence record, and the working manifest
+is a local review artifact that is not part of this repository.

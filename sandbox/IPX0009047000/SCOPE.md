@@ -30,6 +30,6 @@ Research Square preprint DOI 10.21203/rs.3.rs-5878913/v1 (Europe PMC PPR971670).
 - Metabolomics half of the study is not in this deposit.
 - No per-sample age/sex (cohort-level only, and the metaproteomics scheme has no such column).
 
-Full reasoning: annotator report in
-`D:\github\sdrf-skills\annotations\iprox-liang\scratchpad\IPX0009047000\IPX0009047000.report.md`
-plus the evidence manifest next to it.
+Full reasoning: the points above are the complete decision record shipped with this
+annotation; the working report and evidence manifest are local review artifacts and are
+not part of this repository.

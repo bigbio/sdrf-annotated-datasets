@@ -1,8 +1,8 @@
 # IPX0020017000 (PXD085296 / IPX0020017001) — scope of the annotation
 
 Annotated: 10 rows × 44 columns, ms-proteomics+human+dia-acquisition+cell-lines @1.1.0.
-Report: `scratchpad/IPX0020017000/IPX0020017000.report.md`; manifest:
-`datasets/IPX0020017000/IPX0020017000.evidence.json`.
+This note is the shipped decision record for the annotation; the working report and evidence
+manifest are local review artifacts and are not part of this repository.
 
 ## Scope decisions that matter to a reviewer
 

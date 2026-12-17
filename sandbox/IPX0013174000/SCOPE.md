@@ -1,7 +1,7 @@
 # SCOPE — IPX0013174000 / PXD067862 (Zebrafish head, P. gingivalis OMVs, Astral DIA)
 
-Status: ANNOTATED — review pending an independent reviewer (this producer does not approve
-its own file). `sdrf-tools review-gate track` recorded the artifact; no gate approval claimed.
+Status: ANNOTATED — reviewed and approved under a hash-bound receipt
+(`independent-IPX0013174000`).
 
 ## Deposit
 
@@ -19,9 +19,11 @@ its own file). `sdrf-tools review-gate track` recorded the artifact; no gate app
 - `ms-proteomics@1.1.0` — technology layer.
 - `vertebrates@1.1.0` — organism layer for *Danio rerio* (exclusive with human/invertebrates).
 - `dia-acquisition@1.1.0` — DIA acquisition (the deposit's own method is DIA).
-No `cell-lines` (tissue), no clinical/oncology layer, no `cell-lines`/`single-cell`.
+- `clinical-metadata@1.0.0` — declares `characteristics[phenotype]` (all rows `not available`;
+  the sentinel is mirrored by `factor value[phenotype]`).
+No `cell-lines` (tissue), no oncology layer, no `single-cell`.
 
-## What the SDRF says (6 rows x 41 columns)
+## What the SDRF says (6 rows x 45 columns)
 
 - Two arms of three biological replicates: `zf_head_PBS_1..3` (files `Hi13GJB_C_*`) and
   `zf_head_OMV_1..3` (files `Hi13GJB_T_*`), one label-free DIA run each, fraction 1.
@@ -66,4 +68,4 @@ No `cell-lines` (tissue), no clinical/oncology layer, no `cell-lines`/`single-ce
 ## Artifact
 
 `datasets/IPX0013174000/IPX0013174000.sdrf.tsv`
-lf-normalised sha256 `622f5158e747613fa86f58c65d19ec93aecc0832f0e481c6298d4dc3c669947a`
+lf-normalised sha256 `28f868bfb94c1c8c6d056f81cba22822ba3d929dc6496201f9fd51076413db32`

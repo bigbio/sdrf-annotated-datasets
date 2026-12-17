@@ -2,8 +2,12 @@
 
 Tranche-2 annotation, 梁锦程 campaign. Final SDRF:
 `D:\github\sdrf-annotated-datasets\datasets\IPX0011584000\IPX0011584000.sdrf.tsv`
-6 rows x 34 columns, sha256(lf-normalised) `5940e3851a01d59443bc7868d06def64b3c239ab192a18b347ecc28649f4f2b3`.
+6 rows x 35 columns, sha256(lf-normalised) `f604af4b539fa63edc99adbf6f7eb98df12e42cf22335e89d93514610a8892ae`.
 Templates `ms-proteomics@1.1.0` + `plants@1.1.0`.
+
+The SDRF was repaired after review from the deposited FragPipe parameter file
+(`Search_result.zip :: fragger.params`): precursor 20 ppm / fragment 0.05 Da and the
+variable modification set changed. This note was then updated to match the shipped file.
 
 ## Record
 
@@ -44,8 +48,8 @@ Templates `ms-proteomics@1.1.0` + `plants@1.1.0`.
 | comment[dissociation method] | beam-type CID MS:1000422 | timsTOF = collision-cell qTOF (resonant CID MS:1000133 needs an ion trap with an Activation Q); activation is a CE ramp in the collision cell |
 | comment[collision energy] | `20 eV;59 eV` | "linearly ramped from 59 eV at 1/K0 = 1.6 down to 20 eV at 1/K0 = 0.6" — the two ramp endpoints |
 | comment[cleavage agent details] | Trypsin MS:1001251 | "1 µg of trypsin (Promega)", "employing Trypsin"; no P-specific rule or enzyme cfg deposited, so not Trypsin/P |
-| comment[modification parameters] | CAM C Fixed UNIMOD:4 + Ox M Variable UNIMOD:35 | `dataProcessingProtocol` states both at 57.02/15.99 Da; the repository `ModificationList` `MS:1002864` is outranked by that named source; 50 mM CAA corroborates the chemistry |
-| tolerances | 10 ppm / 0.02 Da | `dataProcessingProtocol` + paper |
+| comment[modification parameters] | Acetyl protein N-term UNIMOD:1 Variable; Oxidation M UNIMOD:35 Variable; Met-loss UNIMOD:765 Protein N-term Variable; no fixed CAM | deposited `fragger.params` (`variable_mod_01=15.9949 M`, `variable_mod_02=42.0106 [^`, `clip_nTerm_M=1`; `add_C_cysteine` commented out), which outranks the record prose that claimed fixed CAM |
+| tolerances | 20 ppm / 0.05 Da | deposited `fragger.params` (`precursor_mass_lower/upper=-20/20` units ppm; `fragment_mass_tolerance=0.05` Da); the record prose's 10 ppm / 0.02 Da is stale |
 | reduction / alkylation | TCEP PRIDE:0000609 / CAA PRIDE:0000600 | elution buffer "10 mM TCEP, 50 mM CAA" |
 | organism part | leaf (PO:0025034) | "Leaf organs were immediately frozen" |
 | developmental stage | seedling development stage PO:0007131 | **inferred** from "grown for three weeks" |
@@ -59,8 +63,8 @@ connection resets. Bounded, byte-verified range reads obtained:
 * `IPX0011584001.xml` (6.4 KB) and `proxi_PXD062712.json` — complete.
 * `Search_result.zip` — first 848 KB of 119 MB, enough to inflate the first member only
   (`combined_peptide.tsv`, 6.7 MB): run-level spectral counts / intensities / MaxLFQ for the six
-  runs, but **no modification tokens** (plain sequences), so mods rest on the deposited
-  `dataProcessingProtocol`.
+  runs, but **no modification tokens** (plain sequences). Mods and tolerances rest on the
+  FragPipe parameter file inside the same archive, not on the record prose.
 * `DP1_GFP_1.d.zip` — first 1.57 MB of 3.0 GB, enough for the zip header chain: the archive holds
   the nanoElute run folder `2024-07-04_16-27-16_One-column-separation/` (column_setpoint,
   column_temperature, execution-log, flowsensor-a/b, pump-a/b_*, sample-tray, setflow-a/b).

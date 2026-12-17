@@ -35,5 +35,5 @@ than silently "corrected".
 - **Site**: hippocampus comes from the paper; the deposit dropdown says only "brain".
 - `adult` is inferred from a 5–6-week-old cohort and is declared as inferred.
 
-Both factors mirror their characteristics cell-for-cell, and the six deposited raws are each claimed
+The single factor (`factor value[treatment]`) mirrors its characteristic cell-for-cell, and the six deposited raws are each claimed
 once; the three PD text exports and the XML are search outputs, not data files.

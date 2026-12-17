@@ -1,11 +1,11 @@
 # IPX0004064000 (PXD031473) — annotator notes
 
-Full report: `annotations/iprox-liang/scratchpad/IPX0004064000/IPX0004064000.report.md`
-Evidence manifest: `…/IPX0004064000.evidence.json` (schema-check valid, manifest-coverage 25/25)
-Validation log: `…/IPX0004064000.validation.txt`
-Artifact: `datasets/IPX0004064000/IPX0004064000.sdrf.tsv` — 15 rows × 39 columns,
-LF, sha256 e8e705d82a8508e89998f7fb3295a06a98c1224b43f09dd318cd0031cfff2c80
-Status: REVIEW_PENDING (tracked in the review gate; producer did not approve its own file)
+Artifact: `datasets/IPX0004064000/IPX0004064000.sdrf.tsv` — 15 rows × 39 columns, LF,
+sha256 `9f0d4181860564b4d80c8a20191090358b39e6c1e82952359524de902c624d27`.
+Status: reviewed and approved under a hash-bound receipt (`independent-IPX0004064000`).
+
+Working notes, the evidence manifest and the validation transcript are local review artifacts;
+they are not part of this repository. The facts they record are summarised below.
 
 ## Decision log
 
@@ -30,4 +30,14 @@ Status: REVIEW_PENDING (tracked in the review gate; producer did not approve its
 `download.iprox.cn` flapped throughout: two short windows served files, the rest timed out at
 the TLS handshake. Obtained: five `mqpar.xml` (complete) and `proteinGroups_AG.txt`
 (complete). Not obtained: any `.raw` byte (no instrument string, no HCD element, no SHA-1
-duplicate test) and the six subproject XMLs. Recipe and what to re-check: `RETRY.md`.
+duplicate test) and the six subproject XMLs.
+
+## Re-check recipe (if the deposit is restored)
+
+1. Fetch the five subproject XMLs (IPX0004064001/002/003/005/006) and confirm the
+   group → file map and that IPX0004064004 does not exist.
+2. Read 0–1 MiB of each `.raw` header for the instrument string, the `<Fragmentation_HCD>`
+   element and the normalized collision energy; decide the instrument accession from that text.
+3. Run the SHA-1 duplicate test across the fifteen raws (five groups × three).
+4. Re-validate: `parse_sdrf validate-sdrf -t ms-proteomics -t invertebrates
+   --use_ols_cache_only`, `sdrf-tools structure`, `check --offline`, `check`.

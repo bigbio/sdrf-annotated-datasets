@@ -1,17 +1,19 @@
-# IPX0005659000 / PXD039098 — scope note (ANNOTATED, review pending)
+# IPX0005659000 / PXD039098 — scope note (ANNOTATED, approved)
 
 Shipped SDRF: `datasets/IPX0005659000/IPX0005659000.sdrf.tsv`
-40 rows x 32 columns, `ms-proteomics@1.1.0`, lf-sha256
-`622c6f7f10b6a78139da399339ac79c14bf8ea3802a590f6c2a0afdbff0bdc4f`,
-tracked with `review-gate track`; independent review is the orchestrator's step.
+80 rows x 32 columns, `ms-proteomics@1.1.0`, lf-sha256
+`e9c58e663b976e7563e9e8ccc9b2e9f6987f769583fae8b98cf080eb0c6071fe`,
+reviewed and approved under a hash-bound receipt (`independent-IPX0005659000`).
 
 ## Scope
 
 iTRAQ 8-plex proteomics of the vitamin C fermentation coculture
 *Ketogulonicigenium vulgare* 25B-1 + *Bacillus pumilus* SY-A9 (Zhang & Lyu 2023,
-PMC10070982). Two fermentation time points (18 h, 40 h) x two iTRAQ tags
-(113/114 and 115/116), each measured in ten high-pH RP-HPLC fractions
-(1.raw … 10.raw): 4 sources x 10 fractions = 40 rows. Factor value[sampling time].
+PMC10070982). Eight iTRAQ channels (113-121, one per source) and ten high-pH RP-HPLC
+fractions (1.raw … 10.raw): **8 sources x 10 fractions = 80 rows**. Sampling time is
+stated for four sources only — A1/A2 = 18 hour, B1/B2 = 40 hour — while C1/C2/D1/D2
+carry `not available`; `factor value[sampling time]` mirrors that characteristic
+cell-for-cell, including the sentinel.
 
 ## Evidence gaps carried into the manifest
 
@@ -19,10 +21,11 @@ PMC10070982). Two fermentation time points (18 h, 40 h) x two iTRAQ tags
   Proteome Discoverer exports (the only place a per-channel sample map could be decoded)
   and the subproject PX XML were not read. The channel map ships from the deposit's own
   sentence — "K. vulgare + B. pumilus18 (tags 113 and 114) and … 40 (tags 115 and 116)" —
-  plus iProX `sampleVal=4` / `replicateVal=2`. Resume: run
-  `scratchpad/IPX0005659000/fetch_deposit.py`, then `decode_xlsx.py` on the xlsx; if the
-  quant columns disagree with the tag-pair reading, rebuild from
-  `scratchpad/IPX0005659000/samples.tsv` (never edit the SDRF).
+  plus iProX sample/replicate counts. To re-check when the host is healthy: enumerate the
+  deposited Proteome Discoverer exports with `sdrf-tools iprox-files IPX0005659000 --mode all`,
+  download them over HTTP Range, and read the per-channel quant columns of each workbook. If
+  they disagree with the published tag-pair sentence, rebuild the channel map from those
+  columns rather than editing the shipped SDRF in place.
 - Raw headers unread: the exact Q Exactive variant was not confirmed from the file; four
   deposited sources name plain Q Exactive (MS:1001911).
 - `characteristics[organism]` = `mixed culture` (coculture broth; the template carries one
@@ -34,6 +37,4 @@ missing reads are a network failure, not a missing deposit field.
 ## Sources used
 
 iProX project/subproject JSON (`www.iprox.cn`), ProteomeCentral PROXI + PX XML for
-PXD039098, Europe PMC full text PMC10070982. Working files, validation transcript, evidence
-manifest and status live in
-`D:\github\sdrf-skills\annotations\iprox-liang\scratchpad\IPX0005659000\`.
+PXD039098, Europe PMC full text PMC10070982. Working files, the validation transcript and the evidence manifest are local review artifacts and are not part of this repository; the decisions they record are summarised in this note.

@@ -337,7 +337,6 @@ def content_check(path):
         if bad:
             d["instrument_cannot_write_data_file"] = bad
 
-    # the label column and the modification columns describe the same reagent
     mi = [i for i, c in enumerate(H) if c == "comment[modification parameters]"]
     li = [i for i, c in enumerate(H) if c == "comment[label]"]
     if mi and li:
@@ -345,7 +344,18 @@ def content_check(path):
         cells = [cell(r, i) for i in li for r in rows]
         labelled = label_classes(" ".join(cells))
         if all(is_label_free(c) for c in cells) and mods:
-            d["label_free_with_label_modification"] = 1
+            # Targeted proteomics records isotope labels on spiked standards as
+            # modifications, while comment[label] describes the sample itself.
+            # The named standard separates this from a mislabelled SILAC sample.
+            ti = [i for i, c in enumerate(H) if c == "comment[sdrf template]"]
+            si = [i for i, c in enumerate(H) if c == "characteristics[spiked compound]"]
+            targeted_standards = mods == {"silac"} and all(
+                any(_template_name(cell(r, i)) == "targeted-proteomics" for i in ti)
+                and any(cell(r, i) and cell(r, i).lower() not in SENTINELS for i in si)
+                for r in rows if label_classes(" ".join(cell(r, i) for i in mi))
+            )
+            if not targeted_standards:
+                d["label_free_with_label_modification"] = 1
         elif labelled - mods:
             d["labelled_without_label_modification"] = 1
 
@@ -358,6 +368,19 @@ def content_check(path):
         d["hollow_factor_value"] = 1
 
     return {k: v for k, v in d.items() if v}
+
+
+def _template_name(value):
+    """Extract a template name from either supported declaration syntax."""
+    value = value.strip()
+    if not value or value.lower() in SENTINELS:
+        return ""
+    if "NT=" in value.upper():
+        for part in value.split(";"):
+            if part.strip().upper().startswith("NT="):
+                return part.split("=", 1)[1].strip()
+        return value
+    return value.split(" v")[0].strip()
 
 
 def declared_templates(path):
@@ -381,16 +404,7 @@ def declared_templates(path):
         for i in idx:
             if i >= len(cells):
                 continue
-            v = cells[i].strip()
-            if not v or v.lower() in SENTINELS:
-                continue
-            if "NT=" in v.upper():
-                for part in v.split(";"):
-                    if part.strip().upper().startswith("NT="):
-                        v = part.split("=", 1)[1].strip()
-                        break
-            else:
-                v = v.split(" v")[0].strip()
+            v = _template_name(cells[i])
             if v and v not in names:
                 names.append(v)
     return names

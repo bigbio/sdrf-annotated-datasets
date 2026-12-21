@@ -73,7 +73,8 @@ jobs:
           python3 .github/scripts/sdrf_provenance_gate.py paths --null --name-status "$RUNNER_TEMP/name-status.z" \
             | while IFS= read -r -d '' f; do
                 [ -n "$f" ] || continue
-                mkdir -p "$base_dir/$(dirname "$f")"
+                # ${f%/*}, not $(dirname ...), which drops a trailing newline of a folder name.
+                mkdir -p "$base_dir/${f%/*}"
                 git show "$BASE:$f" > "$base_dir/$f" 2>/dev/null || rm -f "$base_dir/$f"
               done
 

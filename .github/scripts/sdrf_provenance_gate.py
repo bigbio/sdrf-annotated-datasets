@@ -132,7 +132,8 @@ def _records(text: str) -> list[tuple[str, str]]:
             i += 2
         return records
     records = []
-    for line in text.splitlines():
+    # LF only: str.splitlines() also splits at U+2028, U+0085 and others, which git leaves in a path.
+    for line in text.split("\n"):
         parts = line.split("\t")
         if len(parts) == 3 and parts[0][:1] in ("R", "C"):
             records.append(("A", _unquote(parts[2])))
@@ -210,11 +211,13 @@ def collect_stems(entries: list[tuple[str, str]], root: Path) -> list[Stem]:
         else:
             stem.sidecars[path] = status
     for stem in stems.values():
-        if stem.sdrf is None:
+        # Also when the PR deleted the SDRF: one under another suffix may stay (and is checked).
+        if stem.sdrf is None or (stem.sdrf_status == "D" and not _lexists(root / stem.sdrf)):
             found = head_sdrfs(stem.base, root)
             if found:
-                stem.sdrf = found[0]  # with more than one, check_stem fails the stem
-                stem.sdrf_paths.append(found[0])
+                stem.sdrf, stem.sdrf_status = found[0], None  # with more than one, check_stem fails the stem
+                if found[0] not in stem.sdrf_paths:
+                    stem.sdrf_paths.append(found[0])
     return sorted(stems.values(), key=lambda s: s.base)
 
 
@@ -508,7 +511,8 @@ def check_stem(stem: Stem, root: Path, base_dir: Path, command: list[str]) -> St
     sdrf = stem.sdrf or stem.base + SDRF_SUFFIXES[0]
     if stem.sdrf_status == "D" and not _lexists(root / sdrf):
         result = StemResult(sdrf, stem.record, stem.evidence, "deleted")
-        for leftover in (stem.record, stem.evidence):
+        changed = [p for p, s in sorted(stem.sidecars.items()) if s != "D"]
+        for leftover in dict.fromkeys([stem.record, stem.evidence, *changed]):
             if _lexists(root / leftover):
                 result.problems.append(f"the SDRF is deleted but {leftover} is not: delete or move it with the SDRF")
         return result
@@ -597,7 +601,8 @@ def main(argv: list[str]) -> int:
     c.add_argument("--json", default=None, help="Write the results as JSON to this file")
     args = ap.parse_args(argv)
 
-    entries = read_name_status(Path(args.name_status).read_text(encoding="utf-8", errors="surrogateescape"))
+    # Bytes, not text mode, which would turn a CR in a -z path into LF.
+    entries = read_name_status(Path(args.name_status).read_bytes().decode("utf-8", errors="surrogateescape"))
     if args.command_name == "count":
         print(len(entries))
         return 0

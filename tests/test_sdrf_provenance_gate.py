@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import textwrap
 
 import pytest
 from conftest import load_script
@@ -801,3 +802,124 @@ def test_a_stale_record_points_to_another_pr_changed_the_same_dataset(repo, monk
     monkeypatch.setenv("FAKE_MODE", "fail")
     report = repo.gate(ns(("M", "datasets/PXD1/PXD1.sdrf.tsv")))
     assert "Another PR changed the same dataset" not in report.render() + report.markdown()
+
+
+# --- edge cases (CodeRabbit review) ---------------------------------------------------------------
+
+def _git_repo(tmp_path):
+    git = shutil.which("git")
+    if git is None:
+        pytest.skip("git not available")
+    work = tmp_path / "work"
+    work.mkdir()
+
+    def run(*args):
+        return subprocess.run([git, "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=work, check=True,
+                              capture_output=True).stdout
+
+    run("init", "-q", "-b", "main")
+    return work, run
+
+
+def test_line_format_splits_records_on_newlines_only(pg, tmp_path):
+    """Real git with core.quotepath=off prints U+2028 and U+0085 raw; str.splitlines() would split
+    the record there and drop the SDRF."""
+    work, run = _git_repo(tmp_path)
+    run("commit", "-q", "--allow-empty", "-m", "base")
+    names = ["a\u2028b.sdrf.tsv", "c\u0085d.sdrf.tsv"]
+    (work / "datasets" / "P1").mkdir(parents=True)
+    for name in names:
+        (work / "datasets" / "P1" / name).write_text("x\n", encoding="utf-8")
+    run("add", "-A")
+    run("commit", "-q", "-m", "pr")
+    lines = run("-c", "core.quotepath=off", "diff", "--name-status", "--no-renames", "HEAD~1...HEAD")
+    assert sorted(pg.read_name_status(lines.decode("utf-8"))) == [("A", f"datasets/P1/{n}") for n in names]
+
+
+def test_nul_name_status_file_keeps_carriage_returns_in_paths(pg, repo, tmp_path, capsysbinary):
+    """Real git -z keeps a CR in a path verbatim; reading the file in text mode turned it into LF."""
+    work, run = _git_repo(tmp_path)
+    run("commit", "-q", "--allow-empty", "-m", "base")
+    (work / "datasets" / "P1").mkdir(parents=True)
+    (work / "datasets" / "P1" / "a\rb.sdrf.tsv").write_text("x\n", encoding="utf-8")
+    run("add", "-A")
+    run("commit", "-q", "-m", "pr")
+    name_status = tmp_path / "name-status.z"
+    name_status.write_bytes(run("diff", "-z", "--name-status", "--no-renames", "--diff-filter=AMDT",
+                                "HEAD~1...HEAD"))
+    assert pg.main(["paths", "--null", "--name-status", str(name_status), "--root", str(work)]) == 0
+    assert capsysbinary.readouterr().out.split(b"\0")[0] == b"datasets/P1/a\rb.sdrf.tsv"
+    # The SDRF has no sidecars: it fails instead of being looked up under a path with LF.
+    assert pg.main(["check", "--name-status", str(name_status), "--root", str(work), "--base-dir",
+                    str(repo.base), "--command", shlex.join(repo.command)]) == 1
+
+
+def test_deleted_sdrf_with_a_changed_sidecar_in_other_case_fails(repo):
+    repo.write("datasets/P1/P1.PROVENANCE.JSON", "{}\n")
+    report = repo.gate(ns(("D", "datasets/P1/P1.sdrf.tsv"), ("A", "datasets/P1/P1.PROVENANCE.JSON")))
+    assert report.exit_code == 1
+    assert report.results[0].problems == [
+        "the SDRF is deleted but datasets/P1/P1.PROVENANCE.JSON is not: delete or move it with the SDRF"]
+
+
+def test_deleting_one_of_two_published_sdrfs_checks_the_remaining_one(repo):
+    """Main has P2.sdrf.tsv and P2.sdrf; the PR deletes P2.sdrf.tsv (and the sidecars), P2.sdrf stays
+    unchanged: that is not a complete deletion, and the base is ambiguous."""
+    repo.write("datasets/P2/P2.sdrf")
+    repo.dataset("P2", folder="P2", where=repo.base)
+    repo.write("datasets/P2/P2.sdrf", where=repo.base)
+    report = repo.gate(ns(("D", "datasets/P2/P2.sdrf.tsv"), ("D", "datasets/P2/P2.evidence.json"),
+                          ("D", "datasets/P2/P2.provenance.json")))
+    assert report.exit_code == 1
+    (result,) = report.results
+    assert result.action == "check" and result.sdrf == "datasets/P2/P2.sdrf"
+    assert result.problems[0].startswith("ambiguous base: main has both datasets/P2/P2.sdrf.tsv and "
+                                         "datasets/P2/P2.sdrf")
+    # Deleting both is a complete deletion and passes.
+    (repo.root / "datasets/P2/P2.sdrf").unlink()
+    report = repo.gate(ns(("D", "datasets/P2/P2.sdrf.tsv"), ("D", "datasets/P2/P2.sdrf"),
+                          ("D", "datasets/P2/P2.evidence.json"), ("D", "datasets/P2/P2.provenance.json")))
+    assert report.exit_code == 0 and report.results[0].action == "deleted"
+    assert repo.calls() == []
+
+
+WORKFLOW = (os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                         ".github", "workflows", "sdrf-provenance.yml"))
+GATE_SCRIPT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                           ".github", "scripts", "sdrf_provenance_gate.py")
+
+
+def _snapshot_script():
+    with open(WORKFLOW, encoding="utf-8") as handle:
+        text = handle.read()
+    step = next(part for part in text.split("\n      - ") if part.startswith("name: Snapshot base versions"))
+    return textwrap.dedent(step.split("\n        run: |\n", 1)[1])
+
+
+def test_snapshot_keeps_a_folder_name_ending_in_a_newline(tmp_path):
+    """Real git and the workflow's snapshot step: $(dirname ...) strips trailing newlines, so the
+    base copy of an SDRF in a folder whose name ends in LF was lost (and the update checked as new)."""
+    work, run = _git_repo(tmp_path)
+    folder = work / "datasets" / "P1\n"
+    folder.mkdir(parents=True)
+    (folder / "P1.sdrf.tsv").write_text("published\n", encoding="utf-8")
+    run("add", "-A")
+    run("commit", "-q", "-m", "base")
+    (folder / "P1.sdrf.tsv").write_text("changed\n", encoding="utf-8")
+    run("commit", "-q", "-am", "pr")
+    (work / ".github" / "scripts").mkdir(parents=True)
+    shutil.copy(GATE_SCRIPT, work / ".github" / "scripts")
+    temp = tmp_path / "runner"
+    temp.mkdir()
+    (temp / "name-status.z").write_bytes(run("diff", "-z", "--name-status", "--no-renames", "--diff-filter=AMDT",
+                                             "HEAD~1...HEAD"))
+    script = tmp_path / "snapshot.sh"
+    script.write_text(_snapshot_script(), encoding="utf-8")
+    base = run("rev-parse", "HEAD~1").decode().strip()
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    (bin_dir / "python3").symlink_to(sys.executable)
+    subprocess.run(["bash", "--noprofile", "--norc", "-e", "-o", "pipefail", str(script)], cwd=work, check=True,
+                   env={**os.environ, "BASE": base, "RUNNER_TEMP": str(temp),
+                        "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}"})
+    assert (temp / "base" / "datasets" / "P1\n" / "P1.sdrf.tsv").read_text(encoding="utf-8") == "published\n"

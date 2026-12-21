@@ -89,8 +89,11 @@ pip install "git+https://github.com/bigbio/sdrf-skills.git@main"
   Never edit it by hand, and never remove or rewrite an entry: an update must
   keep every entry of the published record and append new ones.
 
-**Human contributors** record their own steps with `--actor-kind human` and their
-GitHub handle as the name. For example, a manual correction of a published SDRF:
+### Correcting a dataset
+
+A person can correct a dataset later, for example after feedback from the
+original authors. Edit the SDRF and record the change with one command, using
+your GitHub handle as the name:
 
 ```bash
 F=datasets/PXD000001/PXD000001.sdrf.tsv
@@ -101,13 +104,49 @@ git show upstream/main:"$F" > /tmp/published.sdrf.tsv    # before you edit
 # The first record of a published SDRF also needs --base-sdrf /tmp/published.sdrf.tsv.
 # A record that already exists is appended to in place.
 sdrf-tools provenance append "$F" --step manual-edit \
-  --actor-kind human --actor-name <your-github-handle> --role producer \
-  --diff-from /tmp/published.sdrf.tsv
+  --actor-kind human --actor-name <your-github-handle> --role maintainer \
+  --diff-from /tmp/published.sdrf.tsv --note "<what changed and why>; see the PR description"
+
+# Check it as CI does (add --base-record with the published record when there is one).
+sdrf-tools provenance check "$F" --evidence "${F%.sdrf.tsv}.evidence.json" \
+  --require-review --base-sdrf /tmp/published.sdrf.tsv
 ```
 
-The final content also needs an **independent review**: someone other than the
-producer, a person or a review agent such as the sdrf-skills adversarial review,
-checks the final SDRF and records it:
+- In the PR description, explain where the information comes from (an email from
+  the authors, a corrected table, ...). No new source in an existing evidence
+  manifest is required.
+- `append` also sets the evidence manifest's `artifact_sha256` to the new digest.
+- No review entry is needed: a maintainer's approval of the pull request reviews
+  your correction. The check reports that the final content has a person's edit
+  that no review entry covers, and `sdrf-tools provenance summary` does not count
+  it as independently reviewed.
+- `--actor-kind human` means you edited the file yourself. An edit made by an agent,
+  even at your request, is recorded with `--actor-kind agent` and needs a review.
+
+A dataset without sidecars needs both files once. Before the `append` above,
+write a minimal evidence manifest with one source and one claim; `append` then
+moves its digest:
+
+```bash
+cat > "${F%.sdrf.tsv}.evidence.json" <<EOF
+{
+  "schema_version": 1,
+  "artifact": "$(basename "$F")",
+  "artifact_sha256": "$(sdrf-tools digest /tmp/published.sdrf.tsv)",
+  "dataset": "PXD000001",
+  "sources": [{"id": "pr", "kind": "correspondence", "location": "pull request description"}],
+  "claims": [{"location": "<column> rows <n-m>", "value": "<new value>",
+              "source_ids": ["pr"], "evidence": "<what the source says>"}]
+}
+EOF
+```
+
+### Other changes need a review
+
+Changes by an agent or a pipeline (annotate, revise, bulk-update, or a manual-edit
+with `--actor-kind agent`) need an **independent review** of the final content:
+someone other than the producer, a person or a review agent such as the
+sdrf-skills adversarial review, checks the final SDRF and records it:
 
 ```bash
 sdrf-tools provenance append "$F" --step review \
@@ -138,7 +177,9 @@ update, the base branch's SDRF and record. It fails when:
 - either sidecar is missing;
 - the last entry of the record does not match the committed SDRF;
 - no independent PASS review by a reviewer covers the final content, or a blocker or
-  important finding is still open;
+  important finding is still open. Only stamp entries and manual-edit entries by a
+  person (`--actor-kind human`) may follow that review; an update that adds only such
+  entries to the published SDRF needs no review entry (see "Correcting a dataset");
 - an update does not start from the published SDRF, or does not keep every entry of
   the published record;
 - the evidence manifest does not pass its schema, or its `artifact_sha256` is not the

@@ -129,7 +129,7 @@ Key rules:
 - **Keep PRs small** — one accession or a closely related batch.
 - **Run validation locally** (`parse_sdrf validate-sdrf`) before opening a PR.
 - **Declare assistance** in the PR description so reviewers can calibrate review depth.
-- **Ship the evidence manifest and provenance record** (`<stem>.evidence.json`, `<stem>.provenance.json`) with every added or changed SDRF, and run `sdrf-tools provenance check <sdrf> --record <stem>.provenance.json --evidence <stem>.evidence.json --require-review` before opening the PR. See [Evidence and provenance files](CONTRIBUTING.md#evidence-and-provenance-files).
+- **Ship the evidence manifest and provenance record** (`<stem>.evidence.json`, `<stem>.provenance.json`) with every added or changed SDRF, and run `sdrf-tools provenance check <sdrf> --record <stem>.provenance.json --evidence <stem>.evidence.json --require-review` before opening the PR (when you update an SDRF, pass the published files as the base: `--base-sdrf <published sdrf> [--base-record <published record>]`). See [Evidence and provenance files](CONTRIBUTING.md#evidence-and-provenance-files).
 
 For agent-specific instructions see [AGENTS.md](AGENTS.md).
 

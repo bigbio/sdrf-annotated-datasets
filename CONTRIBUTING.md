@@ -68,7 +68,9 @@ add or update two files next to it, with the same stem:
 For `datasets/PXD000001/PXD000001-tmt.sdrf.tsv` the stem is `PXD000001-tmt`, so
 the files are `PXD000001-tmt.evidence.json` and `PXD000001-tmt.provenance.json`.
 SDRFs already on `main` without these files are not affected until a pull request
-changes them. `sandbox/` is exempt.
+changes them. `sandbox/` is exempt. The SDRF and both files must be regular files
+committed in place, not symbolic links. Renaming `<stem>.sdrf.tsv` to `<stem>.sdrf`
+(or back) keeps the stem: the record still has to continue the published one.
 
 ### How to produce them
 

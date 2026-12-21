@@ -8,10 +8,12 @@ The check itself lives in sdrf-skills and is not installed here; a fake command 
 from __future__ import annotations
 
 import json
+import os
 import shlex
 import shutil
 import subprocess
 import sys
+import tempfile
 
 import pytest
 from conftest import load_script
@@ -98,9 +100,25 @@ def ns(*rows):
 def test_read_name_status_keeps_dataset_sdrfs_and_sidecars_only(pg):
     text = ns(("A", "datasets/PXD1/PXD1.sdrf.tsv"), ("M", "datasets/PXD1/PXD1.provenance.json"),
               ("A", "sandbox/PXD2/PXD2.sdrf.tsv"), ("A", "sandbox/PXD2/PXD2.evidence.json"),
-              ("M", "README.md"), ("A", "datasets/PXD3/notes.json"), ("R100", "datasets/PXD4/PXD4.sdrf.tsv"))
+              ("M", "README.md"), ("A", "datasets/PXD3/notes.json"), ("T", "datasets/PXD5/PXD5.sdrf.tsv"),
+              ("R100", "datasets/PXD4/PXD4.sdrf.tsv\tdatasets/PXD4/PXD4.sdrf"))
     assert pg.read_name_status(text) == [("A", "datasets/PXD1/PXD1.sdrf.tsv"),
-                                         ("M", "datasets/PXD1/PXD1.provenance.json")]
+                                         ("M", "datasets/PXD1/PXD1.provenance.json"),
+                                         ("T", "datasets/PXD5/PXD5.sdrf.tsv"),
+                                         # without --no-renames: the new path added, the old one deleted
+                                         ("A", "datasets/PXD4/PXD4.sdrf"), ("D", "datasets/PXD4/PXD4.sdrf.tsv")]
+
+
+def test_a_status_the_gate_does_not_handle_fails(repo):
+    repo.dataset("PXD1")
+    report = repo.gate(ns(("U", "datasets/PXD1/PXD1.sdrf.tsv"), ("X", "sandbox/X/X.sdrf.tsv")))
+    assert report.exit_code == 1
+    (result,) = report.results
+    assert result.action == "unsupported"
+    assert result.problems == [("git reports status 'U' for datasets/PXD1/PXD1.sdrf.tsv, which the provenance "
+                                "gate does not handle (it takes A, D, M, T from `git diff --no-renames`); "
+                                "ask a maintainer")]
+    assert repo.calls() == []
 
 
 def test_stems_group_sdrf_and_sidecars(pg, repo):
@@ -270,9 +288,12 @@ def test_paths_lists_base_copies_to_snapshot(pg, repo):
     repo.dataset("PXD1")
     entries = pg.read_name_status(ns(("M", "datasets/PXD1/PXD1.provenance.json"),
                                      ("D", "datasets/PXD2/PXD2.sdrf.tsv")))
+    # Both SDRF suffixes for every stem: the published one is found by what the base holds.
     assert pg.base_paths(pg.collect_stems(entries, repo.root)) == [
-        "datasets/PXD1/PXD1.sdrf.tsv", "datasets/PXD1/PXD1.provenance.json", "datasets/PXD1/PXD1.evidence.json",
-        "datasets/PXD2/PXD2.sdrf.tsv", "datasets/PXD2/PXD2.provenance.json", "datasets/PXD2/PXD2.evidence.json",
+        "datasets/PXD1/PXD1.sdrf.tsv", "datasets/PXD1/PXD1.sdrf", "datasets/PXD1/PXD1.provenance.json",
+        "datasets/PXD1/PXD1.evidence.json",
+        "datasets/PXD2/PXD2.sdrf.tsv", "datasets/PXD2/PXD2.sdrf", "datasets/PXD2/PXD2.provenance.json",
+        "datasets/PXD2/PXD2.evidence.json",
     ]
 
 
@@ -321,7 +342,8 @@ def test_main_paths_prints_one_path_per_line(pg, repo, tmp_path, capsys):
                            encoding="utf-8")
     assert pg.main(["paths", "--name-status", str(name_status), "--root", str(repo.root)]) == 0
     assert capsys.readouterr().out.splitlines() == [
-        "datasets/PXD1/PXD1.sdrf.tsv", "datasets/PXD1/PXD1.provenance.json", "datasets/PXD1/PXD1.evidence.json"]
+        "datasets/PXD1/PXD1.sdrf.tsv", "datasets/PXD1/PXD1.sdrf", "datasets/PXD1/PXD1.provenance.json",
+        "datasets/PXD1/PXD1.evidence.json"]
 
 
 # --- quoted paths and NUL-separated input ---------------------------------------------------------
@@ -397,7 +419,8 @@ def test_main_paths_null_separates_paths(pg, repo, tmp_path, capsysbinary):
     name_status.write_text("A\0datasets/P1/a\nb.sdrf.tsv\0", encoding="utf-8")
     assert pg.main(["paths", "--null", "--name-status", str(name_status), "--root", str(repo.root)]) == 0
     assert capsysbinary.readouterr().out.split(b"\0")[:-1] == [
-        b"datasets/P1/a\nb.sdrf.tsv", b"datasets/P1/a\nb.provenance.json", b"datasets/P1/a\nb.evidence.json"]
+        b"datasets/P1/a\nb.sdrf.tsv", b"datasets/P1/a\nb.sdrf", b"datasets/P1/a\nb.provenance.json",
+        b"datasets/P1/a\nb.evidence.json"]
 
 
 # --- two SDRFs with one stem ----------------------------------------------------------------------
@@ -428,6 +451,271 @@ def test_rename_from_sdrf_tsv_to_sdrf_checks_the_new_file(repo):
     report = repo.gate(ns(("A", "datasets/P2/P2.sdrf"), ("D", "datasets/P2/P2.sdrf.tsv")))
     assert report.exit_code == 0
     assert [c["args"][2] for c in repo.calls()] == ["datasets/P2/P2.sdrf"]
+
+
+@pytest.mark.parametrize("old, new", [(".sdrf.tsv", ".sdrf"), (".sdrf", ".sdrf.tsv")])
+def test_rename_between_suffixes_passes_the_published_sdrf_and_record(repo, monkeypatch, old, new):
+    """The base copy sits under the old name: the check still gets it and the published record."""
+    for rel in ("P2.evidence.json", "P2.provenance.json"):
+        repo.write(f"datasets/P2/{rel}", "{}\n")
+        repo.write(f"datasets/P2/{rel}", "{}\n", where=repo.base)
+    repo.write(f"datasets/P2/P2{new}", "source name\n")
+    repo.write(f"datasets/P2/P2{old}", "source name\n", where=repo.base)
+    name_status = ns(("A", f"datasets/P2/P2{new}"), ("D", f"datasets/P2/P2{old}"))
+    report = repo.gate(name_status)
+    assert report.exit_code == 0
+    (call,) = repo.calls()
+    args = call["args"]
+    assert args[2] == f"datasets/P2/P2{new}"
+    assert args[args.index("--base-sdrf") + 1] == str(repo.base / f"datasets/P2/P2{old}")
+    assert args[args.index("--base-record") + 1] == str(repo.base / "datasets/P2/P2.provenance.json")
+    assert report.results[0].published_sdrf == f"datasets/P2/P2{old}"
+    assert "appends to the published record" in report.render()
+    # The local reproduction fetches the published SDRF under its old name.
+    monkeypatch.setenv("FAKE_MODE", "fail")
+    md = repo.gate(name_status).markdown()
+    assert f"git show upstream/main:datasets/P2/P2{old} > /tmp/published.sdrf.tsv" in md
+
+
+def test_rename_paths_snapshot_the_published_name(pg, repo):
+    repo.write("datasets/P2/P2.sdrf")
+    entries = pg.read_name_status(ns(("A", "datasets/P2/P2.sdrf"), ("D", "datasets/P2/P2.sdrf.tsv")))
+    assert pg.base_paths(pg.collect_stems(entries, repo.root))[:2] == ["datasets/P2/P2.sdrf.tsv", "datasets/P2/P2.sdrf"]
+
+
+def test_uppercase_suffix_passes_the_published_sdrf_and_record(pg, repo):
+    """A suffix in another letter case is an SDRF too, and git keeps its spelling: the snapshot and
+    the lookup use the path as the PR spells it, not only the lowercase names."""
+    for rel in ("P2.evidence.json", "P2.provenance.json"):
+        repo.write(f"datasets/P2/{rel}", "{}\n")
+        repo.write(f"datasets/P2/{rel}", "{}\n", where=repo.base)
+    repo.write("datasets/P2/P2.SDRF.TSV", "source name\n")
+    repo.write("datasets/P2/P2.SDRF.TSV", "source name\n", where=repo.base)
+    entries = pg.read_name_status(ns(("M", "datasets/P2/P2.SDRF.TSV")))
+    assert "datasets/P2/P2.SDRF.TSV" in pg.base_paths(pg.collect_stems(entries, repo.root))
+    report = repo.gate(ns(("M", "datasets/P2/P2.SDRF.TSV")))
+    assert report.exit_code == 0
+    (call,) = repo.calls()
+    args = call["args"]
+    assert args[args.index("--base-sdrf") + 1] == str(repo.base / "datasets/P2/P2.SDRF.TSV")
+    assert args[args.index("--base-record") + 1] == str(repo.base / "datasets/P2/P2.provenance.json")
+
+
+def test_uppercase_rename_paths_snapshot_the_deleted_name(pg, repo):
+    repo.write("datasets/P2/P2.sdrf")
+    entries = pg.read_name_status(ns(("A", "datasets/P2/P2.sdrf"), ("D", "datasets/P2/P2.SDRF.TSV")))
+    assert pg.base_paths(pg.collect_stems(entries, repo.root)) == [
+        "datasets/P2/P2.sdrf.tsv", "datasets/P2/P2.sdrf", "datasets/P2/P2.SDRF.TSV",
+        "datasets/P2/P2.provenance.json", "datasets/P2/P2.evidence.json"]
+
+
+def test_sidecar_change_finds_an_uppercase_sdrf_at_head(repo):
+    repo.write("datasets/P2/P2.SDRF.TSV", "source name\n")
+    repo.write("datasets/P2/P2.evidence.json", "{}\n")
+    repo.write("datasets/P2/P2.provenance.json", "{}\n")
+    report = repo.gate(ns(("M", "datasets/P2/P2.provenance.json")))
+    assert report.exit_code == 0
+    assert [c["args"][2] for c in repo.calls()] == ["datasets/P2/P2.SDRF.TSV"]
+
+
+def test_sdrfs_differing_in_suffix_case_share_the_stem(repo):
+    repo.write("datasets/P2/P2.SDRF.TSV")
+    repo.dataset("P2", folder="P2")
+    report = repo.gate(ns(("A", "datasets/P2/P2.sdrf.tsv")))
+    assert report.exit_code == 1
+    assert report.results[0].problems[0].startswith(
+        "datasets/P2/P2.SDRF.TSV and datasets/P2/P2.sdrf.tsv share the stem datasets/P2/P2")
+    assert repo.calls() == []
+
+
+def test_base_record_without_a_base_sdrf_fails_instead_of_checking_as_new(repo):
+    """Main has the stem's record, but none of the SDRF names the PR uses: checked as a new
+    artifact the record could be replaced, so the stem fails."""
+    repo.dataset("P2", folder="P2")
+    repo.write("datasets/P2/P2.provenance.json", "{}\n", where=repo.base)
+    repo.write("datasets/P2/P2.Sdrf.Tsv", "source name\n", where=repo.base)
+    report = repo.gate(ns(("A", "datasets/P2/P2.sdrf.tsv"), ("M", "datasets/P2/P2.provenance.json")))
+    assert report.exit_code == 1
+    (problem,) = report.results[0].problems
+    assert problem.startswith("main has datasets/P2/P2.provenance.json but no SDRF under the names this PR uses")
+    assert repo.calls() == []
+
+
+def test_both_suffixes_on_the_base_are_an_ambiguous_base(repo):
+    repo.write("datasets/P2/P2.sdrf")
+    repo.write("datasets/P2/P2.evidence.json", "{}\n")
+    repo.write("datasets/P2/P2.provenance.json", "{}\n")
+    repo.dataset("P2", folder="P2", where=repo.base)
+    repo.write("datasets/P2/P2.sdrf", where=repo.base)
+    report = repo.gate(ns(("M", "datasets/P2/P2.sdrf"), ("D", "datasets/P2/P2.sdrf.tsv")))
+    assert report.exit_code == 1
+    (problem,) = report.results[0].problems
+    assert problem.startswith("ambiguous base: main has both datasets/P2/P2.sdrf.tsv and datasets/P2/P2.sdrf "
+                              "with the stem datasets/P2/P2")
+    assert repo.calls() == []
+
+
+# --- symbolic links and other non-regular files ---------------------------------------------------
+
+def test_symlinked_new_sidecar_fails_without_running_the_check(repo):
+    repo.dataset("PXD1", sidecars=False)
+    repo.write("datasets/PXD1/PXD1.evidence.json", "{}\n")
+    target = repo.write("elsewhere/record.json", "{}\n")
+    (repo.root / "datasets/PXD1/PXD1.provenance.json").symlink_to(target)
+    report = repo.gate(ns(("A", "datasets/PXD1/PXD1.sdrf.tsv"), ("A", "datasets/PXD1/PXD1.evidence.json"),
+                          ("A", "datasets/PXD1/PXD1.provenance.json")))
+    assert report.exit_code == 1
+    assert report.results[0].problems == [
+        ("datasets/PXD1/PXD1.provenance.json is a symbolic link: a dataset SDRF and its sidecars must be regular "
+         "files committed in place; replace it with the file's content")]
+    assert repo.calls() == []
+
+
+@pytest.mark.parametrize("status", ["A", "M", "T"])
+def test_symlinked_sdrf_fails_even_when_dangling(repo, status):
+    for rel in ("P1.evidence.json", "P1.provenance.json"):
+        repo.write(f"datasets/P1/{rel}", "{}\n")
+    (repo.root / "datasets/P1/P1.sdrf.tsv").symlink_to("/nonexistent/P1.sdrf.tsv")
+    report = repo.gate(ns((status, "datasets/P1/P1.sdrf.tsv")))
+    assert report.exit_code == 1
+    (result,) = report.results
+    assert result.sdrf == "datasets/P1/P1.sdrf.tsv"
+    assert result.problems[0].startswith("datasets/P1/P1.sdrf.tsv is a symbolic link")
+    assert repo.calls() == []
+
+
+def test_sidecar_that_is_a_directory_fails(repo):
+    repo.dataset("PXD1", sidecars=False)
+    repo.write("datasets/PXD1/PXD1.evidence.json", "{}\n")
+    (repo.root / "datasets/PXD1/PXD1.provenance.json").mkdir()
+    report = repo.gate(ns(("M", "datasets/PXD1/PXD1.sdrf.tsv")))
+    assert report.results[0].problems[0].startswith("datasets/PXD1/PXD1.provenance.json is a directory")
+
+
+def test_git_type_change_to_a_symlink_fails_the_gate(pg, repo, tmp_path, capsys):
+    """Real git: a published SDRF replaced by a symbolic link is a T change, which the workflow's diff
+    selects and the gate rejects (with --diff-filter=AMD it was invisible)."""
+    git = shutil.which("git")
+    if git is None:
+        pytest.skip("git not available")
+    work = tmp_path / "work"
+    work.mkdir()
+
+    def run(*args):
+        return subprocess.run([git, "-c", "user.name=t", "-c", "user.email=t@t", "-c", "core.symlinks=true", *args],
+                              cwd=work, check=True, capture_output=True).stdout
+
+    run("init", "-q", "-b", "main")
+    folder = work / "datasets" / "P1"
+    folder.mkdir(parents=True)
+    for rel in ("P1.sdrf.tsv", "P1.evidence.json", "P1.provenance.json"):
+        (folder / rel).write_text("x\n", encoding="utf-8")
+    (work / "sandbox").mkdir()
+    (work / "sandbox" / "other.sdrf.tsv").write_text("y\n", encoding="utf-8")
+    run("add", "-A")
+    run("commit", "-q", "-m", "published")
+    run("checkout", "-q", "-b", "pr")
+    (folder / "P1.sdrf.tsv").unlink()
+    (folder / "P1.sdrf.tsv").symlink_to("../../sandbox/other.sdrf.tsv")
+    run("add", "-A")
+    run("commit", "-q", "-m", "symlink")
+
+    # The workflow's exact command.
+    out = run("diff", "-z", "--name-status", "--no-renames", "--diff-filter=AMDT", "main...HEAD")
+    assert out == b"T\0datasets/P1/P1.sdrf.tsv\0"
+    assert run("diff", "-z", "--name-status", "--no-renames", "--diff-filter=AMD", "main...HEAD") == b""
+    name_status = tmp_path / "name-status.z"
+    name_status.write_bytes(out)
+    assert pg.main(["count", "--name-status", str(name_status)]) == 0
+    assert capsys.readouterr().out == "1\n"
+    report = pg.run_gate(pg.read_name_status(out.decode("utf-8")), work, repo.base, repo.command)
+    assert report.exit_code == 1
+    assert report.results[0].problems[0].startswith("datasets/P1/P1.sdrf.tsv is a symbolic link")
+    assert repo.calls() == []
+
+
+# --- with the real checker from sdrf-skills -------------------------------------------------------
+
+def _sdrf_skills_env():
+    """Environment that runs `python -m tools` from sdrf-skills: $SDRF_SKILLS_DIR, or an installed
+    package. None when neither is available (the tests using it are skipped)."""
+    env = dict(os.environ, PYTHONSAFEPATH="1", SDRF_PROVENANCE_NOW="2026-01-01T00:00:00Z")
+    if os.environ.get("SDRF_SKILLS_DIR"):
+        env["PYTHONPATH"] = os.environ["SDRF_SKILLS_DIR"]
+    probe = subprocess.run([sys.executable, "-c", "import tools.provenance"], env=env, capture_output=True,
+                           cwd=tempfile.gettempdir(), check=False)
+    return env if probe.returncode == 0 else None
+
+
+@pytest.mark.parametrize("old, new", [("PXD1.sdrf.tsv", "PXD1.sdrf"), ("PXD1.SDRF.TSV", "PXD1.sdrf"),
+                                      ("PXD1.SDRF.TSV", "PXD1.SDRF.TSV")])
+def test_rename_with_the_real_checker_keeps_the_record_append_only(pg, tmp_path, monkeypatch, old, new):
+    """sdrf-tools from sdrf-skills: after a rename X.sdrf.tsv -> X.sdrf (or an edit or rename of an
+    SDRF whose suffix is not lowercase), a history rewritten to start from scratch (sha256_before
+    null) is rejected, and a record that continues the published one passes."""
+    env = _sdrf_skills_env()
+    if env is None:
+        pytest.skip("sdrf-skills is not importable (set SDRF_SKILLS_DIR to a checkout)")
+    for key in ("PYTHONPATH", "SDRF_PROVENANCE_NOW"):
+        if key in env:
+            monkeypatch.setenv(key, env[key])
+    tools = [sys.executable, "-m", "tools"]
+
+    def append(cwd, sdrf, *args):
+        subprocess.run([*tools, "provenance", "append", sdrf, *args], cwd=cwd, env=env, check=True,
+                       capture_output=True)
+
+    header = "source name\tcharacteristics[organism]\tassay name\n"
+    prior = tmp_path / "v0.sdrf.tsv"
+    prior.write_text(header + "S1\thomo sapiens\trun 1\n", encoding="utf-8")
+    # main: PXD1.sdrf.tsv with a one-entry record (a person's correction) and its evidence manifest.
+    base = tmp_path / "base"
+    (base / "datasets/PXD1").mkdir(parents=True)
+    (base / f"datasets/PXD1/{old}").write_text(header + "S1\tHomo sapiens\trun 1\n", encoding="utf-8")
+    append(base, f"datasets/PXD1/{old}", "--step", "manual-edit", "--actor-kind", "human", "--actor-name",
+           "alice", "--role", "maintainer", "--diff-from", str(prior), "--note", "organism case; see the PR")
+    published = base / f"datasets/PXD1/{old}"
+    sdrf_rows = [("M", f"datasets/PXD1/{new}")] if old == new else [
+        ("A", f"datasets/PXD1/{new}"), ("D", f"datasets/PXD1/{old}")]
+    name_status = ns(*sdrf_rows, ("M", "datasets/PXD1/PXD1.evidence.json"), ("M", "datasets/PXD1/PXD1.provenance.json"))
+    # The snapshot the workflow takes holds the published SDRF.
+    entries = pg.read_name_status(name_status)
+    assert f"datasets/PXD1/{old}" in pg.base_paths(pg.collect_stems(entries, base))
+
+    def head(name):
+        root = tmp_path / name
+        (root / "datasets/PXD1").mkdir(parents=True)
+        (root / f"datasets/PXD1/{new}").write_text(header + "S1\tHomo sapiens\trun 01\n", encoding="utf-8")
+        shutil.copy(base / "datasets/PXD1/PXD1.evidence.json", root / "datasets/PXD1/PXD1.evidence.json")
+        return root
+
+    # A valid continuation: main's sidecars, one more entry for the renamed file.
+    good = head("good")
+    shutil.copy(base / "datasets/PXD1/PXD1.provenance.json", good / "datasets/PXD1/PXD1.provenance.json")
+    append(good, f"datasets/PXD1/{new}", "--step", "manual-edit", "--actor-kind", "human", "--actor-name",
+           "bob", "--role", "maintainer", "--diff-from", str(published), "--note", "run name; see the PR")
+    report = pg.run_gate(pg.read_name_status(name_status), good, base, tools)
+    assert report.exit_code == 0, report.render()
+    (result,) = report.results
+    assert (result.base_sdrf, result.base_record) == (str(published), str(base / "datasets/PXD1/PXD1.provenance.json"))
+
+    # A replacement history: a fresh record from scratch, reviewed, with main's entries gone.
+    bad = head("bad")
+    evidence = json.loads((good / "datasets/PXD1/PXD1.evidence.json").read_text(encoding="utf-8"))
+    (bad / "datasets/PXD1/PXD1.evidence.json").write_text(json.dumps(evidence), encoding="utf-8")
+    append(bad, f"datasets/PXD1/{new}", "--step", "annotate", "--actor-kind", "agent", "--actor-name", "a",
+           "--model", "m", "--role", "producer")
+    append(bad, f"datasets/PXD1/{new}", "--step", "review", "--actor-kind", "agent", "--actor-name", "r",
+           "--model", "m2", "--role", "reviewer", "--verdict", "PASS", "--independent")
+    record = json.loads((bad / "datasets/PXD1/PXD1.provenance.json").read_text(encoding="utf-8"))
+    assert record["entries"][0]["sha256_before"] is None
+    report = pg.run_gate(pg.read_name_status(name_status), bad, base, tools)
+    assert report.exit_code == 1
+    assert any("does not start with the 1 entries of the base record" in p for p in report.results[0].problems)
+    # Without the published copies (what the gate passed before), the rewrite would have passed.
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    assert pg.run_gate(pg.read_name_status(name_status), bad, empty, tools).exit_code == 0
 
 
 # --- hints for a correction -----------------------------------------------------------------------

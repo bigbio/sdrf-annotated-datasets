@@ -10,21 +10,30 @@ not affected until a PR changes them.
 
 The checks themselves live in sdrf-skills (`sdrf-tools provenance check`), which this
 repository does not vendor; this script decides which files to check and collects the results.
-A stem is checked when the PR adds or modifies its SDRF, or adds, modifies or deletes one of its
-sidecars while the SDRF stays. For each such stem it runs::
+A stem is checked when the PR adds, modifies or changes the type of its SDRF, or adds, modifies,
+changes the type of or deletes one of its sidecars while the SDRF stays. An SDRF or sidecar must
+be a regular file at head: a symbolic link or anything else fails, whatever git status it has.
+For each such stem it runs::
 
     python -m tools provenance check <sdrf> --record <stem>.provenance.json
         --evidence <stem>.evidence.json --require-review [--base-sdrf B] [--base-record R] --json
 
 The base copies come from --base-dir, which holds base-branch versions at their repository
 paths (see `paths`): with them the check requires an update to append to the published record
-instead of rewriting it. A deleted SDRF must take its sidecars with it. sandbox/ is ignored.
+instead of rewriting it. The published SDRF is looked up under both lowercase suffixes and under
+every SDRF path of the stem the PR touches (suffixes match in any letter case), independently of
+the head path, so a rename between .sdrf.tsv and .sdrf keeps its published record; a stem with
+two SDRFs on the base is ambiguous and fails, and so does a stem whose base has a provenance
+record but no SDRF found (the record would otherwise be checked as new, and could be rewritten).
+A deleted SDRF must take its sidecars with it.
+sandbox/ is ignored.
 A passing SDRF whose PR adds a person's manual-edit that no review entry covers is noted (and
 gets a ::notice with --annotations): the PR's review is that edit's review.
 
 Usage:
   sdrf_provenance_gate.py count --name-status FILE
-      Print how many dataset SDRFs and sidecars the PR adds, modifies or deletes.
+      Print how many dataset SDRFs and sidecars the PR adds, modifies, deletes or changes the
+      type of (or otherwise reports).
   sdrf_provenance_gate.py paths --name-status FILE [--null]
       Print the SDRF and sidecar paths whose base versions the check needs, one per line
       (NUL-terminated with --null).
@@ -32,9 +41,10 @@ Usage:
                                 [--summary FILE] [--annotations] [--json FILE]
       Run the checks; exit 1 when any stem fails.
 
---name-status is `git diff --name-status --no-renames` output of the PR's three-dot diff, as
-sdrf-change-report.yml produces it. The workflow passes `-z` output, so that no path is lost to
-git's quoting; the line format is read too, with C-quoted paths unquoted. --command replaces the `python -m tools` prefix (tests).
+--name-status is `git diff --name-status --no-renames --diff-filter=AMDT` output of the PR's
+three-dot diff. A dataset path with any other status fails the gate instead of being dropped.
+The workflow passes `-z` output, so that no path is lost to git's quoting; the line format is
+read too, with C-quoted paths unquoted. --command replaces the `python -m tools` prefix (tests).
 --summary defaults to $GITHUB_STEP_SUMMARY. Standard library only, like the other gate scripts.
 """
 
@@ -44,6 +54,7 @@ import argparse
 import json
 import os
 import shlex
+import stat
 import subprocess
 import sys
 from dataclasses import dataclass, field
@@ -54,7 +65,9 @@ SDRF_SUFFIXES = (".sdrf.tsv", ".sdrf")
 EVIDENCE_SUFFIX = ".evidence.json"
 RECORD_SUFFIX = ".provenance.json"
 SIDECAR_SUFFIXES = (EVIDENCE_SUFFIX, RECORD_SUFFIX)
-STATUS = {"A", "M", "D"}
+#: Statuses the gate handles. T (type change, e.g. a regular file replaced by a symbolic link) is
+#: checked like M. --no-renames keeps R and C out; `_records` still splits them into A and D.
+STATUS = {"A", "M", "D", "T"}
 HOW_TO = ("produce the sidecars with sdrf-skills (`sdrf-tools provenance append`; "
           "see CONTRIBUTING.md, 'Evidence and provenance files')")
 CORRECTING = "CONTRIBUTING.md, 'Correcting a dataset'"
@@ -121,15 +134,42 @@ def _records(text: str) -> list[tuple[str, str]]:
     records = []
     for line in text.splitlines():
         parts = line.split("\t")
-        if len(parts) == 2:
+        if len(parts) == 3 and parts[0][:1] in ("R", "C"):
+            records.append(("A", _unquote(parts[2])))
+            if parts[0][0] == "R":
+                records.append(("D", _unquote(parts[1])))
+        elif len(parts) == 2:
             records.append((parts[0], _unquote(parts[1])))
     return records
 
 
 def read_name_status(text: str) -> list[tuple[str, str]]:
-    """(status, path) for dataset SDRFs and sidecars; sandbox/ and other paths are dropped."""
+    """(status, path) for dataset SDRFs and sidecars; sandbox/ and other paths are dropped. A status
+    outside STATUS is kept, so that `run_gate` fails it instead of letting the path through."""
     return [(status, path) for status, path in _records(text)
-            if status in STATUS and path.startswith("datasets/") and _split(path)]
+            if path.startswith("datasets/") and _split(path)]
+
+
+def _lexists(path: Path) -> bool:
+    """Whether anything is at `path`, a dangling symbolic link included (Path.exists follows links)."""
+    try:
+        os.lstat(path)
+    except OSError:
+        return False
+    return True
+
+
+def _not_regular(path: Path) -> str | None:
+    """What `path` is when it exists but is not a regular file (without following a symbolic link)."""
+    try:
+        mode = os.lstat(path).st_mode
+    except OSError:
+        return None
+    if stat.S_ISREG(mode):
+        return None
+    if stat.S_ISLNK(mode):
+        return "a symbolic link"
+    return "a directory" if stat.S_ISDIR(mode) else "not a regular file"
 
 
 @dataclass
@@ -137,7 +177,9 @@ class Stem:
     """One SDRF and its sidecars, by repository path without suffix."""
     base: str
     sdrf: str | None = None          # the SDRF path at head, or the deleted path
-    sdrf_status: str | None = None   # A, M or D when the PR changed the SDRF itself
+    sdrf_status: str | None = None   # A, M, D or T when the PR changed the SDRF itself
+    #: Every SDRF path of the stem the PR touches (deleted ones included), as spelled.
+    sdrf_paths: list[str] = field(default_factory=list)
     sidecars: dict[str, str] = field(default_factory=dict)  # path -> status
 
     @property
@@ -153,11 +195,15 @@ def collect_stems(entries: list[tuple[str, str]], root: Path) -> list[Stem]:
     """Group changed paths by stem; find the SDRF at head for stems where only a sidecar changed."""
     stems: dict[str, Stem] = {}
     for status, path in entries:
+        if status not in STATUS:
+            continue  # run_gate fails it
         split = _split(path)
         assert split is not None  # read_name_status keeps only paths that split
         base, suffix = split
         stem = stems.setdefault(base, Stem(base))
         if suffix in SDRF_SUFFIXES:
+            if path not in stem.sdrf_paths:
+                stem.sdrf_paths.append(path)
             # A .sdrf.tsv deleted and a .sdrf added (or the reverse) is a rename: keep the head one.
             if stem.sdrf is None or stem.sdrf_status == "D":
                 stem.sdrf, stem.sdrf_status = path, status
@@ -165,20 +211,48 @@ def collect_stems(entries: list[tuple[str, str]], root: Path) -> list[Stem]:
             stem.sidecars[path] = status
     for stem in stems.values():
         if stem.sdrf is None:
-            for suffix in SDRF_SUFFIXES:
-                if (root / (stem.base + suffix)).is_file():
-                    stem.sdrf = stem.base + suffix
-                    break
+            found = head_sdrfs(stem.base, root)
+            if found:
+                stem.sdrf = found[0]  # with more than one, check_stem fails the stem
+                stem.sdrf_paths.append(found[0])
     return sorted(stems.values(), key=lambda s: s.base)
 
 
+def head_sdrfs(base: str, root: Path) -> list[str]:
+    """Repository paths of the SDRFs with the stem `base` at head, suffix in any letter case (git
+    and the runner's file system tell X.SDRF.TSV and X.sdrf.tsv apart)."""
+    folder, _, name = base.rpartition("/")
+    try:
+        names = os.listdir(root / folder) if folder else os.listdir(root)
+    except OSError:
+        return []
+    found = []
+    for entry in names:
+        split = _split(entry)
+        if split and split[0] == name and split[1] in SDRF_SUFFIXES:
+            found.append(f"{folder}/{entry}" if folder else entry)
+    return sorted(found)
+
+
+def _sdrf_candidates(stem: Stem) -> list[str]:
+    """Where the stem's published SDRF can be: both lowercase suffixes and every SDRF path the PR
+    touches, as spelled (X.SDRF.TSV is not X.sdrf.tsv to git)."""
+    return list(dict.fromkeys([stem.base + s for s in SDRF_SUFFIXES] + stem.sdrf_paths))
+
+
 def base_paths(stems: list[Stem]) -> list[str]:
-    """Paths whose base-branch copies `check` reads: each SDRF and both sidecars of each stem."""
+    """Paths whose base-branch copies `check` reads: the SDRF candidates of each stem (a PR may
+    rename one suffix to the other, and the published one is found by what the base holds), and
+    both sidecars."""
     paths = []
     for stem in stems:
-        candidates = [stem.sdrf] if stem.sdrf else [stem.base + s for s in SDRF_SUFFIXES]
-        paths += candidates + [stem.record, stem.evidence]
+        paths += _sdrf_candidates(stem) + [stem.record, stem.evidence]
     return paths
+
+
+def published_sdrfs(stem: Stem, base_dir: Path) -> list[str]:
+    """Repository paths of the stem's SDRFs in the base snapshot, among its candidates."""
+    return [p for p in _sdrf_candidates(stem) if (base_dir / p).is_file()]
 
 
 # --- check ----------------------------------------------------------------------------------------
@@ -188,8 +262,10 @@ class StemResult:
     sdrf: str
     record: str
     evidence: str
-    action: str                      # check | deleted | orphan
+    action: str                      # check | deleted | orphan | unsupported
     base_sdrf: str | None = None
+    #: Repository path of the published SDRF (it differs from `sdrf` after a rename).
+    published_sdrf: str | None = None
     base_record: str | None = None
     entries: int = 0
     reviewed_entry: int | None = None
@@ -209,6 +285,7 @@ class StemResult:
             "action": self.action,
             "base_sdrf": self.base_sdrf,
             "base_record": self.base_record,
+            "published_sdrf": self.published_sdrf,
             "entries": self.entries,
             "reviewed_entry": self.reviewed_entry,
             "human_edits": self.human_edits,
@@ -284,7 +361,7 @@ def _human_note(r: StemResult) -> str:
 
 def _local_check(r: StemResult) -> str:
     """The commands that reproduce CI's check of `r` in a checkout with an `upstream` remote."""
-    lines = [f"git show upstream/main:{shlex.quote(r.sdrf)} > /tmp/published.sdrf.tsv"]
+    lines = [f"git show upstream/main:{shlex.quote(r.published_sdrf or r.sdrf)} > /tmp/published.sdrf.tsv"]
     flags = "--base-sdrf /tmp/published.sdrf.tsv"
     if r.base_record:
         lines.append(f"git show upstream/main:{shlex.quote(r.record)} > /tmp/published.provenance.json")
@@ -317,15 +394,18 @@ def _escape(text: str) -> str:
     return text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
 
 
-def _run_check(sdrf: str, stem: Stem, root: Path, base_dir: Path, command: list[str],
-               result: StemResult) -> None:
-    base_sdrf = base_dir / sdrf
+def _run_check(sdrf: str, published: str | None, stem: Stem, root: Path, base_dir: Path,
+               command: list[str], result: StemResult) -> None:
+    """Run the check of `sdrf`; `published` is the base SDRF's repository path, which after a
+    rename between .sdrf.tsv and .sdrf is not `sdrf`."""
     base_record = base_dir / stem.record
     args = [*command, "provenance", "check", sdrf, "--record", stem.record,
             "--evidence", stem.evidence, "--require-review"]
-    if base_sdrf.is_file():
-        result.base_sdrf = str(base_sdrf)
+    if published is not None:
+        base_sdrf = base_dir / published
+        result.base_sdrf, result.published_sdrf = str(base_sdrf), published
         args += ["--base-sdrf", str(base_sdrf)]
+        # The checker accepts a base record only with its base SDRF.
         if base_record.is_file():
             result.base_record = str(base_record)
             args += ["--base-record", str(base_record)]
@@ -353,7 +433,7 @@ def _run_check(sdrf: str, stem: Stem, root: Path, base_dir: Path, command: list[
     result.problems.extend(report.get("problems") or [])
     edits = report.get("human_edits_after_review") or []
     if edits:
-        result.human_edits = _human_edits(root / stem.record, base_record if base_record.is_file() else None, edits)
+        result.human_edits = _human_edits(root / stem.record, base_record if result.base_record else None, edits)
     if proc.returncode != 0 and not result.problems:
         result.problems.append(f"provenance check exited with code {proc.returncode}")
 
@@ -383,9 +463,10 @@ def _human_edits(record: Path, base_record: Path | None, edits: list[Any]) -> li
     return found
 
 
-def _missing_problems(missing: list[str], stem: Stem, sdrf: str, base_dir: Path) -> list[str]:
+def _missing_problems(missing: list[str], stem: Stem, sdrf: str, published: str | None,
+                      base_dir: Path) -> list[str]:
     """Why sidecars are missing and what to do, from what the base branch holds."""
-    if (base_dir / sdrf).is_file() and not any((base_dir / p).is_file() for p in (stem.record, stem.evidence)):
+    if published is not None and not any((base_dir / p).is_file() for p in (stem.record, stem.evidence)):
         listed = " ".join(shlex.quote(p) for p in missing)
         return [(f"missing {' and '.join(missing)}: if you already ran `sdrf-tools provenance append`, it wrote "
                  f"them: commit them with the SDRF (`git add {listed}`) and push. Otherwise, this corrects a "
@@ -393,10 +474,21 @@ def _missing_problems(missing: list[str], stem: Stem, sdrf: str, base_dir: Path)
                  f"{shlex.quote(sdrf)} --step manual-edit --actor-kind human --actor-name <your-github-handle> "
                  "--role maintainer --diff-from /tmp/published.sdrf.tsv --note \"<what changed and why>; see the PR "
                  "description\"` writes both "
-                 f"(/tmp/published.sdrf.tsv: `git show upstream/main:{shlex.quote(sdrf)}` before your edit)")]
+                 f"(/tmp/published.sdrf.tsv: `git show upstream/main:{shlex.quote(published)}` before your edit)")]
     return [(f"missing {p}: main has it; restore it with `git checkout upstream/main -- {shlex.quote(p)}` "
              "(a sidecar keeps its name)") if (base_dir / p).is_file() else f"missing {p}: {HOW_TO}"
             for p in missing]
+
+
+def _not_regular_problems(paths: list[str], root: Path) -> list[str]:
+    """A problem for each path that exists at head but is not a regular file."""
+    problems = []
+    for path in dict.fromkeys(paths):
+        kind = _not_regular(root / path)
+        if kind:
+            problems.append(f"{path} is {kind}: a dataset SDRF and its sidecars must be regular files "
+                            "committed in place; replace it with the file's content")
+    return problems
 
 
 def _orphan_problem(path: str, stem: Stem, root: Path) -> str:
@@ -414,13 +506,13 @@ def _orphan_problem(path: str, stem: Stem, root: Path) -> str:
 
 def check_stem(stem: Stem, root: Path, base_dir: Path, command: list[str]) -> StemResult:
     sdrf = stem.sdrf or stem.base + SDRF_SUFFIXES[0]
-    if stem.sdrf_status == "D" and not (root / sdrf).exists():
+    if stem.sdrf_status == "D" and not _lexists(root / sdrf):
         result = StemResult(sdrf, stem.record, stem.evidence, "deleted")
         for leftover in (stem.record, stem.evidence):
-            if (root / leftover).exists():
+            if _lexists(root / leftover):
                 result.problems.append(f"the SDRF is deleted but {leftover} is not: delete or move it with the SDRF")
         return result
-    if stem.sdrf is None or not (root / stem.sdrf).is_file():
+    if stem.sdrf is None or not _lexists(root / stem.sdrf):
         changed = sorted(p for p, s in stem.sidecars.items() if s != "D")
         # Name the row after the sidecar: an SDRF path built from its stem may never have existed.
         result = StemResult(changed[0] if changed else sdrf, stem.record, stem.evidence, "orphan")
@@ -429,21 +521,51 @@ def check_stem(stem: Stem, root: Path, base_dir: Path, command: list[str]) -> St
     result = StemResult(stem.sdrf, stem.record, stem.evidence, "check")
     # X.sdrf and X.sdrf.tsv would share one record, which can describe only one of them; checking
     # just one would let the other through unchecked.
-    head_sdrfs = sorted({stem.sdrf} | {stem.base + s for s in SDRF_SUFFIXES if (root / (stem.base + s)).is_file()})
-    if len(head_sdrfs) > 1:
-        result.problems.append(f"{' and '.join(head_sdrfs)} share the stem {stem.base}: one evidence manifest "
+    at_head = sorted({stem.sdrf, *head_sdrfs(stem.base, root)})
+    if len(at_head) > 1:
+        result.problems.append(f"{' and '.join(at_head)} share the stem {stem.base}: one evidence manifest "
                                "and provenance record cannot describe both; rename or remove one")
         return result
-    missing = [p for p in (stem.evidence, stem.record) if not (root / p).is_file()]
-    if missing:
-        result.problems += _missing_problems(missing, stem, stem.sdrf, base_dir)
+    # Path.is_file() follows a symbolic link, which could point anywhere in the checkout (or
+    # outside it); the check must see the committed content, so only regular files pass.
+    changed = [p for p, s in sorted(stem.sidecars.items()) if s != "D"]
+    result.problems += _not_regular_problems([stem.sdrf, stem.evidence, stem.record, *changed], root)
+    if result.problems:
         return result
-    _run_check(stem.sdrf, stem, root, base_dir, command, result)
+    # The published SDRF, under either suffix, whatever the head path is: a rename between
+    # .sdrf.tsv and .sdrf still continues the published record.
+    published = published_sdrfs(stem, base_dir)
+    if len(published) > 1:
+        result.problems.append(f"ambiguous base: main has both {' and '.join(published)} with the stem "
+                               f"{stem.base}, so the published SDRF that {stem.record} continues cannot be "
+                               "told; a maintainer has to remove one of them on main first")
+        return result
+    published_sdrf = published[0] if published else None
+    if published_sdrf is None and (base_dir / stem.record).is_file():
+        # Checked as new, the record could be replaced by any history; fail instead.
+        result.problems.append(f"main has {stem.record} but no SDRF under the names this PR uses "
+                               f"({', '.join(_sdrf_candidates(stem))}), so the published record it continues "
+                               "cannot be checked; keep the published SDRF's name (or rename it in this PR), "
+                               "or ask a maintainer")
+        return result
+    missing = [p for p in (stem.evidence, stem.record) if not _lexists(root / p)]
+    if missing:
+        result.problems += _missing_problems(missing, stem, stem.sdrf, published_sdrf, base_dir)
+        return result
+    _run_check(stem.sdrf, published_sdrf, stem, root, base_dir, command, result)
     return result
 
 
 def run_gate(entries: list[tuple[str, str]], root: Path, base_dir: Path, command: list[str]) -> GateReport:
     report = GateReport()
+    for status, path in entries:
+        if status not in STATUS:
+            split = _split(path)
+            assert split is not None  # read_name_status keeps only paths that split
+            stem = Stem(split[0])
+            problem = (f"git reports status {status!r} for {path}, which the provenance gate does not handle "
+                       f"(it takes {', '.join(sorted(STATUS))} from `git diff --no-renames`); ask a maintainer")
+            report.results.append(StemResult(path, stem.record, stem.evidence, "unsupported", problems=[problem]))
     for stem in collect_stems(entries, root):
         result = check_stem(stem, root, base_dir, command)
         if result.action == "orphan" and result.ok:

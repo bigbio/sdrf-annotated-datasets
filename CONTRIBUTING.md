@@ -93,53 +93,69 @@ pip install "git+https://github.com/bigbio/sdrf-skills.git@main"
 
 A person can correct a dataset later, for example after feedback from the
 original authors. Edit the SDRF and record the change with one command, using
-your GitHub handle as the name:
+your GitHub handle as the name. In your fork, do the one-time setup first (skip
+what you already have):
 
 ```bash
+# one time: the sdrf-tools command and the upstream remote
+pip install "git+https://github.com/bigbio/sdrf-skills.git@main"
+git remote add upstream https://github.com/bigbio/sdrf-annotated-datasets.git
+
+# each correction
+git fetch upstream
 F=datasets/PXD000001/PXD000001.sdrf.tsv
-git show upstream/main:"$F" > /tmp/published.sdrf.tsv    # before you edit
-
+git show upstream/main:"$F" > /tmp/published.sdrf.tsv
 # ... edit the SDRF ...
-
-# The first record of a published SDRF also needs --base-sdrf /tmp/published.sdrf.tsv.
-# A record that already exists is appended to in place.
 sdrf-tools provenance append "$F" --step manual-edit \
   --actor-kind human --actor-name <your-github-handle> --role maintainer \
   --diff-from /tmp/published.sdrf.tsv --note "<what changed and why>; see the PR description"
-
-# Check it as CI does (add --base-record with the published record when there is one).
-sdrf-tools provenance check "$F" --evidence "${F%.sdrf.tsv}.evidence.json" \
-  --require-review --base-sdrf /tmp/published.sdrf.tsv
+git add "$F" "${F%.sdrf.tsv}.evidence.json" "${F%.sdrf.tsv}.provenance.json"
 ```
 
-- In the PR description, explain where the information comes from (an email from
-  the authors, a corrected table, ...). No new source in an existing evidence
-  manifest is required.
-- `append` also sets the evidence manifest's `artifact_sha256` to the new digest.
+Then commit those three files and open the pull request, and explain in its
+description where the information comes from (an email from the authors, a
+corrected table, ...).
+
+- `append` sets the evidence manifest's `artifact_sha256` to the new digest. A
+  dataset without sidecars gets both files from the same command: the record
+  starts from the published SDRF, and a minimal evidence manifest names the PR
+  description as its source and quotes your `--note`.
 - No review entry is needed: a maintainer's approval of the pull request reviews
-  your correction. The check reports that the final content has a person's edit
-  that no review entry covers, and `sdrf-tools provenance summary` does not count
-  it as independently reviewed.
+  your correction. CI notes that the final content has a person's edit that no
+  review entry covers, and `sdrf-tools provenance summary` does not count it as
+  independently reviewed.
 - `--actor-kind human` means you edited the file yourself. An edit made by an agent,
   even at your request, is recorded with `--actor-kind agent` and needs a review.
+- Edited the SDRF again after `append`? Restore the sidecars
+  (`git checkout upstream/main -- <the two .json files>`, or delete them if
+  `main` has none) and run the same `append` again: one entry for all your edits.
+- Optional, the check CI runs (the record file is empty when `main` has no
+  record for the SDRF; the check then runs without it):
 
-A dataset without sidecars needs both files once. Before the `append` above,
-write a minimal evidence manifest with one source and one claim; `append` then
-moves its digest:
+  ```bash
+  git show upstream/main:"${F%.sdrf.tsv}.provenance.json" > /tmp/published.provenance.json 2>/dev/null
+  sdrf-tools provenance check "$F" --evidence "${F%.sdrf.tsv}.evidence.json" --require-review \
+    --base-sdrf /tmp/published.sdrf.tsv --base-record /tmp/published.provenance.json
+  ```
+
+#### Another PR changed the same dataset
+
+If another pull request on the same dataset was merged first, both sidecars
+conflict. Never merge the JSON by hand: take `main`'s sidecars and append again.
 
 ```bash
-cat > "${F%.sdrf.tsv}.evidence.json" <<EOF
-{
-  "schema_version": 1,
-  "artifact": "$(basename "$F")",
-  "artifact_sha256": "$(sdrf-tools digest /tmp/published.sdrf.tsv)",
-  "dataset": "PXD000001",
-  "sources": [{"id": "pr", "kind": "correspondence", "location": "pull request description"}],
-  "claims": [{"location": "<column> rows <n-m>", "value": "<new value>",
-              "source_ids": ["pr"], "evidence": "<what the source says>"}]
-}
-EOF
+git fetch upstream && git merge upstream/main
+git checkout upstream/main -- "${F%.sdrf.tsv}.provenance.json" "${F%.sdrf.tsv}.evidence.json"
+# re-apply your edit to the SDRF (resolve its conflict), then:
+git show upstream/main:"$F" > /tmp/published.sdrf.tsv
+sdrf-tools provenance append "$F" --step manual-edit ... --diff-from /tmp/published.sdrf.tsv --note "..."
+git add "$F" "${F%.sdrf.tsv}.evidence.json" "${F%.sdrf.tsv}.provenance.json"
 ```
+
+Then commit, and run the check above with the new published files. Rebasing
+instead of merging works the same way: at every stop that touches the dataset,
+take `main`'s sidecars with the same `git checkout upstream/main -- ...` line
+and append again.
 
 ### Other changes need a review
 
@@ -157,7 +173,7 @@ A review that reports findings (`--review-report` or `--findings`) leaves them
 open until a later step addresses them (`--addresses ENTRY:FINDING=fixed`).
 
 Before you open the pull request, run the check CI runs (pass the published files
-as the base when you update an SDRF). Name both sidecars explicitly, as CI does:
+as the base when you update an SDRF; see "Correcting a dataset" for the commands). Name both sidecars explicitly, as CI does:
 without `--evidence`, the check skips a missing evidence manifest instead of failing.
 
 ```bash

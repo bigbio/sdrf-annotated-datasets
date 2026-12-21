@@ -34,9 +34,15 @@ mode = os.environ.get("FAKE_MODE", "ok")
 if mode == "crash":
     print("error: cannot read provenance record: bad JSON", file=sys.stderr)
     sys.exit(2)
-problems = [] if mode == "ok" else ["the last entry's sha256_after is not the SDRF's current digest"]
+problems = [] if mode in ("ok", "human") else ["the last entry's sha256_after is not the SDRF's current digest"]
+if mode == "stale":
+    problems = ["the record does not start with the 5 entries of the base record (first difference at entries[4]); "
+                "a record is only appended to. If the published record changed since this PR branched: keep "
+                "main's sidecars and append again"]
+human = mode == "human"
 print(json.dumps({"sdrf": sdrf, "record": args[4], "sha256": "0" * 64, "entries": 3,
-                  "reviewed_entry": 1, "ok": not problems, "problems": problems}))
+                  "reviewed_entry": None if human else 1, "human_edits_after_review": [1, 2] if human else [],
+                  "published_content_only_human_edits": human, "ok": not problems, "problems": problems}))
 sys.exit(1 if problems else 0)
 '''
 
@@ -422,3 +428,88 @@ def test_rename_from_sdrf_tsv_to_sdrf_checks_the_new_file(repo):
     report = repo.gate(ns(("A", "datasets/P2/P2.sdrf"), ("D", "datasets/P2/P2.sdrf.tsv")))
     assert report.exit_code == 0
     assert [c["args"][2] for c in repo.calls()] == ["datasets/P2/P2.sdrf"]
+
+
+# --- hints for a correction -----------------------------------------------------------------------
+
+def test_correction_of_a_published_sdrf_without_sidecars_points_to_correcting_a_dataset(repo):
+    repo.dataset("PXD1", sidecars=False)
+    repo.dataset("PXD1", sidecars=False, where=repo.base)
+    report = repo.gate(ns(("M", "datasets/PXD1/PXD1.sdrf.tsv")))
+    problems = report.results[0].problems
+    assert len(problems) == 1 and "'Correcting a dataset'" in problems[0]
+    assert problems[0].startswith("missing datasets/PXD1/PXD1.evidence.json and datasets/PXD1/PXD1.provenance.json")
+    assert "sdrf-tools provenance append datasets/PXD1/PXD1.sdrf.tsv --step manual-edit" in problems[0]
+    assert ("if you already ran `sdrf-tools provenance append`, it wrote them: commit them with the SDRF "
+            "(`git add datasets/PXD1/PXD1.evidence.json datasets/PXD1/PXD1.provenance.json`) and push") in problems[0]
+    assert "--diff-from /tmp/published.sdrf.tsv" in problems[0]
+    assert repo.calls() == []
+
+
+def test_sidecar_on_main_missing_at_head_says_restore_it(repo):
+    repo.dataset("PXD1", sidecars=False)
+    repo.write("datasets/PXD1/PXD1.evidence.json", "{}\n")
+    repo.dataset("PXD1", where=repo.base)
+    report = repo.gate(ns(("M", "datasets/PXD1/PXD1.sdrf.tsv"), ("D", "datasets/PXD1/PXD1.provenance.json")))
+    (problem,) = report.results[0].problems
+    assert problem.startswith("missing datasets/PXD1/PXD1.provenance.json: main has it; restore it with "
+                              "`git checkout upstream/main -- datasets/PXD1/PXD1.provenance.json`")
+    assert "sdrf-tools provenance append" not in problem
+
+
+def test_renamed_record_names_the_right_file_and_invents_no_sdrf(repo):
+    repo.dataset("PXD1", sidecars=False)
+    repo.write("datasets/PXD1/PXD1.evidence.json", "{}\n")
+    repo.write("datasets/PXD1/PXD1.sdrf.provenance.json", "{}\n")
+    repo.dataset("PXD1", where=repo.base)
+    report = repo.gate(ns(("D", "datasets/PXD1/PXD1.provenance.json"),
+                          ("A", "datasets/PXD1/PXD1.sdrf.provenance.json")))
+    text = report.render()
+    assert "sdrf.sdrf.tsv" not in text
+    orphan = next(r for r in report.results if r.action == "orphan")
+    assert orphan.sdrf == "datasets/PXD1/PXD1.sdrf.provenance.json"
+    assert "name it PXD1.provenance.json" in orphan.problems[0]
+    kept = next(r for r in report.results if r.action == "check")
+    assert "restore it with `git checkout upstream/main --" in kept.problems[0]
+
+
+def test_failure_footer_names_correcting_a_dataset_and_the_local_check(repo, monkeypatch):
+    repo.dataset("PXD1")
+    repo.dataset("PXD1", where=repo.base)
+    monkeypatch.setenv("FAKE_MODE", "fail")
+    md = repo.gate(ns(("M", "datasets/PXD1/PXD1.sdrf.tsv"))).markdown()
+    assert "'Correcting a dataset'" in md
+    assert "git show upstream/main:datasets/PXD1/PXD1.sdrf.tsv > /tmp/published.sdrf.tsv" in md
+    assert "git show upstream/main:datasets/PXD1/PXD1.provenance.json > /tmp/published.provenance.json" in md
+    assert ("sdrf-tools provenance check datasets/PXD1/PXD1.sdrf.tsv --evidence datasets/PXD1/PXD1.evidence.json "
+            "--require-review --base-sdrf /tmp/published.sdrf.tsv --base-record /tmp/published.provenance.json") in md
+
+
+def test_a_persons_correction_is_flagged_for_the_approving_maintainer(repo, monkeypatch):
+    repo.dataset("PXD1")
+    repo.dataset("PXD1", where=repo.base)
+    actor = {"kind": "human", "role": "maintainer"}
+    entries = [{"actor": {**actor, "name": "old"}}, {"actor": {**actor, "name": "alice"}},
+               {"actor": {**actor, "name": "bob"}}]
+    repo.write("datasets/PXD1/PXD1.provenance.json", json.dumps({"entries": entries}))
+    repo.write("datasets/PXD1/PXD1.provenance.json", json.dumps({"entries": entries[:2]}), where=repo.base)
+    monkeypatch.setenv("FAKE_MODE", "human")
+    report = repo.gate(ns(("M", "datasets/PXD1/PXD1.sdrf.tsv")))
+    (result,) = report.results
+    assert result.ok and result.human_edits == ["2 by bob"]
+    note = "includes a person's correction (entries 2 by bob): this PR's review is its review"
+    assert note in report.render() and note in report.markdown()
+    assert report.annotations() == f"::notice file=datasets/PXD1/PXD1.sdrf.tsv::{note}"
+    assert report.exit_code == 0
+
+
+def test_a_stale_record_points_to_another_pr_changed_the_same_dataset(repo, monkeypatch):
+    repo.dataset("PXD1")
+    repo.dataset("PXD1", where=repo.base)
+    monkeypatch.setenv("FAKE_MODE", "stale")
+    report = repo.gate(ns(("M", "datasets/PXD1/PXD1.sdrf.tsv")))
+    assert "append again (CONTRIBUTING.md, 'Another PR changed the same dataset')" in report.render()
+    assert "see CONTRIBUTING.md, 'Another PR changed the same dataset'." in report.markdown()
+    monkeypatch.setenv("FAKE_MODE", "fail")
+    report = repo.gate(ns(("M", "datasets/PXD1/PXD1.sdrf.tsv")))
+    assert "Another PR changed the same dataset" not in report.render() + report.markdown()

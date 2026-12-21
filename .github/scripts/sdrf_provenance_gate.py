@@ -19,6 +19,8 @@ sidecars while the SDRF stays. For each such stem it runs::
 The base copies come from --base-dir, which holds base-branch versions at their repository
 paths (see `paths`): with them the check requires an update to append to the published record
 instead of rewriting it. A deleted SDRF must take its sidecars with it. sandbox/ is ignored.
+A passing SDRF whose PR adds a person's manual-edit that no review entry covers is noted (and
+gets a ::notice with --annotations): the PR's review is that edit's review.
 
 Usage:
   sdrf_provenance_gate.py count --name-status FILE
@@ -55,6 +57,10 @@ SIDECAR_SUFFIXES = (EVIDENCE_SUFFIX, RECORD_SUFFIX)
 STATUS = {"A", "M", "D"}
 HOW_TO = ("produce the sidecars with sdrf-skills (`sdrf-tools provenance append`; "
           "see CONTRIBUTING.md, 'Evidence and provenance files')")
+CORRECTING = "CONTRIBUTING.md, 'Correcting a dataset'"
+PARALLEL = "CONTRIBUTING.md, 'Another PR changed the same dataset'"
+#: Part of the check's problem when a PR's record does not continue main's current record.
+STALE_RECORD = "the published record changed since this PR branched"
 
 
 # --- stem selection -------------------------------------------------------------------------------
@@ -187,6 +193,8 @@ class StemResult:
     base_record: str | None = None
     entries: int = 0
     reviewed_entry: int | None = None
+    #: A person's manual-edit entries this PR adds that no review entry covers, as "N by name".
+    human_edits: list[str] = field(default_factory=list)
     problems: list[str] = field(default_factory=list)
 
     @property
@@ -203,6 +211,7 @@ class StemResult:
             "base_record": self.base_record,
             "entries": self.entries,
             "reviewed_entry": self.reviewed_entry,
+            "human_edits": self.human_edits,
             "ok": self.ok,
             "problems": self.problems,
         }
@@ -233,7 +242,7 @@ class GateReport:
                 lines.append(f"OK    {r.sdrf}: {_ok_detail(r)}")
             else:
                 lines.append(f"FAIL  {r.sdrf}: {len(r.problems)} problem(s)")
-                lines += [f"        - {p}" for p in r.problems]
+                lines += [f"        - {p}" + (f" ({PARALLEL})" if STALE_RECORD in p else "") for p in r.problems]
         lines.append(f"Provenance gate: {len(self.results) - len(self.failed)} of {len(self.results)} "
                      f"SDRF(s) passed.")
         return "\n".join(lines)
@@ -250,13 +259,39 @@ class GateReport:
             else:
                 out.append(f"| `{r.sdrf}` | **fail** | {'<br>'.join(_cell(p) for p in r.problems)} |")
         if self.failed:
-            out += ["", (f"To fix: {HOW_TO}. A maintainer can label the PR `provenance-exempt` "
+            out += ["", (f"To fix: for a new SDRF, {HOW_TO}; for a correction of a published SDRF, see "
+                         f"{CORRECTING}. A maintainer can label the PR `provenance-exempt` "
                          "for bulk updates such as spec remaps.")]
+            if any(STALE_RECORD in p for r in self.failed for p in r.problems):
+                out += ["", f"A record that no longer continues main's: see {PARALLEL}."]
+            for r in self.failed:
+                if r.base_sdrf:
+                    out += ["", f"Check `{r.sdrf}` locally as CI does:", "", "```bash", _local_check(r), "```"]
         return "\n".join(out) + "\n"
 
     def annotations(self) -> str:
-        """GitHub workflow commands, so each problem shows on the file in the PR."""
-        return "\n".join(f"::error file={r.sdrf}::{_escape(p)}" for r in self.failed for p in r.problems)
+        """GitHub workflow commands, so each problem shows on the file in the PR, and a notice for a
+        person's correction that only this PR's review covers."""
+        lines = [f"::error file={r.sdrf}::{_escape(p)}" for r in self.failed for p in r.problems]
+        lines += [f"::notice file={r.sdrf}::{_escape(_human_note(r))}" for r in self.results if r.ok and r.human_edits]
+        return "\n".join(lines)
+
+
+def _human_note(r: StemResult) -> str:
+    return (f"includes a person's correction (entries {', '.join(r.human_edits)}): "
+            "this PR's review is its review")
+
+
+def _local_check(r: StemResult) -> str:
+    """The commands that reproduce CI's check of `r` in a checkout with an `upstream` remote."""
+    lines = [f"git show upstream/main:{shlex.quote(r.sdrf)} > /tmp/published.sdrf.tsv"]
+    flags = "--base-sdrf /tmp/published.sdrf.tsv"
+    if r.base_record:
+        lines.append(f"git show upstream/main:{shlex.quote(r.record)} > /tmp/published.provenance.json")
+        flags += " --base-record /tmp/published.provenance.json"
+    lines.append(f"sdrf-tools provenance check {shlex.quote(r.sdrf)} --evidence {shlex.quote(r.evidence)} "
+                 f"--require-review {flags}")
+    return "\n".join(lines)
 
 
 def _ok_detail(r: StemResult) -> str:
@@ -269,6 +304,8 @@ def _ok_detail(r: StemResult) -> str:
         detail += ", appends to the published record"
     elif r.base_sdrf:
         detail += ", first record of a published SDRF"
+    if r.human_edits:
+        detail += "; " + _human_note(r)
     return detail
 
 
@@ -314,8 +351,65 @@ def _run_check(sdrf: str, stem: Stem, root: Path, base_dir: Path, command: list[
     result.entries = report.get("entries") or 0
     result.reviewed_entry = report.get("reviewed_entry")
     result.problems.extend(report.get("problems") or [])
+    edits = report.get("human_edits_after_review") or []
+    if edits:
+        result.human_edits = _human_edits(root / stem.record, base_record if base_record.is_file() else None, edits)
     if proc.returncode != 0 and not result.problems:
         result.problems.append(f"provenance check exited with code {proc.returncode}")
+
+
+def _entries(path: Path) -> list[Any]:
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return []
+    entries = doc.get("entries") if isinstance(doc, dict) else None
+    return entries if isinstance(entries, list) else []
+
+
+def _human_edits(record: Path, base_record: Path | None, edits: list[Any]) -> list[str]:
+    """"N by name" for the person's edits the check reported that the published record does not
+    already hold (just "N" when the name cannot be read)."""
+    entries = _entries(record)
+    published = len(_entries(base_record)) if base_record else 0
+    found = []
+    for index in edits:
+        if not isinstance(index, int) or index < published:
+            continue
+        item = entries[index] if 0 <= index < len(entries) else None
+        actor = item.get("actor") if isinstance(item, dict) else None
+        name = actor.get("name") if isinstance(actor, dict) else None
+        found.append(f"{index} by {name}" if isinstance(name, str) else str(index))
+    return found
+
+
+def _missing_problems(missing: list[str], stem: Stem, sdrf: str, base_dir: Path) -> list[str]:
+    """Why sidecars are missing and what to do, from what the base branch holds."""
+    if (base_dir / sdrf).is_file() and not any((base_dir / p).is_file() for p in (stem.record, stem.evidence)):
+        listed = " ".join(shlex.quote(p) for p in missing)
+        return [(f"missing {' and '.join(missing)}: if you already ran `sdrf-tools provenance append`, it wrote "
+                 f"them: commit them with the SDRF (`git add {listed}`) and push. Otherwise, this corrects a "
+                 f"published SDRF that has no sidecars yet; see {CORRECTING}: `sdrf-tools provenance append "
+                 f"{shlex.quote(sdrf)} --step manual-edit --actor-kind human --actor-name <your-github-handle> "
+                 "--role maintainer --diff-from /tmp/published.sdrf.tsv --note \"<what changed and why>; see the PR "
+                 "description\"` writes both "
+                 f"(/tmp/published.sdrf.tsv: `git show upstream/main:{shlex.quote(sdrf)}` before your edit)")]
+    return [(f"missing {p}: main has it; restore it with `git checkout upstream/main -- {shlex.quote(p)}` "
+             "(a sidecar keeps its name)") if (base_dir / p).is_file() else f"missing {p}: {HOW_TO}"
+            for p in missing]
+
+
+def _orphan_problem(path: str, stem: Stem, root: Path) -> str:
+    """A sidecar with no SDRF of its stem; when its name holds an SDRF's full name, the right name."""
+    suffix = path[len(stem.base):]
+    for sdrf_suffix in SDRF_SUFFIXES:
+        if stem.base.lower().endswith(sdrf_suffix):
+            real = stem.base[: -len(sdrf_suffix)]
+            if any((root / (real + s)).is_file() for s in SDRF_SUFFIXES):
+                return (f"{path} has no SDRF next to it: name it {Path(real).name}{suffix}, after the stem of "
+                        "its SDRF (without .sdrf or .sdrf.tsv)")
+    return (f"{path} has no SDRF next to it: a sidecar shares its SDRF's stem (<stem>.sdrf.tsv: "
+            f"<stem>{RECORD_SUFFIX} and <stem>{EVIDENCE_SUFFIX})")
 
 
 def check_stem(stem: Stem, root: Path, base_dir: Path, command: list[str]) -> StemResult:
@@ -327,10 +421,10 @@ def check_stem(stem: Stem, root: Path, base_dir: Path, command: list[str]) -> St
                 result.problems.append(f"the SDRF is deleted but {leftover} is not: delete or move it with the SDRF")
         return result
     if stem.sdrf is None or not (root / stem.sdrf).is_file():
-        result = StemResult(sdrf, stem.record, stem.evidence, "orphan")
-        changed = ", ".join(sorted(p for p, s in stem.sidecars.items() if s != "D"))
-        if changed:
-            result.problems.append(f"{changed} has no SDRF next to it: a sidecar must share its SDRF's stem")
+        changed = sorted(p for p, s in stem.sidecars.items() if s != "D")
+        # Name the row after the sidecar: an SDRF path built from its stem may never have existed.
+        result = StemResult(changed[0] if changed else sdrf, stem.record, stem.evidence, "orphan")
+        result.problems += [_orphan_problem(path, stem, root) for path in changed]
         return result
     result = StemResult(stem.sdrf, stem.record, stem.evidence, "check")
     # X.sdrf and X.sdrf.tsv would share one record, which can describe only one of them; checking
@@ -342,7 +436,7 @@ def check_stem(stem: Stem, root: Path, base_dir: Path, command: list[str]) -> St
         return result
     missing = [p for p in (stem.evidence, stem.record) if not (root / p).is_file()]
     if missing:
-        result.problems += [f"missing {p}: {HOW_TO}" for p in missing]
+        result.problems += _missing_problems(missing, stem, stem.sdrf, base_dir)
         return result
     _run_check(stem.sdrf, stem, root, base_dir, command, result)
     return result
@@ -396,8 +490,9 @@ def main(argv: list[str]) -> int:
     command = shlex.split(args.command) if args.command else [sys.executable, "-m", "tools"]
     report = run_gate(entries, root, Path(args.base_dir).resolve(), command)
     print(report.render())
-    if args.annotations and report.failed:
-        print(report.annotations())
+    annotations = report.annotations() if args.annotations else ""
+    if annotations:
+        print(annotations)
     if args.summary:
         with open(args.summary, "a", encoding="utf-8") as handle:
             handle.write(report.markdown())

@@ -107,7 +107,9 @@ Additional `.sdrf.tsv` files may appear in the same folder when a project requir
 
 An SDRF added or changed since provenance became required has two files next to it with the same
 stem: `<stem>.evidence.json` (evidence manifest) and `<stem>.provenance.json` (provenance record).
-See [CONTRIBUTING.md](CONTRIBUTING.md#evidence-and-provenance-files).
+See [CONTRIBUTING.md](CONTRIBUTING.md#evidence-and-provenance-files). A person's correction of a published SDRF needs one
+`sdrf-tools provenance append` command, which also writes missing sidecars
+([Correcting a dataset](CONTRIBUTING.md#correcting-a-dataset)).
 
 ## Sandbox
 

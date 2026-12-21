@@ -134,7 +134,8 @@ def _records(text: str) -> list[tuple[str, str]]:
     records = []
     # LF only: str.splitlines() also splits at U+2028, U+0085 and others, which git leaves in a path.
     for line in text.split("\n"):
-        parts = line.split("\t")
+        # A hand-written CRLF file: git's line format quotes a CR inside a path, so a bare one ends the line.
+        parts = line.removesuffix("\r").split("\t")
         if len(parts) == 3 and parts[0][:1] in ("R", "C"):
             records.append(("A", _unquote(parts[2])))
             if parts[0][0] == "R":

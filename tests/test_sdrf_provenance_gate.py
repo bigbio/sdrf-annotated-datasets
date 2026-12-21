@@ -923,3 +923,8 @@ def test_snapshot_keeps_a_folder_name_ending_in_a_newline(tmp_path):
                    env={**os.environ, "BASE": base, "RUNNER_TEMP": str(temp),
                         "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}"})
     assert (temp / "base" / "datasets" / "P1\n" / "P1.sdrf.tsv").read_text(encoding="utf-8") == "published\n"
+
+
+def test_line_format_accepts_crlf_line_endings(pg):
+    text = "A\tdatasets/P1/P1.sdrf.tsv\r\nM\tdatasets/P2/P2.sdrf.tsv\r\n"
+    assert pg.read_name_status(text) == [("A", "datasets/P1/P1.sdrf.tsv"), ("M", "datasets/P2/P2.sdrf.tsv")]

@@ -1,0 +1,94 @@
+# From now on, every PR that adds or modifies datasets/**/<stem>.sdrf.tsv must ship
+# <stem>.evidence.json and <stem>.provenance.json next to it. This job checks them with
+# `sdrf-tools provenance check --require-review` from sdrf-skills: the record describes the file
+# as committed, an independent PASS review covers the final content, no blocking finding is open,
+# and an update only appends to the published record. SDRFs already on main are not affected
+# until a PR changes them. See CONTRIBUTING.md, "Evidence and provenance files".
+#
+# Runs with read-only permissions and no secrets because it executes PR code. The label
+# `provenance-exempt` skips the check for maintainer bulk updates such as spec remaps; only
+# users with triage or write access can label PRs. A labeled/unlabeled event re-runs the job,
+# so removing the label checks the PR again.
+name: SDRF provenance
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+    paths:
+      - 'datasets/**'
+
+permissions:
+  contents: read
+
+jobs:
+  provenance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Skip for provenance-exempt PRs
+        if: contains(github.event.pull_request.labels.*.name, 'provenance-exempt')
+        run: |
+          echo "::notice title=Provenance check skipped::This PR carries the provenance-exempt label."
+          echo "Provenance check skipped: the PR carries the \`provenance-exempt\` label." >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/checkout@v4
+        if: ${{ !contains(github.event.pull_request.labels.*.name, 'provenance-exempt') }}
+        with:
+          fetch-depth: 0
+
+      - name: Collect changed SDRF and sidecar files
+        id: changed
+        if: ${{ !contains(github.event.pull_request.labels.*.name, 'provenance-exempt') }}
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          # Three-dot diff: only what the PR introduces relative to the merge-base. -z keeps every
+          # path verbatim (git quotes paths with quotes, backslashes or control characters), and
+          # the gate script, not a grep, decides which paths count.
+          git diff -z --name-status --no-renames --diff-filter=AMD \
+            "$BASE...$HEAD" > "$RUNNER_TEMP/name-status.z"
+          count=$(python3 .github/scripts/sdrf_provenance_gate.py count --name-status "$RUNNER_TEMP/name-status.z")
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          echo "Dataset SDRF and sidecar files changed: $count"
+          if [ "$count" = "0" ]; then
+            echo "No dataset SDRF or sidecar changed; nothing to check." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Snapshot base versions of the SDRFs and sidecars
+        if: steps.changed.outputs.count != '0' && steps.changed.outputs.count != ''
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          base_dir="$RUNNER_TEMP/base"
+          mkdir -p "$base_dir"
+          # Each checked stem's SDRF and both sidecars as on the base branch. A path missing on
+          # the base is left absent: a new SDRF, or the first record of a published one.
+          python3 .github/scripts/sdrf_provenance_gate.py paths --null --name-status "$RUNNER_TEMP/name-status.z" \
+            | while IFS= read -r -d '' f; do
+                [ -n "$f" ] || continue
+                mkdir -p "$base_dir/$(dirname "$f")"
+                git show "$BASE:$f" > "$base_dir/$f" 2>/dev/null || rm -f "$base_dir/$f"
+              done
+
+      - uses: actions/setup-python@v5
+        if: steps.changed.outputs.count != '0' && steps.changed.outputs.count != ''
+        with:
+          python-version: '3.11'
+
+      # The provenance tooling lives in sdrf-skills; this repository does not vendor it. The
+      # check is standard-library only, so --no-deps skips sdrf-pipelines and the rest.
+      # TODO: pin to a commit once the provenance tooling is released.
+      - name: Install sdrf-skills tools (no dependencies)
+        if: steps.changed.outputs.count != '0' && steps.changed.outputs.count != ''
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          python -m pip install --no-deps "git+https://github.com/bigbio/sdrf-skills.git@main"
+
+      - name: Check evidence manifests and provenance records
+        if: steps.changed.outputs.count != '0' && steps.changed.outputs.count != ''
+        run: |
+          python .github/scripts/sdrf_provenance_gate.py check \
+            --name-status "$RUNNER_TEMP/name-status.z" --base-dir "$RUNNER_TEMP/base" --annotations

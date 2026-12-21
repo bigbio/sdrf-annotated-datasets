@@ -1,0 +1,410 @@
+#!/usr/bin/env python3
+"""Require an evidence manifest and a provenance record with every SDRF a pull request changes.
+
+From now on, a PR that adds or modifies ``datasets/**/<stem>.sdrf.tsv`` ships two files next to
+it: ``<stem>.evidence.json`` (the sources and claims behind the annotation) and
+``<stem>.provenance.json`` (the append-only history of the file: who produced it, who reviewed
+it, which findings were fixed). Without them a curated SDRF says nothing about how it came
+about, and the history is lost once the producing checkout is gone. SDRFs already on main are
+not affected until a PR changes them.
+
+The checks themselves live in sdrf-skills (`sdrf-tools provenance check`), which this
+repository does not vendor; this script decides which files to check and collects the results.
+A stem is checked when the PR adds or modifies its SDRF, or adds, modifies or deletes one of its
+sidecars while the SDRF stays. For each such stem it runs::
+
+    python -m tools provenance check <sdrf> --record <stem>.provenance.json
+        --evidence <stem>.evidence.json --require-review [--base-sdrf B] [--base-record R] --json
+
+The base copies come from --base-dir, which holds base-branch versions at their repository
+paths (see `paths`): with them the check requires an update to append to the published record
+instead of rewriting it. A deleted SDRF must take its sidecars with it. sandbox/ is ignored.
+
+Usage:
+  sdrf_provenance_gate.py count --name-status FILE
+      Print how many dataset SDRFs and sidecars the PR adds, modifies or deletes.
+  sdrf_provenance_gate.py paths --name-status FILE [--null]
+      Print the SDRF and sidecar paths whose base versions the check needs, one per line
+      (NUL-terminated with --null).
+  sdrf_provenance_gate.py check --name-status FILE --base-dir DIR [--command CMD]
+                                [--summary FILE] [--annotations] [--json FILE]
+      Run the checks; exit 1 when any stem fails.
+
+--name-status is `git diff --name-status --no-renames` output of the PR's three-dot diff, as
+sdrf-change-report.yml produces it. The workflow passes `-z` output, so that no path is lost to
+git's quoting; the line format is read too, with C-quoted paths unquoted. --command replaces the `python -m tools` prefix (tests).
+--summary defaults to $GITHUB_STEP_SUMMARY. Standard library only, like the other gate scripts.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shlex
+import subprocess
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+SDRF_SUFFIXES = (".sdrf.tsv", ".sdrf")
+EVIDENCE_SUFFIX = ".evidence.json"
+RECORD_SUFFIX = ".provenance.json"
+SIDECAR_SUFFIXES = (EVIDENCE_SUFFIX, RECORD_SUFFIX)
+STATUS = {"A", "M", "D"}
+HOW_TO = ("produce the sidecars with sdrf-skills (`sdrf-tools provenance append`; "
+          "see CONTRIBUTING.md, 'Evidence and provenance files')")
+
+
+# --- stem selection -------------------------------------------------------------------------------
+
+def _split(path: str) -> tuple[str, str] | None:
+    """``datasets/PXD1/PXD1-tmt.sdrf.tsv`` -> (``datasets/PXD1/PXD1-tmt``, ``.sdrf.tsv``)."""
+    for suffix in SDRF_SUFFIXES + SIDECAR_SUFFIXES:
+        if path.lower().endswith(suffix) and len(path) > len(suffix):
+            return path[: -len(suffix)], suffix
+    return None
+
+
+_ESCAPES = {"a": 7, "b": 8, "t": 9, "n": 10, "v": 11, "f": 12, "r": 13, '"': 34, "\\": 92}
+
+
+def _unquote(path: str) -> str:
+    """Undo git's C-style quoting (``"a\\"b.sdrf.tsv"``), which git applies to a path with a
+    double quote, a backslash or a control character even with core.quotepath=off. Octal
+    escapes are UTF-8 bytes."""
+    if len(path) < 2 or not (path.startswith('"') and path.endswith('"')):
+        return path
+    body, out, i = path[1:-1], bytearray(), 0
+    while i < len(body):
+        ch = body[i]
+        if ch == "\\" and i + 1 < len(body):
+            nxt = body[i + 1]
+            octal = body[i + 1:i + 4]
+            if len(octal) == 3 and all(c in "01234567" for c in octal):
+                out.append(int(octal, 8) & 0xFF)
+                i += 4
+                continue
+            if nxt in _ESCAPES:
+                out.append(_ESCAPES[nxt])
+                i += 2
+                continue
+        out += ch.encode("utf-8")
+        i += 1
+    return out.decode("utf-8", errors="surrogateescape")
+
+
+def _records(text: str) -> list[tuple[str, str]]:
+    """(status, path) pairs from `git diff --name-status`, NUL-separated (-z) or one per line."""
+    if "\0" in text:
+        tokens = text.split("\0")
+        records, i = [], 0
+        while i + 1 < len(tokens):
+            status = tokens[i]
+            if status[:1] in ("R", "C"):  # only without --no-renames: old path, then new path
+                if i + 2 < len(tokens):
+                    records.append(("A", tokens[i + 2]))
+                    if status[0] == "R":
+                        records.append(("D", tokens[i + 1]))
+                i += 3
+                continue
+            records.append((status, tokens[i + 1]))
+            i += 2
+        return records
+    records = []
+    for line in text.splitlines():
+        parts = line.split("\t")
+        if len(parts) == 2:
+            records.append((parts[0], _unquote(parts[1])))
+    return records
+
+
+def read_name_status(text: str) -> list[tuple[str, str]]:
+    """(status, path) for dataset SDRFs and sidecars; sandbox/ and other paths are dropped."""
+    return [(status, path) for status, path in _records(text)
+            if status in STATUS and path.startswith("datasets/") and _split(path)]
+
+
+@dataclass
+class Stem:
+    """One SDRF and its sidecars, by repository path without suffix."""
+    base: str
+    sdrf: str | None = None          # the SDRF path at head, or the deleted path
+    sdrf_status: str | None = None   # A, M or D when the PR changed the SDRF itself
+    sidecars: dict[str, str] = field(default_factory=dict)  # path -> status
+
+    @property
+    def evidence(self) -> str:
+        return self.base + EVIDENCE_SUFFIX
+
+    @property
+    def record(self) -> str:
+        return self.base + RECORD_SUFFIX
+
+
+def collect_stems(entries: list[tuple[str, str]], root: Path) -> list[Stem]:
+    """Group changed paths by stem; find the SDRF at head for stems where only a sidecar changed."""
+    stems: dict[str, Stem] = {}
+    for status, path in entries:
+        split = _split(path)
+        assert split is not None  # read_name_status keeps only paths that split
+        base, suffix = split
+        stem = stems.setdefault(base, Stem(base))
+        if suffix in SDRF_SUFFIXES:
+            # A .sdrf.tsv deleted and a .sdrf added (or the reverse) is a rename: keep the head one.
+            if stem.sdrf is None or stem.sdrf_status == "D":
+                stem.sdrf, stem.sdrf_status = path, status
+        else:
+            stem.sidecars[path] = status
+    for stem in stems.values():
+        if stem.sdrf is None:
+            for suffix in SDRF_SUFFIXES:
+                if (root / (stem.base + suffix)).is_file():
+                    stem.sdrf = stem.base + suffix
+                    break
+    return sorted(stems.values(), key=lambda s: s.base)
+
+
+def base_paths(stems: list[Stem]) -> list[str]:
+    """Paths whose base-branch copies `check` reads: each SDRF and both sidecars of each stem."""
+    paths = []
+    for stem in stems:
+        candidates = [stem.sdrf] if stem.sdrf else [stem.base + s for s in SDRF_SUFFIXES]
+        paths += candidates + [stem.record, stem.evidence]
+    return paths
+
+
+# --- check ----------------------------------------------------------------------------------------
+
+@dataclass
+class StemResult:
+    sdrf: str
+    record: str
+    evidence: str
+    action: str                      # check | deleted | orphan
+    base_sdrf: str | None = None
+    base_record: str | None = None
+    entries: int = 0
+    reviewed_entry: int | None = None
+    problems: list[str] = field(default_factory=list)
+
+    @property
+    def ok(self) -> bool:
+        return not self.problems
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "sdrf": self.sdrf,
+            "record": self.record,
+            "evidence": self.evidence,
+            "action": self.action,
+            "base_sdrf": self.base_sdrf,
+            "base_record": self.base_record,
+            "entries": self.entries,
+            "reviewed_entry": self.reviewed_entry,
+            "ok": self.ok,
+            "problems": self.problems,
+        }
+
+
+@dataclass
+class GateReport:
+    results: list[StemResult] = field(default_factory=list)
+
+    @property
+    def failed(self) -> list[StemResult]:
+        return [r for r in self.results if not r.ok]
+
+    @property
+    def exit_code(self) -> int:
+        return 1 if self.failed else 0
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"checked": len(self.results), "failed": len(self.failed),
+                "ok": not self.failed, "results": [r.to_dict() for r in self.results]}
+
+    def render(self) -> str:
+        if not self.results:
+            return "Provenance gate: no dataset SDRF or sidecar changed."
+        lines = []
+        for r in self.results:
+            if r.ok:
+                lines.append(f"OK    {r.sdrf}: {_ok_detail(r)}")
+            else:
+                lines.append(f"FAIL  {r.sdrf}: {len(r.problems)} problem(s)")
+                lines += [f"        - {p}" for p in r.problems]
+        lines.append(f"Provenance gate: {len(self.results) - len(self.failed)} of {len(self.results)} "
+                     f"SDRF(s) passed.")
+        return "\n".join(lines)
+
+    def markdown(self) -> str:
+        if not self.results:
+            return "### Provenance gate\n\nNo dataset SDRF or sidecar changed.\n"
+        out = ["### Provenance gate", "",
+               f"{len(self.results) - len(self.failed)} of {len(self.results)} SDRF(s) passed.", "",
+               "| SDRF | Result | Details |", "| --- | --- | --- |"]
+        for r in self.results:
+            if r.ok:
+                out.append(f"| `{r.sdrf}` | pass | {_cell(_ok_detail(r))} |")
+            else:
+                out.append(f"| `{r.sdrf}` | **fail** | {'<br>'.join(_cell(p) for p in r.problems)} |")
+        if self.failed:
+            out += ["", (f"To fix: {HOW_TO}. A maintainer can label the PR `provenance-exempt` "
+                         "for bulk updates such as spec remaps.")]
+        return "\n".join(out) + "\n"
+
+    def annotations(self) -> str:
+        """GitHub workflow commands, so each problem shows on the file in the PR."""
+        return "\n".join(f"::error file={r.sdrf}::{_escape(p)}" for r in self.failed for p in r.problems)
+
+
+def _ok_detail(r: StemResult) -> str:
+    if r.action == "deleted":
+        return "deleted with its sidecars"
+    detail = f"{r.entries} entr{'y' if r.entries == 1 else 'ies'}"
+    if r.reviewed_entry is not None:
+        detail += f", final content reviewed in entries[{r.reviewed_entry}]"
+    if r.base_record:
+        detail += ", appends to the published record"
+    elif r.base_sdrf:
+        detail += ", first record of a published SDRF"
+    return detail
+
+
+def _cell(text: str) -> str:
+    return text.replace("|", "\\|").replace("\n", " ")
+
+
+def _escape(text: str) -> str:
+    return text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
+def _run_check(sdrf: str, stem: Stem, root: Path, base_dir: Path, command: list[str],
+               result: StemResult) -> None:
+    base_sdrf = base_dir / sdrf
+    base_record = base_dir / stem.record
+    args = [*command, "provenance", "check", sdrf, "--record", stem.record,
+            "--evidence", stem.evidence, "--require-review"]
+    if base_sdrf.is_file():
+        result.base_sdrf = str(base_sdrf)
+        args += ["--base-sdrf", str(base_sdrf)]
+        if base_record.is_file():
+            result.base_record = str(base_record)
+            args += ["--base-record", str(base_record)]
+    args.append("--json")
+    # PYTHONSAFEPATH (Python 3.11+) keeps `python -m tools` from accidentally importing a tools/
+    # directory in the checkout instead of the installed sdrf-skills package. It is no defence
+    # against a PR that edits this script or the workflow: that is for CODEOWNERS and branch
+    # protection on .github/.
+    env = {**os.environ, "PYTHONSAFEPATH": "1"}
+    try:
+        proc = subprocess.run(args, cwd=root, env=env, capture_output=True, text=True, check=False)
+    except OSError as exc:
+        result.problems.append(f"cannot run the provenance check ({shlex.join(command)}): {exc}")
+        return
+    try:
+        report = json.loads(proc.stdout) if proc.returncode in (0, 1) else None
+    except json.JSONDecodeError:
+        report = None
+    if not isinstance(report, dict):
+        message = (proc.stderr or proc.stdout).strip() or "no output"
+        result.problems.append(f"provenance check failed with exit code {proc.returncode}: {message}")
+        return
+    result.entries = report.get("entries") or 0
+    result.reviewed_entry = report.get("reviewed_entry")
+    result.problems.extend(report.get("problems") or [])
+    if proc.returncode != 0 and not result.problems:
+        result.problems.append(f"provenance check exited with code {proc.returncode}")
+
+
+def check_stem(stem: Stem, root: Path, base_dir: Path, command: list[str]) -> StemResult:
+    sdrf = stem.sdrf or stem.base + SDRF_SUFFIXES[0]
+    if stem.sdrf_status == "D" and not (root / sdrf).exists():
+        result = StemResult(sdrf, stem.record, stem.evidence, "deleted")
+        for leftover in (stem.record, stem.evidence):
+            if (root / leftover).exists():
+                result.problems.append(f"the SDRF is deleted but {leftover} is not: delete or move it with the SDRF")
+        return result
+    if stem.sdrf is None or not (root / stem.sdrf).is_file():
+        result = StemResult(sdrf, stem.record, stem.evidence, "orphan")
+        changed = ", ".join(sorted(p for p, s in stem.sidecars.items() if s != "D"))
+        if changed:
+            result.problems.append(f"{changed} has no SDRF next to it: a sidecar must share its SDRF's stem")
+        return result
+    result = StemResult(stem.sdrf, stem.record, stem.evidence, "check")
+    # X.sdrf and X.sdrf.tsv would share one record, which can describe only one of them; checking
+    # just one would let the other through unchecked.
+    head_sdrfs = sorted({stem.sdrf} | {stem.base + s for s in SDRF_SUFFIXES if (root / (stem.base + s)).is_file()})
+    if len(head_sdrfs) > 1:
+        result.problems.append(f"{' and '.join(head_sdrfs)} share the stem {stem.base}: one evidence manifest "
+                               "and provenance record cannot describe both; rename or remove one")
+        return result
+    missing = [p for p in (stem.evidence, stem.record) if not (root / p).is_file()]
+    if missing:
+        result.problems += [f"missing {p}: {HOW_TO}" for p in missing]
+        return result
+    _run_check(stem.sdrf, stem, root, base_dir, command, result)
+    return result
+
+
+def run_gate(entries: list[tuple[str, str]], root: Path, base_dir: Path, command: list[str]) -> GateReport:
+    report = GateReport()
+    for stem in collect_stems(entries, root):
+        result = check_stem(stem, root, base_dir, command)
+        if result.action == "orphan" and result.ok:
+            continue  # only deleted sidecars of a stem with no SDRF: nothing left to check
+        report.results.append(result)
+    return report
+
+
+# --- command line ---------------------------------------------------------------------------------
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="command_name", required=True)
+    n = sub.add_parser("count", help="Print how many dataset SDRFs and sidecars the PR changes")
+    n.add_argument("--name-status", required=True)
+    p = sub.add_parser("paths", help="Print the paths whose base-branch copies the check needs")
+    p.add_argument("--name-status", required=True)
+    p.add_argument("--root", default=".", help="Repository checkout at the PR head (default: .)")
+    p.add_argument("--null", action="store_true", help="End each path with NUL instead of a newline")
+    c = sub.add_parser("check", help="Check the evidence manifest and provenance record of each changed SDRF")
+    c.add_argument("--name-status", required=True)
+    c.add_argument("--base-dir", required=True, help="Base-branch copies at their repository paths")
+    c.add_argument("--root", default=".", help="Repository checkout at the PR head (default: .)")
+    c.add_argument("--command", default=None,
+                   help="Command prefix for the sdrf-skills CLI (default: this Python's `-m tools`)")
+    c.add_argument("--summary", default=os.environ.get("GITHUB_STEP_SUMMARY"),
+                   help="Append a Markdown summary here (default: $GITHUB_STEP_SUMMARY)")
+    c.add_argument("--annotations", action="store_true", help="Print ::error annotations for each problem")
+    c.add_argument("--json", default=None, help="Write the results as JSON to this file")
+    args = ap.parse_args(argv)
+
+    entries = read_name_status(Path(args.name_status).read_text(encoding="utf-8", errors="surrogateescape"))
+    if args.command_name == "count":
+        print(len(entries))
+        return 0
+    root = Path(args.root)
+    if args.command_name == "paths":
+        out = sys.stdout.buffer
+        for path in base_paths(collect_stems(entries, root)):
+            out.write(os.fsencode(path) + (b"\0" if args.null else b"\n"))
+        out.flush()
+        return 0
+
+    command = shlex.split(args.command) if args.command else [sys.executable, "-m", "tools"]
+    report = run_gate(entries, root, Path(args.base_dir).resolve(), command)
+    print(report.render())
+    if args.annotations and report.failed:
+        print(report.annotations())
+    if args.summary:
+        with open(args.summary, "a", encoding="utf-8") as handle:
+            handle.write(report.markdown())
+    if args.json:
+        Path(args.json).write_text(json.dumps(report.to_dict(), indent=2) + "\n", encoding="utf-8")
+    return report.exit_code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

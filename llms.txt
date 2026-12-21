@@ -31,8 +31,10 @@
 - CONTRIBUTING.md — PR workflow, local validation, expectations for agent-assisted work
 - LICENSE — Apache License 2.0
 - datasets/{ACCESSION}/*.sdrf.tsv — **Canonical** dataset annotations (must pass CI validation)
+- datasets/{ACCESSION}/<stem>.evidence.json, <stem>.provenance.json — Evidence manifest and provenance record; **required** with every added or changed SDRF
 - sandbox/{ACCESSION}/*.sdrf.tsv — **Work in progress** or invalid until fixed; not validated in CI (see sandbox/README.md)
 - .github/workflows/validate-sdrf.yml — CI: `parse_sdrf validate-sdrf` on **changed `datasets/`** files only
+- .github/workflows/sdrf-provenance.yml — CI: `sdrf-tools provenance check --require-review` on the evidence manifest and provenance record of each added or changed SDRF (skipped with the `provenance-exempt` label)
 
 ## When proposing edits
 
@@ -42,7 +44,8 @@
 3. Put work-in-progress or failing SDRFs under `sandbox/` (see `sandbox/README.md`); only validated accessions belong in `datasets/`.
 4. Only add or change files under `datasets/` unless explicitly asked to update docs or CI.
 5. Validate with `parse_sdrf validate-sdrf --sdrf_file <path> --use_ols_cache_only`.
-6. In pull request descriptions, link to the public dataset record and state whether output was human-reviewed.
+6. Ship `<stem>.evidence.json` and `<stem>.provenance.json` with the SDRF and check them with `sdrf-tools provenance check <path> --record <stem>.provenance.json --evidence <stem>.evidence.json --require-review` (see CONTRIBUTING.md, "Evidence and provenance files").
+7. In pull request descriptions, link to the public dataset record and state whether output was human-reviewed.
 
 ## Migration note
 

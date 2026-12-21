@@ -105,6 +105,12 @@ datasets/MSV000078494/MSV000078494.sdrf.tsv
 
 Additional `.sdrf.tsv` files may appear in the same folder when a project requires split designs.
 
+An SDRF added or changed since provenance became required has two files next to it with the same
+stem: `<stem>.evidence.json` (evidence manifest) and `<stem>.provenance.json` (provenance record).
+See [CONTRIBUTING.md](CONTRIBUTING.md#evidence-and-provenance-files). A person's correction of a published SDRF needs one
+`sdrf-tools provenance append` command, which also writes missing sidecars
+([Correcting a dataset](CONTRIBUTING.md#correcting-a-dataset)).
+
 ## Sandbox
 
 Work-in-progress annotations live under [`sandbox/`](sandbox/README.md).
@@ -125,6 +131,7 @@ Key rules:
 - **Keep PRs small** — one accession or a closely related batch.
 - **Run validation locally** (`parse_sdrf validate-sdrf`) before opening a PR.
 - **Declare assistance** in the PR description so reviewers can calibrate review depth.
+- **Ship the evidence manifest and provenance record** (`<stem>.evidence.json`, `<stem>.provenance.json`) with every added or changed SDRF, and run `sdrf-tools provenance check <sdrf> --record <stem>.provenance.json --evidence <stem>.evidence.json --require-review` before opening the PR (when you update an SDRF, pass the published files as the base: `--base-sdrf <published sdrf> [--base-record <published record>]`). See [Evidence and provenance files](CONTRIBUTING.md#evidence-and-provenance-files).
 
 For agent-specific instructions see [AGENTS.md](AGENTS.md).
 
@@ -133,6 +140,10 @@ For agent-specific instructions see [AGENTS.md](AGENTS.md).
 GitHub Actions runs `parse_sdrf validate-sdrf` on every PR and push touching `datasets/**`.
 The validator is installed from [`bigbio/sdrf-pipelines`](https://github.com/bigbio/sdrf-pipelines) `main` branch.
 Re-run all checks manually via `workflow_dispatch` in the Actions tab.
+On pull requests, the SDRF provenance workflow also checks the evidence manifest and provenance record of each added
+or changed SDRF with `sdrf-tools provenance check` from [sdrf-skills](https://github.com/bigbio/sdrf-skills). It re-runs
+on new commits and on label changes, not via `workflow_dispatch`; maintainers can skip it for bulk updates with the
+`provenance-exempt` label.
 
 ## How to cite
 

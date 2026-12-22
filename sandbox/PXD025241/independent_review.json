@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD025241/PXD025241.sdrf.tsv",
+  "artifact_sha256": "b458fbddaedfecef53655cc2218f194cf048ea62a8785e772b740c7c8daf5ca6",
+  "verdict": "FAIL",
+  "summary": "Deposited channel sheet conflicts with the paper and PRIDE project on disease/control counts; acquisition method is inferred without direct evidence.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer agent; no producer transcript or reasoning consulted."
+  },
+  "evidence_manifest": "sandbox/PXD025241/evidence_manifest.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "ms-proteomics and vertebrates v1.1.0 active; official parse_sdrf validate-sdrf returned exit 0 with OLS cache."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official cached validator passed; sdrf-tools check --offline --spec TERMS.tsv reported CLEAN, no hallucinations or mismatches; online check could not resolve network."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "Workbook Samples!B3:C15 lists six disease IDs 8-13 and seven control IDs 1-7; PRIDE projectDescription and paper Methods \u00a72.1 / \u00a72.6 report seven disease and six controls. Paper abstract reports eight disease and six controls."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 11 PRIDE file records have projectAccessions=[PXD025241]. Three deposited RAW filenames exactly match the three SDRF data files; all 16 occupied channels from workbook rows 25-27 are represented, omitting unused six3 TMT127/128."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "SDRF represents 13 individual subjects: seven control, six disease, plus three pooled reference channels. Published proteomics design says six control and seven disease; no source resolves the reversal."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "DDA is recorded in all 16 rows, but neither cited PRIDE protocol nor paper explicitly specifies acquisition mode; manifest calls it an inference from TMT and SEQUEST."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates --use_ols_cache_only: exit 0; sdrf-tools score: 95/100; sdrf-tools check --offline --spec TERMS.tsv: CLEAN. Online check could not run because DNS failed."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "characteristics[disease] and factor value[group], source names 1-13",
+      "message": "Group assignments contradict the published proteomics cohort counts. Resolve the 6 disease/7 control workbook mapping against the 7 disease/6 control counts in PRIDE and paper before contribution; document whether one group header or specific sample assignments are erroneous.",
+      "evidence": "Deposited Horse_saliva_samples.xlsx Samples!B3:C15 and rows 25-27; PRIDE projectDescription; https://pmc.ncbi.nlm.nih.gov/articles/PMC8147179/ \u00a72.1 and \u00a72.6."
+    },
+    {
+      "severity": "important",
+      "category": "omission_safety",
+      "location": "comment[proteomics data acquisition method], rows 1-16",
+      "message": "Data-dependent acquisition is asserted without direct source evidence. Confirm it from RAW method metadata or an explicit acquisition description, then retain it; otherwise use a supported method value permitted by the template.",
+      "evidence": "Manifest limitation says DDA is inferred; project protocols and paper \u00a72.3 mention TMT, Q Exactive Plus, and database search, but not acquisition mode."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "file-level",
+      "message": "Recommended modification parameters column is omitted although PRIDE lists fixed carbamidomethyl and dynamic oxidation/TMT sixplex modifications. Add source-backed terms if practical.",
+      "evidence": "ms-proteomics template marks the column recommended; PRIDE dataProcessingProtocol states the modifications; sdrf-tools score flags the omission."
+    }
+  ]
+}

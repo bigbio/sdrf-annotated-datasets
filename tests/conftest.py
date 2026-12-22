@@ -7,6 +7,7 @@ path to it by default. Loading it by file keeps the script exactly where CI expe
 from __future__ import annotations
 
 import importlib.util
+import sys
 from pathlib import Path
 
 import pytest
@@ -31,6 +32,8 @@ def load_script(name):
     path = REPO_ROOT / ".github" / "scripts" / f"{name}.py"
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
+    # Registered before it runs: dataclasses resolve string annotations through sys.modules.
+    sys.modules[name] = module
     spec.loader.exec_module(module)
     return module
 

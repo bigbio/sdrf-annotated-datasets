@@ -9,7 +9,7 @@ curators can follow up with the submitters.
 
 | Severity | Meaning | What a pipeline should do |
 |---|---|---|
-| **Critical** | The deposit cannot be reprocessed as annotated: the referenced data file holds no spectra. | Skip the dataset, or only the listed runs where the entry names single runs. |
+| **Critical** | The deposit cannot be reprocessed as annotated: the referenced data file holds no spectra, or no MS2 spectra. | Skip the dataset, or only the listed runs where the entry names single runs. |
 | **Major** | Reprocessing runs but gives wrong or misleading results unless corrected. For example, the wrong labelling design or the wrong organism. | Do not use until resolved. |
 | **Moderate** | Repository metadata contradicts the deposited files. The SDRF follows the files. | Use the SDRF, and treat PRIDE's field as unreliable. |
 | **Minor** | Metadata is incomplete but not wrong. For example, a sample property that is not recoverable. | Use as is. |
@@ -54,6 +54,23 @@ a peak-list file of the damaged runs.
 
 Resolution: the submitters re-deposit the damaged files. Until then these runs cannot be
 reprocessed.
+
+## Critical: run without MS2 spectra
+
+Category: `no-ms2-spectra`. The `.raw` file is intact and opens normally, but the run holds
+only MS1 spectra. Nothing can be identified in it, and reporter ions cannot be quantified.
+This is not a damaged file. The SDRF keeps the rows. A pipeline should skip only the runs
+listed here; the other runs of the SDRF are not affected.
+
+| Dataset | Runs without MS2 | Other runs in the SDRF | What is lost | Evidence |
+|---|---|---|---|---|
+| PXD086820 | 1: `wAL00329.raw` (16 rows) | 71 | 13 single cells, with the carrier, the reference and the negative control of this run | The deposited MaxQuant `summary.txt` gives 4802 MS and 0 MS/MS spectra. The deposited `wAL00329.mzML` holds 4802 spectra, all with MS level 1. The `.raw` file has a valid Thermo signature, but only 23 MB; the other runs have 261 MB or more |
+
+How this was checked: `summary.txt` and `wAL00329.mzML` were read in full over HTTP from
+the PRIDE FTP mirror; of the `.raw` file only the first 4 kB were read. No other run in
+`summary.txt` has 0 MS/MS spectra.
+
+Resolution: none expected; the run has to be left out of identification and quantification.
 
 ## Major: labelled experiment annotated as a single label-free sample
 

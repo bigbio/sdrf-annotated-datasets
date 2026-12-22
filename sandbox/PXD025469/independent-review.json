@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD025469/PXD025469.sdrf.tsv",
+  "artifact_sha256": "c26a52a465e6f0c5e295557146f21c958e7da6cbae991aa0710b3cbdf650a81b",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issue in the 15-injection mouse plasma SRM annotation.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer context; inspected artifact, accession-scoped source files, installed specification and deterministic outputs without producer reasoning."
+  },
+  "evidence_manifest": "sandbox/PXD025469/evidence_manifest.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and templates.yaml, then base 1.1.0, sample-metadata 1.0.0, ms-proteomics 1.1.0 and vertebrates 1.1.0 YAML. The two declared templates match mouse SRM; 27 columns, 15 complete rows, no duplicate sample or assay identifier; sdrf-tools structure exits 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "parse_sdrf validates organism, plasma, disease, sex, SRM accession PRIDE:0000630, Q TRAP MS:1000187 and label-free terminology via installed ontology cache. PRIDE project confirms taxon NEWT:10090, BTO:0000131 and instrument MS:1000187. Spec explicitly maps normal to PATO:0000461 and SRM to PRIDE:0000630. PBS and DPPIII are source-grounded treatment strings with nonfatal ontology-cache warnings, not fabricated accessions."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Accession PXD025469 checked in project.json; all six files.json entries list projectAccessions PXD025469. PRIDE processing protocol assigns control 1,2,4,16,18; db/db PBS 6-10; db/db DPPIII 11-15. Paper PMC8167299 Experimental procedures confirms eight-week-old male mice at study start, PBS/DPPIII treatment, and mouse cohorts; SDRF does not claim age at sampling. PRIDE protocol confirms plasma peptide extraction, SRM on QTRAP6500 without digestion."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Every SDRF data-file value matches one of the two deposited WIFF raw file names. Independently parsed deposited Analyst Reporter text: shiga-1.pdf pages 25,28,31,34,37,40,43,46,49,52,55,58,61 identify Sample01,02,04,06-15 in the first WIFF; shiga-2.pdf pages 25,28 identify Sample16,18 in the second. PDF Data File strings correspond to the deposited filenames; WIFF.scan companions and nonraw PDFs are not standalone assay filenames."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 15 unique source and assay names, 15 unique biological injections, five normal PBS, five db/db PBS, five db/db DPPIII; biological replicates 1-5 in each cohort, technical replicate 1 and fraction 1 throughout; first WIFF contains 13 study injections and second 2. Source-specific names distinguish injections sharing a WIFF."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Checked cohort and per-injection assertions against PRIDE protocol, publication and PDF page headers. Calibration standards and blanks in the PDF are not represented as biological study samples. Developmental stage, dissociation and mass tolerances are marked not available; no collection-age, exact internal-standard dose, scan number, extra technical replicate or unsupported fraction was asserted."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates --use_ols_cache_only exits 0 with only PBS and DPPIII treatment cache warnings; sdrf-tools structure exits 0; sdrf-tools check --offline exits 0 CLEAN; sdrf-tools score exits 0, 99/100."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "tooling",
+      "location": "comment[modification parameters] column absent",
+      "message": "Quality scorer calls this missing column required, while installed ms-proteomics 1.1.0 YAML marks it recommended; no searched PTM was reported for this SRM peptide assay.",
+      "evidence": "sdrf-tools score: 99/100, Missing required column; ms-proteomics.yaml lines 297-301: requirement: recommended. Correction criterion: scorer should label it recommended, or add the column only if a relevant modification is reported."
+    },
+    {
+      "severity": "minor",
+      "category": "granularity",
+      "location": "comment[data file] rows 1-15",
+      "message": "Two WIFF files contain multiple injections; the SDRF identifies each assay by Sample Name but lacks scan-level ranges.",
+      "evidence": "Deposited Analyst Reporter pages provide Sample Names and WIFF mapping but no scan pointers. Correction criterion: add scan ranges only if a reliable deposited source becomes available."
+    }
+  ]
+}

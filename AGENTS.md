@@ -11,8 +11,9 @@ workflows). Follow its setup docs, then apply changes in this repository under
 
 ## Scope
 
-- **In scope:** `datasets/**/*.sdrf.tsv`, `sandbox/**/*.sdrf.tsv` (WIP only), and
-  doc/CI updates **only when asked**.
+- **In scope:** `datasets/**/*.sdrf.tsv` with their `<stem>.evidence.json` and
+  `<stem>.provenance.json`, `sandbox/**/*.sdrf.tsv` (WIP only), and doc/CI updates
+  **only when asked**.
 - **Canonical vs sandbox:** validated accessions belong in `datasets/`. If
   `parse_sdrf validate-sdrf` fails or the file is incomplete, use `sandbox/` (see
   `sandbox/README.md`) until it passes locally.
@@ -30,7 +31,20 @@ workflows). Follow its setup docs, then apply changes in this repository under
    parse_sdrf validate-sdrf --sdrf_file "datasets/<ACCESSION>/<file>.sdrf.tsv" --use_ols_cache_only
    ```
 
-3. PR description must include **public evidence** (PX / PMID / repository URL)
+3. Ship `<stem>.evidence.json` and `<stem>.provenance.json` next to every added or
+   changed SDRF, and run the check CI runs (with `--base-sdrf` / `--base-record` set
+   to the published files when you update an SDRF):
+
+   ```bash
+   F="datasets/<ACCESSION>/<file>.sdrf.tsv"
+   sdrf-tools provenance check "$F" --record "${F%.sdrf.tsv}.provenance.json" \
+     --evidence "${F%.sdrf.tsv}.evidence.json" --require-review
+   ```
+
+   Write the record only with `sdrf-tools provenance append`, record your model as
+   the runtime reports it (or `unknown`), and never rewrite or remove an entry. See
+   CONTRIBUTING.md, "Evidence and provenance files".
+4. PR description must include **public evidence** (PX / PMID / repository URL)
    for sample and file mappings.
 
 ## Agentic annotation — do / do not
@@ -40,5 +54,6 @@ workflows). Follow its setup docs, then apply changes in this repository under
   SDRF template (`ms-proteomics` unless the dataset clearly needs another layer).
 - **Do not** fabricate raw file names, replicate IDs, or sample relationships.
 - **Do not** bulk-reformat unrelated accessions.
+- **Do not** edit a provenance record by hand or remove its entries.
 
 If uncertain, leave a comment in the PR for human reviewers instead of guessing.

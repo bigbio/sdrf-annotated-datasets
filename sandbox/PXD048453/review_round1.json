@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD048453/PXD048453.sdrf.tsv",
+  "artifact_sha256": "acbedc92d01db6a0137c9c0347fd05c690813b2e24acc4d0c6912b49031b77a8",
+  "verdict": "FAIL",
+  "summary": "The eight primary files and study design are supported, but all eight required WIFF companion files are omitted, and the SWATH acquisitions are misclassified as technical replicates of the fractionated DDA runs.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer context; no producer transcript or reasoning consulted."
+  },
+  "evidence_manifest": "sandbox/PXD048453/evidence_manifest.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Read TERMS.tsv and templates.yaml, base, sample-metadata, ms-proteomics, and vertebrates v1.1.0; 8 rows have required columns and unique assay names; official parser exited 0."},
+    "ontology_integrity": {"status": "pass", "evidence": "Official parser resolved controlled values apart from a warning for C57BL/6 absent from the local NCBITaxon cache; vertebrates template explicitly lists C57BL/6 as an example and the paper names this strain. sdrf-tools check --offline reports CLEAN."},
+    "source_evidence": {"status": "fail", "evidence": "PRIDE PXD048453 project record and the cited publication support the biological and acquisition claims. The publication describes separate DDA analyses of three gel fractions and one pooled SWATH analysis per sample, which conflicts with technical replicate 2 on SWATH rows."},
+    "file_mapping": {"status": "fail", "evidence": "All 8 primary .wiff filenames match accession-verified PRIDE files.json; each has a corresponding .wiff.scan companion in PRIDE, none represented in the SDRF."},
+    "design_consistency": {"status": "fail", "evidence": "Two biological sample labels (M1 and M2c), 3 identification fractions and 1 pooled SWATH run per label, 8 unique raw acquisitions. No true repeat of the same acquisition is documented to justify technical replicate 2."},
+    "omission_safety": {"status": "fail", "evidence": "The deposited .wiff.scan companions were omitted despite TERMS.tsv specifying comment[associated data file] for secondary AB Sciex files; no unsupported donor count or sex was introduced."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -s sandbox/PXD048453/PXD048453.sdrf.tsv -t ms-proteomics -t vertebrates --use_ols_cache_only exited 0 with C57BL/6 cache warning; sdrf-tools check --offline CLEAN; sdrf-tools score 84/100."}
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "file_mapping",
+      "location": "All rows, missing comment[associated data file]",
+      "message": "Each primary AB Sciex .wiff file has a same-name .wiff.scan companion deposited in PRIDE, but the SDRF references none of them.",
+      "evidence": "scratchpad/PXD048453/files.json contains 8 .wiff.scan files with projectAccessions=['PXD048453']; TERMS.tsv says to use comment[associated data file] for secondary .wiff.scan files.",
+      "correction_criterion": "Add comment[associated data file] and map each row to its matching .wiff.scan file, preserving .wiff as comment[data file]."
+    },
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "Rows 4 and 8, comment[technical replicate]",
+      "message": "The SWATH rows have technical replicate 2 although they are pooled-fraction quantification analyses with a different acquisition method, not documented repeats of the DDA fraction runs.",
+      "evidence": "PXD048453 project sampleProcessingProtocol and the publication's Proteomics analysis section state three fractions were analyzed separately for identification, then pooled for one quantification run per sample. No replicate SWATH analysis is reported.",
+      "correction_criterion": "Set technical replicate to 1 for each SWATH acquisition unless source evidence establishes an actual repeated analysis; distinguish the runs using assay name and acquisition method."
+    }
+  ]
+}

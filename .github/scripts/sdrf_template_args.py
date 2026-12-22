@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 _NAME = re.compile(r"[a-z][a-z0-9-]*")
+_VERSION = re.compile(r"v?[0-9]+(?:\.[0-9]+)*(?:[-+][0-9A-Za-z.-]+)?")
 _NO_TEMPLATE = {"", "not available", "not applicable"}
 
 
@@ -25,14 +26,17 @@ def declared_name(value):
         if "=" in part:
             key, _, val = part.partition("=")
             pairs[key.strip().lower()] = val.strip()
+    version = None
     if pairs:
         name = pairs.get("nt", "")
+        version = pairs.get("vv", pairs.get("version"))
     elif " v" in v:
-        name = v.rpartition(" v")[0]
+        name, _, version = v.rpartition(" v")
+        version = "v" + version
     else:
         name = v
     name = name.strip().lower()
-    if not _NAME.fullmatch(name):
+    if not _NAME.fullmatch(name) or (version is not None and not _VERSION.fullmatch(version.strip())):
         raise ValueError(f"Invalid template declaration: {value!r}")
     return name
 

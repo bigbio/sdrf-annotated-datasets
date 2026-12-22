@@ -43,7 +43,8 @@ def test_values_that_declare_no_template(ta, value):
     assert ta.declared_name(value) is None
 
 
-@pytest.mark.parametrize("value", ["NT=;VV=v1.1.0", "human/vertebrates", "VV=v1.1.0", "2.0.0"])
+@pytest.mark.parametrize("value", ["NT=;VV=v1.1.0", "human/vertebrates", "VV=v1.1.0", "2.0.0",
+                                   "human v1.l.0", "NT=human;VV=vx", "NT=human;VV="])
 def test_a_value_that_names_no_template_is_an_error(ta, value):
     with pytest.raises(ValueError, match="Invalid template declaration"):
         ta.declared_name(value)

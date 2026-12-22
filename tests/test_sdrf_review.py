@@ -183,6 +183,22 @@ class TestDeclaredTemplates:
 
 
 class TestParseSdrf:
+    def test_all_declared_templates_are_validated_together(self, gate, write_sdrf, monkeypatch):
+        header = BASE_HEADER + ["comment[sdrf template]", "comment[sdrf template]"]
+        p = write_sdrf(header, [row() + ["NT=human;VV=v1.1.0", "NT=clinical-metadata;VV=v1.0.0"]])
+        calls = []
+
+        def run(command, **kwargs):
+            calls.append(command)
+            return gate.subprocess.CompletedProcess(command, 0, "Validation passed\n", "")
+
+        monkeypatch.setattr(gate.subprocess, "run", run)
+        assert gate.parse_sdrf_ok(str(p)) == (True, "Validation passed")
+        assert calls == [[
+            "parse_sdrf", "validate-sdrf", "--sdrf_file", str(p), "--use_ols_cache_only",
+            "-t", "ms-proteomics", "-t", "human", "-t", "clinical-metadata",
+        ]]
+
     def test_successful_exit_is_not_hidden_by_trailing_warning(
             self, gate, write_sdrf, monkeypatch):
         """Warnings may be written to stderr after the success message on stdout."""
@@ -311,3 +327,138 @@ class TestDroppedRuns:
         (tmp_path / "base").mkdir()
         head = write_sdrf(BASE_HEADER, self._rows(3), root=tmp_path / "head")
         assert self._lost(gate, head, tmp_path, monkeypatch) == (0, 0)
+
+
+MOD = "comment[modification parameters]"
+LF = "NT=label free sample;AC=MS:1002038"
+TMT_LABEL = "NT=TMT126;AC=MS:1002616"
+TMT_MOD = "NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Fixed"
+CARB = "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed"
+SILAC_MOD = "NT=Label:13C(6);AC=UNIMOD:188;TA=K;MT=Fixed"
+
+
+def with_mod(mod, **kw):
+    r = row(**kw)
+    return r + [mod]
+
+
+class TestLabelModificationConsistency:
+    HEADER = BASE_HEADER + [MOD]
+
+    def test_label_free_file_with_a_tmt_modification_blocks(self, gate, write_sdrf):
+        p = write_sdrf(self.HEADER, [with_mod(TMT_MOD)])
+        found = gate.content_check(str(p))
+        assert found["label_free_with_label_modification"] == 1
+        assert "label_free_with_label_modification" not in gate.ADVISORY
+
+    def test_label_free_file_with_a_silac_modification_blocks(self, gate, write_sdrf):
+        p = write_sdrf(self.HEADER, [with_mod(SILAC_MOD)])
+        assert gate.content_check(str(p))["label_free_with_label_modification"] == 1
+
+    def test_label_free_file_with_ordinary_modifications_is_clean(self, gate, write_sdrf):
+        p = write_sdrf(self.HEADER, [with_mod(CARB)])
+        assert "label_free_with_label_modification" not in gate.content_check(str(p))
+
+    def test_dimethylation_is_a_ptm_not_a_label(self, gate, write_sdrf):
+        p = write_sdrf(self.HEADER, [with_mod("NT=Dimethyl;AC=UNIMOD:36;TA=K;MT=Variable")])
+        assert "label_free_with_label_modification" not in gate.content_check(str(p))
+
+    def test_tmt_labelled_file_with_its_modification_is_clean(self, gate, write_sdrf):
+        p = write_sdrf(self.HEADER, [with_mod(TMT_MOD, label=TMT_LABEL)])
+        found = gate.content_check(str(p))
+        assert "label_free_with_label_modification" not in found
+        assert "labelled_without_label_modification" not in found
+
+    def test_tmt_labelled_file_without_the_modification_is_advisory(self, gate, write_sdrf):
+        p = write_sdrf(self.HEADER, [with_mod(CARB, label=TMT_LABEL)])
+        found = gate.content_check(str(p))
+        assert found["labelled_without_label_modification"] == 1
+        assert "labelled_without_label_modification" in gate.ADVISORY
+
+    def test_file_without_a_modification_column_is_not_checked(self, gate, write_sdrf):
+        p = write_sdrf(BASE_HEADER, [row(label=TMT_LABEL)])
+        found = gate.content_check(str(p))
+        assert "labelled_without_label_modification" not in found
+
+
+class TestRecordLabelClasses:
+    def test_quantification_method_and_ptm_strings_give_the_classes(self, gate):
+        rec = {"quantificationMethods": [{"name": "TMT"}],
+               "identifiedPTMStrings": [{"name": "iTRAQ4plex-114 reporter+balance reagent acylated residue"}]}
+        assert gate.record_label_classes(rec) == {"tmt", "itraq"}
+
+    def test_dimethyl_modification_is_not_a_label_class(self, gate):
+        rec = {"identifiedPTMStrings": [{"name": "dimethylated residue"}]}
+        assert gate.record_label_classes(rec) == set()
+
+    def test_missing_fields_give_no_classes(self, gate):
+        assert gate.record_label_classes({}) == set()
+        assert gate.record_label_classes(None) == set()
+
+
+class TestRecordLabelCheck:
+    def test_label_free_sdrf_against_a_tmt_record_is_a_defect(self, gate, write_sdrf):
+        p = write_sdrf(BASE_HEADER, [row()])
+        assert gate.record_label_defect(str(p), {"tmt"}) == {"label_contradicts_record": 1}
+
+    def test_matching_class_is_clean(self, gate, write_sdrf):
+        p = write_sdrf(BASE_HEADER, [row(label=TMT_LABEL)])
+        assert gate.record_label_defect(str(p), {"tmt"}) == {}
+
+    def test_record_without_a_label_class_is_clean(self, gate, write_sdrf):
+        p = write_sdrf(BASE_HEADER, [row()])
+        assert gate.record_label_defect(str(p), set()) == {}
+
+    def test_label_contradicts_record_is_advisory_until_strict(self, gate):
+        assert "label_contradicts_record" in gate.ADVISORY
+
+
+class TestRecordLabelsInMain:
+    @pytest.fixture
+    def patched(self, gate, monkeypatch):
+        monkeypatch.setattr(gate, "parse_sdrf_ok", lambda path: (True, "ok"))
+        monkeypatch.setattr(gate, "fetch_record", lambda acc: {"quantificationMethods": [{"name": "TMT"}]})
+
+    def _file(self, write_sdrf, tmp_path):
+        return str(write_sdrf(BASE_HEADER, [row()]))
+
+    def test_default_run_makes_no_record_check(self, gate, write_sdrf, tmp_path, patched, capsys):
+        assert gate.main([self._file(write_sdrf, tmp_path)]) == 0
+        assert "label_contradicts_record" not in capsys.readouterr().out
+
+    def test_record_labels_reports_an_advisory(self, gate, write_sdrf, tmp_path, patched, capsys):
+        assert gate.main(["--record-labels", self._file(write_sdrf, tmp_path)]) == 0
+        assert "label_contradicts_record" in capsys.readouterr().out
+
+    def test_strict_record_labels_blocks(self, gate, write_sdrf, tmp_path, patched, capsys):
+        assert gate.main(["--strict-record-labels", self._file(write_sdrf, tmp_path)]) == 1
+
+    def test_unreachable_record_does_not_block(self, gate, write_sdrf, tmp_path, monkeypatch):
+        monkeypatch.setattr(gate, "parse_sdrf_ok", lambda path: (True, "ok"))
+        monkeypatch.setattr(gate, "fetch_record", lambda acc: None)
+        assert gate.main(["--strict-record-labels", self._file(write_sdrf, tmp_path)]) == 0
+
+    def test_defect_already_on_the_baseline_is_not_new(self, gate, write_sdrf, tmp_path, patched, monkeypatch):
+        head = write_sdrf(BASE_HEADER, [row()], root=tmp_path / "head")
+        write_sdrf(BASE_HEADER, [row()], root=tmp_path / "base")
+        monkeypatch.chdir(tmp_path / "head")
+        rel = str(head.relative_to(tmp_path / "head"))
+        assert gate.main(["--baseline", str(tmp_path / "base"), "--strict-record-labels", rel]) == 0
+
+    def test_defect_introduced_against_a_clean_baseline_blocks(self, gate, write_sdrf, tmp_path, patched, monkeypatch):
+        head = write_sdrf(BASE_HEADER, [row()], root=tmp_path / "head")
+        write_sdrf(BASE_HEADER, [row(label="NT=TMT126;AC=MS:1002616")], root=tmp_path / "base")
+        monkeypatch.chdir(tmp_path / "head")
+        rel = str(head.relative_to(tmp_path / "head"))
+        assert gate.main(["--baseline", str(tmp_path / "base"), "--strict-record-labels", rel]) == 1
+
+
+class TestGenericLabelling:
+    def test_isotope_labeling_without_a_reagent_is_not_label_free(self, gate, write_sdrf):
+        p = write_sdrf(BASE_HEADER + [MOD], [with_mod(TMT_MOD, label="NT=isotope labeling;AC=PRIDE:0000310")])
+        found = gate.content_check(str(p))
+        assert "label_free_with_label_modification" not in found
+
+    def test_generic_labelling_is_not_compared_with_the_record(self, gate, write_sdrf):
+        p = write_sdrf(BASE_HEADER, [row(label="NT=isotope labeling;AC=PRIDE:0000310")])
+        assert gate.record_label_defect(str(p), {"tmt"}) == {}

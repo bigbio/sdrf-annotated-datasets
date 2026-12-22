@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD052904.sdrf.tsv",
+  "artifact_sha256": "6d68368cb7c59964543d65230e7ee3ceb4f70511d2d098bfece468a8eab26329",
+  "verdict": "PASS",
+  "summary": "Independent review of the 6-row PXD052904 SDRF (NXT2 vs IgG pulldowns from human testis lysate 2 plus one NXT2 pulldown of pooled obstructive-azoospermia lysate 3) found no blocker or important issues. Official validation passes for ms-proteomics and human; all ontology terms resolve and are non-obsolete; every deposited RAW is mapped once; design matches Supplementary Data 3-5. Remaining findings are minor inference/provenance notes.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh-context reviewer agent launched from a caller instruction file; did not read producer transcript, reasoning, or the earlier review-report-1.json; re-derived requirements from spec (sdrf-skills dcb2a41), PRIDE API, local evidence copies and OLS4."
+  },
+  "evidence_manifest": "annotations/PXD052904.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "templates.yaml: ms-proteomics 1.1.0 (technology layer) + human 1.1.0 (sample layer) both extend sample-metadata; declared via comment[sdrf template] NT=ms-proteomics;VV=v1.1.0 and NT=human;VV=v1.1.0, comment[sdrf version] v1.1.0. Required columns present; reserved words used where TERMS.tsv allows them (age/ancestry not available; modification parameters not available, allow_not_available=true; biological replicate/individual 'pooled' allowed). comment[cleavage agent details] disallows 'not available' so a value is required. 6 unique source names / assay names / data files; no duplicate rows; sdrf-tools structure OK."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "OLS4: MS:1002523 Q Exactive HF, MS:1001251 Trypsin, MS:1000422 beam-type CID (HCD synonym), PRIDE:0000599 Iodoacetamide (IAA), PRIDE:0000627 Data-dependent acquisition, UBERON:0000473 testis, EFO:0001272 adult, PATO:0000461 normal, HP:0011962 Obstructive azoospermia (imported in EFO/MONDO), CHMO:0001691 immunoprecipitation (in PRIDE ontology) - all resolve, none obsolete. sdrf-tools check: 10/10 verified, 0 label mismatches, CLEAN."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE v3 record (organism 9606, BTO testis, DDA, Q Exactive dropdown, MOD:00397 identified PTM, protocol: Q Exactive HF, DDA, MS1 350-1750 m/z, HCD) and paper Methods/Results (Dicke et al. Nat Commun 2025): lysate 2 from a transgender person with full spermatogenesis, 3 NXT2 + 2 IgG pulldowns; lysate 3 = pooled biopsies of 3 men with obstructive azoospermia (HP:0011962), N=1. Supplementary Data 3/4 columns IgG_1, IgG_2, NXT2_1-3 match RAW names; Supplementary Data 5 uses same IgG_1/IgG_2 values plus one NXT2 column with distinct abundances, supporting NXT2_4 = lysate 3. Instrument Q Exactive HF confirmed by paper and .msf InstrumentDescription. Trypsin inferred from same lab/facility deposit PXD017772 (re-fetched from PRIDE API, protocol confirms trypsin digestion of Dynabeads IP at Turku Proteomics Facility)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Live PRIDE files/all for PXD052904 (projectAccessions verified = PXD052904): 13 files, 6 RAW (231208_IgG_1/2, 231208_NXT2_1-4), 6 .msf SEARCH, 1 checksum. Each RAW appears exactly once in comment[data file]; no non-raw or invented files."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: 6 runs = 2 IgG (lysate 2) + 3 NXT2 (lysate 2) + 1 NXT2 (pooled lysate 3), matching Supplementary Data 3-5 and Results (Methods' '3 replicates from lysate 1 & 2 each' agrees on 3 NXT2 for lysate 2). Factors bait x disease give 3 conditions (IgG|normal 2, NXT2|normal 3, NXT2|OA 1); characteristics[bait]/[disease] equal their factor values per row. Biological replicates numbered within bait; technical replicate 1 and fraction 1 everywhere (one RAW per pulldown, no fractionation). convert-openms succeeds."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Every value traced to PRIDE, paper, supplementary tables, .msf metadata or the cited PXD017772 cross-reference. Unknowns left as 'not available' (age, ancestry, modification parameters); tolerances and reduction reagent omitted rather than invented. Two inferred values (Trypsin, IAA) are explicitly flagged in the manifest limitations; the cleavage-agent column cannot be 'not available'. No material omitted evidence found (lysate 1 pulldowns are not in this deposit)."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Reviewer re-ran on sha256 6d68368c...: parse_sdrf validate-sdrf -t ms-proteomics -t human -> 'Everything seems to be fine' exit 0; sdrf-tools check -> CLEAN exit 0; sdrf-tools score -> 96/100 exit 0 (missing recommended tolerance and cell type columns only); sdrf-tools structure -> OK exit 0; sdrf-tools schema-check evidence manifest -> valid exit 0."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "comment[cleavage agent details] rows 1-6",
+      "message": "Trypsin is inferred from a different deposit (PXD017772, same lab and facility), not stated for this dataset. Correction criterion: keep only while no dataset-specific source exists; replace if the submitters, facility protocol or a search result for PXD052904 names the enzyme.",
+      "evidence": "PXD052904 PRIDE record, paper Methods and the spectrum-export-only .msf files do not mention the digestion enzyme; column disallows 'not available'; inference documented in manifest limitations."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "comment[alkylation reagent] rows 1-6",
+      "message": "Iodoacetamide rests only on the PRIDE identifiedPTMs entry MOD:00397, not on a described alkylation step. Correction criterion: acceptable as is; switch to 'not available' if MOD:00397 is shown to be a submission-form default rather than a searched modification.",
+      "evidence": "Paper and PRIDE protocols describe no reduction/alkylation; PRIDE identifiedPTMStrings = MOD:00397 iodoacetamide derivatized residue."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "characteristics[disease] / factor value[disease] row 6",
+      "message": "Supplementary Data 5 labels the lysate-3 column 'Abundance_NXT2_NOA' (non-obstructive) while Methods and Results state obstructive azoospermia with HP:0011962. The SDRF follows the text, which is the better-supported reading. Correction criterion: none required; mention the discrepancy if the producer writes curator notes.",
+      "evidence": "manuscript.txt Methods line 78 and Results line 121 vs MOESM7 header row."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "row 6 (231208_NXT2_4)",
+      "message": "Mapping of 231208_NXT2_4 to pooled lysate 3 is by elimination (no explicit file map), and the obstructive-azoospermia condition has n=1 with no matched lysate-3 IgG control, so disease is confounded with lysate/donor. Correction criterion: no change required; the limitation is already recorded in the manifest.",
+      "evidence": "Supplementary Data 5 reuses lysate-2 IgG_1/IgG_2 values; its NXT2 abundances differ from NXT2_1-3 in Supplementary Data 3."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[enrichment process] rows 1-6",
+      "message": "CHMO:0001691 immunoprecipitation is not a descendant of EFO:0009090 as TERMS.tsv expects; no EFO/PRIDE child term covers antibody pulldown. Correction criterion: replace if a suitable EFO:0009090 descendant becomes available.",
+      "evidence": "OLS4 hierarchicalDescendants of EFO:0009090 lists no immunoprecipitation term; validator does not error."
+    },
+    {
+      "severity": "minor",
+      "category": "spec",
+      "location": "characteristics[bait] / factor value[bait]",
+      "message": "characteristics[bait] is not defined in TERMS.tsv or any template; it is a valid custom column but free-text. Correction criterion: optional - none required for approval.",
+      "evidence": "grep for 'bait' across spec/sdrf-proteomics returns no hits."
+    }
+  ]
+}

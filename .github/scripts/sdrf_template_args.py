@@ -12,7 +12,10 @@ import sys
 from pathlib import Path
 
 _NAME = re.compile(r"[a-z][a-z0-9-]*")
-_VERSION = re.compile(r"v?[0-9]+(?:\.[0-9]+)*(?:[-+][0-9A-Za-z.-]+)?")
+# Numbers separated by dots, then an optional suffix: a pre-release or build part after '-' or '+'
+# ('2.0.0-dev', '1.0.0+5'), or letters and then digits at the end ('1.1.0rc1'). A letter in place of
+# a dot or a number ('v1.l.0', 'v1l.0') is not a version.
+_VERSION = re.compile(r"v?[0-9]+(?:\.[0-9]+)*(?:[-+][0-9A-Za-z.-]+|[A-Za-z]+[0-9]*)?")
 _NO_TEMPLATE = {"", "not available", "not applicable"}
 
 
@@ -29,7 +32,12 @@ def declared_name(value):
     version = None
     if pairs:
         name = pairs.get("nt", "")
-        version = pairs.get("vv", pairs.get("version"))
+        # Every version given is checked, not only the one sdrf-pipelines reads (VV, else version).
+        # Stricter than sdrf-pipelines: an empty VV= is an error, also next to a version= (upstream
+        # falls back to version=), because an empty key is a broken declaration, not a missing one.
+        for alias in ("vv", "version"):
+            if alias in pairs and not _VERSION.fullmatch(pairs[alias]):
+                raise ValueError(f"Invalid template declaration: {value!r}")
     elif " v" in v:
         name, _, version = v.rpartition(" v")
         version = "v" + version

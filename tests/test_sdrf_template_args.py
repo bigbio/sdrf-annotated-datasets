@@ -32,6 +32,9 @@ def write(tmp_path, header, rows, name="PXD000001.sdrf.tsv"):
     ("human v1.1.0", "human"),             # the older form, still in about a hundred files here
     ("dia-acquisition v1.1.0", "dia-acquisition"),
     ("NT=ms-proteomics", "ms-proteomics"),
+    ("NT=human;VV=v1.1.0rc1", "human"),    # a pre-release written without '-'
+    ("NT=ms-proteomics;VV=2.0.0-dev", "ms-proteomics"),
+    ("NT=human;VV=v1.1.0;version=1.1.0", "human"),
     ("cell-lines", "cell-lines"),
 ])
 def test_declaration_forms_sdrf_pipelines_reads(ta, value, name):
@@ -44,7 +47,10 @@ def test_values_that_declare_no_template(ta, value):
 
 
 @pytest.mark.parametrize("value", ["NT=;VV=v1.1.0", "human/vertebrates", "VV=v1.1.0", "2.0.0",
-                                   "human v1.l.0", "NT=human;VV=vx", "NT=human;VV="])
+                                   "human v1.l.0", "NT=human;VV=vx", "NT=human;VV=",
+                                   "NT=human;version=abc", "NT=human;VV=2.0.0;version=abc",
+                                   "NT=human;VV=abc;version=2.0.0", "NT=human;VV=v1l.0",
+                                   "NT=human;version=1x.2", "NT=human;VV=;version=1.1.0"])
 def test_a_value_that_names_no_template_is_an_error(ta, value):
     with pytest.raises(ValueError, match="Invalid template declaration"):
         ta.declared_name(value)

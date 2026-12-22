@@ -1,0 +1,18 @@
+# PXD069182 annotation blocked
+
+PXD069182 (Androctonus mauretanicus venom characterisation and SARS-CoV-2 entry inhibitor screening, Pasteur Institute of Morocco; Front Pharmacol 2025, DOI 10.3389/fphar.2025.1678606) has no defensible SDRF from the deposited files.
+
+Evidence actually checked (2026-12-01):
+- PX record via ProteomeCentral PROXI (`resultType=full`): 1 "raw" file (`FUNC001..DAT`), 6 instruments, species "mixed culture metagenome", "No PTMs".
+- PRIDE FTP folder listing and `checksum.txt`: `checksum.txt` shows the files are flattened members of ONE Waters/MassLynx folder `170332AC.raw\` (ANALOGS..DAT/INF, DS_STORE, extern_.inf, FUNC001..DAT/IDX, FUNCTNS-.INF, HEADER-.TXT, INLET-.INF) plus an `SM\` folder (A1-A25, C1, C1-OLD-R, BSA-100fmol-*, Blank-* `-pro.htm`/`-pep` pages and two `Instrumentation-report-*.xlsx`). So the deposit holds exactly one raw run, `170332AC.raw` (9.7 MB FUNC001..DAT), not 25 fractions.
+- `HEADER-.TXT` of that run: Acquired Name 170401AD (differs from the folder name 170332AC), acquired 02-Apr-2017, Job Code 170331LCMS01, Sample Description "Am MLU VVA", Instrument field empty; `extern_.inf`: single function, ES+, `E:\VenX.PRO\ACQUDB\170331LCMS01.EXP`. Instrument model is not stated in the files; the paper names a Micromass Quattro micro triple quadrupole for intact masses, so this run is probably an intact-mass run, but that is an inference only.
+- `A13-pro.htm` (representative of A1-A25, C1): these are Agilent **Spectrum Mill** protein/peptide summaries (data directory `msdataSM\121001-00069-DP/B2`, SwissProt FEB 2012 fasta, files `B2-Pos-aMSMS-30_*`), i.e. a 2012 Agilent Q-TOF project searched against a generic SwissProt DB. Hits are Pongo/Mesocricetus albumin, chicken trypsin and Drosophila Pde11, with no scorpion proteins. They are unrelated to the single Waters raw run, are not described in the paper (which used PEAKS 7.5 with Agilent 6520 Q-TOF and Q Exactive Plus), and carry no sample or fraction key. The earlier "A1-A25 = HPLC fractions" guess is not supported.
+- The `Instrumentation-report-*.xlsx` files were listed (12 KB each, identical SHA-1 in checksum.txt) but are binary and could not be read in the browser (download only); their content is unchecked.
+- Paper (Frontiers full text via WebFetch, first ~200k chars): title/authors match the PX record and the Data Availability statement cites PXD069182. Methods: RP-HPLC fractions, DTT/IAA, trypsin and Lys-C separately, intact masses on Micromass Quattro micro, peptides on Agilent Q-TOF 6520 (nano-LC 1200) and Thermo Q Exactive Plus (UltiMate 3000), DDA, PEAKS 7.5. The paper does not name the deposited file names, so none of the Q-TOF/Q Exactive raw data is in the deposit.
+
+Why blocked:
+- The only raw data is one Waters run fragment whose instrument, sample ("Am MLU VVA" only, undecoded) and acquisition type are not stated; the paper's peptide data (Agilent, Thermo) were not deposited as raw files. An SDRF would consist of guessed instrument, guessed sample identity and no stated digestion/labelling for that run.
+- The 40+ result pages cannot be tied to any raw file and do not correspond to the paper's workflow.
+- PX metadata is unreliable (species "mixed culture metagenome" NEWT:1306859; "No PTMs"; six instruments listed).
+
+What would unblock: the submitter confirming what `170332AC.raw` is and what "Am MLU VVA" means, the actual Agilent `.d` / Thermo `.raw` files and their fraction map, or the Instrumentation-report xlsx contents if they carry a run list. At most a one-row sandbox (A. mauritanicus venom, intact-mass run, instrument inferred) would be possible; not written because every sample/instrument value would be inferred.

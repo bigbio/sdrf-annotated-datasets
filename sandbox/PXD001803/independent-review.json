@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD001803/PXD001803.sdrf.tsv",
+  "artifact_sha256": "ec6b90c4a7438f92c3f33dd9f57a37b86a126baeb3ce71521a575d5d397e779b",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issue. Six deposited gel-band RAW files are represented as six electrophoretic fractions of one Arabidopsis leaf source; opaque fraction numbers do not assert a w1-w5/LHCII mapping.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer context; producer transcript, reasoning, and prior verdicts were not inspected."
+  },
+  "evidence_manifest": "sandbox/PXD001803/evidence_manifest.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv, templates.yaml, ms-proteomics 1.1.0 and plants 1.1.0. All six rows have 23 fields; repeated template and modification columns have permitted multiple cardinality. The official combined validator and sdrf-tools structure both exited 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official parse_sdrf validation with --use_ols_cache_only and both active templates exited 0; sdrf-tools check --offline exited 0 with zero hallucinated terms, label mismatches, wrong ontology terms, or UNIMOD swaps. Project record independently names Arabidopsis thaliana (NEWT:3702), leaf (BTO:0000713), and LTQ (MS:1000447); six Mascot CSVs support trypsin and the two modification labels."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "scratchpad/PXD001803/project.json identifies accession PXD001803 and says its six files correspond to w1-w5 plus LHCII gel bands after clear-native PAGE. The publication DOI 10.1038/ncomms7675 identifies the PXD001803 deposition and Arabidopsis clear-native PAGE experiment. The six matching Mascot CSV headers each show Trypsin, Carbamidomethyl (C) fixed, Oxidation (M) variable, precursor 1.2 Da, fragment 0.8 Da. Each six accession-scoped RAW header excerpts identifies Thermo Finnigan LTQ and includes MS/MS and dynamic exclusion method text."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 12 entries of scratchpad/PXD001803/files.json have projectAccessions exactly [PXD001803]. The six unique SDRF comment[data file] values equal the six deposited .raw filenames exactly; the other six deposited entries are matching .CSV search outputs."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed one source, one biological replicate identifier, six distinct assay names and data files, six distinct integer fraction identifiers 1-6, one technical replicate identifier, and label-free values. The ms-proteomics template explicitly requires one row per fraction with a shared source name. PRIDE states there are six clear-native gel bands but supplies no RAW-to-band mapping. The numeric IDs are opaque and only preserve one-to-one fraction identity; no w1-w5/LHCII label or electrophoretic order is asserted."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No unsupported band assignment, plant developmental stage, strain, growth condition, treatment, or disease is asserted. The six unresolved band identities are documented in sandbox/PXD001803/unresolved_band_map.tsv. A factor value is unnecessary because the source record does not establish a comparison factor for these fractionated runs."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s sandbox/PXD001803/PXD001803.sdrf.tsv -t ms-proteomics -t plants --use_ols_cache_only: exit 0, 'Everything seems to be fine'; sdrf-tools structure: exit 0; sdrf-tools check --offline: exit 0, CLEAN; sdrf-tools score: exit 0, 95/100. Online sdrf-tools check could not resolve www.ebi.ac.uk and is superseded by its offline mode for this review."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "source evidence",
+      "location": "comment[fraction identifier] rows 1-6",
+      "message": "The six opaque numeric fraction IDs cannot be translated to w1-w5/LHCII labels from available deposit metadata.",
+      "evidence": "The PRIDE project describes the six bands collectively but neither project.json nor files.json names a RAW-to-band mapping. Preserve the opaque labels unless a primary per-file map becomes available.",
+      "correction_criterion": "Optional: attach a primary per-file band map before assigning named gel bands."
+    }
+  ]
+}

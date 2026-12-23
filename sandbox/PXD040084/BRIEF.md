@@ -1,0 +1,10 @@
+# PXD040084: 293T runs wait for a curator decision
+`PXD040084-293T.sdrf.tsv` (15 runs) is held in `sandbox/` because it does not pass the repository review gate. The other runs of the deposit are annotated in `datasets/PXD040084/`. The same 15 runs are also in PXD018659.
+## Blocker
+The gate reports `label_free_with_label_modification`. Each run holds one sample and no label tells samples apart, so `comment[label]` is `label free sample`. For 6 of the 15 samples the cells were fed heavy methionine (`Label:13C(1)2H(3)` on M) to mark newly made proteins, so it is a search modification. It is not a spiked-in standard and not a SILAC channel. Dropping it would misstate the experiment, and so would a SILAC label.
+## What would resolve it
+A decision by a curator, either:
+- a gate rule that accepts a label-free sample with a heavy-label search modification, or
+- guidance on how such samples should be encoded instead.
+
+The same question is open for `sandbox/PXD012797` and `sandbox/PXD024809`. The annotation is otherwise complete, was reviewed by an independent agent and passes `parse_sdrf validate-sdrf`.

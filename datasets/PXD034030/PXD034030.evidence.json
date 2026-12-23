@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD034030.sdrf.tsv",
+  "artifact_sha256": "f1a22b29e5b0bccda3d43a6710f6c328420fbc83beeb9e8e3f7e688e418d28ab",
+  "dataset": "PXD034030",
+  "sources": [
+    {
+      "id": "pride_record",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD034030 (local copy: evidence/pride.json)"
+    },
+    {
+      "id": "deposit_filelist",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/files/PXD034030 (local copy: evidence/files.json; runs listed inside the per-sample zip archives)"
+    },
+    {
+      "id": "manuscript_abstract",
+      "kind": "publication",
+      "location": "Europe PMC PMID 36058540, DOI 10.1016/j.jprot.2022.104713 (local copy: evidence/manuscript.txt; abstract only, Europe PMC holds no open full text)"
+    },
+    {
+      "id": "sdrf_spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc (:spec-version:) and /opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml (template releases)"
+    },
+    {
+      "id": "annotation_build",
+      "kind": "annotation-build",
+      "location": "samples.tsv, technical.tsv and `sdrf-tools build` (sdrf-pipelines 2.0.0) in this working directory"
+    },
+    {
+      "id": "ontology_lookup",
+      "kind": "ontology",
+      "location": "EBI OLS4 via `sdrf-tools ols` (PRIDE, MS, UBERON, PATO, DOID, NCBITaxon) and /opt/sdrf-skills/spec/sdrf-proteomics/TERMS.tsv"
+    }
+  ],
+  "claims": [
+    {
+      "id": "organism",
+      "location": "characteristics[organism], rows 1-149",
+      "value": "Homo sapiens (NCBITaxon:9606)",
+      "source_ids": ["pride_record", "manuscript_abstract"],
+      "evidence": "PRIDE record organisms: NEWT:9606 'Homo sapiens (human)'. Abstract: 'We analyzed the blood plasma of 50 older adults, 19 with LLD and 31 controls'.",
+      "locators": {"pride_record": "organisms[0]", "manuscript_abstract": "ABSTRACT, sentence 4"}
+    },
+    {
+      "id": "sample_type",
+      "location": "characteristics[sample type], rows 1-149",
+      "value": "study sample",
+      "source_ids": ["pride_record"],
+      "evidence": "The forty-nine measured plasma samples are the study material of the cohort comparison: 'We used a convenience sample of 50 participants, 19 with LLD, and 31 non-depressed subjects (controls).' No sample of the deposit is a control/bridge/calibration/blank/standard role.",
+      "locators": {"pride_record": "sampleProcessingProtocol, sentence 1"}
+    },
+    {
+      "id": "organism_part",
+      "location": "characteristics[organism part], rows 1-149",
+      "value": "blood plasma (UBERON:0001969)",
+      "source_ids": ["pride_record", "manuscript_abstract", "ontology_lookup"],
+      "evidence": "PRIDE sampleProcessingProtocol: 'The plasma was separated by centrifugation, and plasma aliquots were stored at -80 C until assessment.' and 'A low-abundance fraction of plasma proteins was obtained by immunoaffinity chromatography'. Title and abstract: 'Plasma proteomic signature...', 'We analyzed the blood plasma of 50 older adults'. UBERON:0001969 'blood plasma' verified in OLS. The record's organismParts dropdown (Blood cell CL:0000081, Blood platelet BTO:0000132) is not the analysed material and was not used.",
+      "locators": {"pride_record": "sampleProcessingProtocol sentences 3-4; title", "manuscript_abstract": "title and ABSTRACT", "ontology_lookup": "sdrf-tools ols 'blood plasma' -> UBERON:0001969"}
+    },
+    {
+      "id": "disease_control",
+      "location": "characteristics[disease] rows of the 93 control files (source names CTRL_*, fraction files 20190405_LCA_CTRL_*)",
+      "value": "normal (PATO:0000461)",
+      "source_ids": ["pride_record", "deposit_filelist", "ontology_lookup"],
+      "evidence": "PRIDE record: 'We used a convenience sample of 50 participants, 19 with LLD, and 31 non-depressed subjects (controls).' The run names carry the group token CTRL, e.g. 20190405_LCA_CTRL_008_F001.raw. The SDRF specification prescribes 'normal' (PATO:0000461) for healthy/control samples.",
+      "locators": {"pride_record": "sampleProcessingProtocol, sentence 1", "deposit_filelist": "files[] entries 20190405_LCA_CTRL_*", "ontology_lookup": "README.adoc line 815 (characteristics[disease]: use 'normal' PATO:0000461 for controls)"}
+    },
+    {
+      "id": "disease_lld",
+      "location": "characteristics[disease] rows of the 56 LLD files (source names LLD_*, fraction files 20190405_LCA_LLD_*)",
+      "value": "major depressive disorder (DOID:1470)",
+      "source_ids": ["pride_record", "deposit_filelist", "manuscript_abstract"],
+      "evidence": "PRIDE record diseases: DOID:1470 'Major depressive disorder'; 'We used a convenience sample of 50 participants, 19 with LLD'. Run names carry the group token LLD, e.g. 20190405_LCA_LLD_010_F001.raw. Abstract: '19 with LLD'.",
+      "locators": {"pride_record": "diseases[0]; sampleProcessingProtocol sentence 1", "deposit_filelist": "files[] entries 20190405_LCA_LLD_*", "manuscript_abstract": "ABSTRACT"}
+    },
+    {
+      "id": "depletion",
+      "location": "characteristics[depletion], rows 1-149",
+      "value": "depletion",
+      "source_ids": ["pride_record"],
+      "evidence": "'A low-abundance fraction of plasma proteins was obtained by immunoaffinity chromatography using a 4.6mm x 100mm MARS Hu14 Immunodepletion System column (Agilent Technologies) installed in a Waters HPLC system'.",
+      "locators": {"pride_record": "sampleProcessingProtocol, sentence 5"}
+    },
+    {
+      "id": "individual",
+      "location": "characteristics[individual], rows 1-149",
+      "value": "CTRL_<id> / LLD_<id> taken from the deposited run names",
+      "source_ids": ["deposit_filelist"],
+      "evidence": "Every run name encodes group and participant ID, e.g. 20190405_LCA_CTRL_008_F001.raw (group CTRL, participant 008, fraction 1) and 20190405_LCA_LLD_046_F003.raw. Participant IDs are disjoint between the two groups (CTRL: 008,018,023,...,125; LLD: 010,011,017,...,214), so the ID identifies one individual.",
+      "locators": {"deposit_filelist": "files[] (149 run names inside the 50 deposited zip archives)"}
+    },
+    {
+      "id": "data_file",
+      "location": "comment[data file], rows 1-149",
+      "value": "one deposited run name per row",
+      "source_ids": ["deposit_filelist"],
+      "evidence": "files.json lists 149 .raw runs packed in 50 per-sample zip archives (49 archives with 3 runs, 20190405_LCA_LLD_046.zip with 2: F001 and F003). Every comment[data file] value is one of those names.",
+      "locators": {"deposit_filelist": "files[] and archives{}"}
+    },
+    {
+      "id": "assay_name",
+      "location": "assay name, rows 1-149",
+      "value": "file stem of comment[data file]",
+      "source_ids": ["annotation_build", "deposit_filelist"],
+      "evidence": "`sdrf-tools build` derives assay name from the file stem; each fraction of each participant is its own acquisition (assay).",
+      "locators": {"annotation_build": "sdrf-tools build output", "deposit_filelist": "files[]"}
+    },
+    {
+      "id": "fraction_identifier",
+      "location": "comment[fraction identifier], rows 1-149",
+      "value": "1, 2, 3 from the F001/F002/F003 tokens; 1 and 3 for LLD_046",
+      "source_ids": ["deposit_filelist", "pride_record"],
+      "evidence": "Run-name token F00n gives the fraction. 20190405_LCA_LLD_046.zip holds only F001 and F003 (files.json archives: entries 54, runs 2), so that participant's rows carry fraction identifiers 1 and 3. The first-dimension fractionation is stated in the protocol: 'Three discontinuous acetonitrile gradients were used to perform the first-dimension chromatography step with a 2D-RP / RP Acquity UPLC, M-Class system'.",
+      "locators": {"deposit_filelist": "files[] and archives['20190405_LCA_LLD_046.zip']", "pride_record": "sampleProcessingProtocol, sentence 12"}
+    },
+    {
+      "id": "acquisition_method",
+      "location": "comment[proteomics data acquisition method], rows 1-149",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": ["pride_record", "ontology_lookup"],
+      "evidence": "'The spectrometer operated in resolution mode using ion mobility separation (UDMSE); peptides were injected using an electrospray ionization source in positive mode, and data-independent acquisition (DIA) was used.' PRIDE experimentTypes also list HDMSE (PRIDE:0000452). PRIDE:0000450 'Data-independent acquisition' is a child of PRIDE:0000659 (verified in OLS).",
+      "locators": {"pride_record": "sampleProcessingProtocol, sentence 13; experimentTypes[1]", "ontology_lookup": "sdrf-tools ols 'data-independent acquisition' -> PRIDE:0000450"}
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument], rows 1-149",
+      "value": "NT=Synapt G2-Si;AC=MS:1002726",
+      "source_ids": ["pride_record", "ontology_lookup"],
+      "evidence": "Protocol prose (submitter): 'Three discontinuous acetonitrile gradients were used to perform the first-dimension chromatography step with a 2D-RP / RP Acquity UPLC, M-Class system coupled online to a Synapt G2-Si mass spectrometer (Waters Corporation).' The record's instruments[] field gives the parent term MS:1001782 'Synapt MS'; MS:1002726 'SYNAPT G2-Si' is its child, so the two agree. No RAW header was read (the runs are inside large deposited zip archives).",
+      "locators": {"pride_record": "sampleProcessingProtocol, sentence 12; instruments[0] (MS:1001782 Synapt MS)", "ontology_lookup": "sdrf-tools ols 'Synapt G2-Si' -> MS:1002726"}
+    },
+    {
+      "id": "cleavage_agent",
+      "location": "comment[cleavage agent details], rows 1-149",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["pride_record", "ontology_lookup"],
+      "evidence": "sampleProcessingProtocol: 'Proteins were then digested into peptides with trypsin (Promega) at a ratio of 1:100 (w/w trypsin/protein) for 16 h at 37 C.' dataProcessingProtocol: 'the parameters used for the identification report were that digestion was performed with trypsin, with a maximum of one lost cleavage'. Single enzyme, no co-digestion.",
+      "locators": {"pride_record": "sampleProcessingProtocol (digestion sentence); dataProcessingProtocol (identification parameters)", "ontology_lookup": "sdrf-tools ols 'trypsin' -> MS:1001251"}
+    },
+    {
+      "id": "label",
+      "location": "comment[label], rows 1-149",
+      "value": "label free sample (MS:1002038)",
+      "source_ids": ["pride_record", "ontology_lookup"],
+      "evidence": "No reagent is named anywhere in the record or abstract; dataProcessingProtocol: 'Progenesis QI for Proteomics software (version 4.0) was used to process the spectra and normalize their abundances. Quantification was performed using the Hi-N (Hi3) method' and the record's quantificationMethods give PRIDE:0000440 'Normalized Spectral Abundance Factor - NSAF' - label-free, spectrum-count based quantification.",
+      "locators": {"pride_record": "dataProcessingProtocol sentence 1-2; quantificationMethods[0]", "ontology_lookup": "sdrf-tools ols 'label free sample' -> MS:1002038"}
+    },
+    {
+      "id": "mod_carbamidomethyl",
+      "location": "comment[modification parameters] (first column), rows 1-149",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": ["pride_record"],
+      "evidence": "dataProcessingProtocol: 'Methionine oxidation was selected as a variable modification and cysteine carbamidomethylation was selected as a fixed modification.' Alkylation reagent: 'alkylated with iodoacetamide (300 mM, 30 min, room temperature, in the dark)'.",
+      "locators": {"pride_record": "dataProcessingProtocol, sentence 3; sampleProcessingProtocol (reduction/alkylation sentence)"}
+    },
+    {
+      "id": "mod_oxidation",
+      "location": "comment[modification parameters] (second column), rows 1-149",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": ["pride_record"],
+      "evidence": "dataProcessingProtocol: 'Methionine oxidation was selected as a variable modification and cysteine carbamidomethylation was selected as a fixed modification.' No other modification is named in the record, and PRIDE identifiedPTMStrings say 'No PTMs are included in the dataset'.",
+      "locators": {"pride_record": "dataProcessingProtocol, sentence 3; identifiedPTMStrings[0]"}
+    },
+    {
+      "id": "precursor_tolerance",
+      "location": "comment[precursor mass tolerance], rows 1-149",
+      "value": "20 ppm",
+      "source_ids": ["pride_record"],
+      "evidence": "dataProcessingProtocol: 'The established mass error cutoff was 20ppm.' This is the only mass tolerance stated anywhere in the deposit (Progenesis QI identification); no fragment tolerance and no search-parameter file is deposited.",
+      "locators": {"pride_record": "dataProcessingProtocol (identification parameters)"}
+    },
+    {
+      "id": "elution_conditions",
+      "location": "comment[elution conditions], rows 1-149",
+      "value": "continuous 7 to 85% acetonitrile gradient over 54 minutes (second-dimension RP separation)",
+      "source_ids": ["pride_record"],
+      "evidence": "'The second separation column was programmed to use a continuous 7 to 85% acetonitrile gradient over 54 minutes.' Each injected fraction was analysed with this second-dimension gradient.",
+      "locators": {"pride_record": "sampleProcessingProtocol, sentence 11"}
+    },
+    {
+      "id": "factor_disease",
+      "location": "factor value[disease], rows 1-149",
+      "value": "control (93 rows, source names CTRL_*) / major depressive disorder (56 rows, source names LLD_*)",
+      "source_ids": ["pride_record", "deposit_filelist", "manuscript_abstract"],
+      "evidence": "The only compared variable of the study is late-life depression: 'We used a convenience sample of 50 participants, 19 with LLD, and 31 non-depressed subjects (controls).' The group of each run is given by the run-name token CTRL/LLD. Abstract: 'We found 96 differentially expressed proteins between LLD patients and control individuals.'",
+      "locators": {"pride_record": "sampleProcessingProtocol sentence 1; projectDescription", "deposit_filelist": "files[] group tokens", "manuscript_abstract": "ABSTRACT"}
+    },
+    {
+      "id": "age_sex",
+      "location": "characteristics[age], characteristics[sex], rows 1-149",
+      "value": "not available",
+      "source_ids": ["manuscript_abstract"],
+      "evidence": "No per-sample demographics exist in the record or the abstract: the abstract only says '50 older adults' and 'The age at the first depression episode ranged from 18 to 82 years old' (cohort, not per-sample). Europe PMC holds no open full text, so no sample table could be read; the required columns therefore carry the reserved word.",
+      "locators": {"manuscript_abstract": "ABSTRACT; evidence/manuscript.txt header note 'ABSTRACT ONLY'"}
+    },
+    {
+      "id": "sdrf_version",
+      "location": "comment[sdrf version], rows 1-149",
+      "value": "v2.0.0",
+      "source_ids": ["sdrf_spec"],
+      "evidence": "The specification's :spec-version: is v2.0.0; every new SDRF declares it.",
+      "locators": {"sdrf_spec": "spec/sdrf-proteomics/README.adoc, :spec-version: line"}
+    },
+    {
+      "id": "sdrf_templates",
+      "location": "comment[sdrf template] (4 repeated columns), rows 1-149",
+      "value": "NT=ms-proteomics;VV=v2.0.0, NT=human;VV=v1.1.0, NT=dia-acquisition;VV=v1.1.0, NT=clinical-metadata;VV=v1.0.0",
+      "source_ids": ["sdrf_spec", "pride_record"],
+      "evidence": "templates.yaml latest: ms-proteomics 2.0.0 (core, technology), human 1.1.0 (organism), dia-acquisition 1.1.0 (the deposit is data-independent, UDMSE), clinical-metadata 1.0.0 (a patient/control cohort study).",
+      "locators": {"sdrf_spec": "sdrf-templates/templates.yaml entries human, ms-proteomics, dia-acquisition, clinical-metadata", "pride_record": "sampleProcessingProtocol (DIA); sampleProcessingProtocol sentence 1 (patient cohort)"}
+    },
+    {
+      "id": "annotation_tool",
+      "location": "comment[sdrf annotation tool], rows 1-149",
+      "value": "NT=sdrf-tools;VV=v2.0.0",
+      "source_ids": ["annotation_build"],
+      "evidence": "The SDRF was written by `sdrf-tools build` (sdrf-pipelines 2.0.0) from samples.tsv and technical.tsv in this working directory.",
+      "locators": {"annotation_build": "sdrf-tools build --samples samples.tsv --technical technical.tsv --files evidence/files.json"}
+    },
+    {
+      "id": "technology_type",
+      "location": "technology type, rows 1-149",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["annotation_build", "sdrf_spec"],
+      "evidence": "Filled by `sdrf-tools build` from the ms-proteomics template; the deposit is an untargeted LC-MS/MS plasma proteomics dataset (PRIDE experimentTypes: Shotgun proteomics PRIDE:0000429, HDMSE PRIDE:0000452).",
+      "locators": {"annotation_build": "sdrf-tools build template default", "sdrf_spec": "sdrf-templates/ms-proteomics"}
+    }
+  ],
+  "limitations": [
+    "Full text unavailable: Europe PMC holds only the abstract of Silva-Costa et al., J Proteomics 2022 (PMID 36058540, DOI 10.1016/j.jprot.2022.104713), so no manuscript Methods section could be read; the sampleProcessingProtocol and dataProcessingProtocol of the PRIDE record were used instead. evidence/curated.txt shows the community-repository lookup failed ('HTTP Error 403: rate limit exceeded').",
+    "comment[fragment mass tolerance] is 'not available': no source (abstract, PRIDE protocols, deposited files) states a fragment tolerance, and no search-parameter file is deposited (only Progenesis result tables DB_PROTEINS_REVIEWED_251_alldata2.xls, 20200404_CTRL_vs_LLD_REVIEWED_GROUPED_Pep_MEASUR.xlsx, 20200404_CTRL_vs_LLD_REVIEWED_GROUPED_PROTEIN_MEASUR_ORIGINAL.xlsx). Because of this sentinel parse_sdrf convert-openms stops with 'Cannot read fragment mass tolerance: not available' - a known outcome recorded in references/validation.md, not a format error (validate-sdrf passes).",
+    "comment[dissociation method] is 'not available': neither the abstract nor the PRIDE protocols name an activation method (UDMSE/ion-mobility DIA is described, but no CID/HCD/ETD statement exists); the prefill holds no raw-derived dissociation value.",
+    "characteristics[age] and characteristics[sex] are 'not available' for every row: the deposit has no sample sheet and no per-sample demographics are published in the accessible text (only 'older adults', abstract).",
+    "The record's organismPart dropdown values (Blood cell CL:0000081, Blood platelet BTO:0000132) disagree with the analysed material (plasma, per title, abstract and 'The plasma was separated by centrifugation'); characteristics[organism part] therefore carries blood plasma (UBERON:0001969) and the disagreement is recorded here.",
+    "The record's instruments[] field holds the parent term MS:1001782 'Synapt MS'; the submitter's protocol prose names the child instrument 'Synapt G2-Si mass spectrometer (Waters Corporation)', which is what comment[instrument] carries (MS:1002726). RAW headers were not read (runs are inside large deposited zip archives).",
+    "The first dimension is described as '2D-RP / RP' with 'three discontinuous acetonitrile gradients', but no source states the first-dimension pH, so no PRIDE:0000550 fractionation-method term was claimed; the three fractions appear only as comment[fraction identifier].",
+    "No technical replicates are annotated: every deposited file is one first-dimension fraction of one participant; the deposit records no reinjections, so comment[technical replicate] and characteristics[biological replicate] are absent (validator warnings).",
+    "Participant 20190405_LCA_LLD_046 has only two fractions (F001, F003 in files.json archives); this is a gap in the deposit, not an annotation choice.",
+    "Quantification: the record's quantificationMethods give NSAF (PRIDE:0000440) while dataProcessingProtocol describes Hi-N (Hi3) in Progenesis QI; SDRF has no column for this and both are recorded only here.",
+    "The sample-to-group assignment comes from the CTRL/LLD token in the deposited run names only; no clinical table was accessible to cross-check it."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[precursor mass tolerance]",
+      "reason": "The PRIDE data-processing protocol says 'The established mass error cutoff was 20ppm'; it does not say explicitly whether that is the precursor search tolerance, nor what fragment tolerance Progenesis used.",
+      "candidate_sources": "PRIDE record dataProcessingProtocol; deposited Progenesis result tables (20200404_CTRL_vs_LLD_REVIEWED_GROUPED_Pep_MEASUR.xlsx); publication Methods (not open access)"
+    },
+    {
+      "column": "comment[elution conditions]",
+      "reason": "The 54-minute 7-85% acetonitrile gradient is stated for the second separation column; the record does not state the first-dimension gradient percentage per fraction.",
+      "candidate_sources": "PRIDE record sampleProcessingProtocol sentence 11-12 ('Details of the 2DLC-UDMSE method optimiz...' is truncated in the record)"
+    },
+    {
+      "column": "characteristics[sample type]",
+      "reason": "All 50 samples are annotated as 'study sample'; the PRIDE record does not label any run as an internal standard, pool or reference, but a pooled QC injection cannot be excluded from run names alone.",
+      "candidate_sources": "evidence/files.json archive listing; deposited Progenesis result tables"
+    }
+  ]
+}

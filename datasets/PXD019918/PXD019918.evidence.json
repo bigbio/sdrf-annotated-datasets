@@ -1,0 +1,601 @@
+{
+ "schema_version": 1,
+ "artifact": "revised/PXD019918.sdrf.tsv",
+ "dataset": "PXD019918",
+ "sources": [
+  {
+   "id": "pride-record",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "1402ef3bdc53f024c3e1d94085455a19ec180d56c1c087bd915b8e6d4fa2823c"
+  },
+  {
+   "id": "pride-files",
+   "kind": "repository",
+   "location": "evidence/files.json",
+   "sha256": "88aac887a4e88555815bb95b6204f7130a64d7e6ed8983d6bcaf2ce36d2ebbdc"
+  },
+  {
+   "id": "deposit-sheet",
+   "kind": "supplementary",
+   "location": "evidence/meta.tsv (converted from https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/03/PXD019918/S184100_Lung_iTRAQ_raw_metadata.xlsx; the downloaded workbook is evidence/meta.xlsx, sha256 b190d59afc33d812fccb2cfaba615a9bee6777dad2ba918cf8b81c111ba3baf3)",
+   "sha256": "6c097d4bd5ceb28c8394153d72d49881b732cb7db3abf310034e8efc202bbe1e"
+  },
+  {
+   "id": "deposit-pepxml",
+   "kind": "search-output",
+   "location": "evidence/pep_head.xml (first 300000 bytes of https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/03/PXD019918/20181008_S184100_LUNG-L_M4_Set1_2inj_comb_SeqHT_iTRAQ_fix.pep.xml)",
+   "sha256": "f5d7546a7588e1f56bd55ef55a0335519484714bd8f674fa30013551bc6e3e2b"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+  },
+  {
+   "id": "tool",
+   "kind": "tool",
+   "location": "/opt/sdrf-skills/tools/build.py (sdrf-tools 0.1.0 with sdrf-pipelines 2.0.0)"
+  },
+  {
+   "id": "deposit-pepxml-all30",
+   "kind": "search-output",
+   "location": "revised/PXD019918.pep-parameters.tsv \u2014 the SequestHT parameter block extracted from the first 450000 bytes of each of the 30 deposited .pep.xml files, fetched by HTTP range request from https://ftp.ebi.ac.uk/pride/data/archive/2021/03/PXD019918/<name> (ftp.pride.ebi.ac.uk was intermittently unreachable); the per-file sha256 of the bytes read is a column of that table",
+   "sha256": "64468fe9400016e0e06e3554543b759382f35b5f77f9dfb320b82f31f705eae5"
+  },
+  {
+   "id": "spec-terms",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics/TERMS.tsv",
+   "sha256": "934a02a776b757d9960b6bdbea35eb626425402686eb9a3ba54d7786193e3963"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, rows 1-320 (every data row)",
+   "value": "S184100_Lung-L_<M3|M4|M7>_Set<N>_<sample id>_(<group>)_BR<n>",
+   "source_ids": [
+    "deposit-sheet"
+   ],
+   "evidence": "Every source name is the deposited sheet's SampleID with its trailing '_TR1' token dropped. The sheet's suffix pairs the set index (_BR<n>) with a technical-replicate token, and every source name ends in _TR1 while its two rows are comment[technical replicate] 1 (fast method) and 2 (sensitive method); keeping that token in the identifier contradicts the replicate column, so it was removed. Nothing else changed: 160 source names, each one biological sample with two analytical runs.",
+   "locators": {
+    "deposit-sheet": "meta.tsv column SampleID, 160 distinct values, trailing _TR1 dropped"
+   }
+  },
+  {
+   "location": "characteristics[sample type], the 260 rows of the 130 non-REFMIX source names",
+   "value": "study sample",
+   "source_ids": [
+    "deposit-sheet",
+    "pride-record",
+    "spec-terms"
+   ],
+   "evidence": "Those channels are lung samples of one of the five exposure groups of the study, i.e. the samples under investigation. PRIDE:0000895 lists 'study sample' among its children (TERMS.tsv sample type value list).",
+   "locators": {
+    "deposit-sheet": "meta.tsv column SampleID / GroupID (a group token, not REFMIX)",
+    "spec-terms": "row 'sample type': PRIDE (children of PRIDE:0000895), values include study sample, reference"
+   }
+  },
+  {
+   "location": "characteristics[sample type], the 60 rows of the 30 REFMIX source names",
+   "value": "reference",
+   "source_ids": [
+    "pride-record",
+    "deposit-sheet",
+    "spec-terms"
+   ],
+   "evidence": "The record states 'one pooled reference mix combining all samples was included in each iTRAQ set', and the sheet names those samples REFMIX with GroupID 'not available'; the sample's role in the design is therefore a reference channel, not a study sample. PRIDE:0000895 has both 'reference' (PRIDE:0000899) and 'pooled' among its children: the role is written as sample type 'reference' and the composition as characteristics[pooled sample]=pooled, so the two facts are not duplicated in one column.",
+   "locators": {
+    "pride-record": "sampleProcessingProtocol",
+    "deposit-sheet": "meta.tsv column SampleID token REFMIX, GroupID 'not available'",
+    "spec-terms": "row 'sample type': values include reference, pooled, bridge"
+   }
+  },
+  {
+   "location": "characteristics[organism], rows 1-320 (every data row)",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride-record",
+    "deposit-sheet"
+   ],
+   "evidence": "Record organism NCBITaxon:10090 Mus musculus; sheet Organism 'Mus musculus' / Organism Ontology Entry NCBITaxon_10090.",
+   "locators": {
+    "pride-record": "organism[0] = MS/NCBITaxon 10090 Mus musculus",
+    "deposit-sheet": "meta.tsv column Organism"
+   }
+  },
+  {
+   "location": "characteristics[organism part], rows 1-320 (every data row)",
+   "value": "lung",
+   "source_ids": [
+    "pride-record",
+    "deposit-sheet"
+   ],
+   "evidence": "Record organism part BTO:0000763 Lung; sheet TestedSampleType 'Lung' (FMA_7195); the record states cryoslices of the lung were homogenised.",
+   "locators": {
+    "pride-record": "organismParts[0] = BTO:0000763 Lung",
+    "deposit-sheet": "meta.tsv column TestedSampleType"
+   }
+  },
+  {
+   "location": "characteristics[biological replicate], rows 1-320 (every data row)",
+   "value": "1-10",
+   "source_ids": [
+    "deposit-sheet"
+   ],
+   "evidence": "The value is the iTRAQ set index _BR<n> of the sheet's SampleID. Within one sampling time every set holds exactly one animal of each exposure group present at that time (meta.tsv: each of the 16 month|group cells contains 10 sets, one animal per set), so the set index is the biological-replicate index inside its (sampling time, treatment) group and numbers 10 animals per group and time point 1-10. It restarts at each sampling time because each time point is a different set of animals, the same way an SDRF replicate index restarts per condition; the source name, not this integer, identifies a single animal across the file. The record's phrase 'eight replicates' is not used as the index because the sheet lists ten sets per month.",
+   "locators": {
+    "deposit-sheet": "meta.tsv columns SampleID (_BR<n>) and MultiplexID/GroupID (16 month|group cells x 10 sets)"
+   }
+  },
+  {
+   "location": "characteristics[pooled sample], the 60 REFMIX rows",
+   "value": "pooled",
+   "source_ids": [
+    "pride-record",
+    "deposit-sheet"
+   ],
+   "evidence": "Record: 'one pooled reference mix combining all samples was included in each iTRAQ set'; the sheet names those samples REFMIX.",
+   "locators": {
+    "pride-record": "sampleProcessingProtocol",
+    "deposit-sheet": "meta.tsv column SampleID token REFMIX"
+   }
+  },
+  {
+   "location": "characteristics[pooled sample], the 260 non-REFMIX rows",
+   "value": "not pooled",
+   "source_ids": [
+    "deposit-sheet",
+    "pride-record"
+   ],
+   "evidence": "Those rows carry a single AnimalID each (a single mouse), so the channel is one animal's lung and not a mixture; only the REFMIX channels are mixtures.",
+   "locators": {
+    "deposit-sheet": "meta.tsv column AnimalID (numeric for these rows)"
+   }
+  },
+  {
+   "location": "characteristics[disease], rows 1-320 (every data row)",
+   "value": "normal",
+   "source_ids": [
+    "pride-record"
+   ],
+   "evidence": "The record describes healthy female C57BL/6 mice randomly assigned to e-vapor, cigarette-smoke and air groups: an inhalation toxicology study of healthy animals, with no disease model and no disease variable.",
+   "locators": {
+    "pride-record": "projectDescription"
+   }
+  },
+  {
+   "location": "characteristics[material type], rows 1-320 (every data row)",
+   "value": "tissue",
+   "source_ids": [
+    "pride-record",
+    "deposit-sheet"
+   ],
+   "evidence": "Record: 'Alternate cryoslices of the lung were homogenized'; the sheet's TestedSampleType is Lung, i.e. organ tissue, not cells or a cell line.",
+   "locators": {
+    "pride-record": "sampleProcessingProtocol",
+    "deposit-sheet": "meta.tsv column TestedSampleType"
+   }
+  },
+  {
+   "location": "characteristics[sampling time], rows 1-320 (every data row)",
+   "value": "3 month / 4 month / 7 month",
+   "source_ids": [
+    "deposit-sheet",
+    "pride-record",
+    "spec-terms"
+   ],
+   "evidence": "The sheet's MultiplexID and GroupID carry the study month of the set (S184100_Lung-L_M4_Set1, '3R4F-Month4'); the record describes exposure 'for up to 7 months' with switching or cessation of the 3R4F groups 'after the first 3 months', so the month token is the time point at which the lungs were taken. Month is written with the singular unit the sample-metadata template's number_with_unit validator lists. Corroboration that the month token is the sampling time and not the exposure assignment: the month-3 sets contain only Sham, 3R4F and Test Red channels and no Switching or Cessation channel, which is what the record's design requires (switching and cessation start after the first three months), and the month-4 and month-7 sets carry all five groups.",
+   "id": "sampling-time",
+   "locators": {
+    "deposit-sheet": "meta.tsv columns MultiplexID and GroupID",
+    "pride-record": "projectDescription"
+   }
+  },
+  {
+   "location": "characteristics[treatment], rows of the 260 rows whose source name carries a group token (all rows except the 60 REFMIX rows)",
+   "value": "Sham Control / 3R4F CS / Test Red / Switching / Cessation",
+   "source_ids": [
+    "pride-record",
+    "deposit-sheet",
+    "spec-terms"
+   ],
+   "evidence": "Record: 'mice were randomly assigned ... to one of five exposure groups: Sham Control, 3R4F CS, Test Red, Switching, and Cessation'; the sheet's group token in SampleID/GroupID maps Sham->Sham Control, 3R4F->3R4F CS, Test Red->Test Red, Switching->Switching, Cessation->Cessation. Month-3 sets contain only Sham, 3R4F and Test Red, which matches the design (switching and cessation start after 3 months). Ontology status of the five labels, checked in OLS: 'Sham Control' resolves to NCIT:C184727; 'Switching' is an exact synonym of NCIT:C210058 'Tobacco Product Use Switching'; 'Cessation' has the near-equivalent NCIT:C17427 'Smoking Cessation'; '3R4F CS' (the University of Kentucky 3R4F reference cigarette) and 'Test Red' (the MarkTen e-vapor formulation) are product names with no NCIT or EFO term. The deposit's own five labels are kept for all five levels rather than mapping only part of the factor to ontology labels, so the factor keeps one vocabulary that matches the record and the sheet; validate-sdrf warns on the three values and this deviation is deliberate, not an oversight.",
+   "id": "treatment",
+   "locators": {
+    "pride-record": "projectDescription",
+    "deposit-sheet": "meta.tsv columns SampleID, GroupID"
+   }
+  },
+  {
+   "location": "characteristics[treatment], the 60 REFMIX rows",
+   "value": "not available",
+   "source_ids": [
+    "pride-record",
+    "deposit-sheet"
+   ],
+   "evidence": "The record states the reference mix combines all samples of the set, so a REFMIX channel belongs to no single exposure group; the sheet's GroupID for these rows is also 'not available'.",
+   "locators": {
+    "pride-record": "sampleProcessingProtocol",
+    "deposit-sheet": "meta.tsv column GroupID = 'not available' for REFMIX"
+   }
+  },
+  {
+   "location": "characteristics[developmental stage], rows 1-320 (every data row)",
+   "value": "adult",
+   "source_ids": [
+    "pride-record"
+   ],
+   "evidence": "Record: 'Female C57BL/6 mice (~10 weeks old) were randomly assigned'; the mice were then exposed for 3 to 7 months, so every sampled animal is an adult.",
+   "locators": {
+    "pride-record": "projectDescription"
+   }
+  },
+  {
+   "location": "characteristics[strain or breed], rows 1-320 (every data row)",
+   "value": "C57BL/6",
+   "source_ids": [
+    "pride-record",
+    "deposit-sheet"
+   ],
+   "evidence": "Record title and text name C57BL/6 mice; the sheet's StrainOrLine is 'C57'. No NCBITaxon term exists for the strain, so the label is free text as the template allows.",
+   "locators": {
+    "pride-record": "title, projectDescription",
+    "deposit-sheet": "meta.tsv column StrainOrLine"
+   }
+  },
+  {
+   "location": "characteristics[sex], rows 1-320 (every data row)",
+   "value": "female",
+   "source_ids": [
+    "pride-record"
+   ],
+   "evidence": "Record: 'Female C57BL/6 mice (~10 weeks old) were randomly assigned based on body weight'.",
+   "locators": {
+    "pride-record": "projectDescription"
+   }
+  },
+  {
+   "location": "characteristics[individual], the 260 non-REFMIX rows",
+   "value": "AnimalID (e.g. 457); 'not available' for the one placeholder sample",
+   "source_ids": [
+    "deposit-sheet"
+   ],
+   "evidence": "The sheet has one AnimalID per labelled sample; it is copied verbatim, so the individual mouse behind each channel is recoverable. The single sample the sheet flags PlaceholderSample=YES (S184100_Lung-L_M4_Set3_S-000293466_Placeholder_(3R4F)_BR3) gets 'not available': the sheet marks that row as a placeholder and its AnimalID 486 repeats the 486 of the real month-4 set-1 3R4F animal, so copying it would make two independent biological samples claim one mouse.",
+   "locators": {
+    "deposit-sheet": "meta.tsv columns AnimalID and PlaceholderSample"
+   }
+  },
+  {
+   "location": "characteristics[individual], the 60 REFMIX rows",
+   "value": "not available",
+   "source_ids": [
+    "deposit-sheet"
+   ],
+   "evidence": "The sheet gives AnimalID 'N/A' for the REFMIX samples: a pooled mix has no single animal.",
+   "locators": {
+    "deposit-sheet": "meta.tsv column AnimalID = 'N/A' for REFMIX rows"
+   }
+  },
+  {
+   "location": "assay name, rows 1-320 (every data row)",
+   "value": "the data-file stem",
+   "source_ids": [
+    "pride-files",
+    "tool"
+   ],
+   "evidence": "build sets assay name to the file stem, which is the deposited run name without '.raw'; the channels of one iTRAQ run share it and are told apart by comment[label].",
+   "locators": {
+    "pride-files": "files.json files[]",
+    "tool": "tools/build.py expand(): assay name = _stem(f)"
+   }
+  },
+  {
+   "location": "technology type, rows 1-320 (every data row)",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Filled by build from the declared templates (ms-proteomics 2.0.0 + vertebrates 1.1.0) for a mass-spectrometry proteomics SDRF.",
+   "locators": {
+    "spec": "templates.yaml / ms-proteomics 2.0.0 technology type"
+   }
+  },
+  {
+   "location": "comment[technical replicate], rows 1-320 (every data row)",
+   "value": "1 = fast method, 2 = sensitive method",
+   "source_ids": [
+    "pride-record",
+    "deposit-sheet"
+   ],
+   "evidence": "Record: 'Each sample was injected twice, with two different analytical methods (one fast and another sensitive) on the same column'; the sheet lists the two runs per sample in the columns RAW_File_Method_Fast and RAW_File_Method_Sensitive.",
+   "locators": {
+    "pride-record": "sampleProcessingProtocol",
+    "deposit-sheet": "meta.tsv columns RAW_File_Method_Fast, RAW_File_Method_Sensitive"
+   }
+  },
+  {
+   "location": "comment[data file], rows 1-320 (every data row)",
+   "value": "the 60 deposited .raw run names",
+   "source_ids": [
+    "pride-files"
+   ],
+   "evidence": "Every data file in the SDRF is one of the 60 .raw files of the deposit, and every one of them is used by at least one row.",
+   "locators": {
+    "pride-files": "files.json files[] (60 entries)"
+   }
+  },
+  {
+   "location": "comment[sdrf version], rows 1-320 (every data row)",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The specification version declared for every new SDRF (spec README.adoc :spec-version:, SDRF 2.0.0).",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/README.adoc :spec-version:"
+   }
+  },
+  {
+   "location": "comment[sdrf template], rows 1-320 (every data row)",
+   "value": "NT=ms-proteomics;VV=v2.0.0 and NT=vertebrates;VV=v1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Core templates ms-proteomics (with base and sample-metadata) are pinned to their latest released version 2.0.0; the vertebrate template keeps its released 1.1.0.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml latest: base 2.0.0, sample-metadata 2.0.0, ms-proteomics 2.0.0, vertebrates 1.1.0"
+   }
+  },
+  {
+   "location": "comment[sdrf annotation tool], rows 1-320 (every data row)",
+   "value": "NT=sdrf-tools;VV=v0.1.0",
+   "source_ids": [
+    "tool"
+   ],
+   "evidence": "The file was expanded from samples.tsv / technical.tsv / runs.tsv by sdrf-tools build 0.1.0 over sdrf-pipelines 2.0.0.",
+   "locators": {
+    "tool": "sdrf-skills-tools 0.1.0 dist-info version"
+   }
+  },
+  {
+   "location": "comment[proteomics data acquisition method], rows 1-320 (every data row)",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "deposit-pepxml",
+    "deposit-pepxml-all30"
+   ],
+   "evidence": "The deposited search is a Proteome Discoverer workflow on data-dependent spectra: Spectrum Selector picks precursors (MS1 precursor, intensity threshold) and SequestHT identifies them per MS2 spectrum, followed by Percolator and the Reporter Ions Quantifier; no DIA method is described anywhere in the deposit. The same block appears verbatim in all 30 deposited .pep.xml files (one per iTRAQ set), see revised/PXD019918.pep-parameters.tsv.",
+   "id": "acquisition",
+   "locators": {
+    "deposit-pepxml": "analysis_summary, processing nodes 1-3 (Spectrum Selector: 'Use MS1 Precursor', Sequest HT, Percolator)"
+   }
+  },
+  {
+   "location": "comment[instrument], rows 1-320 (every data row)",
+   "value": "NT=Q Exactive;AC=MS:1001911",
+   "source_ids": [
+    "pride-record"
+   ],
+   "evidence": "Record instruments[0] = MS:1001911 Q Exactive; the sample-processing protocol names a 'Q Exactive mass analyzer (Thermo Fisher Scientific)' coupled to an Easy nanoLC 1000.",
+   "locators": {
+    "pride-record": "instruments[0]; sampleProcessingProtocol"
+   }
+  },
+  {
+   "location": "comment[cleavage agent details], rows 1-320 (every data row)",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "deposit-pepxml",
+    "deposit-pepxml-all30"
+   ],
+   "evidence": "The deposited search summary names the enzyme: 'Enzyme Name: Trypsin (Full)', max missed cleavage sites 2. The record itself does not describe the digest (the reconcile step flags exactly that), so the search output is the citing source. The same block appears verbatim in all 30 deposited .pep.xml files (one per iTRAQ set), see revised/PXD019918.pep-parameters.tsv.",
+   "locators": {
+    "deposit-pepxml": "processing node 2 (Sequest HT): 'Enzyme Name:  Trypsin (Full)'"
+   }
+  },
+  {
+   "location": "comment[label], rows 1-320 (every data row)",
+   "value": "NT=iTRAQ113/115/116/117/118/119;AC=PRIDE:0000531/533/534/535/536/537",
+   "source_ids": [
+    "deposit-sheet",
+    "deposit-pepxml",
+    "deposit-pepxml-all30"
+   ],
+   "evidence": "The sheet names the reporter ion of every sample (column ReporterIon) and the iTRAQ quantification uses those channels; each channel is written as its PRIDE label term. Month-3 sets use channels 113/115/116/119, month-4 and month-7 sets use 113/115/116/117/118/119. The same block appears verbatim in all 30 deposited .pep.xml files (one per iTRAQ set), see revised/PXD019918.pep-parameters.tsv.",
+   "locators": {
+    "deposit-sheet": "meta.tsv column ReporterIon",
+    "deposit-pepxml": "processing node 5 Reporter Ions Quantifier, iTRAQ 8-plex"
+   }
+  },
+  {
+   "location": "comment[fraction identifier], rows 1-320 (every data row)",
+   "value": "1",
+   "source_ids": [
+    "pride-record",
+    "deposit-sheet"
+   ],
+   "evidence": "No fractionation is described: each sample is one iTRAQ set injected once per analytical method, and the sheet maps one raw file per method, so every run is fraction 1 of its injection.",
+   "locators": {
+    "pride-record": "sampleProcessingProtocol",
+    "deposit-sheet": "meta.tsv RAW_File_Method_Fast/Sensitive"
+   }
+  },
+  {
+   "location": "comment[dissociation method], rows 1-320 (every data row)",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "deposit-pepxml",
+    "deposit-pepxml-all30",
+    "spec-terms"
+   ],
+   "evidence": "All 30 deposited .pep.xml files report 'Activation Type: HCD' in the Spectrum Selector and in the analysis summary. HCD is beam-type collision-induced dissociation, whose PSI-MS accession is MS:1000422 (exact synonym HCD); TERMS.tsv allows MS as well as PRIDE for comment[dissociation method], and the MS accession is the one the deterministic ontology check accepts (the previous PRIDE:0000590 was reported as 'wrong ontology' by sdrf-tools check, which then exits 1).",
+   "locators": {
+    "deposit-pepxml": "analysis_summary and node 1: 'Activation Type:  Is HCD'"
+   }
+  },
+  {
+   "location": "comment[precursor mass tolerance], rows 1-320 (every data row)",
+   "value": "50 ppm",
+   "source_ids": [
+    "deposit-pepxml",
+    "deposit-pepxml-all30"
+   ],
+   "evidence": "Search parameter of the deposited SequestHT node: 'Precursor Mass Tolerance: 50 ppm'. The same block appears verbatim in all 30 deposited .pep.xml files (one per iTRAQ set), see revised/PXD019918.pep-parameters.tsv.",
+   "locators": {
+    "deposit-pepxml": "processing node 2 (Sequest HT): 'Precursor Mass Tolerance:  50 ppm'"
+   }
+  },
+  {
+   "location": "comment[fragment mass tolerance], rows 1-320 (every data row)",
+   "value": "0.1 Da",
+   "source_ids": [
+    "deposit-pepxml",
+    "deposit-pepxml-all30"
+   ],
+   "evidence": "Search parameter of the deposited SequestHT node: 'Fragment Mass Tolerance: 0.1 Da'. The same block appears verbatim in all 30 deposited .pep.xml files (one per iTRAQ set), see revised/PXD019918.pep-parameters.tsv.",
+   "locators": {
+    "deposit-pepxml": "processing node 2 (Sequest HT): 'Fragment Mass Tolerance:  0.1 Da'"
+   }
+  },
+  {
+   "location": "comment[modification parameters] (1st column), rows 1-320 (every data row)",
+   "value": "NT=iTRAQ8plex;AC=UNIMOD:730;PP=Any N-term;MT=Fixed",
+   "source_ids": [
+    "deposit-pepxml",
+    "deposit-pepxml-all30"
+   ],
+   "evidence": "Search summary: 'Peptide N-Terminus: iTRAQ8plex / +304.205 Da (Any N-Terminus)' listed with the static modifications, i.e. the reagent acylates every peptide N-terminus. The same block appears verbatim in all 30 deposited .pep.xml files (one per iTRAQ set), see revised/PXD019918.pep-parameters.tsv.",
+   "locators": {
+    "deposit-pepxml": "processing node 2 (Sequest HT): 'Peptide N-Terminus: iTRAQ8plex / +304.205 Da (Any N-Terminus)'"
+   }
+  },
+  {
+   "location": "comment[modification parameters] (2nd column), rows 1-320 (every data row)",
+   "value": "NT=iTRAQ8plex:13C(6)15N(2);AC=UNIMOD:731;TA=K;MT=Fixed",
+   "source_ids": [
+    "deposit-pepxml",
+    "deposit-pepxml-all30"
+   ],
+   "evidence": "Search summary static modification 'iTRAQ8plex / +304.205 Da (K)' in all 30 deposited .pep.xml files. NT is the ontology label UNIMOD:731 itself carries ('iTRAQ8plex:13C(6)15N(2)'), so the deterministic ontology check reports no label mismatch; the chemistry and the accession are unchanged. The same block appears verbatim in all 30 deposited .pep.xml files (one per iTRAQ set), see revised/PXD019918.pep-parameters.tsv.",
+   "locators": {
+    "deposit-pepxml": "processing node 2 (Sequest HT): 'Static Modification:  iTRAQ8plex / +304.205 Da (K)'"
+   }
+  },
+  {
+   "location": "comment[modification parameters] (3rd column), rows 1-320 (every data row)",
+   "value": "NT=iTRAQ8plex-116 reporter+balance reagent acylated residue;AC=MOD:01549;TA=Y;MT=Variable",
+   "source_ids": [
+    "deposit-pepxml",
+    "deposit-pepxml-all30",
+    "pride-record",
+    "spec-terms"
+   ],
+   "evidence": "Search summary dynamic modification 'iTRAQ8plex / +304.205 Da (Y)' in all 30 deposited .pep.xml files. Unimod defines no iTRAQ8plex term for tyrosine (only UNIMOD:730 any N-term and UNIMOD:731 K), so the site-generic PSI-MOD term the deposit itself lists, MOD:01549 'iTRAQ8plex-116 reporter+balance reagent acylated residue' (pride.json identifiedPTMStrings[0]), is used with TA=Y: the term constrains no residue, so an accession/site contradiction cannot arise. PSI-MOD is one of the ontologies TERMS.tsv allows for this column. The previous UNIMOD:730 + TA=Y pairing asserted an N-terminus-only term at tyrosine.",
+   "locators": {
+    "deposit-pepxml": "processing node 2 (Sequest HT): 'Dynamic Modification:  iTRAQ8plex / +304.205 Da (Y)'"
+   }
+  },
+  {
+   "location": "comment[modification parameters] (4th column), rows 1-320 (every data row)",
+   "value": "NT=Methylthio;AC=UNIMOD:39;TA=C;MT=Fixed",
+   "source_ids": [
+    "deposit-pepxml",
+    "pride-record",
+    "deposit-pepxml-all30"
+   ],
+   "evidence": "Search summary static modification: 'Methylthio / +45.988 Da (C)'; the record lists MOD:01153 methylthiolated residue among the identified PTMs. The same block appears verbatim in all 30 deposited .pep.xml files (one per iTRAQ set), see revised/PXD019918.pep-parameters.tsv.",
+   "locators": {
+    "deposit-pepxml": "processing node 2: 'Static Modification:  Methylthio / +45.988 Da (C)'",
+    "pride-record": "identifiedPTMStrings[1] = MOD:01153"
+   }
+  },
+  {
+   "location": "comment[modification parameters] (5th column), rows 1-320 (every data row)",
+   "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "deposit-pepxml",
+    "deposit-pepxml-all30"
+   ],
+   "evidence": "Search summary dynamic modification: 'Oxidation / +15.995 Da (M)'. The same block appears verbatim in all 30 deposited .pep.xml files (one per iTRAQ set), see revised/PXD019918.pep-parameters.tsv.",
+   "locators": {
+    "deposit-pepxml": "processing node 2: 'Dynamic Modification:  Oxidation / +15.995 Da (M)'"
+   }
+  },
+  {
+   "location": "comment[ms2 mass analyzer], rows 1-320 (every data row)",
+   "value": "NT=orbitrap;AC=MS:1000484",
+   "source_ids": [
+    "deposit-pepxml",
+    "pride-record",
+    "deposit-pepxml-all30"
+   ],
+   "evidence": "The Spectrum Selector and the analysis summary record the mass analyzer of the fragment spectra as FTMS, and the record names a Q Exactive, whose FTMS detector is the Orbitrap. The same block appears verbatim in all 30 deposited .pep.xml files (one per iTRAQ set), see revised/PXD019918.pep-parameters.tsv.",
+   "locators": {
+    "deposit-pepxml": "node 1 / analysis_summary: 'Mass Analyzer:  Is FTMS'",
+    "pride-record": "instruments[0] = Q Exactive"
+   }
+  },
+  {
+   "location": "factor value[treatment], rows 1-320 (every data row)",
+   "value": "mirrors characteristics[treatment]",
+   "source_ids": [
+    "pride-record",
+    "deposit-sheet"
+   ],
+   "evidence": "The compared variable of the study is the exposure group (five groups, cell values as in characteristics[treatment]); REFMIX rows carry the same 'not available'.",
+   "locators": {
+    "pride-record": "projectDescription",
+    "deposit-sheet": "meta.tsv sample groups"
+   }
+  },
+  {
+   "location": "factor value[sampling time], rows 1-320 (every data row)",
+   "value": "mirrors characteristics[sampling time]",
+   "source_ids": [
+    "deposit-sheet",
+    "pride-record"
+   ],
+   "evidence": "The second compared variable is the study month of the set (3, 4 or 7 month); the same month token as characteristics[sampling time].",
+   "locators": {
+    "deposit-sheet": "meta.tsv MultiplexID/GroupID",
+    "pride-record": "projectDescription"
+   }
+  }
+ ],
+ "limitations": [
+  "No manuscript is linked to the deposit (PRIDE submissionType PARTIAL, doi and references empty) and Europe PMC searches for the study (7-month e-vapor inhalation, iTRAQ, lung, MarkTen, Titz B) returned no matching paper, so no methods section was available; the PRIDE project description and the deposited search output are the only sources for acquisition and search settings.",
+  "Search settings were re-verified for the whole dataset: the SequestHT parameter block is identical in all 30 deposited .pep.xml files (one per iTRAQ set), extracted into revised/PXD019918.pep-parameters.tsv. ftp.pride.ebi.ac.uk was intermittently unreachable, so the files were read with HTTP range requests (first 450000 bytes each) from the EBI mirror https://ftp.ebi.ac.uk/pride/data/archive/2021/03/PXD019918/.",
+  "No RAW file header was read: the 60 raw files are far above the download budget and the archive was intermittently unreachable, so instrument (Q Exactive), HCD and the search tolerances rest on the PRIDE record and on the deposited pep.xml rather than on the RAW headers.",
+  "comment[acquisition date] was dropped from this revision. The only date-bearing evidence is the YYYYMMDD prefix of the deposited run names, and a run-name prefix or a search-import time cannot establish the day of acquisition (the .pep.xml of the set whose runs are named 20180926 was itself written 2018-10-08). The six prefix dates (2018-09-26, 2018-12-21, 2019-01-10, 2019-01-14, 2019-01-18, 2019-01-22) are deposited-name information only and are not asserted as acquisition dates.",
+  "convert-openms leaves the PSI-MOD tyrosine modification out of the OpenMS parameters ('Modification not found in Unimod'), because it maps modifications through Unimod only; PSI-MOD is nevertheless the ontology that lets the searched 'iTRAQ8plex (Y)' site be written without an accession/site contradiction, and the conversion only warns.",
+  "iTRAQ kit size is inconsistent in the deposit: the record and the search declare the iTRAQ 8-plex procedure and an iTRAQ_8plex quantifier, while the metadata sheet labels the month-3 sets 'iTRAQ 4-plex' and the month-4/7 sets 'iTRAQ 6-plex' and uses only 4 or 6 of the 8 reporter channels. Channels are annotated by their reporter ion (iTRAQ113 ... iTRAQ119) and the unused channels are absent, as the deposit shows them.",
+  "The record says the iTRAQ sets correspond to 'eight replicates' per time point, while the metadata sheet lists ten sets per month (BR1-BR10). characteristics[biological replicate] follows the sheet (1-10).",
+  "One channel of month-4 set 3 carries a placeholder sample identifier in the sheet (S184100_Lung-L_M4_Set3_S-000293466_Placeholder_(3R4F)_BR3, AnimalID 486, channel 119): its treatment is taken from the sheet's group token, but characteristics[individual] is 'not available' because the sheet flags it PlaceholderSample=YES and its AnimalID repeats the real month-4 set-1 3R4F animal.",
+  "characteristics[cell type] is 'not available': the samples are bulk lung cryoslices with no cell-type enrichment documented.",
+  "Reduction and alkylation reagents are not annotated: the search's static Methylthio (C) indicates an MMTS-type alkylation, but neither the record nor the sheet names a reagent, so comment[reduction reagent] and comment[alkylation reagent] were left out.",
+  "The pooled REFMIX channels are given the study month of their iTRAQ set (the record says the mix combines all samples of the set) and 'not available' for treatment, because a mixture of all groups has no single group."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[sampling time]",
+   "reason": "The month is read from the sheet's set/month token (S184100_Lung-L_M4_Set1, GroupID '3R4F-Month4') and corroborated by the design (no Switching/Cessation channel in the month-3 sets, all five groups at 4 and 7 months), but the record itself only says 'up to 7 months' and 'after the first 3 months', so that the token is the time point at sampling remains an inference.",
+   "candidate_sources": [
+    "S184100_Lung_iTRAQ_raw_metadata.xlsx MultiplexID/GroupID",
+    "PRIDE projectDescription",
+    "deposited run names"
+   ]
+  },
+  {
+   "column": "characteristics[treatment]",
+   "reason": "Checked in OLS: 'Sham Control' = NCIT:C184727, 'Switching' is an exact synonym of NCIT:C210058 'Tobacco Product Use Switching', 'Cessation' ~ NCIT:C17427 'Smoking Cessation', and '3R4F CS' / 'Test Red' are product names with no NCIT or EFO term. The record's five labels are kept unchanged for all five levels and the deviation from the NCIT/EFO value rule is deliberate; a reviewer who prefers ontology labels would have to accept a mixed vocabulary in one factor.",
+   "candidate_sources": [
+    "PRIDE projectDescription group list",
+    "NCIT:C184727 Sham Control",
+    "NCIT:C210058 Tobacco Product Use Switching",
+    "NCIT:C17427 Smoking Cessation",
+    "S184100_Lung_iTRAQ_raw_metadata.xlsx GroupID tokens"
+   ]
+  }
+ ]
+}

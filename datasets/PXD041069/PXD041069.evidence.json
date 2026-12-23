@@ -1,0 +1,933 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD041069.sdrf.tsv",
+  "artifact_sha256": "11444c9a406e2ea4654ee54093c60dc155e1c79b8e6649825757946c37ad3544",
+  "dataset": "PXD041069",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD041069 (local copy evidence/pride.json)",
+      "sha256": "1ab934bd391dae83bb1a2b082191380bbf05f49faf8d56248c16e22881338ebb"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "10.1038/s41556-024-01356-4 (PMID 38429475, from pride.json references[0]); full text evidence/manuscript.txt",
+      "sha256": "8f7eff3794173a354ac6c9c4f51ab9c291bdb1c00a8d508b7a80332cf2a952bb"
+    },
+    {
+      "id": "design",
+      "kind": "supplementary",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/01/PXD041069/experimentaldesign.csv",
+      "sha256": "66e9d5e067721e1c300592aeb7aee92f6676ce2a398733b0d7504df7d5540e63"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/files/byProject?accession=PXD041069 (evidence/files.json)",
+      "sha256": "f825874465d68ea153ad632fee1c04a19efbf60d77a9cd0037ac9e7d061ae950"
+    },
+    {
+      "id": "raw_header",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/01/PXD041069/a23985.raw (HTTP range request, first 800000 bytes: embedded XCalibur instrument method)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "database",
+      "location": "https://api.cellosaurus.org/cell-line/CVCL_9773"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4 (PRIDE, MS, UNIMOD, CLO, PATO lookups via sdrf-tools ols)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (README.adoc :spec-version:, sdrf-proteomics/templates.yaml, TERMS.tsv)"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name, all 936 rows",
+      "value": "PXD041069-Sample-<n>: one source name per biological sample, shared by its 12 fraction rows; n follows the submitter sample token in experimentaldesign.csv (token -> n, plex and replicate index in sample_map.tsv)",
+      "source_ids": [
+        "design"
+      ],
+      "evidence": "Source names are built from the submitter's own sample tokens in experimentaldesign.csv (d0-d12, WT, ATG12, CCPG1, TEX264, FAM134A/B/C, CAd12, CABd12, CABTEXd12, CABTEXCCPG1d12, Pentad12, TEXCCPG1, *torin) plus the index of that token inside its plex, so one biological sample has one source name across its fractions and independent cultures (2-3 channels per plex) have distinct names. The accession-based form PXD041069-Sample-<n> is the community convention; the submitter token is kept in sample_map.tsv rather than in the source name so that no comparison is hidden in a name.",
+      "locators": {
+        "design": "columns experiment+sample, rows 1-60"
+      }
+    },
+    {
+      "location": "assay name, all 936 rows",
+      "value": "file stem of the run (e.g. AO3334); the 18 channels of one run share one assay name",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "One assay name per data file, taken from the deposited file name by sdrf-tools build; a TMT run is one assay measured over 18 channels."
+    },
+    {
+      "location": "comment[data file], all 936 rows",
+      "value": "one of the 60 deposited .raw files (e.g. AO3334.raw, a29186_20230203085543.raw)",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Every comment[data file] value is a name from the deposit file list (evidence/files.json, 60 .raw files); the design file uses the base names and the deposit stores some runs with an acquisition timestamp suffix (a29186_20230203085543.raw), which is what is written here."
+    },
+    {
+      "location": "comment[label], all 936 rows",
+      "value": "TMT126 ... TMT135N (18 TMTpro channels per run)",
+      "source_ids": [
+        "design",
+        "files",
+        "ols"
+      ],
+      "evidence": "experimentaldesign.csv has 18 intensity columns X126, X127n, X127c ... X134c, X135n, i.e. TMTpro 18-plex; each is written as the SDRF TMT18plex label (X127n -> TMT127N). PRIDE ontology channel accessions resolve for all 18 labels.",
+      "locators": {
+        "design": "header row, columns X126.Raw.Intensity - X135n.Raw.Intensity"
+      }
+    },
+    {
+      "location": "comment[fraction identifier], all 936 rows",
+      "value": "1-12 per run (fractionated peptides of one plex)",
+      "source_ids": [
+        "design",
+        "manuscript"
+      ],
+      "evidence": "The design file's 'fraction' column numbers the 12 runs of four experiments 1-12; the 12 runs of day12_WTATG12_TEX264CCPG1DKO have no fraction value in the design, so they are numbered 1-12 by file order. The manuscript describes 96 fractions concatenated to 24 superfractions, split into two sets of 12 non-adjacent superfractions, one set per LC-MS/MS analysis.",
+      "locators": {
+        "design": "column fraction",
+        "manuscript": "Methods > Sample preparation for mass spectrometry, paragraph 2"
+      }
+    },
+    {
+      "location": "technology type, all 936 rows",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "Every run is an LC-MS/MS acquisition on a Fusion Lumos; the template value is the technology-type label for MS-based proteomics."
+    },
+    {
+      "location": "comment[proteomics data acquisition method] all 936 rows",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "Acquisition is data dependent: a 1.25-s TopSpeed cycle triggers MS2 (CID) on MS1 precursors and then an MS3 (HCD) spectrum per MS2; PRIDE:0000627 is the DDA child of PRIDE:0000659.",
+      "locators": {
+        "manuscript": "Methods > Mass spectrometry data acquisition and processing, paragraph 1"
+      },
+      "scope": {
+        "column": "comment[proteomics data acquisition method]",
+        "all_rows": true,
+        "expected_rows": 936,
+        "basis": "direct"
+      },
+      "id": "comment[proteomics data acquisition method]"
+    },
+    {
+      "location": "comment[instrument] all 936 rows",
+      "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+      "source_ids": [
+        "manuscript",
+        "raw_header"
+      ],
+      "evidence": "The manuscript Methods state 'Mass spectrometric data were collected on an Orbitrap Fusion Lumos mass spectrometer coupled to a Proxeon NanoLC-1200 UHPLC and a FAIMSpro interface'; the XCalibur instrument method embedded in a23985.raw names 'Orbitrap Fusion Lumos', 'Experiment Name = TMT MS2 FAIMS -40 CV' and creator 'MININT-G45O07D\\Orbitrap_Lumos'. The PRIDE record's instrument field (LTQ Orbitrap Elite, MS:1001910) disagrees and is recorded in limitations.",
+      "locators": {
+        "manuscript": "Methods > Mass spectrometry data acquisition and processing, paragraph 1",
+        "raw_header": "printable strings of bytes 0-800000"
+      },
+      "scope": {
+        "column": "comment[instrument]",
+        "all_rows": true,
+        "expected_rows": 936,
+        "basis": "direct"
+      },
+      "id": "comment[instrument]"
+    },
+    {
+      "location": "comment[cleavage agent details], first of the two repeated columns, all 936 rows",
+      "value": "NT=Lys-C;AC=MS:1001309",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "Methods: 'Peptide digestion was carried out using LysC (1:100) for 2 h at 37 degrees C, followed by trypsin (1:100) overnight'; the deposit's sampleProcessingProtocol states the same sequential digestion, so each enzyme gets its own column.",
+      "locators": {
+        "manuscript": "Methods > Sample preparation for mass spectrometry, paragraph 1",
+        "pride": "sampleProcessingProtocol"
+      }
+    },
+    {
+      "location": "comment[cleavage agent details], second of the two repeated columns, all 936 rows",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "Second enzyme of the sequential digest (trypsin 1:100 overnight at 37 degrees C after Lys-C).",
+      "locators": {
+        "manuscript": "Methods > Sample preparation for mass spectrometry, paragraph 1"
+      }
+    },
+    {
+      "location": "comment[modification parameters], repeated column 1, all 936 rows",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "Methods: 'carbamidomethylation of cysteine residues (+57.021 Da) were set as static modifications'; UNIMOD:4 is Carbamidomethyl (+57.021 Da) on C.",
+      "locators": {
+        "manuscript": "Methods > Mass spectrometry data acquisition and processing, paragraph 2"
+      }
+    },
+    {
+      "location": "comment[modification parameters], repeated column 2, all 936 rows",
+      "value": "NT=TMTpro;AC=UNIMOD:2016;TA=K;MT=Fixed",
+      "source_ids": [
+        "manuscript",
+        "design",
+        "ols"
+      ],
+      "evidence": "Methods: 'TMT labels on lysine residues and peptide N termini (+304.207 Da) ... were set as static modifications'; +304.207 Da is UNIMOD:2016 TMTpro (the design file and the TMTpro 16plex reagent A44520 in the chemicals list identify the TMTpro reagent).",
+      "locators": {
+        "manuscript": "Methods > Mass spectrometry data acquisition and processing, paragraph 2"
+      }
+    },
+    {
+      "location": "comment[modification parameters], repeated column 3, all 936 rows",
+      "value": "NT=TMTpro;AC=UNIMOD:2016;PP=Any N-term;MT=Fixed",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "Same static TMTpro label on peptide N termini (PP=Any N-term).",
+      "locators": {
+        "manuscript": "Methods > Mass spectrometry data acquisition and processing, paragraph 2"
+      }
+    },
+    {
+      "location": "comment[modification parameters], repeated column 4, all 936 rows",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "Methods: 'oxidation of methionine residues (+15.995 Da) was set as a variable modification'; UNIMOD:35 is Oxidation (+15.995 Da) on M.",
+      "locators": {
+        "manuscript": "Methods > Mass spectrometry data acquisition and processing, paragraph 2"
+      }
+    },
+    {
+      "location": "comment[dissociation method] all 936 rows",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": [
+        "manuscript",
+        "raw_header"
+      ],
+      "evidence": "Methods: 'MS2 analysis consisted of collision-induced dissociation (CID) and quadrupole ion trap analysis (AGC 2 x 10^4, normalized collision energy (NCE) 35 ...)'; the embedded method of a23985.raw has 'ActivationType = CID' with 'Detector Type = IonTrap'. MS3 is fragmented by HCD (see limitations): the column holds one value, the MS2 activation.",
+      "locators": {
+        "manuscript": "Methods > Mass spectrometry data acquisition and processing, paragraph 1",
+        "raw_header": "XCalibur method text, ActivationType = CID"
+      },
+      "scope": {
+        "column": "comment[dissociation method]",
+        "all_rows": true,
+        "expected_rows": 936,
+        "basis": "direct"
+      },
+      "id": "comment[dissociation method]"
+    },
+    {
+      "location": "comment[fractionation method] all 936 rows",
+      "value": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "Methods: the pooled TMT sample was 'fractionated with basic pH reversed-phase (BPRP) HPLC' (Agilent 300 Extend C18, pH 8 ammonium bicarbonate).",
+      "locators": {
+        "manuscript": "Methods > Sample preparation for mass spectrometry, paragraph 2"
+      },
+      "scope": {
+        "column": "comment[fractionation method]",
+        "all_rows": true,
+        "expected_rows": 936,
+        "basis": "direct"
+      },
+      "id": "comment[fractionation method]"
+    },
+    {
+      "location": "comment[precursor mass tolerance] all 936 rows",
+      "value": "50 ppm",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "Methods: 'Searches were performed using a 50-ppm precursor ion tolerance for total protein level profiling'.",
+      "locators": {
+        "manuscript": "Methods > Mass spectrometry data acquisition and processing, paragraph 2"
+      },
+      "scope": {
+        "column": "comment[precursor mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 936,
+        "basis": "direct"
+      },
+      "id": "comment[precursor mass tolerance]"
+    },
+    {
+      "location": "comment[fragment mass tolerance] all 936 rows",
+      "value": "0.9 Da",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "Methods: 'The product ion tolerance was set to 0.9 Da' (SEQUEST search of the ion-trap MS2 spectra).",
+      "locators": {
+        "manuscript": "Methods > Mass spectrometry data acquisition and processing, paragraph 2"
+      },
+      "scope": {
+        "column": "comment[fragment mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 936,
+        "basis": "direct"
+      },
+      "id": "comment[fragment mass tolerance]"
+    },
+    {
+      "location": "comment[reduction reagent] all 936 rows",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Methods: 'The samples were reduced using TCEP (0.5 M for 30 min at room temperature)'; the deposit's sampleProcessingProtocol describes the same TCEP reduction.",
+      "locators": {
+        "manuscript": "Methods > Sample preparation for mass spectrometry, paragraph 1"
+      },
+      "scope": {
+        "column": "comment[reduction reagent]",
+        "all_rows": true,
+        "expected_rows": 936,
+        "basis": "direct"
+      },
+      "id": "comment[reduction reagent]"
+    },
+    {
+      "location": "comment[alkylation reagent] all 936 rows",
+      "value": "NT=Chloroacetamide (ClAA);AC=PRIDE:0000600",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "Methods: 'alkylated (with chloroacetamide, 20 mM for 20 min at room temperature)'; the chemicals list gives 2-chloroacetamide (Sigma C0267).",
+      "locators": {
+        "manuscript": "Methods > Sample preparation for mass spectrometry, paragraph 1"
+      },
+      "scope": {
+        "column": "comment[alkylation reagent]",
+        "all_rows": true,
+        "expected_rows": 936,
+        "basis": "direct"
+      },
+      "id": "comment[alkylation reagent]"
+    },
+    {
+      "location": "comment[sdrf version], all 936 rows",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The specification version of the SDRF-Proteomics track this file is written against (README.adoc :spec-version: 2.0.0); it is not a template version.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc line 12"
+      }
+    },
+    {
+      "location": "comment[sdrf template] column for ms-proteomics, all 936 rows",
+      "value": "NT=ms-proteomics;VV=v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Template and version declared per spec/sdrf-proteomics/templates.yaml (core templates at latest = 2.0.0; human and cell-lines at their released 1.1.0)."
+    },
+    {
+      "location": "comment[sdrf template] column for human, all 936 rows",
+      "value": "NT=human;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Template and version declared per spec/sdrf-proteomics/templates.yaml (core templates at latest = 2.0.0; human and cell-lines at their released 1.1.0)."
+    },
+    {
+      "location": "comment[sdrf template] column for cell-lines, all 936 rows",
+      "value": "NT=cell-lines;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Template and version declared per spec/sdrf-proteomics/templates.yaml (core templates at latest = 2.0.0; human and cell-lines at their released 1.1.0)."
+    },
+    {
+      "location": "comment[sdrf annotation tool], all 936 rows",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Written with the sdrf-annotate skill driven by sdrf-tools 0.1.0 (build/check) on top of parse_sdrf (sdrf-pipelines 2.0.0) for validation."
+    },
+    {
+      "location": "characteristics[sample type] all 936 rows",
+      "value": "study sample",
+      "source_ids": [
+        "design"
+      ],
+      "evidence": "No channel is a reference, carrier, standard, blank or pool: the design file names every channel of every plex either a biological sample token or 'empty' (2 channels of AO3334-AO3345, 10 channels of the unverified-KO plex), and the empty channels are written as channel rows only, with no sample row.",
+      "locators": {
+        "design": "column sample, all rows"
+      },
+      "scope": {
+        "column": "characteristics[sample type]",
+        "all_rows": true,
+        "expected_rows": 936,
+        "basis": "inferred"
+      },
+      "id": "characteristics[sample type]"
+    },
+    {
+      "location": "characteristics[organism] all 936 rows",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "Deposit organisms: NEWT:9606 Homo sapiens (human); the manuscript works with human H9 hESC-derived iNeurons.",
+      "locators": {
+        "pride": "organisms[0]",
+        "manuscript": "Methods > hESC culture"
+      },
+      "scope": {
+        "column": "characteristics[organism]",
+        "all_rows": true,
+        "expected_rows": 936,
+        "basis": "direct"
+      },
+      "id": "characteristics[organism]"
+    },
+    {
+      "location": "characteristics[organism part], rows with differentiation day 1-12 (912 rows)",
+      "value": "neuron",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "Deposit organismParts list Neuron (CL:0000540) and Cell culture (BTO:0000214); every compared sample is a day 1-12 iNeuron culture derived from H9 hESCs.",
+      "locators": {
+        "pride": "organismParts[0]",
+        "manuscript": "Methods > Neural differentiation, day 0-12"
+      }
+    },
+    {
+      "location": "characteristics[organism part], rows with differentiation day 0 (24 rows)",
+      "value": "cell culture",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "The day-0 samples are the undifferentiated H9 hESC cultures plated to start differentiation, i.e. cells in culture rather than neurons; BTO:0000214 cell culture is the second organism part of the deposit.",
+      "locators": {
+        "pride": "organismParts[1]",
+        "manuscript": "Methods > Neural differentiation, day 0"
+      },
+      "scope": {
+        "column": "characteristics[organism part]",
+        "runs": [
+          {
+            "data_file": "AO3334.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3335.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3336.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3337.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3338.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3339.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3340.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3341.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3342.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3343.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3344.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3345.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3334.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "AO3335.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "AO3336.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "AO3337.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "AO3338.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "AO3339.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "AO3340.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "AO3341.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "AO3342.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "AO3343.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "AO3344.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "AO3345.raw",
+            "label": "TMT127N"
+          }
+        ],
+        "basis": "inferred"
+      },
+      "id": "organism-part-day0"
+    },
+    {
+      "location": "characteristics[cell type], rows with differentiation day 1-12 (912 rows)",
+      "value": "neuron",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "CL:0000540 neuron, the cell type of the differentiated iNeuron samples (deposit organismParts/CL:0000540).",
+      "locators": {
+        "pride": "organismParts[0]"
+      }
+    },
+    {
+      "location": "characteristics[cell type], rows with differentiation day 0 (24 rows)",
+      "value": "embryonic stem cell",
+      "source_ids": [
+        "manuscript",
+        "cellosaurus"
+      ],
+      "evidence": "Methods: 'hESCs (H9, WiCell Institute, WA9, RRID CVCL_9773)'; Cellosaurus CVCL_9773 category 'Embryonic stem cell' with xref CL:0002322 embryonic stem cell. Day-0 samples are the undifferentiated stem cells before NGN2 induction.",
+      "locators": {
+        "manuscript": "Methods > hESC culture, paragraph 1",
+        "cellosaurus": "cell-type xref CL_0002322"
+      },
+      "scope": {
+        "column": "characteristics[cell type]",
+        "runs": [
+          {
+            "data_file": "AO3334.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3335.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3336.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3337.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3338.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3339.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3340.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3341.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3342.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3343.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3344.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3345.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "AO3334.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "AO3335.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "AO3336.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "AO3337.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "AO3338.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "AO3339.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "AO3340.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "AO3341.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "AO3342.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "AO3343.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "AO3344.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "AO3345.raw",
+            "label": "TMT127N"
+          }
+        ],
+        "basis": "direct"
+      },
+      "id": "cell-type-day0"
+    },
+    {
+      "location": "characteristics[biological replicate], all 936 rows",
+      "value": "1-3: index of the sample token inside its TMT plex",
+      "source_ids": [
+        "design"
+      ],
+      "evidence": "experimentaldesign.csv assigns each biological sample token to 2-3 channels of one plex (e.g. WTd12 in TMT126/127N/127C of day12_comboKO); that occurrence index is the biological replicate, and one source name carries one replicate value.",
+      "locators": {
+        "design": "column sample per experiment"
+      }
+    },
+    {
+      "location": "characteristics[disease] all 936 rows",
+      "value": "normal",
+      "source_ids": [
+        "cellosaurus",
+        "manuscript"
+      ],
+      "evidence": "Cellosaurus CVCL_9773 has no disease annotation; the study compares ER-phagy genotypes in healthy H9-derived iNeurons, no patient or disease model is described. PATO:0000461 normal is the healthy sentinel.",
+      "locators": {
+        "cellosaurus": "disease-list absent"
+      },
+      "scope": {
+        "column": "characteristics[disease]",
+        "all_rows": true,
+        "expected_rows": 936,
+        "basis": "inferred"
+      },
+      "id": "characteristics[disease]"
+    },
+    {
+      "location": "characteristics[treatment], rows of experiment day12_torintreatmentWTATG12PKO whose token ends in *torin (12 runs)",
+      "value": "Torin1",
+      "source_ids": [
+        "design",
+        "manuscript"
+      ],
+      "evidence": "The design file has three torin channel groups (WTd12torin, ATG12d12torin, Pentad12torin); the manuscript states 'we examined the organelle and proteome abundance in iNeurons treated with Torin1 for 15 h'.",
+      "locators": {
+        "design": "experiment day12_torintreatmentWTATG12PKO, column sample",
+        "manuscript": "results section on MTOR inhibition (Torin1 15 h)"
+      }
+    },
+    {
+      "location": "characteristics[treatment], every other row",
+      "value": "not applicable",
+      "source_ids": [
+        "design"
+      ],
+      "evidence": "All other channels are untreated iNeuron cultures; no vehicle-only control channel exists in the design, so the untreated samples carry the sentinel instead of an invented vehicle.",
+      "locators": {
+        "design": "column sample of the other four experiments"
+      }
+    },
+    {
+      "location": "characteristics[age] all 936 rows",
+      "value": "not available",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus gives CVCL_9773 age 'Blastocyst stage', which is not a donor age in the required number+unit form, so the required age column carries the sentinel rather than an invented value.",
+      "locators": {
+        "cellosaurus": "age"
+      },
+      "scope": {
+        "column": "characteristics[age]",
+        "all_rows": true,
+        "expected_rows": 936,
+        "basis": "inferred"
+      },
+      "id": "characteristics[age]"
+    },
+    {
+      "location": "characteristics[sex] all 936 rows",
+      "value": "female",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus CVCL_9773 (WA09/H9): sex Female.",
+      "locators": {
+        "cellosaurus": "sex"
+      },
+      "scope": {
+        "column": "characteristics[sex]",
+        "all_rows": true,
+        "expected_rows": 936,
+        "basis": "direct"
+      },
+      "id": "characteristics[sex]"
+    },
+    {
+      "location": "characteristics[cell line] all 936 rows",
+      "value": "H9 ES cell",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "Methods name the line 'hESCs (H9, WiCell Institute, WA9, RRID CVCL_9773)'; CLO:0037313 is 'H9 ES cell', the ontology term for this H9/WiCell line (not CVCL_1240, the unrelated H9 T-cell line).",
+      "locators": {
+        "manuscript": "Methods > hESC culture, paragraph 1",
+        "ols": "CLO:0037313"
+      },
+      "scope": {
+        "column": "characteristics[cell line]",
+        "all_rows": true,
+        "expected_rows": 936,
+        "basis": "direct"
+      },
+      "id": "characteristics[cell line]"
+    },
+    {
+      "location": "characteristics[cellosaurus accession] all 936 rows",
+      "value": "CVCL_9773",
+      "source_ids": [
+        "manuscript",
+        "cellosaurus"
+      ],
+      "evidence": "The manuscript itself gives the RRID CVCL_9773; Cellosaurus CVCL_9773 is primary name WA09 with synonym H9.",
+      "locators": {
+        "manuscript": "Methods > hESC culture, paragraph 1",
+        "cellosaurus": "accession-list"
+      },
+      "scope": {
+        "column": "characteristics[cellosaurus accession]",
+        "all_rows": true,
+        "expected_rows": 936,
+        "basis": "direct"
+      },
+      "id": "characteristics[cellosaurus accession]"
+    },
+    {
+      "location": "characteristics[cellosaurus name] all 936 rows",
+      "value": "WA09",
+      "source_ids": [
+        "cellosaurus",
+        "manuscript"
+      ],
+      "evidence": "Cellosaurus CVCL_9773 identifier WA09 (synonyms WA-09, H9, H9 ESC ...), matching the manuscript's 'WA9'.",
+      "locators": {
+        "cellosaurus": "name-list"
+      },
+      "scope": {
+        "column": "characteristics[cellosaurus name]",
+        "all_rows": true,
+        "expected_rows": 936,
+        "basis": "direct"
+      },
+      "id": "characteristics[cellosaurus name]"
+    },
+    {
+      "location": "characteristics[genotype], all 936 rows",
+      "value": "wild type / single KOs (ATG12, CCPG1, TEX264, FAM134A, FAM134B, FAM134C) / FAM134A+C DKO / A+B+C TKO / A+B+C+TEX264 QKO / A+B+C+TEX264+CCPG1 PKO / TEX264+CCPG1 DKO",
+      "source_ids": [
+        "design",
+        "manuscript"
+      ],
+      "evidence": "The design file's sample tokens (WT, ATG12, CCPG1, TEX264, FAM134A/B/C, CAd12, CABd12, CABTEXd12, CABTEXCCPG1d12, Pentad12, TEXCCPG1) are expanded to the knockouts the manuscript defines: 'sequential receptor knockouts - FAM134A/C-/- (DKO), FAM134A/B/C-/- (TKO), FAM134A/B/C/TEX264-/- (QKO), FAM134A/B/C/TEX264/CCPG1-/- (PKO)' and the day-0/day-course samples are wild type.",
+      "locators": {
+        "design": "column sample",
+        "manuscript": "Methods/results: sequential ER-phagy receptor knockouts"
+      }
+    },
+    {
+      "location": "characteristics[differentiation day], all 936 rows",
+      "value": "day 0, 1, 2, 4, 6, 8, 10, 12 (day course, experiment WTd0tod12) and day 12 for every other experiment",
+      "source_ids": [
+        "design",
+        "manuscript"
+      ],
+      "evidence": "experimentaldesign.csv labels the channels of experiment WTd0tod12 d0, d0, d1, d1, d2, d2, d4, d4, d6, d6, d8, d8, d10, d10, d12, d12; the other four experiments are all day 12 (their tokens end in d12 or are day-12 genotypes). The manuscript: 'iNeurons were fed every other day ... until the experimental day (day 12 of differentiation, unless otherwise noted)'.",
+      "locators": {
+        "design": "experiment WTd0tod12, column sample",
+        "manuscript": "Methods > Neural differentiation"
+      }
+    },
+    {
+      "location": "factor value[genotype], all 936 rows",
+      "value": "same values as the matching characteristics column",
+      "source_ids": [
+        "design",
+        "manuscript"
+      ],
+      "evidence": "Mirrors characteristics[genotype]: the knockout genotype is the compared variable (WT vs single and combinatorial receptor KOs)."
+    },
+    {
+      "location": "factor value[differentiation day], all 936 rows",
+      "value": "same values as the matching characteristics column",
+      "source_ids": [
+        "design",
+        "manuscript"
+      ],
+      "evidence": "Mirrors characteristics[differentiation day]: the day-0 to day-12 time course is a compared variable."
+    },
+    {
+      "location": "factor value[treatment], all 936 rows",
+      "value": "same values as the matching characteristics column",
+      "source_ids": [
+        "design",
+        "manuscript"
+      ],
+      "evidence": "Mirrors characteristics[treatment]: untreated vs Torin1-treated iNeurons of the same genotypes."
+    }
+  ],
+  "limitations": [
+    "The PRIDE record instrument field (MS:1001910 LTQ Orbitrap Elite, a submitter dropdown) contradicts the manuscript and the XCalibur instrument method embedded in a23985.raw (Orbitrap Fusion Lumos); the RAW header and the manuscript win (MS:1002732), and the disagreement is recorded rather than silently resolved.",
+    "SPS-MS3: MS2 precursors are fragmented by CID and the MS3 precursors by HCD (NCE 55, Orbitrap). comment[dissociation method] holds a single value, so only the MS2 CID activation (also what the RAW method text states) is recorded.",
+    "The deposited experimentaldesign.csv declares 18 channels per run and the manuscript keywords say TMT 18-plex, but the chemicals list names the TMTpro 16plex reagent set (A44520); the file therefore uses the SDRF TMT18plex label set (TMT126-TMT135N) and UNIMOD:2016 TMTpro, which covers both.",
+    "Ten channels of experiment day12_WTATG12_TEX264CCPG1DKO are labelled 'other KO that was not verified / marked as empty' by the submitter. They cannot be mapped to a genotype, so they are written as channel rows with no sample (no source name) instead of inventing identities; the two verified TEX264/CCPG1 DKO replicates of that plex are kept.",
+    "No NCIT or EFO term exists for Torin1, so characteristics[treatment] carries the compound name as free text; parse_sdrf reports it as an ontology warning, not an error.",
+    "The 12 runs of day12_WTATG12_TEX264CCPG1DKO have no fraction number in the design file and no acquisition timestamp in their names; their comment[fraction identifier] is their file order (1-12) within the plex.",
+    "The proteomics sample pellets come from a section that does not restate the cell line; the knockouts and the TMT experiments are described elsewhere in the paper for H9 hESCs (2 x 10^5 H9 cells electroporated for the sgRNAs), so H9/WA09 (CVCL_9773) is used throughout. KOLF2.1 iPSCs appear in the imaging work, not in the TMT proteomics.",
+    "comment[technical replicate] is omitted: the 12 runs of one plex are fractions of one sample, not replicate injections, and a placeholder value would misstate the design. The number of LC-MS/MS injections per (sample, channel) is therefore one.",
+    "characteristics[culture medium] is not written: the paper uses ND1 (day 0-1) and ND2 (day 2 onwards) media, but the column's ontology is NCIT and none of these medium names resolves there; the medium schedule stays in the manuscript rather than in a non-resolving cell.",
+    "The manuscript states 24 RAW files were collected per CV set (12 non-adjacent superfractions, two sets); the deposit holds 60 runs across five TMT plexes, so the number of files per plex and per set is not fully reconciled by the record."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[genotype]",
+      "reason": "The design file's tokens CAd12 / CABd12 / CABTEXd12 / CABTEXCCPG1d12 / Pentad12 are expanded to the DKO/TKO/QKO/PKO wording of the manuscript; the token-to-genotype mapping is inferred from the manuscript's sequential knockout series, and the 'Pentad12' token is taken to be the same PKO as 'CABTEXCCPG1d12'.",
+      "candidate_sources": [
+        "design",
+        "manuscript"
+      ]
+    },
+    {
+      "column": "comment[instrument]",
+      "reason": "PRIDE record says LTQ Orbitrap Elite while the RAW header and manuscript say Orbitrap Fusion Lumos; RAW header was given precedence.",
+      "candidate_sources": [
+        "raw_header",
+        "manuscript",
+        "pride"
+      ]
+    },
+    {
+      "column": "characteristics[organism part]",
+      "reason": "The deposit lists two organism parts (Neuron CL:0000540 and Cell culture BTO:0000214) without saying which samples each covers; day 0 was assigned cell culture and day 1-12 neuron.",
+      "candidate_sources": [
+        "pride",
+        "manuscript"
+      ]
+    },
+    {
+      "column": "comment[fraction identifier]",
+      "reason": "Four experiments carry fraction 1-12 in the design file; the day12_WTATG12_TEX264CCPG1DKO runs carry none, and the assignment there is file order.",
+      "candidate_sources": [
+        "design",
+        "files"
+      ]
+    },
+    {
+      "column": "characteristics[treatment]",
+      "reason": "Torin1 dose/time (100 nM, 15 h) appear in the figure legend/results but not in an SDRF column; the treatment column only names the compound.",
+      "candidate_sources": [
+        "manuscript"
+      ]
+    }
+  ]
+}

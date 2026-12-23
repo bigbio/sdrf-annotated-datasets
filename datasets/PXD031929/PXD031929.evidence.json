@@ -1,0 +1,428 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD031929.sdrf.tsv",
+  "artifact_sha256": "497faf5712e53339b997e4bcc601ddae7448f938ae28cbcd4e5c5fd91dea9547",
+  "dataset": "PXD031929",
+  "sources": [
+    {
+      "id": "pride-record",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD031929 (local copy evidence/pride.json)"
+    },
+    {
+      "id": "pride-filelist",
+      "kind": "repository",
+      "location": "PRIDE file list of PXD031929, https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/10/PXD031929/ (local copy evidence/files.json)"
+    },
+    {
+      "id": "deposited-sample-reference",
+      "kind": "deposited-design-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/10/PXD031929/NACT_OvCa_Sample_Reference_File.xlsx, sheet 'NACT OvCa Data Association' (local copies evidence/NACT_OvCa_Sample_Reference_File.xlsx and evidence/NACT_OvCa_Sample_Reference_File_NACT OvCa Data Association.tsv)"
+    },
+    {
+      "id": "deposited-psms",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/10/PXD031929/TMT10_NeoAdj1_PSMs.txt (header + first 204 PSMs in evidence/TMT10_NeoAdj1_PSMs.head150KB.txt; a further 358 PSMs of the same file were read in place at byte offset 20000000)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "Penick ER et al., Clin Proteomics 2022;19:35, doi 10.1186/s12014-022-09372-y, PMID 36195845, PMC9531351 (local copy evidence/manuscript.txt)"
+    },
+    {
+      "id": "supp-tables",
+      "kind": "supplementary",
+      "location": "Additional file 2 of PMC9531351 (supplementaryFiles endpoint), 12014_2022_9372_MOESM2_ESM.xlsx (local copies evidence/12014_2022_9372_MOESM2_ESM.xlsx, evidence/MOESM2_SupplementalTable1.tsv, evidence/MOESM2_SupplementalTable2.tsv)"
+    },
+    {
+      "id": "pride-ontology",
+      "kind": "ontology",
+      "location": "PRIDE / PSI-MS / UNIMOD terms resolved with OLS4 via `sdrf-tools ols` and `sdrf-tools verify` (e.g. TMT127N -> PRIDE:0000519, TMT6plex -> UNIMOD:737, HCD -> MS:1000422, Data-dependent acquisition -> PRIDE:0000627)"
+    },
+    {
+      "id": "sdrf-spec",
+      "kind": "standard",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc and spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+    }
+  ],
+  "claims": [
+    {
+      "id": "row-per-channel-per-run",
+      "location": "source name, assay name, comment[data file], comment[label] (all 1104 data rows)",
+      "value": "one row per (TMT channel, run): 144 runs x the channels used in their plex = 1104 rows",
+      "source_ids": ["deposited-sample-reference", "pride-filelist", "supp-tables"],
+      "evidence": "The deposited sample reference sheet lists, per 10-plex (TMT Sample Plex Number 1-6), each channel as 'TMT Reporter Ion' = 'Abundance: 126 ... 131' together with the sample number in column A or 'N/A' for a channel that holds no sample; it names the runs of each plex as 'TMT10_NeoAdj<n>_*'. files.json lists exactly those 144 runs: 6 plexes x 12 fractions x 2 injections. Channels marked N/A are not rows; every other channel is. SupplementalTable1 and SupplementalTable2 of the paper's supplementary file name the same 40 samples (p7000_pre ... p7054_post), confirming the sample set.",
+      "locators": {
+        "deposited-sample-reference": "sheet 'NACT OvCa Data Association', rows 2-61 (columns A 'Sample Number', B 'Sample Type', D 'TMT Sample Plex Number', E 'TMT Reporter Ion', F 'Associated Raw File Nomenclature')",
+        "pride-filelist": "files.json -> files[] (144 entries TMT10_NeoAdj1_01a.raw ... TMT10_NeoAdj6_12b.raw)",
+        "supp-tables": "12014_2022_9372_MOESM2_ESM.xlsx, sheet SupplementalTable1 header row (columns p7000_pre ... p7054_post) and sheet SuppementalTable2 header row (columns p7018_r0 ... p7054_r1)"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-1104",
+      "value": "study sample (960 rows, the 40 patient samples) / reference (144 rows, the pooled reference-standard channel)",
+      "source_ids": ["deposited-sample-reference", "paper"],
+      "evidence": "Sample type is 'study sample' by default for the patient samples. The paper states: 'First, 2.4 ug of peptide from each patient sample was pooled to create a reference standard' and 'each 10-plex containing a reference standard channel (TMT 126 m/z isobaric tag)'. The deposited sample reference sheet lists 'POOL' in column B for the TMT126 channel of every plex, so those 6 x 24 runs x 12 fractions = 144 rows are the reference sample, a child term of sample type (PRIDE:0000895) in TERMS.tsv.",
+      "locators": {
+        "deposited-sample-reference": "column B 'Sample Type', rows 2, 12, 22, 32, 42, 52 = POOL",
+        "paper": "Methods > Quantitative proteomic methods, sentences on TMT labelling and the reference standard channel"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-1104",
+      "value": "Homo sapiens",
+      "source_ids": ["pride-record", "paper"],
+      "evidence": "PRIDE record organisms: NEWT:9606 Homo sapiens (human). The paper works on human HGSOC patient tissues and the search database is described as a human proteome (Swiss-Prot).",
+      "locators": {
+        "pride-record": "organisms[] = NEWT:9606 'Homo sapiens (human)'",
+        "paper": "Methods > High grade serous ovarian cancer patient cohort and tissue specimens"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-1104",
+      "value": "ovarian serous carcinoma cell",
+      "source_ids": ["pride-record", "paper"],
+      "evidence": "The submitter's sample attributes give the organism part as BTO:0002729 'ovarian serous carcinoma cell' (and CL:0000066 epithelial cell); BTO is one of the ontologies the contract permits for this column, so the deposited value is kept unchanged. The paper's tissues are HGSOC tumour epithelium obtained by laser microdissection.",
+      "locators": {
+        "pride-record": "organismParts[] = BTO:0002729 'Ovarian serous carcinoma cell', CL:0000066 'Epithelial cell'; sampleAttributes key EFO:0000635 'organism part'",
+        "paper": "Methods > Quantitative proteomic methods: 'Tumor cells were harvested from patient matched chemotherapy naive and NACT-treated FFPE tissues by laser microdissection'"
+      }
+    },
+    {
+      "id": "cell-type",
+      "location": "characteristics[cell type] rows 1-1104",
+      "value": "epithelial cell",
+      "source_ids": ["pride-record", "paper"],
+      "evidence": "The submitter deposited CL:0000066 'epithelial cell' among the organism parts; it is a cell type term, so it is written in the cell-type column rather than dropped. The paper states the laser-microdissected material is tumour epithelium.",
+      "locators": {
+        "pride-record": "organismParts[] = CL:0000066 'Epithelial cell'",
+        "paper": "Abstract: 'Tumor epithelium was harvested by laser microdissection from formalin-fixed, paraffin-embedded tissues'"
+      }
+    },
+    {
+      "id": "pooled-sample",
+      "location": "characteristics[pooled sample] rows 1-1104",
+      "value": "pooled (144 reference rows) / not pooled (960 patient-sample rows)",
+      "source_ids": ["paper", "deposited-sample-reference"],
+      "evidence": "Each patient sample is one laser-microdissected tumour tissue, not a mixture. The TMT126 channel is the pool: '2.4 ug of peptide from each patient sample was pooled to create a reference standard'.",
+      "locators": {
+        "paper": "Methods > Quantitative proteomic methods, first sentence of the TMT paragraph",
+        "deposited-sample-reference": "column B row 2/12/22/32/42/52 = POOL"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-1104",
+      "value": "ovarian serous carcinoma",
+      "source_ids": ["pride-record", "paper"],
+      "evidence": "PRIDE record diseases: DOID:0050933 'Ovarian serous carcinoma'. The title and the cohort description ('Twenty patients with pre-(chemotherapy naive) and post-NACT HGSOC tissues') state the same disease; no control arm exists in this deposit, so the value is on every row.",
+      "locators": {
+        "pride-record": "diseases[] = DOID:0050933 'Ovarian serous carcinoma'",
+        "paper": "Results, first sentence: 'Twenty patients with pre-(chemotherapy naive) and post-NACT (chemotherapy exposed) HGSOC tissues were included in the analysis'"
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-1104",
+      "value": "tissue",
+      "source_ids": ["paper", "pride-record"],
+      "evidence": "The samples are FFPE tumour tissues: 'Tumor cells were harvested from patient matched chemotherapy naive and NACT- treated FFPE tissues by laser microdissection'. The contract's fixed value for this is 'tissue'.",
+      "locators": {
+        "paper": "Methods > Quantitative proteomic methods, first sentence",
+        "pride-record": "sampleProcessingProtocol: 'Tumor cells were harvested from paired chemotherapy naive and NACT-treated FFPE tissues by laser microdissection'"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-1104 (960 patient-sample rows = 'female', 144 reference rows = 'not applicable')",
+      "value": "female",
+      "source_ids": ["paper"],
+      "evidence": "Inferred at cohort level, not taken from a per-sample field: every source is an ovarian serous carcinoma patient tumour, and the paper introduces the disease as a cause of death 'among women' and the cohort as HGSOC patients. The deposit carries no sex field and the paper reports clinical characteristics only as a cohort table. basis: inferred.",
+      "locators": {
+        "paper": "Background, first paragraph ('Ovarian cancer is the fifth most common cause of death among women in the United States ... high-grade serous ovarian cancer'); Results ('Twenty patients ... HGSOC tissues')"
+      }
+    },
+    {
+      "id": "age",
+      "location": "characteristics[age] rows 1-1104",
+      "value": "not available (960 patient-sample rows, no per-patient age in any deposited field) / pooled (144 reference rows, a peptide pool made from all 20 patients at once, so no single age applies)",
+      "source_ids": ["deposited-sample-reference", "paper", "pride-record"],
+      "evidence": "The deposit names the samples only by number (P7000-P7054) and gives no patient table; the paper reports clinical characteristics as a cohort table (n = 20) that cannot be joined to the deposit's sample numbers. For the TMT126 channel the deposited sample reference sheet says 'POOL' - the reference standard was made by pooling peptide from every patient sample, so 'pooled' (the reserved word for an aggregate) is used instead of 'not available'.",
+      "locators": {
+        "deposited-sample-reference": "column B 'Sample Type' = POOL for the TMT126 channel of each plex (rows 2, 12, 22, 32, 42, 52); column A sample numbers P7000-P7054 elsewhere",
+        "paper": "Additional file Table 1 (cohort clinical characteristics, n = 20) - not per deposited sample number",
+        "pride-record": "sampleAttributes contain no age field"
+      }
+    },
+    {
+      "id": "treatment-status",
+      "location": "characteristics[treatment status] rows 1-1104",
+      "value": "treatment naive (480 rows, Pre-NACT samples) / post-treatment (480 rows, Post-NACT samples) / not applicable (144 reference rows)",
+      "source_ids": ["deposited-sample-reference", "paper", "supp-tables"],
+      "evidence": "The deposited sample reference sheet gives column B 'Sample Type' = 'Pre-NACT' or 'Post-NACT' for every sample number, and the paper describes the paired 'chemotherapy naive (pre-NACT)' and 'chemotherapy exposed (post-NACT)' tumours; the supplementary table column suffixes _pre/_post name the same two groups. Pre-NACT tumours were collected at diagnostic biopsy before chemotherapy (treatment naive), post-NACT tumours after neoadjuvant chemotherapy (post-treatment).",
+      "locators": {
+        "deposited-sample-reference": "column B 'Sample Type' of every sample row (rows 3-61)",
+        "paper": "Methods > Quantitative proteomic methods ('Chemo-naive tumor tissues were obtained from diagnostic biopsy whereas post-neoadjuvant treated tumor tissues were collected during IDS')",
+        "supp-tables": "SupplementalTable1 header row: columns p7xxx_pre and p7xxx_post"
+      }
+    },
+    {
+      "id": "residual-disease-status",
+      "location": "characteristics[residual disease status] rows 1-1104",
+      "value": "R0 (336 rows, the 14 Pre-NACT samples) / R1 (144 rows, the 6 Pre-NACT samples) / not available (480 Post-NACT rows) / not applicable (144 reference rows)",
+      "source_ids": ["supp-tables", "paper"],
+      "evidence": "The column names of the paper's Additional file 2, sheet SuppementalTable2 (the pre-NACT R1-versus-R0 differential analysis) label each of the 20 pre-NACT samples with its residual disease status: p7018_r0, p7010_r0, p7000_r0, p7033_r0, p7024_r0, p7036_r0, p7034_r0, p7008_r0, p7023_r0, p7053_r0, p7032_r0, p7020_r0, p7029_r0, p7031_r0 (14 R0) and p7002_r1, p7048_r1, p7004_r1, p7028_r1, p7047_r1, p7054_r1 (6 R1), matching the paper's 'R1, n = 6' versus 'R0, n = 14'. No deposited field assigns a residual disease status to the post-NACT samples, and the pre/post samples cannot be paired by patient (40 distinct sample numbers), so those rows carry 'not available'.",
+      "locators": {
+        "supp-tables": "12014_2022_9372_MOESM2_ESM.xlsx sheet SuppementalTable2, header row columns 8-27 (p7018_r0 ... p7054_r1); local dump evidence/MOESM2_SupplementalTable2.tsv",
+        "paper": "Abstract and Results: 'suboptimal (R1, n = 6) versus optimal (R0, n = 14) debulking at interval debulking surgery'"
+      }
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate] rows 1-1104",
+      "value": "1 (the *_NNNa.raw injection series) / 2 (the *_NNNb.raw injection series)",
+      "source_ids": ["paper", "pride-filelist"],
+      "evidence": "The paper states 'Each TMT 10 fraction was resuspended in 25 uL 100 mM NH4HCO3 and analyzed in duplicate by LC-MS/MS'; the deposit names the two injections of each of the 12 fractions with the suffixes a and b (12 x a runs + 12 x b runs per plex). Re-injections of the same fraction are technical replicates of one biological sample, so they are numbered 1 and 2 and share a source name.",
+      "locators": {
+        "paper": "Methods > Quantitative proteomic methods, last sentence of the TMT paragraph",
+        "pride-filelist": "files.json run names TMT10_NeoAdj1_01a.raw ... TMT10_NeoAdj1_12b.raw"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-1104",
+      "value": "1,2,...,12 (the twelve concatenated offline fractions of one injection)",
+      "source_ids": ["paper", "pride-filelist"],
+      "evidence": "'TMT-labeled peptide digests were fractionated offline (1260 Infinity II offline liquid chromatography system, Agilent) into twelve concatenated fractions'; the run names carry the fraction number (01..12, or 1..12 for the NeoAdj3/NeoAdj5 plexes) and each injection series has exactly fractions 1-12.",
+      "locators": {
+        "paper": "Methods > Quantitative proteomic methods",
+        "pride-filelist": "file names TMT10_NeoAdj1_01a.raw ... TMT10_NeoAdj1_12a.raw and TMT10_NeoAdj3_1a.raw ... TMT10_NeoAdj3_12a.raw"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-1104",
+      "value": "TMT126 (reference channel), TMT127N, TMT127C, TMT128N, TMT128C, TMT129N, TMT129C, TMT130N, TMT130C, TMT131",
+      "source_ids": ["deposited-sample-reference", "paper", "pride-record", "pride-ontology"],
+      "evidence": "The deposited sample reference sheet gives column C 'TMT Multiplex Label' = TMTpro10 (i.e. the 10-plex TMT reagent set) and column E 'TMT Reporter Ion' = 'Abundance: 126' ... 'Abundance: 131' for the ten channels of each plex; the paper names 'TMT10plex Isobaric Label Reagent Set' and puts the reference standard in TMT 126. PRIDE record quantificationMethods[] = PRIDE:0000314 TMT. Channel names are the ones sdrf-pipelines maps to TMT10plex channel indices; the PRIDE accessions (TMT126 PRIDE:0000516, TMT127N PRIDE:0000519, TMT127C PRIDE:0000518, TMT128N PRIDE:0000522, TMT128C PRIDE:0000521, TMT129N PRIDE:0000525, TMT129C PRIDE:0000524, TMT130N PRIDE:0000528, TMT130C PRIDE:0000527, TMT131 PRIDE:0000529) were resolved in OLS.",
+      "locators": {
+        "deposited-sample-reference": "columns C 'TMT Multiplex Label' and E 'TMT Reporter Ion', rows 2-61",
+        "paper": "Methods > Quantitative proteomic methods (TMT10plex, 'TMT 126 m/z isobaric tag')",
+        "pride-record": "quantificationMethods[] = PRIDE:0000314 TMT",
+        "pride-ontology": "sdrf-tools ols --exact TMT127N -> PRIDE:0000519 etc."
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-1104",
+      "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+      "source_ids": ["pride-record", "paper", "deposited-psms"],
+      "evidence": "PRIDE record instruments[] = MS:1002732 Orbitrap Fusion Lumos; the paper states 'coupled online with an Orbitrap Fusion Lumos Tribrid MS (Thermo Fisher Scientific)'. The three sources agree, so no RAW header was needed to break a disagreement.",
+      "locators": {
+        "pride-record": "instruments[] = MS:1002732",
+        "paper": "Methods > Quantitative proteomic methods",
+        "deposited-psms": "header column 'Search Engine'/'Identifying Node' shows the Proteome Discoverer + Mascot pipeline the deposit describes"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-1104",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["paper", "pride-record"],
+      "evidence": "One enzyme only, so one column: 'Proteins were digested by adding 1 ug of trypsin (SMART Digest Trypsin, ThermoFisher Scientific) and incubating at 50 C overnight'. The PRIDE sampleProcessingProtocol repeats it; no second enzyme (Lys-C, Glu-C) is mentioned anywhere in the deposit or the paper.",
+      "locators": {
+        "paper": "Methods > Quantitative proteomic methods",
+        "pride-record": "sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "mod-tmt-lysine",
+      "location": "comment[modification parameters] column 1 (rows 1-1104)",
+      "value": "NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Fixed",
+      "source_ids": ["deposited-psms", "paper"],
+      "evidence": "The deposited Proteome Discoverer PSM export annotates lysines as TMT6plex (e.g. 'N-Term(TMT6plex); K7(TMT6plex)', 'K20(TMT6plex)') for every lysine-containing peptide in the 562 PSMs sampled; UNIMOD:737 is the mass tag of the TMT10plex reagent. The paper labels peptides with TMT10plex reagents. A residue modification and a terminus modification of the same reagent need two columns, so the lysine is written alone here.",
+      "locators": {
+        "deposited-psms": "column 'Modifications', 562 PSMs sampled from TMT10_NeoAdj1_PSMs.txt (mod types counted: TMT6plex 582 occurrences, Oxidation 47)"
+      }
+    },
+    {
+      "id": "mod-tmt-nterm",
+      "location": "comment[modification parameters] column 2 (rows 1-1104)",
+      "value": "NT=TMT6plex;AC=UNIMOD:737;PP=Any N-term;MT=Fixed",
+      "source_ids": ["deposited-psms", "paper"],
+      "evidence": "Every sampled PSM carries 'N-Term(TMT6plex)' in the Modifications column, i.e. the peptide N-terminus is labelled with the TMT reagent as a fixed modification in addition to the lysines.",
+      "locators": {
+        "deposited-psms": "column 'Modifications', 562 PSMs sampled (all contain N-Term(TMT6plex))"
+      }
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] column 3 (rows 1-1104)",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": ["deposited-psms", "pride-record"],
+      "evidence": "The PSM export annotates variable methionine oxidation ('M5(Oxidation)', 'M8(Oxidation)', ...) on a subset of the PSMs; the PRIDE record also lists MOD:00425 'monohydroxylated residue' among the identified PTMs. No Carbamidomethyl (or other cysteine) modification occurs in the 562 PSMs sampled, and neither the methods nor the PRIDE protocol mentions reduction or alkylation, so no carbamidomethyl column is written.",
+      "locators": {
+        "deposited-psms": "column 'Modifications'; 'Oxidation' occurs 47 times in the sampled PSMs, no Cys-containing peptide appears and no Carbamidomethyl string occurs",
+        "pride-record": "identifiedPTMStrings[] = MOD:00425 monohydroxylated residue"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-1104",
+      "value": "NT=HCD;AC=MS:1000422",
+      "source_ids": ["deposited-psms"],
+      "evidence": "The PSM export of the deposit gives 'Activation Type' = HCD and 'MS Order' = MS2 for every one of the 562 sampled PSMs, so the study fragmented with HCD only (no CID/ETD alternative). The publication states no fragmentation method, and the prefill carried no dissociation method, so this deposited result file is the source. Keep this evidence for this value.",
+      "locators": {
+        "deposited-psms": "columns 'Activation Type' (HCD for all 204 PSMs of evidence/TMT10_NeoAdj1_PSMs.head150KB.txt) and 'MS Order' (MS2)"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-1104",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": ["deposited-psms", "pride-record", "pride-ontology"],
+      "evidence": "Inferred: the deposited PSM export has one precursor m/z and one MS2 spectrum per identification (columns 'm/z [Da]', 'MS Order' = MS2, 'Master Scan(s)'), which is data-dependent selection, and the record describes a Mascot/Proteome Discoverer DDA search (experimentTypes[] PRIDE:0000429 Shotgun proteomics, softwares Mascot + Proteome Discoverer). Neither the paper nor the record names the acquisition mode explicitly. PRIDE:0000627 is the PRIDE term 'Data-dependent acquisition' (child of PRIDE:0000659).",
+      "locators": {
+        "deposited-psms": "columns 'MS Order', 'm/z [Da]', 'Master Scan(s)'",
+        "pride-record": "experimentTypes[] = PRIDE:0000429; softwares[] = MS:1001207 Mascot, MS:1000650 Proteome Discoverer",
+        "pride-ontology": "sdrf-tools ols 'data-dependent acquisition' -> PRIDE:0000627"
+      }
+    },
+    {
+      "id": "fractionation-method",
+      "location": "comment[fractionation method] rows 1-1104",
+      "value": "not available",
+      "source_ids": ["paper", "pride-record"],
+      "evidence": "The deposit states only that the digest was 'fractionated offline (1260 Infinity II offline liquid chromatography system, Agilent) into twelve concatenated fractions'; the chromatographic chemistry of that offline step (e.g. high-pH reversed phase) is not stated in the paper, the PRIDE protocol or the sample reference file, so the column carries the reserved word instead of a guessed PRIDE fractionation term.",
+      "locators": {
+        "paper": "Methods > Quantitative proteomic methods",
+        "pride-record": "sampleProcessingProtocol ('fractionated offline ... Fractions were pooled into twelve concatenated fractions')"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-1104",
+      "value": "not available",
+      "source_ids": ["paper", "pride-record", "pride-filelist", "deposited-psms"],
+      "evidence": "No source states a precursor mass tolerance: the paper's Methods contain no search-parameter section, the PRIDE record's dataProcessingProtocol names only the search engines ('Mascot (v2.6.0) ... Proteome Discoverer (v2.2.0.388)'), the deposit contains no search parameter file (files.json: no mqpar.xml/params/msf, only raw files, a fasta, the sample reference xlsx and the PSM exports), and the PSM export reports per-PSM mass deviations ('DeltaM [ppm]'), not the tolerance. Written as 'not available' rather than a default.",
+      "locators": {
+        "paper": "Methods (no search parameters stated)",
+        "pride-record": "dataProcessingProtocol",
+        "pride-filelist": "other_files[] = Human_SP_071216.fasta, NACT_OvCa_Sample_Reference_File.xlsx, TMT10_NeoAdj{1..6}_PSMs.txt (no search parameter file)",
+        "deposited-psms": "column 'DeltaM [ppm]' is a per-PSM deviation, not a tolerance"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-1104",
+      "value": "not available",
+      "source_ids": ["paper", "pride-record", "pride-filelist", "deposited-psms"],
+      "evidence": "As for the precursor tolerance: no deposited or published file states the fragment (MS/MS) mass tolerance, and the PSM export does not carry the search settings. Written as 'not available' rather than a default.",
+      "locators": {
+        "paper": "Methods (no search parameters stated)",
+        "pride-record": "dataProcessingProtocol",
+        "pride-filelist": "no search parameter file in the deposit",
+        "deposited-psms": "PSM export has no search-parameter block"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-1104",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["pride-record", "sdrf-spec"],
+      "evidence": "The value is the ms-proteomics template's technology type (set by `sdrf-tools build` from the declared templates); the deposit describes shotgun LC-MS/MS proteomics of tryptic peptides on an Orbitrap Fusion Lumos (experimentTypes PRIDE:0000429).",
+      "locators": {
+        "pride-record": "experimentTypes[] = PRIDE:0000429 Shotgun proteomics; instruments[] = MS:1002732",
+        "sdrf-spec": "spec/sdrf-proteomics/sdrf-templates/ms-proteomics/2.0.0 technology type"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-1104",
+      "value": "v2.0.0",
+      "source_ids": ["sdrf-spec"],
+      "evidence": "New SDRF declares the released SDRF-Proteomics specification version v2.0.0 (the ':spec-version:' line of spec/sdrf-proteomics/README.adoc).",
+      "locators": {"sdrf-spec": "spec/sdrf-proteomics/README.adoc, :spec-version:"}
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-1104 (four columns)",
+      "value": "NT=ms-proteomics;VV=v2.0.0, NT=human;VV=v1.1.0, NT=clinical-metadata;VV=v1.0.0, NT=oncology-metadata;VV=v1.0.0",
+      "source_ids": ["sdrf-spec"],
+      "evidence": "ms-proteomics (MS-based shotgun proteomics), human (Homo sapiens samples), clinical-metadata (patient cohort with pre-/post-treatment specimens) and oncology-metadata (tumour study); each pinned to the 'latest' version of spec/sdrf-proteomics/sdrf-templates/templates.yaml and stamped by `sdrf-tools build`.",
+      "locators": {"sdrf-spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml (latest: ms-proteomics 2.0.0, human 1.1.0, clinical-metadata 1.0.0, oncology-metadata 1.0.0)"}
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-1104",
+      "value": "manual curation",
+      "source_ids": ["sdrf-spec"],
+      "evidence": "The SDRF was composed by hand from the deposit (samples.tsv/technical.tsv) and expanded with `sdrf-tools build`; no automatic annotation tool produced the values.",
+      "locators": {"sdrf-spec": "spec/sdrf-proteomics/README.adoc (comment[sdrf annotation tool] permits 'manual curation')"}
+    },
+    {
+      "id": "factor-treatment-status",
+      "location": "factor value[treatment status] rows 1-1104",
+      "value": "treatment naive / post-treatment / not applicable",
+      "source_ids": ["deposited-sample-reference", "paper", "supp-tables"],
+      "evidence": "The study's primary comparison is patient-matched chemo-naive (pre-NACT) versus NACT-exposed (post-NACT) tumour tissue; the grouping comes from the deposited sample reference sheet (column B 'Sample Type' = Pre-NACT/Post-NACT) and the supplementary table column suffixes _pre/_post. The same values are carried in characteristics[treatment status].",
+      "locators": {
+        "deposited-sample-reference": "column B 'Sample Type', rows 3-61",
+        "paper": "Methods > Quantitative proteomic methods; Fig. 1 caption (post versus pre-NACT)",
+        "supp-tables": "SupplementalTable1 header row (p7xxx_pre / p7xxx_post)"
+      }
+    },
+    {
+      "id": "factor-residual-disease",
+      "location": "factor value[residual disease status] rows 1-1104",
+      "value": "R0 / R1 / not available / not applicable",
+      "source_ids": ["supp-tables", "paper"],
+      "evidence": "The second comparison of the paper is pre-NACT tumours of patients with no/microscopic residual disease (R0, n = 14) versus macroscopic residual disease (R1, n = 6) at interval debulking surgery; the per-sample assignment is the only place the deposit gives it (Additional file 2 SupplementalTable2 column suffixes _r0/_r1). Mirrored from characteristics[residual disease status].",
+      "locators": {
+        "supp-tables": "sheet SuppementalTable2 header row, columns 8-27 (p7018_r0 ... p7054_r1)",
+        "paper": "Abstract ('suboptimal (R1, n = 6) versus optimal (R0, n = 14)') and Fig. 2 caption"
+      }
+    }
+  ],
+  "limitations": [
+    "No search parameter file is deposited (files.json lists only 144 raw files, Human_SP_071216.fasta, NACT_OvCa_Sample_Reference_File.xlsx and six *_PSMs.txt); the paper's Methods and the PRIDE dataProcessingProtocol name the search engines (Mascot 2.6.0, Proteome Discoverer 2.2.0.388) but no enzyme specificity, mass tolerances or FDR. comment[precursor mass tolerance] and comment[fragment mass tolerance] are therefore 'not available'.",
+    "`parse_sdrf convert-openms -s PXD031929.sdrf.tsv -t2` fails with 'Cannot read precursor mass tolerance: not available' — quantms needs numeric tolerances. A probe copy in which only those two cells were filled with placeholder values converted successfully (SUCCESS, 1 warning about TA= for the PP=Any N-term modification), so no other column blocks conversion; the placeholder values are not part of the SDRF.",
+    "The Methods contain no LC gradient, MS1/MS2 resolution, collision energy (NCE) or MS2 analyzer information, and the deposit has no method file, so comment[collision energy], comment[ms2 mass analyzer] and comment[chromatography duration] are omitted; comment[dissociation method] rests on the 'Activation Type' column of the deposited PSM export (HCD for all 562 PSMs sampled). No RAW file was downloaded or header-checked.",
+    "Cohort-level demographics only: the paper's Table 1 (Additional file) reports clinical characteristics per patient for n = 20, but the deposit's sample numbers (P7000-P7054) are per sample, so no age, ancestry or per-patient clinical value can be attached to a source. characteristics[age] and characteristics[ancestry category] are 'not available'; characteristics[sex] is the cohort-level value 'female' (inferred, see the sex claim).",
+    "The 40 sample numbers are all distinct (20 pre-NACT, 20 post-NACT), so the patient-matched pairing of pre- and post-NACT samples cannot be reconstructed from the deposit; characteristics[biological replicate] and characteristics[individual] are therefore omitted (parse_sdrf warns that the recommended biological-replicate column is missing, because a placeholder would be wrong).",
+    "Residual disease status is available only for the 20 pre-NACT samples (Additional file 2 SupplementalTable2); the post-NACT rows carry 'not available' in characteristics/factor value[residual disease status].",
+    "The six reference-standard channels (TMT126) were given one source name per plex (Pool_NeoAdj1 ... Pool_NeoAdj6) because they were labelled once in each of the six 10-plex reactions and `sdrf-tools build` requires (source name, biological replicate, technical replicate, fraction, label) to be unique; the same pooled peptide material is behind all six, marked by characteristics[sample type] = reference and characteristics[pooled sample] = pooled.",
+    "Reduction and alkylation are not described in the methods or the PRIDE protocol, and no Carbamidomethyl (or other cysteine) modification appears in the 562 sampled PSMs (no Cys-containing peptide was identified), so comment[reduction reagent] and comment[alkylation reagent] are omitted rather than filled.",
+    "The sample reference sheet labels the multiplex 'TMTpro10', but the paper names the TMT10plex reagent set and the reporter channels are the 10-plex set (126-131); comment[label] uses the TMT10plex channel names, which is what the data support."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[organism part]",
+      "reason": "The deposit gives only cell-level terms (BTO:0002729 ovarian serous carcinoma cell, CL:0000066 epithelial cell); the anatomical site of the FFPE tumour blocks (ovary versus omental/other metastasis, biopsy versus interval debulking) is not stated, so a UBERON organ term was deliberately not written.",
+      "candidate_sources": "PRIDE sample attributes (sampleAttributes key EFO:0000635); paper Methods > 'High grade serous ovarian cancer patient cohort and tissue specimens' and Additional file Fig. S1"
+    },
+    {
+      "column": "characteristics[sex]",
+      "reason": "Inferred at cohort level from an ovarian serous carcinoma cohort described as women; there is no per-sample sex field in the deposit.",
+      "candidate_sources": "Additional file Table 1 (clinical characteristics, n = 20) — would give sex, age and residual disease per patient if its patient numbering can be matched to the deposit's P7xxx sample numbers"
+    },
+    {
+      "column": "comment[fractionation method]",
+      "reason": "'Fractionated offline (1260 Infinity II ...) into twelve concatenated fractions' is stated, but not the chromatographic chemistry (high-pH reversed phase is likely for concatenated offline fractions, PRIDE:0000564, yet unstated), so the column is 'not available'.",
+      "candidate_sources": "paper Methods > 'Quantitative proteomic methods'; PRIDE sampleProcessingProtocol; a raw-file method (instrument method embedded in TMT10_NeoAdj*_*.raw)"
+    },
+    {
+      "column": "comment[dissociation method]",
+      "reason": "HCD is taken from the deposited PSM export ('Activation Type'), because neither the paper nor the PRIDE record states a fragmentation method and the prefill carried none; the instrument method inside the RAW files was not read.",
+      "candidate_sources": "RAW headers/method of TMT10_NeoAdj1_01a.raw (e.g. `techsdrf` on the instrument method)"
+    },
+    {
+      "column": "factor value[residual disease status]",
+      "reason": "R0/R1 is known only for the 20 pre-NACT samples, from Additional file 2 column suffixes; the post-NACT samples cannot be assigned because the pre/post pairs of a patient are not identified in any deposited file.",
+      "candidate_sources": "Additional file Table 1 and Fig. S1 (per-patient clinical table of the n = 20 cohort)"
+    }
+  ]
+}

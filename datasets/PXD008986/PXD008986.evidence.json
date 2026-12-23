@@ -1,0 +1,730 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD008986.sdrf.tsv",
+  "artifact_sha256": "e280a22b429b5c867f4eb0da2c701290ba5e17878c1aa8e2a41c797c8e4b7853",
+  "dataset": "PXD008986",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD008986 (local copy: evidence/pride.json)"
+    },
+    {
+      "id": "pubmed",
+      "kind": "publication",
+      "location": "https://doi.org/10.1038/s41598-019-56878-x (PMC6971036, PMID 31959767; local copy: evidence/manuscript.txt)"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "PRIDE file list for PXD008986 (local copy: evidence/files.json)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "database",
+      "location": "https://api.cellosaurus.org/cell-line/CVCL_L355?format=txt and https://api.cellosaurus.org/cell-line/CVCL_L413?format=txt (excerpt captured locally: scratchpad/PXD008986/cellosaurus_capture.txt)"
+    },
+    {
+      "id": "rawheader",
+      "kind": "raw-file",
+      "location": "instrument-method header (first 150 kB, HTTP Range request) of every deposited .raw file under https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/05/PXD008986/ (per-file table: scratchpad/PXD008986/rawheaders.tsv, excerpt: scratchpad/PXD008986/rawheaders_excerpt.txt)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc (:spec-version: 2.0.0) and spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+    }
+  ],
+  "claims": [
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-288",
+      "value": "the 288 deposited .raw run files",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "evidence/files.json lists 288 files ending in .raw; every one of them is claimed by exactly one row and no other file is used as a data file (the non-raw entries Peak_list.mgf, Peak_list.pride.mgf.gz, UniCanFa_070514.fasta, zfs_083115_hh11.mzML, zfs_083115_hh11.pride.mgf.gz and zsf_083115_hh11.mzid.gz are deposited derivatives, not acquisitions).",
+      "locators": {
+        "files": "evidence/files.json: files[]"
+      }
+    },
+    {
+      "id": "source-name",
+      "location": "source name rows 1-288",
+      "value": "PXD008986_<run-name group>_<cell line>_<treatment>_bio<N>",
+      "source_ids": [
+        "files",
+        "pubmed"
+      ],
+      "evidence": "The three components come from the deposited run names: the second name token (Glo, ECM, ROS, PPP, Glyco, CellType, PRM; absent for the 2015 runs), the letter pair (hh/hp/nh/np: first letter h=hypoxia, n=normoxia; second letter h=HMPOS, p=POS) and the biological-replicate digit. The paper describes the two cell lines POS (parental, low metastatic) and HMPOS (highly metastatic) under normoxia and hypoxia with three independent cell cultures per group, which fixes the meaning of the letter pairs. The second token marks the targeted-assay group: each of the seven 2016 groups was acquired with its own PRM method file that carries a distinct target-peptide list (see claims acquisition-prm and prep-batch). A distinct source name per (group, cell line, treatment, biological replicate) keeps every biological replicate separate; see limitations for why the groups are not collapsed onto one set of 12 cultures.",
+      "locators": {
+        "files": "evidence/files.json: files[]",
+        "pubmed": "Methods > Experimental design and statistical rationale: \"For both label free and PRM analyses, a 2 x 2 experimental design was used for representing two variables with two levels for each cell type (POS and HMPOS), and treatment (hypoxia and normoxia), resulting in four groups. For each group, three independent cell cultures were used, which were designed as biological replicates.\""
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-288",
+      "value": "study sample",
+      "source_ids": [
+        "files",
+        "pubmed"
+      ],
+      "evidence": "All 288 deposited runs are the cell-culture samples under study; the deposit holds no blank, reference or control raw file. The paper mentions that \"a blank was inserted between each sample\", but no blank acquisition is among the deposited runs, so no row carries another sample-type child.",
+      "locators": {
+        "files": "evidence/files.json: files[] (no blank/QC run names)",
+        "pubmed": "Methods > Nano-LC-MS/MS analysis and database searching: \"To minimize carryover between sample runs a blank was inserted between each sample.\""
+      },
+      "scope": {
+        "column": "characteristics[sample type]",
+        "all_rows": true,
+        "expected_rows": 288,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-288",
+      "value": "Canis lupus familiaris",
+      "source_ids": [
+        "pride",
+        "pubmed"
+      ],
+      "evidence": "The PRIDE record states organism NEWT:9615 \"Canis familiaris (dog) (canis lupus familiaris)\"; the paper works on canine osteosarcoma cell lines. The bare value written is the exact NCBITaxon:9615 label, because parse_sdrf rejects the synonym \"Canis familiaris\" (round 1 of evidence/PXD008986.validation.txt). Same taxon, no disagreement.",
+      "locators": {
+        "pride": "evidence/pride.json: organisms[0] = NEWT:9615 Canis familiaris (dog) (canis lupus familiaris)",
+        "pubmed": "Methods > Cell lines and cell culture: \"Canine osteosarcoma cell lines, parental osteosarcoma (POS) and highly metastatic osteosarcoma (HMPOS)\""
+      },
+      "scope": {
+        "column": "characteristics[organism]",
+        "all_rows": true,
+        "expected_rows": 288,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-288",
+      "value": "cell culture",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "The submitter declares organism part BTO:0000214 \"Cell culture\" and the sample processing protocol is a cultured-cell lysate preparation.",
+      "locators": {
+        "pride": "evidence/pride.json: organismParts[0] = BTO:0000214 Cell culture; sampleProcessingProtocol"
+      },
+      "scope": {
+        "column": "characteristics[organism part]",
+        "all_rows": true,
+        "expected_rows": 288,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-288",
+      "value": "cell line",
+      "source_ids": [
+        "pubmed"
+      ],
+      "evidence": "Both samples are established cell lines (\"Canine osteosarcoma cell lines, parental osteosarcoma (POS) and highly metastatic osteosarcoma (HMPOS)\"), grown as cell cultures.",
+      "locators": {
+        "pubmed": "Methods > Cell lines and cell culture"
+      },
+      "scope": {
+        "column": "characteristics[material type]",
+        "all_rows": true,
+        "expected_rows": 288,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cell-line",
+      "location": "characteristics[cell line] rows 1-288 (144 HMPOS, 144 POS)",
+      "value": "HMPOS / POS",
+      "source_ids": [
+        "pubmed",
+        "files"
+      ],
+      "evidence": "The paper names the two isogenic canine osteosarcoma cell lines POS (parental, low metastatic) and HMPOS (highly metastatic); the run names encode the same pair as the second letter of the hh/hp/nh/np token (h = HMPOS, p = POS), which reproduces exactly two levels in every run group (144 rows each).",
+      "locators": {
+        "pubmed": "Methods > Cell lines and cell culture and Abstract: \"POS (low metastatic) and HMPOS (highly metastatic)\"",
+        "files": "evidence/files.json: files[] (hh/hp/nh/np tokens)"
+      }
+    },
+    {
+      "location": "characteristics[cellosaurus accession] rows 1-288 (144 CVCL_L355, 144 CVCL_L413)",
+      "value": "CVCL_L355 for HMPOS; CVCL_L413 for POS",
+      "source_ids": [
+        "cellosaurus",
+        "pubmed"
+      ],
+      "evidence": "Cellosaurus holds both canine osteosarcoma lines: CVCL_L355 ID 'HMPOS', synonym 'Highly Metastasizing POS cells', derived from CVCL_L413, NCBI_TaxID 9615, part of the FACC canine tumor cell line panel; CVCL_L413 ID 'POS [Dog osteosarcoma]', NCBI_TaxID 9615, with CVCL_L355 as its child line. Both records cross-reference PRIDE PXD008986 and PubMed=31959767, the paper annotated here.",
+      "locators": {
+        "cellosaurus": "api.cellosaurus.org cell-line/CVCL_L355: 'ID HMPOS / AC CVCL_L355 / HI CVCL_L413'; cell-line/CVCL_L413: 'ID POS [Dog osteosarcoma] / AC CVCL_L413 / CH CVCL_L355 / DR PRIDE; PXD008986'",
+        "pubmed": "Methods > Cell lines and cell culture: 'parental osteosarcoma (POS) and highly metastatic osteosarcoma (HMPOS)'"
+      },
+      "id": "cellosaurus-accession"
+    },
+    {
+      "location": "characteristics[cellosaurus name] rows 1-288 (144 HMPOS, 144 'POS [Dog osteosarcoma]')",
+      "value": "HMPOS / POS [Dog osteosarcoma]",
+      "source_ids": [
+        "cellosaurus",
+        "pubmed"
+      ],
+      "evidence": "The names written are the Cellosaurus ID lines of the two accessions given in characteristics[cellosaurus accession]; the paper's short names POS and HMPOS are the Cellosaurus identifier 'HMPOS' and the bracketed identifier 'POS [Dog osteosarcoma]'.",
+      "locators": {
+        "cellosaurus": "api.cellosaurus.org cell-line/CVCL_L355: 'ID HMPOS'; cell-line/CVCL_L413: 'ID POS [Dog osteosarcoma]'"
+      },
+      "id": "cellosaurus-name"
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-288",
+      "value": "osteosarcoma",
+      "source_ids": [
+        "pride",
+        "pubmed"
+      ],
+      "evidence": "The submitter declares disease DOID:3347 osteosarcoma and the paper studies canine osteosarcoma cell lines; no control/normal arm exists in the deposit, so the disease is not broadcast onto non-diseased rows.",
+      "locators": {
+        "pride": "evidence/pride.json: diseases[0] = DOID:3347 Osteosarcoma",
+        "pubmed": "Methods > Cell lines and cell culture: \"Canine osteosarcoma cell lines\""
+      },
+      "scope": {
+        "column": "characteristics[disease]",
+        "all_rows": true,
+        "expected_rows": 288,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "developmental-stage",
+      "location": "characteristics[developmental stage] rows 1-288",
+      "value": "not applicable",
+      "source_ids": [
+        "pubmed"
+      ],
+      "evidence": "Both samples are established cultured cell lines grown in flasks, not organisms at a developmental stage, so the reserved word 'not applicable' is used (the template permits it for this column).",
+      "locators": {
+        "pubmed": "Methods > Cell lines and cell culture"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-288",
+      "value": "1, 2 or 3",
+      "source_ids": [
+        "pubmed",
+        "files"
+      ],
+      "evidence": "The paper states three independent cell cultures per group were used as biological replicates; the digit in the run-name token (hh1..np3 for the 2016 runs, the second-to-last digit for the 2015 runs) gives replicate 1-3, and every (group, cell line, treatment) combination holds exactly three biological replicates.",
+      "locators": {
+        "pubmed": "Methods > Experimental design and statistical rationale: \"For each group, three independent cell cultures were used, which were designed as biological replicates. Each biological sample was injected in triplicate to generate technical replicates.\"",
+        "files": "evidence/files.json: files[] (bio-replicate digit in each name)"
+      }
+    },
+    {
+      "id": "treatment",
+      "location": "characteristics[treatment] factor value[treatment] rows 1-288 (144 hypoxia, 144 normoxia)",
+      "value": "hypoxia / normoxia",
+      "source_ids": [
+        "pubmed",
+        "files"
+      ],
+      "evidence": "The cells were subjected to either normoxic (21% O2, 5% CO2) or hypoxic (3% O2, 5% CO2) treatment for 24 hours and treatment is one of the two design variables; the first letter of the run-name token (h = hypoxia, n = normoxia) splits the 288 runs into two halves of 144, and both treatment levels occur with both cell lines, as the 2 x 2 design requires.",
+      "locators": {
+        "pubmed": "Methods > Cell lines and cell culture: \"The cells were then subjected to either normoxic (21% O2, 5% CO2) or hypoxic (3% O2, 5% CO2) treatments for 24 hours. Three independent biological replicates were conducted for each condition.\"",
+        "files": "evidence/files.json: files[] (h/n first letter of the hh/hp/nh/np token)"
+      }
+    },
+    {
+      "location": "characteristics[sex] rows 1-288",
+      "value": "male",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Both Cellosaurus records state the donor sex as Male (SX Male), so the fixed-list value 'male' is written; no source in the deposit or the paper states donor sex, and the reserved word is not used because Cellosaurus supplies the fact for these two established lines.",
+      "locators": {
+        "cellosaurus": "api.cellosaurus.org cell-line/CVCL_L355 and cell-line/CVCL_L413: 'SX Male'"
+      },
+      "scope": {
+        "column": "characteristics[sex]",
+        "all_rows": true,
+        "expected_rows": 288,
+        "basis": "direct"
+      },
+      "id": "sex"
+    },
+    {
+      "location": "characteristics[strain or breed] rows 1-288",
+      "value": "Mixed breed",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Both Cellosaurus records give the donor breed as 'Breed/subspecies: Mixed breed; VBO=VBO_0200902'. The vertebrates template treats strain or breed as free text, so the bare Cellosaurus wording is written; parse_sdrf validates the column against NCBItaxon and warns that 'Mixed breed' is not a taxon name, which is expected for a breed and not a missing value.",
+      "locators": {
+        "cellosaurus": "api.cellosaurus.org cell-line/CVCL_L355 and cell-line/CVCL_L413: 'CC Breed/subspecies: Mixed breed; VBO=VBO_0200902'"
+      },
+      "scope": {
+        "column": "characteristics[strain or breed]",
+        "all_rows": true,
+        "expected_rows": 288,
+        "basis": "direct"
+      },
+      "id": "strain-breed"
+    },
+    {
+      "id": "culture-medium",
+      "location": "characteristics[culture medium] rows 1-288",
+      "value": "Roswell Park Memorial Institute 1640 Medium",
+      "source_ids": [
+        "pubmed"
+      ],
+      "evidence": "The cells were seeded into \"RPMI1640 with 10% FBS and 1% PS\"; the value written is the exact NCIT:C178973 label of that medium (parse_sdrf warned on the lab wording \"RPMI 1640 medium\"). The 10% FBS / 1% PS supplements are stated in the same sentence but are not part of the medium term.",
+      "locators": {
+        "pubmed": "Methods > Cell lines and cell culture: \"1 x 10^6 cells were seeded on 75 cm2 flasks containing RPMI1640 with 10% FBS and 1% PS\""
+      },
+      "scope": {
+        "column": "characteristics[culture medium]",
+        "all_rows": true,
+        "expected_rows": 288,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-288",
+      "value": "file stem of comment[data file]",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "sdrf-tools build derives assay name from the file stem; one acquisition per row, so each row has its own assay name and no run is merged with another.",
+      "locators": {
+        "files": "evidence/files.json: files[]"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-288",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec",
+        "pride"
+      ],
+      "evidence": "Filled by sdrf-tools build from the ms-proteomics template; the deposit declares experiment type PRIDE:0000429 Shotgun proteomics and a mass-spectrometry workflow.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/sdrf-templates/ms-proteomics (technology type of the technology template)",
+        "pride": "evidence/pride.json: experimentTypes[0] = PRIDE:0000429 Shotgun proteomics"
+      }
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate] rows 1-288",
+      "value": "1, 2 or 3",
+      "source_ids": [
+        "pubmed",
+        "files"
+      ],
+      "evidence": "The paper states each biological sample was injected in triplicate; the last digit of the run name is that replication index (1-3), and each source name holds exactly three rows numbered 1-3.",
+      "locators": {
+        "pubmed": "Methods > Nano-LC-MS/MS analysis and database searching: \"For each biological sample, three technical replicates were performed. Therefore, there were 36 injections for 12 biological samples belonging to four categories.\"",
+        "files": "evidence/files.json: files[] (trailing digit)"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-288",
+      "value": "1",
+      "source_ids": [
+        "pubmed"
+      ],
+      "evidence": "Each run is a single injection of one sample: 0.5 ug of proteome digest loaded onto one trapping column and separated on one analytical column, with no fractionation described, so every row is fraction 1 of its own acquisition.",
+      "locators": {
+        "pubmed": "Methods > Nano-LC-MS/MS analysis and database searching"
+      },
+      "scope": {
+        "column": "comment[fraction identifier]",
+        "all_rows": true,
+        "expected_rows": 288,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-288",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The specification version of the released spec is 2.0.0 (:spec-version: 2.0.0 in the README), which is what a new SDRF declares.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc: :spec-version: 2.0.0"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-288 (three repeated columns)",
+      "value": "NT=ms-proteomics;VV=v2.0.0, NT=vertebrates;VV=v1.1.0, NT=cell-lines;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "ms-proteomics v2.0.0 is the technology layer for an LC-MS/MS proteomics experiment, vertebrates v1.1.0 the organism layer for a non-human mammal (Canis lupus familiaris) and cell-lines v1.1.0 the experiment layer for cultured cell lines; template versions are the released latest values in templates.yaml.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml: ms-proteomics latest 2.0.0, vertebrates latest 1.1.0, cell-lines latest 1.1.0"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-288",
+      "value": "manual curation",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The values were curated by reading the deposit and the publication and assembled with sdrf-tools build; the reserved annotation-tool value for curated (not software-generated) annotation is used.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/TERMS.tsv: sdrf annotation tool permits 'manual curation'"
+      }
+    },
+    {
+      "id": "acquisition-dda",
+      "location": "comment[proteomics data acquisition method] rows 1-36 (the 2015 set: comment[data file] zfs_083115_*, zfs_090115_*, zfs_090215_*, zfs_090315_*)",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "rawheader",
+        "pubmed"
+      ],
+      "evidence": "All 36 files of the 2015 set (zfs_083115_*, zfs_090115_*, zfs_090215_*, zfs_090315_*) carry the non-targeted method 082815_1.meth: it has no mass list table, its method summary lists an MS1 Orbitrap scan (120K, m/z 400-1500, AGC 4e5) followed by a CID MS2 scan in the ion trap, and the paper's label-free analysis is described as \"Top Speed\" data dependent acquisition. No other 2015 file carries a target list.",
+      "locators": {
+        "rawheader": "scratchpad/PXD008986/rawheaders.tsv: 36/36 rows of the 2015 set 'masslist=no, activation=CID, detector=Orbitrap;IonTrap, scanrange=400-1500, method=082815_1.meth'",
+        "pubmed": "Methods > Nano-LC-MS/MS analysis and database searching: \"The mass spectrometer was operated using \"Top Speed\" data dependent acquisition mode under XCalibur software.\""
+      }
+    },
+    {
+      "id": "acquisition-prm",
+      "location": "comment[proteomics data acquisition method] rows 37-288 (the 2016 groups Glo, ECM, ROS, PPP, Glyco, CellType, PRM)",
+      "value": "NT=Parallel reaction monitoring;AC=PRIDE:0000629",
+      "source_ids": [
+        "rawheader",
+        "pubmed",
+        "files"
+      ],
+      "evidence": "Every one of the 252 files acquired in 2016 carries a targeted method: the method summary contains a 'Mass List Table' of scheduled precursor ions (columns m/z, z, t start, t stop, CompoundName; e.g. 661.359159|2|0|119|F1PY21_LNTIYQNNLTK in May_12_2016_PRM.meth), HCD 25% NCE into the Orbitrap at 30K, a 2 Da isolation window, and 'Do data dependent experiment if no target species are found = False'. The seven group method files are GlycolysisPathway_subgroup_PRM.meth (Glo), ECM_Sub_PRM.meth, Redox_Norm_PRM.meth (ROS), PPP_Norm_PRM.meth, 031916_gly_part03_PRM_3Segs.meth (Glyco), R13_PRM.meth (CellType) and May_12_2016_PRM.meth (PRM). The paper's PRM section describes exactly this kind of scheduled targeted method and says the PRM proteins were split into pathway groups; the previous annotation called these 216 non-PRM-named runs DDA by analogy, which the headers contradict.",
+      "locators": {
+        "rawheader": "scratchpad/PXD008986/rawheaders.tsv: 249 of 252 rows 'masslist=YES, activation=HCD, CE=25, detector=Orbitrap, resolution=30K, scanrange=150-1000' (3 rows unread: network failure, all in groups whose other 35-36 files agree)",
+        "pubmed": "Methods > Parallel reaction monitoring (PRM) mass spectrometry and data analysis: \"A sequentially scheduled PRM method was applied\"; \"proteins were grouped according to biological pathways into five groups for PRM mass spectral analysis\"",
+        "files": "evidence/files.json: second run-name token of the 252 2016 files"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-288",
+      "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+      "source_ids": [
+        "pride",
+        "pubmed"
+      ],
+      "evidence": "The submitter declares instrument MS:1002732 Orbitrap Fusion Lumos and the methods state the same instrument for both the DDA and the PRM analyses; the run files are Thermo .raw. No source disagrees.",
+      "locators": {
+        "pride": "evidence/pride.json: instruments[0] = MS:1002732 Orbitrap Fusion Lumos",
+        "pubmed": "Methods > Nano-LC-MS/MS analysis and database searching: \"Nano-LC-MS/MS analyses were performed on an Orbitrap Fusion Lumos system (Thermo Fisher SCIENTIFIC, MA, US)\""
+      },
+      "scope": {
+        "column": "comment[instrument]",
+        "all_rows": true,
+        "expected_rows": 288,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-288",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pubmed",
+        "pride"
+      ],
+      "evidence": "A single-enzyme digest: \"digested with MS-grade trypsin using a 1:50 ratio (w/w) and incubated at 37 degrees C overnight\"; the PRIDE sample processing protocol repeats it. No second enzyme is mentioned, so one cleavage-agent column is correct (the 0.05% trypsin-EDTA used to harvest cells is cell detachment, not digestion).",
+      "locators": {
+        "pubmed": "Methods > Cell lysis and protein digestion: \"digested with MS-grade trypsin using a 1:50 ratio (w/w)\"",
+        "pride": "evidence/pride.json: sampleProcessingProtocol"
+      },
+      "scope": {
+        "column": "comment[cleavage agent details]",
+        "all_rows": true,
+        "expected_rows": 288,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "label-free",
+      "location": "comment[label] rows 1-288",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "pubmed"
+      ],
+      "evidence": "No reagent names a label: the PRIDE keywords say \"Label free quantification\", the quantificationMethods list is empty, the methods describe label-free quantification and a PRM assay, and no TMT/iTRAQ/SILAC channel appears in the record, the manuscript or the run names.",
+      "locators": {
+        "pride": "evidence/pride.json: keywords, quantificationMethods[] (empty)",
+        "pubmed": "Abstract: \"Label-free shotgun proteomics was applied\""
+      }
+    },
+    {
+      "id": "dissociation-dda",
+      "location": "comment[dissociation method] rows 1-36 (the 2015 set: comment[data file] zfs_083115_*, zfs_090115_*, zfs_090215_*, zfs_090315_*)",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": [
+        "rawheader",
+        "pubmed"
+      ],
+      "evidence": "The instrument method of the 2015 DDA files states 'ActivationType = CID' with the MS2 scan on 'Detector Type = IonTrap', and the paper states low-resolution fragment spectra were collected in the dual-pressure linear ion trap using CID. The 2015 files are the only DDA files, so this value covers exactly those 36 rows.",
+      "locators": {
+        "rawheader": "scratchpad/PXD008986/rawheaders.tsv: 2015 set 'activation=CID'",
+        "pubmed": "Methods > Nano-LC-MS/MS analysis and database searching: \"collision-induced dissociation (CID) with 30% normalized collision energy\""
+      }
+    },
+    {
+      "id": "dissociation-prm",
+      "location": "comment[dissociation method] rows 37-288 (the 2016 groups Glo, ECM, ROS, PPP, Glyco, CellType, PRM)",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "rawheader",
+        "pubmed"
+      ],
+      "evidence": "All 252 targeted files state 'ActivationType = HCD' with a 25% collision energy and Orbitrap detection in the method summary, and the paper's PRM section says the peptides were fragmented by HCD at 25% normalized collision energy. MS:1000422 is the PSI-MS term for HCD (beam-type CID). This replaces the earlier reading that HCD applied only to the 36 zfs_051716_PRM_* rows: the six other 2016 groups use HCD as well.",
+      "locators": {
+        "rawheader": "scratchpad/PXD008986/rawheaders.tsv: 252 2016 rows 'activation=HCD'",
+        "pubmed": "Methods > Parallel reaction monitoring (PRM) mass spectrometry and data analysis: \"After HCD fragmentation (25% normalized collision energy)\""
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-288 (35% NCE on rows 1-36, 25% NCE on rows 37-288)",
+      "value": "35% NCE (2015 DDA set) / 25% NCE (252 targeted rows)",
+      "source_ids": [
+        "rawheader",
+        "pubmed"
+      ],
+      "evidence": "The instrument method of the 2015 DDA files sets 'Collision Energy (%) = 35' (stepped energy off), i.e. 35% normalized collision energy for the CID MS2 scan; the published DDA description says 30%, which is recorded as a discrepancy in limitations because the acquisition file is the stronger evidence for what the instrument was set to. The targeted files set 'Collision Energy (%) = 25' (supplemental 10%), matching the paper's PRM HCD 25%.",
+      "locators": {
+        "rawheader": "scratchpad/PXD008986/rawheaders.tsv: 2015 set CE=35, 2016 rows CE=25",
+        "pubmed": "Methods > Nano-LC-MS/MS analysis and database searching (30% NCE) and Methods > Parallel reaction monitoring (25% NCE)"
+      }
+    },
+    {
+      "id": "ms2-analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-288 (linear ion trap on rows 1-36, orbitrap on rows 37-288)",
+      "value": "NT=linear ion trap;AC=MS:1000291 (2015 DDA set) / NT=orbitrap;AC=MS:1000484 (252 targeted rows)",
+      "source_ids": [
+        "rawheader",
+        "pubmed"
+      ],
+      "evidence": "The 2015 DDA method summary lists the MS2 scan with 'Detector Type = IonTrap' (the paper's 'linear dual-pressure linear ion trap'), while all 252 targeted files list 'Detector Type = Orbitrap / Orbitrap Resolution = 30K', matching the paper's PRM description (30,000 resolving power in the Orbitrap).",
+      "locators": {
+        "rawheader": "scratchpad/PXD008986/rawheaders.tsv: 2015 set detector='Orbitrap;IonTrap', 2016 rows detector='Orbitrap' resolution 30K"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-36 (10 ppm); rows 37-288 'not available'",
+      "value": "10 ppm on the 36 DDA rows; not available on the 252 targeted rows",
+      "source_ids": [
+        "pubmed",
+        "pride"
+      ],
+      "evidence": "The manuscript and the PRIDE data processing protocol state the Mascot search used \"10 ppm and 0.8 Da respectively\" for precursors and fragments, which is the search of the label-free DDA data (the 36 2015 runs). No source states a precursor tolerance for the targeted PRM/Skyline analyses, so those 252 rows carry the reserved word rather than the DDA search value.",
+      "locators": {
+        "pubmed": "Methods > Nano-LC-MS/MS analysis and database searching",
+        "pride": "evidence/pride.json: dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-36 (0.8 Da); rows 37-288 'not available'",
+      "value": "0.8 Da on the 36 DDA rows; not available on the 252 targeted rows",
+      "source_ids": [
+        "pubmed",
+        "pride"
+      ],
+      "evidence": "From the same sentence the fragment (MS2) side of the Mascot search is 0.8 Da, consistent with the low-resolution ion-trap MS2 of the 2015 runs; it is neither the 10 ppm precursor value nor the 3 ppm PRM peak-picking criterion. No targeted-analysis search tolerance is stated, so the 252 PRM rows carry 'not available'.",
+      "locators": {
+        "pubmed": "Methods > Nano-LC-MS/MS analysis and database searching",
+        "pride": "evidence/pride.json: dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent] rows 1-288",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": [
+        "pubmed",
+        "pride"
+      ],
+      "evidence": "\"Equal amount of proteins from each sample was reduced by 5 mM DTT at 56 degrees C for 1 hour\"; the PRIDE sample processing protocol repeats it.",
+      "locators": {
+        "pubmed": "Methods > Cell lysis and protein digestion",
+        "pride": "evidence/pride.json: sampleProcessingProtocol"
+      },
+      "scope": {
+        "column": "comment[reduction reagent]",
+        "all_rows": true,
+        "expected_rows": 288,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-288",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "pubmed",
+        "pride"
+      ],
+      "evidence": "\"alkylated with 10 mM IAA at room temperature in the dark for 1 hour\"; the PRIDE sample processing protocol repeats it. This is the source of the fixed carbamidomethyl on cysteine.",
+      "locators": {
+        "pubmed": "Methods > Cell lysis and protein digestion",
+        "pride": "evidence/pride.json: sampleProcessingProtocol"
+      },
+      "scope": {
+        "column": "comment[alkylation reagent]",
+        "all_rows": true,
+        "expected_rows": 288,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] (first repeated column) rows 1-288",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "pubmed",
+        "pride"
+      ],
+      "evidence": "\"carbamidomethylation on cysteine residues was set as a static modification\" (manuscript and PRIDE data processing protocol); the PRIDE identifiedPTMStrings list UNIMOD:4 Carbamidomethyl.",
+      "locators": {
+        "pubmed": "Methods > Nano-LC-MS/MS analysis and database searching",
+        "pride": "evidence/pride.json: identifiedPTMStrings[0] = UNIMOD:4 Carbamidomethyl; dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] (second repeated column) rows 1-288",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "pubmed",
+        "pride"
+      ],
+      "evidence": "\"oxidation on methionine residues was set as a dynamic modification\" (manuscript and PRIDE data processing protocol); the PRIDE identifiedPTMStrings list UNIMOD:35 Oxidation. These two are the only modifications the search declares, so no other PTM is written.",
+      "locators": {
+        "pubmed": "Methods > Nano-LC-MS/MS analysis and database searching",
+        "pride": "evidence/pride.json: identifiedPTMStrings[1] = UNIMOD:35 Oxidation; dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "ms1-scan-range",
+      "location": "comment[ms1 scan range] rows 1-36 (400m/z-1500m/z); rows 37-288 'not available'",
+      "value": "400m/z-1500m/z on the 36 DDA rows; not available on the 252 targeted rows",
+      "source_ids": [
+        "rawheader",
+        "pubmed"
+      ],
+      "evidence": "The 2015 DDA method acquires MS1 in the Orbitrap over m/z 400-1500 (paper: \"over an m/z range of 400-1500\"). The 252 targeted methods contain no MS1 scan event at all: their only scan event is the HCD MS2 scan (Orbitrap, 30K) with a 150-1000 m/z range, which is the fragment range and not an MS1 range. The reserved word is therefore written for those rows instead of the DDA value or the MS2 range.",
+      "locators": {
+        "rawheader": "scratchpad/PXD008986/rawheaders.tsv: 2015 set scanrange=400-1500 (MS1, 120K); 2016 rows scanrange=150-1000 (MS2, 30K)",
+        "pubmed": "Methods > Nano-LC-MS/MS analysis and database searching"
+      }
+    },
+    {
+      "id": "prep-batch",
+      "location": "comment[sample preparation batch] rows 1-288 (Glo, ECM, ROS, PPP, Glyco, PRM, CellType; not available on rows 1-36)",
+      "value": "second token of the deposited run file name",
+      "source_ids": [
+        "files",
+        "rawheader"
+      ],
+      "evidence": "The deposited run names group into eight sets of 36: seven carry a second token (Glo, ECM, ROS, PPP, Glyco, PRM, CellType) and the 36 2015 runs carry none, so those rows get 'not available'. The instrument method headers identify what the token marks: each of the seven 2016 groups was run with its own targeted PRM method named for a pathway or target set (GlycolysisPathway_subgroup_PRM.meth, ECM_Sub_PRM.meth, Redox_Norm_PRM.meth, PPP_Norm_PRM.meth, 031916_gly_part03_PRM_3Segs.meth, R13_PRM.meth, May_12_2016_PRM.meth). The token is therefore an acquisition target-set label, not a sample property; because no template column exists for a target list it is recorded in comment[sample preparation batch] as the run-group/batch label. One file spells the 032016 group 'Glyco' and 35 spell it 'glyco'; they are one group and the label is written 'Glyco'.",
+      "locators": {
+        "files": "evidence/files.json: second name token of the 252 2016 files",
+        "rawheader": "scratchpad/PXD008986/rawheaders_excerpt.txt: one method name per group"
+      }
+    },
+    {
+      "id": "acquisition-date",
+      "location": "comment[acquisition date] rows 1-288",
+      "value": "2015-08-31 .. 2016-06-27 (11 values)",
+      "source_ids": [
+        "files",
+        "rawheader"
+      ],
+      "evidence": "Each run name starts with a 6-digit MMDDYY token; read that way the tokens are strictly increasing in the order the groups were acquired (020816 < 021216 < 030216 < 030816 < 032016 < 051716 < 062716 and 083115 < 090115 < 090215 < 090315), which fixes the MDY reading, and they agree with the instrument-method modification dates in the headers (e.g. method of the 062716 group last modified 6/26/2016, method of the 083115 group last modified 8/28/2015). This is an inference from the file names, not a reading of an acquisition timestamp: no PRIDE field or manuscript statement gives one, and the header of the Thermo .raw files carries the method text but no run timestamp in the first 150 kB. See limitations.",
+      "locators": {
+        "files": "evidence/files.json: leading 6-digit token of every name",
+        "rawheader": "scratchpad/PXD008986/rawheaders_excerpt.txt: 'Last Modified: 6/26/2016' (062716 group), 'Last Modified: 8/28/2015' (083115 group)"
+      }
+    },
+    {
+      "id": "factor-cell-line",
+      "location": "factor value[cell line] rows 1-288",
+      "value": "HMPOS / POS",
+      "source_ids": [
+        "pubmed"
+      ],
+      "evidence": "Cell type is one of the two variables of the 2 x 2 design (\"two variables with two levels for each cell type (POS and HMPOS), and treatment (hypoxia and normoxia)\"), so its value is carried into the factor column alongside characteristics[cell line].",
+      "locators": {
+        "pubmed": "Methods > Experimental design and statistical rationale"
+      }
+    },
+    {
+      "id": "factor-treatment",
+      "location": "factor value[treatment] rows 1-288",
+      "value": "hypoxia / normoxia",
+      "source_ids": [
+        "pubmed"
+      ],
+      "evidence": "Treatment is the second variable of the 2 x 2 design and the paper fits it as beta2 Treatment in its linear model; the value is copied from characteristics[treatment].",
+      "locators": {
+        "pubmed": "Methods > Experimental design and statistical rationale: \"y = beta0 + beta1 CellType + beta2 Treatment + beta3 CellType x Treatment\"."
+      }
+    }
+  ],
+  "limitations": [
+    "The publication describes one label-free DDA experiment (\"36 injections for 12 biological samples belonging to four categories\") and one PRM analysis of 36 injections, but the deposit holds 288 RAW files in eight groups of 36. The RAW instrument methods identify them as 36 DDA runs (the 2015 set: 082815_1.meth, CID in the ion trap, MS1 400-1500) and 252 targeted PRM runs (the seven 2016 groups: mass-list methods with HCD 25% into the Orbitrap at 30K). The paper does not say which groups beyond the paper's own label-free and PRM sets these are, so no group-to-publication mapping is claimed.",
+    "The seven targeted groups are named for pathways or target sets in their method files (GlycolysisPathway, ECM, Redox, PPP, gly_part03, R13, May_12_2016_PRM) and the paper says the PRM proteins were split into five pathway groups, but no source gives the peptide membership of each group or maps the deposited tokens onto the paper's five groups. The token is recorded as comment[sample preparation batch] and not promoted to a characteristic, because it describes which peptides were targeted, not the sample.",
+    "It is not stated whether the same 12 cultures were re-injected in each of the eight run groups. Each group is therefore annotated as its own set of 12 biological samples (96 source names) instead of collapsing them onto one set of 12; collapsing would assert an identity no source supports.",
+    "No precursor or fragment mass tolerance is stated for the targeted PRM analyses; rows 37-288 therefore carry 'not available' in both tolerance columns. parse_sdrf convert-openms consequently fails with \"Cannot read precursor mass tolerance: not available\", which is recorded in PXD008986.validation.txt; the 36 DDA rows convert.",
+    "comment[collision energy] on rows 1-36 is 35% NCE, the value set in the 2015 instrument method ('Collision Energy (%) = 35'), while the publication states 30% normalized collision energy for the DDA analysis. The acquisition file was preferred; the disagreement is unresolved.",
+    "comment[acquisition date] is an inference from the MMDDYY token at the start of each run name, cross-checked against the order of acquisition and the instrument-method modification dates. No acquisition timestamp is available: the Thermo .raw header text carries the method but no run date, and PRIDE states none, so these are filename-derived dates and not verified acquisition times.",
+    "3 of the 288 RAW headers (zfs_020816_Glo_hp2_1.raw, zfs_032016_glyco_hp3_1.raw, zfs_062716_CellType_nh1_2.raw) could not be re-read within this run because the PRIDE FTP server dropped the request; each belongs to a group in which the other 35-36 files carry the identical method, so the group-level values are unchanged, but those three files are individually unverified.",
+    "characteristics[treatment] value 'normoxia' has no NCIT/EFO term; parse_sdrf reports it as a warning (the hypoxic level resolves to EFO:0009444 hypoxia). The value is kept because the manuscript states normoxia as the control level of the treatment variable.",
+    "characteristics[strain or breed] 'Mixed breed' is the Cellosaurus breed wording (VBO_0200902). parse_sdrf checks that column against NCBItaxon and therefore warns that 'Mixed breed' is not a taxon name; the template declares the column free text, so the value is kept.",
+    "HMPOS and POS are absent from CLO/BTO/EFO, so parse_sdrf still warns that both cell-line names are not found in those ontologies even though characteristics[cellosaurus accession] and [cellosaurus name] now carry CVCL_L355 / CVCL_L413 (Cellosaurus). This replaces the earlier, wrong limitation that the lines were absent from Cellosaurus.",
+    "Developmental stage is 'not applicable' (cultured cell line). Passage number and cell-line authentication are not stated anywhere in the deposit or the publication and the cell-lines template has no column for them, so they are omitted; donor age (Cellosaurus 1-2Y) has no column either.",
+    "The deposited non-raw files (Peak_list.mgf, Peak_list.pride.mgf.gz, UniCanFa_070514.fasta, zfs_083115_hh11.mzML, zfs_083115_hh11.pride.mgf.gz, zsf_083115_hh11.mzid.gz) are derivatives of one 2015 run and are not rows of the SDRF. Only the 2015 set has such processed results deposited.",
+    "Missed cleavages (two allowed) and the 1% FDR threshold are stated by the manuscript and the PRIDE data processing protocol but the ms-proteomics v2.0.0 template has no column for them, so they appear in this manifest only.",
+    "Cellosaurus was queried successfully at the start of this run (records captured in scratchpad/PXD008986/cellosaurus_capture.txt); a repeat query was rate-limited/timeout, so the accessions, names, donor sex and breed rest on that one capture."
+  ],
+  "uncertainties": [
+    {
+      "column": "source name",
+      "reason": "Whether the eight run groups share the same 12 cell cultures is unknown, so each group is its own set of biological samples; if they were re-injections of the same cultures the source names should be merged.",
+      "candidate_sources": "sample preparation records of the Maier lab, near-identical intensities between groups of the same (cell line, treatment, replicate) in the deposited quantitative results, manuscript Methods"
+    },
+    {
+      "column": "comment[sample preparation batch]",
+      "reason": "The token is proven to select a targeted PRM method with its own peptide list, but which peptides each group targeted, and how the seven deposited groups map onto the paper's five pathway groups and its single PRM set, is not stated.",
+      "candidate_sources": "the Mass List Tables inside the .raw method headers (peptide sequences per group), the paper's Supplemental PRM tables, manuscript Methods > Parallel reaction monitoring"
+    },
+    {
+      "column": "comment[precursor mass tolerance]",
+      "reason": "The 252 targeted rows carry 'not available' because no source states a PRM/Skyline search tolerance; the 3 ppm figure in the PRM methods is a peak-picking criterion, not a search tolerance, and the 10 ppm/0.8 Da pair belongs to the Mascot search of the 36 DDA runs.",
+      "candidate_sources": "an undeposited Skyline/PD PRM parameter file, manuscript Methods > Parallel reaction monitoring"
+    },
+    {
+      "column": "comment[collision energy]",
+      "reason": "The 2015 instrument method sets 35% NCE for the CID MS2 scan while the paper states 30%; the file value was written and the difference is unresolved.",
+      "candidate_sources": "further .raw headers of the 2015 set (all 36 read 35%), any depositor method notes"
+    }
+  ]
+}

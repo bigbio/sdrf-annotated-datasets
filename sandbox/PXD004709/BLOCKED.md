@@ -1,5 +1,7 @@
 # PXD004709 - BLOCKED
 
+**Update 2026-12-23:** `datasets/PXD004709/PXD004709.sdrf.tsv` now exists. It covers all files and names the channel map as missing. The information described below is still missing.
+
 **Project:** Proteomic profiles of Rat Pancreatic Islets
 **Publication:** doi:10.2337/db16-1305
 **Reason:** no source was found that links the samples to the isobaric channels. Missing: time point per channel.

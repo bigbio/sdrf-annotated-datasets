@@ -1,5 +1,7 @@
 # PXD062451 - BLOCKED: group codes and cell line not documented
 
+**Update 2026-12-23:** `datasets/PXD062451/PXD062451.sdrf.tsv` now exists. It lists the runs with "not available" for the sample values. The information described below is still missing.
+
 Project: https://www.ebi.ac.uk/pride/archive/projects/PXD062451 (12 timsTOF Pro 2 runs, DIA; 6 proteome "DA", 6 lactylome "DPla").
 The PRIDE text says that KRAS wild type or KRAS G12D was expressed in KRAS wild type cancer cells. Three replicates of two groups were measured.
 

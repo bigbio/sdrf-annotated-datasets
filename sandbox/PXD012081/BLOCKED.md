@@ -1,6 +1,8 @@
 # PXD012081: TMT channel map missing
 
-**Status:** blocked; no SDRF written.
+**Update 2026-12-23:** `datasets/PXD012081/PXD012081.sdrf.tsv` now exists. It lists the runs with "not available" for the sample values. The information described below is still missing.
+
+**Status:** blocked.
 
 Dataset: hiPSC-derived insulin-producing cells after Wnt modulation, with adult human islets. Paper: PMC6518024 (PMID 31139151, doi:10.3389/fendo.2019.00293).
 

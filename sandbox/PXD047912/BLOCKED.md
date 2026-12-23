@@ -23,6 +23,7 @@ A sample table that says what the 12 remaining numbers of each series are (cell 
 ## Sources checked
 
 - PRIDE record and file list, https://www.ebi.ac.uk/pride/archive/projects/PXD047912
+- Code archive of the paper, https://zenodo.org/records/13273202 (v0.1.0): models and two scripts, no sample table
 - https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/09/PXD047912/ : report.pg_matrix.tsv, Phos_report.pr_matrix.tsv, Phos_report.pg_matrix.tsv, report.log1.txt, report.log2.txt, Phos_DIA_NN_report.log.txt
 - SampleInfo.xml in the .d.zip files (sample names repeat the numbers)
 - Paper, PMC11474227 (doi:10.1016/j.celrep.2024.114710), with supplements 1 to 4

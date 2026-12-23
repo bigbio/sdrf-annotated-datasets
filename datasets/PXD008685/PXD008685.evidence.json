@@ -1,0 +1,640 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD008685.sdrf.tsv",
+ "artifact_sha256": "c9c12228bd2fdcc3bd73a2c22e1d1bd3987c21b497a3a1bd34e8ee221a32cfb5",
+ "dataset": "PXD008685",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json",
+   "sha256": "444918173c5d8bba99d8817fecb376ed233b72821714b281c1e7b9c1b2a10fbb"
+  },
+  {
+   "id": "pubmed",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt (Nat Commun 2018 9:866; DOI 10.1038/s41467-018-03131-0; PMID 29491361 per pride.json references)"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "prefill",
+   "kind": "repository",
+   "location": "PXD008685.prefill.json"
+  },
+  {
+   "id": "mztab",
+   "kind": "search-output",
+   "location": "evidence/mztab/ (MTD section of the deposited mzTab 1.0 files, e.g. https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/03/PXD008685/generated/sample1%20(F025273).pride.mztab.gz)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc (:spec-version: 2.0.0) and sdrf-templates/templates.yaml (ms-proteomics latest 2.0.0)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "source_name",
+   "location": "source name rows 1-42",
+   "value": "EcO157_<treatment>_rep<n> / EcBL21_<treatment>_rep<n>, one per run",
+   "source_ids": [
+    "prefill",
+    "files",
+    "pubmed"
+   ],
+   "evidence": "One source name per deposited run file, minted from the file-name tokens: strain (O157/BL), treatment (control, pro=P2Pro, P2, P4, P5, P14, P53=p53CD overexpression) and the trailing replicate number. Each run is an independent biological culture, so each gets its own source name; no run is a re-injection of another.",
+   "scope": {
+    "column": "source name",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "prefill": "files.run_files[0..41]",
+    "files": "files[0..41] / urls"
+   }
+  },
+  {
+   "id": "sample_type",
+   "location": "characteristics[sample type] rows 1-42",
+   "value": "study sample",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Default value. The PRIDE record describes study samples (inclusion bodies purified from peptide-treated E. coli cultures); it names no control, calibration, blank, single-cell, multiplex or environmental sample role, so no other child of PRIDE:0000895 applies.",
+   "scope": {
+    "column": "characteristics[sample type]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "pride": "title, projectDescription, sampleProcessingProtocol"
+   }
+  },
+  {
+   "id": "organism",
+   "location": "characteristics[organism] rows 1-42",
+   "value": "Escherichia coli",
+   "source_ids": [
+    "pride",
+    "pubmed"
+   ],
+   "evidence": "PRIDE organisms: NEWT:562 Escherichia coli. The data-processing protocol says the raw data were searched 'against the Uniprot E. coli database'.",
+   "scope": {
+    "column": "characteristics[organism]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "pride": "organisms[0] = NEWT:562 Escherichia coli",
+    "pubmed": "methods, 'Analysis of mass spectrometry data': '...against the Uniprot E. coli database'"
+   }
+  },
+  {
+   "id": "biol_rep",
+   "location": "characteristics[biological replicate] rows 1-42",
+   "value": "1-4, the trailing replicate number of the run name",
+   "source_ids": [
+    "prefill",
+    "files"
+   ],
+   "evidence": "The deposited run names carry the replicate as their last (or only) numeric token, e.g. LadanLalehkh_BLP2_1_13 / _2_14 / _3_15 -> replicates 1,2,3; LadanLalehKh_O157control_3 and _4 -> 3 and 4. No other sample sheet is deposited.",
+   "scope": {
+    "column": "characteristics[biological replicate]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "prefill": "files.run_files",
+    "files": "files[]"
+   }
+  },
+  {
+   "id": "treatment",
+   "location": "characteristics[treatment] rows 1-42",
+   "value": "control | P2 | P4 | P5 | P14 | P2Pro | p53CD overexpression",
+   "source_ids": [
+    "prefill",
+    "pubmed"
+   ],
+   "evidence": "The paper states the compared conditions: 'we performed a large-scale MS proteomics experiment, comparing IB composition from control conditions to those formed upon overexpression of p53CD with treatment with toxic (P2, P5, and P14) and nontoxic peptides (P2Pro, P4)'. The run-name tokens map onto them: control, P2, P4, P5, P14, pro (= P2Pro, the proline-substituted inactive variant of P2), P53 (= p53CD overexpression).",
+   "scope": {
+    "column": "characteristics[treatment]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "pubmed": "Results, large-scale IB proteomics paragraph (line 176 of evidence/manuscript.txt)",
+    "prefill": "files.run_files"
+   }
+  },
+  {
+   "id": "strain",
+   "location": "characteristics[strain or breed] rows 1-42",
+   "value": "Escherichia coli O157:H7 | Escherichia coli BL21",
+   "source_ids": [
+    "prefill",
+    "pubmed"
+   ],
+   "evidence": "Run names start with O157 or BL. The paper names both strains: 'E. coli O157:H7' (e.g. 'we measured the consequences of overexpressing the highly aggregation-prone core domain of the human p53 protein (p53CD) on growth ... of E. coli BL21') and 'E. coli BL21' ('E. coli BL21 pET-his-hcaB was grown in 1 L of LB broth').",
+   "scope": {
+    "column": "characteristics[strain or breed]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "pubmed": "Results + Methods (lines 169, 130 of evidence/manuscript.txt)",
+    "prefill": "files.run_files"
+   }
+  },
+  {
+   "id": "assay_name",
+   "location": "assay name rows 1-42",
+   "value": "file stem of each deposited run",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "build derives assay name from the data-file stem (one assay per run; the deposit has one file per biological sample).",
+   "scope": {
+    "column": "assay name",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "files": "files[]"
+   }
+  },
+  {
+   "id": "tech_type",
+   "location": "technology type rows 1-42",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Value injected by sdrf-tools build from the ms-proteomics@2.0.0 template; the experiment is LC-MS/MS shotgun proteomics (PRIDE experimentTypes: PRIDE:0000429 Shotgun proteomics).",
+   "scope": {
+    "column": "technology type",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "spec": "sdrf-templates ms-proteomics@2.0.0"
+   }
+  },
+  {
+   "id": "data_file",
+   "location": "comment[data file] rows 1-42",
+   "value": "the 42 deposited .mzXML run files",
+   "source_ids": [
+    "files",
+    "prefill"
+   ],
+   "evidence": "comment[data file] names exactly the run files the deposit holds (files.json / prefill run_files). The deposit contains only converted mzXML peak lists, no vendor RAW.",
+   "scope": {
+    "column": "comment[data file]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "files": "files[] (42 run files)",
+    "prefill": "files.run_files"
+   }
+  },
+  {
+   "id": "sdrf_version",
+   "location": "comment[sdrf version] rows 1-42",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "spec README.adoc declares ':spec-version: 2.0.0'; a new SDRF declares v2.0.0.",
+   "scope": {
+    "column": "comment[sdrf version]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "spec": "README.adoc line 12"
+   }
+  },
+  {
+   "id": "sdrf_template",
+   "location": "comment[sdrf template] rows 1-42",
+   "value": "NT=ms-proteomics;VV=v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Templates pinned to their released latest versions: ms-proteomics 2.0.0 (no organism template applies to a bacterium; metaproteomics is for environmental/microbiome samples, not cultured E. coli).",
+   "scope": {
+    "column": "comment[sdrf template]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "spec": "sdrf-templates/templates.yaml: ms-proteomics latest 2.0.0"
+   }
+  },
+  {
+   "id": "annotation_tool",
+   "location": "comment[sdrf annotation tool] rows 1-42",
+   "value": "manual curation",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The table was written from the deposit by the sdrf-annotate workflow (build + validation), not by an automated annotation service.",
+   "scope": {
+    "column": "comment[sdrf annotation tool]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "spec": "sdrf-annotate Step 8"
+   }
+  },
+  {
+   "id": "acq",
+   "location": "comment[proteomics data acquisition method] rows 1-42",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "pubmed",
+    "pride"
+   ],
+   "evidence": "'The instrument was operated in data-dependent acquisition mode with a survey MS scan at a resolution of 70,000 ... followed by MS/MS scans of the top 10 most intense peaks' (Methods); the PRIDE data-processing protocol carries the same sentence ('data-dependent acquisition (DDA) mode').",
+   "scope": {
+    "column": "comment[proteomics data acquisition method]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "pubmed": "Methods 'Analysis of mass spectrometry data' (line 149 of evidence/manuscript.txt)",
+    "pride": "dataProcessingProtocol"
+   }
+  },
+  {
+   "id": "instrument",
+   "location": "comment[instrument] rows 1-42",
+   "value": "NT=Q Exactive;AC=MS:1001911",
+   "source_ids": [
+    "pride",
+    "pubmed"
+   ],
+   "evidence": "PRIDE instruments: MS:1001911 Q Exactive. Methods: 'The Q Exactive Orbitrap mass spectrometer (Thermo Scientific, USA) was operated in positive ion mode with a nano spray voltage of 1.5 kV'. No vendor RAW header is available to contradict it (the deposit holds mzXML peak lists only).",
+   "scope": {
+    "column": "comment[instrument]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "pride": "instruments[0]",
+    "pubmed": "Methods (line 149 of evidence/manuscript.txt)"
+   }
+  },
+  {
+   "id": "enzyme",
+   "location": "comment[cleavage agent details] rows 1-42",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "pride",
+    "pubmed"
+   ],
+   "evidence": "Single enzyme, no co-digestion: 'digested with 250 ng of modified trypsin (Promega) in 50 mM ammonium bicarbonate buffer (pH 8.3) overnight at 37 \u00b0C' and 'trypsin (0.2 \u03bcg trypsin to 20 \u03bcg protein) ... at least 16 h at 37 \u00b0C'; the Mascot search allows 'one missed cleavage for trypsin'.",
+   "scope": {
+    "column": "comment[cleavage agent details]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "pubmed": "Methods (lines 146-147, 149 of evidence/manuscript.txt)"
+   }
+  },
+  {
+   "id": "label",
+   "location": "comment[label] rows 1-42",
+   "value": "label free sample",
+   "source_ids": [
+    "pride",
+    "pubmed",
+    "mztab"
+   ],
+   "evidence": "No labelling reagent appears in the PRIDE protocols or the manuscript; the deposited mzTab is an identification-only file (mzTab-type Identification) from a Mascot/Scaffold label-free workflow, so the study is label free.",
+   "scope": {
+    "column": "comment[label]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "pride": "sampleProcessingProtocol, dataProcessingProtocol",
+    "pubmed": "Methods",
+    "mztab": "MTD mzTab-type Identification"
+   }
+  },
+  {
+   "id": "fraction",
+   "location": "comment[fraction identifier] rows 1-42",
+   "value": "1",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "build's default: each biological sample is one deposited file with no stated fractionation. (The paper additionally ran five SDS-PAGE gel sections of P2-induced inclusion bodies, but the deposit gives no file-to-fraction map, so no fraction series is claimed.)",
+   "scope": {
+    "column": "comment[fraction identifier]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "files": "files[]"
+   }
+  },
+  {
+   "id": "dissociation",
+   "location": "comment[dissociation method] rows 1-42",
+   "value": "NT=HCD;AC=MS:1000422",
+   "source_ids": [
+    "pubmed",
+    "pride"
+   ],
+   "evidence": "Methods: 'followed by MS/MS scans of the top 10 most intense peaks ... using normalized collision energy of 25 eV with an isolation window of m/z 3.0'. Normalized collision energy is the HCD-style fragmentation of the Q Exactive (MS:1001911), which has no CID cell, so the fragmentation is HCD. Not stated verbatim; basis inferred.",
+   "scope": {
+    "column": "comment[dissociation method]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "inferred"
+   },
+   "locators": {
+    "pubmed": "Methods (line 149 of evidence/manuscript.txt)",
+    "pride": "instruments[0] = MS:1001911 Q Exactive"
+   }
+  },
+  {
+   "id": "ce",
+   "location": "comment[collision energy] rows 1-42",
+   "value": "25 NCE",
+   "source_ids": [
+    "pubmed"
+   ],
+   "evidence": "'using normalized collision energy of 25 eV with an isolation window of m/z 3.0'.",
+   "scope": {
+    "column": "comment[collision energy]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "pubmed": "Methods (line 149 of evidence/manuscript.txt)"
+   }
+  },
+  {
+   "id": "prec",
+   "location": "comment[precursor mass tolerance] rows 1-42",
+   "value": "10 ppm",
+   "source_ids": [
+    "pubmed",
+    "pride"
+   ],
+   "evidence": "'The parameters used to search at MASCOT were: parent tolerance of 10 ppm, fragment tolerance of 0.02 Da...'.",
+   "scope": {
+    "column": "comment[precursor mass tolerance]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "pubmed": "Methods (line 149 of evidence/manuscript.txt)",
+    "pride": "dataProcessingProtocol"
+   }
+  },
+  {
+   "id": "frag",
+   "location": "comment[fragment mass tolerance] rows 1-42",
+   "value": "0.02 Da",
+   "source_ids": [
+    "pubmed",
+    "pride"
+   ],
+   "evidence": "'...parent tolerance of 10 ppm, fragment tolerance of 0.02 Da...'.",
+   "scope": {
+    "column": "comment[fragment mass tolerance]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "pubmed": "Methods (line 149)",
+    "pride": "dataProcessingProtocol"
+   }
+  },
+  {
+   "id": "mod_carbamidomethyl",
+   "location": "comment[modification parameters] rows 1-42",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+   "source_ids": [
+    "mztab",
+    "pubmed"
+   ],
+   "evidence": "MTD fixed_mod[1] [UNIMOD, UNIMOD:4, Carbamidomethyl, 57.02146530151367] with fixed_mod[1]-site C; the paper states 'fixed modification with carbamidomethyl C'.",
+   "scope": {
+    "column": "comment[modification parameters]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "mztab": "MTD fixed_mod/variable_mod section of evidence/mztab/*.pride.mztab.gz",
+    "pubmed": "Methods (line 149)"
+   }
+  },
+  {
+   "id": "mod_oxidation",
+   "location": "comment[modification parameters] rows 1-42",
+   "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "mztab",
+    "pubmed"
+   ],
+   "evidence": "MTD variable_mod[4] [UNIMOD, UNIMOD:35, Oxidation, 15.994915] with site M; the paper states 'variable modification oxidation of M'.",
+   "scope": {
+    "column": "comment[modification parameters]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "mztab": "MTD fixed_mod/variable_mod section of evidence/mztab/*.pride.mztab.gz",
+    "pubmed": "Methods (line 149)"
+   }
+  },
+  {
+   "id": "mod_carboxymethyl",
+   "location": "comment[modification parameters] rows 1-42",
+   "value": "NT=Carboxymethyl;AC=UNIMOD:6;TA=C;MT=Variable",
+   "source_ids": [
+    "mztab",
+    "pubmed"
+   ],
+   "evidence": "MTD variable_mod[5] [UNIMOD, UNIMOD:6, Carboxymethyl, 58.00547790527344] with site C (present in 9 of the 10 mzTab files whose MTD section was retrieved).",
+   "scope": {
+    "column": "comment[modification parameters]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "mztab": "MTD fixed_mod/variable_mod section of evidence/mztab/*.pride.mztab.gz",
+    "pubmed": "Methods (line 149)"
+   }
+  },
+  {
+   "id": "mod_ammonia_loss",
+   "location": "comment[modification parameters] rows 1-42",
+   "value": "NT=Ammonia-loss;AC=UNIMOD:385;PP=Peptide N-term;MT=Variable",
+   "source_ids": [
+    "mztab",
+    "pubmed"
+   ],
+   "evidence": "MTD variable_mod[2] [UNIMOD, UNIMOD:385, Ammonia-loss, -17.026548] with site N-term and position Peptide N-term.",
+   "scope": {
+    "column": "comment[modification parameters]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "mztab": "MTD fixed_mod/variable_mod section of evidence/mztab/*.pride.mztab.gz",
+    "pubmed": "Methods (line 149)"
+   }
+  },
+  {
+   "id": "mod_glu_pyro",
+   "location": "comment[modification parameters] rows 1-42",
+   "value": "NT=Glu->pyro-Glu;AC=UNIMOD:27;PP=Peptide N-term;MT=Variable",
+   "source_ids": [
+    "mztab",
+    "pubmed"
+   ],
+   "evidence": "MTD variable_mod[1] [UNIMOD, UNIMOD:27, Glu->pyro-Glu, -18.010565] with site N-term and position Peptide N-term.",
+   "scope": {
+    "column": "comment[modification parameters]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "mztab": "MTD fixed_mod/variable_mod section of evidence/mztab/*.pride.mztab.gz",
+    "pubmed": "Methods (line 149)"
+   }
+  },
+  {
+   "id": "mod_gln_pyro",
+   "location": "comment[modification parameters] rows 1-42",
+   "value": "NT=Gln->pyro-Glu;AC=UNIMOD:28;PP=Peptide N-term;MT=Variable",
+   "source_ids": [
+    "mztab",
+    "pubmed"
+   ],
+   "evidence": "MTD variable_mod[3] [UNIMOD, UNIMOD:28, Gln->pyro-Glu, -17.026548] with site N-term and position Peptide N-term.",
+   "scope": {
+    "column": "comment[modification parameters]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "mztab": "MTD fixed_mod/variable_mod section of evidence/mztab/*.pride.mztab.gz",
+    "pubmed": "Methods (line 149)"
+   }
+  },
+  {
+   "id": "f_strain",
+   "location": "factor value[strain or breed] rows 1-42",
+   "value": "Escherichia coli O157:H7 | Escherichia coli BL21",
+   "source_ids": [
+    "prefill",
+    "pubmed"
+   ],
+   "evidence": "Mirrors characteristics[strain or breed]: the study compares inclusion-body composition between the O157:H7 and BL21 backgrounds (runs prefixed O157 / BL).",
+   "scope": {
+    "column": "factor value[strain or breed]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "prefill": "files.run_files",
+    "pubmed": "Results (lines 169, 176)"
+   }
+  },
+  {
+   "id": "f_treat",
+   "location": "factor value[treatment] rows 1-42",
+   "value": "control | P2 | P4 | P5 | P14 | P2Pro | p53CD overexpression",
+   "source_ids": [
+    "pubmed",
+    "prefill"
+   ],
+   "evidence": "Mirrors characteristics[treatment]: 'comparing IB composition from control conditions to those formed upon overexpression of p53CD with treatment with toxic (P2, P5, and P14) and nontoxic peptides (P2Pro, P4)'.",
+   "scope": {
+    "column": "factor value[treatment]",
+    "all_rows": true,
+    "expected_rows": 42,
+    "basis": "direct"
+   },
+   "locators": {
+    "pubmed": "Results (line 176 of evidence/manuscript.txt)",
+    "prefill": "files.run_files"
+   }
+  }
+ ],
+ "limitations": [
+  "comment[technical replicate] is omitted: the deposit states no re-injection structure, so no technical replicate is claimed (build leaves the column out rather than writing a placeholder 1); parse_sdrf warns about the missing recommended column.",
+  "The deposit holds converted .mzXML peak lists only, no vendor RAW and no mzXML instrument header was retrievable (ftp.pride.ebi.ac.uk was intermittently unreachable), so comment[data file] names the deposited mzXML and the instrument/dissociation values rest on the manuscript, not on a RAW header.",
+  "No deposited sample sheet maps run file to condition; the treatment/strain/replicate assignment is read from the run-name tokens (O157/BL, control|pro|P2|P4|P5|P14|P53, trailing replicate number) together with the condition list of the paper.",
+  "Fractionation is not annotated: the paper combined whole-inclusion-body shotgun analysis with five SDS-PAGE gel sections for the P2-induced IBs, but the deposit gives no file-to-fraction map (all rows carry comment[fraction identifier] = 1).",
+  "Of the 48 deposited mzTab files only 10 were retrieved (network rate-limited); their MTD search-modification lists agreed, except that Carboxymethyl was absent from one file. UNIMOD:23 Dehydrated appears in pride.json identifiedPTMStrings but in no retrieved MTD section, so it is not written as a search modification.",
+  "Validation ran with --use_ols_cache_only because OLS was unreachable: parse_sdrf could not verify that PRIDE:0000627 is under PRIDE:0000659 nor that the label 'HCD' matches MS:1000422 (both were verified against the pinned specification instead).",
+  "The DOI (10.1038/s41467-018-03131-0) and PubMed ID (29491361) are taken from evidence/pride.json references, not from a live Europe PMC lookup.",
+  "characteristics[sample type] = 'study sample' is the default; the deposit states no other sample role."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[dissociation method]",
+   "reason": "The manuscript states 'normalized collision energy of 25 eV' on a Q Exactive but never writes HCD; HCD is inferred from the instrument (Q Exactive has no CID cell) and the NCE wording.",
+   "candidate_sources": "evidence/manuscript.txt Methods (Analysis of mass spectrometry data); activationMethod attribute of the deposited mzXML scans"
+  },
+  {
+   "column": "comment[modification parameters]",
+   "reason": "Dehydrated (UNIMOD:23) is listed in pride.json identifiedPTMStrings but is absent from the MTD search-modification section of the 10 deposited mzTab files retrieved; it may be PSM-level only or occur in one of the 38 mzTab files not fetched.",
+   "candidate_sources": "the remaining evidence/mztab-equivalent deposited files: *.pride.mztab.gz (unfetched) and *.mzid.gz"
+  },
+  {
+   "column": "characteristics[treatment]",
+   "reason": "The run-to-condition map is read from file-name tokens; the deposit holds no sample sheet, so a file whose name token means something else would be mis-assigned.",
+   "candidate_sources": "Supplementary Note 6, Supplementary Data 2 and 3 of the paper (not deposited, not fetched)"
+  },
+  {
+   "column": "characteristics[biological replicate]",
+   "reason": "Replicate numbers come from the trailing numeric token of the run names; files such as 'LadanLalehkh_O157P5-3__005.mzXML' (replicate 3) and 'LadanLalehkh_BLP53_1.mzXML' (no second number) show that the naming is not perfectly regular, and the O157 P5 group has only 2 of 3 replicates.",
+   "candidate_sources": "deposited file names; (absent) sample sheet"
+  }
+ ]
+}

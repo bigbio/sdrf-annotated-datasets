@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "artifact": "datasets/IPX0004628000/IPX0004628000.sdrf.tsv",
+  "artifact_sha256": "3b8d0f544dc9f97332229254c12f21a63fa640e70eeb67cfa6c6f8776248150c",
+  "dataset": "IPX0004628000",
+  "sources": [
+    {
+      "id": "iprox_project_record",
+      "kind": "repository-record",
+      "location": "evidence/record.json"
+    },
+    {
+      "id": "iprox_subproject_record",
+      "kind": "deposit",
+      "location": "evidence/fetched_subproject_recordIPX0004628001.json"
+    },
+    {
+      "id": "px_xml",
+      "kind": "repository-record",
+      "location": "evidence/fetched_px_proteomecentral.txt"
+    },
+    {
+      "id": "iprox_files",
+      "kind": "deposit-file-list",
+      "location": "evidence/iprox_files.json"
+    },
+    {
+      "id": "mqpar_xml",
+      "kind": "search-configuration",
+      "location": "evidence/raw_search/mqpar.xml",
+      "sha256": "15676891cf4ac1338b4b2a829faa525cafb3def53655f53d4765fc80765f9640"
+    },
+    {
+      "id": "search_params_reader",
+      "kind": "tool-output",
+      "location": "evidence/raw_search/mqpar.xml"
+    },
+    {
+      "id": "raw_header_M-1-1",
+      "kind": "raw-header",
+      "location": "evidence/raw_search/M-1-1.method_utf16le.txt"
+    },
+    {
+      "id": "paper_PMC9368917",
+      "kind": "publication",
+      "location": "evidence/paper_PMC9368917.xml"
+    }
+  ],
+  "claims": [
+    {
+      "location": "comment[cleavage agent details] (all 36 rows)",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "mqpar_xml",
+        "search_params_reader",
+        "paper_PMC9368917",
+        "iprox_project_record"
+      ],
+      "evidence": "Decided at rung T2 (deposit-side search configuration), which outranks the paper: the deposited MaxQuant mqpar.xml states <enzymes><string>Trypsin</string></enzymes> with maxMissedCleavages 2 and enzymeMode 0. Independently corroborated by the paper (section 4.3 'Trypsin was set as a digestion e[nzyme]') and by the deposit prose ('followed by in-gel trypsin digestion'). No 'not available' and no 'not applicable' was used: this is bottom-up peptide data with a named enzyme. Digest-derived peptide termini were not needed and no peptide table is deposited."
+    },
+    {
+      "location": "comment[modification parameters] x2 (all 36 rows)",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "mqpar_xml",
+        "search_params_reader",
+        "paper_PMC9368917"
+      ],
+      "evidence": "The SEARCHED layer, read from the deposited search configuration: variableModifications = 'Oxidation (M)' and 'Acetyl (Protein N-term)', both Variable. Fixed modifications: <fixedModifications /> is EMPTY, so no Carbamidomethyl (or any other fixed mod) was searched and none is declared - the deposited configuration wins over the usual assumption for an in-gel digest. Layer honesty: the IDENTIFIED and REPORTED layers cannot be checked because the deposit contains no PSM/peptide/proteinGroups export (see limitations). The paper mentions only methionine oxidation; Acetyl (Protein N-term) is present in the configuration and is therefore declared even though the paper is silent about it (searched but not reported is still declared)."
+    },
+    {
+      "location": "comment[instrument] (all 36 rows)",
+      "value": "NT=LTQ Orbitrap Velos;AC=MS:1001742",
+      "source_ids": [
+        "px_xml",
+        "iprox_subproject_record",
+        "raw_header_M-1-1",
+        "paper_PMC9368917"
+      ],
+      "evidence": "Three independent sources agree: PX XML InstrumentList MS:1001742; iProX msDetail MS:1001742; the RAW method block reports 'Thermo Finnigan LTQ' with an FTMS scan event (the Orbitrap side); the paper names 'LTQ Orbitrap Velos'. No conflict."
+    },
+    {
+      "location": "comment[proteomics data acquisition method] (all 36 rows)",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "raw_header_M-1-1",
+        "paper_PMC9368917"
+      ],
+      "evidence": "First-hand from the RAW method block: 'Experiment Type: Nth Order Double Play', scan event 2 = 'ITMS ... MS/MS Most intense ion from (1)' repeated for the top 10 peaks, dynamic exclusion enabled; corroborated by the paper ('MS and MS/MS analyses in data-dependent acquisition mode ... the 10 most intense ions'). No isolation-window list exists, so DIA is excluded."
+    },
+    {
+      "location": "comment[dissociation method] / comment[collision energy] / comment[ms2 mass analyzer] (all 36 rows)",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133 ; 35% NCE ; NT=ion trap;AC=MS:1000264",
+      "source_ids": [
+        "raw_header_M-1-1"
+      ],
+      "evidence": "All three from the RAW method block: scan event 2 is ITMS with 'Activation Type: CID', 'Normalized Coll. Energy: 35.0', 'Activation Q: 0.250', 'Activation Time: 10.000' - ion-trap CID, not HCD. The MS2 analyzer is therefore ITMS, which also selects the mqpar per-analyzer MS/MS tolerance (0.5 Da, not the FTMS 20 ppm entry)."
+    },
+    {
+      "location": "comment[precursor mass tolerance] (all 36 rows)",
+      "value": "4.5 ppm",
+      "source_ids": [
+        "mqpar_xml",
+        "search_params_reader",
+        "paper_PMC9368917"
+      ],
+      "evidence": "From the deposited search configuration: mainSearchTol 4.5 with searchTolInPpm true (firstSearchTol 20 is the calibration pass, not the reported tolerance). The paper's section 4.3 states 20 ppm and 0.8 Da for precursor/fragment; the deposited configuration outranks the paper and the conflict is disclosed in limitations[0].",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "mqpar_xml",
+            "value": "4.5 ppm",
+            "locator": "mainSearchTol"
+          },
+          {
+            "source_id": "paper_PMC9368917",
+            "value": "20 ppm",
+            "locator": "section 4.3"
+          }
+        ],
+        "chosen": "4.5 ppm",
+        "rejected": [
+          {
+            "source_id": "paper_PMC9368917",
+            "value": "20 ppm"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "The deposited search configuration (mainSearchTol 4.5, ppm) outranks the paper's 20 ppm."
+      }
+    },
+    {
+      "location": "comment[fragment mass tolerance] (all 36 rows)",
+      "value": "0.5 Da",
+      "source_ids": [
+        "mqpar_xml",
+        "raw_header_M-1-1",
+        "search_params_reader",
+        "paper_PMC9368917"
+      ],
+      "evidence": "mqpar.xml msmsParamsArray: ITMS MatchTolerance 0.5 Da (FTMS 20 ppm, TOF 40 ppm, Unknown 0.5 Da). The MS2 spectra were acquired in the ion trap (ITMS, CID - see raw header), so the ITMS entry is the applicable one, as the reader's notes also say. The paper's 0.8 Da is disclosed as a conflict in limitations[0].",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "mqpar_xml",
+            "value": "0.5 Da"
+          },
+          {
+            "source_id": "paper_PMC9368917",
+            "value": "0.8 Da"
+          }
+        ],
+        "chosen": "0.5 Da",
+        "rule": "search",
+        "status": "resolved",
+        "note": "The deposited mqpar.xml gives ITMS 0.5 Da; the paper's 0.8 Da is outranked by the deposited search settings.",
+        "rejected": [
+          {
+            "source_id": "paper_PMC9368917",
+            "value": "0.8 Da"
+          }
+        ]
+      }
+    },
+    {
+      "location": "comment[ms1 scan range] (all 36 rows)",
+      "value": "400m/z-1200m/z",
+      "source_ids": [
+        "raw_header_M-1-1",
+        "paper_PMC9368917"
+      ],
+      "evidence": "RAW method block: scan event 1 = 'FTMS + c norm ... o(400.0-1200.0)'. The paper's section 4.2 says m/z 350-1200; the acquired method is the first-hand value and is used, with the discrepancy disclosed in limitations[1].",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw_header_M-1-1",
+            "value": "400m/z-1200m/z",
+            "locator": "scan event 1"
+          },
+          {
+            "source_id": "paper_PMC9368917",
+            "value": "350-1200",
+            "locator": "section 4.2"
+          }
+        ],
+        "chosen": "400m/z-1200m/z",
+        "rejected": [
+          {
+            "source_id": "paper_PMC9368917",
+            "value": "350-1200"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The RAW method block (o(400.0-1200.0)) is the first-hand value and is used over the paper's m/z 350-1200."
+      }
+    },
+    {
+      "location": "comment[fractionation method] (all 36 rows)",
+      "value": "NT=SDS PAGE;AC=PRIDE:0000568",
+      "source_ids": [
+        "iprox_project_record",
+        "paper_PMC9368917"
+      ],
+      "evidence": "Deposit: 'fractionated with 10% SDS-PAGE, and processed into 6 gel bands'. Paper section 4.2: 'Protein samples were prefractionated using 10% SDS-PAGE and separated into 6 fractions'. PRIDE:0000568 verified as 'SDS PAGE' through OLS in this run (child of PRIDE:0000550 Fractionation method)."
+    },
+    {
+      "location": "source name / characteristics[biological replicate] / comment[fraction identifier] (all 36 rows)",
+      "value": "6 sources (M_1..M_3, WT_1..WT_3) x 6 SDS-PAGE fractions; biological replicate 1-3 within each genotype; fraction identifier 1-6; technical replicate 1",
+      "source_ids": [
+        "search_params_reader",
+        "mqpar_xml",
+        "paper_PMC9368917"
+      ],
+      "evidence": "The grouping is the search configuration's own: the mqpar.xml file map (read by `search_params`) places the 36 files into exactly 6 experiments (M1,M2,M3,W1,W2,W3) with 6 fractions each - i.e. MaxQuant itself treated each strain/replicate as one experiment fractionated 6 ways. The file names encode the same structure (M-<rep>-<band>), the paper reports 'three biological replicates' for the LFQ comparison, and the deposit prose says 6 gel bands. So 36 runs = 6 biological samples x 6 fractions, NOT 36 samples and NOT 6 technical replicates."
+    },
+    {
+      "location": "comment[label] (all 36 rows)",
+      "value": "label free sample",
+      "source_ids": [
+        "mqpar_xml",
+        "paper_PMC9368917"
+      ],
+      "evidence": "mqpar.xml: multiplicity 1, <labelMods> empty, <isobaricLabels /> empty, lfqMode 1, quantMode 1 - no isobaric or SILAC label. Paper: 'With the label-free quantitation (LFQ) strategy'. The RAW path also contains '20211116-orbi-LFQ'."
+    },
+    {
+      "location": "characteristics[organism] (all 36 rows)",
+      "value": "Salmonella enterica subsp. enterica serovar Typhimurium str. SL1344",
+      "source_ids": [
+        "px_xml",
+        "iprox_subproject_record"
+      ],
+      "evidence": "PX XML SpeciesList cvParam value is exactly this string with NCBITaxon 216597; iProX subProjectDetailInfo objectId NCBITaxon:216597 matches. The paper studies WT SL1344 and its isogenic dSTM0347 derivative, so both arms are the same organism."
+    },
+    {
+      "location": "characteristics[genotype] / factor value[genotype] (all 36 rows)",
+      "value": "wild type (WT_1..WT_3) / stm0347 deletion mutant (M_1..M_3)",
+      "source_ids": [
+        "iprox_project_record",
+        "paper_PMC9368917",
+        "mqpar_xml"
+      ],
+      "evidence": "The compared variable is the stm0347 deletion: the deposit description says 'quantitative proteomic profiling of stm0347 deletion mutant, compared with its parental WT strain'; paper section 2.2 'Comparative Proteomic Profiling of Wild-Type S. Typhimurium SL1344 and Its Isogenic Strain dSTM0347'; the run tokens M-*/WT-* and the MaxQuant experiments M1..M3/W1..W3 split the same way. Two levels, three biological replicates each, no third arm in any obtained source (no enrichment/bait/IP arm)."
+    },
+    {
+      "location": "characteristics[organism part] (all 36 rows)",
+      "value": "not applicable",
+      "source_ids": [
+        "paper_PMC9368917",
+        "iprox_project_record"
+      ],
+      "evidence": "Positive claim, not a missing-evidence sentinel: the samples are whole bacterial cells (paper 4.2: cultures harvested at OD600 0.9, washed, pelleted and lysed; 'bacterial pellets'), and a unicellular organism has no anatomical part. The 6-band SDS-PAGE step is a protein-level prefractionation (recorded in comment[fractionation method]), not an organism part. TERMS.tsv allows 'not applicable' for this column."
+    },
+    {
+      "location": "comment[reduction reagent] / comment[alkylation reagent] (all 36 rows)",
+      "value": "not available / not available",
+      "source_ids": [
+        "paper_PMC9368917",
+        "iprox_project_record",
+        "iprox_subproject_record",
+        "mqpar_xml",
+        "raw_header_M-1-1"
+      ],
+      "evidence": "No obtained source names a reducing or alkylating reagent for the proteomic digest: the paper's only 'DTT' is in an EMSA binding buffer (section 4.8), its in-gel digestion is cited to ref [46] without reagents, and the iProX search fields fixedModiVal/variableModiVal are empty. The deposited search has NO fixed cysteine modification, so no adduct exists from which a reagent could be inferred. Kept as 'not available' (documented unknown), never 'not applicable' (which would assert the step did not happen - the search space can neither confirm nor deny it)."
+    }
+  ],
+  "limitations": [
+    "TOLERANCE CONFLICT, disclosed not hidden: the paper (section 4.3) states 20 ppm precursor and 0.8 Da fragment, while the deposited search configuration (mqpar.xml) states mainSearchTol 4.5 ppm (searchTolInPpm=true; firstSearchTol 20 is the calibration pass) and ITMS MatchTolerance 0.5 Da. Per the campaign precedence (deposited search settings > paper Methods) the SDRF carries 4.5 ppm and 0.5 Da. A reviewer comparing the paper text to the SDRF will see this difference; it is intentional and evidenced, not an error.",
+    "SCAN-RANGE CONFLICT: the RAW method block (scan event 1, first-hand) says FTMS 400.0-1200.0, the paper says full MS 350-1200. The SDRF carries the acquired method (400m/z-1200m/z).",
+    "LAYER LIMITATION (reported != identified != searched): the deposit contains 36 RAW files and mqpar.xml only - no PSM/peptide/proteinGroups export. The modification set declared is therefore the SEARCHED set from the configuration. Whether oxidation/acetyl peptides were identified or reported cannot be checked from this deposit, and nothing here should be read as a completeness claim about the identified layer.",
+    "NO FIXED MODIFICATION DECLARED, deliberately: mqpar.xml has an empty <fixedModifications /> list, so the search used no fixed Carbamidomethyl. This is unusual for an in-gel trypsin digest (the cited ref [46] protocol is not obtained), but annotating a Carbamidomethyl that the configuration never applied would misdescribe every row. The SDRF follows the configuration; the reagent question is recorded in limitations.",
+    "SOFTWARE VERSION DISCREPANCY, harmless but recorded: the deposit prose and the paper say MaxQuant 1.5.3.8, while the deposited mqpar.xml says maxQuantVersion 1.5.3.30. The configuration file itself is the artifact that was deposited, so no SDRF value depends on which string is right (the software version is not an SDRF column here).",
+    "The iProX structured search fields (fixedModiVal, variableModiVal, ms1tol, ms2tol, sampleVal, replicateVal, fractionVal) are all empty strings, so the deposit's own dropdown fields contributed nothing; every technical value comes from the deposited mqpar.xml / RAW method block instead.",
+    "characteristics[cell type] and characteristics[disease] are omitted rather than sentinelled: a bacterial culture has no CL/BTO cell type and this is not a disease study, so neither column has a legal evidenced value; the template marks both optional (cell type recommended, disease recommended).",
+    "Only M-1-1.raw's method block was read (2 MiB HTTP Range) and it was extrapolated to all 36 runs: the 36 files were acquired in one MaxQuant session with one mqpar.xml (filePaths lists exactly these 36), the deposit describes one LC-MS/MS setup, and MaxQuant's own file map treats them as one protocol (6 experiments x 6 fractions). A global method error would be the only class of error this cannot catch; there can be no per-row mapping error because no per-row value is derived from the header."
+  ]
+}

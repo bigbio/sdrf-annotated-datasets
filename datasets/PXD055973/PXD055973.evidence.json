@@ -1,0 +1,1486 @@
+{
+  "schema_version": 1,
+  "artifact": "revised/PXD055973.sdrf.tsv",
+  "artifact_sha256": "8201b868b0ed7203cf1096cccdd57b69440e91c945f1959e4e6d5dbd08f4f0db",
+  "dataset": "PXD055973",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD055973 (local copy: evidence/pride.json)",
+      "sha256": "6194ae66866fa2d2d2e4ce7ed667b570c763222954ca1caea54b1da65c030a30"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "PRIDE file list of PXD055973 (local copy: evidence/files.json, 301 deposited run files; per-file URLs https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/02/PXD055973/<name>)",
+      "sha256": "186e2021803761027ed3e10acf399d96981645ee1bb111591867185b2f8f1c08"
+    },
+    {
+      "id": "spectronaut-setup",
+      "kind": "search-output",
+      "location": "deposited Spectronaut 15.6.211220.50606 experiment setup, https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/02/PXD055973/20221025_111352_Covid_Rerun_Report.setup.txt (local copy: evidence/20221025_111352_Covid_Rerun_Report.setup.txt); line numbers below refer to that file",
+      "sha256": "001d109be304c85dd8a3b8f7e411238f15241dc0db58fc64292b76e94bcea49b"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "PMC11927729 / doi:10.1016/j.isci.2025.112046 (local copy of the Europe PMC full text: evidence/manuscript.txt; line numbers below refer to that file)",
+      "sha256": "65118144814347dc167bbcc2ec96503fb53435062fb19480b8a3106e1d7c92ca"
+    }
+  ],
+  "claims": [
+    {
+      "id": "file-mapping",
+      "location": "comment[data file] rows 1-301",
+      "value": "the 301 deposited run files of PXD055973, one row each (135 validation-cohort study runs, 80 derivation-cohort study runs, 50 runs of the unidentified HD sample series, 32 empty-injection runs and 4 serum-pool runs)",
+      "source_ids": [
+        "files",
+        "pride"
+      ],
+      "evidence": "files.json lists exactly 301 .raw files and the SDRF names each of them once; no other deposited file (the two 'other_files' entries are a Spectronaut report setup .txt and .tsv) is used as a run. The five row classes are read from the run names: '<...>_Cohort1_Plate<n>_<number>.raw', '<...>_Cohort2_Plate<n>_<number>.raw', '<...>_Cohort1_Plate<n>_HD-<number>.raw', '<...>_Cohort_Plate<n>_Empty[_<timestamp>].raw' and '<...>_Cohort_Plate<n>_SerumPool.raw'.",
+      "locators": {
+        "files": "evidence/files.json: files[0..300]"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-301",
+      "value": "the file stem of comment[data file] without the .raw extension",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Set by sdrf-tools build from the run file name; one assay per acquisition run, no run holds more than one sample."
+    },
+    {
+      "id": "source-name",
+      "location": "source name rows 1-301",
+      "value": "one biological sample per run, named <cohort token>_<plate>_<sample token> taken from the run file name (135 + 80 numeric tokens, 50 'HD-<number>' tokens, 32 'Empty' and 4 'SerumPool' runs)",
+      "source_ids": [
+        "files",
+        "paper"
+      ],
+      "evidence": "Each of the 301 runs carries a distinct sample token in its file name within its cohort/plate series, and the study analyses one plasma sample per patient; no run is a re-injection of another run's sample, so no two runs share a source name. The 'HD-<number>' tokens are patient-style identifiers of the same kind as the numeric tokens (five blocks of ten), not a QC label; their provenance is unresolved, which is why their sample properties are reserved words (see the 'hd-series-unidentified' claim).",
+      "locators": {
+        "files": "evidence/files.json: files[0..300]",
+        "paper": "line 113: 'plasma samples from the DC and VC ... Cohort 1 consisted of 80 samples ... cohort 2 consisted of 135 samples'"
+      }
+    },
+    {
+      "id": "sample-type-study",
+      "location": "characteristics[sample type] rows of the 265 study samples (135 'Cohort1' numeric, 80 'Cohort2' numeric, 50 'HD-<number>')",
+      "value": "study sample",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "These 265 runs carry a patient-style sample token in their file name and are the samples the study measures (PRIDE:0000895 'study sample', the default for the material under investigation); they are distinct from the runs named 'Empty' (blank injections) and 'SerumPool' (QC pool) in the same plates.",
+      "locators": {
+        "paper": "line 113: 'A liquid chromatography and mass spectrometry (LC-MS) analysis on a random subset of plasma samples from the DC and VC'",
+        "files": "files.json: run names ..._Cohort<1|2>_Plate<n>_<token>.raw"
+      }
+    },
+    {
+      "id": "sample-type-empty",
+      "location": "characteristics[sample type] rows of the 32 runs whose name ends in 'Empty' (8 per plate)",
+      "value": "empty",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Eight runs per plate are named ..._Cohort_Plate<N>_Empty[_<timestamp>].raw and carry no sample token; they are the empty-injection runs of each plate and contain no biological material.",
+      "locators": {
+        "files": "files.json: 20221018_EXPL11_Evo8_CovidRerun_Cohort_Plate1..Plate4_Empty*.raw"
+      }
+    },
+    {
+      "id": "sample-type-pool",
+      "location": "characteristics[sample type] rows of the 4 runs named ..._Cohort_Plate<N>_SerumPool.raw",
+      "value": "pooled",
+      "source_ids": [
+        "files",
+        "pride"
+      ],
+      "evidence": "One run per plate is named 'SerumPool' (a pooled serum sample), the only pooled material in the deposit; PRIDE lists blood serum (BTO:0000133) among the sample organism parts, which is accounted for by these four runs.",
+      "locators": {
+        "files": "files.json: 20221018_EXPL11_Evo8_CovidRerun_Cohort_Plate1..Plate4_SerumPool.raw",
+        "pride": "pride.json: organismParts -> BTO:0000133 blood serum"
+      },
+      "scope": {
+        "column": "characteristics[sample type]",
+        "runs": [
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort_Plate1_SerumPool.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort_Plate2_SerumPool.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort_Plate3_SerumPool.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort_Plate4_SerumPool.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows of the 265 study runs and the 4 pooled runs (269 rows)",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "PRIDE organism NEWT:9606 'Homo sapiens (human)'; the samples are patient plasma/serum from two hospital cohorts.",
+      "locators": {
+        "pride": "pride.json: organisms",
+        "paper": "line 84: 'adults aged 18 years or older admitted to Copenhagen University Hospital ... with confirmed SARS-CoV-2 infection'"
+      }
+    },
+    {
+      "id": "organism-part-plasma",
+      "location": "characteristics[organism part] rows of the 265 study runs",
+      "value": "blood plasma",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "The proteomics is run on EDTA plasma: 'plasma samples were aliquoted into a 96-well format plate' and 'plasma samples from the DC and VC'; PRIDE lists blood plasma BTO:0000131. UBERON:0001969 blood plasma.",
+      "locators": {
+        "paper": "line 90 (plasma diluted 1:10 in PreOmics lysis buffer); line 113 (plasma samples from the DC and VC)",
+        "pride": "pride.json: organismParts -> BTO:0000131 blood plasma; projectDescription 'Plasma samples were collected'"
+      }
+    },
+    {
+      "id": "organism-part-serum",
+      "location": "characteristics[organism part] rows of the 4 SerumPool runs",
+      "value": "blood serum",
+      "source_ids": [
+        "files",
+        "pride"
+      ],
+      "evidence": "Two explicit citations, as the earlier review asked for: (1) the run-name token 'SerumPool' in all four file names, which states the material; (2) PRIDE's organismParts entry BTO:0000133 'blood serum', which is not attributable to any other run of the deposit. No other run is a serum sample. UBERON:0001977 blood serum.",
+      "locators": {
+        "files": "files.json: 20221018_EXPL11_Evo8_CovidRerun_Cohort_Plate1..Plate4_SerumPool.raw",
+        "pride": "pride.json: organismParts -> BTO:0000133 blood serum"
+      },
+      "scope": {
+        "column": "characteristics[organism part]",
+        "runs": [
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort_Plate1_SerumPool.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort_Plate2_SerumPool.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort_Plate3_SerumPool.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort_Plate4_SerumPool.raw"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "disease-covid",
+      "location": "characteristics[disease] rows of the 215 study runs whose file name carries a numeric sample token (135 'Cohort1' + 80 'Cohort2')",
+      "value": "COVID-19",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "These are the published proteomic samples: the paper's DC (n = 80) and VC (n = 135) are patients with RT-PCR-confirmed SARS-CoV-2 infection, and 215 numeric-token runs is exactly those two published sets (see the 'cohort-vc' and 'cohort-dc' claims for the assignment). MONDO:0100096 COVID-19.",
+      "locators": {
+        "paper": "line 84: 'All cases were confirmed by RT-PCR on an oropharyngeal swab or lower respiratory tract specimen.'; line 102: 'derivation cohort (DC) (biomarker analysis: n = 126, proteomics analysis: n = 80) and a validation cohort (VC) (biomarker analysis: n = 112, proteomics analysis: n = 135)'; title: 'Differences in biomarker levels and proteomic survival prediction across two COVID-19 cohorts with distinct treatments'",
+        "pride": "pride.json: title 'Human plasma proteome immune response to COVID-19'"
+      }
+    },
+    {
+      "id": "cohort-vc",
+      "location": "characteristics[cohort] and factor value[cohort] rows of the 135 study runs whose file name carries the token 'Cohort1' and a numeric sample token",
+      "value": "validation cohort (VC)",
+      "source_ids": [
+        "paper",
+        "pride",
+        "files"
+      ],
+      "evidence": "The paper calls its derivation cohort 'cohort 1' (proteomics n = 80, spring 2020) and its validation cohort 'cohort 2' (proteomics n = 135, autumn/winter 2020). The deposit resolves the other way round: exactly 80 study runs carry the file token 'Cohort2' and exactly 135 carry 'Cohort1' with a numeric token, and PRIDE's projectDescription gives the DC proteomic subset as n = 80. 135 = 135 and 80 = 80 is a one-to-one count match, so file 'Cohort1' = VC (the paper's cohort 2) and file 'Cohort2' = DC (the paper's cohort 1). To stop a reader from taking the file tokens for the paper's numbering, the SDRF states the resolved cohort labels rather than 'cohort 1'/'cohort 2'; the raw file token remains readable in source name and comment[data file]. The basis of the resolution is recorded in 'limitations'.",
+      "locators": {
+        "paper": "line 102 (proteomics DC n = 80, VC n = 135); line 113 ('Cohort 1 consisted of 80 samples from the DC ... cohort 2 consisted of 135 samples from the VC'); Figure 3 legend, line 114 ('derivation cohort (cohort 1) ... validation cohort (cohort 2)')",
+        "pride": "pride.json: projectDescription 'From a subset of this cohort (n = 80), we performed plasma proteomics'",
+        "files": "files.json: ..._Cohort1_Plate<n>_<number>.raw (135) and ..._Cohort2_Plate<n>_<number>.raw (80)"
+      },
+      "scope": {
+        "column": "factor value[cohort]",
+        "runs": [
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_1.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_10.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_11.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_12.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_13.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_14.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_15.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_16.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_17.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_18.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_19.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_2.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_20.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_21.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_22.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_23.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_25.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_26.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_27.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_28.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_29.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_3.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_30.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_31.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_32.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_33.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_34.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_35.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_36.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_37.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_38.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_39.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_4.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_40.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_41.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_42.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_5.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_6.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_7.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_8.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_9.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_43.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_45.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_46.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_47.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_48.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_49.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_50.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_51.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_52.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_53.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_54.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_55.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_56.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_57.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_58.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_59.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_60.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_61.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_62.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_63.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_64.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_65.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_66.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_67.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_68.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_69.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_70.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_71.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_72.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_73.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_74.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_75.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_76.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_77.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_78.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_79.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_80.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_81.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_82.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_83.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_84.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_85.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_86.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_87.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_88.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_89.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_90.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_91.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_92.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_93.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_105.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_106.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_107.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_108.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_109.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_110.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_111.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_112.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_113.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_114.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_115.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_116.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_117.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_119.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_120.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_121.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_122.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_124.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_125.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_126.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_127.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_128.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_129.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_130.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_131.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_132.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_133.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_134.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_135.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_136.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_137.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_138.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_139.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_140.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_141.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_142.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_143.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_144.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_145.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_94.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_95.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_97.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_98.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_99.raw"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "cohort-dc",
+      "location": "characteristics[cohort] and factor value[cohort] rows of the 80 study runs whose file name carries the token 'Cohort2'",
+      "value": "derivation cohort (DC)",
+      "source_ids": [
+        "paper",
+        "pride",
+        "files"
+      ],
+      "evidence": "Same resolution as the 'cohort-vc' claim: the 80 'Cohort2' study runs equal the paper's proteomics derivation cohort (n = 80, spring 2020), which the paper calls 'cohort 1', while the 135 numeric 'Cohort1' runs equal its validation cohort (n = 135).",
+      "locators": {
+        "paper": "line 102; line 113; Figure 4 legend, line 119 ('trained on cohort 1 (derivation) and applied on cohort 2 (validation)')",
+        "pride": "pride.json: projectDescription '... (derivation cohort, DC; n = 126) ... From a subset of this cohort (n = 80), we performed plasma proteomics'",
+        "files": "files.json: ..._Cohort2_Plate<n>_<number>.raw (80 runs)"
+      },
+      "scope": {
+        "column": "factor value[cohort]",
+        "runs": [
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_12.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_14.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_15.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_16.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_18.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_21.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_22.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_25.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_26.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_27.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_28.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_39.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_40.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_45.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_53.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_54.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_55.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_6.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_60.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_61.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_67.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_69.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_71.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_72.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate1_78.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_102.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_105.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_108.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_110.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_112.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_113.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_114.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_115.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_119.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_120.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_121.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_122.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_135.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_136.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_137.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_139.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_140.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_84.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_87.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_88.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_92.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_93.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_94.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_97.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate2_99.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_143.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_145.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_146.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_148.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_152.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_153.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_156.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_157.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_158.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_160.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_162.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_165.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_167.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_173.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_174.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_179.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_184.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_185.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_187.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_188.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_189.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_211.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_213.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_214.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_215.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_216.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_217.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate3_218.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate4_219.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort2_Plate4_231.raw"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "hd-series-unidentified",
+      "location": "characteristics[disease], characteristics[cohort], characteristics[treatment] and factor value[cohort] rows of the 50 study runs whose file name carries an 'HD-<number>' sample token (HD-1510..1519, HD-1901..1910, HD-2187..2196, HD-2634..2643, HD-3031..3040)",
+      "value": "not available",
+      "source_ids": [
+        "paper",
+        "pride",
+        "files",
+        "spectronaut-setup"
+      ],
+      "evidence": "The 50 HD-token runs cannot be attributed: the publication's proteomic sample set is fully accounted for by the 215 numeric-token runs (DC n = 80 + VC n = 135), so the HD series belongs to neither published cohort, and no searched source identifies it - the manuscript contains no 'HD-', 'healthy' or extra-series description, the PRIDE record and file list carry only names, and every one of the 299 Spectronaut setup blocks says 'Condition: Not Defined'. Their disease, cohort and treatment are therefore written as the reserved word rather than inferred (they stay characteristics[sample type] 'study sample', organism 'Homo sapiens', organism part 'blood plasma': a real sample injected in the same plates, not a blank or a pool). Written as 'not available' on all four columns, not left as COVID-19/cohort 1.",
+      "locators": {
+        "paper": "line 102 (proteomics DC n = 80, VC n = 135); line 113",
+        "spectronaut-setup": "[BEGIN-SETUP] blocks, e.g. lines 117-120, all 'Condition: Not Defined'",
+        "files": "files.json: ..._Cohort1_Plate<n>_HD-<number>.raw (50 runs)"
+      },
+      "scope": {
+        "column": "factor value[cohort]",
+        "runs": [
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_HD-1510.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_HD-1511.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_HD-1512.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_HD-1513.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_HD-1514.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_HD-1515.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_HD-1516.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_HD-1517.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_HD-1518.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_HD-1519.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_HD-1901.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_HD-1902.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_HD-1903.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_HD-1904.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_HD-1905.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_HD-1906.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_HD-1907.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_HD-1908.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_HD-1909.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_HD-1910.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate1_HD-2187.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_HD-2188.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_HD-2189.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_HD-2190.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_HD-2191.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_HD-2192.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_HD-2193.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_HD-2194.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_HD-2195.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_HD-2196.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_HD-2634.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_HD-2635.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate2_HD-2636.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_HD-2637.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_HD-2638.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_HD-2639.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_HD-2640.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_HD-2641.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_HD-2642.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_HD-2643.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_HD-3031.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_HD-3032.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_HD-3033.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_HD-3034.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_HD-3035.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_HD-3036.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_HD-3037.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate3_HD-3038.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate4_HD-3039.raw"
+          },
+          {
+            "data_file": "20221018_EXPL11_Evo8_CovidRerun_Cohort1_Plate4_HD-3040.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "treatment-vc",
+      "location": "characteristics[treatment] rows of the 135 validation-cohort study runs",
+      "value": "standard of care with remdesivir and dexamethasone",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Treatment is a cohort-level attribute and cohort membership is carried by every run name, so it is assignable once the cohort resolution is fixed (see 'cohort-vc'): 'VC patients received SOC along with remdesivir and dexamethasone'; 'all included patients received remdesivir and 95.5% also received dexamethasone'. characteristics[treatment] is an optional clinical-metadata 1.0.0 column (EFO:0000727).",
+      "locators": {
+        "paper": "line 84 ('VC patients received SOC along with remdesivir and dexamethasone'); line 125 ('all included patients received remdesivir and 95.5% also received dexamethasone'); line 130 ('the validation cohort patients received both treatments')"
+      }
+    },
+    {
+      "id": "treatment-dc",
+      "location": "characteristics[treatment] rows of the 80 derivation-cohort study runs",
+      "value": "standard of care",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The paper states that no standardized treatment guideline existed for the DC and that these patients received standard of care only: 'In Denmark, no standardized treatment guideline was established at this point. Instead, DC patients received standard of care (SOC) including thrombosis prophylaxis and oxygen therapy'; 'patients in the derivation cohort did not receive either remdesivir or dexamethasone'.",
+      "locators": {
+        "paper": "line 84; line 130"
+      }
+    },
+    {
+      "id": "treatment-non-patient-runs",
+      "location": "characteristics[treatment] rows of the 32 empty-injection runs and the 4 serum-pool runs",
+      "value": "'not applicable' for the 32 empty runs, 'not available' for the 4 pooled runs",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "A blank injection is not a patient sample, so no treatment can apply ('not applicable'); the four pooled serum runs are QC pools whose provenance the deposit does not state, so their treatment is unknown ('not available').",
+      "locators": {
+        "files": "files.json: ..._Cohort_Plate<n>_Empty*.raw (32) and ..._Cohort_Plate<n>_SerumPool.raw (4)"
+      }
+    },
+    {
+      "id": "sentinel-usage",
+      "location": "characteristics[sample type], characteristics[organism], characteristics[organism part], characteristics[disease], characteristics[cohort], characteristics[treatment] and factor value[cohort] on the 36 non-study runs",
+      "value": "'not applicable' = the property does not exist for that run; 'not available' = a biological sample whose property no source states",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Documented so that a consumer can tell the two series apart, as the earlier review asked. The 32 empty-injection runs (8 per plate, named ..._Empty[_<timestamp>].raw) hold no biological material: organism, organism part, disease, cohort and treatment are all 'not applicable'. The 4 SerumPool runs are genuine biological material: organism 'Homo sapiens' and organism part 'blood serum' are known from the run name plus PRIDE organismParts, while disease, treatment and cohort are 'not available'. characteristics[disease] therefore mixes both reserved words by design (32 'not applicable', 4 + 50 'not available'); this is the pattern the deterministic design check reports as 'mixes not available and not applicable'.",
+      "locators": {
+        "files": "files.json: ..._Empty*.raw and ..._SerumPool.raw"
+      }
+    },
+    {
+      "id": "sample-preparation-batch",
+      "location": "comment[sample preparation batch] rows 1-301",
+      "value": "Plate1, Plate2, Plate3, Plate4 - the plate token of each run's file name",
+      "source_ids": [
+        "files",
+        "paper"
+      ],
+      "evidence": "Every one of the 301 file names carries a Plate1..Plate4 token, each plate has its own 8 blank injections and one serum pool, and the samples were processed plate-wise in 96-well format on the Agilent Bravo platform, so the plate is the sample-preparation batch. comment[plate] itself cannot be used: sdrf-tools build refuses it ('comment[plate] is not a column of the declared templates') because TERMS.tsv limits the 'plate' term to the affinity-proteomics and targeted-proteomics templates, and this is a DIA ms-proteomics/human/clinical-metadata file. comment[sample preparation batch] is in the declared templates and is defined in TERMS.tsv as 'Batch identifier for sample preparation (plate, chip, processing batch)', so the same plate grouping is carried there; the plate token is also readable in comment[data file] and source name.",
+      "locators": {
+        "files": "files.json: every file name contains '_Plate1_' .. '_Plate4_'",
+        "paper": "line 90: 'Sample preparation was performed on an Agilent Bravo Liquid Handling Platform ... plasma samples were aliquoted into a 96-well format plate'"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-301",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Filled by sdrf-tools build from the ms-proteomics template: the study measures plasma proteins by LC-MS/MS.",
+      "locators": {
+        "paper": "line 92: 'The samples were injected to an Exploris 480 Thermo Fischer Scientific system using an Evosep One instrument'"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-301",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "The method and the PRIDE experiment type both state DIA: 'The mass spectrometer was operated in a data-independent mode (DIA)'.",
+      "locators": {
+        "paper": "line 92",
+        "pride": "pride.json: experimentTypes -> PRIDE:0000450 Data-independent acquisition"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-301",
+      "value": "NT=Orbitrap Exploris 480;AC=MS:1003028",
+      "source_ids": [
+        "paper",
+        "pride",
+        "files"
+      ],
+      "evidence": "Disagreement recorded (the earlier review's minor finding stands, unresolved by any source): the PRIDE structured instrument field says 'Q Exactive' (MS:1001911), but the deposit's own sample-processing protocol and the paper both state an Exploris 480, and all 301 run file names carry the token 'EXPL11'. No RAW file header could be read (the RAW files are multi-GB and were not downloaded), so the two prose sources plus the run-name token decide: Orbitrap Exploris 480. sdrf-tools reconcile only compares the fields it knows and its 'every annotated value agrees' line does not cover this structured field.",
+      "locators": {
+        "paper": "line 92: 'The samples were injected to an Exploris 480 Thermo Fischer Scientific system (Evosep Biosystem)'",
+        "pride": "pride.json: sampleProcessingProtocol 'The samples were injected to an Exploris 480 Thermo Fischer Scientific system'; instruments -> MS:1001911 Q Exactive (contradicted)",
+        "files": "all run names ..._EXPL11_..."
+      }
+    },
+    {
+      "id": "cleavage-trypsin",
+      "location": "comment[cleavage agent details] (first column) rows 1-301",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Co-digestion of trypsin and Lys-C, so one column per enzyme: 'trypsin and LysC were added in a ratio of 1 μg enzyme to 100 μg proteins'.",
+      "locators": {
+        "paper": "line 90",
+        "pride": "pride.json: sampleProcessingProtocol 'trypsin and LysC were added in a ratio of 1 µg enzyme to 100 µg proteins'"
+      }
+    },
+    {
+      "id": "cleavage-lysc",
+      "location": "comment[cleavage agent details] (second column) rows 1-301",
+      "value": "NT=Lys-C;AC=MS:1001309",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Same co-digestion sentence as the trypsin claim.",
+      "locators": {
+        "paper": "line 90",
+        "pride": "pride.json: sampleProcessingProtocol 'trypsin and LysC were added'"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-301",
+      "value": "label free sample",
+      "source_ids": [
+        "paper",
+        "pride",
+        "spectronaut-setup"
+      ],
+      "evidence": "No labelling reagent is named anywhere in the deposit or the paper; the study is label-free single-shot DIA on individual plasma samples, the PRIDE quantificationMethods list is empty, and the Spectronaut setup's 'Multi-Channel Workflow Definition: From Library Annotation' is a default, not a labelling.",
+      "locators": {
+        "paper": "line 94: 'The MS raw files were processed with Spectronaut ... A previously generated plasma spectral library was imported'",
+        "pride": "pride.json: quantificationMethods empty; no TMT/iTRAQ/SILAC keyword in the record",
+        "spectronaut-setup": "[BEGIN-SETTINGS] quantification block"
+      }
+    },
+    {
+      "id": "fraction",
+      "location": "comment[fraction identifier] rows 1-301",
+      "value": "1",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "Single-shot Evotip injections: one Evotip per sample loaded onto the Evosep One at 60 samples per day; no fractionation is described and there is one run file per sample.",
+      "locators": {
+        "paper": "line 90: 'the samples were loaded onto Evotips'; line 92: 'A preset chromatographic method was used corresponding to 60 samples per day'"
+      }
+    },
+    {
+      "id": "dissociation",
+      "location": "comment[dissociation method] rows 1-301",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "HCD is the only activation type in the method (the tMS2 scans are HCD; no CID/ETD is used), written with the PSI-MS name of MS:1000422 (synonym HCD): 'subjected to high-energy collisional dissociation (HCD) fragmentation'.",
+      "locators": {
+        "paper": "line 92",
+        "pride": "pride.json: sampleProcessingProtocol 'subjected to high-energy collisional dissociation (HCD) fragmentation with a normalized collision energy at 30%'"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-301",
+      "value": "30 NCE",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Single normalized collision energy for all runs: 'a normalized collision energy at 30%'.",
+      "locators": {
+        "paper": "line 92",
+        "pride": "pride.json: sampleProcessingProtocol 'normalized collision energy at 30%'"
+      }
+    },
+    {
+      "id": "precursor-tolerance-not-available",
+      "location": "comment[precursor mass tolerance] rows 1-301",
+      "value": "not available",
+      "source_ids": [
+        "spectronaut-setup",
+        "paper"
+      ],
+      "evidence": "No numeric tolerance exists to cite: the search used dynamic tolerances ('MS1 Mass Tolerance Strategy: Dynamic', 'MS2 Mass Tolerance Strategy: Dynamic', 'XIC IM Extraction Window: Dynamic'), the paper repeats 'Dynamic mass and retention time tolerances (for both MS1 and MS2) were applied', and no deposited file gives a ppm or Da number.",
+      "locators": {
+        "spectronaut-setup": "lines 12-23 [BEGIN-SETTINGS] Data Extraction / XIC Extraction",
+        "paper": "line 94"
+      },
+      "scope": {
+        "column": "comment[precursor mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 301,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "fragment-tolerance-not-available",
+      "location": "comment[fragment mass tolerance] rows 1-301",
+      "value": "not available",
+      "source_ids": [
+        "spectronaut-setup",
+        "paper"
+      ],
+      "evidence": "The MS2 tolerance is dynamic as well and no number is deposited; see the precursor-tolerance claim for the quoted settings.",
+      "locators": {
+        "spectronaut-setup": "line 15: 'MS2 Mass Tolerance Strategy:\tDynamic'",
+        "paper": "line 94"
+      },
+      "scope": {
+        "column": "comment[fragment mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 301,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "windows-not-available",
+      "location": "comment[scan window lower limit], comment[scan window upper limit], comment[isolation window width] rows 1-301",
+      "value": "not available",
+      "source_ids": [
+        "spectronaut-setup",
+        "paper"
+      ],
+      "evidence": "Each run has 22 DIA windows of unequal width (per-run 'MS2 Method' block lists e.g. [349,2 - 402,8], [401,5 - 439,5] ... [1413,5 - 1649,5], decimal comma), so no single lower limit, upper limit or isolation width describes the runs; the paper only says 'Twenty-two windows of variable sizes'.",
+      "locators": {
+        "spectronaut-setup": "lines 146-168 (MS2 Method of the first run)",
+        "paper": "line 92"
+      }
+    },
+    {
+      "id": "no-per-run-condition",
+      "location": "factor value[cohort] / characteristics[disease] / characteristics[age] / characteristics[sex] rows of the 265 study runs",
+      "value": "no per-sample outcome, age or sex is deposited for any run (cohort and treatment are assigned from the run-name token, see 'cohort-vc', 'cohort-dc' and 'treatment-*')",
+      "source_ids": [
+        "spectronaut-setup",
+        "files"
+      ],
+      "evidence": "The deposited Spectronaut setup records every one of the 299 searched runs with 'Condition: Not Defined' and a consecutive 'Replicate: <n>' counter (a run counter, not a replicate design), and the run file names carry no outcome token; the deposit therefore holds no run-to-patient-outcome map and no per-patient demographics.",
+      "locators": {
+        "spectronaut-setup": "[BEGIN-SETUP] blocks, e.g. lines 117-120"
+      }
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] (first column) rows 1-301",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "PRIDE identified PTM 'iodoacetamide derivatized residue' (MOD:00397) = carbamidomethyl cysteine, i.e. the cysteine alkylation of the sample preparation ('alkylate cysteines'); fixed in the search that built the spectral library.",
+      "locators": {
+        "pride": "pride.json: identifiedPTMStrings -> MOD:00397 iodoacetamide derivatized residue",
+        "paper": "line 90: 'in order to denature proteins, reduce disulfide bridges and alkylate cysteines'"
+      }
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] (second column) rows 1-301",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "PRIDE identified PTM 'monohydroxylated residue' (MOD:00425) = methionine oxidation; variable in the MaxQuant-generated plasma library used by the DIA search.",
+      "locators": {
+        "pride": "pride.json: identifiedPTMStrings -> MOD:00425 monohydroxylated residue",
+        "paper": "line 94: 'A previously generated plasma spectral library was imported from (MaxQuant software analyses)'"
+      }
+    },
+    {
+      "id": "mod-acetyl",
+      "location": "comment[modification parameters] (third column) rows 1-301",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "PRIDE identified PTM 'acetylated residue' (MOD:00394); the MaxQuant library variant that is used for plasma carries Acetyl (Protein N-term) as a variable modification. Written as a position (PP=Protein N-term), not a terminal residue in TA.",
+      "locators": {
+        "pride": "pride.json: identifiedPTMStrings -> MOD:00394 acetylated residue",
+        "paper": "line 94: 'A previously generated plasma spectral library was imported from (MaxQuant software analyses)'"
+      }
+    },
+    {
+      "id": "ms2-analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-301",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "The tMS2 scans are acquired at a resolution of 30000, i.e. in the Orbitrap of the Exploris 480 (an ion trap or TOF read-out has no such resolution setting).",
+      "locators": {
+        "paper": "line 92: 'Each tMS2 scan was acquired at a resolution of 30000 with a maximum ion injection time (IT) of 28 ms'",
+        "pride": "pride.json: sampleProcessingProtocol 'Each tMS2 scan was acquired at a resolution of 30000'"
+      }
+    },
+    {
+      "id": "chromatography-duration",
+      "location": "comment[chromatography duration] rows 1-301",
+      "value": "1260 s",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Evosep One 60 samples-per-day method with a 21 min gradient: 21 min = 1260 s.",
+      "locators": {
+        "paper": "line 92: 'A preset chromatographic method was used corresponding to 60 samples per day ... at 1 μL/min flow rate with a 21 min gradient'"
+      }
+    },
+    {
+      "id": "ms1-range",
+      "location": "comment[ms1 scan range] rows 1-301",
+      "value": "350m/z-1650m/z",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "'a full MS range from 350 to 1650'.",
+      "locators": {
+        "paper": "line 92",
+        "pride": "pride.json: sampleProcessingProtocol 'a full MS range from 350 to 1650'"
+      }
+    },
+    {
+      "id": "ms2-range",
+      "location": "comment[ms2 scan range] rows 1-301",
+      "value": "349.5m/z-1650.5m/z",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "The deposit states the tMS2 scan range explicitly: 'for a scan range of m/z 349.5 to 1650.5'. The paper text only gives the MS1 range.",
+      "locators": {
+        "pride": "pride.json: sampleProcessingProtocol 'for a scan range of m/z 349.5 to 1650.5'"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-301",
+      "value": "v2.0.0",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Specification version of the SDRF-Proteomics 2.0.0 release that the file is written against (not a template version; templates are declared separately in comment[sdrf template]).",
+      "locators": {
+        "paper": "not applicable - format metadata, no source in the dataset record"
+      }
+    },
+    {
+      "id": "sdrf-templates",
+      "location": "comment[sdrf template] (four columns) rows 1-301",
+      "value": "NT=ms-proteomics;VV=v2.0.0, NT=human;VV=v1.1.0, NT=dia-acquisition;VV=v1.1.0, NT=clinical-metadata;VV=v1.0.0",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Template selection: MS proteomics with DIA acquisition on human plasma samples from a patient cohort (clinical-metadata). Filled by sdrf-tools build with the versions pinned from the spec templates.yaml.",
+      "locators": {
+        "paper": "line 92 (DIA LC-MS/MS of human plasma)"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-301",
+      "value": "manual curation",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Format metadata: the values were curated by hand from the deposit, the paper and the ontology lookups recorded in this manifest, and the file was written by sdrf-tools build from samples.tsv, technical.tsv and runs.tsv.",
+      "locators": {
+        "paper": "not applicable - format metadata"
+      }
+    }
+  ],
+  "limitations": [
+    "50 of the 301 deposited runs carry an 'HD-<number>' sample token (five blocks of ten) that no source identifies: the publication's proteomic set is exhausted by the 215 numeric-token runs (DC n = 80 + VC n = 135), the manuscript describes no additional series, and all 299 deposited Spectronaut setup blocks say 'Condition: Not Defined'. characteristics[disease], characteristics[cohort], characteristics[treatment] and factor value[cohort] are therefore 'not available' on those 50 rows. This is the one sample-level gap in the file; an author sample key would close it.",
+    "The file tokens 'Cohort1'/'Cohort2' are in the reverse order of the paper's 'cohort 1'/'cohort 2': 135 numeric 'Cohort1' runs = the paper's validation cohort (n = 135, its cohort 2) and 80 'Cohort2' runs = the paper's derivation cohort (n = 80, its cohort 1), a one-to-one count match also supported by PRIDE's 'n = 80' DC proteomic subset. The SDRF therefore states the resolved labels 'validation cohort (VC)'/'derivation cohort (DC)' instead of the ambiguous 'cohort 1'/'cohort 2'; the resolution is an inference from counts plus the paper's prose, and the raw token stays readable in source name and comment[data file].",
+    "comment[plate] could not be used: it is not a column of the declared templates (TERMS.tsv grants the 'plate' comment term to the affinity-proteomics and targeted-proteomics templates only) and sdrf-tools build refuses it. The plate token of every run name is carried in comment[sample preparation batch], whose TERMS.tsv definition is 'Batch identifier for sample preparation (plate, chip, processing batch)'.",
+    "characteristics[treatment] values are free text and raise two validate-sdrf warnings: 'standard of care' is an exact synonym of the NCIT label 'Best Practice' (NCIT:C94396), and 'standard of care with remdesivir and dexamethasone' has no single NCIT/EFO label. The paper's own regimen wording was kept instead of forcing an ontology label that would misstate the regimen.",
+    "comment[technical replicate] and characteristics[biological replicate] are not in the file: each of the 265 study samples and (as far as the deposit shows) each pooled run is a single injection, and SDRF 2.0.0 forbids a constant placeholder '1'. Grouping the 8 blank injections of a plate under one source name with technical replicate 1-8 was attempted and is not expressible: sdrf-tools build refuses a column filled on some rows only ('SDRF 2.0.0 needs a value on every row once the column is present, and a placeholder 1 is not allowed'). The resulting warnings are advisory (recommended, not required, columns) and the deterministic score stays at Design 50/100 for this reason.",
+    "Per-sample age and sex are 'not available': the paper reports cohort-level baselines only (median with IQR) and the deposit gives no per-patient table, so no value can be attributed to a run.",
+    "Survival status (30-day and 90-day survivor vs non-survivor), the primary grouping of the proteomics analysis, cannot be assigned to any run: neither the file names nor the deposited metadata map a run to a patient outcome, and the paper's tables are aggregate. It is therefore not a factor value column; cohort (and the treatment it determines) is the only recoverable design variable.",
+    "Precursor and fragment mass tolerances are written as 'not available': the deposited Spectronaut setup file sets 'MS1 Mass Tolerance Strategy: Dynamic' and 'MS2 Mass Tolerance Strategy: Dynamic' (lines 13 and 15), the paper states 'Dynamic mass and retention time tolerances (for both MS1 and MS2) were applied' (line 94), and no deposited file gives a ppm or Da number.",
+    "The DIA window geometry cannot be given as a single value: the deposited Spectronaut setup lists 22 windows of unequal width per run and the paper states 'Twenty-two windows of variable sizes' (line 92), so comment[scan window lower limit], comment[scan window upper limit] and comment[isolation window width] are 'not available'.",
+    "Two of the 301 deposited runs are not part of the deposited Spectronaut analysis: the setup file names 299 runs and omits 20221018_EXPL11_Evo8_CovidRerun_Cohort_Plate4_Empty_20221023151106.raw and 20221018_EXPL11_Evo8_CovidRerun_Cohort_Plate4_Empty_20221023153450.raw. Both remain in the SDRF because they are deposited runs.",
+    "The deposited Spectronaut setup names Spectronaut 15.6.211220.50606 and the paper says 'Spectronaut version 15', while the PRIDE dataProcessingProtocol says version 17; no SDRF column carries the search engine version, so the disagreement is only recorded here.",
+    "The instrument contradicts itself inside the PRIDE record: the structured 'instruments' field says Q Exactive (MS:1001911) while the deposit's sampleProcessingProtocol, the paper and the 'EXPL11' token in all 301 run names say Exploris 480. No RAW file header could be read (files are multi-GB), so the prose sources and the run-name token were followed; the SDRF uses Orbitrap Exploris 480 (MS:1003028). sdrf-tools reconcile reports 'every annotated value agrees with the deposit record' and does not test this structured field.",
+    "The 32 'Empty' runs are classified as characteristics[sample type] 'empty'; they are the per-plate empty/blank injections named '..._Empty[<timestamp>].raw'. No prose in the deposit describes them.",
+    "The four 'SerumPool' runs are classified as characteristics[sample type] 'pooled' with organism part 'blood serum' from their run-name token plus the PRIDE organism-part list (BTO:0000133 blood serum); neither the deposit nor the paper describes them in prose, so their provenance (whose serum, its use as a QC) is unstated.",
+    "convert-openms (the conversion the quantms pipeline performs) rejects the file with 'Cannot read precursor mass tolerance: not available'; the tolerance is genuinely unstated, so it is reported rather than filled with a default.",
+    "One accession could not be parent-checked: PRIDE:0000450 under PRIDE:0000659 needs a live ontology lookup and the live OLS endpoint was rate-limited (HTTP 403) during this run, so validation used the OLS cache; the term itself resolves and its label matches."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[disease], characteristics[cohort], characteristics[treatment], factor value[cohort] rows of the 50 'HD-<number>' runs",
+      "reason": "The HD sample series is unidentified. It is outside the published proteomic sample set (215 numeric-token runs = DC 80 + VC 135) and no searched document says what it is; the values are the reserved word 'not available' rather than a guess (previously they were asserted as COVID-19 / cohort 1).",
+      "candidate_sources": "an author-provided sample key or supplementary patient table; the PRIDE sample metadata / BioSamples records if the submitter added them"
+    },
+    {
+      "column": "factor value[cohort] (all study rows)",
+      "reason": "The DC/VC assignment of the file tokens rests on a count match (135 numeric 'Cohort1' runs = paper VC n = 135; 80 'Cohort2' runs = paper DC n = 80, and PRIDE's DC proteomic subset n = 80) plus the paper's own labels (its 'cohort 1' = DC, 'cohort 2' = VC), not on a per-sample statement in the deposit.",
+      "candidate_sources": "paper line 102 and line 113-119; PRIDE projectDescription; an author sample key would confirm the direction"
+    },
+    {
+      "column": "characteristics[sample type] and characteristics[organism part] on the 4 SerumPool runs",
+      "reason": "The four 'SerumPool' runs are 'pooled' with organism part 'blood serum' from the run-name token plus PRIDE organismParts (BTO:0000133), both cited in the manifest; whether they are serum QC pools or patient pools is an inference, since the deposit states no condition for them.",
+      "candidate_sources": "run-name token 'SerumPool'; evidence/20221025_111352_Covid_Rerun_Report.setup.txt ([BEGIN-SETUP] blocks all say 'Condition: Not Defined'); an author sample key"
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "artifact": "revised/PXD005318.sdrf.tsv",
+  "artifact_sha256": "4ee94c9ddb40088162191a5c4e79120862f908824846bb8a4677fb6d71d504b6",
+  "dataset": "PXD005318",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json"
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt"
+    },
+    {
+      "id": "pep-xml-summary",
+      "kind": "derived",
+      "location": "revised/evidence/pep-xml-search-summary.tsv",
+      "sha256": "36d190d94216860e975ef8b357693821fb4d6bf71cad8fc42749ae6bfe9668d6"
+    },
+    {
+      "id": "pep-xml-insol",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/05/PXD005318/20130328_Hanh_BM_R1.pep.pep.xml"
+    },
+    {
+      "id": "pep-xml-ingel",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/05/PXD005318/230408_Hanh_BM1.pep.xml"
+    },
+    {
+      "id": "spec-readme",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc"
+    },
+    {
+      "id": "spec-templates",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+    },
+    {
+      "id": "spec-base",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/base/2.0.0/base.yaml"
+    },
+    {
+      "id": "spec-terms",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/TERMS.tsv"
+    },
+    {
+      "id": "annotation-tool",
+      "kind": "tool",
+      "location": "/opt/venv/bin/sdrf-tools"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-names",
+      "location": "source name, rows 1-38",
+      "value": "BM_R1-BM_R6 (rows 1-6), CM_R1-CM_R6 (rows 7-12), BM1-BM13 (rows 13-25), CM1-CM13 (rows 26-38); one source name per deposited run file, taken from the run file name",
+      "source_ids": [
+        "files",
+        "pride"
+      ],
+      "evidence": "The record lists exactly 38 run files named <date>_Hanh_{BM,CM}[_R]<n>.raw (files.json). The title compares 'the milk fat globule membrane of buffalo and bovine milk', so BM runs are the buffalo samples and CM runs the bovine ones. No sample sheet, animal map, fraction map or replicate map is deposited, so no two runs are merged into one source name and no characteristics[biological replicate] / comment[technical replicate] number is written: one-run-per-source is a documented default assumption, recorded under limitations, not a claim that 19 animals per species were sampled.",
+      "locators": {
+        "files": "files.json: 38 entries in files[] ending in .raw",
+        "pride": "pride.json: title"
+      }
+    },
+    {
+      "id": "digestion-protocol",
+      "location": "characteristics[digestion protocol], rows 1-38",
+      "value": "in-solution digestion (rows 1-12: 20130328_Hanh_{BM,CM}_R1..R6) / in-gel digestion (rows 13-38: 230408_Hanh_{BM,CM}1..13)",
+      "source_ids": [
+        "pep-xml-summary",
+        "pep-xml-insol",
+        "pep-xml-ingel",
+        "files",
+        "pride"
+      ],
+      "evidence": "Every run has a deposited Mascot/Proteome Discoverer .pep.xml whose <search_summary base_name> names the workflow directory the run was searched from: all 20130328_Hanh_* runs read so far point at 'CM vs BM in soln digest\\...' and all 230408_Hanh_* runs at 'CM and BM In gel digest\\...'. 21 of the 40 deposited .pep.xml files were read individually (11 of the 12 in-solution runs, 10 of the 26 in-gel runs; the remaining 19 could not be downloaded - PRIDE closed the connection) and every one matched its date prefix without exception. The deposit states the same two workflows in its sample-processing protocol ('SDS-PAGE of the MFGM proteins ... In gel digestion followed by LC-MS/MS' and 'A protein in solution digestion was performed') and names its two combined searches 'SDS-PAGEandinsolutiondigest_CombineSearch_Buffalo/Cow'. The split is therefore recoverable per run; it is written as a characteristic and not as a factor value because the study compares species (factor value[organism]), not digestion workflow - the deposit presents the two workflows as extraction techniques used to increase protein coverage, and reports no per-workflow contrast.",
+      "locators": {
+        "pep-xml-summary": "revised/evidence/pep-xml-search-summary.tsv columns deposited_pep_xml and base_name, 21 rows",
+        "pep-xml-insol": "20130328_Hanh_BM_R1.pep.pep.xml: <search_summary base_name=\"F:\\Orbi Data\\Hanh\\CM vs BM in soln digest\\20130328_Hanh_BM_R1.msf\">",
+        "pep-xml-ingel": "230408_Hanh_BM1.pep.xml: <search_summary base_name=\"F:\\Orbi Data\\Hanh\\CM and BM In gel digest\\230408_Hanh_BM1.msf\">",
+        "files": "files.json: other_files SDSPAGEandinsolutiondigest_CombineSearch_Buffalo.msf/_Cow.msf; urls for the 40 .pep.xml files",
+        "pride": "pride.json: sampleProcessingProtocol sentences 'SDS-PAGE of the MFGM proteins' and 'A protein in solution digestion was performed'; projectDescription 'Multiple extraction techniques were employed to increase the coverage of proteins identified'"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type], rows 1-38",
+      "value": "study sample",
+      "source_ids": [
+        "pride",
+        "spec-terms"
+      ],
+      "evidence": "The deposit names no control, calibration, QC, blank or pooled sample, and no cell/plate layout: all runs are the study's buffalo and bovine MFGM samples. 'study sample' is the default child of PRIDE:0000895 listed in TERMS.tsv for characteristics[sample type].",
+      "locators": {
+        "pride": "pride.json: projectDescription; sampleAttributes (organism part 'milk fat', organisms buffalo and bovine)",
+        "spec-terms": "TERMS.tsv: row 'sample type' (PRIDE:0000895) -> 'study sample'"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] and factor value[organism], rows 1-6 and 13-25 = Bubalus bubalis; rows 7-12 and 26-38 = Bos taurus",
+      "value": "Bubalus bubalis / Bos taurus",
+      "source_ids": [
+        "pride",
+        "files"
+      ],
+      "evidence": "pride.json organisms: NEWT:89462 'Bubalus bubalis' and NEWT:9913 'Bos taurus (bovine)'; sampleAttributes organism tuple holds exactly these two NEWT terms. The run-name prefixes BM (buffalo) and CM (cow) in files.json map each row to one of them.",
+      "locators": {
+        "pride": "pride.json: organisms[]; sampleAttributes[key=organism]",
+        "files": "files.json: run file names 20130328_Hanh_BM_R1.raw ... 230408_Hanh_CM13.raw"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part], rows 1-38",
+      "value": "milk fat",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "pride.json organismParts: BTO:0000869 'Milk fat'; sampleAttributes organism part tuple carries the same BTO term. sdrf-tools verify resolves BTO:0000869 to the label 'milk fat'.",
+      "locators": {
+        "pride": "pride.json: organismParts[]; sampleAttributes[key=organism part]"
+      }
+    },
+    {
+      "id": "sex-and-breed-not-available",
+      "location": "characteristics[sex] and characteristics[strain or breed], rows 1-38",
+      "value": "not available",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "The deposit names neither the breed of the buffalo/cattle donors nor their sex: pride.json carries no strain/breed attribute beyond the species, and the sample attributes are organism and organism part only. The biological sex of milk donors is female by definition of the sample but no source states it, so the permitted reserved word is written instead of an inference. The linked publication's breed names (Holstein, Jersey) belong to a different experiment and were not used.",
+      "locators": {
+        "pride": "pride.json: sampleAttributes (organism, organism part only); no strain/breed field"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name, rows 1-38",
+      "value": "the data-file stem of the row's run file",
+      "source_ids": [
+        "annotation-tool",
+        "files"
+      ],
+      "evidence": "sdrf-tools build names each assay after the run file it holds (one row per file, label free); the deposited run names are in files.json. Each source name holds exactly one run, so no assay name is shared between rows.",
+      "locators": {
+        "files": "files.json: 38 .raw run files",
+        "annotation-tool": "sdrf-tools build (assay name defaults to the file stem)"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type, rows 1-38",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec-base",
+        "pride"
+      ],
+      "evidence": "base template 2.0.0 declares technology type with ontology accession PRIDE:0000663 = 'proteomic profiling by mass spectrometry'; the deposit is an LC-MS/MS proteomics study (PRIDE experimentTypes 'Shotgun proteomics').",
+      "locators": {
+        "spec-base": "base/2.0.0/base.yaml line 89-92: technology type, PRIDE:0000663",
+        "pride": "pride.json: experimentTypes PRIDE:0000429 Shotgun proteomics"
+      }
+    },
+    {
+      "id": "data-files",
+      "location": "comment[data file], rows 1-38",
+      "value": "the 38 deposited run files 20130328_Hanh_BM_R1.raw ... 230408_Hanh_CM13.raw",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "files.json files[] lists exactly these 38 vendor RAW files, and every one of them is claimed by one row of the SDRF; the .msf and .pep.xml search outputs in the same deposit are not runs and are not written in comment[data file].",
+      "locators": {
+        "files": "files.json: files[] (38 entries) vs other_files[] (80 search outputs)"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version], rows 1-38",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec-readme"
+      ],
+      "evidence": "The specification declares ':spec-version: 2.0.0'; every new SDRF is written against that version.",
+      "locators": {
+        "spec-readme": "README.adoc line 12: ':spec-version: 2.0.0'"
+      }
+    },
+    {
+      "id": "sdrf-templates",
+      "location": "comment[sdrf template] (two columns), rows 1-38",
+      "value": "NT=ms-proteomics;VV=v2.0.0 and NT=vertebrates;VV=v1.1.0",
+      "source_ids": [
+        "spec-templates"
+      ],
+      "evidence": "templates.yaml: ms-proteomics latest 2.0.0, vertebrates latest 1.1.0; vertebrates is the sample template for non-human vertebrates (buffalo and cattle) and is mutually exclusive with human/invertebrates/plants.",
+      "locators": {
+        "spec-templates": "templates.yaml: ms-proteomics latest 2.0.0; vertebrates latest 1.1.0"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool], rows 1-38",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "annotation-tool"
+      ],
+      "evidence": "The file was written with the sdrf-tools builder (sdrf-tools build) of the sdrf-skills bundle; the installed package reports version 0.1.0.",
+      "locators": {
+        "annotation-tool": "/opt/sdrf-skills/sdrf_skills_tools.egg-info/PKG-INFO: Version: 0.1.0"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method], rows 1-38",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "pride",
+        "pep-xml-summary"
+      ],
+      "evidence": "The deposit records the experiment type as 'Shotgun proteomics', and every deposited .pep.xml that was read (21 files across both workflows) holds one <spectrum_query> per MS2 spectrum with the precursor m/z it was selected on - the pattern of a data-dependent method (MS2 triggered per selected precursor). The previous round additionally read the Spectrum Selector node of the deposited BM_R1.msf (MSOrderFilter 'Is#MS2', PrecursorSelectionStrategy 'UseMS1'); that .msf was not retained locally in this round.",
+      "locators": {
+        "pride": "pride.json: experimentTypes PRIDE:0000429 Shotgun proteomics",
+        "pep-xml-summary": "revised/evidence/pep-xml-search-summary.tsv: spectrum_queries column, 21 files"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument], rows 1-38",
+      "value": "NT=Orbitrap Elite;AC=MS:1001910",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "pride.json instruments: MS:1001910, whose submitter label is 'LTQ Orbitrap Elite'; MS:1001910's own OLS label is 'Orbitrap Elite' ('LTQ Orbitrap Elite' is a synonym), and parse_sdrf requires the OLS label, so the accession is unchanged and only the label follows the ontology. No other instrument is named anywhere in the deposit.",
+      "locators": {
+        "pride": "pride.json: instruments[] MS:1001910"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details], rows 1-38",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pride",
+        "pep-xml-summary"
+      ],
+      "evidence": "PRIDE data processing protocol: 'Trypsin with 0 missed cleavages was used.' Each of the 21 .pep.xml files read carries the same Mascot node: <parameter name=\"Enzyme\" value=\"Trypsin\"> and <parameter name=\"MissedCleavages\" value=\"0\">, plus <sample_enzyme name=\"Trypsin\">. (sdrf-tools reconcile reads only the sample-processing prose and reports the enzyme as unsupported; the data-processing protocol and 21 deposited search outputs name trypsin.)",
+      "locators": {
+        "pride": "pride.json: dataProcessingProtocol, sentence 'Trypsin with 0 missed cleavages was used.'",
+        "pep-xml-summary": "revised/evidence/pep-xml-search-summary.tsv columns Enzyme (Trypsin, 21/21) and MissedCleavages (0, 21/21)"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label], rows 1-38",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "pep-xml-summary"
+      ],
+      "evidence": "PRIDE projectDescription: 'label free relative quantitative liquid chromatography tandem mass spectrometry was used for comparison between the buffalo and bovine MFGM proteome'; quantificationMethods is empty. The 21 deposited search outputs that were read carry only the unlabelled modifications Carbamidomethyl (C, fixed) and Oxidation (M, variable) and no reporter-ion or isobaric modification, so each run is one label-free sample. The linked publication (PMID 25576853, an iTRAQ comparison of eight species) is not used as evidence for this value - it describes a different experiment.",
+      "locators": {
+        "pride": "pride.json: projectDescription; quantificationMethods []",
+        "pep-xml-summary": "revised/evidence/pep-xml-search-summary.tsv columns StaticMod_1 'Carbamidomethyl (C)' and DynMod_1 'Oxidation (M)', 21 files"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier], rows 1-38",
+      "value": "1",
+      "source_ids": [
+        "files",
+        "pride"
+      ],
+      "evidence": "Each source row holds exactly one run file and the deposit describes no fractionation map (no fraction, band or gel-slice map accompanies the 38 runs), so every row is written as fraction 1: one injection per source. This is a documented default assumption, not a statement that the runs of one species are separate preparations - see the limitations entry on source identity.",
+      "locators": {
+        "files": "files.json: one .raw per run, no fraction token in any run name",
+        "pride": "pride.json: sampleProcessingProtocol (SDS-PAGE and in-solution digest, no fractionation described)"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance], rows 1-38",
+      "value": "10 ppm",
+      "source_ids": [
+        "pep-xml-summary"
+      ],
+      "evidence": "All 21 deposited .pep.xml files that were read, from both workflows and both species, record the main-search precursor tolerance as <parameter name=\"PeptideTolerance\" value=\"10 ppm\">. The PRIDE data-processing protocol instead says 'a precursor mass tolerance of 20 ppm'; only one value can be written, the per-run search parameter file is the stronger source for these runs, and the disagreement is recorded under limitations.",
+      "locators": {
+        "pep-xml-summary": "revised/evidence/pep-xml-search-summary.tsv column PeptideTolerance: '10 ppm' in 21/21 files"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance], rows 1-38",
+      "value": "0.8 Da",
+      "source_ids": [
+        "pep-xml-summary",
+        "pride"
+      ],
+      "evidence": "All 21 .pep.xml files read record <parameter name=\"FragmentTolerance\" value=\"0.8 Da\">, matching the PRIDE data-processing protocol: 'fragment mass tolerance of 0.8 Da'.",
+      "locators": {
+        "pep-xml-summary": "revised/evidence/pep-xml-search-summary.tsv column FragmentTolerance: '0.8 Da' in 21/21 files",
+        "pride": "pride.json: dataProcessingProtocol 'fragment mass tolerance of 0.8 Da'"
+      }
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] (two repeated columns), rows 1-38",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed and NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "pride",
+        "pep-xml-summary"
+      ],
+      "evidence": "PRIDE data-processing protocol: 'carbamidomethyl of cysteine as fixed modification and oxidation of methionine as variable modifications'. The 21 deposited search outputs carry exactly the same two: StaticMod_1 'Carbamidomethyl (C)' and DynMod_1 'Oxidation (M)' in every file. PRIDE identifiedPTMStrings (MOD:00398, MOD:00425) are the PSI-MOD equivalents of these two; no carbamoylation is in the search.",
+      "locators": {
+        "pride": "pride.json: dataProcessingProtocol; identifiedPTMStrings",
+        "pep-xml-summary": "revised/evidence/pep-xml-search-summary.tsv columns StaticMod_1, DynMod_1"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method], rows 1-38",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": [
+        "pep-xml-summary",
+        "pep-xml-insol",
+        "pep-xml-ingel"
+      ],
+      "evidence": "Every MS2 spectrum in every deposited .pep.xml that was read carries the activation method explicitly: the <spectrum_query> element attributes activation_method=\"CID\". Counted per file, 21 of 21 files hold only 'CID' (e.g. 1546/1546 spectra in 20130328_Hanh_BM_R1.pep.pep.xml, 1264/1264 in 230408_Hanh_BM3.pep.xml), across both workflows and both species, and no file holds any other activation value. This supersedes the previous round's 'not available', which rested on the .msf integer code ScanEvents.ActivationType=1 (consistent with CID) that no retained file enumerated: the .pep.xml spells the method out. The 0.8 Da fragment tolerance of the same search is consistent with ion-trap CID. sdrf-tools verify resolves MS:1000133 to the label 'collision-induced dissociation'.",
+      "locators": {
+        "pep-xml-summary": "revised/evidence/pep-xml-search-summary.tsv column activation_method: 'CID' in 21/21 files",
+        "pep-xml-insol": "20130328_Hanh_BM_R1.pep.pep.xml: <spectrum_query ... activation_method=\"CID\"> on every one of 1546 spectrum queries",
+        "pep-xml-ingel": "230408_Hanh_BM1.pep.xml: same attribute on every spectrum query of the in-gel series"
+      }
+    },
+    {
+      "id": "factor-organism",
+      "location": "factor value[organism], rows 1-38",
+      "value": "Bubalus bubalis (rows 1-6, 13-25) vs Bos taurus (rows 7-12, 26-38)",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "The studied comparison is buffalo versus bovine MFGM: 'label free relative quantitative liquid chromatography tandem mass spectrometry was used for comparison between the buffalo and bovine MFGM proteome'. Species is therefore the varying experimental variable and mirrors characteristics[organism]. The digestion workflow (characteristics[digestion protocol]) is not a factor: the deposit presents both workflows as techniques used to increase coverage, not as a compared condition.",
+      "locators": {
+        "pride": "pride.json: projectDescription; title"
+      }
+    }
+  ],
+  "limitations": [
+    "No full text could be read: evidence/manuscript.txt is ABSTRACT ONLY for the publication PRIDE links to this dataset (PMID 25576853, DOI 10.1016/j.jprot.2014.12.017), so no Methods section was available.",
+    "The linked publication describes an iTRAQ comparison of MFGM from eight species (Holstein, Jersey, yak, buffalo, goat, camel, horse, human), whereas the deposit's project description and its deposited search outputs describe label-free buffalo-versus-bovine runs. The paper therefore supports no value in this SDRF: comment[label] rests on pride.json (empty quantificationMethods), the project description and the 21 deposited .pep.xml files that carry only Carbamidomethyl/Oxidation. A Europe PMC title search for the deposit's own title ('A proteomic characterization reveals differences in the milk fat globule membrane of buffalo and bovine milk') returned 0 hits, so no publication describing PXD005318 was found; the deposit is a PARTIAL submission.",
+    "Source identity is a documented assumption, not a verified fact: the deposit holds no sample sheet, animal map, fraction map or replicate map, the linked paper's Methods are unavailable, and no field in the deposited search outputs states whether the 13 runs of each 230408_Hanh_{BM,CM}<n> series are 13 samples or 13 gel slices of one preparation, or whether the six 20130328_Hanh_{BM,CM}_R<n> runs are replicate digests of one milk sample. The SDRF therefore keeps the one-run-per-source default (38 source names, comment[fraction identifier] = 1) and writes neither characteristics[biological replicate] nor comment[technical replicate]: writing replicate numbers would turn the assumption into an assertion. parse_sdrf reports both as missing recommended columns, and the design score is 67/100 for that reason.",
+    "No source states the donor animals' age/developmental stage, health status, sex or breed, so characteristics[developmental stage] and characteristics[disease] carry 'not available' and characteristics[sex] and characteristics[strain or breed] carry 'not available' as well (both permit it). The breed names in the linked paper (Holstein, Jersey) belong to a different experiment and were not used.",
+    "Precursor mass tolerance disagrees between sources: all 21 deposited .pep.xml files read record 10 ppm, while the PRIDE data-processing protocol states 20 ppm. The SDRF follows the per-run search parameter file (10 ppm); a reuser comparing the SDRF with the repository record should expect the disagreement.",
+    "PRIDE identifiedPTMStrings list MOD:00398 (carbamoylated residue) and MOD:00425 (monohydroxylated residue); the deposited search and the data-processing protocol name only carbamidomethyl (C) fixed and oxidation (M) variable, so no carbamoylation modification column is written.",
+    "Per-run workflow evidence is complete for 21 of the 40 deposited .pep.xml files: 11 of the 12 in-solution runs and 10 of the 26 in-gel runs were downloaded and read, and every one matched the date prefix of its run (20130328_Hanh_* -> 'CM vs BM in soln digest', 230408_Hanh_* -> 'CM and BM In gel digest'). Repeated attempts on the remaining 19 files failed because the PRIDE FTP server closed the connection, so the assignment of those runs rests on the date prefix, which held without exception in every file that could be read.",
+    "The previous round read the Spectrum Selector and Mascot nodes of the deposited 20130328_Hanh_BM_R1.msf; that file could not be re-downloaded in this round, so acquisition-method and modification claims now cite the .pep.xml files instead. sdrf-tools reconcile still reports one MINOR finding (comment[cleavage agent details] 'unsupported' by the sample-processing prose); the data-processing protocol and 21 search outputs name Trypsin, so the value stands.",
+    "convert-openms emits one warning per row because comment[technical replicate] is absent, which is intentional: the replicate structure of the deposit is unknown (see the source-identity limitation)."
+  ],
+  "uncertainties": [
+    {
+      "column": "source name / comment[fraction identifier] / characteristics[biological replicate]",
+      "reason": "Whether the 13 230408_Hanh_{BM,CM}<n> runs are 13 samples or 13 gel slices of one preparation, and whether the six *_R<n> runs are replicate digests, is stated in no available file; the SDRF keeps the one-run-per-source default as a documented assumption (see limitations). The .pep.xml content does not settle it: 230408_Hanh_BM1 and BM2 share 501 peptide sequences (Jaccard 0.41) while 20130328_Hanh_BM_R1 and 230408_Hanh_BM1 share 298 (Jaccard 0.13), consistent with both readings.",
+      "candidate_sources": "the missing Methods of PMID 25576853; a submitter sample sheet; SDS-PAGEandinsolutiondigest_CombineSearch_{Buffalo,Cow}.pep.xml"
+    },
+    {
+      "column": "characteristics[disease]",
+      "reason": "The deposit does not state that the donor animals were healthy; 'not available' is written instead of 'normal'. Not checkable from any deposited file.",
+      "candidate_sources": "evidence/pride.json; the missing Methods of the deposit's own publication"
+    }
+  ]
+}

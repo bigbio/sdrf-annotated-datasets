@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD003093.sdrf.tsv",
+  "artifact_sha256": "dd41c7376600f338f5680bd5e2016de79e129f3fbdf5d638011eb1da1cbe76bc",
+  "dataset": "PXD003093",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD003093 (local evidence/pride.json)",
+      "sha256": "6202ca95e702def5546a5486b4b65a52c231ac4f5e1ac25b87553009e775dee6"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "PRIDE file endpoint of PXD003093 (local evidence/files.json)",
+      "sha256": "c370ca7d829fe6422c5dd1db16b91c5809767a8e031d915e00307bab89ec119f"
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "location": "PMID:27225728 doi:10.1021/acs.jproteome.5b01083 (Europe PMC abstract only, local evidence/manuscript.txt)",
+      "sha256": "b5ffa6223aa1bd8f04b740fccd4bc0eaca80e925deefcf1a27c77d951869e312"
+    },
+    {
+      "id": "mq-parameters",
+      "kind": "search-output",
+      "location": "PRIDE supplementary parameters.txt (MaxQuant 1.5.3.8 parameter export, local evidence/parameters.txt)",
+      "sha256": "426436fd87617f54fb1e1a1497af309bb3a5ea8f9777577ae52ff9c946f3566f"
+    },
+    {
+      "id": "raw-headers",
+      "kind": "raw-file",
+      "location": "Thermo RAW instrument-method headers, first 96 KB of each PRIDE run file, collected in evidence/raw_headers.tsv",
+      "sha256": "b74384e890b3568ce9f80f09033cad05ac5fcae3dcd3472ae7021ed6bdbc8c88"
+    },
+    {
+      "id": "task-prefill",
+      "kind": "task-input",
+      "location": "PXD003093.prefill.json (pre-supplied facts for this annotation job)"
+    },
+    {
+      "id": "sdrf-spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/TERMS.tsv and the ms-proteomics@2.0.0 / vertebrates@1.1.0 template contracts"
+    }
+  ],
+  "analyses": [
+    {
+      "id": "stage-groups",
+      "description": "Seven study-sample groups per series (MII oocyte and 1/2/4/8/16/32-cell embryo), each with its 20 concatenated high-pH RP fractions; every run file also carries the heavy F9 SILAC spike-in as a second row."
+    }
+  ],
+  "claims": [
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-560",
+      "value": "Mus musculus",
+      "source_ids": [
+        "pride"
+      ],
+      "locators": {
+        "pride": "sampleAttributes -> organism (NEWT:10090)"
+      },
+      "evidence": "PRIDE sample attributes give organism 'Mus musculus (Mouse)' (NEWT:10090); the sample-processing protocol states that oocytes/embryos were collected from 'B6C3F1 mice aged 6-8 weeks'."
+    },
+    {
+      "id": "study-design-silac-spike",
+      "location": "characteristics[sample type], comment[label] rows 1-560",
+      "value": "study sample / SILAC light (mouse oocyte or embryo) + calibration sample / SILAC heavy (F9 spike-in), two rows per run file",
+      "source_ids": [
+        "pride",
+        "publication"
+      ],
+      "locators": {
+        "pride": "sampleProcessingProtocol sentences 3-4",
+        "publication": "abstract"
+      },
+      "evidence": "sampleProcessingProtocol: 'Our analytical strategy is based on the use of a SILAC spike in reference cell lysate (F9 teratocarcinoma cells).' and 'proteins from zona-free oocytes or embryos were mixed 1:1 (protein amount) with the heavy F9 carcinoma spike-in cell lysate (Lys8 and Arg10 labeled)'."
+    },
+    {
+      "id": "silac-labels",
+      "location": "comment[label], comment[modification parameters] rows 1-560",
+      "value": "light = unlabelled; heavy = Lys8 (UNIMOD:259) + Arg10 (UNIMOD:267), MT=Variable",
+      "source_ids": [
+        "pride"
+      ],
+      "locators": {
+        "pride": "sampleProcessingProtocol: '(Lys8 and Arg10 labeled)'"
+      },
+      "evidence": "The heavy F9 lysate is 'Lys8 and Arg10 labeled', i.e. 13C6/15N2 lysine and 13C6/15N4 arginine; the light oocyte/embryo channel is unlabelled, so the two channels are the two comment[label] values in each run."
+    },
+    {
+      "id": "spike-ratio",
+      "location": "characteristics[sample type] rows 1-560",
+      "value": "1:1 protein amount mixture of light sample and heavy F9 lysate (not a mass ratio column; no characteristics[mass] available)",
+      "source_ids": [
+        "pride"
+      ],
+      "locators": {
+        "pride": "sampleProcessingProtocol: 'mixed 1:1 (protein amount)'"
+      },
+      "evidence": "The protocol mixes oocyte/embryo protein with the heavy F9 lysate '1:1 (protein amount)'; no absolute protein amount is given for either component, so characteristics[mass] cannot be populated."
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-560",
+      "value": "oocyte (MII oocyte rows) / embryo (cleavage-stage rows) / not available (F9 spike rows)",
+      "source_ids": [
+        "pride"
+      ],
+      "locators": {
+        "pride": "sampleAttributes -> organism part (BTO:0000964 oocyte, BTO:0000379 embryo, CL:0000023 oocyte)"
+      },
+      "evidence": "PRIDE sample attributes list organism part oocyte (BTO:0000964, CL:0000023) and embryo (BTO:0000379); the protocol states 'Fertilized and unfertilized oocytes were collected ... Fertilized oocytes were recovered from oviducts and cultured in KSOM(aa) medium. Developmental stages were collected at respective time points.' No anatomical source is stated for the F9 line."
+    },
+    {
+      "id": "developmental-stage-tokens-exp0672",
+      "location": "characteristics[developmental stage], factor value[developmental stage] rows of the exp0672 runs",
+      "value": "M2 -> egg cell (metaphase-II oocyte); C1 -> fertilized egg stage (1-cell); C2/C4/C8/C16/C32 -> 2/4/8/16/32-cell embryo",
+      "source_ids": [
+        "pride-files",
+        "pride"
+      ],
+      "locators": {
+        "pride-files": "run names 2015*_exp0672_Michele_F9-Oocyten-HPLC_{M2,C1,C2,C4,C8,C16,C32}_{01..20}.raw",
+        "pride": "sampleProcessingProtocol sentence 2"
+      },
+      "evidence": "The exp0672 run names carry the tokens M2, C1, C2, C4, C8, C16, C32 and the protocol says 'Developmental stages were collected at respective time points' for 'unfertilized oocytes' (M2 = metaphase-II arrest) and fertilized embryos cultured to cleavage stages; the mapping token -> stage is the deposit's own naming, the expansion of Cn to n-cell embryo is an inference."
+    },
+    {
+      "id": "developmental-stage-tokens-exp0616",
+      "location": "characteristics[developmental stage], factor value[developmental stage] rows of the exp0616 runs",
+      "value": "0 -> egg cell (metaphase-II oocyte); 1/2/4/8/16/32 -> fertilized egg stage / 2/4/8/16/32-cell embryo",
+      "source_ids": [
+        "pride-files",
+        "pride"
+      ],
+      "locators": {
+        "pride-files": "run names 20140227_exp0616_Michele_embryo-F9_HPLC_{0,1,2,4,8,16,32}_{01..20}.raw",
+        "pride": "sampleProcessingProtocol sentence 2"
+      },
+      "evidence": "The exp0616 series uses the bare numbers 0, 1, 2, 4, 8, 16, 32 in the same position as the exp0672 tokens; the file-name segment 'embryo' and the same 20-fraction design show the same oocyte-to-cleavage-stage series. The numeric token is not explicitly defined by any source."
+    },
+    {
+      "id": "developmental-stage-ontology",
+      "location": "characteristics[developmental stage] rows 1-560",
+      "value": "egg cell (CL:0000025), fertilized egg stage (EFO:0001322), 2/4/8/16/32-cell embryo (EFO/CL-matching labels); 'not applicable' on the F9 rows",
+      "source_ids": [
+        "sdrf-spec",
+        "pride"
+      ],
+      "locators": {
+        "sdrf-spec": "TERMS.tsv: developmental stage requires EFO"
+      },
+      "evidence": "The contract requires EFO for characteristics[developmental stage]. EFO has 'fertilized egg stage' (EFO:0001322) and CL 'egg cell' (CL:0000025) but no mouse preimplantation cleavage-stage terms, so the descriptive labels '2-cell embryo' ... '32-cell embryo' are used and flagged as ontology warnings by parse_sdrf."
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-560",
+      "value": "female (oocyte/embryo rows), not available (F9 spike rows)",
+      "source_ids": [
+        "pride"
+      ],
+      "locators": {
+        "pride": "sampleProcessingProtocol sentence 1"
+      },
+      "evidence": "Oocytes and embryos were obtained 'after gonadotropin stimulation (5 IU each PMSG and hCG, injected i.p. 48 hours apart) and cervical dislocation of B6C3F1 mice aged 6-8 weeks', i.e. from female mice; the sex of the F9 cell line is not stated in the record."
+    },
+    {
+      "id": "strain",
+      "location": "characteristics[strain or breed] rows 1-560",
+      "value": "B6C3F1 (oocyte/embryo rows), not available (F9 spike rows)",
+      "source_ids": [
+        "pride"
+      ],
+      "locators": {
+        "pride": "sampleProcessingProtocol sentence 1"
+      },
+      "evidence": "'B6C3F1 mice aged 6-8 weeks' is the only strain statement in the record; the F9 line's strain is not given."
+    },
+    {
+      "id": "cell-type-and-disease-of-f9-spike",
+      "location": "characteristics[cell type], characteristics[disease], characteristics[material type] rows of the SILAC heavy (calibration sample) rows",
+      "value": "cell type not available; disease teratocarcinoma; material type cell line",
+      "source_ids": [
+        "pride"
+      ],
+      "locators": {
+        "pride": "sampleProcessingProtocol sentence 3 ('F9 teratocarcinoma cells')"
+      },
+      "evidence": "The heavy reference is 'F9 teratocarcinoma cells' / 'heavy F9 carcinoma spike-in cell lysate', so disease = teratocarcinoma and material type = cell line; no Cell Ontology or Cellosaurus entry was found for 'F9' (sdrf-tools cellline lookup F9 -> not found), hence cell type 'not available'."
+    },
+    {
+      "id": "material-type-light",
+      "location": "characteristics[material type] rows of the study-sample rows",
+      "value": "cell (oocyte rows), whole organism (embryo rows)",
+      "source_ids": [
+        "pride"
+      ],
+      "locators": {
+        "pride": "sampleProcessingProtocol sentences 1-2"
+      },
+      "evidence": "Oocytes are single cells recovered from the oviduct after hormonal stimulation; the cleavage stages are whole zona-free embryos cultured in KSOM(aa), so material type is 'cell' and 'whole organism' respectively."
+    },
+    {
+      "id": "cleavage-agents",
+      "location": "comment[cleavage agent details] (two columns) rows 1-560",
+      "value": "NT=Lys-C;AC=MS:1001309 and NT=Trypsin;AC=MS:1001251 (two columns, co-digestion)",
+      "source_ids": [
+        "pride"
+      ],
+      "locators": {
+        "pride": "sampleProcessingProtocol: 'digested with Endoproteinase Lys-C (3hr) and Trypsin (over night)'"
+      },
+      "evidence": "'acetone-precipitated, reduced and alkylated and then digested with Endoproteinase Lys-C (3hr) and Trypsin (over night)' — a two-enzyme digest, so one comment[cleavage agent details] column per enzyme."
+    },
+    {
+      "id": "reduction-and-alkylation",
+      "location": "comment[reduction reagent], comment[alkylation reagent] rows 1-560",
+      "value": "reduction reagent not available; alkylation reagent NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "pride",
+        "mq-parameters"
+      ],
+      "locators": {
+        "pride": "sampleProcessingProtocol: 'reduced and alkylated'",
+        "mq-parameters": "line 6 'Fixed modifications  Carbamidomethyl (C)'"
+      },
+      "evidence": "The protocol only says the proteins were 'reduced and alkylated' without naming the reducing agent; the alkylation is iodoacetamide because MaxQuant fixed carbamidomethyl (C) and PRIDE lists the PTM 'iodoacetamide derivatized residue' (MOD:00397)."
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] (five columns) rows 1-560",
+      "value": "Carbamidomethyl C fixed (UNIMOD:4); Oxidation M (UNIMOD:35) and Acetyl protein N-term (UNIMOD:1) variable; Label:13C(6)15N(2) K (UNIMOD:259) and Label:13C(6)15N(4) R (UNIMOD:267) variable (SILAC heavy)",
+      "source_ids": [
+        "mq-parameters",
+        "pride"
+      ],
+      "locators": {
+        "mq-parameters": "line 6 'Fixed modifications'; line 35 'Modifications included in protein quantification  Oxidation (M);Acetyl (Protein N-term)'",
+        "pride": "identifiedPTMStrings"
+      },
+      "evidence": "MaxQuant parameters give fixed Carbamidomethyl (C) and list Oxidation (M) and Acetyl (Protein N-term) as the modifications in the search/quantification; PRIDE identifiedPTMStrings independently lists monohydroxylated residue (MOD:00425), acetylated residue (MOD:00394) and iodoacetamide derivatized residue (MOD:00397); the two SILAC labels come from the protocol's 'Lys8 and Arg10 labeled'."
+    },
+    {
+      "id": "instrument-per-experiment",
+      "location": "comment[instrument] rows 1-560",
+      "value": "Q Exactive (MS:1001911) for the 2014 exp0616 series; LTQ Orbitrap Velos (MS:1001742) for the 2015 exp0672 series",
+      "source_ids": [
+        "raw-headers",
+        "pride"
+      ],
+      "locators": {
+        "raw-headers": "columns instrument/method; 275 of 280 run files probed (5 unreadable, assigned from their 2014-02-27 siblings)",
+        "pride": "instruments"
+      },
+      "evidence": "Every probed RAW header states the instrument: the 140 exp0616 files report 'Q Exactive - Orbitrap MS' with method '170min_HD_top10_fast.meth'; the 140 exp0672 files report 'LTQ Orbitrap Velos MS' with method '160min_Top15_CID_HD.meth'. PRIDE lists exactly these two instruments."
+    },
+    {
+      "id": "dissociation-method-per-experiment",
+      "location": "comment[dissociation method] rows 1-560",
+      "value": "beam-type CID/HCD (MS:1000422) for exp0616 (Q Exactive); CID (MS:1000133) for exp0672 (LTQ Orbitrap Velos)",
+      "source_ids": [
+        "raw-headers",
+        "task-prefill"
+      ],
+      "locators": {
+        "raw-headers": "exp0616: '<Fragmentation_HCD>25</Fragmentation_HCD>' and 'NCE 25.0'; exp0672: 'Activation Type: CID', 'Activation Q: 0.250', 'Normalized Coll. Energy: 35.0'"
+      },
+      "evidence": "The dissociation method was read from the RAW instrument method, not from the publication. exp0616: the Q Exactive method 170min_HD_top10_fast.meth contains no CID activation entry and sets HCD fragmentation with NCE 25.0 (beam-type CID, MS:1000422). exp0672: the Velos method 160min_Top15_CID_HD.meth states 'Activation Type: CID' with activation Q 0.250 (resonant CID, MS:1000133). This resolves the prefill's 'ambiguous' flag: the prefill reported that both probed files (one per series) showed CID and HCD strings, and that its 2014-02-27 file was a CID/acquisition; the RAW headers show the two series use different instruments and different activation types."
+    },
+    {
+      "id": "fragment-mass-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-560",
+      "value": "20 ppm for the Q Exactive (FTMS) runs, 0.5 Da for the LTQ Orbitrap Velos (ITMS) runs",
+      "source_ids": [
+        "mq-parameters"
+      ],
+      "locators": {
+        "mq-parameters": "lines 10 and 13: 'MS/MS tol. (FTMS) 20 ppm', 'MS/MS tol. (ITMS) 0.5 Da'"
+      },
+      "evidence": "The deposited MaxQuant parameter export states the MS/MS search tolerance per analyser: 20 ppm for FTMS data and 0.5 Da for ITMS data. The exp0616 runs were acquired on the Q Exactive (FTMS) and the exp0672 runs on the Velos ion trap (ITMS), so each run class gets its own value."
+    },
+    {
+      "id": "precursor-mass-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-560",
+      "value": "not available",
+      "source_ids": [
+        "mq-parameters",
+        "publication"
+      ],
+      "locators": {
+        "mq-parameters": "no precursor-tolerance row in the 61-row export",
+        "publication": "abstract only, no methods section"
+      },
+      "evidence": "No accessible source states a precursor tolerance: the deposited parameters.txt export is truncated (61 rows) and contains only MS/MS tolerances, the manuscript is available as an abstract only, and the andromeda.7z archive holding mqpar.xml could not be extracted. No value is invented and none of the MaxQuant defaults (e.g. 10 ppm / 20 ppm) is assumed."
+    },
+    {
+      "id": "fractionation",
+      "location": "comment[fractionation method], comment[fraction identifier] rows 1-560",
+      "value": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564, fraction identifier 1-20 from the run-name suffix",
+      "source_ids": [
+        "pride"
+      ],
+      "locators": {
+        "pride": "sampleProcessingProtocol: 'offline fractionated by RP-HPLC at pH 10.2 ... Twenty pools were generated from each sample by concatenated fractionation'"
+      },
+      "evidence": "High-pH (pH 10.2) reversed-phase HPLC with concatenated pooling produced 'Twenty pools ... from each sample'; every run name ends with a fraction number 01-20, used as comment[fraction identifier]."
+    },
+    {
+      "id": "data-acquisition",
+      "location": "comment[proteomics data acquisition method] rows 1-560",
+      "value": "NT=data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "raw-headers"
+      ],
+      "locators": {
+        "raw-headers": "method names 170min_HD_top10_fast.meth / 160min_Top15_CID_HD.meth"
+      },
+      "evidence": "Both acquisition methods are data-dependent top-N methods (top10 on the Q Exactive, Top15 on the Velos) with one MS1 survey scan followed by product-ion scans."
+    },
+    {
+      "id": "acquisition-date",
+      "location": "comment[acquisition date] rows 1-560",
+      "value": "2014-02-27 (exp0616); 2015-05-21, 2015-06-09, 2015-06-12, 2015-06-16, 2015-06-19 (exp0672)",
+      "source_ids": [
+        "pride-files"
+      ],
+      "locators": {
+        "pride-files": "8-digit date prefix of each run name"
+      },
+      "evidence": "Each deposited run name starts with the acquisition date (YYYYMMDD); the dates were converted to ISO 8601 and also cross-checked against the instrument-method date in the RAW header (e.g. 'date=\"2014-02-27 11:41:43Z\"')."
+    },
+    {
+      "id": "sample-preparation-batch",
+      "location": "comment[sample preparation batch] rows 1-560",
+      "value": "exp0616 (2014 series) and exp0672 (2015 series)",
+      "source_ids": [
+        "pride-files"
+      ],
+      "locators": {
+        "pride-files": "run-name segment 'exp0616' / 'exp0672'"
+      },
+      "evidence": "The run names group the files into two experiments, exp0616 (embryo-F9) and exp0672 (F9-Oocyten), which differ in instrument, activation type and acquisition period; the experiment id is recorded as the sample-preparation batch."
+    },
+    {
+      "id": "sdrf-declaration",
+      "location": "comment[sdrf version], comment[sdrf template] (two columns), comment[sdrf annotation tool] rows 1-560",
+      "value": "comment[sdrf version] v2.0.0; comment[sdrf template] NT=ms-proteomics;VV=v2.0.0 and NT=vertebrates;VV=v1.1.0; comment[sdrf annotation tool] NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "sdrf-spec"
+      ],
+      "locators": {
+        "sdrf-spec": "spec/sdrf-proteomics templates and the SDRF 2.0.0 release"
+      },
+      "evidence": "The table is written in SDRF 2.0.0; the core templates (base, sample-metadata, ms-proteomics) are declared at the 2.0.0 latest release, the domain template vertebrates keeps its released version v1.1.0, and the tool that produced the file is declared in comment[sdrf annotation tool]."
+    }
+  ],
+  "limitations": [
+    "The publication is available only as an abstract (PMID 27225728, Europe PMC has no full text), so all wet-lab and acquisition details come from the PRIDE sample-processing protocol; no independent confirmation of the stage-to-sample mapping is possible.",
+    "The deposited MaxQuant parameters.txt is a truncated export (61 rows): it has no precursor-tolerance row, no 'Variable modifications' row and no enzyme rows. Fixed Carbamidomethyl (C) and the MS/MS tolerances are read from it; Oxidation/Acetyl are supported by its 'Modifications included in protein quantification' row and by PRIDE identifiedPTMStrings, and the enzymes come from the protocol.",
+    "andromeda.7z (181 MB, would contain mqpar.xml with the full search parameters including the precursor tolerance) could not be extracted: no 7z tool, pip or py7zr is available in this environment.",
+    "quantms/OpenMS conversion (parse_sdrf convert-openms -t2) aborts with 'Cannot read precursor mass tolerance: not available'. The SDRF validates, structures and checks cleanly without inventing a tolerance; supplying one is left to whoever can read mqpar.xml or rerun the search.",
+    "EFO/CL contain no terms for mouse preimplantation cleavage stages (MmusDv/Theiler stages exist but the contract requires EFO), so characteristics[developmental stage] uses 'egg cell', 'fertilized egg stage' and descriptive 'n-cell embryo' labels; parse_sdrf reports five ontology warnings for these and for the hybrid strain name B6C3F1, which is likewise absent from NCBITaxon.",
+    "No biological or technical replicate columns are declared: the deposit does not state how many mice or embryo pools per stage were used, and the only replicate-like structure (the 2014 exp0616 and 2015 exp0672 series, which cover the same stages) is not declared as a replicate by the submitters.",
+    "characteristics[cell line] cannot be used to name F9: the cell-lines-only column rejects the reserved word 'not applicable' that the 280 non-cell-line rows would need, so the F9 identity appears only in the source names and in characteristics[disease]=teratocarcinoma.",
+    "sdrf-tools reconcile reports one MAJOR finding, organism_part_from_cultured_material (keyword 'induced pluripotent'). It is a heuristic false positive: the keyword comes from the project description, whose subject is iPSC reprogramming, whereas the annotated samples are mouse oocytes and preimplantation embryos (organism part oocyte/embryo); the F9 spike-in rows say 'not available' because the deposit names no anatomical source for the line.",
+    "MaxQuant version disagreement: the PRIDE data-processing protocol says v1.5.3.0 while parameters.txt says 1.5.3.8; neither is captured in the SDRF because the templates have no search-engine version column."
+  ],
+  "uncertainties": [
+    "Stage tokens: the protocol never defines the run-name tokens. The exp0672 tokens (M2, C1...C32) are read as metaphase-II oocyte and n-cell embryo; the exp0616 numeric tokens (0, 1, 2, 4, 8, 16, 32) are assumed to be the same series because they occupy the same name position and the series is labelled 'embryo'. If they were something else, six of the seven study-sample groups would be mislabelled.",
+    "Whether the two series (exp0616 on the Q Exactive, exp0672 on the Velos) are biological replicates of the same stages is not stated; they are kept as separate source names with comment[sample preparation batch] instead of being merged.",
+    "No biological replicate count is given for any stage, so the 20 fractions of one sample are treated as fractions of one injection series, not as replicates.",
+    "The heavy F9 spike-in is one lysate but appears as 14 rows (one per light sample) because a source name can only carry one file set; the rows are otherwise identical and named PXD003093_F9_heavy_spike_<exp>_<token>.",
+    "The reducing agent is unknown ('reduced and alkylated' without naming it), so comment[reduction reagent] is 'not available'.",
+    "The 5 run files whose RAW header could not be read (all 20140227_exp0616, HTTP fetch failures) are annotated from their 139 siblings acquired on the same day with the same method; the other 275 files were each confirmed individually.",
+    "Prefill disagreement: the prefill stated that the dissociation methods in the probed RAW files were ambiguous, reporting CID and HCD together and naming a 2014-02-27 file as CID. The headers show that 2014-02-27 files are Q Exactive HCD acquisitions and the CID method belongs to the 2015 exp0672 Velos files, so comment[dissociation method] is per-experiment, not per-file mixed.",
+    "comment[collision energy] is taken from the instrument methods (Q Exactive NCE 25.0; Velos normalized collision energy 35.0); the deposited search parameters do not state a collision energy, and stepped NCE is disabled ('Stepped NCE' empty, 'Stepped collision energy not enabled')."
+  ]
+}

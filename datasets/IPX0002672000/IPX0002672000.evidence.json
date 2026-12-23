@@ -156,7 +156,34 @@
         "iprox_subproject_json",
         "paper_fulltext"
       ],
-      "evidence": "PX XML SpeciesList 'Yersinia pestis CO92' / NCBITaxon 214092; subProjectDetailInfo objectType 1 = 'Yersinia pestis CO92' (NCBITaxon:214092); the paper and both deposit protocols say 'Y. pestis strain 201'; the search database is Y. pestis 91001 (GCA_000007885.1). Three different strain-level identities (CO92 dropdown vs 201 prose vs 91001 search DB), so the organism is written at species level, which every source supports. The conflict is recorded in limitations."
+      "evidence": "PX XML SpeciesList 'Yersinia pestis CO92' / NCBITaxon 214092; subProjectDetailInfo objectType 1 = 'Yersinia pestis CO92' (NCBITaxon:214092); the paper and both deposit protocols say 'Y. pestis strain 201'; the search database is Y. pestis 91001 (GCA_000007885.1). Three different strain-level identities (CO92 dropdown vs 201 prose vs 91001 search DB), so the organism is written at species level, which every source supports. The conflict is recorded in limitations.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "px_xml",
+            "value": "Yersinia pestis CO92",
+            "locator": "SpeciesList"
+          },
+          {
+            "source_id": "paper_fulltext",
+            "value": "Y. pestis strain 201"
+          }
+        ],
+        "chosen": "Yersinia pestis",
+        "rejected": [
+          {
+            "source_id": "px_xml",
+            "value": "Yersinia pestis CO92"
+          },
+          {
+            "source_id": "paper_fulltext",
+            "value": "Y. pestis strain 201"
+          }
+        ],
+        "rule": "sample",
+        "status": "unresolved",
+        "note": "The PX XML says strain CO92 and the paper strain 201, so the organism was written at species level, which no rule order settles."
+      }
     },
     {
       "location": "characteristics[organism part] + factor value[organism part] (all rows)",
@@ -198,7 +225,39 @@
         "iprox_subproject_json",
         "paper_fulltext"
       ],
-      "evidence": "RAW header device string 'Q Exactive HF-X - Orbitrap MS' (offset ~2743 in the UTF-16LE decode) and the method summary title 'Method of Q Exactive HF-X'; identical in runs 1 and 6. Deposit dropdown msDetail/InstrumentList and the paper both say only 'Q Exactive' (MS:1001911). Evidence precedence in this campaign is RAW header > paper > submitter dropdown, so the HF-X term is written and the conflict is recorded in limitations; tools reconcile nevertheless reports that every annotated value agrees with the deposit record."
+      "evidence": "RAW header device string 'Q Exactive HF-X - Orbitrap MS' (offset ~2743 in the UTF-16LE decode) and the method summary title 'Method of Q Exactive HF-X'; identical in runs 1 and 6. Deposit dropdown msDetail/InstrumentList and the paper both say only 'Q Exactive' (MS:1001911). Evidence precedence in this campaign is RAW header > paper > submitter dropdown, so the HF-X term is written and the conflict is recorded in limitations; tools reconcile nevertheless reports that every annotated value agrees with the deposit record.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw_header_run1",
+            "locator": "RAW header device string",
+            "value": "Q Exactive HF-X"
+          },
+          {
+            "source_id": "iprox_subproject_json",
+            "locator": "msDetail/InstrumentList",
+            "value": "Q Exactive"
+          },
+          {
+            "source_id": "paper_fulltext",
+            "value": "Q Exactive"
+          }
+        ],
+        "chosen": "NT=Q Exactive HF-X;AC=MS:1002877",
+        "rejected": [
+          {
+            "source_id": "iprox_subproject_json",
+            "value": "Q Exactive"
+          },
+          {
+            "source_id": "paper_fulltext",
+            "value": "Q Exactive"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "RAW header names Q Exactive HF-X while the deposit dropdown and the paper say only Q Exactive; RAW header > paper > submitter dropdown, so HF-X is written."
+      }
     },
     {
       "location": "comment[dissociation method] / comment[collision energy] (all rows)",
@@ -207,7 +266,30 @@
         "raw_header_run1",
         "paper_fulltext"
       ],
-      "evidence": "RAW header ScanEvent id=2: <Fragmentation_HCD EnergyType='normalized'>32</Fragmentation_HCD>; method summary '(N)CE / stepped (N)CE  nce: 32'; scan event parent has Fragmentation_HCD 0 (full scan). HCD on a Q Exactive is beam-type CID. The paper states 'normalized collisional energy (NCE) was set at 30' -- a paper/header conflict recorded in limitations; the header value is written because it is the run that produced the spectra."
+      "evidence": "RAW header ScanEvent id=2: <Fragmentation_HCD EnergyType='normalized'>32</Fragmentation_HCD>; method summary '(N)CE / stepped (N)CE  nce: 32'; scan event parent has Fragmentation_HCD 0 (full scan). HCD on a Q Exactive is beam-type CID. The paper states 'normalized collisional energy (NCE) was set at 30' -- a paper/header conflict recorded in limitations; the header value is written because it is the run that produced the spectra.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw_header_run1",
+            "locator": "ScanEvent id=2 Fragmentation_HCD",
+            "value": "32"
+          },
+          {
+            "source_id": "paper_fulltext",
+            "value": "30"
+          }
+        ],
+        "chosen": "NT=beam-type collision-induced dissociation;AC=MS:1000422 / 32 NCE",
+        "rejected": [
+          {
+            "source_id": "paper_fulltext",
+            "value": "30"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The raw header gives NCE 32 and the paper NCE 30; the header value is written because it is the run that produced the spectra (only the collision energy part of this combined claim is disputed)."
+      }
     },
     {
       "location": "comment[cleavage agent details] (all rows)",
@@ -236,7 +318,31 @@
         "pd_study",
         "iprox_subproject_json"
       ],
-      "evidence": "Search configuration (T2): the SEQUEST node's '2. Tolerances' group sets PeptideTolerance '20 ppm' and FragmentTolerance '0.02 Da' -- the group that belongs to the search node, not a spectrum-file recalibration window. The deposit's informaticsprotocol and the paper's Methods instead say 'precursor ion mass tolerances were set at 10 ppm ... fragment ion mass tolerance 20 mmu'. The 20 mmu = 0.02 Da fragment value agrees; only the precursor tolerance disagrees. The search configuration wins because the same prose paragraph also disagrees with the deposited RAW on instrument and scan parameters (see limitations), i.e. it is stale text. The conflict is disclosed."
+      "evidence": "Search configuration (T2): the SEQUEST node's '2. Tolerances' group sets PeptideTolerance '20 ppm' and FragmentTolerance '0.02 Da' -- the group that belongs to the search node, not a spectrum-file recalibration window. The deposit's informaticsprotocol and the paper's Methods instead say 'precursor ion mass tolerances were set at 10 ppm ... fragment ion mass tolerance 20 mmu'. The 20 mmu = 0.02 Da fragment value agrees; only the precursor tolerance disagrees. The search configuration wins because the same prose paragraph also disagrees with the deposited RAW on instrument and scan parameters (see limitations), i.e. it is stale text. The conflict is disclosed.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pd_study",
+            "locator": "SEQUEST node '2. Tolerances' PeptideTolerance",
+            "value": "20 ppm"
+          },
+          {
+            "source_id": "iprox_subproject_json",
+            "locator": "informaticsprotocol",
+            "value": "10 ppm"
+          }
+        ],
+        "chosen": "20 ppm / 0.02 Da",
+        "rejected": [
+          {
+            "source_id": "iprox_subproject_json",
+            "value": "10 ppm"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "The PD study search configuration sets PeptideTolerance 20 ppm while the deposit's informaticsprotocol says 10 ppm; the search configuration wins and only the precursor tolerance of this combined claim disagrees."
+      }
     },
     {
       "location": "comment[modification parameters] (5 repeated columns, all rows)",

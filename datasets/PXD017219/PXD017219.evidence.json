@@ -1,0 +1,535 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD017219.sdrf.tsv",
+  "dataset": "PXD017219",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD017219 (copy: evidence/pride.json)"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "10.1007/s10911-022-09521-x (PMID 35739379); extracted text: evidence/manuscript.txt"
+    },
+    {
+      "id": "manuscript-xml",
+      "kind": "publication",
+      "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:35739379&resultType=core (Methods text quoted in evidence/manuscript.txt)"
+    },
+    {
+      "id": "filelist",
+      "kind": "repository",
+      "location": "PRIDE run list of PXD017219 (copy: evidence/files.json)"
+    },
+    {
+      "id": "pd-search",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/06/PXD017219/20180309search.zip (local copy: scratch/20180309search.zip)",
+      "sha256": "039e6192f838f748c6c2c7704fe3171b73187984e9c3d70f5f87a4aa2d79a650"
+    },
+    {
+      "id": "prefill",
+      "kind": "task-input",
+      "location": "PXD017219.prefill.json"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "database",
+      "location": "https://www.cellosaurus.org/CVCL_5423 (read with `sdrf-tools cellline lookup SUM159`)"
+    },
+    {
+      "id": "ols",
+      "kind": "database",
+      "location": "https://www.ebi.ac.uk/ols4 (every accession in this manifest verified with `sdrf-tools verify`)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc (SDRF-Proteomics v2.0.0) and its templates base/sample-metadata/ms-proteomics v2.0.0, human/cell-lines v1.1.0"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-name",
+      "location": "source name rows 1-774",
+      "value": "SUM159_<condition>_<preparation> for rows 1-725 (e.g. SUM159_SHP099_5min_pTyr, SUM159_DMSO_proteome); SUM159_pTyr_TMT126_unassigned for rows 726-773 and SUM159_pTyr_unfractionated_TMT126_unassigned for row 774",
+      "source_ids": [
+        "pd-search",
+        "manuscript"
+      ],
+      "evidence": "The three deposited Proteome Discoverer exports (proteome, pTyr_ptmRS, TiO2_ptmRS) each carry one sample per TMT channel; the five sample names in the study design are 'DMSO', '1min', '5min', '15min', '30min' and are identical in every file. Because the same condition exists in three separate preparations (global proteome, TiO2 S/T phospho, pTyr immunoprecipitation plus its unfractionated run) and their fraction identifiers collide, one source name per (condition x preparation) is used. Rows 726-774 carry the pTyr channel 126, whose sample identity is not recoverable from the deposit (the study design calls the channel \"Empty\" in all three searches even though it quantifies peptide-correlated signal in the pTyr runs), so it gets its own source names instead of being merged into one of the five condition sources; it stays split into the fractionated and the unfractionated pTyr eluate for the same reason as the other preparations (fraction identifiers collide).",
+      "locators": {
+        "pd-search": "column headers 'Found in Sample Group <name>' and 'Found in Sample in S<n> F<id> 12x Sample <name>' of the three *_PeptideGroups.txt files",
+        "manuscript": "Methods: 'For phosphotyrosine enrichment ...', 'For the global proteome and the phosphoserine/threonine enrichment ...'"
+      }
+    },
+    {
+      "location": "characteristics[sample type] rows 1-774",
+      "value": "control sample (DMSO rows) / study sample (SHP099 rows and rows 726-774, the unassigned pTyr channel 126)",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "The paper names the vehicle arm the control sample: 'For each sample, three plates have been treated with DMSO for the control sample and with 10 uM of SHP099 at 1 min, 5 min, 15 min and 30 min time points.' Every SHP099 time point is a treated study sample. Channel 126 (rows 726-774) is annotated study sample because the column does not accept a reserved word (parse_sdrf: \"contains 'not available' values but requires actual values\") and the channel is material of this study; which of the five conditions it came from is recorded as a limitation.",
+      "locators": {
+        "manuscript": "Methods, cell culture / sample preparation paragraph",
+        "pride": "sampleProcessingProtocol"
+      }
+    },
+    {
+      "location": "characteristics[organism] rows 1-774",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "organsisms[0] = NEWT:9606 'Homo sapiens (human)'; the OLS label of NCBITaxon:9606 is 'Homo sapiens'. Cells are the human SUM159 line.",
+      "locators": {
+        "pride": "organisms",
+        "ols": "NCBITaxon:9606"
+      }
+    },
+    {
+      "location": "characteristics[organism part] rows 1-774",
+      "value": "breast",
+      "source_ids": [
+        "cellosaurus",
+        "ols"
+      ],
+      "evidence": "Cellosaurus CVCL_5423 (SUM159PT) gives Tissue: Breast; OLS label of UBERON:0000310 is 'breast'. The paper describes SUM159 as a triple-negative breast cancer cell line.",
+      "locators": {
+        "cellosaurus": "CVCL_5423, 'Tissue' field",
+        "ols": "UBERON:0000310"
+      }
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-774",
+      "value": "1",
+      "source_ids": [
+        "manuscript",
+        "pd-search"
+      ],
+      "evidence": "One TMT channel per condition, so each condition is a single biological sample (1). The paper's 'three plates ... treated with DMSO for the control sample and with 10 uM of SHP099' describes the culture plates pooled into that one sample per condition, not separately labelled replicates; the deposited study design confirms one channel per condition.",
+      "locators": {
+        "manuscript": "Methods, sample preparation",
+        "pd-search": "study-design sample names DMSO/1min/5min/15min/30min, one per channel"
+      }
+    },
+    {
+      "location": "characteristics[disease] rows 1-774",
+      "value": "breast cancer",
+      "source_ids": [
+        "manuscript",
+        "ols",
+        "cellosaurus"
+      ],
+      "evidence": "Title: 'Protein Tyrosine Phosphatase SHP2 Controls Interleukin-8 Expression in Breast Cancer Cells'; OLS label of MONDO:0007254 is 'breast cancer'. Cellosaurus records the more specific 'Pleomorphic breast carcinoma' for CVCL_5423; the broader MONDO term of the publication is used.",
+      "locators": {
+        "manuscript": "title",
+        "ols": "MONDO:0007254",
+        "cellosaurus": "CVCL_5423, 'Disease' field"
+      }
+    },
+    {
+      "location": "characteristics[material type] rows 1-774",
+      "value": "cell line",
+      "source_ids": [
+        "cellosaurus",
+        "manuscript"
+      ],
+      "evidence": "The samples are SUM159 cells grown in culture dishes, not tissue; Cellosaurus classifies CVCL_5423 as a cell line.",
+      "locators": {
+        "cellosaurus": "CVCL_5423, category",
+        "manuscript": "Methods: 'SUM159 cells were cultured in 500-cm2 Square TC-treated Culture Dishes'"
+      }
+    },
+    {
+      "location": "characteristics[sampling time] rows 1-774",
+      "value": "1 minute / 5 minute / 15 minute / 30 minute (SHP099 rows), not available (DMSO rows and rows 726-774)",
+      "source_ids": [
+        "manuscript",
+        "pd-search"
+      ],
+      "evidence": "'... with 10 uM of SHP099 at 1 min, 5 min, 15 min and 30 min time points'; the deposited study design names the channels 1min/5min/15min/30min. The DMSO control has no defined exposure time in either source, hence 'not available'. Rows 726-774 are the unassigned channel 126, for which no exposure time is recoverable.",
+      "locators": {
+        "manuscript": "Methods, sample preparation",
+        "pd-search": "study-design sample names"
+      }
+    },
+    {
+      "location": "characteristics[treatment] rows 1-774",
+      "value": "SHP099 (SHP2 inhibitor, 10 uM) / Dimethyl Sulfoxide (vehicle) / not available (rows 726-774)",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "'10 uM of SHP099' versus 'DMSO for the control sample'; OLS label of NCIT:C437 is 'Dimethyl Sulfoxide'. SHP099 has no NCIT/EFO term (it resolves in ChEBI as CHEBI:234265), so the compound name is written as free text; the validator warns about that one value. Rows 726-774 are the unassigned channel 126, for which the treatment arm is not recoverable; the free-text SHP099 value is an explicit exception recorded under limitations because no NCIT/EFO class names the compound.",
+      "locators": {
+        "manuscript": "Methods, sample preparation",
+        "ols": "NCIT:C437; CHEBI:234265"
+      }
+    },
+    {
+      "location": "characteristics[enrichment process] rows 1-774",
+      "value": "metal oxide affinity chromatography (TiO2 rows) / immunoprecipitation (pTyr rows, including rows 726-774) / not applicable (proteome rows)",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "The paper separates two enrichment chemistries: 'the rest was used for TiO2-based phosphorylated peptide enrichment' and, for pTyr, 'the phosphorylated peptides were enriched and eluted' with the PTMScan Phospho-Tyrosine Motif Kit (P-Tyr-1000) immunoprecipitation. OLS labels (checked with `sdrf-tools verify`): CHMO:0002256 'metal oxide affinity chromatography' and CHMO:0001691 'immunoprecipitation'; both resolve in the 'pride' ontology list parse_sdrf applies to this column (validate-sdrf raises no ontology error or warning). The only EFO child of EFO:0009090 that names phospho enrichment at all is EFO:0010806 'enrichment of phosphorylated protein', which is true of both preparations and therefore cannot separate them, so the method-specific terms are used instead.",
+      "locators": {
+        "manuscript": "Methods, TiO2 enrichment paragraph and pTyr PTMScan paragraph",
+        "ols": "CHMO:0002256; CHMO:0001691 (EFO:0010806 kept in mind but not used)"
+      }
+    },
+    {
+      "location": "characteristics[age] rows 1-774",
+      "value": "71Y",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus CVCL_5423 donor age: 71Y (donor age class Adult). Written in the SDRF number+unit form.",
+      "locators": {
+        "cellosaurus": "CVCL_5423, 'Age' field"
+      }
+    },
+    {
+      "location": "characteristics[cell line] rows 1-774",
+      "value": "SUM159PT",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus reads the paper's 'SUM159' as the exact recommended-name match SUM159PT (CVCL_5423, confidence 1.00, synonyms include SUM 159, SUM-159, SUM-159PT).",
+      "locators": {
+        "cellosaurus": "CVCL_5423, 'ID' field"
+      }
+    },
+    {
+      "location": "characteristics[cellosaurus accession] rows 1-774",
+      "value": "CVCL_5423",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Primary accession of SUM159PT in Cellosaurus.",
+      "locators": {
+        "cellosaurus": "CVCL_5423, 'AC' field"
+      }
+    },
+    {
+      "location": "characteristics[cellosaurus name] rows 1-774",
+      "value": "SUM159PT",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Recommended name of CVCL_5423, preserved as Cellosaurus returns it.",
+      "locators": {
+        "cellosaurus": "CVCL_5423, 'ID' field"
+      }
+    },
+    {
+      "location": "characteristics[culture medium] rows 1-774",
+      "value": "Ham's F-12 Nutrient Mixture supplemented with 5% fetal calf serum, 0.5 ug/ml hydrocortisone, 10 ug/ml insulin, 100 IU/ml penicillin, 100 ug/ml streptomycin and 100 ug/ml Normocin",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "'SUM159 cells were propagated in Nutrient Mixture F-12 supplemented with 5% fetal calf serum, 0.5 ug/ml hydrocortisone, and 10 ug/ml insulin (all from Sigma), 100 IU/ml penicillin, 100 ug/ml streptomycin, and 100 ug/ml Normocin (InvivoGen).' No NCIT class describes this supplemented medium, so the recipe is written as free text; the validator warns about that value.",
+      "locators": {
+        "manuscript": "Methods, cell culture"
+      }
+    },
+    {
+      "location": "characteristics[cell line authentication] rows 1-774",
+      "value": "STR profiling",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "'These cells were profiled for cell line-specific highly-polymorphic short tandem repeat loci (STRs) (Microsynth).'",
+      "locators": {
+        "manuscript": "Methods, cell culture"
+      }
+    },
+    {
+      "location": "assay name rows 1-774",
+      "value": "file stem of the run (e.g. L2_170913_vyt_1329_TMT_proteome_fr_1), shared by the five channels of that run",
+      "source_ids": [
+        "filelist",
+        "spec"
+      ],
+      "evidence": "`sdrf-tools build` derives assay name from the file stem; the five channel rows of one LC-MS run share it, which keeps (source name, assay name, comment[label]) unique.",
+      "locators": {
+        "filelist": "files[] run names",
+        "spec": "SDRF-Proteomics v2.0.0, assay name rule"
+      }
+    },
+    {
+      "location": "technology type rows 1-774",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Value written by `sdrf-tools build` from the ms-proteomics v2.0.0 template; the experiment is LC-MS/MS shotgun proteomics.",
+      "locators": {
+        "spec": "sdrf-templates/ms-proteomics/2.0.0/ms-proteomics.yaml"
+      }
+    },
+    {
+      "location": "comment[data file] rows 1-774",
+      "value": "the 145 deposited .raw run names, e.g. L2_170901_vyt_1329_TMT_TiO2_fr_1.raw; L2_170915_vyt_1329_TMT_pTyr_unfr.raw",
+      "source_ids": [
+        "filelist"
+      ],
+      "evidence": "All 145 raw files of the deposit: 48 TiO2 fractions (170901), 48 proteome fractions (170913), 1 unfractionated pTyr run (170915), 48 pTyr fractions (170918). No file is claimed twice and none is missing.",
+      "locators": {
+        "filelist": "files[]"
+      }
+    },
+    {
+      "location": "comment[sdrf version] rows 1-774",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The specification version of /opt/sdrf-skills/spec/sdrf-proteomics/README.adoc is 2.0.0; new SDRFs declare v2.0.0.",
+      "locators": {
+        "spec": "README.adoc :spec-version: 2.0.0"
+      }
+    },
+    {
+      "location": "comment[sdrf template] rows 1-774",
+      "value": "NT=base;VV=v2.0.0, NT=sample-metadata;VV=v2.0.0, NT=ms-proteomics;VV=v2.0.0, NT=human;VV=v1.1.0, NT=cell-lines;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Filled by `sdrf-tools build` from the five templates passed with -t; base, sample-metadata and ms-proteomics are the core templates at 2.0.0, human and cell-lines at their released 1.1.0.",
+      "locators": {
+        "spec": "sdrf-templates/templates.yaml"
+      }
+    },
+    {
+      "location": "comment[sdrf annotation tool] rows 1-774",
+      "value": "sdrf-tools v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The SDRF was produced with `sdrf-tools build` (sdrf-skills-tools 0.1.0) from samples.tsv, technical.tsv and runs.tsv; validation with parse_sdrf (sdrf-pipelines 2.0.0).",
+      "locators": {
+        "spec": "comment[sdrf annotation tool] pattern"
+      }
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-774",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "'Orbitrap Fusion Lumos Tribrid (Thermo Fisher) mass spectrometer was operated in the data-dependent mode'; top 10 precursors were fragmented. OLS label of PRIDE:0000627 is 'Data-dependent acquisition'.",
+      "locators": {
+        "manuscript": "Methods, LC-MS/MS",
+        "ols": "PRIDE:0000627"
+      }
+    },
+    {
+      "location": "comment[instrument] rows 1-774",
+      "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "PRIDE instruments[0] = MS:1002732 'Orbitrap Fusion Lumos' (prefill basis record); the paper states 'Orbitrap Fusion Lumos Tribrid (Thermo Fisher)'. No conflict between record, paper and the run names.",
+      "locators": {
+        "pride": "instruments",
+        "manuscript": "Methods, LC-MS/MS",
+        "ols": "MS:1002732"
+      }
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-774 (two columns: Trypsin, Lys-C)",
+      "value": "NT=Trypsin;AC=MS:1001251 and NT=Lys-C;AC=MS:1001309",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "'digested overnight with LysC (Wako Chemicals) at 1:100 ratio ... supplemented with trypsin (ThermoFisher) at a 1:100 ratio and incubated for 24 h at 37 C' - a sequential co-digestion, so each enzyme gets its own column. OLS labels: MS:1001251 'Trypsin', MS:1001309 'Lys-C'.",
+      "locators": {
+        "pride": "sampleProcessingProtocol",
+        "manuscript": "Methods, digestion",
+        "ols": "MS:1001251; MS:1001309"
+      }
+    },
+    {
+      "location": "comment[label] rows 1-774",
+      "value": "TMT126 (rows 726-774, PRIDE:0000516) / TMT127 / TMT128 / TMT129 / TMT130 / TMT131 (PRIDE:0000517, PRIDE:0000520, PRIDE:0000523, PRIDE:0000526, PRIDE:0000529)",
+      "source_ids": [
+        "pd-search",
+        "ols"
+      ],
+      "evidence": "The deposited study design of all three PeptideGroups exports maps channel 127 to 'DMSO', 128 to '1min', 129 to '5min', 130 to '15min', 131 to '30min' in every file. Channel 126 is labelled 'Empty' there, but in the pTyr export it carries real material: over peptide groups quantified in both channels, log-abundance of 126 correlates with 127 at r=0.96 with a median 126/127 ratio of 0.75 in F4 (n=744), F30 (n=1644) and F49 (n=1262, the unfractionated run), whereas the same comparison in the proteome (F53, n=1615, r=-0.12, ratio 0.08) and TiO2 (F101, n=1285, r=-0.03, ratio 0.08) exports is noise. The 49 pTyr runs are therefore annotated with six channels (rows 726-774) and the 96 proteome/TiO2 runs with five. Channel names are the TMT6plex nominal channels the search quantified (UNIMOD:737); OLS labels of the PRIDE accessions are TMT126 ... TMT131.",
+      "locators": {
+        "pd-search": "'Found in Sample in S<n> F<id> 126 Sample Empty' ... '131 Sample 30min' headers of the three *_PeptideGroups.txt files; medians/ratios computed with scratchpad/PXD017219/chan126.py",
+        "ols": "PRIDE:0000516; PRIDE:0000517; PRIDE:0000520; PRIDE:0000523; PRIDE:0000526; PRIDE:0000529"
+      }
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-774",
+      "value": "1-48, the fraction number in the run name (1 for the unfractionated run)",
+      "source_ids": [
+        "manuscript",
+        "filelist"
+      ],
+      "evidence": "'A total of 96 fractions was collected for each experiment and concatenated into 48 fractions'; the run names carry fr_1..fr_48, and the pTyr run L2_170915_vyt_1329_TMT_pTyr_unfr.raw is a single unfractionated injection.",
+      "locators": {
+        "manuscript": "Methods, high-pH fractionation",
+        "filelist": "files[]"
+      }
+    },
+    {
+      "location": "comment[dissociation method] rows 1-774",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422 (HCD)",
+      "source_ids": [
+        "prefill",
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "The prefill read the instrument method embedded in L2_170918_vyt_1329_TMT_TyrP_fr_9.raw and L2_170901_vyt_1329_TMT_TiO2_fr_41.raw and found both 'ActivationType = HCD' and 'ActivationType = CID', i.e. basis raw but ambiguous. The publication states which activation the study used for MS2: 'The top 10 most intense precursor ions from the Orbitrap survey scan were selected for higher-energy C-trap dissociation (HCD) at 38% normalized collision energy scan.' HCD is beam-type CID, MS:1000422 (OLS label 'beam-type collision-induced dissociation'); MS:1000133 (CID) is the ion-trap resonance activation that the method did not use for these MS2 scans.",
+      "locators": {
+        "prefill": "dissociation_method[0..1], basis 'raw', ambiguous true",
+        "manuscript": "Methods, LC-MS/MS",
+        "ols": "MS:1000422"
+      }
+    },
+    {
+      "location": "comment[fractionation method] rows 1-774",
+      "value": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564 (all fractionated runs); not applicable for L2_170915_vyt_1329_TMT_pTyr_unfr.raw",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "'followed by off-line high pH fractionation' for the pTyr pool, 'A 100 ug aliquot ... was subjected to off-line high pH fractionation for global proteome measurements ... followed by off-line high pH fractionation of phosphorylated peptides' for the proteome and TiO2 pools, on a YMC Triart C18 column with 96 fractions concatenated to 48. The single unfractionated pTyr run was not high-pH fractionated. OLS label of PRIDE:0000564 is 'High-pH reversed-phase chromatography (hpHRP)'.",
+      "locators": {
+        "manuscript": "Methods, fractionation",
+        "ols": "PRIDE:0000564"
+      }
+    },
+    {
+      "location": "comment[collision energy] rows 1-774",
+      "value": "38 NCE",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "'... selected for higher-energy C-trap dissociation (HCD) at 38% normalized collision energy scan'. One value for every run; no per-run override is documented.",
+      "locators": {
+        "manuscript": "Methods, LC-MS/MS"
+      }
+    },
+    {
+      "location": "comment[reduction reagent] rows 1-774",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "'Proteins were reduced and alkylated for 30min in a dark using 5mM TCEP and 5mM chloroacetamide'; OLS label of PRIDE:0000609 is 'Tris(2-carboxyethyl)phosphine (TCEP)'.",
+      "locators": {
+        "pride": "sampleProcessingProtocol",
+        "ols": "PRIDE:0000609"
+      }
+    },
+    {
+      "location": "comment[alkylation reagent] rows 1-774",
+      "value": "NT=Chloroacetamide (ClAA);AC=PRIDE:0000600",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "'alkylated ... using ... 5mM chloroacetamide'; OLS label of PRIDE:0000600 is 'Chloroacetamide (ClAA)'. PRIDE's identifiedPTMStrings instead say 'iodoacetamide derivatized residue' (MOD:00397); chloroacetamide and iodoacetamide give the same carbamidomethyl product searched here (UNIMOD:4), and the protocol sentence is the primary statement of the reagent.",
+      "locators": {
+        "pride": "sampleProcessingProtocol; identifiedPTMStrings",
+        "ols": "PRIDE:0000600"
+      }
+    },
+    {
+      "location": "comment[modification parameters] rows 1-774 (six columns)",
+      "value": "Carbamidomethyl C fixed (UNIMOD:4); TMT6plex K fixed (UNIMOD:737); TMT6plex any N-term fixed (UNIMOD:737); Oxidation M variable (UNIMOD:35); Acetyl protein N-term variable (UNIMOD:1); Phospho S,T,Y variable (UNIMOD:21) on the 97 phospho-enriched runs, 'not applicable' on the 48 proteome runs",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "pd-search"
+      ],
+      "evidence": "Paper: 'cysteine carbamidomethylation and TMT tags on lysine and peptide N-termini were set as static modifications, whereas oxidation of methionine residues and acetylation protein N-termini were set as variable modifications. For phosphorylated peptide-enriched sample analysis, serine, threonine, and tyrosine phosphorylation were set as variable modifications while other modifications were set as for the proteome analysis.' The deposited exports show the same products: TMT6plex on K and N-term, Carbamidomethyl on C, Oxidation on M in all three searches, Acetyl [N-Term] in the TiO2 export, and Phospho only in the two ptmRS phospho searches. The reagent labels both every lysine and every peptide N-terminus, so it takes two columns (TA=K and PP=Any N-term).",
+      "locators": {
+        "manuscript": "Methods, database search",
+        "pride": "dataProcessingProtocol",
+        "pd-search": "'Modifications' column of the three *_PeptideGroups.txt exports"
+      }
+    },
+    {
+      "location": "factor value[treatment] rows 1-774",
+      "value": "SHP099 / Dimethyl Sulfoxide / not available (rows 726-774)",
+      "source_ids": [
+        "manuscript",
+        "pd-search"
+      ],
+      "evidence": "Mirrors characteristics[treatment] on every row, so the comparison the study is built on is a factor value rather than a free-text characteristic. Values come from the paper's treatment sentence ('10 uM of SHP099' versus 'DMSO for the control sample') and the deposited study-design names.",
+      "locators": {
+        "manuscript": "Methods, sample preparation",
+        "pd-search": "study-design sample names"
+      }
+    },
+    {
+      "location": "factor value[sampling time] rows 1-774",
+      "value": "1 minute / 5 minute / 15 minute / 30 minute / not available (DMSO rows and rows 726-774)",
+      "source_ids": [
+        "manuscript",
+        "pd-search"
+      ],
+      "evidence": "Mirrors characteristics[sampling time]; the five time points of the SHP099 time course are the second comparison of the study. The DMSO control has no defined exposure time in the deposit or the paper, hence the reserved word, and the unassigned channel 126 has no recoverable time point.",
+      "locators": {
+        "manuscript": "Methods, sample preparation",
+        "pd-search": "study-design sample names"
+      }
+    },
+    {
+      "location": "factor value[enrichment process] rows 1-774",
+      "value": "metal oxide affinity chromatography (TiO2 rows) / immunoprecipitation (pTyr rows) / not applicable (proteome rows)",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "Mirrors characteristics[enrichment process] on every row, so a consumer grouping by factor keeps the TiO2 and the pTyr result sets apart instead of merging them (they share the sample identities SUM159_<condition>_TiO2 and SUM159_<condition>_pTyr and differ only in that characteristic). The proteome runs had no enrichment step, hence 'not applicable'.",
+      "locators": {
+        "manuscript": "Methods, TiO2 enrichment and pTyr PTMScan paragraphs",
+        "ols": "CHMO:0002256; CHMO:0001691"
+      }
+    }
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[sample type]",
+      "reason": "Only the DMSO arm is called a 'control sample' in the paper; if the 1 min time point is also considered a baseline control, its sample type would change to control sample. For rows 726-774 (channel 126) the study-member question is wider: the channel belongs to one of the five conditions, which is not recoverable, and the column accepts no reserved word, so 'study sample' is the value that asserts the least.",
+      "candidate_sources": [
+        "manuscript (Methods, sample preparation)",
+        "pd-search (study design)"
+      ]
+    }
+  ],
+  "limitations": [
+    "Channel 126 is labelled 'Empty' in the Proteome Discoverer study design of all three searches and the depositor states no sample for it, but the pTyr export quantifies it as real material: log-abundances of 126 and 127 correlate at r=0.96 with a median 126/127 ratio of 0.75 in the pTyr fractions F4, F30 and F49, against r=-0.12 and r=-0.03 (ratio 0.08) in the proteome and TiO2 exports. The 49 pTyr runs therefore carry a TMT126 row under the source names SUM159_pTyr_TMT126_unassigned and SUM159_pTyr_unfractionated_TMT126_unassigned. Which of the five conditions that channel came from is not recoverable from any deposited file, so its treatment, sampling time and cell type are 'not available' and characteristics[sample type] has to be 'study sample' (the column rejects a reserved word). The 96 proteome/TiO2 runs keep five annotated channels.",
+    "No mass tolerance is stated for either search: PRIDE, the manuscript and the paper's data-processing text state none, and the deposited PeptideGroups exports carry no search-parameter block. comment[precursor mass tolerance] and comment[fragment mass tolerance] are therefore 'not available'. No depositor configuration file (PD .msf/.pdResult, mqpar.xml) is part of the deposit; only the six result tables of 20180309search.zip are.",
+    "The deposited search results carry no per-file parameter block, so the modification list rests on the paper's database-search paragraph plus the modification products observed in the exports; the Acetyl (protein N-term) product was only observed in the TiO2 export.",
+    "evidence/curated.txt is an HTTP 403 rate-limit message from the curated-metadata service, not curated metadata, and was not used.",
+    "The Cellosaurus REST API returned HTTP 503 during annotation; the cell-line values come from the same Cellosaurus record read through `sdrf-tools cellline lookup SUM159` (CVCL_5423).",
+    "Per-sample donor facts that Cellosaurus does not give (sex, ancestry, individual, cell type) are 'not available'; no passage number is stated in the deposit or the paper.",
+    "Whether the three culture plates per condition were pooled before labelling or analysed as separate samples cannot be resolved from the deposit (one TMT channel per condition), so characteristics[biological replicate] is 1 for every source.",
+    "The manuscript says the pTyr peptides were labelled with TMT10plex reagents while the deposited searches quantify the TMT6plex modification (UNIMOD:737) over six nominal reporter channels (126-131); the SDRF follows the deposit, so the plex level written here is TMT6plex and no 10-plex reagent is claimed. The discrepancy between the paper and the deposit is left open, not resolved.",
+    "characteristics[treatment] holds the compound name 'SHP099' as free text: the column's ontology list is ncit;efo and SHP099 has no NCIT or EFO class (it resolves only in ChEBI, CHEBI:234265; NCIT:C185612 'SHP2 Inhibitor' names the target class, not the compound). The validator therefore warns about that value; the exception is deliberate, to keep the compound identity.",
+    "characteristics[culture medium] holds the full recipe from the paper because NCIT has no class for Ham's F-12 or for this supplemented medium; splitting it into a term-backed base medium would drop the serum/hydrocortisone/insulin/antibiotic supplements, for which the templates have no column. The validator warns about the value.",
+    "One source name per (condition x preparation), 20 for the five conditions plus 2 for the unassigned pTyr channel 126: the same condition is measured in three preparations (proteome, TiO2, pTyr) plus the unfractionated pTyr run, all of which use fraction identifiers 1-48 and the same five labels, and `sdrf-tools build` refuses two rows with the same (source name, biological replicate, technical replicate, fraction identifier, label). The preparation is carried by characteristics[enrichment process] and factor value[enrichment process], so a factor-based consumer still sees the intended contrast.",
+    "comment[technical replicate] is not written: the previous revision filled it with the placeholder 1, but no re-injection of any fraction or channel is deposited and the 48 files of one sample are its high-pH fractions, distinguished by comment[fraction identifier]. parse_sdrf warns that the recommended column is missing (the announced score is 99/100 for that reason); filling it with a placeholder would assert a replicate that does not exist."
+  ],
+  "artifact_sha256": "223fe253aa2f7365e8da4c8e9ed6b2165d42640d16a591ea4424d6c3ded4f09b"
+}

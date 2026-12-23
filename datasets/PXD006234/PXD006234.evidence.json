@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD006234.sdrf.tsv",
+  "artifact_sha256": "afb4a9c3b1310214d1e326c9c2ba1e38c52777afc713b7d415db8337476aa235",
+  "dataset": "PXD006234",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD006234 (local copy: evidence/pride.json)"
+    },
+    {
+      "id": "pride_protocol",
+      "kind": "repository-protocol",
+      "location": "PXD006234.sampleProcessingProtocol + dataProcessingProtocol in https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD006234 (local copy: evidence/pride.json)"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD006234/ (file list: evidence/files.json)"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "Europe PMC PMC5492416 / doi:10.1021/acscentsci.7b00142 / PMID 28691068 (local copy: evidence/manuscript.txt)"
+    },
+    {
+      "id": "prefill",
+      "kind": "derived",
+      "location": "PXD006234.prefill.json (facts the PRIDE record already states, carried over)"
+    },
+    {
+      "id": "sheet",
+      "kind": "derived",
+      "location": "PXD006234.sheet.md (model-free evidence sheet built from the record and manuscript)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (README.adoc, sdrf-templates/templates.yaml)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/api (PSI-MS, NCBITaxon lookups via sdrf-tools ols/verify)"
+    },
+    {
+      "id": "result_table",
+      "kind": "supplementary",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD006234/WT_SLO.xls (50 KB, inspected)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-223",
+      "value": "Glycine max",
+      "source_ids": [
+        "pride",
+        "prefill",
+        "ols"
+      ],
+      "evidence": "The PRIDE record lists the sample organism as Glycine max (NEWT:3847 / NCBITaxon:3847); the prefill carries the same value with basis 'record'.",
+      "locators": {
+        "pride": "sampleAttributes/organisms: {\"cvLabel\": \"NEWT\", \"accession\": \"NEWT:3847\", \"name\": \"Glycine max\"}",
+        "prefill": "organism[0].value = 'Glycine max', accession NCBITaxon:3847, basis 'record'"
+      },
+      "scope": {
+        "column": "characteristics[organism]",
+        "all_rows": true,
+        "expected_rows": 223,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "sample_type",
+      "location": "characteristics[sample type] rows 1-223",
+      "value": "study sample",
+      "source_ids": [
+        "pride_protocol"
+      ],
+      "evidence": "Every run is one time point of the HDX experiment on a protein sample under study; the record names no control, calibration, blank or pooled role for any sample: 'Each sample (from a unique time point) for a given temperature and SLO variant was prepared and processed once.'",
+      "locators": {
+        "pride_protocol": "sampleProcessingProtocol: 'Each sample (from a unique time point) for a given temperature and SLO variant was prepared and processed once.'"
+      },
+      "scope": {
+        "column": "characteristics[sample type]",
+        "all_rows": true,
+        "expected_rows": 223,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "source_name",
+      "location": "source name rows 1-223",
+      "value": "SLO_<variant>_<temperature>C_<labelling time>s (one source per run)",
+      "source_ids": [
+        "pride_protocol",
+        "files",
+        "manuscript"
+      ],
+      "evidence": "Each deposited run is a single, independently prepared HDX sample ('Each sample (from a unique time point) for a given temperature and SLO variant was prepared and processed once'), so every run is its own biological sample; the identifier encodes the variant, the incubation temperature and the labelling time read from the run name.",
+      "locators": {
+        "pride_protocol": "sampleProcessingProtocol: 'Each sample (from a unique time point) for a given temperature and SLO variant was prepared and processed once.'",
+        "files": "evidence/files.json files[] run names, e.g. WT10C10sec.RAW, 546A30C180sec.RAW, 553G0sec.RAW"
+      }
+    },
+    {
+      "id": "assay_name",
+      "location": "assay name rows 1-223",
+      "value": "file stem of each run (e.g. WT10C10sec for WT10C10sec.RAW)",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "One assay per deposited run; build derives the assay name from the run file stem because each file is a separate injection.",
+      "locators": {
+        "files": "evidence/files.json files[]"
+      }
+    },
+    {
+      "id": "data_file",
+      "location": "comment[data file] rows 1-223",
+      "value": "the 223 deposited run files, one per row",
+      "source_ids": [
+        "files",
+        "pride"
+      ],
+      "evidence": "comment[data file] takes its value from the PRIDE file list; every one of the 223 entries of evidence/files.json is claimed by exactly one row, and the set equals the prefill run_files list.",
+      "locators": {
+        "files": "evidence/files.json files[] (223 .RAW names)",
+        "pride": "PRIDE file list of PXD006234"
+      },
+      "scope": {
+        "column": "comment[data file]",
+        "all_rows": true,
+        "expected_rows": 223,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "variant",
+      "location": "characteristics[variant] and factor value[variant] rows 1-223",
+      "value": "wild type, I553G, I553L, I553A, L546A",
+      "source_ids": [
+        "pride_protocol",
+        "manuscript",
+        "files",
+        "prefill"
+      ],
+      "evidence": "The study compares wild-type SLO-1 with the active-site variants I553G, I553L, I553A (position 553) and L546A (position 546). The manuscript names the variants; the run-name tokens map them: 'WT' = wild type, '553G'/'553L'/'553A' = I553G/I553L/I553A, '546A' = L546A.",
+      "locators": {
+        "pride_protocol": "sampleProcessingProtocol: 'Purified aliquots of wild-type and variant SLO were thawed' and 'for each temperature and mutation'",
+        "manuscript": "Results: 'the study of I553G was extended to include I553L and I553A'; 'a variant at L546, an active site residue that when mutated to alanine (i.e., L546A)'",
+        "files": "run names 553G10C10sec.RAW, 553L30C10sec.RAW, 553A30C10sec.RAW, 546A10C10sec.RAW, WT10C10sec.RAW"
+      }
+    },
+    {
+      "id": "temperature",
+      "location": "characteristics[incubation temperature] and factor value[incubation temperature] rows 1-218",
+      "value": "10 \u00b0C, 20 \u00b0C, 25 \u00b0C, 30 \u00b0C, 40 \u00b0C",
+      "source_ids": [
+        "pride_protocol",
+        "files",
+        "manuscript"
+      ],
+      "evidence": "The record states the temperatures studied and the run names carry the temperature token: 'Samples were incubated randomly at a specified temperature (temperatures studied: 10, 20, 25, 30, and 40\u02daC ...)'. The manuscript reports the same set: 'at 10, 20, 25, 30, and 40 \u00b0C'.",
+      "locators": {
+        "pride_protocol": "sampleProcessingProtocol: 'temperatures studied: 10, 20, 25, 30, and 40\u02daC; bath stability \u00b1 0.1\u02daC'",
+        "manuscript": "Results: 'Time-resolved amide HDX experiments (between 10 s and 4 h) were first analyzed for the WT enzyme at 10, 20, 25, 30, and 40 \u00b0C.'",
+        "files": "run-name tokens 10C/20C/25C/30C/40C, e.g. WT40C7200sec.RAW"
+      }
+    },
+    {
+      "id": "labelling_time",
+      "location": "characteristics[deuterium labeling time] rows 1-223",
+      "value": "0 s, 10 s, 30 s, 45 s, 60 s, 180 s, 600 s, 1200 s, 1800 s, 2700 s, 3600 s, 7200 s, 10800 s, 14400 s",
+      "source_ids": [
+        "pride_protocol",
+        "files"
+      ],
+      "evidence": "The on-exchange (labelling) time of each sample is the 'sec' token of its run name; the record states the same 14 time points: 'for 14 time points (0, 10, 30, 45, 60, 180, 600, 1200, 1800, 2700, 3600, 7200, 10800, 14400 s) for each temperature and mutation'. The column is a custom characteristic because the spec's characteristics[sampling time] pattern only permits hour/day/minute/week/month/year, not seconds.",
+      "locators": {
+        "pride_protocol": "sampleProcessingProtocol: 'for 14 time points (0, 10, 30, 45, 60, 180, 600, 1200, 1800, 2700, 3600, 7200, 10800, 14400 s)'",
+        "files": "run names, e.g. WT10C14400sec.RAW"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-223",
+      "value": "label free sample",
+      "source_ids": [
+        "pride_protocol",
+        "prefill"
+      ],
+      "evidence": "The protocol describes D2O on-exchange of unlabelled protein and no derivatisation reagent; neither the record nor the manuscript names TMT, iTRAQ or SILAC, and the prefill carries 'label free sample' with basis 'absence'. Quantitation is by peptide mass envelopes (HDX Workbench), not by a labelling reagent.",
+      "locators": {
+        "pride_protocol": "sampleProcessingProtocol: 'Protein aliquots from this stock sample were diluted 10-fold in D2O buffer'; dataProcessingProtocol: HDX Workbench analysis of 'Mass spectral data acquired for HDX measurements'",
+        "prefill": "label[0] = 'label free sample', source 'no labelling keyword in the record', basis 'absence'"
+      },
+      "scope": {
+        "column": "comment[label]",
+        "all_rows": true,
+        "expected_rows": 223,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-223",
+      "value": "NT=LTQ Orbitrap XL;AC=MS:1000556",
+      "source_ids": [
+        "pride_protocol",
+        "sheet",
+        "ols",
+        "prefill"
+      ],
+      "evidence": "The PRIDE protocol prose names the instrument twice as an LTQ Orbitrap XL ('an LTQ Orbitrap XL mass spectrometer equipped with an electrospray ionization (ESI) source', and 'an Agilent 1200 LC ... connected in-line with the LTQ Orbitrap XL mass spectrometer'), and the evidence sheet's term match finds 'ltq orbitrap xl (ms:1000556)'. The record's structured instruments field holds the parent term 'LTQ Orbitrap' (MS:1000449), which the prefill reproduced; the prose is the submitter's own description of the instrument used, so the more specific term is written. RAW headers were not read (the 223 RAW files were not downloaded).",
+      "locators": {
+        "pride_protocol": "sampleProcessingProtocol: 'connected in-line with an LTQ Orbitrap XL mass spectrometer' / 'connected in-line with the LTQ Orbitrap XL mass spectrometer (Thermo)'",
+        "prefill": "instrument[0] = 'LTQ Orbitrap', accession MS:1000449, basis 'record' (PRIDE instruments[] dropdown)",
+        "sheet": "Section 2 instrument: 'ltq orbitrap xl (ms:1000556)'"
+      },
+      "scope": {
+        "column": "comment[instrument]",
+        "all_rows": true,
+        "expected_rows": 223,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cleavage_agent",
+      "location": "comment[cleavage agent details] rows 1-223",
+      "value": "NT=PepsinA;AC=MS:1001311",
+      "source_ids": [
+        "pride_protocol",
+        "ols"
+      ],
+      "evidence": "The record states the digest enzyme: 'SLO samples were digested with pre-washed immobilized pepsin for 2.5 min' (after acid quench to pH 2.4 and addition of guanidine HCl). The PSI-MS accession was verified with sdrf-tools ols --ontology ms --exact (MS:1001311 PepsinA). A single enzyme was used, so a single cleavage-agent column is correct.",
+      "locators": {
+        "pride_protocol": "sampleProcessingProtocol: 'Prior to pepsin digestion, guanidine HCl (in citric acid, pH 2.4) was mixed with the samples ... SLO samples were digested with pre-washed immobilized pepsin for 2.5 min.'",
+        "ols": "MS:1001311 'PepsinA' (PSI-MS)"
+      },
+      "scope": {
+        "column": "comment[cleavage agent details]",
+        "all_rows": true,
+        "expected_rows": 223,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "acquisition",
+      "location": "comment[proteomics data acquisition method] rows 1-223",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "pride_protocol",
+        "sheet",
+        "spec"
+      ],
+      "evidence": "The record describes data-dependent acquisition: 'In the data-dependent mode, the eight most intense ions exceeding an intensity threshold of 30,000 counts were selected from each full-scan mass spectrum for tandem mass spectrometry (MS/MS) analysis'. The evidence sheet confirmed the same 'data-dependent' match. PRIDE:0000627 is the spec's recommended accession for DDA.",
+      "locators": {
+        "pride_protocol": "dataProcessingProtocol: 'In the data-dependent mode, the eight most intense ions exceeding an intensity threshold of 30,000 counts were selected ...'",
+        "spec": "spec/sdrf-proteomics/README.adoc line 1031: 'DDA | NT=Data-dependent acquisition;AC=PRIDE:0000627'"
+      },
+      "scope": {
+        "column": "comment[proteomics data acquisition method]",
+        "all_rows": true,
+        "expected_rows": 223,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "dissociation_method",
+      "location": "comment[dissociation method] rows 1-223",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": [
+        "pride_protocol",
+        "ols"
+      ],
+      "evidence": "The record names the activation method: MS/MS analysis 'using collision-induced dissociation (CID)'. The prefill carried no RAW-derived dissociation method for this dataset, so the record's statement is the only source; MS:1000133 was verified with sdrf-tools ols --ontology ms --exact.",
+      "locators": {
+        "pride_protocol": "dataProcessingProtocol: 'tandem mass spectrometry (MS/MS) analysis using collision-induced dissociation (CID).  Real-time dynamic exclusion was enabled ...'",
+        "ols": "MS:1000133 'collision-induced dissociation' (PSI-MS)"
+      },
+      "scope": {
+        "column": "comment[dissociation method]",
+        "all_rows": true,
+        "expected_rows": 223,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "fraction",
+      "location": "comment[fraction identifier] rows 1-223",
+      "value": "1",
+      "source_ids": [
+        "pride_protocol"
+      ],
+      "evidence": "No fractionation is described: each HDX sample was desalted/filtered over spin cups, flash frozen and then injected once ('Each sample ... was prepared and processed once'; single LC gradient per run), so every row is fraction 1 of one injection.",
+      "locators": {
+        "pride_protocol": "sampleProcessingProtocol: 'The peptide fragments were filtered from the immobilized pepsin using spin cups ... Samples were flash frozen immediately in liquid N2' / 'Each sample (from a unique time point) for a given temperature and SLO variant was prepared and processed once.'"
+      },
+      "scope": {
+        "column": "comment[fraction identifier]",
+        "all_rows": true,
+        "expected_rows": 223,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "technology_type",
+      "location": "technology type rows 1-223",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Constant written by sdrf-tools build from the ms-proteomics template: the samples are peptides measured by LC-MS/MS on an Orbitrap.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml, ms-proteomics@2.0.0 (technology type fixed value)"
+      },
+      "scope": {
+        "column": "technology type",
+        "all_rows": true,
+        "expected_rows": 223,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "sdrf_version",
+      "location": "comment[sdrf version] rows 1-223",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "New SDRF files declare the released specification version v2.0.0 (the :spec-version: line of spec/sdrf-proteomics/README.adoc).",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc :spec-version:"
+      },
+      "scope": {
+        "column": "comment[sdrf version]",
+        "all_rows": true,
+        "expected_rows": 223,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "sdrf_template",
+      "location": "comment[sdrf template] rows 1-223",
+      "value": "NT=ms-proteomics;VV=v2.0.0 and NT=plants;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "ms-proteomics because the measurement is bottom-up LC-MS/MS proteomics; plants because the sample organism is Glycine max (a crop plant). Both are the latest released versions in templates.yaml.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml: ms-proteomics latest 2.0.0; plants latest 1.1.0"
+      },
+      "scope": {
+        "column": "comment[sdrf template]",
+        "all_rows": true,
+        "expected_rows": 223,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "annotation_tool",
+      "location": "comment[sdrf annotation tool] rows 1-223",
+      "value": "manual curation",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The file was written by reading the deposit and the manuscript and expanded with sdrf-tools build; no automated annotator produced the values.",
+      "locators": {
+        "spec": "TERMS.tsv: sdrf annotation tool accepts 'manual curation'"
+      },
+      "scope": {
+        "column": "comment[sdrf annotation tool]",
+        "all_rows": true,
+        "expected_rows": 223,
+        "basis": "direct"
+      }
+    }
+  ],
+  "limitations": [
+    "comment[precursor mass tolerance] and comment[fragment mass tolerance] are 'not available': no source states them. The record names Proteome Discoverer 1.3 (SEQUEST) but no search-parameter file is deposited, and the deposited result tables (WT_SLO.xls and the other *_SLO tables, all under 50 KB) contain only peptide sequence / charge / m/z / MH+ HDX summaries. No default was assumed.",
+    "comment[modification parameters] is 'not applicable': the PRIDE record states 'No PTMs are included in the dataset' and no search parameter or PD .msf file is deposited, so the searched modification list cannot be enumerated. comment[reduction reagent] and comment[alkylation reagent] are 'not applicable' because the protocol describes no reduction/alkylation step (acid quench, guanidine HCl, pepsin digest only).",
+    "No replicate columns: characteristics[biological replicate] and comment[technical replicate] are absent because the record states 'Each sample (from a unique time point) for a given temperature and SLO variant was prepared and processed once' - the 223 runs are 223 distinct samples, not replicates of one another.",
+    "The five 0 s runs (WT0sec, 546A0sec, 553A0sec, 553G0sec, 553L0sec) carry no temperature in their run name and the record describes a 0 s time point for every temperature; characteristics[incubation temperature] and factor value[incubation temperature] are 'not available' on those rows rather than guessed.",
+    "The deposit is incomplete against the stated design (14 time points x 5 temperatures x 5 variants): I553A has only the 30 \u00b0C series, I553L only the 30 \u00b0C series and even there 11 of 13 non-zero time points (no 1800 s, no 3600 s), and WT at 30 \u00b0C has no 180 s run. No rows were invented for the missing runs.",
+    "characteristics[organism part], characteristics[developmental stage], characteristics[strain or breed] and characteristics[growth condition] are 'not available': the analysed material is a purified recombinant/native SLO-1 protein preparation and the deposit names no soybean tissue, cultivar or growth condition. characteristics[cell type] and characteristics[disease] are 'not applicable' for a purified enzyme sample.",
+    "comment[instrument]: the PRIDE structured field says 'LTQ Orbitrap' (MS:1000449) while the PRIDE protocol prose and the evidence sheet say 'LTQ Orbitrap XL' (MS:1000556). The more specific prose value was written; the RAW file headers were not inspected (the 223 RAW files were not downloaded).",
+    "sdrf-tools reconcile reports one MINOR finding, cleavage_agent_unsupported ('the record never names PepsinA as a digest reagent'). This is a false positive of its keyword scan: the PRIDE sampleProcessingProtocol states 'SLO samples were digested with pre-washed immobilized pepsin for 2.5 min'.",
+    "parse_sdrf convert-openms -t2 fails with 'Cannot read precursor mass tolerance: not available'; the mass tolerances are genuinely undocumented, so the failure is reported rather than fixed by inventing values.",
+    "No RAW files were downloaded or inspected, so retention time, MS1 resolution and ion-injection settings are not annotated; the method prose (60,000 / 100,000 resolution at m/z 400, m/z 350-1800) was not turned into columns because the probes are optional."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[modification parameters]",
+      "reason": "No search parameter file is deposited. The record's 'No PTMs are included in the dataset' is a submitter statement about reported PTMs, not about the search settings; a fixed/variable modification list could exist in the Proteome Discoverer .msf that is not in the deposit.",
+      "candidate_sources": "Proteome Discoverer 1.3 .msf/SEQUEST output (not deposited); the *_SLO.xls result tables (inspected, peptide-level only)"
+    },
+    {
+      "column": "comment[precursor mass tolerance], comment[fragment mass tolerance]",
+      "reason": "Neither the record, the manuscript nor any deposited file states the search tolerances; the values written are 'not available'.",
+      "candidate_sources": "PD 1.3 search parameters (absent); a RAW header would not carry them"
+    },
+    {
+      "column": "comment[instrument]",
+      "reason": "PRIDE's structured instruments field (LTQ Orbitrap, MS:1000449) and the PRIDE protocol prose (LTQ Orbitrap XL) disagree; the RAW header, which the skill ranks first, was not read.",
+      "candidate_sources": "RAW file header of any deposited run (Thermo instrument method)"
+    },
+    {
+      "column": "characteristics[incubation temperature]",
+      "reason": "The five 0 s runs name no temperature although the design describes a 0 s point for each temperature; which temperature (if any) was used for them is not stated.",
+      "candidate_sources": "the per-variant HDX Workbench tables (553A_SLO.xlsx, 553Leu_SLO.xlsx, I553G_SLO.xls, L546A_SLO.xlsx, WT_SLO.xls)"
+    },
+    {
+      "column": "characteristics[variant]",
+      "reason": "Run-name token '546A' is read as L546A and '553A/G/L' as I553A/I553G/I553L from the manuscript's variant names; the record itself gives only 'wild-type and variant SLO'.",
+      "candidate_sources": "manuscript Results ('I553G', 'I553L', 'I553A', 'L546A') and the per-variant result tables"
+    }
+  ]
+}

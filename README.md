@@ -14,34 +14,34 @@ The SDRF specification lives in [`bigbio/proteomics-sample-metadata`](https://gi
 <!-- STATS:START -->
 ## Resource at a glance
 
-_Auto-generated from curated `datasets/` on 2026-12-17T08:12:57Z. Sandbox drafts are excluded._
+_Auto-generated from curated `datasets/` on 2026-12-22T15:42:33Z. Sandbox drafts are excluded._
 
 | Metric | Count |
 | --- | ---: |
-| Accessions | 32,957 |
-| SDRF files | 34,777 |
-| Accessions with a declared template | 32,932 |
-| Samples (unique `source name` per file) | 1,360,390 |
-| Runs (unique `comment[data file]` per file) | 1,810,328 |
-| Assay rows | 3,047,443 |
-| Merged PRs that changed curated datasets | 4,415 |
-| ... adding new datasets | 3,912 (89%) |
-| ... modifying existing datasets | 503 (11%) |
-| Human contributors | 48 |
+| Accessions | 34,938 |
+| SDRF files | 36,803 |
+| Accessions with a declared template | 34,913 |
+| Samples (unique `source name` per file) | 1,427,374 |
+| Runs (unique `comment[data file]` per file) | 1,912,608 |
+| Assay rows | 3,305,308 |
+| Merged PRs that changed curated datasets | 4,733 |
+| ... adding new datasets | 4,164 (88%) |
+| ... modifying existing datasets | 569 (12%) |
+| Human contributors | 49 |
 | AI agents (named fingerprints) | 10 |
-| Foundation models identified | 24 |
-| AI-assisted accessions | 32,957 |
-| Unidentified agent | 3,081 |
-| Multi-agent accessions | 6,384 |
-| Distinct instruments | 264 |
-| Median runs per accession | 14 |
-| Accessions with modification parameters | 25,119 |
-| ProteomeXchange coverage | 32,883 / 59,398 (55.4%) |
-| PRIDE coverage | 28,344 / 43,376 (65.3%) |
-| MassIVE coverage | 219 / 3,850 (5.7%) |
-| iProX coverage | 4,286 / 8,796 (48.7%) |
+| Foundation models identified | 25 |
+| AI-assisted accessions | 34,938 |
+| Unidentified agent | 3,208 |
+| Multi-agent accessions | 6,503 |
+| Distinct instruments | 269 |
+| Median runs per accession | 15 |
+| Accessions with modification parameters | 26,968 |
+| ProteomeXchange coverage | 34,864 / 59,553 (58.5%) |
+| PRIDE coverage | 29,990 / 43,461 (69.0%) |
+| MassIVE coverage | 225 / 3,870 (5.8%) |
+| iProX coverage | 4,582 / 8,839 (51.8%) |
 
-**Highlights:** most common organism is **Homo sapiens**; **351,909** DIA assay rows; **1,144,862** TMT and **1,512,122** LFQ assay rows; **122** single-cell, **6,879** cell-line, and **717** metaproteomics accessions; sample-field completeness (applicable samples): disease 41%, age 12%; all **32,957** accessions are AI-assisted (**48** human contributors, **10** named AI agents); identified fingerprints are mostly **DeepSeek**; **3,081** accessions have no vendor fingerprint (typical of Claude Code committed as the reviewer); **582** accessions have Codex evidence (`codex/` PR branches); **6,384** accessions were touched by more than one agent (most common handoff **Cursor → Codex**); **4,415** merged PRs have changed curated datasets — **3,912** (89%) added brand-new datasets and **503** (11%) refined existing annotations; most common instrument is **Q Exactive**; most common modification is **Carbamidomethyl**; **55.4%** of public ProteomeXchange datasets have a curated SDRF here; **65.3%** of PRIDE projects are annotated.
+**Highlights:** most common organism is **Homo sapiens**; **364,660** DIA assay rows; **1,293,814** TMT and **1,587,824** LFQ assay rows; **123** single-cell, **7,346** cell-line, and **744** metaproteomics accessions; sample-field completeness (applicable samples): disease 42%, age 12%; all **34,938** accessions are AI-assisted (**49** human contributors, **10** named AI agents); identified fingerprints are mostly **DeepSeek**; **3,208** accessions have no vendor fingerprint (typical of Claude Code committed as the reviewer); **639** accessions have Codex evidence (`codex/` PR branches); **6,503** accessions were touched by more than one agent (most common handoff **Cursor → Codex**); **4,733** merged PRs have changed curated datasets — **4,164** (88%) added brand-new datasets and **569** (12%) refined existing annotations; most common instrument is **Q Exactive**; most common modification is **Carbamidomethyl**; **58.5%** of public ProteomeXchange datasets have a curated SDRF here; **69.0%** of PRIDE projects are annotated.
 
 ![How much of public proteomics is annotated](docs/stats/plots/coverage.png)
 
@@ -105,6 +105,12 @@ datasets/MSV000078494/MSV000078494.sdrf.tsv
 
 Additional `.sdrf.tsv` files may appear in the same folder when a project requires split designs.
 
+An SDRF added or changed since provenance became required has two files next to it with the same
+stem: `<stem>.evidence.json` (evidence manifest) and `<stem>.provenance.json` (provenance record).
+See [CONTRIBUTING.md](CONTRIBUTING.md#evidence-and-provenance-files). A person's correction of a published SDRF needs one
+`sdrf-tools provenance append` command, which also writes missing sidecars
+([Correcting a dataset](CONTRIBUTING.md#correcting-a-dataset)).
+
 ## Sandbox
 
 Work-in-progress annotations live under [`sandbox/`](sandbox/README.md).
@@ -125,6 +131,7 @@ Key rules:
 - **Keep PRs small** — one accession or a closely related batch.
 - **Run validation locally** (`parse_sdrf validate-sdrf`) before opening a PR.
 - **Declare assistance** in the PR description so reviewers can calibrate review depth.
+- **Ship the evidence manifest and provenance record** (`<stem>.evidence.json`, `<stem>.provenance.json`) with every added or changed SDRF, and run `sdrf-tools provenance check <sdrf> --record <stem>.provenance.json --evidence <stem>.evidence.json --require-review` before opening the PR (when you update an SDRF, pass the published files as the base: `--base-sdrf <published sdrf> [--base-record <published record>]`). See [Evidence and provenance files](CONTRIBUTING.md#evidence-and-provenance-files).
 
 For agent-specific instructions see [AGENTS.md](AGENTS.md).
 
@@ -133,6 +140,10 @@ For agent-specific instructions see [AGENTS.md](AGENTS.md).
 GitHub Actions runs `parse_sdrf validate-sdrf` on every PR and push touching `datasets/**`.
 The validator is installed from [`bigbio/sdrf-pipelines`](https://github.com/bigbio/sdrf-pipelines) `main` branch.
 Re-run all checks manually via `workflow_dispatch` in the Actions tab.
+On pull requests, the SDRF provenance workflow also checks the evidence manifest and provenance record of each added
+or changed SDRF with `sdrf-tools provenance check` from [sdrf-skills](https://github.com/bigbio/sdrf-skills). It re-runs
+on new commits and on label changes, not via `workflow_dispatch`; maintainers can skip it for bulk updates with the
+`provenance-exempt` label.
 
 ## How to cite
 

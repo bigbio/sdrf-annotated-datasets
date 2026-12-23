@@ -183,6 +183,22 @@ class TestDeclaredTemplates:
 
 
 class TestParseSdrf:
+    def test_all_declared_templates_are_validated_together(self, gate, write_sdrf, monkeypatch):
+        header = BASE_HEADER + ["comment[sdrf template]", "comment[sdrf template]"]
+        p = write_sdrf(header, [row() + ["NT=human;VV=v1.1.0", "NT=clinical-metadata;VV=v1.0.0"]])
+        calls = []
+
+        def run(command, **kwargs):
+            calls.append(command)
+            return gate.subprocess.CompletedProcess(command, 0, "Validation passed\n", "")
+
+        monkeypatch.setattr(gate.subprocess, "run", run)
+        assert gate.parse_sdrf_ok(str(p)) == (True, "Validation passed")
+        assert calls == [[
+            "parse_sdrf", "validate-sdrf", "--sdrf_file", str(p), "--use_ols_cache_only",
+            "-t", "ms-proteomics", "-t", "human", "-t", "clinical-metadata",
+        ]]
+
     def test_successful_exit_is_not_hidden_by_trailing_warning(
             self, gate, write_sdrf, monkeypatch):
         """Warnings may be written to stderr after the success message on stdout."""

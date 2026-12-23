@@ -9,7 +9,7 @@ curators can follow up with the submitters.
 
 | Severity | Meaning | What a pipeline should do |
 |---|---|---|
-| **Critical** | The deposit cannot be reprocessed as annotated: the referenced data file holds no spectra. | Skip the dataset. |
+| **Critical** | The deposit cannot be reprocessed as annotated: the referenced data file holds no spectra. | Skip the dataset, or only the listed runs where the entry names single runs. |
 | **Major** | Reprocessing runs but gives wrong or misleading results unless corrected. For example, the wrong labelling design or the wrong organism. | Do not use until resolved. |
 | **Moderate** | Repository metadata contradicts the deposited files. The SDRF follows the files. | Use the SDRF, and treat PRIDE's field as unreliable. |
 | **Minor** | Metadata is incomplete but not wrong. For example, a sample property that is not recoverable. | Use as is. |
@@ -34,6 +34,26 @@ over HTTP from the PRIDE FTP mirror. None of these deposits contains another raw
 peak-list file that the SDRF could point to instead.
 
 Resolution: the submitters re-deposit the instrument files.
+
+## Critical: some raw files of the deposit are damaged
+
+Category: `damaged-raw-file`. Some of the referenced `.raw` files have a normal size but
+no Thermo file signature, so they cannot be opened. The SDRF keeps their rows. The other
+runs of the same SDRF have a valid signature. A pipeline should skip only the runs listed
+here, not the dataset, and should not treat the design as complete.
+
+| Dataset | Damaged runs | Intact runs in the SDRF | What is lost | Evidence |
+|---|---|---|---|---|
+| PXD054693 | 12: `Capan2_12H_010124_R1.raw` to `_R3.raw`, `H6c7_12H_010124_R1.raw` to `_R3.raw`, `PANC1_12H_311223_R1.raw` to `_R3.raw`, `hTERT_12H_010124_R1.raw` to `_R3.raw` | 36 (0, 6 and 18 h) | The whole 12 h time point of all four cell lines | The first 4 kB hold only `0xFF` bytes; at eight positions across each file 94 to 100 % of the bytes are `0xFF`. The submitters' MaxQuant output (`12H_txt.zip`) reports 0 MS and 0 MS/MS spectra for `hTERT_12H_010124_R1` |
+| PXD070325 (`PXD070325-phospho.sdrf.tsv`) | 2: `MIAPaCa2_Phosphoproteomics_siRNA1_1.raw`, `MIAPaCa2_Phosphoproteomics_siRNA2_3.raw` | 7 | One of three replicates in each of the two siRNA groups | No Thermo signature at the start of the file. Size and checksum equal the submitters' own checksum list, so the files were damaged before the upload |
+
+How this was checked: the first 4 kB and eight 16 kB blocks spread over each `.raw` file
+were read over HTTP from the PRIDE FTP mirror, for all 48 runs of PXD054693 and all 9 runs
+of `PXD070325-phospho.sdrf.tsv`. The files were not read in full. Neither deposit contains
+a peak-list file of the damaged runs.
+
+Resolution: the submitters re-deposit the damaged files. Until then these runs cannot be
+reprocessed.
 
 ## Major: labelled experiment annotated as a single label-free sample
 

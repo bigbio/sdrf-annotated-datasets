@@ -1,6 +1,8 @@
 # PXD013254: sample-to-file map missing
 
-**Status:** blocked; no SDRF written.
+**Update 2026-12-23:** `datasets/PXD013254/PXD013254.sdrf.tsv` now exists. It covers all files and gives the model system for some of the runs only. The information described below is still missing.
+
+**Status:** blocked.
 
 Dataset: matrisome of pancreatic cancer tissue, xenografts, peptide amphiphile (PA) cultures and organoids. Paper: PMC8463670 (PMID 34561461, doi:10.1038/s41467-021-25921-9).
 

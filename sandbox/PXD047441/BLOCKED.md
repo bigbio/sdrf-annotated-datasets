@@ -1,6 +1,8 @@
 # BLOCKED: PXD047441 - TMT channel map missing
 
-No SDRF is provided. The study labels ten samples with TMT10plex, but no source says which channel holds which sample.
+**Update 2026-12-23:** `datasets/PXD047441/PXD047441.sdrf.tsv` now exists. It lists the runs with "not available" for the sample values. The information described below is still missing.
+
+The study labels ten samples with TMT10plex, but no source says which channel holds which sample.
 
 ## What was checked
 - PRIDE record and file list: https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD047441 . Four files, no sample sheet.

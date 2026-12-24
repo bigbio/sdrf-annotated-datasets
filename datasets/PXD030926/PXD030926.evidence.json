@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "revised/PXD030926.sdrf.tsv",
- "artifact_sha256": "819ee655ead6b42fbd8949fb4069987c0c59794a49e951fa2563a870fd218b17",
+ "artifact_sha256": "02d3ade0fd1d6e55ed88136193c13467521d3411b53c1f77a4127cd64ff0a773",
  "dataset": "PXD030926",
  "sources": [
   {
@@ -31,6 +31,11 @@
    "id": "mzxml-headers",
    "kind": "raw-file",
    "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/09/PXD030926/E1F1_March.mzxml, E2F1_March.mzxml, E3F1_March.mzxml, E4F1_March.mzxml, E1F1_May.mzxml, E2F1_May.mzxml - first 2600 bytes read with an HTTP Range request on 2026-12-22"
+  },
+  {
+   "id": "raw-instrument-block",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/09/PXD030926/ (instrument block of 64 of 64 deposited raw files, read by HTTP range requests on 2026-12-23)"
   }
  ],
  "claims": [
@@ -2028,19 +2033,50 @@
   {
    "id": "instrument",
    "location": "comment[instrument], rows 1-640",
-   "value": "NT=LTQ Orbitrap;AC=MS:1000449",
+   "value": "NT=Orbitrap Elite;AC=MS:1001910",
    "source_ids": [
-    "pride-record"
+    "pride-record",
+    "raw-instrument-block"
    ],
-   "evidence": "The deposit's instrument field is exactly MS:1000449 'LTQ Orbitrap'. The protocol prose is more specific ('a Thermo LTQ-Orbitrap Elite device coupled to a Proxeon EASY-nLC II'), i.e. the Elite model (MS:1001910); the record value is written here and the disagreement is recorded in limitations and uncertainties, no raw-file header was readable to break the tie.",
+   "evidence": "Re-check of 2026-12-23: the instrument block of the raw files names 'Orbitrap Elite' in 64 of 64 runs (serial Slot 710). This settles the disagreement; the earlier value 'LTQ Orbitrap' was wrong. Before the re-check: The deposit's instrument field is exactly MS:1000449 'LTQ Orbitrap'. The protocol prose is more specific ('a Thermo LTQ-Orbitrap Elite device coupled to a Proxeon EASY-nLC II'), i.e. the Elite model (MS:1001910); the record value is written here and the disagreement is recorded in limitations and uncertainties, no raw-file header was readable to break the tie.",
    "locators": {
-    "pride-record": "instruments[0] = MS:1000449 LTQ Orbitrap; projectProtocol.sampleProcessingProtocol ('a Thermo LTQ-Orbitrap Elite device')"
+    "pride-record": "instruments[0] = MS:1000449 LTQ Orbitrap; projectProtocol.sampleProcessingProtocol ('a Thermo LTQ-Orbitrap Elite device')",
+    "raw-instrument-block": "'Orbitrap Elite' in 64 of 64 runs (serial Slot 710)"
    },
    "scope": {
     "column": "comment[instrument]",
     "all_rows": true,
     "expected_rows": 640,
     "basis": "direct"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride-record",
+      "value": "LTQ Orbitrap",
+      "locator": "instruments[0]"
+     },
+     {
+      "source_id": "pride-record",
+      "value": "LTQ-Orbitrap Elite",
+      "locator": "projectProtocol.sampleProcessingProtocol"
+     },
+     {
+      "source_id": "raw-instrument-block",
+      "locator": "instrument block (model name), 64 of 64 runs",
+      "value": "Orbitrap Elite"
+     }
+    ],
+    "chosen": "NT=Orbitrap Elite;AC=MS:1001910",
+    "rejected": [
+     {
+      "source_id": "pride-record",
+      "value": "LTQ Orbitrap"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The raw files name the Orbitrap Elite, which settles the instrument for the runs read; the earlier value 'LTQ Orbitrap' was wrong."
    }
   },
   {
@@ -2796,7 +2832,7 @@
   "No channel-to-sample map exists in any available source: the deposit says the TMT10plex 'tag distribution among samples' is detailed in https://github.com/sofblancoglez/LC-MS-MS-clams-cockle-mantle-data, which returns HTTP 404 (and the user has no public repositories); the PRIDE file list holds only .raw/.mzxml/.mgf (192 files, no search/design/result tables); the mzXML parentFile headers carry only the RAW acquisition paths (EVOEVO340154_Exp1_2 etc.). Each run is therefore written with the ten channels it chemically contains, and no row claims to know which animal, species or salinity treatment a channel carried.",
   "The mapping of the eight TMT10plex sets to species is not stated in any available source: E1-E4 x {March,May} = 8 sets matches '4 species x 2 experiments' and 8 sets x 10 channels = 80 individuals, but which E index is which species is unknown. characteristics[organism] therefore carries 'Bivalvia' (NCBITaxon:6544, the class containing all four named species) and the set token is carried separately as characteristics[sample group] = E1..E4. No factor value for species is written, because a per-set factor whose four values could not be named would assert a grouping the deposit never states.",
   "The salinity contrast the paper is built on (treatment S5 vs control S30) cannot be assigned to any run or channel: the deposit gives no tag table and the cited GitHub repository is gone. It is carried as characteristics[treatment] with 'not available' on every row and listed in the uncertainties; it is not a factor value column because 'sdrf-tools structure' rejects a factor value column that only carries 'not available' (reserved-only-factor-value) and a factor that is unknown on every row states no comparison.",
-  "The instrument is stated twice in the deposit and the two statements disagree: instruments[] = MS:1000449 'LTQ Orbitrap' versus the protocol's 'Thermo LTQ-Orbitrap Elite device' (MS:1001910). comment[instrument] carries the structured record value. The .mzXML conversions cannot settle it (<msModel/> and <msManufacturer/> are empty in E1F1_March, E2F1_March, E3F1_March, E4F1_March, E1F1_May and E2F1_May) and the .raw files are 400-800 MB each, too large to read a header from.",
+  "Update 2026-12-23: the instrument block of all 64 raw files has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: The instrument is stated twice in the deposit and the two statements disagree: instruments[] = MS:1000449 'LTQ Orbitrap' versus the protocol's 'Thermo LTQ-Orbitrap Elite device' (MS:1001910). comment[instrument] carries the structured record value. The .mzXML conversions cannot settle it (<msModel/> and <msManufacturer/> are empty in E1F1_March, E2F1_March, E3F1_March, E4F1_March, E1F1_May and E2F1_May) and the .raw files are 400-800 MB each, too large to read a header from.",
   "The full text and supplementary tables of the paper (Environ Res 2022;215(pt3):114371, PMID 36162473) are not open access (Europe PMC has the abstract only; ScienceDirect and the SSRN preprint return HTTP 403), so no design detail beyond the abstract could be checked against the manuscript.",
   "The search allowed a maximum of two missed cleavages; SDRF 2.0.0 has no missed-cleavage term, so that setting is not representable and is reported only here.",
   "The deposit's softwares[] field says MaxQuant while the data-processing protocol says the analysis was done in PEAKS X Pro; the SDRF has no software column, so this inconsistency is recorded only here.",
@@ -2833,15 +2869,6 @@
     "https://github.com/sofblancoglez/LC-MS-MS-clams-cockle-mantle-data (404)",
     "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD030926/files",
     "mzXML parentFile headers (RAW acquisition paths only)"
-   ]
-  },
-  {
-   "column": "comment[instrument]",
-   "reason": "The deposit's instrument field (MS:1000449 LTQ Orbitrap) and its protocol prose ('Thermo LTQ-Orbitrap Elite', MS:1001910) disagree; the .mzXML instrument block is empty and the .raw files are too large to read a header from, so the record value is kept.",
-   "candidate_sources": [
-    "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD030926 (instruments[] vs sampleProcessingProtocol)",
-    "mzXML headers of E1F1_March/E2F1_March/E3F1_March/E4F1_March/E1F1_May/E2F1_May (empty <msModel/>)",
-    "raw file headers of the 64 .raw runs (400-800 MB each, not read)"
    ]
   }
  ]

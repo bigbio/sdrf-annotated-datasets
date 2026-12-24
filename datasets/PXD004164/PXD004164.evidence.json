@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD004164.sdrf.tsv",
-  "artifact_sha256": "eedaa0ae2c61219e4a52beccc65d07f1232f5196456d41fa8561a3bc052415dd",
+  "artifact_sha256": "6fe78bd5e79aaed8deac73b982af8fdd9fcfb39f566c01f5488d1471176ca0bd",
   "dataset": "PXD004164",
   "sources": [
     {
@@ -43,6 +43,11 @@
       "id": "ols",
       "kind": "ontology-lookup",
       "location": "EBI OLS via `sdrf-tools verify` / `sdrf-tools ols` (CL, UBERON, NCBITaxon, EFO, PATO, PRIDE, MS, CHEBI)"
+    },
+    {
+      "id": "raw-instrument-block",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/07/PXD004164/ (instrument block of 36 of 36 deposited raw files, read by HTTP range requests on 2026-12-23)"
     }
   ],
   "claims": [
@@ -260,12 +265,47 @@
     {
       "id": "instrument",
       "location": "comment[instrument], rows 1-36",
-      "value": "NT=Orbitrap Elite;AC=MS:1001910",
-      "source_ids": ["pride", "prefill", "ols"],
-      "evidence": "pride.json instruments: MS:1001910 'LTQ Orbitrap Elite' (one instrument for the whole submission); the prefill records the same accession. OLS gives the label of MS:1001910 as 'Orbitrap Elite' with 'LTQ Orbitrap Elite' as an exact synonym, so the label is written. Disagreement kept in limitations: the manuscript names an LTQ Orbitrap Velos and an Orbitrap Elite without mapping runs to instruments.",
+      "value": "NT=LTQ Orbitrap Velos;AC=MS:1001742",
+      "source_ids": [
+        "pride",
+        "prefill",
+        "ols",
+        "manuscript",
+        "raw-instrument-block"
+      ],
+      "evidence": "Re-check of 2026-12-23: the instrument block of the raw files names 'LTQ Orbitrap Velos' in 36 of 36 runs (serial SN03052B). This settles the disagreement; the earlier value 'Orbitrap Elite' was wrong. Before the re-check: pride.json instruments: MS:1001910 'LTQ Orbitrap Elite' (one instrument for the whole submission); the prefill records the same accession. OLS gives the label of MS:1001910 as 'Orbitrap Elite' with 'LTQ Orbitrap Elite' as an exact synonym, so the label is written. Disagreement kept in limitations: the manuscript names an LTQ Orbitrap Velos and an Orbitrap Elite without mapping runs to instruments.",
       "locators": {
         "pride": "instruments[0] = MS:1001910",
-        "prefill": "instrument[0] = LTQ Orbitrap Elite, basis 'record'"
+        "prefill": "instrument[0] = LTQ Orbitrap Elite, basis 'record'",
+        "raw-instrument-block": "'LTQ Orbitrap Velos' in 36 of 36 runs (serial SN03052B)"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "value": "LTQ Orbitrap Elite",
+            "locator": "instruments[0]"
+          },
+          {
+            "source_id": "manuscript",
+            "value": "LTQ Orbitrap Velos"
+          },
+          {
+            "source_id": "raw-instrument-block",
+            "locator": "instrument block (model name), 36 of 36 runs",
+            "value": "LTQ Orbitrap Velos"
+          }
+        ],
+        "chosen": "NT=LTQ Orbitrap Velos;AC=MS:1001742",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "LTQ Orbitrap Elite"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The raw files name the LTQ Orbitrap Velos, which settles the instrument for the runs read; the earlier value 'Orbitrap Elite' was wrong."
       }
     },
     {
@@ -380,8 +420,8 @@
   ],
   "limitations": [
     "No deposited search-parameter file: the deposit holds .raw, .mgf, .dat (Rosetta Elucidator), F045*.mzid.gz and F045*.pride.mztab.gz files only. The PRIDE FTP host was not reachable from this runner (curl exit 7, HTTP 000), so the F045*.mzid.gz files could not be inspected for further search modifications, enzymes or tolerances; the modification list therefore rests on the manuscript's Mascot settings plus pride.json identifiedPTMStrings.",
-    "The manuscript names two instruments ('an LTQ Orbitrap Velos and an Orbitrap Elite') but neither the deposit, the paper text nor Table 1 maps individual runs to an instrument. comment[instrument] states the deposit's single accession MS:1001910 for all 36 runs.",
-    "The deposited raw files were not downloaded (the FTP host was unreachable), so the CID activation type could not be re-read from the instrument method; it is taken from PXD004164.prefill.json, whose basis is the instrument method embedded in SW_4C.raw and SW_3F.raw.",
+    "Update 2026-12-23: the instrument block of all 36 raw files has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: The manuscript names two instruments ('an LTQ Orbitrap Velos and an Orbitrap Elite') but neither the deposit, the paper text nor Table 1 maps individual runs to an instrument. comment[instrument] states the deposit's single accession MS:1001910 for all 36 runs.",
+    "Update 2026-12-23: the raw files have been read since for comment[instrument]; see the claims on it. Published text of this limitation: The deposited raw files were not downloaded (the FTP host was unreachable), so the CID activation type could not be re-read from the instrument method; it is taken from PXD004164.prefill.json, whose basis is the instrument method embedded in SW_4C.raw and SW_3F.raw.",
     "Collision energy, the MS2 mass analyzer, acquisition dates and LC gradient length are stated nowhere in the deposit or the paper, so those optional comment columns are omitted rather than filled with defaults.",
     "Supporting Information (Table S1, the per-sample MS data table, and Table S2 A-D) was not downloaded; the run-to-group assignment was taken from the main-text Table 1, whose body is present only in the PMC full-text XML (table-wrap pmic12751-tbl-0001), not in the plain-text manuscript extract.",
     "parse_sdrf reports one warning that is left in place deliberately: 'C57BL/6J' is free text in characteristics[strain or breed] and NCBITaxon has no C57BL/6J node; the strain is stated by the paper and dropping it would lose information."
@@ -396,11 +436,6 @@
       "column": "comment[technical replicate]",
       "reason": "Table 1 fixes the three-file triplicate set of each (experiment, treatment) cell but not the order within it; replicate numbers 1-3 were assigned in the order the table lists the files (A/B/C, D/E/F, G/H/I).",
       "candidate_sources": "Table 1 of PMC5725663 (pmic12751-tbl-0001); Table S1 (Supporting Information) lists the MS data per sample"
-    },
-    {
-      "column": "comment[instrument]",
-      "reason": "The paper names an LTQ Orbitrap Velos as well as an Orbitrap Elite but does not say which of the 36 runs were acquired on which; the SDRF asserts MS:1001910 for every run, following the deposit.",
-      "candidate_sources": "Methods > Liquid Chromatography and Mass Spectrometry for Discovery; pride.json instruments; instrument model in the header of each SW_*.raw file"
     },
     {
       "column": "characteristics[cell type]",

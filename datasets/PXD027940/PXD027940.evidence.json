@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD027940.sdrf.tsv",
- "artifact_sha256": "360a51b1a2e108ba5842b64b517ff8b9989a52ac692c473a2c3f56f58304a66e",
+ "artifact_sha256": "8e35b3f6e39a9a55e1e0a4762337250c30b266bed16b3d09ed6b48fcfe6c7b85",
  "dataset": "PXD027940",
  "sources": [
   {
@@ -26,6 +26,11 @@
    "id": "sdrf-spec",
    "kind": "spec",
    "location": "/opt/sdrf-skills/spec/sdrf-proteomics (README.adoc :spec-version: 2.0.0; sdrf-templates/templates.yaml; ms-proteomics 2.0.0, plants 1.1.0)"
+  },
+  {
+   "id": "raw-instrument-block",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/08/PXD027940/ (instrument block of 108 of 108 deposited raw files, read by HTTP range requests on 2026-12-23)"
   }
  ],
  "claims": [
@@ -276,11 +281,12 @@
   {
    "id": "instrument",
    "location": "comment[instrument] rows 1-108",
-   "value": "NT=LTQ Orbitrap Velos;AC=MS:1001742",
+   "value": "NT=Orbitrap Velos Pro;AC=MS:1003096",
    "source_ids": [
-    "pride"
+    "pride",
+    "raw-instrument-block"
    ],
-   "evidence": "instruments[0] = MS:1001742 LTQ Orbitrap Velos. The prose says 'Easy-nLC II coupled to LTQ Orbitrap-VelosPro mass spectrometer'; the PRIDE CV term (MS:1001742, not MS:1003096 Orbitrap Velos Pro) is used because the RAW header could not be read (see limitations). The disagreement is recorded there.",
+   "evidence": "Re-check of 2026-12-23: the instrument block of the raw files names 'Orbitrap Velos Pro' in 108 of 108 runs (serial SN04052B). This settles the disagreement; the earlier value 'LTQ Orbitrap Velos' was wrong. Before the re-check: instruments[0] = MS:1001742 LTQ Orbitrap Velos. The prose says 'Easy-nLC II coupled to LTQ Orbitrap-VelosPro mass spectrometer'; the PRIDE CV term (MS:1001742, not MS:1003096 Orbitrap Velos Pro) is used because the RAW header could not be read (see limitations). The disagreement is recorded there.",
    "scope": {
     "column": "comment[instrument]",
     "all_rows": true,
@@ -288,7 +294,37 @@
     "basis": "direct"
    },
    "locators": {
-    "pride": "instruments; sampleProcessingProtocol"
+    "pride": "instruments; sampleProcessingProtocol",
+    "raw-instrument-block": "'Orbitrap Velos Pro' in 108 of 108 runs (serial SN04052B)"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "value": "LTQ Orbitrap Velos",
+      "locator": "instruments"
+     },
+     {
+      "source_id": "pride",
+      "value": "LTQ Orbitrap-VelosPro",
+      "locator": "sampleProcessingProtocol"
+     },
+     {
+      "source_id": "raw-instrument-block",
+      "locator": "instrument block (model name), 108 of 108 runs",
+      "value": "Orbitrap Velos Pro"
+     }
+    ],
+    "chosen": "NT=Orbitrap Velos Pro;AC=MS:1003096",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "LTQ Orbitrap Velos"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The raw files name the Orbitrap Velos Pro, which settles the instrument for the runs read; the earlier value 'LTQ Orbitrap Velos' was wrong."
    }
   },
   {
@@ -550,7 +586,7 @@
  ],
  "limitations": [
   "The publication (Plant J. 2022, DOI 10.1111/tpj.15925, PMID 35899408) is held by Europe PMC as an abstract only; no Methods section was available. Every method value therefore comes from the submitter's sampleProcessingProtocol / dataProcessingProtocol in the PRIDE record.",
-  "Instrument name disagreement: the PRIDE record states MS:1001742 'LTQ Orbitrap Velos', the deposit's sampleProcessingProtocol prose says 'LTQ Orbitrap-VelosPro' (Orbitrap Velos Pro would be MS:1003096). The deposited RAW files could not be inspected (AV-MG-1-1.raw is 537,893,836 bytes, above the 524,288,000-byte download limit), so the PRIDE CV term is used and the disagreement is left open.",
+  "Update 2026-12-23: the instrument block of all 108 raw files has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: Instrument name disagreement: the PRIDE record states MS:1001742 'LTQ Orbitrap Velos', the deposit's sampleProcessingProtocol prose says 'LTQ Orbitrap-VelosPro' (Orbitrap Velos Pro would be MS:1003096). The deposited RAW files could not be inspected (AV-MG-1-1.raw is 537,893,836 bytes, above the 524,288,000-byte download limit), so the PRIDE CV term is used and the disagreement is left open.",
   "comment[technical replicate] is not in the file: the deposit names no repeated injections, and the six runs per sample are fractions (fourth token of the run name), not technical replicates. '1' is not written as a placeholder.",
   "Reduction and alkylation reagents are not stated anywhere in the deposit (only the search modification 'Carbamidomethylation of cysteine' and the PRIDE PTM string 'iodoacetamide derivatized residue'), so comment[reduction reagent] and comment[alkylation reagent] were left out rather than inferred.",
   "The ripening-stage token in the run names is mapped to whole-plant Plant Ontology stages (PO:0007042 / PO:0007036 / PO:0007038): EFO and PO hold no term for the tomato stage names 'mature green', 'breaker' or 'red ripe' (checked with OLS), so the exact study wording is not preserved in the SDRF.",
@@ -558,11 +594,6 @@
   "pride.json gives pubmedID 0 and an empty doi; the PMID (35899408) and DOI (10.1111/tpj.15925) quoted here come from the Europe PMC record in evidence/manuscript.txt."
  ],
  "uncertainties": [
-  {
-   "column": "comment[instrument]",
-   "reason": "The PRIDE CV term is 'LTQ Orbitrap Velos' (MS:1001742) while the deposit's own protocol prose says 'LTQ Orbitrap-VelosPro' (MS:1003096). The RAW header, which would settle it, was not read because the file exceeds the download limit.",
-   "candidate_sources": "one deposited .raw file header (e.g. AV-MG-1-1.raw); Proteome Discoverer .msf files (AV-MG-1-1.msf) in the same deposit"
-  },
   {
    "column": "comment[fraction identifier]",
    "reason": "The 1-6 token of the run names is interpreted as the in-gel fraction of a GeLC-MS experiment; no deposited table states it explicitly.",

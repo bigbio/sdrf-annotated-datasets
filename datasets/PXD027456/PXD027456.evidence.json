@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD027456.sdrf.tsv",
- "artifact_sha256": "ba28e6a52db19f3a1edb7514eec4a8034ead9ca0d28ce0b48b43bf5dd35adc60",
+ "artifact_sha256": "270536b54d33190df6d9d5e19bb865cce32c4522e4085a49de51de3ed059f6c3",
  "dataset": "PXD027456",
  "sources": [
   {
@@ -160,11 +160,36 @@
    "location": "characteristics[age] rows 1-70",
    "value": "per-subject age in years from the deposited demographics table (94Y, 93Y, 92Y, 91Y, 89Y, 88Y, 91Y, 91Y, 85Y, 86Y for subjects A-J)",
    "source_ids": [
-    "demographics"
+    "demographics",
+    "manuscript"
    ],
-   "evidence": "The deposited demographics table gives Age for each of the 10 subjects repeated on each of their 7 fraction rows; written with the Y unit required by the column pattern.",
+   "evidence": "Re-check of 2026-12-23: the value is right. There is no conflict: \"mean age Alzheimer's disease = 77.6 \u00b1 10.4 years, mean age Control = 69 \u00b1 19.8 years\" describes the other cohort, the immunostained (anti-GSK3\u03b2) paraffin sections, which came from the Penn Memory Center. The proteomics cohort is in the paper's Table 1: Age mean (SD) AD 89.8 (2.77), Control 90.2 (3.42), median 91.0 / 91.0, range 86.0-93.0 / 85.0-94.0. The deposited per-subject table gives exactly these figures (AD 93, 91, 88, 91, 86; Control 94, 92, 89, 91, 85). Checked: 70 of 70 rows compared with the deposited table (age, disease, fraction, subject): no difference. Before the re-check: The deposited demographics table gives Age for each of the 10 subjects repeated on each of their 7 fraction rows; written with the Y unit required by the column pattern.",
    "locators": {
     "demographics": "column Age: A=94, B=93, C=92, D=91, E=89, F=88, G=91, H=91, I=85, J=86"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "demographics",
+      "value": "85-94",
+      "locator": "column Age"
+     },
+     {
+      "source_id": "manuscript",
+      "value": "AD 77.6 +/- 10.4",
+      "locator": "line 78 and Table 1 caption"
+     }
+    ],
+    "chosen": "per-subject age in years from the deposited demographics table (94Y, 93Y, 92Y, 91Y, 89Y, 88Y, 91Y, 91Y, 85Y, 86Y for subjects A-J)",
+    "rejected": [
+     {
+      "source_id": "manuscript",
+      "value": "AD 77.6 +/- 10.4"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The mean ages quoted from the paper belong to its immunostaining cohort; Table 1 of the paper gives the proteomics cohort and agrees with the deposited ages."
    }
   },
   {
@@ -485,23 +510,19 @@
  "limitations": [
   "The SDRF-Proteomics community repository lookup (Step 0.5 audit, `sdrf-tools curated`) returned HTTP 403 rate limit, so no existing annotation of PXD027456 could be audited; the request explicitly chose 'reannotate'.",
   "Per-subject sex is not stated anywhere in the evidence: the deposited demographics_table.csv has only SampleID, Subject, Fraction, Condition, Age and PMI, and the manuscript reports only group percentages (per cent female AD = 40%, Control = 60%). characteristics[sex] is therefore 'not available' on every row.",
-  "The subject ages in the deposited demographics_table.csv (85-94 years) do not match the group means quoted in the manuscript for the histology cohort (mean age Alzheimer's disease = 77.6 +/- 10.4, Control = 69 +/- 19.8); the per-sample deposited table was used and the disagreement is recorded here.",
+  "Update 2026-12-23: the quoted means belong to another cohort of the paper; its Table 1 agrees with the deposited ages. See the claim. Published text of this limitation: The subject ages in the deposited demographics_table.csv (85-94 years) do not match the group means quoted in the manuscript for the histology cohort (mean age Alzheimer's disease = 77.6 +/- 10.4, Control = 69 +/- 19.8); the per-sample deposited table was used and the disagreement is recorded here.",
   "comment[technical replicate] is absent: each file is one single-shot injection of one fraction and no source states that any injection was repeated. A placeholder 1 was deliberately not written (parse_sdrf warns about the missing recommended column).",
   "comment[fragment mass tolerance] 20 ppm is the FTMS entry of the deposited MaxQuant mqpar file (msmsParamsArray/MatchTolerance); it is MaxQuant's instrument-class default rather than a per-run submitter setting. The precursor tolerance 4.5 ppm comes from mainSearchTol of the same file. The manuscript states no mass tolerances.",
   "The deposited MaxQuant parameters name the enzyme 'Trypsin/P' while the manuscript says trypsin; the SDRF carries the single PSI-MS term Trypsin (MS:1001251).",
   "The run letter in the file names (A-J) is mapped to disease status and age only through the deposited demographics_table.csv (column Subject/Condition/Age); no other file in the deposit links run names to subjects.",
-  "The deposited result archive txt.zip was not downloaded (size not checked against the 524288000-byte limit and no needed value lives only there); modifications, enzyme, tolerances and label were read from mqpar_txt.txt and PRIDE."
+  "The deposited result archive txt.zip was not downloaded (size not checked against the 524288000-byte limit and no needed value lives only there); modifications, enzyme, tolerances and label were read from mqpar_txt.txt and PRIDE.",
+  "Found in the re-check of 2026-12-23: characteristics[organism part] says brain; the paper and the PRIDE sample protocol name the angular gyrus (UBERON:0002686). Not corrected here."
  ],
  "uncertainties": [
   {
    "column": "comment[fragment mass tolerance]",
    "reason": "The deposited mqpar_txt.txt states FTMS MatchTolerance 20 ppm, which is also MaxQuant's built-in instrument-class default and cannot be distinguished from a submitter choice; the correct value could be 'not available' instead.",
    "candidate_sources": "evidence/mqpar_txt.txt msmsParamsArray; MaxQuant documentation of default MS/MS tolerances; the paper's methods (silent)"
-  },
-  {
-   "column": "characteristics[age]",
-   "reason": "The deposited per-sample demographics table (ages 85-94) disagrees with the group means printed in the manuscript (AD 77.6 +/- 10.4, Control 69 +/- 19.8), so one of the two sources is wrong for these subjects.",
-   "candidate_sources": "evidence/demographics_table.csv vs evidence/manuscript.txt line 78 and Table 1 caption"
   },
   {
    "column": "characteristics[organism part]",

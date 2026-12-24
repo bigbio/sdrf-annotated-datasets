@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD020816.sdrf.tsv",
- "artifact_sha256": "a9ae7ce8ab9f783f2cb0017dfa12fea9d90a6059acabb63a67ec8ae75ab4c459",
+ "artifact_sha256": "d6c1044b47e16e40781f6262e50376c569973c22a75e5113dd6adda339729945",
  "dataset": "PXD020816",
  "sources": [
   {
@@ -71,6 +71,11 @@
    "kind": "supplementary",
    "location": "Same publisher supplementary, Supplemental Table 3 file https://ars.els-cdn.com/content/image/1-s2.0-S1874391920303742-mmc3.xlsx, copy revised/supplementary/mmc3.xlsx",
    "sha256": "1f2f3e1d7c39366a8f2134d8bb0aa77075337b3717877be9ec3b9d0ff8c248d1"
+  },
+  {
+   "id": "sequest-params",
+   "kind": "code-repository",
+   "location": "https://proteome.gs.washington.edu/software/crawdad/paper_data/sqts/sequest.params"
   }
  ],
  "claims": [
@@ -871,6 +876,30 @@
       "all_labels": true
      }
     ]
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw-header",
+      "value": "Orbitrap Fusion",
+      "locator": "UTF-16 instrument block, e.g. m22507.raw"
+     },
+     {
+      "source_id": "manuscript",
+      "value": "Orbitrap Lumos",
+      "locator": "Methods"
+     }
+    ],
+    "chosen": "NT=Orbitrap Fusion;AC=MS:1002416",
+    "rejected": [
+     {
+      "source_id": "manuscript",
+      "value": "Orbitrap Lumos"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The RAW header of every m-series file names the Orbitrap Fusion while the Methods mention only an Orbitrap Lumos; the machine-written header is used."
    }
   },
   {
@@ -1623,18 +1652,44 @@
    "value": "0.9 Da",
    "source_ids": [
     "manuscript",
-    "mzidentml"
+    "mzidentml",
+    "sequest-params"
    ],
-   "evidence": "The Methods set the product ion tolerance to 0.9 Da (ion-trap MS2). The deposited mzIdentML writes fragment tolerance 0 because a unit-resolution ion-trap search uses nominal fragments; the publication value is used and the disagreement is recorded in the report.",
+   "evidence": "Re-check of 2026-12-23: the value is right. The mzIdentML gives no competing tolerance. Its parameter block is a SEQUEST template with <userParam name=\"fragment_ion_tolerance\" value=\"0.0000\"/>, no unit and no FragmentTolerance element, and 0.0 is that parameter's neutral setting (a published sequest.params file comments it 'leave at 0.0 unless you have really poor data'). The scores in the file point to Comet, not SEQUEST: in the 243 matches read of 415107_m22443_EC4T.mzIdentML, the 'SEQUEST:spscore' field runs from 4.81e-06 to 999.0 and is lowest for the best matches, which is how Comet reports its expectation value, and the paper names Comet. The only product ion tolerance any source states for this dataset is 'The product ion tolerance was set to 0.9 Da', in the paper and in the PRIDE protocol. Checked: protocol block of 13 of 72 mzIdentML files, at least 2 from each of the 6 plexes; scores of 243 matches in 415107_m22443_EC4T.mzIdentML. Before the re-check: The Methods set the product ion tolerance to 0.9 Da (ion-trap MS2). The deposited mzIdentML writes fragment tolerance 0 because a unit-resolution ion-trap search uses nominal fragments; the publication value is used and the disagreement is recorded in the report.",
    "locators": {
     "manuscript": "'The product ion tolerance was set to 0.9 Da. These wide mass tolerance windows were chosen to maximize sensitivity in conjunction with Comet'",
-    "mzidentml": "SpectrumIdentificationProtocol fragment tolerance 0 Da"
+    "mzidentml": "SpectrumIdentificationProtocol fragment tolerance 0 Da",
+    "sequest-params": "line 9"
    },
    "scope": {
     "column": "comment[fragment mass tolerance]",
     "basis": "direct",
     "all_rows": true,
     "expected_rows": 432
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "manuscript",
+      "value": "0.9 Da",
+      "locator": "'The product ion tolerance was set to 0.9 Da'"
+     },
+     {
+      "source_id": "mzidentml",
+      "value": "0",
+      "locator": "SpectrumIdentificationProtocol fragment tolerance 0 Da"
+     }
+    ],
+    "chosen": "0.9 Da",
+    "rejected": [
+     {
+      "source_id": "mzidentml",
+      "value": "0"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "The mzIdentML's 'fragment_ion_tolerance 0.0000' has no unit and sits in a SEQUEST template block, where 0.0 is the neutral setting; it states no tolerance. 0.9 Da is the only one any source states."
    }
   },
   {
@@ -1856,7 +1911,7 @@
   "Replicate numbering inside a growth medium group is a labelling, not a paper-stated order: Supplemental Tables 1-3 give the channel->medium map but not which channel is replicate 1, 2 or 3, and Supplemental Figure 2 ('TMT6-plex layouts'), which may order them, is an image that could not be read in this environment (the figure's caption text was read from revised/supplementary/mmc10.docx). The three channels of a medium are therefore numbered in channel order, and the LysC-only plexes, which are 'new sets of biological triplicates', continue at 4-6.",
   "Growth medium is carried by an explicit free-text characteristics[growth medium] column because no term registered for ms-proteomics@2.0.0 covers it ('culture medium' is cell-lines-only, 'growth condition' plants-only, 'environmental medium' human-gut/metaproteomics/soil/water). characteristics[treatment] was tried and reverted: its value vocabulary is NCIT/EFO and parse_sdrf answers 'Term LB ... exact synonym of Pound (NCIT:C48531)' for the medium abbreviations.",
   "Instrument: PRIDE lists both Orbitrap Fusion Lumos and Orbitrap Fusion; the Methods name only 'an Orbitrap Lumos'. The RAW headers resolve it (a-series = Fusion Lumos, m-series = Fusion) and were used.",
-  "Fragment tolerance: the manuscript states 0.9 Da, the deposited mzIdentML writes 0 Da (nominal ion-trap fragments). The publication value 0.9 Da is in the SDRF.",
+  "Update 2026-12-23: settled by a re-check of the sources, see the claim. Published text of this limitation: Fragment tolerance: the manuscript states 0.9 Da, the deposited mzIdentML writes 0 Da (nominal ion-trap fragments). The publication value 0.9 Da is in the SDRF.",
   "Precursor/fragment libraries: the deposited searches use 2017-08-21_Ecoli.fasta and Pombe.fasta while the Methods say December 2019 UniProt; there is no SDRF column for the search database, so the mismatch is only recorded here.",
   "The deposited spreadsheet 2020_ECSCSP.xlsx labels the two E. coli columns 'LysC only' and 'LysC/Trypsin' the opposite way round from the file names and the search enzymes; the file names (EC4L/EC4T) plus the mzIdentML enzyme site regexp were used, so m22440-m22451 = LysC/trypsin and m22507-m22518 = LysC-only.",
   "The manuscript describes '24 super-fractions' per plex while the deposit contains 12 runs per plex (72 runs = 6 plexes x 12); fraction identifiers 1-12 describe the deposited runs, not the 24 super-fractions.",

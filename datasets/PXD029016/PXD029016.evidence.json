@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD029016.sdrf.tsv",
-  "artifact_sha256": "932a9d91bf3b154452a65bcd666e95d3472be7d1a9e9daa5f6766abd7547e719",
+  "artifact_sha256": "f8252a17cc30b6f6d9974cf9dc4e78f844d29ecba8c2420957b6f4419cbd4f77",
   "dataset": "PXD029016",
   "sources": [
     {
@@ -46,6 +46,11 @@
       "id": "tool",
       "kind": "tool",
       "location": "sdrf-tools build (SDRF written by the builder, annotation entered manually)"
+    },
+    {
+      "id": "wiff-instrument",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/07/PXD029016/ (instrument entry 'Component ID' in the Log stream of 45 of 45 deposited .wiff files, read by HTTP range requests on 2026-12-23)"
     }
   ],
   "claims": [
@@ -419,12 +424,14 @@
       "value": "NT=TripleTOF 5600;AC=MS:1000932",
       "source_ids": [
         "pride",
-        "manuscript"
+        "manuscript",
+        "wiff-instrument"
       ],
-      "evidence": "PRIDE instruments = MS:1000932 TripleTOF 5600. The publication calls the same instrument 'Sciex 5600+ Triple-TOF'; the disagreement is recorded in limitations (the RAW header could not be read, so the PRIDE record is used).",
+      "evidence": "Re-check of 2026-12-23: the instrument entry 'Component ID' in the Log stream of the .wiff files names 'Triple TOF 5600' in 45 of 45 runs (serial AY21551105). This confirms the value and settles the disagreement. Before the re-check: PRIDE instruments = MS:1000932 TripleTOF 5600. The publication calls the same instrument 'Sciex 5600+ Triple-TOF'; the disagreement is recorded in limitations (the RAW header could not be read, so the PRIDE record is used).",
       "locators": {
         "pride": "instruments[0] = MS:1000932 TripleTOF 5600",
-        "manuscript": "line 100: 'analyzed in Sciex 5600+ Triple-TOF mass spectrometer coupled with ChromXP ...'"
+        "manuscript": "line 100: 'analyzed in Sciex 5600+ Triple-TOF mass spectrometer coupled with ChromXP ...'",
+        "wiff-instrument": "'Triple TOF 5600' in 45 of 45 runs (serial AY21551105)"
       },
       "scope": {
         "column": "comment[instrument]",
@@ -432,7 +439,36 @@
         "all_rows": true,
         "expected_rows": 45
       },
-      "id": "comment_instrument"
+      "id": "comment_instrument",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "value": "TripleTOF 5600",
+            "locator": "instruments[0]"
+          },
+          {
+            "source_id": "manuscript",
+            "value": "Sciex 5600+ Triple-TOF",
+            "locator": "line 100"
+          },
+          {
+            "source_id": "wiff-instrument",
+            "locator": "instrument entry 'Component ID' in the Log stream, 45 of 45 runs",
+            "value": "Triple TOF 5600"
+          }
+        ],
+        "chosen": "NT=TripleTOF 5600;AC=MS:1000932",
+        "rejected": [
+          {
+            "source_id": "manuscript",
+            "value": "Sciex 5600+ Triple-TOF"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The raw files name the TripleTOF 5600, which settles the instrument for the runs read."
+      }
     },
     {
       "location": "comment[cleavage agent details] all comment columns",
@@ -693,8 +729,8 @@
     }
   ],
   "limitations": [
-    "Dissociation/activation method: no consulted source states it. The publication describes IDA on a 5600+ with iTRAQ collision-energy settings (lines 100, 116) but names no activation type; the PRIDE record has none; the prefill carried no RAW-derived value. comment[dissociation method] is 'not available' and `parse_sdrf convert-openms` therefore warns 'No dissociation method provided. Assuming HCD.'",
-    "Instrument model disagreement: the PRIDE record and MS:1000932 say 'TripleTOF 5600'; the publication (line 100) says 'Sciex 5600+ Triple-TOF'. The RAW/WIFF header could not be read in this environment, so the PRIDE record was used (RAW header would outrank it).",
+    "Update 2026-12-23: the raw files have been read since for comment[instrument]; see the claims on it. Published text of this limitation: Dissociation/activation method: no consulted source states it. The publication describes IDA on a 5600+ with iTRAQ collision-energy settings (lines 100, 116) but names no activation type; the PRIDE record has none; the prefill carried no RAW-derived value. comment[dissociation method] is 'not available' and `parse_sdrf convert-openms` therefore warns 'No dissociation method provided. Assuming HCD.'",
+    "Update 2026-12-23: the instrument entry 'Component ID' in the Log stream of all 45 .wiff files has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: Instrument model disagreement: the PRIDE record and MS:1000932 say 'TripleTOF 5600'; the publication (line 100) says 'Sciex 5600+ Triple-TOF'. The RAW/WIFF header could not be read in this environment, so the PRIDE record was used (RAW header would outrank it).",
     "Design map is inferred from file names: the deposit does not document which run belongs to which biological replicate. Interpretation used: the B-token of PH<t>H[B<n>]R<k>.wiff separates biological replicates (absent = replicate 1, B2 = 2, B3 = 3) and R1-R3 are the three replicate LC-MS runs of one sample, because the 15 ProteinPilot result files are named BR1/BR2/BR3 per time point (F000045_BR1_6HR.csv ... F000059_BR3_12HR.csv, one group per time point and replicate).",
     "Fractionation: no fractionation is described for this phosphoproteome; comment[fraction identifier] is 1 on every row. The '11 fractions for each biological replicate' sentence (line 98) belongs to the iTRAQ proteome protocol of PXD029010.",
     "Labelling: the PRIDE quantification field says emPAI and the record's experiment type says affinity purification; the actual downstream configuration is metal-oxide (TiO2) phosphopeptide enrichment without any isobaric reagent (the iTRAQ 4-plex protocol in the paper produced PXD029010), so comment[label] is 'label free sample'. The affinity-proteomics template was not applied because it covers Olink/SomaScan/NULISA assays.",
@@ -717,11 +753,6 @@
       "column": "characteristics[biological replicate] / comment[technical replicate]",
       "reason": "The mapping of run names to biological replicate and to replicate injection is inferred (B-token = replicate, R1-R3 = triplicate runs) and never stated by the deposit.",
       "candidate_sources": "deposited ProteinPilot group files F0000xx.dat (which runs each group contains), Supplementary Data of the publication"
-    },
-    {
-      "column": "comment[instrument]",
-      "reason": "PRIDE record says TripleTOF 5600, the publication says Sciex 5600+; the RAW header, which outranks both, was not read.",
-      "candidate_sources": "PH*.wiff header / PH*.wiff.scan instrument section"
     },
     {
       "column": "comment[modification parameters]",

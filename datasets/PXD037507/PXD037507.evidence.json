@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD037507.sdrf.tsv",
- "artifact_sha256": "4bc721ec89b4d04d77e5fec74bc1c919417dcf5217d036bec2113fe00b7de260",
+ "artifact_sha256": "2ba3087d9d517188a22275db2a94a872dc3abc2fe98e394105f26d5aadad4b11",
  "dataset": "PXD037507",
  "sources": [
   {
@@ -26,6 +26,11 @@
    "id": "spec",
    "kind": "specification",
    "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc and sdrf-templates/templates.yaml"
+  },
+  {
+   "id": "wiff-instrument",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD037507/ (instrument entry 'Component ID' in the Log stream of 62 of 62 deposited .wiff files, read by HTTP range requests on 2026-12-23)"
   }
  ],
  "analyses": [
@@ -343,21 +348,52 @@
   {
    "id": "comment-instrument",
    "location": "comment[instrument] rows 1-62",
-   "value": "NT=TripleTOF 5600;AC=MS:1000932",
+   "value": "NT=TripleTOF 5600+;AC=MS:1002584",
    "source_ids": [
     "pride",
-    "manuscript"
+    "manuscript",
+    "wiff-instrument"
    ],
-   "evidence": "pride.json instruments: MS:1000932 'TripleTOF 5600'. The publication names the newer model: 'Shotgun proteomic analyses have been performed with AB SCIEX TripleTOF(R) 5600+ integrated to Eksigent ekspert nanoLC 400 System'. MS:1002584 'TripleTOF 5600+' exists in the MS ontology (OLS lookup), but the raw header that would settle the disagreement is not readable (.wiff OLE compound file, empty acquisition-method stream, no '5600'/'TripleTOF' string in the probed ranges), so the deposited record is followed.",
+   "evidence": "Re-check of 2026-12-23: the instrument entry 'Component ID' in the Log stream of the .wiff files names 'TripleTOF 5600+' in 62 of 62 runs (serial BN21731310). This settles the disagreement; the earlier value 'TripleTOF 5600' was wrong. Before the re-check: pride.json instruments: MS:1000932 'TripleTOF 5600'. The publication names the newer model: 'Shotgun proteomic analyses have been performed with AB SCIEX TripleTOF(R) 5600+ integrated to Eksigent ekspert nanoLC 400 System'. MS:1002584 'TripleTOF 5600+' exists in the MS ontology (OLS lookup), but the raw header that would settle the disagreement is not readable (.wiff OLE compound file, empty acquisition-method stream, no '5600'/'TripleTOF' string in the probed ranges), so the deposited record is followed.",
    "locators": {
     "pride": "instruments[0]",
-    "manuscript": "Material and methods > Mass spectrometry analysis"
+    "manuscript": "Material and methods > Mass spectrometry analysis",
+    "wiff-instrument": "'TripleTOF 5600+' in 62 of 62 runs (serial BN21731310)"
    },
    "scope": {
     "column": "comment[instrument]",
     "all_rows": true,
     "expected_rows": 62,
     "basis": "direct"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "value": "TripleTOF 5600",
+      "locator": "instruments[0]"
+     },
+     {
+      "source_id": "manuscript",
+      "value": "TripleTOF(R) 5600+",
+      "locator": "Material and methods > Mass spectrometry analysis"
+     },
+     {
+      "source_id": "wiff-instrument",
+      "locator": "instrument entry 'Component ID' in the Log stream, 62 of 62 runs",
+      "value": "TripleTOF 5600+"
+     }
+    ],
+    "chosen": "NT=TripleTOF 5600+;AC=MS:1002584",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "TripleTOF 5600"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The raw files name the TripleTOF 5600+, which settles the instrument for the runs read; the earlier value 'TripleTOF 5600' was wrong."
    }
   },
   {
@@ -603,7 +639,7 @@
  ],
  "limitations": [
   "Design - serum arm: the publication's central contrast is 29 A. baumannii-infected ICU patients vs 13 non-infected ICU controls vs 3 healthy external controls, and it states that 'patients' sera and control sera' were used separately, but no source maps a run, Smp/DK sample token or AbYb/GMP pool token to one of the three arms: the PRIDE record has no per-sample annotation (sampleAttributes lists only the organism), the publication has no per-run table, the Frontiers supplementary material is only linked (Europe PMC's supplementaryFiles endpoint answered HTTP 429 and the article page exposes no attachment URL), and the .group sidecars carry no readable sample metadata. characteristics[serum group] is therefore 'not available' on all 62 rows and no factor value column is created for it: a factor that is 'not available' on every row carries no comparison. The recoverable compared variables are the antigen fraction (factor value[sample material], 3 levels) and the strain (factor value[strain], 2 levels).",
-  "Instrument: the PRIDE record says 'TripleTOF 5600' (MS:1000932) while the publication says 'AB SCIEX TripleTOF(R) 5600+'; the MS ontology has a distinct term for the latter (MS:1002584). The .wiff files are OLE compound files with empty acquisition-method streams and no 'TripleTOF'/'5600' string in the ranges probed, so the raw header could not settle it; the deposited record is followed and the disagreement is left open.",
+  "Update 2026-12-23: the instrument entry 'Component ID' in the Log stream of all 62 .wiff files has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: Instrument: the PRIDE record says 'TripleTOF 5600' (MS:1000932) while the publication says 'AB SCIEX TripleTOF(R) 5600+'; the MS ontology has a distinct term for the latter (MS:1002584). The .wiff files are OLE compound files with empty acquisition-method streams and no 'TripleTOF'/'5600' string in the ranges probed, so the raw header could not settle it; the deposited record is followed and the disagreement is left open.",
   "Mass tolerances: no source states a precursor or fragment tolerance. The 62 deposited .group files are ProteinPilot result containers (binary/compressed streams, no plaintext parameter text in a 256 KB range read) and no parameter file (mqpar.xml, fragger.params, ProteinPilot parameters) is deposited, so both tolerances are 'not available'; parse_sdrf convert-openms therefore stops on them.",
   "Dissociation method: not stated by the PRIDE record, the publication or any readable deposited file; written as 'not available'.",
   "Rows 29-34 (160524 series): the file name says '_S_' but the runs re-inject the resistant-strain samples of rows 18-23 (identical pool tokens in the same order, 'R_RR_160501/160502/160503' naming the dates of rows 18-23, .group 'Run_on_DB_R_160201'). They are annotated with the resistant strain and linked to rows 18-23 as their second injection; the '_S_' in the name is a residue of the submitter's naming and is contradicted by three concordant sources.",
@@ -617,11 +653,6 @@
    "column": "characteristics[serum group]",
    "reason": "The paper's central contrast is patient sera vs ICU control sera vs healthy control sera, but no source maps a run, sample token or pool token to one of the three arms: the PRIDE record has no per-sample annotation, the publication has no per-run table, and the .group sidecars carry no readable sample metadata. Kept 'not available' on all 62 rows.",
    "candidate_sources": "Frontiers supplementary material of doi:10.3389/fimmu.2022.1001633 (linked only; Europe PMC supplementaryFiles answered HTTP 429, the article page exposes no attachment URL); the submitter's own sample sheet (Servet Ozcan, Erciyes University); the .group file headers"
-  },
-  {
-   "column": "comment[instrument]",
-   "reason": "PRIDE record says MS:1000932 'TripleTOF 5600', the publication says 'TripleTOF(R) 5600+', for which the MS ontology has MS:1002584; no raw header is readable to settle it. The deposited record is followed.",
-   "candidate_sources": "the .wiff instrument method stream (empty in the probed run) or the Analyst acquisition method file; sdrf-tools techsdrf"
   },
   {
    "column": "comment[dissociation method]",

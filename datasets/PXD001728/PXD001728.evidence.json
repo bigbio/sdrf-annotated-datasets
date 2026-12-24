@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD001728.sdrf.tsv",
-  "artifact_sha256": "8ad86aabca34d90ab14a5b8803254e4fc97a7a80058c25038cb9de9974bd5d33",
+  "artifact_sha256": "8f4222bd7db6d4df58171e3814e8730ede5a0f0baefec8b36f4514abbd9bdec8",
   "dataset": "PXD001728",
   "sources": [
     {
@@ -28,6 +28,16 @@
       "id": "sheet",
       "kind": "derived-evidence",
       "location": "PXD001728.sheet.md - pattern-built evidence sheet (methods excerpt, term matches, design from file names)"
+    },
+    {
+      "id": "mzml-instrument",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/03/PXD001728/ (instrumentConfiguration of all 150 deposited mzML files)"
+    },
+    {
+      "id": "mzml-activation",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/03/PXD001728/ (activation element of the MS2 spectra read in each of the 150 deposited mzML files)"
     }
   ],
   "claims": [
@@ -4351,22 +4361,53 @@
     },
     {
       "location": "comment[instrument] rows 1-150",
-      "value": "NT=LTQ Orbitrap;AC=MS:1000449",
+      "value": "NT=LTQ Orbitrap XL;AC=MS:1000556",
       "source_ids": [
         "pride",
-        "paper"
+        "paper",
+        "mzml-instrument"
       ],
-      "evidence": "pride.json instruments: MS:1000449 'LTQ Orbitrap'. DISAGREEMENT: the manuscript is more specific - 'MS analyses were performed on a LTQ-Orbitrap XL (Thermo Fisher Scientific)'. No RAW header was read, so the PRIDE record value is kept and the disagreement recorded.",
+      "evidence": "Re-check of 2026-12-23: the header of every deposited mzML file (150 of 150) names 'LTQ Orbitrap XL' (MS:1000556, serial 01781B), as the paper does. The earlier value 'LTQ Orbitrap' was wrong. Before the re-check: pride.json instruments: MS:1000449 'LTQ Orbitrap'. DISAGREEMENT: the manuscript is more specific - 'MS analyses were performed on a LTQ-Orbitrap XL (Thermo Fisher Scientific)'. No RAW header was read, so the PRIDE record value is kept and the disagreement recorded.",
       "id": "comment[instrument]",
       "locators": {
         "pride": "instruments[0]",
-        "paper": "EXPERIMENTAL PROCEDURES > nanoESI LC-MS/MS for Protein Analyses"
+        "paper": "EXPERIMENTAL PROCEDURES > nanoESI LC-MS/MS for Protein Analyses",
+        "mzml-instrument": "'LTQ Orbitrap XL' in 150 of 150 runs (serial 01781B)"
       },
       "scope": {
         "column": "comment[instrument]",
         "basis": "direct",
         "all_rows": true,
         "expected_rows": 150
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "value": "LTQ Orbitrap",
+            "locator": "instruments[0]"
+          },
+          {
+            "source_id": "paper",
+            "value": "LTQ-Orbitrap XL",
+            "locator": "EXPERIMENTAL PROCEDURES > nanoESI LC-MS/MS for Protein Analyses"
+          },
+          {
+            "source_id": "mzml-instrument",
+            "locator": "mzML instrument configuration, 150 of 150 runs",
+            "value": "LTQ Orbitrap XL"
+          }
+        ],
+        "chosen": "NT=LTQ Orbitrap XL;AC=MS:1000556",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "LTQ Orbitrap"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The headers of the deposited mzML files name the LTQ Orbitrap XL, which settles the instrument for the runs read; the earlier value 'LTQ Orbitrap' was wrong."
       }
     },
     {
@@ -4463,16 +4504,24 @@
     },
     {
       "location": "comment[dissociation method] rows 1-150",
-      "value": "not available",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
       "source_ids": [
         "pride",
-        "paper"
+        "paper",
+        "mzml-activation"
       ],
-      "evidence": "Reserved word: no available source names the activation type. The prefill carries no instrument-method value, the manuscript's nanoESI section names no CID/HCD, and no RAW header was read. Not guessed.",
+      "evidence": "Re-check of 2026-12-23: the MS2 spectra read in each deposited mzML file (150 of 150, part of each file) carry MS:1000133 'collision-induced dissociation' at collision energy 35. Before the re-check: Reserved word: no available source names the activation type. The prefill carries no instrument-method value, the manuscript's nanoESI section names no CID/HCD, and no RAW header was read. Not guessed.",
       "id": "comment[dissociation method]",
       "locators": {
         "pride": "dataProcessingProtocol",
-        "paper": "EXPERIMENTAL PROCEDURES > nanoESI LC-MS/MS for Protein Analyses"
+        "paper": "EXPERIMENTAL PROCEDURES > nanoESI LC-MS/MS for Protein Analyses",
+        "mzml-activation": "activation: MS:1000133 collision-induced dissociation"
+      },
+      "scope": {
+        "column": "comment[dissociation method]",
+        "all_rows": true,
+        "expected_rows": 150,
+        "basis": "direct"
       }
     },
     {
@@ -4537,7 +4586,7 @@
     }
   ],
   "limitations": [
-    "comment[dissociation method] is 'not available': no available source (prefill, PRIDE record, manuscript, sheet) names the activation type and no RAW header or instrument method was read. parse_sdrf convert-openms therefore warns 'No dissociation method provided. Assuming HCD.' for all 150 runs.",
+    "Update 2026-12-23: the activation term of the deposited mzML files says CID; the column is filled now. Published text of this limitation: comment[dissociation method] is 'not available': no available source (prefill, PRIDE record, manuscript, sheet) names the activation type and no RAW header or instrument method was read. parse_sdrf convert-openms therefore warns 'No dissociation method provided. Assuming HCD.' for all 150 runs.",
     "The modification list contains only what pride.json dataProcessingProtocol names (Oxidation dynamic on M, di-Gly/GG dynamic on K). A fixed alkylation such as carbamidomethyl is nowhere stated in the downloaded sources; the deposited *.pep.xml search headers were not downloaded to check for one.",
     "Only the 14N (non-labelled) subset of the described 15N SILIP experiment is in the deposited run list (pride.json submissionType 'PARTIAL'); the 15N-labelled runs that would carry a heavy label are absent, so comment[label] is 'label free sample' for every run although the protocol mentions 15N labelling (sdrf-tools reconcile reports this as labelled_annotated_as_label_free).",
     "The meaning of the numeric prefix of the recovery-series run names (0, 10, 11, 12, 13, 14) is not stated in any available source. characteristics[sampling time] carries the day token read off the file name (basis inferred), and the three '0'-prefixed samples are left 'not available'.",
@@ -4545,9 +4594,10 @@
     "Two day-10 groups exist (recovery series token '10' with the 14N token, and the C10L/D10*/C10R/D10R series without it); the SDRF distinguishes them by growth condition, but which of the two is the 10 DOD (pre-rewatering) harvest and which is a post-rewatering harvest is not stated by any source.",
     "Which of the two deposited runs of a biological sample is technical replicate 1 and which is 2 is not stated; the order follows the file names (plain stem first, date-suffixed or '1'-suffixed stem second).",
     "characteristics[developmental stage] is 'not available': the manuscript only says 'Six week old plants' and no ontologised developmental stage is given.",
-    "Instrument disagreement: pride.json MS:1000449 'LTQ Orbitrap' vs manuscript 'LTQ-Orbitrap XL'. No RAW header was read; the PRIDE record value is used.",
+    "Update 2026-12-23: the headers of the 150 deposited mzML files have been read since; comment[instrument] is settled (see its claim). Published text of this limitation: Instrument disagreement: pride.json MS:1000449 'LTQ Orbitrap' vs manuscript 'LTQ-Orbitrap XL'. No RAW header was read; the PRIDE record value is used.",
     "The PRIDE record carries no DOI (doi = ''); the publication is cited as PMID 27001437 (Lyon D et al., Mol Cell Proteomics 2016) from pride.json references.",
-    "No raw file was downloaded (the deposit only holds .mzML/.pep.xml), so no value was verified against an instrument method or a MS1/MS2 header, and no search parameter file was read beyond pride.json's data-processing protocol."
+    "Update 2026-12-23: the headers of the 150 mzML files have been read since; they give the instrument model and its serial number. Published text of this limitation: No raw file was downloaded (the deposit only holds .mzML/.pep.xml), so no value was verified against an instrument method or a MS1/MS2 header, and no search parameter file was read beyond pride.json's data-processing protocol.",
+    "Found in the re-check of 2026-12-23: there is no comment[collision energy] column; the deposited mzML files say 35. Not corrected here."
   ],
   "uncertainties": [
     {
@@ -4564,11 +4614,6 @@
       "column": "comment[modification parameters]",
       "reason": "A fixed alkylation (e.g. carbamidomethyl) may have been set in Proteome Discoverer 1.3 and is not stated by any downloaded source.",
       "candidate_sources": "deposited *.pep.xml SEQUEST/PD search headers, e.g. 10C14NLa_14.pep.xml or C10L_a.pep.xml"
-    },
-    {
-      "column": "comment[dissociation method]",
-      "reason": "No source names CID/HCD; the instrument method in the RAW files or the activation type in the pep.xml would settle it.",
-      "candidate_sources": "deposited *.pep.xml activation/SEQUEST params; RAW instrument method"
     },
     {
       "column": "characteristics[growth condition]",

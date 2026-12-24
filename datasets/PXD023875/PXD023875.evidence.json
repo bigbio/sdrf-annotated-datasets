@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD023875.sdrf.tsv",
+  "artifact_sha256": "a31d9e25ff875da392e4b99754947f2d9a5a512713ea799538b14a11b0337aff",
+  "dataset": "PXD023875",
+  "sources": [
+    {
+      "id": "pride-record",
+      "kind": "repository",
+      "location": "evidence/pride.json (PRIDE project record PXD023875, https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD023875)",
+      "sha256": "ac443d967da326b47ff7bce937a9e1ff592a952db16e419f3cebfff6bbd42483"
+    },
+    {
+      "id": "file-list",
+      "kind": "repository",
+      "location": "evidence/files.json (PRIDE file list, https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/03/PXD023875/)",
+      "sha256": "cbf990b6ba786e46ba2fb6acb714adceac0be1f062f511bf8ab5191f2ab786f9"
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt (Dick K et al., J Proteome Res 2021;20(11):4925-4947, DOI 10.1021/acs.jproteome.1c00138, PMID 34582199; Europe PMC holds the abstract only, no open full text)",
+      "sha256": "ffcddff2e6963df60072a0e8ef6d7e017fb76c3aba0c1931eccd1a991245d622"
+    },
+    {
+      "id": "ontology-cache",
+      "kind": "ontology",
+      "location": "~/.cache/sdrf-pipelines/ontologies/{bto,pride,psi-ms,mod}.parquet (offline sdrf-pipelines OLS cache; no live OLS reachable from this environment)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc (':spec-version: 2.0.0') and /opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+    },
+    {
+      "id": "build-tool",
+      "kind": "tool",
+      "location": "sdrf-tools v2.0.0 (sdrf-tools build/contract, sdrf-pipelines 2.0.0)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-name",
+      "location": "source name rows 1-36",
+      "value": "BM2363 ... BM2398 (one source name per deposited run, taken from the BM sample-id token of its file name)",
+      "source_ids": [
+        "file-list"
+      ],
+      "evidence": "Every deposited run file carries a unique sample-id token; the 36 run names contain 36 distinct BM numbers (BM2363-BM2398), so each run is one source. Example file name: HA180420_OT_BM2363-10_SOY-ALL1_NOTAG_CHAPS_UREA.mzXML.",
+      "locators": {
+        "file-list": "files[] entries 1-36"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-36",
+      "value": "study sample",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "The deposit describes one class of study samples (soybean seed protein extracts analysed by LC-MS/MS); it declares no control, calibration, blank, single-cell, multiplex or environmental sample.",
+      "locators": {
+        "pride-record": "title, sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-36",
+      "value": "Glycine max",
+      "source_ids": [
+        "pride-record",
+        "file-list"
+      ],
+      "evidence": "PRIDE organisms: NEWT:3847 Glycine max. The run names carry the SOY token and the project title is 'Human-Soybean Allergies: Elucidation of the Seed Proteome'. No human material is deposited (the human part of the study is computational PPI prediction).",
+      "locators": {
+        "pride-record": "organisms[0], sampleAttributes[0]",
+        "file-list": "files[] names containing _SOY-"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-36",
+      "value": "seed",
+      "source_ids": [
+        "pride-record",
+        "ontology-cache"
+      ],
+      "evidence": "sampleProcessingProtocol: 'Soybean field grown seeds harvested at R8 maturity stage (Ottawa) and dry seeds being used for seed protein extraction of MS run.' The bare label 'seed' resolves to BTO:0001226 in the offline ontology cache.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol",
+        "ontology-cache": "bto.parquet bto:0001226 'seed'"
+      }
+    },
+    {
+      "id": "growth-condition",
+      "location": "characteristics[growth condition] rows 1-36",
+      "value": "field grown",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "sampleProcessingProtocol: 'Soybean field grown seeds harvested at R8 maturity stage (Ottawa)'.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-36",
+      "value": "1, 2, 3 within each sample group, numbered in the deposit's BM (file-name) order",
+      "source_ids": [
+        "file-list"
+      ],
+      "evidence": "Each of the 12 group tokens (ALL1, ALL2, SDS1-SDS10) occurs in exactly three run names, i.e. three independent samples of the same group; they are numbered 1-3 in ascending BM order. The deposit states no replicate map, so this numbering encodes the replication that the file names show and claims nothing about which preparation each run is; distinct BM numbers are kept as distinct source names, which is consistent with three biological samples per group.",
+      "locators": {
+        "file-list": "files[] names, token 5 grouped; e.g. ALL1 = BM2363, BM2364, BM2365"
+      }
+    },
+    {
+      "id": "sample-group",
+      "location": "characteristics[sample group] and factor value[sample group] rows 1-36",
+      "value": "ALL1, ALL2, SDS1, SDS2, SDS3, SDS4, SDS5, SDS6, SDS7, SDS8, SDS9, SDS10 (three runs per group)",
+      "source_ids": [
+        "file-list"
+      ],
+      "evidence": "The only token that splits the 36 deposited run names into groups is the one after 'SOY-' and before '_NOTAG': ALL1/ALL2 (3 runs each) and SDS1-SDS10 (3 runs each). The deposit gives no legend for these tokens, so they are carried as free text exactly as deposited.",
+      "locators": {
+        "file-list": "files[] names, token 5"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-36",
+      "value": "file stem of each run (e.g. HA180420_OT_BM2363-10_SOY-ALL1_NOTAG_CHAPS_UREA)",
+      "source_ids": [
+        "file-list",
+        "build-tool"
+      ],
+      "evidence": "sdrf-tools build sets assay name to the data-file stem; one assay per run because each run is a separate source.",
+      "locators": {
+        "file-list": "files[]",
+        "build-tool": "build --samples samples.tsv --technical technical.tsv --files evidence/files.json"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-36",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec",
+        "pride-record"
+      ],
+      "evidence": "Value written by sdrf-tools build from the ms-proteomics v2.0.0 template; the experiment is LC-MS/MS shotgun proteomics (PRIDE experimentTypes PRIDE:0000429 Shotgun proteomics).",
+      "locators": {
+        "spec": "sdrf-templates/ms-proteomics 2.0.0",
+        "pride-record": "experimentTypes[0]"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-36",
+      "value": "HA180420_OT_BM2xxx-10_SOY-<group>_NOTAG_CHAPS_UREA.mzXML (36 names)",
+      "source_ids": [
+        "file-list"
+      ],
+      "evidence": "The 36 names are exactly the deposited run files (files[] of files.json). The deposit contains mzXML peak lists, not vendor RAW files.",
+      "locators": {
+        "file-list": "files[0..35]"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-36",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "README.adoc declares ':spec-version: 2.0.0'; a new SDRF declares the released 2.0.0 specification version.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc line 12"
+      }
+    },
+    {
+      "id": "sdrf-templates",
+      "location": "comment[sdrf template] (two columns) rows 1-36",
+      "value": "NT=ms-proteomics;VV=v2.0.0 | NT=plants;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "templates.yaml: ms-proteomics latest 2.0.0 (a core template, declared at latest); plants latest 1.1.0 and keeps its released version. ms-proteomics because the data are MS-based; plants because the organism is Glycine max.",
+      "locators": {
+        "spec": "sdrf-templates/templates.yaml: ms-proteomics (latest 2.0.0), plants (latest 1.1.0)"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-36",
+      "value": "NT=sdrf-tools;VV=v2.0.0",
+      "source_ids": [
+        "build-tool"
+      ],
+      "evidence": "The file was written by sdrf-tools build (sdrf-pipelines 2.0.0) from samples.tsv and technical.tsv; no other tool edited it.",
+      "locators": {
+        "build-tool": "sdrf-tools --version / pip show sdrf-pipelines (2.0.0)"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-36",
+      "value": "NT=data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "pride-record",
+        "ontology-cache"
+      ],
+      "evidence": "dataProcessingProtocol: 'The MS/MS spectra from each replicate chromatographic fractions was searched against reference Glycine max protein sequences using the SEQUEST/STATQUEST algorithm' - MS/MS spectra were acquired per precursor (DDA), and PRIDE lists the experiment type Shotgun proteomics. The PRIDE ontology cache gives pride:0000627 'data-dependent acquisition' (descendant of PRIDE:0000659); the parent check needs a live OLS lookup, which this offline environment cannot make.",
+      "locators": {
+        "pride-record": "dataProcessingProtocol, experimentTypes[0]",
+        "ontology-cache": "pride.parquet pride:0000627 'data-dependent acquisition'"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-36",
+      "value": "NT=Orbitrap Elite;AC=MS:1001910",
+      "source_ids": [
+        "pride-record",
+        "ontology-cache"
+      ],
+      "evidence": "PRIDE instruments: MS:1001910, which the submitter names 'LTQ Orbitrap Elite', with the run names carrying the OT token. The PSI-MS label of MS:1001910 is 'orbitrap elite' (ontology cache), so the PSI-MS label is written with the same accession; the submitter's wording is recorded here, not changed in substance. No vendor RAW file is deposited, so a RAW-header check of the instrument was impossible.",
+      "locators": {
+        "pride-record": "instruments[0]",
+        "ontology-cache": "psi-ms.parquet ms:1001910 'orbitrap elite'"
+      }
+    },
+    {
+      "id": "cleavage-agent-sentinel",
+      "location": "comment[cleavage agent details] rows 1-36",
+      "value": "not applicable",
+      "source_ids": [
+        "pride-record",
+        "publication",
+        "file-list"
+      ],
+      "evidence": "No available source names the protease: the PRIDE sampleProcessingProtocol only says 'Proteins were extracted from the soybean seeds with acetone precipitation method', the dataProcessingProtocol names the search engine (SEQUEST/STATQUEST) but no enzyme, the publication is abstract-only, no search-parameter file is deposited (files.json lists only mzXML, *_dta.tar.bz2, *_out.tar.bz2 and a FASTA), and 'not available' is rejected for this column. The sentinel therefore records 'not stated by the deposit' and is listed in limitations and uncertainties.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol, dataProcessingProtocol",
+        "publication": "abstract",
+        "file-list": "other_files[]"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-36",
+      "value": "label free sample",
+      "source_ids": [
+        "pride-record",
+        "file-list"
+      ],
+      "evidence": "PRIDE quantificationMethods is PRIDE:0000435 'Peptide counting' (spectral counting, not a reporter/sILAC reagent), the run names carry the NOTAG token (no affinity tag), and no TMT/iTRAQ/SILAC reagent appears in any available source, so the runs are label free.",
+      "locators": {
+        "pride-record": "quantificationMethods[0]",
+        "file-list": "files[] names containing _NOTAG_"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-36",
+      "value": "1",
+      "source_ids": [
+        "file-list",
+        "build-tool"
+      ],
+      "evidence": "Each row is one deposited run file listed as a single file in samples.tsv (no comma list), and the deposit states no fractionation scheme, so every run is fraction 1 of its own injection.",
+      "locators": {
+        "file-list": "files[0..35]",
+        "build-tool": "build 'fraction identifier' default = position in files"
+      }
+    },
+    {
+      "id": "dissociation-method-sentinel",
+      "location": "comment[dissociation method] rows 1-36",
+      "value": "not available",
+      "source_ids": [
+        "pride-record",
+        "publication",
+        "file-list"
+      ],
+      "evidence": "The deposit holds mzXML peak lists only (no vendor RAW file), so the activation method could not be read from the instrument method; neither the PRIDE protocols nor the abstract state a fragmentation method. The prefill's dissociation method is empty for this record.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol, dataProcessingProtocol",
+        "file-list": "files[] (*.mzXML)"
+      }
+    },
+    {
+      "id": "precursor-tolerance-sentinel",
+      "location": "comment[precursor mass tolerance] rows 1-36",
+      "value": "not available",
+      "source_ids": [
+        "pride-record",
+        "publication",
+        "file-list"
+      ],
+      "evidence": "No search-parameter file is deposited (files.json lists no mqpar.xml/params/parameters.txt, only mzXML, *_dta.tar.bz2, *_out.tar.bz2 and a FASTA), the PRIDE dataProcessingProtocol names only SEQUEST/STATQUEST, and the abstract states no tolerance. No default is assumed; the sentinel is kept although parse_sdrf convert-openms cannot read it.",
+      "locators": {
+        "pride-record": "dataProcessingProtocol",
+        "file-list": "search_parameter_files[] is empty"
+      }
+    },
+    {
+      "id": "fragment-tolerance-sentinel",
+      "location": "comment[fragment mass tolerance] rows 1-36",
+      "value": "not available",
+      "source_ids": [
+        "pride-record",
+        "publication",
+        "file-list"
+      ],
+      "evidence": "Same as the precursor tolerance: no deposited search parameter file and no statement of a fragment tolerance in the PRIDE record or the abstract.",
+      "locators": {
+        "pride-record": "dataProcessingProtocol",
+        "file-list": "search_parameter_files[] is empty"
+      }
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-36",
+      "value": "NT=iodoacetamide (iaa);AC=PRIDE:0000599",
+      "source_ids": [
+        "pride-record",
+        "ontology-cache"
+      ],
+      "evidence": "identifiedPTMStrings contains MOD:00397 'iodoacetamide derivatized residue', i.e. cysteine alkylation with iodoacetamide. The PRIDE ontology cache carries pride:0000599 labelled 'iodoacetamide (iaa)'.",
+      "locators": {
+        "pride-record": "identifiedPTMStrings[1]",
+        "ontology-cache": "pride.parquet pride:0000599 'iodoacetamide (iaa)'; mod.parquet mod:00397 'iodoacetamide derivatized residue'"
+      }
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] (first column) rows 1-36",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "pride-record",
+        "ontology-cache"
+      ],
+      "evidence": "PRIDE identifiedPTMStrings: MOD:00397 'iodoacetamide derivatized residue' - the iodoacetamide adduct on cysteine is Carbamidomethyl (UNIMOD:4), a fixed modification of C in the SEQUEST search.",
+      "locators": {
+        "pride-record": "identifiedPTMStrings[1]",
+        "ontology-cache": "mod.parquet mod:00397"
+      }
+    },
+    {
+      "id": "mod-acetyl",
+      "location": "comment[modification parameters] (second column) rows 1-36",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "pride-record",
+        "ontology-cache"
+      ],
+      "evidence": "PRIDE identifiedPTMStrings: MOD:00408 'mono n-acetylated residue' - an N-terminal acetylation reported by the search, i.e. Acetyl (UNIMOD:1) on the protein N-terminus, searched as a variable modification.",
+      "locators": {
+        "pride-record": "identifiedPTMStrings[0]",
+        "ontology-cache": "mod.parquet mod:00408 'mono n-acetylated residue'"
+      }
+    },
+    {
+      "id": "disease-sentinel",
+      "location": "characteristics[disease] rows 1-36",
+      "value": "not available",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "The template requires the column; the deposit declares no disease states (PRIDE diseases[] is empty) and describes only field-grown seed material, so no disease value is supported.",
+      "locators": {
+        "pride-record": "diseases[] is empty"
+      }
+    },
+    {
+      "id": "developmental-stage-sentinel",
+      "location": "characteristics[developmental stage] rows 1-36",
+      "value": "not available",
+      "source_ids": [
+        "pride-record",
+        "ontology-cache"
+      ],
+      "evidence": "sampleProcessingProtocol says the seeds were 'harvested at R8 maturity stage', but the template restricts this column to EFO and no EFO term for the soybean R8 stage exists in the offline cache, so the fact is recorded here instead of being written as a free-text value.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol",
+        "ontology-cache": "efo.parquet (no soybean/plant R8 stage term)"
+      }
+    }
+  ],
+  "limitations": [
+    "The publication is abstract-only in Europe PMC (no open full text) and no manuscript methods are attached to the deposit, so every sample- and search-level value rests on the PRIDE protocols and the deposited file names.",
+    "No source states the protease: 'not applicable' is written for comment[cleavage agent details] only because the contract rejects 'not available' for that column. No search-parameter file was deposited with which to check it.",
+    "Mass tolerances (precursor and fragment) are stated nowhere in the deposit or the abstract, so both are 'not available'; as a consequence parse_sdrf convert-openms cannot read the file (see validation log).",
+    "The deposit contains mzXML peak lists instead of vendor RAW files, so no instrument method, activation method or instrument model could be read from the raw data; comment[dissociation method] is 'not available'.",
+    "The deposit gives no sample sheet or replicate map: the three runs that share a group token (ALL1/ALL2/SDS1-SDS10) cannot be assigned as biological or technical replicates, so characteristics[biological replicate] and comment[technical replicate] are omitted rather than filled with a placeholder.",
+    "The run-name tokens BM####, '-10', 'SOY', 'NOTAG', 'CHAPS', 'UREA' have no legend in the deposit; 'CHAPS'/'UREA' are read as extraction-buffer additives and 'NOTAG' as no affinity tag, and none of them is encoded as a sample property beyond the group token that the names actually split on.",
+    "The meaning of the group tokens ALL1/ALL2 versus SDS1-SDS10 is not stated by any available source; they are carried as free text exactly as deposited.",
+    "characteristics[developmental stage] is 'not available' although the PRIDE protocol states harvesting at R8 maturity stage, because the column is EFO-restricted.",
+    "Instrument: the submitter writes 'LTQ Orbitrap Elite' for MS:1001910 while the PSI-MS label of that accession is 'Orbitrap Elite'; the PSI-MS label is written and no vendor RAW file exists for a header check.",
+    "Ontology lookups were made against the local sdrf-pipelines cache (no live OLS): the parent-term check for PRIDE:0000627 under PRIDE:0000659 and the cross-ontology checks could not be run live.",
+    "characteristics[biological replicate] is numbered 1-3 within each group token purely from the file names (three runs per group, ascending BM order); the deposit contains no sample sheet, so whether the three are biological replicates, separate extractions or re-injections of one sample is not stated."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[cleavage agent details]",
+      "reason": "No available source names the enzyme; the value 'not applicable' stands in for 'not stated'. Trypsin is typical for a seed-protein shotgun study but is not evidenced here.",
+      "candidate_sources": "resubmission/search-parameter request to the submitter; the deposited SEQUEST output archives (*_out.tar.bz2) that accompany each run; the full text of J Proteome Res 2021;20(11):4925-4947 (DOI 10.1021/acs.jproteome.1c00138) Methods"
+    },
+    {
+      "column": "comment[dissociation method]",
+      "reason": "No vendor RAW file is deposited and no source states the activation method (CID/HCD); the mzXML peak lists would have to be read for scan-level activationMethod.",
+      "candidate_sources": "the deposited *.mzXML files (scan attributes or instrument header), or the publication Methods"
+    },
+    {
+      "column": "comment[precursor mass tolerance] and comment[fragment mass tolerance]",
+      "reason": "No search-parameter file is deposited and no source states the tolerances.",
+      "candidate_sources": "the deposited *_out.tar.bz2 SEQUEST output archives; the publication Methods"
+    },
+    {
+      "column": "characteristics[sample group] / factor value[sample group]",
+      "reason": "The tokens ALL1, ALL2 and SDS1-SDS10 split the runs, but the deposit never defines them (whole extract versus gel fraction), nor whether the three runs sharing a token are biological or technical replicates.",
+      "candidate_sources": "the publication Methods and sample-preparation section; any submitter sample sheet"
+    }
+  ]
+}

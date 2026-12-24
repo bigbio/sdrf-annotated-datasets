@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD030428.sdrf.tsv",
- "artifact_sha256": "cc4dea07959a7fad9c29be25d77bef26a5d8649bd9180e7e355ce8fe116fc1e3",
+ "artifact_sha256": "7e987c1ccb2bc096358b0ca175ee42e9c6cf209bf8093a1ee3d80f6ba25a4c09",
  "dataset": "PXD030428",
  "sources": [
   {
@@ -38,6 +38,11 @@
    "id": "spec",
    "kind": "specification",
    "location": "/opt/sdrf-skills/spec/sdrf-proteomics (README.adoc :spec-version: v2.0.0; sdrf-templates/templates.yaml latest versions)"
+  },
+  {
+   "id": "raw-instrument-block",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD030428/ (instrument block of 51 of 51 deposited raw files, read by HTTP range requests on 2026-12-23)"
   }
  ],
  "claims": [
@@ -303,15 +308,17 @@
   },
   {
    "location": "comment[instrument] rows 1-510",
-   "value": "NT=Q Exactive HF;AC=MS:1002523",
+   "value": "NT=Q Exactive;AC=MS:1001911",
    "source_ids": [
     "pride",
-    "paper"
+    "paper",
+    "raw-instrument-block"
    ],
-   "evidence": "PRIDE instruments: MS:1002523 'Q Exactive HF'. The paper instead says 'Samples were analyzed on a Q Exactive Orbitrap mass spectrometer (Thermo Fisher Scientific, San Jose, CA, USA)' (MS:1001911). Precedence raw header > PRIDE record > paper: no RAW header was read (the .raw files were not downloaded), so the PRIDE record value is used and the disagreement is recorded here.",
+   "evidence": "Re-check of 2026-12-23: the instrument block of the raw files names 'Q Exactive Orbitrap' in 51 of 51 runs (serial SN01415L). This settles the disagreement; the earlier value 'Q Exactive HF' was wrong. Before the re-check: PRIDE instruments: MS:1002523 'Q Exactive HF'. The paper instead says 'Samples were analyzed on a Q Exactive Orbitrap mass spectrometer (Thermo Fisher Scientific, San Jose, CA, USA)' (MS:1001911). Precedence raw header > PRIDE record > paper: no RAW header was read (the .raw files were not downloaded), so the PRIDE record value is used and the disagreement is recorded here.",
    "locators": {
     "pride": "instruments[0]",
-    "paper": "4.3.4 Nano LC-MS/MS"
+    "paper": "4.3.4 Nano LC-MS/MS",
+    "raw-instrument-block": "'Q Exactive Orbitrap' in 51 of 51 runs (serial SN01415L)"
    },
    "scope": {
     "column": "comment[instrument]",
@@ -319,7 +326,36 @@
     "all_rows": true,
     "expected_rows": 510
    },
-   "id": "claim-19"
+   "id": "claim-19",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive HF",
+      "locator": "instruments[0]"
+     },
+     {
+      "source_id": "paper",
+      "value": "Q Exactive Orbitrap",
+      "locator": "4.3.4 Nano LC-MS/MS"
+     },
+     {
+      "source_id": "raw-instrument-block",
+      "locator": "instrument block (model name), 51 of 51 runs",
+      "value": "Q Exactive Orbitrap"
+     }
+    ],
+    "chosen": "NT=Q Exactive;AC=MS:1001911",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive HF"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The raw files name the Q Exactive, which settles the instrument for the runs read; the earlier value 'Q Exactive HF' was wrong."
+   }
   },
   {
    "location": "comment[cleavage agent details] rows 1-510",
@@ -625,18 +661,13 @@
   }
  ],
  "limitations": [
-  "No RAW file was downloaded and the prefill carried no dissociation method from the RAW header (dissociation_method empty); the acquisition values (HCD at 35% NCE, DDA, 10 ppm / 0.1 Da) rest on the paper's Methods only.",
+  "Update 2026-12-23: the raw files have been read since for comment[instrument]; see the claims on it. Published text of this limitation: No RAW file was downloaded and the prefill carried no dissociation method from the RAW header (dissociation_method empty); the acquisition values (HCD at 35% NCE, DDA, 10 ppm / 0.1 Da) rest on the paper's Methods only.",
   "No search parameter or result file with the search settings is deposited (the deposit holds only the 51 .raw files, three Proteome Discoverer protein exports and one design file), so the modification list and tolerances come from the paper's Methods rather than from a deposited search parameter file.",
   "The relationship between the three TMT plexes (TMT1, TMT2, TMT3) and the 'three biological replicate groups' of the paper is not stated anywhere; characteristics[biological replicate] and comment[technical replicate] are therefore left out rather than filled with a guessed number.",
   "The raw-file count per label varies in the openMS export only because the TMT131 pool rows and the repeated channel are shared; no run file is unaccounted for.",
   "The MS2 analyzer is not annotated: the paper says 'Orbitrap MS and ion trap MS/MS', which contradicts an HCD-only Q Exactive method, and no source states the analyzer unambiguously."
  ],
  "uncertainties": [
-  {
-   "column": "comment[instrument]",
-   "reason": "The PRIDE record says Q Exactive HF (MS:1002523), the paper's Methods say 'Q Exactive Orbitrap mass spectrometer' (MS:1001911); the SDRF uses the PRIDE record because no RAW header was read.",
-   "candidate_sources": "raw header of Rice_QE1_TMT1_Frac1.raw (Thermo instrument model), instrument method section"
-  },
   {
    "column": "comment[label]",
    "reason": "Only plex TMT2 has a deposited channel map (design_run__TMT2.xlsx). For TMT1 and TMT3 the paper's single labelling sentence is used, but the TMT2 design file shows that plex's order differs from the paper's sentence, so the TMT1/TMT3 channel->sample assignment may not follow the paper's order either.",

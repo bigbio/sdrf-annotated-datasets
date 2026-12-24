@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD008234.sdrf.tsv",
-  "artifact_sha256": "916da4e607b606d77cce55b1f3499e51b4d53d83c8617e93dae0bc00a7eead49",
+  "artifact_sha256": "eabac64e078aa08b865fd21fa2ef1d549eaccb73475f6cff0ef6103bf08b781e",
   "dataset": "PXD008234",
   "sources": [
     {
@@ -31,6 +31,11 @@
       "id": "build",
       "kind": "process",
       "location": "sdrf-tools build from samples.tsv + technical.tsv + runs.tsv -> PXD008234.sdrf.tsv"
+    },
+    {
+      "id": "wiff-instrument",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/01/PXD008234/ (instrument entry 'Component ID' in the Log stream of 41 of 41 deposited .wiff files, read by HTTP range requests on 2026-12-23)"
     }
   ],
   "claims": [
@@ -232,12 +237,14 @@
       "location": "comment[instrument] rows 1-41",
       "value": "NT=TripleTOF 5600;AC=MS:1000932",
       "source_ids": [
-        "pride"
+        "pride",
+        "wiff-instrument"
       ],
       "locators": {
-        "pride": "instruments -> MS:1000932 \"TripleTOF 5600\"; sampleProcessingProtocol: \"an AB Sciex 5600+ quadrupole time-of-flight mass spectrometer (QqTOF)\""
+        "pride": "instruments -> MS:1000932 \"TripleTOF 5600\"; sampleProcessingProtocol: \"an AB Sciex 5600+ quadrupole time-of-flight mass spectrometer (QqTOF)\"",
+        "wiff-instrument": "'Triple TOF 5600' in 41 of 41 runs (serial AY21391104)"
       },
-      "evidence": "PRIDE instrument MS:1000932 TripleTOF 5600 (unchanged from the prefill, basis record). Disagreement recorded: the protocol prose says \"5600+\", the record says \"TripleTOF 5600\"; no RAW header was available, so the record value was used (RAW header > record rule).",
+      "evidence": "Re-check of 2026-12-23: the instrument entry 'Component ID' in the Log stream of the .wiff files names 'Triple TOF 5600' in 41 of 41 runs (serial AY21391104). This confirms the value and settles the disagreement. Before the re-check: PRIDE instrument MS:1000932 TripleTOF 5600 (unchanged from the prefill, basis record). Disagreement recorded: the protocol prose says \"5600+\", the record says \"TripleTOF 5600\"; no RAW header was available, so the record value was used (RAW header > record rule).",
       "scope": {
         "column": "comment[instrument]",
         "all_rows": true,
@@ -255,12 +262,23 @@
             "source_id": "pride",
             "value": "5600+",
             "locator": "sampleProcessingProtocol"
+          },
+          {
+            "source_id": "wiff-instrument",
+            "locator": "instrument entry 'Component ID' in the Log stream, 41 of 41 runs",
+            "value": "Triple TOF 5600"
           }
         ],
         "chosen": "NT=TripleTOF 5600;AC=MS:1000932",
         "rule": "acquisition",
-        "status": "unresolved",
-        "note": "The record's TripleTOF 5600 was kept over the protocol prose's 5600+, against the acquisition order (archive protocol above structured fields)."
+        "status": "resolved",
+        "note": "The raw files name the TripleTOF 5600, which settles the instrument for the runs read.",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "5600+"
+          }
+        ]
       }
     },
     {
@@ -792,11 +810,6 @@
       "column": "comment[modification parameters]",
       "reason": "The record lists the PSI-MOD generic terms \"carbamoylated residue\" and \"carboxylated residue\"; whether these are the kit alkylation products (carbamidomethyl UNIMOD:4 / carboxymethyl UNIMOD:6) or true carbamyl/carboxyl cannot be settled without the search parameters.",
       "candidate_sources": "identifiedPTMStrings in evidence/pride.json; 20170816_101933_All.it.centroid.files_Report.xls"
-    },
-    {
-      "column": "comment[instrument]",
-      "reason": "PRIDE says \"TripleTOF 5600\" (MS:1000932) while the protocol prose says \"AB Sciex 5600+\"; no RAW header was available to settle it.",
-      "candidate_sources": "header of any deposited .wiff file; evidence/pride.json sampleProcessingProtocol"
     },
     {
       "column": "factor value[timepoint]",

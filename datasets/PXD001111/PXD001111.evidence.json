@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD001111.sdrf.tsv",
- "artifact_sha256": "e3fbddcf952dabed9063a6350d8bfcd02ac6477b561e2db00ef801c336fe7902",
+ "artifact_sha256": "60da05f71a5833fa06e9e82377d9ed79ea3b4097da9d4849eeab237914b66355",
  "dataset": "PXD001111",
  "sources": [
   {
@@ -3165,12 +3165,13 @@
   {
    "id": "comment-fragment-mass-tolerance--0-05-Da",
    "location": "comment[fragment mass tolerance] all 155 rows",
-   "value": "0.05 Da",
+   "value": "0.06 Da",
    "source_ids": [
     "pride",
-    "pepxml"
+    "pepxml",
+    "fulltext"
    ],
-   "evidence": "The record states 0.05 Da fragment ion tolerance and that value is kept. The three deposited Mascot parameter blocks instead record FragmentTolerance = 0.06 Da; the two sources disagree and neither is preferred from the deposit alone, because the same parameter block also names the wrong instrument (ESI-QUAD-TOF instead of the Q Exactive). The discrepancy is recorded in the manifest limitations.",
+   "evidence": "Re-check of 2026-12-23: the earlier value '0.05 Da' was wrong. All 49 deposited pepXML files print the Mascot node of their Proteome Discoverer 1.4 workflow with 'Fragment Mass Tolerance: 0.06 Da' (and 'Precursor Mass Tolerance: 50 ppm'); none says 0.05 Da. The paper and the PRIDE protocol say '0.05 Da fragment ion tolerance' for the same search. The earlier reason to distrust the block (instrument 'ESI-QUAD-TOF') does not hold: the paper itself says 'the fragment ion type as ESI-QUAD-TOF'. Checked: 49 of 49 pepXML search blocks (first 12 kB of each). Before the re-check: The record states 0.05 Da fragment ion tolerance and that value is kept. The three deposited Mascot parameter blocks instead record FragmentTolerance = 0.06 Da; the two sources disagree and neither is preferred from the deposit alone, because the same parameter block also names the wrong instrument (ESI-QUAD-TOF instead of the Q Exactive). The discrepancy is recorded in the manifest limitations.",
    "scope": {
     "column": "comment[fragment mass tolerance]",
     "basis": "direct",
@@ -3189,21 +3190,30 @@
       "locator": "dataProcessingProtocol"
      },
      {
+      "source_id": "fulltext",
+      "locator": "Data Analysis",
+      "value": "0.05 Da"
+     },
+     {
       "source_id": "pepxml",
       "value": "0.06 Da",
       "locator": "FragmentTolerance parameter"
      }
     ],
-    "chosen": "0.05 Da",
+    "chosen": "0.06 Da",
     "rejected": [
      {
-      "source_id": "pepxml",
-      "value": "0.06 Da"
+      "source_id": "pride",
+      "value": "0.05 Da"
+     },
+     {
+      "source_id": "fulltext",
+      "value": "0.05 Da"
      }
     ],
     "rule": "search",
-    "status": "unresolved",
-    "note": "The record's 0.05 Da was kept over the deposited Mascot parameters' 0.06 Da, against deposited parameter file > archive protocol; the text says neither is preferred."
+    "status": "resolved",
+    "note": "All 49 deposited search results state 0.06 Da; the 0.05 Da of the paper and the PRIDE protocol does not describe the deposited searches."
    }
   },
   {
@@ -3255,13 +3265,14 @@
   "The PRIDE record carries no per-sample metadata (sampleAttributes holds only organism and organism part). Sample identity, loaded amount, MS2 method and prefractionation are read from the deposited run names, so every sample group is an inference from file naming, not a stated per-run fact; each group is claimed with the paper sentence that supports it.",
   "Europe PMC holds no open full text for PMID 25485597. The methods quoted here come from the open-access PDF of the same article in the Utrecht University repository (source \"fulltext\", saved as revised/PXD001111.fulltext.txt); no supplementary table was read, so the per-run gradient/AGC settings of the \"Odense\" and \"fast\" series are not annotated.",
   "characteristics[cell line]: TERMS.tsv allows no reserved word in this column, but 11 runs are Escherichia coli, which has no cell line. Dropping the column makes sdrf-tools reconcile block characteristics[organism part] on the 47 run names that name a cell line, and parse_sdrf refuses an empty cell; the cell-lines template cannot be declared either, because it makes this column mandatory on all 155 rows. The 11 bacterial rows therefore state their organism in the cell-line column and \"not available\" in characteristics[cellosaurus accession].",
-  "The fragment mass tolerance is contradictory in the deposit: the data-processing protocol says 0.05 Da, the three deposited Mascot parameter blocks say 0.06 Da. The table keeps 0.05 Da (the author statement for the whole dataset) and this manifest records the disagreement.",
+  "Update 2026-12-23: all 49 deposited pepXML files say 0.06 Da; the column says so now. Published text of this limitation: The fragment mass tolerance is contradictory in the deposit: the data-processing protocol says 0.05 Da, the three deposited Mascot parameter blocks say 0.06 Da. The table keeps 0.05 Da (the author statement for the whole dataset) and this manifest records the disagreement.",
   "The sample-processing protocol speaks of \"600 ug of labeled peptide mixture\" for the SCX experiment, but no labelling reagent, plex, labelled residue or quantification method appears in the record (quantificationMethods is empty), in the methods, or in the three deposited Mascot outputs (no SILAC/iTRAQ/TMT reagent, channel or reporter ion). The runs are declared label free; the sentence is read as wording, not as a labelling experiment.",
   "The pERK experiment has a real treatment contrast (PMA vs DMSO vs isotype control, Table 2) that cannot be resolved: the deposit does not map pERK_IP1/IP2/IP3 onto the three lanes of the paper, and each IP is a single lane cut into 11 sections, so no run name or metadata carries the assignment. characteristics[treatment] is \"not available\" for those 33 rows rather than a guess.",
   "characteristics[biological replicate] is omitted. The paper calls the gel-LC experiment triplicate, but the deposit does not say whether the three lanes are separate cultures or replicate preparations of one lysate, and the other series are re-injections of one digest; filling the column with 1 would be a placeholder. The three lanes and the three immunoprecipitations are separate source names, which keeps them distinguishable.",
   "The token \"Odense\" in OR6_20130715_NB_NYLON_1ugHela_Odense1-3 is defined by no source. It is kept as the deposit tag; the nearest statement in the paper is that the Jensen group (Odense) obtained similar results with different AGC target and ion injection time settings, which points to MS settings rather than to a different sample.",
   "Collision energy is not annotated: no RAW file was read (the deposited RAW files were not downloaded), so a per-run value could not be established.",
-  "The 100/250/500/1000 ng load series and the E. coli 0.5/0.15/0.05 ug amounts of the paper cannot be assigned to individual runs from the deposit, so no load annotation exists for the E. coli samples and the HeLa load levels come from the run names alone."
+  "The 100/250/500/1000 ng load series and the E. coli 0.5/0.15/0.05 ug amounts of the paper cannot be assigned to individual runs from the deposit, so no load annotation exists for the E. coli samples and the HeLa load levels come from the run names alone.",
+  "Found in the re-check of 2026-12-23: comment[modification parameters] lacks a setting of the 36 Asp-N runs (OR6_20130715_NB_NYLON_SCX_AspN_R_F14 to F50): both Asp-N pepXML files list the variable modification Acetyl (Protein N-term); the other 47 searches do not. Not corrected here."
  ],
  "uncertainties": [
   {
@@ -3278,14 +3289,6 @@
    "candidate_sources": [
     "instrument method inside a deposited .raw file (not downloaded: the RAW files exceed the size limit)",
     "Supporting Information Figure 1 of doi:10.1021/pr501011z"
-   ]
-  },
-  {
-   "column": "comment[fragment mass tolerance]",
-   "reason": "the record protocol says 0.05 Da and the deposited Mascot parameter blocks say 0.06 Da; the table keeps the protocol value",
-   "candidate_sources": [
-    "the remaining 95 deposited .pep.xml search outputs",
-    "a search-parameter file for the Mascot runs (none deposited)"
    ]
   }
  ]

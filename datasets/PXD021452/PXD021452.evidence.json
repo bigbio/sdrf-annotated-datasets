@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD021452.sdrf.tsv",
- "artifact_sha256": "3184337134d2e35d4c12ed6044af99ca1628c799e57f2ebc7d2062bca97a0eb1",
+ "artifact_sha256": "fd94d1cc1b6a53220d9cf9aa4c4b495221a84b66e536760dc73c7708f800973a",
  "dataset": "PXD021452",
  "sources": [
   {
@@ -46,6 +46,11 @@
    "id": "build_run",
    "kind": "process",
    "location": "sdrf-tools build --samples samples.tsv --technical technical.tsv --files evidence/files.json -t ms-proteomics@2.0.0 -t plants@1.1.0 -o PXD021452.sdrf.tsv (this working directory)"
+  },
+  {
+   "id": "wiff-instrument",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/06/PXD021452/ (instrument entry 'Component ID' in the Log stream of 72 of 72 deposited .wiff files, read by HTTP range requests on 2026-12-23)"
   }
  ],
  "claims": [
@@ -259,7 +264,7 @@
     "manuscript",
     "spec_templates"
    ],
-   "evidence": "All 72 runs are LC-MS/MS acquisitions on a TripleTOF 5600 ('MS/MS acquisition was conducted on an AB Sciex quadrupole time-of-flight (Q-TOF) TripleTOF 5600 plus mass spectrometer'), so the value build fills for the ms-proteomics template applies.",
+   "evidence": "All 72 runs are LC-MS/MS acquisitions on a TripleTOF 5600 ('MS/MS acquisition was conducted on an AB Sciex quadrupole time-of-flight (Q-TOF) TripleTOF 5600 plus mass spectrometer'), so the value build fills for the ms-proteomics template applies. Note of 2026-12-23: 'TripleTOF 5600' in this text is the instrument as published before the re-check; it is the TripleTOF 5600+ (see the claim on comment[instrument]).",
    "locators": {
     "manuscript": "line 79",
     "spec_templates": "ms-proteomics@2.0.0 layer technology"
@@ -340,17 +345,19 @@
   {
    "id": "instrument",
    "location": "comment[instrument] rows 1-72",
-   "value": "NT=TripleTOF 5600;AC=MS:1000932",
+   "value": "NT=TripleTOF 5600+;AC=MS:1002584",
    "source_ids": [
     "pride_record",
     "manuscript",
-    "ontology_cache"
+    "ontology_cache",
+    "wiff-instrument"
    ],
-   "evidence": "PRIDE instruments = MS:1000932 TripleTOF 5600. The paper and the PRIDE protocol say 'TripleTOF 5600 plus' (a different PSI-MS term, MS:1002584 TripleTOF 5600+). No RAW header is available offline (the .wiff files were not downloaded), so the PRIDE record's term is used; the disagreement is recorded in limitations/uncertainties.",
+   "evidence": "Re-check of 2026-12-23: the instrument entry 'Component ID' in the Log stream of the .wiff files names 'TripleTOF 5600+' in 72 of 72 runs (serial BN20651301). This settles the disagreement; the earlier value 'TripleTOF 5600' was wrong. Before the re-check: PRIDE instruments = MS:1000932 TripleTOF 5600. The paper and the PRIDE protocol say 'TripleTOF 5600 plus' (a different PSI-MS term, MS:1002584 TripleTOF 5600+). No RAW header is available offline (the .wiff files were not downloaded), so the PRIDE record's term is used; the disagreement is recorded in limitations/uncertainties.",
    "locators": {
     "pride_record": "instruments[0] MS:1000932",
     "manuscript": "line 79",
-    "ontology_cache": "psi-ms.parquet: ms:1000932 tripletof 5600; ms:1002584 tripletof 5600+"
+    "ontology_cache": "psi-ms.parquet: ms:1000932 tripletof 5600; ms:1002584 tripletof 5600+",
+    "wiff-instrument": "'TripleTOF 5600+' in 72 of 72 runs (serial BN20651301)"
    },
    "scope": {
     "column": "comment[instrument]",
@@ -369,18 +376,23 @@
       "source_id": "manuscript",
       "value": "TripleTOF 5600 plus",
       "locator": "line 79"
+     },
+     {
+      "source_id": "wiff-instrument",
+      "locator": "instrument entry 'Component ID' in the Log stream, 72 of 72 runs",
+      "value": "TripleTOF 5600+"
      }
     ],
-    "chosen": "NT=TripleTOF 5600;AC=MS:1000932",
+    "chosen": "NT=TripleTOF 5600+;AC=MS:1002584",
     "rejected": [
      {
-      "source_id": "manuscript",
-      "value": "TripleTOF 5600 plus"
+      "source_id": "pride_record",
+      "value": "TripleTOF 5600"
      }
     ],
     "rule": "acquisition",
-    "status": "unresolved",
-    "note": "The PRIDE record's TripleTOF 5600 was kept over the paper's 'TripleTOF 5600 plus' for lack of a RAW header, which is against the acquisition order (paper Methods over archive structured fields)."
+    "status": "resolved",
+    "note": "The raw files name the TripleTOF 5600+, which settles the instrument for the runs read; the earlier value 'TripleTOF 5600' was wrong."
    }
   },
   {
@@ -630,7 +642,7 @@
  ],
  "limitations": [
   "No network in this run (ftp.pride.ebi.ac.uk and OLS unreachable): the deposited search-parameter files parameters.txt and summary.txt could not be read, so the modification list, enzyme and tolerances rest on the manuscript's search-parameter sentence and the PRIDE data-processing protocol only.",
-  "No RAW file was downloaded (.wiff files not fetched), so neither the instrument header (TripleTOF 5600 vs 'TripleTOF 5600 plus') nor the fragmentation method could be read from the acquisition method embedded in the raw data.",
+  "Update 2026-12-23: the instrument entry 'Component ID' in the Log stream of all 72 .wiff files has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: No RAW file was downloaded (.wiff files not fetched), so neither the instrument header (TripleTOF 5600 vs 'TripleTOF 5600 plus') nor the fragmentation method could be read from the acquisition method embedded in the raw data.",
   "characteristics[developmental stage] is written 'not available': the paper gives the plant age (2-month-old plants, trifoliate leaves at the fourth node) but no developmental-stage ontology term, and the contract's ontology for this column is EFO.",
   "comment[dissociation method] is written 'not available': the manuscript describes HCD (27% NCE) only for the Q Exactive HF runs of A. thaliana, G. hirsutum and O. sativa; for the G. max TripleTOF runs it states only 'operated in a data-dependent mode' and cites an earlier protocol (Aryal et al. 2017) that is not in evidence/.",
   "The contract has no column for missed cleavages; the manuscript's 'up to two missed cleavages' is therefore not encoded in the SDRF.",
@@ -640,13 +652,8 @@
  "uncertainties": [
   {
    "column": "comment[dissociation method]",
-   "reason": "No source in evidence/ states the fragmentation of the G. max TripleTOF 5600 DDA runs; the HCD sentence in the methods belongs to the Q Exactive HF runs of the other three species. A Q-TOF in DDA mode normally fragments by CID/beam-type CID, but that is inference, so the cell is 'not available'.",
+   "reason": "No source in evidence/ states the fragmentation of the G. max TripleTOF 5600 DDA runs; the HCD sentence in the methods belongs to the Q Exactive HF runs of the other three species. A Q-TOF in DDA mode normally fragments by CID/beam-type CID, but that is inference, so the cell is 'not available'. Note of 2026-12-23: 'TripleTOF 5600' in this text is the instrument as published before the re-check; it is the TripleTOF 5600+ (see the claim on comment[instrument]).",
    "candidate_sources": "the deposited parameters.txt / summary.txt (MaxQuant parameter files, unreachable without network); the earlier protocol cited as 'analyzed as described previously (Aryal et al., 2017)' (manuscript line 79); the acquisition method inside the Bio1_*.wiff / Bio2_F*.wiff raw files"
-  },
-  {
-   "column": "comment[instrument]",
-   "reason": "PRIDE records MS:1000932 TripleTOF 5600 while the manuscript and the PRIDE protocol prose say 'TripleTOF 5600 plus' (PSI-MS MS:1002584 TripleTOF 5600+). Per the precedence rule the record is used because no RAW header is available.",
-   "candidate_sources": "the instrument model recorded in the header of Bio1_30.wiff / Bio2_F30.wiff (raw files not downloaded)"
   },
   {
    "column": "comment[fraction identifier]",

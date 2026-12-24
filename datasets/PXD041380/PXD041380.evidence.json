@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD041380.sdrf.tsv",
- "artifact_sha256": "2008d782ba5fdf35f6f93058b285f9c207f362bcdfa46659c72f97b7b1205d36",
+ "artifact_sha256": "5ee398fbc90fdd6860fc0bc224d282b6c1a80879fdced3cb4fa1ffd1c3e20853",
  "dataset": "PXD041380",
  "sources": [
   {
@@ -31,6 +31,11 @@
    "id": "sdrf-spec",
    "kind": "spec",
    "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc, /opt/sdrf-skills/spec/sdrf-proteomics/TERMS.tsv and skills/sdrf-annotate/references/patterns/tmt-channel-map.md"
+  },
+  {
+   "id": "raw-method",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/07/PXD041380/"
   }
  ],
  "claims": [
@@ -237,9 +242,10 @@
    "source_ids": [
     "search-output",
     "pride-record",
-    "manuscript"
+    "manuscript",
+    "raw-method"
    ],
-   "evidence": "All 150 deposited mzIdentML files state \"Mascot Instrument Name = HCD\", i.e. the spectra were searched as beam-type CID (HCD) data, which is also the activation that produces the iTRAQ reporter ions quantified here. The paper's acquisition paragraph still says \"CID, NCE 27\"; the per-run search metadata and the eight reporter channels decide for HCD, and the conflict is recorded in limitations.",
+   "evidence": "Re-check of 2026-12-23: the value is right. The instrument method embedded in the raw files has <Fragmentation_HCD ... EnergyType=\"normalized\">27</Fragmentation_HCD> for the MS2 event and \"(N)CE / stepped (N)CE nce: 27\" (\"Method of Q Exactive\", \"FULL MS / DD-MS\u00b2 (TOPN)\", TopN 12); no CID element. That is the paper's own setting (\"top 12 precursors ... after collisional-induced fragmentation (CID) with an NCE of 27\"), which names it loosely; paper and PRIDE also state \"instrument, HCD\" for the Mascot search. Checked: embedded method of 30 of 150 raw files, all 6 iTRAQ sets. Before the re-check: All 150 deposited mzIdentML files state \"Mascot Instrument Name = HCD\", i.e. the spectra were searched as beam-type CID (HCD) data, which is also the activation that produces the iTRAQ reporter ions quantified here. The paper's acquisition paragraph still says \"CID, NCE 27\"; the per-run search metadata and the eight reporter channels decide for HCD, and the conflict is recorded in limitations.",
    "scope": {
     "column": "comment[dissociation method]",
     "all_rows": true,
@@ -248,7 +254,8 @@
    },
    "locators": {
     "search-output": "Mascot Instrument Name = HCD in all 150 .dat.xml.gz",
-    "pride-record": "dataProcessingProtocol: HCD"
+    "pride-record": "dataProcessingProtocol: HCD",
+    "raw-method": "embedded instrument method in the first 64 KB of the .raw files, \"(N)CE / stepped (N)CE\" and <Fragmentation_HCD>, e.g. 90622949borek_iTRAQ1_9.raw"
    },
    "conflict": {
     "observations": [
@@ -260,6 +267,11 @@
      {
       "source_id": "manuscript",
       "value": "CID"
+     },
+     {
+      "source_id": "raw-method",
+      "locator": "embedded instrument method in the first 64 KB of the .raw files, \"(N)CE / stepped (N)CE\" and <Fragmentation_HCD>, e.g. 90622949borek_iTRAQ1_9.raw",
+      "value": "Fragmentation_HCD, nce: 27"
      }
     ],
     "chosen": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
@@ -270,8 +282,8 @@
      }
     ],
     "rule": "acquisition",
-    "status": "unresolved",
-    "note": "The paper's acquisition paragraph says CID, NCE 27 but HCD was taken from the mzIdentML search metadata, which is not a raw-file header, so the value was taken against the acquisition order (paper Methods first)."
+    "status": "resolved",
+    "note": "The instrument method in the raw files is HCD at NCE 27; the paper calls the same setting CID."
    }
   },
   {
@@ -3652,11 +3664,11 @@
   "The supplement that could hold the map (Tables S1-S6 of doi:10.3390/ijms241411773) could not be retrieved: the Europe PMC supplementary endpoint answers HTTP 500 and the MDPI /s1 endpoint HTTP 403. Attempts are recorded in revision.md.",
   "Species per injection group: the six injections split into two groups of three (bor: 008121139bor, 008201140bor, 008251141bor; borek: 90622949borek, 90626950borek, 90804951borek), which plausibly correspond to the two species with three biological replicates each, but no source says which group is Lupinus albus and which is L. mutabilis. characteristics[organism] is written at genus level and characteristics[sample group] carries the file-name token.",
   "comment[technical replicate] is not written: the only replication marker is the iTRAQ token (written as characteristics[biological replicate]), nothing shows that the 25 fractions of one injection are repeated injections of one sample, and SDRF 2.0.0 forbids the placeholder \"1\" while TERMS.tsv does not allow the \"not available\" sentinel for this column. parse_sdrf validate-sdrf therefore warns that the column is missing and sdrf-tools score deducts completeness points; the alternative (inventing a technical replicate structure) would state more than the deposit does.",
-  "comment[dissociation method] conflicts with the manuscript: the acquisition paragraph says \"CID, NCE 27\" while the search metadata of all 150 deposited mzIdentML files says \"Mascot Instrument Name = HCD\", and only HCD efficiently yields the iTRAQ reporter ions the study quantifies. HCD (MS:1000422) is written; the manuscript sentence is kept as evidence for comment[collision energy] = 27 NCE.",
-  "comment[collision energy] is a single manuscript value (27 NCE); no per-file normalised collision energy is deposited, so a per-run value cannot be given.",
+  "Update 2026-12-23: the instrument method in the raw files says HCD at NCE 27; see the claim. Published text of this limitation: comment[dissociation method] conflicts with the manuscript: the acquisition paragraph says \"CID, NCE 27\" while the search metadata of all 150 deposited mzIdentML files says \"Mascot Instrument Name = HCD\", and only HCD efficiently yields the iTRAQ reporter ions the study quantifies. HCD (MS:1000422) is written; the manuscript sentence is kept as evidence for comment[collision energy] = 27 NCE.",
+  "Update 2026-12-23: the instrument method gives NCE 27 in all 30 raw files opened (5 per iTRAQ set). Published text of this limitation: comment[collision energy] is a single manuscript value (27 NCE); no per-file normalised collision energy is deposited, so a per-run value cannot be given.",
   "Mass tolerances are per run: 150 separate values read from the deposited mzIdentML files (precursor 5 ppm in 96 runs with recalibrated variants between 5.00 and 30 ppm; fragment 0.01 Da in 100 runs with recalibrated variants between 0.010 and 0.013 Da). They describe the search that produced the deposited results, not necessarily the instrument setting.",
   "Reduction and alkylation reagents as sample preparation steps are not annotated: the methods only say the samples were prepared \"according to the FASP protocol with minor modifications\", so no reduction reagent column is written; Methylthio (C) is annotated as the fixed search modification it is.",
-  "No RAW file was read (the deposit was read through its file listing and the 150 mzIdentML files); reporter-ion intensities, per-file quality metrics and the per-channel sample identity inside the RAW files are not annotated.",
+  "Update 2026-12-23: the instrument method of 30 of the 150 raw files has been read since (see the claim on the dissociation method). Published text of this limitation: No RAW file was read (the deposit was read through its file listing and the 150 mzIdentML files); reporter-ion intensities, per-file quality metrics and the per-channel sample identity inside the RAW files are not annotated.",
   "comment[label] carries the PRIDE iTRAQ terms (PRIDE:0000531-538) because TERMS.tsv defines values=PRIDE for the column; sdrf-tools check reports these eight values as \"wrong ontology\" because its built-in fallback map expects an MS accession for comment[label]. parse_sdrf validate-sdrf accepts them (exit 0)."
  ],
  "uncertainties": [
@@ -3676,14 +3688,6 @@
     "the methods' description of three biological replicates per species",
     "the authors' sample sheet",
     "the mzIdentML Mascot user comments (\"Borek new1cal delta\", \"new2 cal delta\"), which name calibration rounds, not replicates"
-   ]
-  },
-  {
-   "column": "comment[dissociation method]",
-   "reason": "The manuscript says CID (NCE 27); all 150 deposited search files say HCD. HCD is written because the study quantifies iTRAQ reporter ions and the search metadata is per-run. A RAW header would settle the activation type but no RAW file was read.",
-   "candidate_sources": [
-    "the RAW file headers (Thermo activation type)",
-    "the .mgf files under other_files[] (fragment annotation)"
    ]
   },
   {

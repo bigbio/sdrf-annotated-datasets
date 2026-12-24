@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD025055.sdrf.tsv",
-  "artifact_sha256": "a6804fd2888cf64a6b2aaf65f9b8b77431ea4625e4a1e7a887859462e57e9c8c",
+  "artifact_sha256": "58f6f1bc6208b51ede03654af3c32d37721642b82b2e465134bdbfded1d8cd53",
   "dataset": "PXD025055",
   "sources": [
     {
@@ -13689,7 +13689,7 @@
         "mq",
         "mqevidence"
       ],
-      "evidence": "'carbamidomethylated cysteines were set as fixed' (PRIDE data-processing protocol and manuscript), with iodoacetamide as the alkylating reagent. MaxQuant's summary.txt lists 'Oxidation (M);Carbamidomethyl (C)' under 'Variable modifications', which looks like a conflict; the deposited peptide table settles it - 17656 cysteine-containing peptides are reported as 'Unmodified', i.e. carbamidomethyl was assumed, not searched - so MT=Fixed is kept.",
+      "evidence": "Re-check of 2026-12-23: the value is right. The peptide masses in the deposited evidence.txt show that Carbamidomethyl (C) was configured as FIXED: all 17,656 cysteine peptides reported as 'Unmodified' carry +57.0215 Da per cysteine, e.g. ADAAPTVSIFPPSSEQLTSGGASVVCFLNNFYPK, Modifications 'Unmodified', Mass '3570.73409' (unmodified sequence mass 3513.71262). summary.txt is also right: 'Variable modifications' = 'Oxidation (M);Carbamidomethyl (C)' for all 718 runs, i.e. the same modification was ADDITIONALLY searched as variable, and the 568 peptides marked (ca) carry a second +57.0215 (GSSGGGCFGGSSGGYGGLGGFGGGSFR, Mass '2398.99852' = sequence + 114.043). The paper and PRIDE say 'carbamidomethylated cysteines were set as fixed'. So MT=Fixed is the setting that applies to every cysteine; the 'Variable' entry does not contradict it, it stands next to it. Checked: 1 of 1 deposited search; all 226309 evidence rows, all 718 run rows of summary.txt. Before the re-check: 'carbamidomethylated cysteines were set as fixed' (PRIDE data-processing protocol and manuscript), with iodoacetamide as the alkylating reagent. MaxQuant's summary.txt lists 'Oxidation (M);Carbamidomethyl (C)' under 'Variable modifications', which looks like a conflict; the deposited peptide table settles it - 17656 cysteine-containing peptides are reported as 'Unmodified', i.e. carbamidomethyl was assumed, not searched - so MT=Fixed is kept.",
       "locators": {
         "pride": "evidence/pride.json dataProcessingProtocol",
         "paper": "evidence/manuscript.txt, MaxQuant settings paragraph",
@@ -13718,6 +13718,11 @@
             "source_id": "mq",
             "value": "Variable",
             "locator": "mq_summary.txt column 'Variable modifications'"
+          },
+          {
+            "source_id": "mqevidence",
+            "locator": "evidence.txt, columns Sequence / Modifications / Modified sequence / Mass, all 226309 rows recomputed",
+            "value": "fixed (+57.0215 on every 'Unmodified' Cys peptide)"
           }
         ],
         "chosen": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
@@ -13728,8 +13733,8 @@
           }
         ],
         "rule": "search",
-        "status": "unresolved",
-        "note": "MaxQuant's deposited summary.txt lists Carbamidomethyl (C) as a variable modification, but MT=Fixed was kept from the protocol and paper (supported by an inference from evidence.txt), which is against the search order's top source."
+        "status": "resolved",
+        "note": "The peptide masses show that Carbamidomethyl (C) was searched as fixed; the same modification was additionally listed as variable."
       }
     },
     {
@@ -13821,14 +13826,10 @@
     "The deposit does not say which runs came from Syb2/GzmB double knock-in mice (the Methods mention one DKI sample), so no genotype column is written.",
     "Fraction6_BiolRep2_Control_TechnRep1 and _TechnRep2 are deposited with 21 in-gel slices (_1.._21) while the protocol cuts lanes into 23 pieces; fraction identifiers 22 and 23 are therefore absent for these two injections. Nothing was renumbered.",
     "The gel-slice meaning of the trailing run-name number is inferred from the sample-preparation protocol ('entire gel lanes were cut into 23 pieces') and the fact that MaxQuant's Experiment column groups exactly those files; the deposited MaxQuant summary.txt has no Fraction column.",
-    "The vertebrates organism template (spec v1.1.0) is not in the installed sdrf-pipelines registry, so the SDRF was built and validated against ms-proteomics v2.0.0 only, which already carries the sample-metadata columns."
+    "The vertebrates organism template (spec v1.1.0) is not in the installed sdrf-pipelines registry, so the SDRF was built and validated against ms-proteomics v2.0.0 only, which already carries the sample-metadata columns.",
+    "Found in the re-check of 2026-12-23: the peptide masses show that Carbamidomethyl (C) and Oxidation (M) were each searched both as fixed and as variable; the SDRF lists one setting per modification. Not corrected here."
   ],
   "uncertainties": [
-    {
-      "column": "comment[modification parameters]",
-      "reason": "MaxQuant summary.txt lists Carbamidomethyl (C) under 'Variable modifications' while the manuscript and PRIDE protocol state it was fixed; the peptide table (17656 C-containing peptides reported 'Unmodified') supports fixed, so MT=Fixed was kept",
-      "candidate_sources": "txt.zip -> summary.txt (Variable modifications) vs evidence.txt (Modifications column)"
-    },
     {
       "column": "comment[dissociation method]",
       "reason": "written as the CV term of the RAW instrument method, beam-type collision-induced dissociation (MS:1000422); the narrower PSI-MS term higher-energy collisional dissociation (MS:1002480) would match the manuscript's word 'HCD'",

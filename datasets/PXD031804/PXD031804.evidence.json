@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD031804.sdrf.tsv",
-  "artifact_sha256": "fc93be35e12c3afbcf8c63534d0f1f8d059d12acaef53d17091161d311c3d7de",
+  "artifact_sha256": "ff6c5f7683201f9067b5277a94bc04f72e17c0e40748ecac1638afa0cfeb058d",
   "dataset": "PXD031804",
   "sources": [
     {
@@ -39,6 +39,11 @@
       "kind": "ontology",
       "location": "OLS4 (https://www.ebi.ac.uk/ols4) via `sdrf-tools ols` / `sdrf-tools verify`",
       "note": "Exact-label and accession lookups used for MS, PRIDE and UNIMOD accessions; all values quoted were returned by those queries."
+    },
+    {
+      "id": "raw-method",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/10/PXD031804/"
     }
   ],
   "claims": [
@@ -353,13 +358,14 @@
     {
       "id": "dissociation_method",
       "location": "comment[dissociation method] column, all 216 rows",
-      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
       "source_ids": [
         "manuscript",
         "prefill",
-        "ols"
+        "ols",
+        "raw-method"
       ],
-      "evidence": "Manuscript: \"The MS/MS fragmentation was performed on the five most abundant ions in each spectrum using collision-induced dissociation with dynamic exclusion (excluded for 10.0 s after one spectrum)\". Because the publication names another activation method than the RAW-header value, the publication's method is written here; the conflicting RAW evidence is reported under uncertainties: the instrument method embedded in QE_kidney_4hr_cytomix_3_SCX2.raw and Liver_4hr_Cytomix_2_SCX6.raw contains <Fragmentation_HCD FullInternalName=\"decimal?\" EnergyType=\"normalized\">25</Fragmentation_HCD> (MS:1000422, beam-type CID/HCD, NCE 25). OLS returns MS:1000133 \"collision-induced dissociation\".",
+      "evidence": "Re-check of 2026-12-23: the earlier value 'collision-induced dissociation' was wrong. The instrument method embedded in the raw files (section \"Method of Q Exactive\", experiment \"FULL MS / DD-MS² (TOPN)\") has <Fragmentation_HCD FullInternalName=\"decimal?\" EnergyType=\"normalized\">25</Fragmentation_HCD> for the MS2 event and \"(N)CE / stepped (N)CE nce: 25\"; no CID or ETD fragmentation element occurs, \"In-source CID\" is 0.0 eV. The paper only says \"using collision-induced dissociation\", and the same paragraph disagrees with the method elsewhere too (paper: five most abundant ions, 10.0 s exclusion; method: TopN 10, 20.0 s), so its wording is generic. MS:1000422 label checked in OLS (\"beam-type collision-induced dissociation\", synonym HCD). Checked: embedded method of 117 of 216 raw files, covering 36 of 36 samples (all organs, times, treatments); identical in every one. Before the re-check: Manuscript: \"The MS/MS fragmentation was performed on the five most abundant ions in each spectrum using collision-induced dissociation with dynamic exclusion (excluded for 10.0 s after one spectrum)\". Because the publication names another activation method than the RAW-header value, the publication's method is written here; the conflicting RAW evidence is reported under uncertainties: the instrument method embedded in QE_kidney_4hr_cytomix_3_SCX2.raw and Liver_4hr_Cytomix_2_SCX6.raw contains <Fragmentation_HCD FullInternalName=\"decimal?\" EnergyType=\"normalized\">25</Fragmentation_HCD> (MS:1000422, beam-type CID/HCD, NCE 25). OLS returns MS:1000133 \"collision-induced dissociation\".",
       "scope": {
         "column": "comment[dissociation method]",
         "all_rows": true,
@@ -369,7 +375,8 @@
       "locators": {
         "manuscript": "Methods 4.2, LC-MS paragraph",
         "prefill": "dissociation_method[0].evidence",
-        "ols": "MS:1000133"
+        "ols": "MS:1000133",
+        "raw-method": "embedded instrument method in the first 64 KB of the .raw files, \"(N)CE / stepped (N)CE\" and <Fragmentation_HCD>, e.g. Lung_4hr_Control_1_SCX1.raw, QE_kidney_4hr_cytomix_3_SCX6.raw"
       },
       "conflict": {
         "observations": [
@@ -382,18 +389,23 @@
             "source_id": "prefill",
             "value": "HCD",
             "locator": "dissociation_method[0].evidence"
+          },
+          {
+            "source_id": "raw-method",
+            "locator": "embedded instrument method in the first 64 KB of the .raw files, \"(N)CE / stepped (N)CE\" and <Fragmentation_HCD>, e.g. Lung_4hr_Control_1_SCX1.raw, QE_kidney_4hr_cytomix_3_SCX6.raw",
+            "value": "Fragmentation_HCD, nce: 25"
           }
         ],
-        "chosen": "NT=collision-induced dissociation;AC=MS:1000133",
+        "chosen": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
         "rejected": [
           {
-            "source_id": "prefill",
-            "value": "HCD"
+            "source_id": "manuscript",
+            "value": "collision-induced dissociation"
           }
         ],
         "rule": "acquisition",
-        "status": "unresolved",
-        "note": "The manuscript's CID was written although the RAW instrument method specifies HCD, against the raw-file header > paper order."
+        "status": "resolved",
+        "note": "The instrument method in the raw files is HCD at NCE 25; the paper's 'collision-induced dissociation' is loose wording."
       }
     },
     {
@@ -576,14 +588,10 @@
     "No search-parameter file is deposited (only 3 mzML and 3 mzid.gz aggregate results); the modifications and tolerances therefore come from the manuscript's search-parameter sentence plus the modification names and mass deltas observed in a byte-range prefix of the liver mzid.gz.",
     "The manuscript writes 'cysteine carboxymethylation' while the deposited search output uses Carbamidomethyl (57.021464 Da); the deposited search output was followed.",
     "`sdrf-tools reconcile` reports two BLOCKERs that are false positives of its first-row heuristic: it compares the first data row's characteristics[organism part] ('kidney') and characteristics[disease] ('bacterial sepsis') with all 216 run names. The file does vary per row - 72 runs per organ and 108 disease / 108 'normal' rows - as verified by a cross-tabulation of the built SDRF.",
-    "`sdrf-tools curated` could not be run for a community-repository audit (HTTP 403 rate limit); the request specified 'reannotate', so no existing-annotation audit was performed."
+    "`sdrf-tools curated` could not be run for a community-repository audit (HTTP 403 rate limit); the request specified 'reannotate', so no existing-annotation audit was performed.",
+    "Found in the re-check of 2026-12-23: there is no comment[collision energy] column; the instrument method of every run opened says NCE 25. Not corrected here."
   ],
   "uncertainties": [
-    {
-      "column": "comment[dissociation method]",
-      "reason": "The manuscript states 'collision-induced dissociation' (MS:1000133), but the instrument method embedded in the deposited RAW files specifies HCD (MS:1000422, beam-type CID) with normalized collision energy 25, which is also the only fragmentation type a Q Exactive offers. The publication's wording was followed as instructed, but the two sources disagree.",
-      "candidate_sources": "PXD031804.prefill.json dissociation_method (RAW header evidence), evidence/manuscript.txt Methods 4.2 LC-MS paragraph, deposited .raw instrument method (techsdrf)"
-    },
     {
       "column": "characteristics[disease]",
       "reason": "'bacterial sepsis' describes an in vitro cytokine model, not an infection of the donor mice; controls are recorded as 'normal'. A reviewer could prefer 'not applicable' for all rows, or the more specific model wording.",

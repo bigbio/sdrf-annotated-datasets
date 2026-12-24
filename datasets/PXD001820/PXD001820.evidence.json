@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD001820.sdrf.tsv",
-  "artifact_sha256": "6b4434de46c3918845458859c5c2c49d7084b6bc6f63d00e752d095101282514",
+  "artifact_sha256": "8d9ba649fecdc48801d2060ba508fee9b180883967eaad42c2ac239d622f2702",
   "dataset": "PXD001820",
   "sources": [
     {
@@ -48,6 +48,16 @@
       "id": "mascot-sil1",
       "kind": "search-output",
       "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/05/PXD001820/allSpectra.CID.sil1.par (evidence/allSpectra.CID.sil1.par)"
+    },
+    {
+      "id": "mascot-sil0",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/05/PXD001820/allSpectra.CID.sil0.par"
+    },
+    {
+      "id": "mascot-dat",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/05/PXD001820/F007839.dat to F007911.dat (40 files)"
     }
   ],
   "claims": [
@@ -490,13 +500,18 @@
         "paper",
         "mq-summary",
         "mascot-sil1",
-        "mascot-iso"
+        "mascot-iso",
+        "mascot-sil0",
+        "mascot-dat"
       ],
-      "evidence": "The SILAC label of the heavy channel: paper 'Lys6 (13C6-Lysine, Silantes)', MaxQuant summary.txt Labels1='Lys6' for all 115 runs, allSpectra.CID.iso.par IT_MODS lists 'Lysine-13C6 (K-13C6) (K)' i.e. UNIMOD:188 on K. Declared as Variable because the label is absent from the light channel and iso.par puts it among the variable modifications; sil1.par instead lists it under MODS (fixed) - see uncertainties.",
+      "evidence": "Re-check of 2026-12-23: the value is right. The two parameter files do not contradict each other: MaxQuant 1.0.14.10 split the spectra of every run by their SILAC state and searched each part separately. The 40 deposited Mascot results show 16 'iso' searches (state unknown) with IT_MODS=...,Lysine-13C6 (K-13C6) (K), i.e. variable, 14 'sil1' searches (spectra already assigned to the heavy partner) with the label under MODS, i.e. fixed, and 10 'sil0' searches (light) without it. summary.txt counts iso spectra for all 115 runs (1,212,232 submitted), so variable is a setting really used for every run, and it is the only one that fits a run holding light and heavy peptides; a fixed label was only applied to a preselected subset. Checked: 3 of 3 .par files, parameters section of 40 of 40 .dat files, summary.txt for 115 of 115 runs. Before the re-check: The SILAC label of the heavy channel: paper 'Lys6 (13C6-Lysine, Silantes)', MaxQuant summary.txt Labels1='Lys6' for all 115 runs, allSpectra.CID.iso.par IT_MODS lists 'Lysine-13C6 (K-13C6) (K)' i.e. UNIMOD:188 on K. Declared as Variable because the label is absent from the light channel and iso.par puts it among the variable modifications; sil1.par instead lists it under MODS (fixed) - see uncertainties.",
       "locators": {
         "paper": "METHODS, proteomics paragraph",
         "mq-summary": "Labels1 column",
-        "mascot-iso": "IT_MODS=...,Lysine-13C6 (K-13C6) (K)"
+        "mascot-iso": "IT_MODS=...,Lysine-13C6 (K-13C6) (K)",
+        "mascot-sil1": "MODS",
+        "mascot-sil0": "MODS, IT_MODS",
+        "mascot-dat": "parameters section: MODS, IT_MODS, FILE"
       },
       "conflict": {
         "observations": [
@@ -519,8 +534,8 @@
           }
         ],
         "rule": "search",
-        "status": "unresolved",
-        "note": "The two deposited Mascot parameter files (same rank) disagree on the label's MT: iso.par lists it as variable, sil1.par as fixed; variable was chosen by reasoning about the light channel, not by precedence."
+        "status": "resolved",
+        "note": "MaxQuant searched each run's spectra in parts by SILAC state. The 'iso' searches (state unknown) covered all 115 runs with the label as variable; the fixed label was applied only to spectra already assigned to the heavy partner."
       }
     },
     {
@@ -657,7 +672,7 @@
   "limitations": [
     "No deposited table maps runs to samples or groups: experimentalDesignTemplate.txt has empty 'Slice' and 'Experiment' columns, so run->mouse and run->condition come from the file names ('crude_TAC_1', 'crude_control_16', 'HF_1', 'sham_04', ...) plus the paper's group definitions.",
     "parameters.ser is the MaxQuant 1.0.14 serialized parameter file; it is binary and no mqpar.xml is deposited, so the search settings are taken from the PRIDE dataProcessingProtocol text and the deposited Mascot allSpectra.CID.{iso,sil1}.par files.",
-    "allSpectra.CID.sil0.par could not be downloaded (the PRIDE FTP-over-HTTPS endpoint refused the connection repeatedly); iso.par and sil1.par agree on carbamidomethyl (fixed) and oxidation/acetyl (variable), and summary.txt shows the same Lys6 configuration for all 115 runs.",
+    "Update 2026-12-23: sil0.par has been read since; it holds no label. Published text of this limitation: allSpectra.CID.sil0.par could not be downloaded (the PRIDE FTP-over-HTTPS endpoint refused the connection repeatedly); iso.par and sil1.par agree on carbamidomethyl (fixed) and oxidation/acetyl (variable), and summary.txt shows the same Lys6 configuration for all 115 runs.",
     "The deposit holds both MaxQuant 1.0.14.10 outputs (proteinGroups.txt, msms.txt, summary.txt, .ser tables) and Mascot result/parameter files (allSpectra.CID.*.par, F0078xx/F0079xx .dat); the paper does not name a search engine, so no search-engine column is claimed and the two deposited search configurations are the evidence for the modification and enzyme values.",
     "Reduction and alkylation reagents are not stated in any source, so both columns carry 'not available'; the fixed carbamidomethyl on C therefore has no stated reagent behind it.",
     "Age is a cohort value: the paper states '8 week old female C57BL/6J mice in the following groups were utilized', and elsewhere '7-12 weeks of age' for the study animals and 'harvested 1 month following each procedure' for the surgical cohort. No per-animal age is deposited, so characteristics[age] = 8W for the 115 light rows; the Lys6 donors' age and sex are not stated ('not available' / 'pooled').",
@@ -685,15 +700,6 @@
       "candidate_sources": [
         "paper METHODS 'spiked with Lys6 labeled mitochondria ... non-surgery mice' (used)",
         "PRIDE sampleProcessingProtocol '1:1 mixture of heavy and light heart extracts'"
-      ]
-    },
-    {
-      "column": "comment[modification parameters] (Label:13C(6) MT)",
-      "reason": "The two deposited Mascot parameter files disagree: allSpectra.CID.sil1.par lists Lysine-13C6 (K-13C6) under MODS (fixed), allSpectra.CID.iso.par under IT_MODS (variable). Variable is used because the light channel carries no label.",
-      "candidate_sources": [
-        "allSpectra.CID.iso.par IT_MODS (used)",
-        "allSpectra.CID.sil1.par MODS",
-        "MaxQuant summary.txt Labels1=Lys6 (does not state fixed/variable)"
       ]
     },
     {

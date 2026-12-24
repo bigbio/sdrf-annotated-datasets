@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD016205.sdrf.tsv",
-  "artifact_sha256": "cadbd530ea334d3cf2dea781d03feb7adef257c70cb43ca390744725c923d757",
+  "artifact_sha256": "9ed656374cb85423900fcb33793c2b1f0e1be5a185256800b69b9a7bdc1cdbf2",
   "dataset": "PXD016205",
   "sources": [
     {
@@ -23,6 +23,11 @@
       "id": "sdrf_spec",
       "kind": "specification",
       "location": "/opt/sdrf-skills/spec/sdrf-proteomics: README.adoc (:spec-version: 2.0.0), TERMS.tsv, sdrf-templates/templates.yaml"
+    },
+    {
+      "id": "raw-instrument-block",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/07/PXD016205/ (instrument block of 92 of 92 deposited raw files, read by HTTP range requests on 2026-12-23)"
     }
   ],
   "claims": [
@@ -346,15 +351,17 @@
     {
       "id": "instrument",
       "location": "comment[instrument] rows 1-92",
-      "value": "NT=LTQ Orbitrap;AC=MS:1000449",
+      "value": "NT=LTQ Orbitrap Velos;AC=MS:1001742",
       "source_ids": [
         "pride_record",
-        "manuscript"
+        "manuscript",
+        "raw-instrument-block"
       ],
-      "evidence": "PRIDE record instruments: MS:1000449 LTQ Orbitrap. DISAGREEMENT: the manuscript methods say the Easy NanoLC-II was 'coupled to an LTQ-Orbitrap Velos' (MS:1001742 'LTQ Orbitrap Velos'). The RAW headers could not be read (the 92 Thermo .raw files are deposited as an archive and no vendor header reader was available), so the record's value is used, per the hierarchy RAW header > PRIDE record > manuscript.",
+      "evidence": "Re-check of 2026-12-23: the instrument block of the raw files names 'LTQ Orbitrap Velos' in 92 of 92 runs (serial 03333B, SN03333B). This settles the disagreement; the earlier value 'LTQ Orbitrap' was wrong. Before the re-check: PRIDE record instruments: MS:1000449 LTQ Orbitrap. DISAGREEMENT: the manuscript methods say the Easy NanoLC-II was 'coupled to an LTQ-Orbitrap Velos' (MS:1001742 'LTQ Orbitrap Velos'). The RAW headers could not be read (the 92 Thermo .raw files are deposited as an archive and no vendor header reader was available), so the record's value is used, per the hierarchy RAW header > PRIDE record > manuscript.",
       "locators": {
         "pride_record": "instruments[0]: MS:1000449 LTQ Orbitrap",
-        "manuscript": "Methods, LC-MS paragraph for bacterial samples ('coupled to an LTQ-Orbitrap Velos')"
+        "manuscript": "Methods, LC-MS paragraph for bacterial samples ('coupled to an LTQ-Orbitrap Velos')",
+        "raw-instrument-block": "'LTQ Orbitrap Velos' in 92 of 92 runs (serial 03333B, SN03333B)"
       },
       "scope": {
         "column": "comment[instrument]",
@@ -373,18 +380,23 @@
             "source_id": "manuscript",
             "value": "LTQ-Orbitrap Velos",
             "locator": "Methods, LC-MS paragraph"
+          },
+          {
+            "source_id": "raw-instrument-block",
+            "locator": "instrument block (model name), 92 of 92 runs",
+            "value": "LTQ Orbitrap Velos"
           }
         ],
-        "chosen": "NT=LTQ Orbitrap;AC=MS:1000449",
+        "chosen": "NT=LTQ Orbitrap Velos;AC=MS:1001742",
         "rejected": [
           {
-            "source_id": "manuscript",
-            "value": "LTQ-Orbitrap Velos"
+            "source_id": "pride_record",
+            "value": "LTQ Orbitrap"
           }
         ],
         "rule": "acquisition",
-        "status": "unresolved",
-        "note": "The record value was used over the manuscript Methods (LTQ-Orbitrap Velos) by a hierarchy PRIDE record > manuscript, which is against the acquisition order; no RAW header was read."
+        "status": "resolved",
+        "note": "The raw files name the LTQ Orbitrap Velos, which settles the instrument for the runs read; the earlier value 'LTQ Orbitrap' was wrong."
       }
     },
     {
@@ -630,7 +642,7 @@
     "characteristics[biological replicate] is not written: no source states how many biological cultures per construct this deposit contains, and a placeholder 1 would assert one. parse_sdrf therefore reports the missing recommended column as a warning (design score 75/100).",
     "The two d3-acetyl modifications carry the deposit's PSI-MOD accessions (MOD:01233 on K, MOD:00449 on the protein N-terminus) because Unimod has no trideuterated acetyl entry; parse_sdrf convert-openms warns 'Modification not found in Unimod' for both and leaves them out of the OpenMS parameters, while the two Unimod modifications convert.",
     "SILProNAc d3-acetylation has no PRIDE label CV term, so comment[label] is 'label free sample' (MS:1002038) and the labelling chemistry is carried by comment[modification parameters].",
-    "The RAW headers of the 92 Thermo .raw runs were not read (the runs are deposited as an archive and no vendor header reader was available), so instrument and dissociation method come from the PRIDE record and the manuscript.",
+    "Update 2026-12-23: the instrument block of all 92 raw files has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: The RAW headers of the 92 Thermo .raw runs were not read (the runs are deposited as an archive and no vendor header reader was available), so instrument and dissociation method come from the PRIDE record and the manuscript.",
     "No search parameter or result file is deposited for PXD016205 (files.json search_parameter_files and result_files are empty); tolerances and modifications therefore come from the PRIDE data-processing protocol, which states the Mascot/Trypsin-P search applied to these runs.",
     "The E. coli strain of the three empty-vector control samples and of the two 2012 Recomb-NTA samples is not stated, and neither is the construct of the Recomb-NTA samples; those cells stay 'not available'."
   ],
@@ -639,11 +651,6 @@
       "column": "comment[dissociation method]",
       "reason": "two Recomb-NTA_Ech-4 runs are named *_HCD while the methods describe CID for every acquisition; the prose does not say which activation those two runs used, so the value is inferred from the run name",
       "candidate_sources": "evidence/manuscript.txt, 'All mass spectrometry methods used ...' paragraph; the Thermo RAW headers of 20121114_WIB_Recomb-NTA_Ech-4_Frac2-5_HCD.raw and ..._Frac6-8_HCD.raw"
-    },
-    {
-      "column": "comment[instrument]",
-      "reason": "PRIDE record says LTQ Orbitrap (MS:1000449), the manuscript says LTQ-Orbitrap Velos (MS:1001742); the record value was kept because the RAW headers could not be read",
-      "candidate_sources": "RAW headers of the deposited .raw runs; evidence/pride.json instruments; evidence/manuscript.txt methods"
     },
     {
       "column": "characteristics[expressed protein]",

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD011220.sdrf.tsv",
-  "artifact_sha256": "7a51a9d1123d18ca5d07acac69e277f5258807e2de24fccd2528b705e57fffeb",
+  "artifact_sha256": "1a5407419b392b5bad59600411b084d3c76abf4db60f3129f2775220c8650bf0",
   "dataset": "PXD011220",
   "sources": [
     {
@@ -56,6 +56,11 @@
       "id": "spec",
       "kind": "spec",
       "location": "sdrf-skills spec: sdrf-pipelines ms-proteomics 2.0.0 template + skills/sdrf-annotate/references/format-rules.md"
+    },
+    {
+      "id": "bruker-method",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/05/PXD011220/ (computer name in the acquisition or HyStar method file of all 234 .d runs, read inside the 48 deposited archives by HTTP range requests)"
     }
   ],
   "claims": [
@@ -303,15 +308,17 @@
     {
       "id": "instrument",
       "location": "comment[instrument] rows 1-1244",
-      "value": "NT=maXis;AC=MS:1001541",
+      "value": "NT=maXis 4G;AC=MS:1002279",
       "source_ids": [
         "pride",
-        "manuscript"
+        "manuscript",
+        "bruker-method"
       ],
-      "evidence": "The PRIDE record (and the curated prefill) name the instrument maXis, PSI-MS MS:1001541. The paper names it 'maXis 4G ETD'; the PSI-MS ontology has no separate term for that model (an OLS lookup for 'maXis 4G ETD' returns nothing), so the record's verified term is used and the disagreement is recorded.",
+      "evidence": "Re-check of 2026-12-23: the method files of all 234 .d runs carry the computer name 'MAXIS4G-ETD', which agrees with the paper's 'maXis 4G ETD'. PSI-MS has the model as MS:1002279 'maXis 4G'; ETD is an option of it, not another model. The earlier value 'maXis' (MS:1001541) is another model and was wrong. Before the re-check: The PRIDE record (and the curated prefill) name the instrument maXis, PSI-MS MS:1001541. The paper names it 'maXis 4G ETD'; the PSI-MS ontology has no separate term for that model (an OLS lookup for 'maXis 4G ETD' returns nothing), so the record's verified term is used and the disagreement is recorded.",
       "locators": {
         "pride": "instrument field of the project record: maXis",
-        "manuscript": "line 108: QTOF MS (Bruker maXis 4 G ETD)"
+        "manuscript": "line 108: QTOF MS (Bruker maXis 4 G ETD)",
+        "bruker-method": "computer name 'MAXIS4G-ETD'"
       },
       "scope": {
         "column": "comment[instrument]",
@@ -330,18 +337,23 @@
             "source_id": "manuscript",
             "value": "maXis 4G ETD",
             "locator": "line 108"
+          },
+          {
+            "source_id": "bruker-method",
+            "locator": "microTOFQMaxAcquisition.method or hystar.method, 234 of 234 runs",
+            "value": "computer name 'MAXIS4G-ETD'"
           }
         ],
-        "chosen": "NT=maXis;AC=MS:1001541",
+        "chosen": "NT=maXis 4G;AC=MS:1002279",
         "rejected": [
           {
-            "source_id": "manuscript",
-            "value": "maXis 4G ETD"
+            "source_id": "pride",
+            "value": "maXis"
           }
         ],
         "rule": "acquisition",
-        "status": "unresolved",
-        "note": "The record's maXis was written over the paper's 'maXis 4G ETD' because PSI-MS has no term for that model, against the acquisition order."
+        "status": "resolved",
+        "note": "The computer name in the method files and the paper name the maXis 4G, which settles the instrument for the runs read; the earlier value 'maXis' was wrong."
       }
     },
     {
@@ -353,7 +365,7 @@
         "pride",
         "supp2"
       ],
-      "evidence": "No source names the activation method: the paper's methods never state it (the 'ETD' of 'maXis 4 G ETD' is part of the instrument name, and the same instrument ran CID for all samples), the PRIDE record has an empty dissociation field, and the TMT/supplementary sheets hold only protein ratios. The raw headers could not be read: every .d.zip is larger than the 524 MB download limit. Recorded as a limitation rather than guessing CID from the instrument name.",
+      "evidence": "No source names the activation method: the paper's methods never state it (the 'ETD' of 'maXis 4 G ETD' is part of the instrument name, and the same instrument ran CID for all samples), the PRIDE record has an empty dissociation field, and the TMT/supplementary sheets hold only protein ratios. The raw headers could not be read: every .d.zip is larger than the 524 MB download limit. Recorded as a limitation rather than guessing CID from the instrument name. Update 2026-12-23: from the .d archives only the computer name in the method files has been read since.",
       "locators": {
         "manuscript": "line 108",
         "pride": "instrument/dissociation fields"
@@ -4929,11 +4941,11 @@
     }
   ],
   "limitations": [
-    "Dissociation method: no source states it. The manuscript never names the activation, the PRIDE record's dissociation field is empty and the raw headers are unreadable (every .d.zip exceeds the 524 MB download limit), so comment[dissociation method] is 'not available'.",
+    "Update 2026-12-23: the raw files have been read since for comment[instrument]; see the claims on it. Published text of this limitation: Dissociation method: no source states it. The manuscript never names the activation, the PRIDE record's dissociation field is empty and the raw headers are unreadable (every .d.zip exceeds the 524 MB download limit), so comment[dissociation method] is 'not available'.",
     "TMT channel map: Supplementary_File_2 labels only the channel *pairs* (127/126, 128/126, 129/131, 130/131, 126/131, 131/126). Which channel of a pair is the fraction and which the homogenate was derived from correlations with Supplementary_File_6 fold changes, not read from a source that states it.",
     "Within a condition the two fraction channels (127 and 128, 129 and 130) are indistinguishable from the deposit: they are replicate labelling reactions of one fraction sample, so both rows carry the same source name and are told apart only by comment[label].",
-    "Raw-file headers could not be verified (size limit), so instrument, tolerances and acquisition rest on the manuscript and the PRIDE record rather than on the RAW metadata.",
-    "Chromatography duration was left out: the manuscript gives 180 min (unlabelled) and 90 min (TMT) gradients, while the PRIDE record's data processing protocol says 120 min for the TMT runs; no raw file was readable to settle it."
+    "Update 2026-12-23: the method files of all 234 .d runs have been read since (computer name 'MAXIS4G-ETD'); comment[instrument] is settled (see its claim). Published text of this limitation: Raw-file headers could not be verified (size limit), so instrument, tolerances and acquisition rest on the manuscript and the PRIDE record rather than on the RAW metadata.",
+    "Update 2026-12-23: the raw files have been read since for comment[instrument]; see the claims on it. Published text of this limitation: Chromatography duration was left out: the manuscript gives 180 min (unlabelled) and 90 min (TMT) gradients, while the PRIDE record's data processing protocol says 120 min for the TMT runs; no raw file was readable to settle it."
   ],
   "uncertainties": [
     {
@@ -4947,17 +4959,8 @@
       ]
     },
     {
-      "column": "comment[instrument]",
-      "reason": "The paper says 'Bruker maXis 4 G ETD', the PRIDE record says 'maXis' (MS:1001541). PSI-MS has no term for the 4G ETD model, so the record's term is used; the SUV/ETD variant is a property of the physical instrument.",
-      "candidate_sources": [
-        "evidence/pride.json instrument field",
-        "manuscript line 108",
-        "OLS lookup for 'maXis 4G ETD' (no match)"
-      ]
-    },
-    {
       "column": "comment[chromatography duration]",
-      "reason": "Not written because the sources conflict: 180 min (unlabelled) / 90 min (TMT) gradients in the manuscript vs 120 min for the TMT runs in the PRIDE data processing protocol, and no raw file could be opened to measure the actual acquisition time.",
+      "reason": "Not written because the sources conflict: 180 min (unlabelled) / 90 min (TMT) gradients in the manuscript vs 120 min for the TMT runs in the PRIDE data processing protocol, and no raw file could be opened to measure the actual acquisition time. Update 2026-12-23: from the .d archives only the computer name in the method files has been read since.",
       "candidate_sources": [
         "manuscript line 108",
         "evidence/pride.json dataProcessingProtocol",

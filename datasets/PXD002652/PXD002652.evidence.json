@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD002652.sdrf.tsv",
- "artifact_sha256": "0b7ea583b3947285f3162980b3906976d056b883307476a35431076ef16b2b69",
+ "artifact_sha256": "25e824ae14eaed271614c3f7fd68834cecaffef9e20b2cc5a17e11dc1d2040a7",
  "dataset": "PXD002652",
  "sources": [
   {
@@ -43,6 +43,16 @@
    "id": "spec",
    "kind": "specification",
    "location": "/opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml and /opt/sdrf-skills/spec/sdrf-proteomics/TERMS.tsv"
+  },
+  {
+   "id": "raw-instrument-block",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/09/PXD002652/ (instrument block of 48 of 48 deposited raw files, read by HTTP range requests on 2026-12-23)"
+  },
+  {
+   "id": "raw-method",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/09/PXD002652/ (embedded instrument method of every deposited raw file, read by HTTP range requests)"
   }
  ],
  "claims": [
@@ -302,20 +312,23 @@
    }
   },
   {
+   "id": "instrument",
    "location": "comment[instrument] rows 1-48",
-   "value": "NT=LTQ;AC=MS:1000447",
+   "value": "NT=LTQ XL;AC=MS:1000854",
    "source_ids": [
     "pride",
     "manuscript",
     "pridexml",
-    "prefill"
+    "prefill",
+    "raw-instrument-block"
    ],
-   "evidence": "The PRIDE record states LTQ (MS:1000447) and the deposited PRIDE XML says instrumentName 'Ion Trap' with analyzer MS:1000264 'ion trap'; the manuscript says 'Thermo Scientific, LTQ-XL', for which no separate PSI-MS term was found. Per the instrument precedence rule the PRIDE record value is used and the disagreement with the manuscript is recorded.",
+   "evidence": "Re-check of 2026-12-23: the instrument block of the raw files names 'LTQ XL' in 48 of 48 runs (serial 21219). This settles the disagreement; the earlier value 'LTQ' was wrong. Before the re-check: The PRIDE record states LTQ (MS:1000447) and the deposited PRIDE XML says instrumentName 'Ion Trap' with analyzer MS:1000264 'ion trap'; the manuscript says 'Thermo Scientific, LTQ-XL', for which no separate PSI-MS term was found. Per the instrument precedence rule the PRIDE record value is used and the disagreement with the manuscript is recorded.",
    "locators": {
     "pride": "instruments[0] MS:1000447 LTQ",
     "prefill": "instrument: LTQ (basis record)",
     "pridexml": "<instrumentName>Ion Trap</instrumentName>; analyzer cvParam MS:1000264 ion trap",
-    "manuscript": "Methods: 'connected to a mass spectrometer (Thermo Scientific, LTQ-XL)'"
+    "manuscript": "Methods: 'connected to a mass spectrometer (Thermo Scientific, LTQ-XL)'",
+    "raw-instrument-block": "'LTQ XL' in 48 of 48 runs (serial 21219)"
    },
    "conflict": {
     "observations": [
@@ -328,18 +341,23 @@
       "source_id": "manuscript",
       "value": "LTQ-XL",
       "locator": "Methods"
+     },
+     {
+      "source_id": "raw-instrument-block",
+      "locator": "instrument block (model name), 48 of 48 runs",
+      "value": "LTQ XL"
      }
     ],
-    "chosen": "NT=LTQ;AC=MS:1000447",
+    "chosen": "NT=LTQ XL;AC=MS:1000854",
     "rejected": [
      {
-      "source_id": "manuscript",
-      "value": "LTQ-XL"
+      "source_id": "pride",
+      "value": "LTQ"
      }
     ],
     "rule": "acquisition",
-    "status": "unresolved",
-    "note": "The PRIDE record's LTQ was kept over the manuscript's LTQ-XL, against the rule's order (paper Methods above archive structured fields)."
+    "status": "resolved",
+    "note": "The raw files name the LTQ XL, which settles the instrument for the runs read; the earlier value 'LTQ' was wrong."
    }
   },
   {
@@ -389,19 +407,28 @@
    }
   },
   {
+   "id": "dissociation-method",
    "location": "comment[dissociation method] rows 1-48",
-   "value": "not available",
+   "value": "NT=collision-induced dissociation;AC=MS:1000133",
    "source_ids": [
     "pride",
     "manuscript",
     "pridexml",
-    "prefill"
+    "prefill",
+    "raw-method"
    ],
-   "evidence": "No source states the fragmentation method: the PRIDE record is silent, the manuscript methods name no activation, the prefill found none in the RAW files, and every <activation/> element in the deposited PRIDE XML is empty (1262 of 1262 in the header region of F021932).",
+   "evidence": "Re-check of 2026-12-23: the instrument method of all 48 runs says 'Activation Type: CID' at a normalized collision energy of 35. Before the re-check: No source states the fragmentation method: the PRIDE record is silent, the manuscript methods name no activation, the prefill found none in the RAW files, and every <activation/> element in the deposited PRIDE XML is empty (1262 of 1262 in the header region of F021932).",
    "locators": {
     "manuscript": "no CID/HCD/ETD statement in the proteomics paragraph",
     "pridexml": "all <activation/> elements empty; no MS:1000044 cvParam",
-    "prefill": "dissociation_method: [] (empty)"
+    "prefill": "dissociation_method: [] (empty)",
+    "raw-method": "'Activation Type: CID', 'Normalized Coll. Energy: 35.0'"
+   },
+   "scope": {
+    "column": "comment[dissociation method]",
+    "all_rows": true,
+    "expected_rows": 48,
+    "basis": "direct"
    }
   },
   {
@@ -476,7 +503,7 @@
     "pridexml",
     "pride"
    ],
-   "evidence": "The deposited PRIDE XML declares one analyzer, 'ion trap' (MS:1000264), and a detector 'electron multiplier' \u2014 consistent with the LTQ record.",
+   "evidence": "The deposited PRIDE XML declares one analyzer, 'ion trap' (MS:1000264), and a detector 'electron multiplier' \u2014 consistent with the LTQ record. Note of 2026-12-23: 'LTQ' in this text is the instrument as published before the re-check; it is the LTQ XL (see the claim on comment[instrument]).",
    "locators": {
     "pridexml": "<analyzerList count=\"1\"><analyzer><cvParam cvLabel=\"MS\" accession=\"MS:1000264\" name=\"ion trap\">",
     "pride": "instruments[0] MS:1000447 LTQ"
@@ -515,21 +542,12 @@
   "No search-parameter file (Mascot .dat with the parameter block, mqpar.xml, fragger.params) is deposited; the modification list comes from the project-level PRIDE identifiedPTMStrings (MOD:00397, MOD:00425, MOD:00400) and their target residues are inferred from the MOD chemistry, not read from a deposited search parameter.",
   "The deposit gives no mapping between the 48 RAW files and the 43 deposited Mascot/PRIDE-XML jobs (the job files are named F0219xx and point at .dat files, not at RAW files), so the assignment of the '*-Shami1-*' / '*-Shami2-*' RAW groups to the acid-insoluble / acid-soluble gels rests on the acquisition-date order of the four gel series (slice_1..slice_4) and on that assignment being consistent for both dates.",
   "Neither the deposit nor the paper states whether the December (131227/131228) and January (140107/140108) gels were replicate analyses of the same extract or independent shell preparations; they are modelled as comment[technical replicate] 1 and 2 of one sample per fraction.",
-  "The fragmentation method is stated nowhere in the record, the paper or the deposited spectra (every <activation/> element is empty), and the RAW files were not downloaded, so comment[dissociation method] is 'not available'; the quantms/OpenMS conversion therefore falls back to its own default (reported warning, not a value in the SDRF).",
+  "Update 2026-12-23: the instrument method of all 48 raw files says CID; the column is filled now. Published text of this limitation: The fragmentation method is stated nowhere in the record, the paper or the deposited spectra (every <activation/> element is empty), and the RAW files were not downloaded, so comment[dissociation method] is 'not available'; the quantms/OpenMS conversion therefore falls back to its own default (reported warning, not a value in the SDRF).",
   "The gel-band number (comment[fraction identifier]) is taken from the third token of the RAW file names and cross-checked against the slice_<gel>_<band> labels of the deposited search jobs; the deposit does not state whether band 01 is the top or the bottom of the gel, so the numbers are used as nominal band ordinals only.",
-  "PRIDE record, manuscript and deposited search headers agree that a low-resolution ion trap was used, but the record says 'LTQ' (MS:1000447) while the paper says 'LTQ-XL'; no separate PSI-MS term for LTQ-XL was found, and the RAW headers were not read (RAW files not downloaded)."
+  "Update 2026-12-23: the instrument block of all 48 raw files has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: PRIDE record, manuscript and deposited search headers agree that a low-resolution ion trap was used, but the record says 'LTQ' (MS:1000447) while the paper says 'LTQ-XL'; no separate PSI-MS term for LTQ-XL was found, and the RAW headers were not read (RAW files not downloaded).",
+  "Found in the re-check of 2026-12-23: there is no comment[collision energy] column; the instrument method of all 48 runs says a normalized collision energy of 35. Not corrected here."
  ],
  "uncertainties": [
-  {
-   "column": "comment[instrument]",
-   "reason": "PRIDE record and deposited PRIDE XML say LTQ / 'Ion Trap' (MS:1000447) while the manuscript says 'Thermo Scientific, LTQ-XL'; if the RAW header names an LTQ-XL the instrument term should be refined to the exact model.",
-   "candidate_sources": "headers of the 48 deposited .RAW files (https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/09/PXD002652/131227-Shami1-01.RAW)"
-  },
-  {
-   "column": "comment[dissociation method]",
-   "reason": "No text or deposited spectrum states CID/HCD/ETD; the LTQ-XL instrument method inside the RAW files would settle it.",
-   "candidate_sources": "instrument method / MS2 activation in the deposited .RAW files (e.g. 131227-Shami1-01.RAW, 140108-Shami2-12.RAW)"
-  },
   {
    "column": "characteristics[sample material]",
    "reason": "Which RAW group (Shami1 vs Shami2) is the acid-insoluble fraction is inferred from the acquisition-date order of the deposited slice_1..slice_4 search series, because the deposit provides no RAW-to-dat mapping.",

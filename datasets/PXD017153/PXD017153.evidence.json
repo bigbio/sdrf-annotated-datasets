@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD017153.sdrf.tsv",
-  "artifact_sha256": "08e4da4f29f0fa975640fc328fa816ff42112ba8173db4f6ae69c09e2f36e4d0",
+  "artifact_sha256": "ec8b242bade9760e099acc98ba5367b97144f041fa89a61693c377c923e94d76",
   "dataset": "PXD017153",
   "sources": [
     {
@@ -33,6 +33,11 @@
       "kind": "spec",
       "location": "/opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml (latest versions) and /opt/sdrf-skills/spec/sdrf-proteomics/README.adoc (:spec-version: 2.0.0)",
       "sha256": "ba3122ea044f1f1243542a45eeefd269aeb44e516f98c3abb9fcad594f05182d"
+    },
+    {
+      "id": "raw-instrument-block",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/08/PXD017153/ (instrument block of 40 of 40 deposited raw files, read by HTTP range requests on 2026-12-23)"
     }
   ],
   "claims": [
@@ -350,12 +355,14 @@
       "value": "NT=Q Exactive;AC=MS:1001911",
       "source_ids": [
         "pride",
-        "manuscript"
+        "manuscript",
+        "raw-instrument-block"
       ],
-      "evidence": "PRIDE record instrument is MS:1001911 Q Exactive. The deposited sample processing protocol and the manuscript methods instead say 'Q Exactive(TM) HF' (MS:1002523). No RAW header was available to arbitrate, so the PRIDE record value is used and the disagreement is recorded (see limitations/uncertainties).",
+      "evidence": "Re-check of 2026-12-23: the instrument block of the raw files names 'Q Exactive Orbitrap' in 40 of 40 runs (serial Exactive Series slot #1). This confirms the value and settles the disagreement. Before the re-check: PRIDE record instrument is MS:1001911 Q Exactive. The deposited sample processing protocol and the manuscript methods instead say 'Q Exactive(TM) HF' (MS:1002523). No RAW header was available to arbitrate, so the PRIDE record value is used and the disagreement is recorded (see limitations/uncertainties).",
       "locators": {
         "pride": "instruments[0] = MS:1001911 Q Exactive",
-        "manuscript": "METHODS: 'coupled to a Q Exactive Quadrupole-Orbitrap instrument'; PRIDE sampleProcessingProtocol: 'A Q Exactive(TM) HF quadrupole-Orbitrap mass spectrometer'"
+        "manuscript": "METHODS: 'coupled to a Q Exactive Quadrupole-Orbitrap instrument'; PRIDE sampleProcessingProtocol: 'A Q Exactive(TM) HF quadrupole-Orbitrap mass spectrometer'",
+        "raw-instrument-block": "'Q Exactive Orbitrap' in 40 of 40 runs (serial Exactive Series slot #1)"
       },
       "scope": {
         "column": "comment[instrument]",
@@ -371,20 +378,26 @@
             "locator": "instruments[0] = MS:1001911 Q Exactive"
           },
           {
-            "source_id": "manuscript",
-            "value": "Q Exactive(TM) HF"
+            "source_id": "pride",
+            "value": "Q Exactive(TM) HF",
+            "locator": "sampleProcessingProtocol"
+          },
+          {
+            "source_id": "raw-instrument-block",
+            "locator": "instrument block (model name), 40 of 40 runs",
+            "value": "Q Exactive Orbitrap"
           }
         ],
         "chosen": "NT=Q Exactive;AC=MS:1001911",
         "rejected": [
           {
-            "source_id": "manuscript",
+            "source_id": "pride",
             "value": "Q Exactive(TM) HF"
           }
         ],
         "rule": "acquisition",
-        "status": "unresolved",
-        "note": "The PRIDE structured field (Q Exactive) was kept over the manuscript/protocol 'Q Exactive(TM) HF' for lack of a RAW header, which is against the acquisition order (paper Methods over archive structured fields)."
+        "status": "resolved",
+        "note": "The raw files name the Q Exactive in all 40 runs, as the paper does ('Q Exactive Quadrupole-Orbitrap'); only PRIDE's sample protocol says HF."
       }
     },
     {
@@ -608,8 +621,8 @@
   ],
   "limitations": [
     "comment[technical replicate] is absent: the deposit holds exactly one injection per sample and the methods describe no re-injections; a placeholder 1 is not written (SDRF 2.0.0 rule), so the field is left out and parse_sdrf and parse_sdrf convert-openms report it as a warning.",
-    "Instrument: the PRIDE record says Q Exactive (MS:1001911) while the deposited sample processing protocol and the manuscript methods say 'Q Exactive(TM) HF' (MS:1002523). No Thermo RAW header could be read here (the 40 .raw files were not downloaded), so the PRIDE record value is used per the priority order RAW > PRIDE > manuscript.",
-    "Dissociation method and collision energy are taken from the PRIDE sample processing protocol text, not from a RAW header (the prefill carried no dissociation value) and not from the manuscript, whose full LC-MS/MS instrument method is only in the manuscript Supporting Information, which was not fetched.",
+    "Update 2026-12-23: the instrument block of all 40 raw files has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: Instrument: the PRIDE record says Q Exactive (MS:1001911) while the deposited sample processing protocol and the manuscript methods say 'Q Exactive(TM) HF' (MS:1002523). No Thermo RAW header could be read here (the 40 .raw files were not downloaded), so the PRIDE record value is used per the priority order RAW > PRIDE > manuscript.",
+    "Update 2026-12-23: the raw files have been read since for comment[instrument]; see the claims on it. Published text of this limitation: Dissociation method and collision energy are taken from the PRIDE sample processing protocol text, not from a RAW header (the prefill carried no dissociation value) and not from the manuscript, whose full LC-MS/MS instrument method is only in the manuscript Supporting Information, which was not fetched.",
     "Hydroxylation: the search is described as 'oxidation or hydroxylation and oxidation (methionine)'. Only the carbamidomethyl (C) and oxidation/hydroxylation (M) deltas appear in the deposited mzid, so a single UNIMOD:35 variable modification is declared; PSI-MOD MOD:00425 is not written as a separate column.",
     "characteristics[strain or breed] = not available: the methods state the mares were 'of unknown breed'.",
     "characteristics[cell type] = not available: the analysed material is cell-free conditioned culture medium, so no cell type applies and none is stated.",
@@ -621,11 +634,6 @@
     "Pooled runs (Media_Pooled_*) have no single sampling time; characteristics[sampling time] and factor value[sampling time] are 'not applicable' for them and characteristics[pooled sample] = pooled."
   ],
   "uncertainties": [
-    {
-      "column": "comment[instrument]",
-      "reason": "PRIDE record says Q Exactive (MS:1001911) but the deposited sample processing protocol and the manuscript methods say Q Exactive HF (MS:1002523); the two cannot both be right.",
-      "candidate_sources": "Thermo RAW header of any run (e.g. Media_2_days_Donor_A_Control.raw), or the manuscript Supporting Information instrument method"
-    },
     {
       "column": "comment[dissociation method]",
       "reason": "HCD/NCE 30% is stated only in the PRIDE sample processing protocol; the manuscript text defers the instrument method to Supporting Information, so the activation type is not confirmed by the publication itself.",

@@ -1,0 +1,495 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD030230.sdrf.tsv",
+  "artifact_sha256": "74e42ea28adf89eee28193beab21cce1ea2997a1031418a91c3bb74d055c94a6",
+  "dataset": "PXD030230",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD030230"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/files/PXD030230"
+    },
+    {
+      "id": "iscience2022",
+      "kind": "publication",
+      "location": "PMC8718978 / DOI 10.1016/j.isci.2021.103645 / PMID 35005567"
+    },
+    {
+      "id": "scirep2025",
+      "kind": "publication",
+      "location": "PMC12045964 / DOI 10.1038/s41598-025-97829-z / PMID 40312477"
+    },
+    {
+      "id": "prefill",
+      "kind": "specification",
+      "location": "PXD030230.prefill.json (record facts extracted before annotation)"
+    },
+    {
+      "id": "sheet",
+      "kind": "specification",
+      "location": "PXD030230.sheet.md (manuscript methods + candidate values)"
+    },
+    {
+      "id": "sdrf_spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/TERMS.tsv"
+    },
+    {
+      "id": "raw_pro_h9p1",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/12/PXD030230/pro-H9P1.raw (instrument trailer near EOF)"
+    },
+    {
+      "id": "raw_pro_h9n2",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/12/PXD030230/pro-H9N2.raw (bytes 630000000-672000000)"
+    },
+    {
+      "id": "raw_phos_h9n1",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/12/PXD030230/phos-H9N1.raw (instrument trailer near EOF)"
+    },
+    {
+      "id": "raw_phos_h9p2",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/12/PXD030230/phos-H9P2.raw (bytes 840000000-882000000)"
+    },
+    {
+      "id": "d_acq_method",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/12/PXD030230/acetyl-H9N1.zip!S9287LPAc_Native_1_Slot1-37_1_935.d/935.m/microTOFQImpacTemAcquisition.method (evidence/PXD030230_timstof_acq_method.xml)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "biosample",
+      "location": "https://api.cellosaurus.org/cell-line/CVCL_9773 (evidence/cellosaurus_CVCL-9773.json)"
+    },
+    {
+      "id": "unimod",
+      "kind": "ontology",
+      "location": "https://www.unimod.org/obo/unimod.obo"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/api (PRIDE, EFO, UBERON, CL, PATO, MS lookups via sdrf-tools ols/verify)"
+    },
+    {
+      "id": "raw_header_checks",
+      "kind": "raw-file",
+      "location": "evidence/raw-header-checks.txt (range-read protocol and results)"
+    }
+  ],
+  "analyses": [
+    {
+      "id": "design",
+      "description": "18 LC-MS/MS runs = 2 pluripotency states (naive, primed) x 3 biological replicates x 3 measured layers (proteome, phosphoproteome, acetylome); one row per run, 18 source names, one file each."
+    },
+    {
+      "id": "proteome_search",
+      "description": "MaxQuant 1.6.0.16 search of the 6 pro-*.raw files: trypsin, Carbamidomethyl (C) fixed; Oxidation (M) and Acetyl (protein N-term) variable."
+    },
+    {
+      "id": "phospho_search",
+      "description": "MaxQuant search of the 6 phos-*.raw files (TiO2 phosphopeptide enrichment): the proteome modifications plus Phospho (S,T,Y) variable."
+    },
+    {
+      "id": "acetyl_search",
+      "description": "MaxQuant search of the 6 timsTOF .d acetylome runs (anti-acetyl-lysine antibody enrichment): proteome modifications plus Acetyl (K) variable."
+    }
+  ],
+  "claims": [
+    {
+      "id": "design_rows",
+      "location": "all rows (source name, assay name, comment[data file], comment[fraction identifier])",
+      "value": "18 rows, one per deposited run: pro-H9{N,P}{1,2,3}.raw, phos-H9{N,P}{1,2,3}.raw and the six Bruker .d acetylome runs",
+      "source_ids": [
+        "files",
+        "pride"
+      ],
+      "evidence": "files.json lists exactly 18 run files: 6 pro-*.raw, 6 phos-*.raw and 6 acetyl-H9*.zip archives whose payload is one Bruker .d directory each; the PRIDE project describes label-free proteome, phosphoproteome and acetylome LC-MS/MS in triplicate.",
+      "locators": {
+        "files": "run_files[18]",
+        "pride": "title + dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "source_names",
+      "location": "source name, rows 1-18",
+      "value": "H9_<state>_<replicate>_<layer>, e.g. H9_naive_1_phosphoproteome",
+      "source_ids": [
+        "files",
+        "iscience2022"
+      ],
+      "evidence": "Source names are built from the three design dimensions that are visible in the run file names (state N/P, replicate 1-3, layer pro/phos/acetyl) so that the layer is not hidden inside a single string; the state and replicate are also carried by characteristics[sample group] and characteristics[biological replicate].",
+      "locators": {
+        "iscience2022": "'primed and RSet-ff naive H9 hESCs in biological triplicates'"
+      }
+    },
+    {
+      "location": "characteristics[sample type], rows 1-18",
+      "value": "study sample",
+      "source_ids": [
+        "pride",
+        "iscience2022"
+      ],
+      "evidence": "The deposit is an original study of naive vs primed H9 hESCs; nothing in the record marks the samples as reference/control material.",
+      "locators": {
+        "pride": "title"
+      }
+    },
+    {
+      "location": "characteristics[organism], rows 1-18",
+      "value": "Homo sapiens (NCBITaxon:9606)",
+      "source_ids": [
+        "pride",
+        "iscience2022"
+      ],
+      "evidence": "PRIDE organism field 'Homo sapiens (human)' and both papers describe human embryonic stem cell lines.",
+      "locators": {
+        "pride": "organism"
+      }
+    },
+    {
+      "location": "characteristics[organism part], rows 1-18",
+      "value": "blastocyst (UBERON:0000358)",
+      "source_ids": [
+        "cellosaurus",
+        "scirep2025"
+      ],
+      "evidence": "Cell line H9 = Cellosaurus WA09 (CVCL_9773), derived from 'In situ, Blastocyst' (UBERON:0000358); the papers state only that H9 hESCs were used, so the tissue of origin of the cell line is used rather than 'cell line'/'cell culture'.",
+      "locators": {
+        "cellosaurus": "derived-from-site",
+        "scirep2025": "H9 (SCSP-302) hESC line"
+      }
+    },
+    {
+      "location": "characteristics[cell type], rows 1-18",
+      "value": "embryonic stem cell (CL:0002322)",
+      "source_ids": [
+        "pride",
+        "scirep2025"
+      ],
+      "evidence": "PRIDE 'organism part: Embryonic stem cell (CL:0002322)'; both papers describe hESCs (naive and primed states).",
+      "locators": {
+        "pride": "organismPart",
+        "scirep2025": "human embryonic stem cells"
+      }
+    },
+    {
+      "location": "characteristics[sex] / [age] / [ancestry category], rows 1-18",
+      "value": "female / not available / not available",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus CVCL_9773: sex Female, age 'Blastocyst stage' (i.e. no donor age), ancestry not recorded; the papers give no donor demographics.",
+      "locators": {
+        "cellosaurus": "sex, age"
+      }
+    },
+    {
+      "location": "characteristics[cell line], rows 1-18",
+      "value": "H9",
+      "source_ids": [
+        "scirep2025",
+        "cellosaurus"
+      ],
+      "evidence": "Both papers name the hESC line H9 (Cell Bank of the Chinese Academy of Sciences, SCSP-302). Cellosaurus lists H9 among the synonyms of WA09 (CVCL_9773); the paper name is kept here and disambiguated by the official name and accession in the two following columns (the name 'H9' alone also matches CVCL_1240, a T-cell line, which is why the accession matters).",
+      "locators": {
+        "scirep2025": "H9 (SCSP-302) hESC line",
+        "cellosaurus": "synonyms"
+      }
+    },
+    {
+      "location": "characteristics[cellosaurus name], rows 1-18",
+      "value": "WA09",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus CVCL_9773 primary name is WA09; the synonym list contains H9 and H9.hESCs.",
+      "locators": {
+        "cellosaurus": "name and synonyms"
+      }
+    },
+    {
+      "location": "characteristics[cellosaurus accession], rows 1-18",
+      "value": "CVCL_9773",
+      "source_ids": [
+        "cellosaurus",
+        "ols"
+      ],
+      "evidence": "Cellosaurus CVCL_9773 = WA09 (H9 hESC), sex Female, derived from blastocyst, disease normal. sdrf-tools cellline lookup maps the bare name 'H9' to CVCL_1240 (Sezary syndrome) - a different line - so the accession was taken from the Cellosaurus API record for H9 hESC and verified by sdrf-tools check.",
+      "locators": {
+        "cellosaurus": "accession CVCL_9773",
+        "ols": "CVCL_9773 is a Cellosaurus id, not an OLS term"
+      }
+    },
+    {
+      "location": "characteristics[disease], rows 1-18",
+      "value": "normal (PATO:0000461)",
+      "source_ids": [
+        "cellosaurus",
+        "iscience2022"
+      ],
+      "evidence": "CVCL_9773 is a normal euploid hESC line and the study compares pluripotency states, not disease.",
+      "locators": {
+        "cellosaurus": "disease: normal"
+      }
+    },
+    {
+      "location": "characteristics[material type], rows 1-18",
+      "value": "cell line",
+      "source_ids": [
+        "scirep2025",
+        "cellosaurus"
+      ],
+      "evidence": "All samples are cultures of the H9 hESC line.",
+      "locators": {
+        "scirep2025": "H9 (SCSP-302)"
+      }
+    },
+    {
+      "location": "characteristics[biorepository], rows 1-18",
+      "value": "Cell Bank of the Chinese Academy of Sciences, Shanghai, China",
+      "source_ids": [
+        "scirep2025"
+      ],
+      "evidence": "The Sci Rep paper states that H1 (SCSP-301) and H9 (SCSP-302) were obtained from the Cell Bank of the Chinese Academy of Sciences.",
+      "locators": {
+        "scirep2025": "Cell Bank of the Chinese Academy of Sciences"
+      }
+    },
+    {
+      "location": "characteristics[culture medium], rows 1-6, 10-15 (naive) / rows 7-9, 16-18 (primed)",
+      "value": "RSeT feeder-free medium (naive) / mTeSR1 (primed)",
+      "source_ids": [
+        "iscience2022"
+      ],
+      "evidence": "The iScience paper describes primed H9 hESCs in mTeSR1 and RSet-ff (feeder-free) converted naive H9 hESCs; the naive state in this deposit is the RSet-ff conversion. Neither name is an NCIT term, so both stay as free text.",
+      "locators": {
+        "iscience2022": "methods, cell culture"
+      }
+    },
+    {
+      "location": "characteristics[biological replicate], rows 1-18",
+      "value": "1, 2, 3",
+      "source_ids": [
+        "iscience2022",
+        "files"
+      ],
+      "evidence": "The paper states biological triplicates; the run file names encode the replicate (H9N1/2/3, H9P1/2/3, Native_1/2/3, Primed_1/2/3).",
+      "locators": {
+        "files": "run_files",
+        "iscience2022": "biological triplicates"
+      }
+    },
+    {
+      "location": "characteristics[enrichment process], rows 1-18",
+      "value": "not applicable (proteome) / enrichment of phosphorylated protein (EFO:0010806) (phosphoproteome) / acetylated peptide enrichment (acetylome)",
+      "source_ids": [
+        "iscience2022",
+        "ols"
+      ],
+      "evidence": "The iScience paper enriches phosphopeptides on TiO2 and acetylated peptides/lysines with antibody beads; EFO has no term for acetyl-lysine peptide enrichment (EFO:0009090 children checked via OLS), so the acetylome value is descriptive free text and is listed in limitations.",
+      "locators": {
+        "iscience2022": "TiO2 phosphoproteome and antibody acetylome enrichment",
+        "ols": "EFO:0009090 children"
+      }
+    },
+    {
+      "location": "characteristics[sample group] + factor value[sample group], rows 1-18",
+      "value": "naive / primed",
+      "source_ids": [
+        "iscience2022",
+        "pride"
+      ],
+      "evidence": "The comparison of the deposit is naive (RSet-ff) versus primed H9 hESCs; both papers use these two words.",
+      "locators": {
+        "iscience2022": "title and figure legends",
+        "pride": "title"
+      }
+    },
+    {
+      "location": "comment[data file], rows 1-18",
+      "value": "pro-H9{N,P}{1,2,3}.raw, phos-H9{N,P}{1,2,3}.raw, S9287LPAc_{Native,Primed}_{1,2,3}_Slot1-{37,38}_1_{935,937,939,941,943,945}.d",
+      "source_ids": [
+        "files",
+        "raw_header_checks"
+      ],
+      "evidence": "Every value is a name from files.json run_files. The .d directory names are the inner names of the acetyl-H9*.zip archives (the zip payload is the deposited run); the mapping was read from the ZIP central directories (acetyl-H9N1.zip verified entry-by-entry, the others by the same run_files order and their slot numbers).",
+      "locators": {
+        "files": "run_files",
+        "raw_header_checks": "ZIP entry listing"
+      }
+    },
+    {
+      "location": "comment[instrument], rows 1-6 (proteome) / rows 7-12 (phosphoproteome) / rows 13-18 (acetylome)",
+      "value": "Q Exactive (MS:1001911) / Q Exactive Plus (MS:1002634) / timsTOF Pro (MS:1003005)",
+      "source_ids": [
+        "raw_pro_h9p1",
+        "raw_pro_h9n2",
+        "raw_phos_h9n1",
+        "raw_phos_h9p2",
+        "d_acq_method",
+        "pride"
+      ],
+      "evidence": "Raw headers: pro-H9P1.raw and pro-H9N2.raw contain 'Q Exactive'; phos-H9N1.raw and phos-H9P2.raw contain 'Q Exactive Plus' - matching the 6/6 split of the raw-QC table in the sheet. The acetylome acquisition method names the instrument timsTOF_Pro (host TIMS-PRO-00119). The PRIDE record and both papers name only the Q Exactive Plus, which disagrees for the 12 other runs (recorded below).",
+      "locators": {
+        "raw_pro_h9p1": "instrument trailer",
+        "raw_pro_h9n2": "bytes 630000000-672000000",
+        "raw_phos_h9n1": "instrument trailer",
+        "raw_phos_h9p2": "bytes 840000000-882000000",
+        "d_acq_method": "<configuration> timsTOF_Pro",
+        "pride": "instrumentModel"
+      }
+    },
+    {
+      "location": "comment[proteomics data acquisition method], rows 1-18",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "pride",
+        "sdrf_spec"
+      ],
+      "evidence": "The PRIDE data-processing protocol describes data-dependent top-20 acquisition; PRIDE:0000627 verifies as 'Data-dependent acquisition'.",
+      "locators": {
+        "pride": "dataProcessingProtocol"
+      }
+    },
+    {
+      "location": "comment[cleavage agent details], rows 1-18",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pride",
+        "iscience2022"
+      ],
+      "evidence": "PRIDE 'digest: FASP/trypsin' and both papers state trypsin digestion; single enzyme, so one cleavage-agent column.",
+      "locators": {
+        "pride": "sampleProcessingProtocol"
+      }
+    },
+    {
+      "location": "comment[label], rows 1-18",
+      "value": "NT=label free sample;AC=MS:1002038",
+      "source_ids": [
+        "pride",
+        "iscience2022"
+      ],
+      "evidence": "PRIDE quantification 'label free' and the paper describes label-free LC-MS/MS; MS:1002038 resolves to 'label free sample'.",
+      "locators": {
+        "pride": "quantificationMethods"
+      }
+    },
+    {
+      "location": "comment[precursor mass tolerance] / comment[fragment mass tolerance], rows 1-18",
+      "value": "4.5 ppm / 20 ppm",
+      "source_ids": [
+        "pride",
+        "scirep2025"
+      ],
+      "evidence": "The deposited data-processing protocol and the Sci Rep MaxQuant settings state 4.5 ppm first search (main search) precursor tolerance and 20 ppm fragment tolerance.",
+      "locators": {
+        "pride": "dataProcessingProtocol",
+        "scirep2025": "MaxQuant parameters"
+      }
+    },
+    {
+      "location": "comment[modification parameters] 1-3, rows 1-18",
+      "value": "Carbamidomethyl (C, fixed), Oxidation (M, variable), Acetyl (protein N-term, variable)",
+      "source_ids": [
+        "pride",
+        "scirep2025",
+        "unimod"
+      ],
+      "evidence": "PRIDE data-processing protocol and both papers: Carbamidomethyl (C) fixed, Oxidation (M) and Acetyl (protein N-term) variable; UNIMOD:4/35/1 verified.",
+      "locators": {
+        "pride": "dataProcessingProtocol",
+        "scirep2025": "MaxQuant parameters"
+      }
+    },
+    {
+      "location": "comment[modification parameters] 4, rows 7-12 (phosphoproteome) / rows 13-18 (acetylome) / rows 1-6 (proteome)",
+      "value": "Phospho (S,T,Y, variable) / Acetyl (K, variable) / not applicable",
+      "source_ids": [
+        "pride",
+        "scirep2025",
+        "unimod"
+      ],
+      "evidence": "The deposited protocol adds Phospho (STY) to the phospho search and Acetyl (K) to the acetyl search; the proteome search of the same deposit has no fourth variable modification, hence 'not applicable'.",
+      "locators": {
+        "pride": "dataProcessingProtocol"
+      }
+    },
+    {
+      "location": "comment[dissociation method] / comment[collision energy], rows 1-12 / rows 13-18",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422 at 27 NCE / not available",
+      "source_ids": [
+        "pride",
+        "scirep2025",
+        "d_acq_method"
+      ],
+      "evidence": "The protocol and the Sci Rep methods give HCD (beam-type CID) at 27 NCE, and the Q Exactive raw headers show HCD-style Exactive method trailers. The timsTOF acquisition method uses the automatic (data-dependent) MS/MS parameter set and does not state the fragmentation type of the stored spectra, so those six runs carry 'not available'.",
+      "locators": {
+        "pride": "dataProcessingProtocol",
+        "scirep2025": "NCE 27, HCD",
+        "d_acq_method": "MSMS_* parameters"
+      }
+    },
+    {
+      "location": "technology type, rows 1-18",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "sdrf_spec",
+        "files"
+      ],
+      "evidence": "Reserved value supplied by the ms-proteomics template for LC-MS/MS runs.",
+      "locators": {
+        "sdrf_spec": "TERMS.tsv technology type"
+      }
+    }
+  ],
+  "limitations": [
+    "comment[dissociation method] and comment[collision energy] are 'not available' for the six timsTOF Pro acetylome runs (rows 13-18): the deposited acquisition method states only automatic MS/MS parameters and neither paper describes the fragmentation of those runs.",
+    "characteristics[enrichment process] for the acetylome runs is descriptive free text ('acetylated peptide enrichment'); no PRIDE/EFO term exists for acetyl-lysine peptide enrichment (children of EFO:0009090 were checked through OLS).",
+    "characteristics[culture medium] values (mTeSR1, RSeT feeder-free medium) are free text: neither is an NCIT term.",
+    "No comment[technical replicate] column: the three layers of one biological replicate are separate enrichments and LC-MS runs of the same cell population, not repeated injections of one sample; only characteristics[biological replicate] is populated.",
+    "Only acetyl-H9N1.zip was inspected entry-by-entry; the other five acetylome zips are mapped to their .d directory names by the same run_files ordering and the slot numbers in the inner names (935/937/939 vs 941/943/945).",
+    "The PRIDE record and both papers name only the Q Exactive Plus, but the raw headers show the proteome runs were acquired on a Q Exactive and the phosphoproteome runs on a Q Exactive Plus; the SDRF follows the raw files and the disagreement is recorded here.",
+    "sdrf-tools rules warns that characteristics[organism part] 'blastocyst' differs from the tissue of origin of cell line 'H9' (blood). That lookup resolves H9 to Cellosaurus CVCL_1240 (a Sezary-syndrome T-cell line). The hESC line of this deposit is WA09/CVCL_9773, derived from blastocyst, and blastocyst is kept."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[dissociation method]",
+      "reason": "The timsTOF Pro acetylome acquisition method does not state the fragmentation type used for the stored spectra; the paper describes the Q Exactive HCD settings only.",
+      "candidate_sources": [
+        "evidence/PXD030230_timstof_acq_method.xml",
+        "PXD030230.sheet.md"
+      ]
+    },
+    {
+      "column": "comment[collision energy]",
+      "reason": "Only the Q Exactive NCE (27) is stated; timsTOF collision energies in the method file (e.g. MSMS_Pasef_Base_Collision_Energy 42, Collision_Energy_Offset_Set 10) are instrument settings that cannot be turned into an NCE/eV value for the deposited spectra.",
+      "candidate_sources": [
+        "evidence/PXD030230_timstof_acq_method.xml"
+      ]
+    },
+    {
+      "column": "characteristics[culture medium]",
+      "reason": "Culture media are named in the iScience paper only; no ontology terms exist; the RSet-ff conversion protocol details (medium supplements) are not in the deposit.",
+      "candidate_sources": [
+        "PMC8718978"
+      ]
+    },
+    {
+      "column": "characteristics[organism part]",
+      "reason": "Derived from the Cellosaurus record of WA09 (blastocyst); the papers give only the cell line name.",
+      "candidate_sources": [
+        "https://api.cellosaurus.org/cell-line/CVCL_9773"
+      ]
+    }
+  ]
+}

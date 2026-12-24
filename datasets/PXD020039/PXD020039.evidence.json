@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD020039.sdrf.tsv",
+  "dataset": "PXD020039",
+  "sources": [
+    {
+      "id": "pride-record",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD020039 (evidence/pride.json)"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/07/PXD020039/ (evidence/files.json)"
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "location": "doi:10.1021/acs.analchem.0c01346, PMID 32663021 (evidence/manuscript.txt: abstract only, no open full text)"
+    },
+    {
+      "id": "byologic-tables",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/07/PXD020039/{EEDAOGP1-3,NativeOGP1-3,NeuOGP1-3}.xlsx (Byologic result exports, read as evidence/*.txt)"
+    },
+    {
+      "id": "raw-header",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/07/PXD020039/Fetuin_Native_rep1.raw, first 3000000 bytes (scratchpad/PXD020039/Fetuin_Native_rep1.head)"
+    },
+    {
+      "id": "raw-qc",
+      "kind": "raw-file",
+      "location": "PXD020039.sheet.md, section 'Raw-file QC (prideQC)' and 'Experimental design hints from the raw files' (prideQC read all 9 raw files)"
+    },
+    {
+      "id": "sdrf-spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata (spec/sdrf-proteomics, templates ms-proteomics v2.0.0 and vertebrates v1.1.0)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "EBI OLS4 / Unimod OBO: MS, PRIDE, UBERON, NCBITaxon, UNIMOD accessions (checked with `sdrf-tools verify` and `sdrf-tools ols`)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-9",
+      "value": "study sample",
+      "source_ids": ["pride-record"],
+      "evidence": "The deposit names no control, calibration, blank, single-cell, multiplex or environmental class; PRIDE lists one experiment type (PRIDE:0000433) and nine ordinary runs of the fetuin digest comparison, so every sample is the default child of sample type (PRIDE:0000895), study sample."
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-9",
+      "value": "Bos taurus",
+      "source_ids": ["pride-record", "byologic-tables"],
+      "evidence": "PRIDE sample attributes: organism NEWT:9913 Bos taurus (bovine). The deposited result tables identify every peptide row as 'sp|P12763|FETUA_BOVIN Alpha-2-HS-glycoprotein OS=Bos taurus OX=9913 GN=AHSG PE=1 SV=2'.",
+      "locators": {
+        "pride-record": "sampleAttributes -> organism -> NEWT:9913",
+        "byologic-tables": "EEDAOGP1.xlsx, sheet 'Sequence with Glycan Position', column Protein"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-9",
+      "value": "blood serum",
+      "source_ids": ["byologic-tables", "ols"],
+      "evidence": "Inferred, not stated: the only protein in all nine result tables is Alpha-2-HS-glycoprotein (fetuin-A, FETUA_BOVIN, AHSG), the serum glycoprotein that the study digests as a standard; the accessible sources give no other anatomical source, so the organism part of the sample is the serum the protein is a constituent of (UBERON:0001977 blood serum). No cell culture or cell-line value is possible here; the full text that would name the fetuin product is not open.",
+      "locators": {
+        "byologic-tables": "NativeOGP1.xlsx, sheet 'Sequence with Glycan Position', column Protein: sp|P12763|FETUA_BOVIN Alpha-2-HS-glycoprotein",
+        "ols": "UBERON:0001977 blood serum (sdrf-tools verify)"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-9",
+      "value": "1, 2, 3 within each of the three conditions",
+      "source_ids": ["pride-files", "raw-qc"],
+      "evidence": "The deposited run names carry the replicate token rep1, rep2, rep3 for each of the three conditions (Fetuin_Native_rep1..3, Fetuin_Sialidase_rep1..3, Fetuin_EEDA_rep1..3); the same three tokens split every condition, so replicate numbers 1-3 are assigned within each condition group.",
+      "locators": {
+        "pride-files": "files[]: Fetuin_<condition>_rep<1-3>.raw",
+        "raw-qc": "PXD020039.sheet.md section 4: 'token 2 (replicate, 3 values): rep1, rep2, rep3'"
+      }
+    },
+    {
+      "id": "digestion-enzyme",
+      "location": "characteristics[digestion enzyme] rows 1-9",
+      "value": "OpeRATOR",
+      "source_ids": ["pride-record"],
+      "evidence": "PRIDE sample processing protocol, step (f): 'the remaining O-glycopeptides are digested in volatile buffer with OpeRATOR'. The abstract repeats that the O-protease OpeRATOR is the enzyme under study. The value is free text because PSI-MS has no term for OpeRATOR.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol, item (f)"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-9",
+      "value": "the deposited file stem of each run",
+      "source_ids": ["pride-files", "sdrf-spec"],
+      "evidence": "Each run is one unfractionated injection of one sample, so the assay name is the data file stem that `sdrf-tools build` assigns by default; the deposited names are the ones in files.json."
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-9",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["pride-record", "publication"],
+      "evidence": "PRIDE experiment type PRIDE:0000433 (affinity purification coupled with mass spectrometry proteomics) and the abstract describe LC-MS/MS analysis of OpeRATOR-released O-glycopeptides; the runs are MS/MS acquisitions in the ms-proteomics template."
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-9",
+      "value": "one deposited raw file per row",
+      "source_ids": ["pride-files"],
+      "evidence": "Every value is a name from the deposit's file list (Fetuin_EEDA_rep1.raw ... Fetuin_Sialidase_rep3.raw); the nine raw files are the only run files, and each is claimed by exactly one row. The nine xlsx files are Byologic result exports and are not run files.",
+      "locators": {
+        "pride-files": "files[] (9 entries) and sizes{}"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-9",
+      "value": "v2.0.0",
+      "source_ids": ["sdrf-spec"],
+      "evidence": "New annotation written for SDRF-Proteomics specification 2.0.0 (the :spec-version: of spec/sdrf-proteomics/README.adoc)."
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-9",
+      "value": "NT=ms-proteomics;VV=v2.0.0 and NT=vertebrates;VV=v1.1.0",
+      "source_ids": ["sdrf-spec"],
+      "evidence": "MS-based proteomics of a non-human vertebrate (Bos taurus): ms-proteomics 2.0.0 (core technology template, with base and sample-metadata at their 2.0.0 latest) plus vertebrates at its released version 1.1.0 from spec/sdrf-proteomics/sdrf-templates/templates.yaml."
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-9",
+      "value": "NT=sdrf-agentic-annotator;VV=v0.1.0",
+      "source_ids": ["sdrf-spec"],
+      "evidence": "The file was produced by the sdrf-agentic-annotator workflow using sdrf-tools build (sdrf_skills_tools 0.1.0)."
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-9",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": ["raw-qc"],
+      "evidence": "Inferred from the raw files: prideQC classifies the acquisition of all 9 runs as data-dependent acquisition, and no source names a DIA method. The PRIDE record states no acquisition method.",
+      "locators": {
+        "raw-qc": "PXD020039.sheet.md, 'Raw-file QC': acquisition method Data-dependent acquisition, 9/9, inferred"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-9",
+      "value": "NT=Orbitrap Fusion;AC=MS:1002416",
+      "source_ids": ["raw-header", "pride-record", "raw-qc"],
+      "evidence": "The RAW header of Fetuin_Native_rep1.raw carries the instrument name string 'MININT-ENJQOVS\\Orbitrap Fusion' (no 'Lumos'), and prideQC reads the same model from all 9 raw files; the PRIDE dropdown says Orbitrap Fusion Lumos. The raw header outranks the submitter's dropdown, so Orbitrap Fusion (MS:1002416) is written.",
+      "locators": {
+        "raw-header": "bytes 0-3000000 of Fetuin_Native_rep1.raw, string 'MININT-ENJQOVS\\Orbitrap Fusion'",
+        "pride-record": "instruments[0] = MS:1002732 Orbitrap Fusion Lumos",
+        "raw-qc": "PXD020039.sheet.md, 'Raw-file QC': instrument model Orbitrap Fusion, 9/9, observed"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "raw-header", "locator": "byte range 0-3000000, 'MININT-ENJQOVS\\Orbitrap Fusion'", "value": "Orbitrap Fusion"},
+          {"source_id": "pride-record", "locator": "instruments[0]", "value": "Orbitrap Fusion Lumos (MS:1002732)"},
+          {"source_id": "raw-qc", "locator": "'Raw-file QC' instrument model row", "value": "Orbitrap Fusion (observed, 9/9)"}
+        ],
+        "chosen": "NT=Orbitrap Fusion;AC=MS:1002416",
+        "rejected": [
+          {"source_id": "pride-record", "value": "Orbitrap Fusion Lumos (MS:1002732)"}
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The submitter's instrument dropdown is the lowest source for this class; the raw file's own instrument name string and the raw-file QC agree on Orbitrap Fusion, and no Methods text is available (abstract only) to outrank them."
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-9",
+      "value": "NT=unspecific cleavage;AC=MS:1001956",
+      "source_ids": ["pride-record", "ols", "byologic-tables"],
+      "evidence": "The digest enzyme is OpeRATOR (PRIDE step (f)); it cleaves N-terminal to any O-glycosylated Ser/Thr, which cannot be expressed as a residue-specific enzyme, so the search specificity 'unspecific cleavage' (MS:1001956) is written and the enzyme itself is given in characteristics[digestion enzyme]. PSI-MS has no OpeRATOR term (OLS search for 'OpeRATOR', 'O-glycopeptidase', 'O-glycoprotease' returns only unrelated enzymes).",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol item (f): 'digested in volatile buffer with OpeRATOR'",
+        "ols": "sdrf-tools ols 'OpeRATOR' -> no PSI-MS term; sdrf-tools verify MS:1001956 unspecific cleavage"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "pride-record", "locator": "sampleProcessingProtocol item (f)", "value": "OpeRATOR"},
+          {"source_id": "ols", "locator": "OLS4 search 'OpeRATOR' / 'O-glycopeptidase'", "value": "no PSI-MS term for OpeRATOR"}
+        ],
+        "chosen": "NT=unspecific cleavage;AC=MS:1001956",
+        "rejected": [
+          {"source_id": "pride-record", "value": "OpeRATOR"}
+        ],
+        "rule": "preparation",
+        "status": "resolved",
+        "note": "The record names the enzyme but the controlled vocabulary has no term for it; the cleavage specificity of the search is unspecific, and the enzyme name is carried in characteristics[digestion enzyme]. `sdrf-tools reconcile` reports this as MINOR cleavage_agent_unsupported; this claim is the counter-evidence."
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-9",
+      "value": "label free sample",
+      "source_ids": ["pride-record", "raw-qc", "byologic-tables"],
+      "evidence": "The record lists no quantification method and no isobaric or SILAC reagent in its identified PTMs (only iodoacetamide derivatized residue); prideQC finds no reporter-ion signal for TMT/iTRAQ in any of the 9 runs; the Byologic tables report a Byonic intensity per glycopeptide with no channel column. The runs are therefore label free.",
+      "locators": {
+        "pride-record": "quantificationMethods = [], identifiedPTMStrings = [MOD:00397]",
+        "raw-qc": "'Isobaric reporter ions: No reporter-ion signal in any of 9 runs'"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-9",
+      "value": "1",
+      "source_ids": ["pride-files"],
+      "evidence": "One raw file per sample and no fraction token in any deposited run name, so each sample is one unfractionated injection: fraction 1."
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-9",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": ["raw-qc", "publication"],
+      "evidence": "Read from the instrument method embedded in the deposited raw files: prideQC reports beam-type collision-induced dissociation (MS:1000422) for all 9 runs; the publication text available to us (abstract) states no other activation method.",
+      "locators": {
+        "raw-qc": "PXD020039.sheet.md, 'Raw-file QC': dissociation beam-type collision-induced dissociation (MS:1000422), 9/9, observed"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-9",
+      "value": "27 eV",
+      "source_ids": ["raw-qc"],
+      "evidence": "Observed in the raw files for all 9 runs: collision energy 27 eV (prideQC raw-file QC). No source names a stepped or per-run energy.",
+      "locators": {
+        "raw-qc": "PXD020039.sheet.md, 'Raw-file QC': collision energy 27 eV, 9/9, observed"
+      }
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-9",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": ["pride-record", "ols"],
+      "evidence": "PRIDE identifiedPTMStrings lists MOD:00397 'iodoacetamide derivatized residue', i.e. cysteine alkylation with iodoacetamide; the PRIDE ontology term Iodoacetamide (IAA) PRIDE:0000599 was verified. No reduction reagent is stated anywhere, so that column is omitted.",
+      "locators": {
+        "pride-record": "identifiedPTMStrings[0]",
+        "ols": "sdrf-tools verify PRIDE:0000599 -> Iodoacetamide (IAA)"
+      }
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] column 1 rows 1-9",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": ["pride-record", "ols", "byologic-tables"],
+      "evidence": "The record's identified PTM is the iodoacetamide derivatized residue (MOD:00397), written with its Unimod equivalent Carbamidomethyl (UNIMOD:4) as a fixed cysteine modification; no carbamidomethyl term appears in the result tables' Mod column because a fixed modification is not reported per peptide.",
+      "locators": {
+        "pride-record": "identifiedPTMStrings[0] MOD:00397",
+        "ols": "sdrf-tools verify UNIMOD:4 -> Carbamidomethyl"
+      }
+    },
+    {
+      "id": "mod-variable-table",
+      "location": "comment[modification parameters] columns 2-6 rows 1-9",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Deamidated;AC=UNIMOD:7;TA=N;MT=Variable | NT=Carbamyl;AC=UNIMOD:5;TA=K;PP=Any N-term;MT=Variable | NT=Gln->pyro-Glu;AC=UNIMOD:28;TA=Q;PP=Any N-term;MT=Variable | NT=Glu->pyro-Glu;AC=UNIMOD:27;TA=E;PP=Any N-term;MT=Variable",
+      "source_ids": ["byologic-tables", "ols"],
+      "evidence": "The deposited Byologic result tables report these modifications in their Mod column of all nine files: 'Oxidation/15.9949' (UNIMOD:35), 'Deamidated/0.9840' (UNIMOD:7), 'Carbamyl/43.0058' (UNIMOD:5, lysine and any N-terminus), 'Gln->pyro-Glu/-17.0265' (UNIMOD:28) and 'Glu->pyro-Glu/-18.0106' (UNIMOD:27). No Byonic parameter file was deposited, so this list is the search's own output, not its settings.",
+      "locators": {
+        "byologic-tables": "EEDAOGP1.txt / NativeOGP1.txt / NeuOGP1.txt, column 'Mod' (formerly sheet 'Sequence with Glycan Position'), tokens Carbamyl/43.0058, Deamidated/0.9840, Oxidation/15.9949, Gln->pyro-Glu/-17.0265, Glu->pyro-Glu/-18.0106",
+        "ols": "sdrf-tools verify UNIMOD:5, UNIMOD:7, UNIMOD:27, UNIMOD:28, UNIMOD:35"
+      }
+    },
+    {
+      "id": "factor-sialic-acid",
+      "location": "characteristics[sialic acid modification] and factor value[sialic acid modification] rows 1-9",
+      "value": "native | sialidase treated | ethyl esterification and EDA amidation",
+      "source_ids": ["byologic-tables", "pride-record", "pride-files"],
+      "evidence": "The compared variable is the sialic acid condition of the fetuin digest, one of the conditions PRIDE says the study varied. The run names split it three ways (Native, Sialidase, EEDA), and the result tables confirm the assignment: only the three EEDA files report the derivatization tags EDA/42.0582 and ETH/28.0313 in their Mod column, while the Native and Sialidase files report neither; the Sialidase files additionally lose the sialylated compositions (S/H1N1-type terms) that the Native files carry. PRIDE step (c)-(d) names ethanol esterification and EDA amidation as the derivatization.",
+      "locators": {
+        "byologic-tables": "EEDAOGP*.txt: EDA/42.0582 and ETH/28.0313 present (293/270, 256/294, 257/254 rows); NativeOGP*.txt and NeuOGP*.txt: 0 rows with either tag",
+        "pride-record": "sampleProcessingProtocol items (c) and (d)",
+        "pride-files": "files[]: Fetuin_{Native,Sialidase,EEDA}_rep{1-3}.raw"
+      }
+    }
+  ],
+  "limitations": [
+    "The publication is not open access: Europe PMC holds only the abstract (PMID 32663021) and Unpaywall reports the DOI 10.1021/acs.analchem.0c01346 as closed, so the Methods (sample amounts, fetuin product and its source, Byonic search settings, LC gradient) could not be read. The PRIDE record and the deposited result tables are the only sources.",
+    "No search-parameter file (Byonic or Byologic parameter export) is deposited. comment[precursor mass tolerance] and comment[fragment mass tolerance] are therefore `not available`; `parse_sdrf convert-openms` cannot read `not available` and fails on the precursor tolerance, which is a consequence of the missing evidence, not of a wrong value.",
+    "PSI-MS has no term for the O-protease OpeRATOR; comment[cleavage agent details] carries the search specificity `unspecific cleavage` (MS:1001956) and the enzyme name is kept in characteristics[digestion enzyme]. `sdrf-tools reconcile` reports this as MINOR cleavage_agent_unsupported.",
+    "The glycan-level modifications of the search are not written as comment[modification parameters]: the result tables report O-glycan compositions (OGlycan/203.0794, HexNAc(1), H1N1, ...) and the sialic-acid derivatization tags ETH/28.0313 (UNIMOD:280 Ethyl has protein sites D/E) and EDA/42.0582, which has no Unimod accession; none of them is a residue-level modification of the peptide that the column can express.",
+    "No reduction reagent is stated in any accessible source, so comment[reduction reagent] is omitted.",
+    "Nothing states whether the three rep1-rep3 runs of one condition are independent digestions or repeat injections of the same digest; they are written as separate source names with characteristics[biological replicate] 1-3 (the run names only carry the rep token).",
+    "characteristics[organism part] is inferred from the identified protein (Alpha-2-HS-glycoprotein / fetuin-A, a serum glycoprotein) because neither the record nor the abstract gives the anatomical source of the fetuin standard."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[organism part]",
+      "reason": "No accessible source states where the fetuin standard comes from; blood serum (UBERON:0001977) is inferred from the identified protein being the serum glycoprotein alpha-2-HS-glycoprotein (fetuin-A).",
+      "candidate_sources": "full text of doi:10.1021/acs.analchem.0c01346 (Materials, the commercial fetuin product) and the sibling deposits PXD020034/PXD020032/PXD020048/PXD020053"
+    },
+    {
+      "column": "comment[modification parameters]",
+      "reason": "The Byologic tables also report glycan compositions and the sialic-acid derivatization tags ETH/28.0313 and EDA/42.0582; these are glycan-level and have no residue-level Unimod term, so they are not columns here.",
+      "candidate_sources": "a deposited Byonic parameter file (not present) and the paper's Methods"
+    },
+    {
+      "column": "comment[collision energy]",
+      "reason": "prideQC reports 27 eV for all 9 runs; Thermo instrument methods normally express this HCD energy as a normalized collision energy in percent, and no source gives the unit explicitly.",
+      "candidate_sources": "the instrument method in the raw files (scratchpad/PXD020039/Fetuin_Native_rep1.head) or the paper's Methods"
+    },
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "The rep1-rep3 token is the only evidence; it is not stated whether these are independent digestions or repeat injections, which decides biological versus technical replicate.",
+      "candidate_sources": "the paper's Methods (figure 2 legend) or the raw-file acquisition dates"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD027791.sdrf.tsv",
- "artifact_sha256": "ae4b5e42f3323bb9a6bd18f3becac0edc59aab57824b21787df155db09ab64de",
+ "artifact_sha256": "910128f6a71a9d30a293830cdcce9cb3d4196d204b4ca018c2efddde1a3faf96",
  "dataset": "PXD027791",
  "sources": [
   {
@@ -38,6 +38,11 @@
    "id": "spec",
    "kind": "specification",
    "location": "SDRF-Proteomics 2.0.0 specification and templates under /opt/sdrf-skills/spec/sdrf-proteomics (README.adoc, TERMS.tsv, sdrf-templates/base/2.0.0, ms-proteomics, metaproteomics/1.0.0)"
+  },
+  {
+   "id": "raw-instrument-block",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/01/PXD027791/ (instrument block of 18 of 63 deposited raw files, read by HTTP range requests on 2026-12-23)"
   }
  ],
  "claims": [
@@ -1662,15 +1667,17 @@
     "record",
     "submitted-sdrf",
     "manuscript",
-    "mzml"
+    "mzml",
+    "raw-instrument-block"
    ],
-   "evidence": "The record's instruments list contains Q Exactive HF (MS:1002523), the submitted sample-order file names Q Exactive HF for the 15 lab-2 runs, and the manuscript states the second lab used a Q Exactive HF. The deposited mzML conversion of these runs declares MS:1001911 'Q Exactive' instead; the value follows the three submitter-stated sources and the disagreement is recorded as an uncertainty.",
+   "evidence": "Re-check of 2026-12-23: the instrument block of the raw files names 'Q Exactive HF Orbitrap' in 15 of 15 runs (serial Exactive Series slot #2381). This confirms the value and settles the disagreement. Before the re-check: The record's instruments list contains Q Exactive HF (MS:1002523), the submitted sample-order file names Q Exactive HF for the 15 lab-2 runs, and the manuscript states the second lab used a Q Exactive HF. The deposited mzML conversion of these runs declares MS:1001911 'Q Exactive' instead; the value follows the three submitter-stated sources and the disagreement is recorded as an uncertainty.",
    "id": "c48-comment-instrument",
    "locators": {
     "record": "instruments[]: Q Exactive HF (MS:1002523)",
     "submitted-sdrf": "column comment[instrument] = Q Exactive HF",
     "manuscript": "MS methods: Q Exactive HF of the second laboratory",
-    "mzml": "instrumentConfiguration cvParam MS:1001911 'Q Exactive' (disagrees)"
+    "mzml": "instrumentConfiguration cvParam MS:1001911 'Q Exactive' (disagrees)",
+    "raw-instrument-block": "'Q Exactive HF Orbitrap' in 15 of 15 runs (serial Exactive Series slot #2381)"
    },
    "scope": {
     "column": "comment[instrument]",
@@ -1722,6 +1729,35 @@
      }
     ],
     "basis": "direct"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "record",
+      "value": "Q Exactive HF",
+      "locator": "instruments[]"
+     },
+     {
+      "source_id": "mzml",
+      "value": "Q Exactive",
+      "locator": "instrumentConfiguration cvParam MS:1001911"
+     },
+     {
+      "source_id": "raw-instrument-block",
+      "locator": "instrument block (model name), 15 of 15 runs",
+      "value": "Q Exactive HF Orbitrap"
+     }
+    ],
+    "chosen": "NT=Q Exactive HF;AC=MS:1002523",
+    "rejected": [
+     {
+      "source_id": "mzml",
+      "value": "Q Exactive"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The raw files name the Q Exactive HF, which settles the instrument for the runs read."
    }
   },
   {
@@ -2056,7 +2092,7 @@
   "The record's organism list holds Nicotiana benthamiana (NCBITaxon:4100) while the submitted sample-order file and the deposited search database (Nicotiana tabacum proteome UP000084051) say Nicotiana tabacum; the SDRF uses Nicotiana tabacum for the plant samples (this also matches the TOBAC species code of the assigned peptides).",
   "The lab-2 runs were not deposited for sample P: the deposit holds 15 Rcom runs (Rcom_22 ... Rcom_36) against 16 lab-1 samples, although the paper describes four runs per sample.",
   "Bacillus thuringiensis serovar morrisoni, named by the submitted sample-order file, is not in the record's organism list; it is annotated as its species Bacillus thuringiensis (NCBITaxon:1428). The deposited search output cannot separate the two Bacillus thuringiensis strains because both map to the same peptides.",
-  "Instrument assignment of the lab-2 runs rests on the record, the submitted sample-order file and the manuscript (Q Exactive HF, MS:1002523); the deposited mzML conversion declares MS:1001911 'Q Exactive'. No Thermo raw header was read (the raw files are larger than the download limit).",
+  "Update 2026-12-23: the instrument block of 18 of the 63 raw files has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: Instrument assignment of the lab-2 runs rests on the record, the submitted sample-order file and the manuscript (Q Exactive HF, MS:1002523); the deposited mzML conversion declares MS:1001911 'Q Exactive'. No Thermo raw header was read (the raw files are larger than the download limit).",
   "No fractionation, depletion or labelling metadata exists in the deposit; the samples are single-run label-free analyses."
  ],
  "uncertainties": [
@@ -2076,16 +2112,6 @@
     "PRIDE dataProcessingProtocol of PXD027791",
     "deposited .mzid SpectrumIdentificationProtocol",
     "Crux tide-search default parameters"
-   ]
-  },
-  {
-   "column": "comment[instrument]",
-   "reason": "The mzML conversion of the 15 lab-2 runs declares MS:1001911 'Q Exactive' (serial 'Exactive Series slot #2381') while the record, the submitted sample-order file and the manuscript say Q Exactive HF (MS:1002523); the SDRF follows the three submitter-stated sources.",
-   "candidate_sources": [
-    "Thermo .raw header of Rcom_22_Unknown_Test_A_15Dec16_Arwen_16-09-26.raw",
-    "deposited mzML instrumentConfiguration",
-    "PRIDE record instruments[]",
-    "submitted metadataFile-sample-order.sdrf.txt"
    ]
   },
   {

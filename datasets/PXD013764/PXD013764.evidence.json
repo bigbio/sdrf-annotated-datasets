@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD013764.sdrf.tsv",
- "artifact_sha256": "c86b79d73ddfe3cdf5b357c23eec9bc6cd6dab8bbbf7a26ddc10f9116b33ee35",
+ "artifact_sha256": "54eaa57439c5a09fe1b4fbcb74d0672203447ebddcad0a0160e12d496bab4691",
  "dataset": "PXD013764",
  "sources": [
   {
@@ -37,6 +37,11 @@
    "id": "ols",
    "kind": "ontology",
    "location": "EBI OLS4 via `sdrf-tools ols` (UBERON, PRIDE, MS, UNIMOD, PATO lookups)"
+  },
+  {
+   "id": "raw-instrument-block",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/09/PXD013764/ (instrument block of 31 of 171 deposited raw files, read by HTTP range requests on 2026-12-23)"
   }
  ],
  "claims": [
@@ -409,15 +414,17 @@
   {
    "id": "instrument_proteome",
    "location": "comment[instrument], 27 full-proteome rows",
-   "value": "NT=Q Exactive;AC=MS:1001911",
+   "value": "NT=Q Exactive HF;AC=MS:1002523",
    "source_ids": [
     "pride",
-    "paper"
+    "paper",
+    "raw-instrument-block"
    ],
-   "evidence": "The non-enriched full-proteome runs used the second instrument of the record. DISAGREEMENT: the PRIDE structured field says 'Q Exactive' (MS:1001911), the PRIDE protocol prose says 'Q Exactive Plus', and the manuscript Methods say 'Q Exactive HF'; no RAW header was available to decide, so the PRIDE record value is written.",
+   "evidence": "Re-check of 2026-12-23: the instrument block of the raw files names 'Q Exactive HF Orbitrap' in 27 of 27 runs (serial Exactive Series slot #1). This settles the disagreement; the earlier value 'Q Exactive' was wrong. Before the re-check: The non-enriched full-proteome runs used the second instrument of the record. DISAGREEMENT: the PRIDE structured field says 'Q Exactive' (MS:1001911), the PRIDE protocol prose says 'Q Exactive Plus', and the manuscript Methods say 'Q Exactive HF'; no RAW header was available to decide, so the PRIDE record value is written.",
    "locators": {
     "pride": "instruments: MS:1001911 Q Exactive; sampleProcessingProtocol: 'coupled on-line to a Q Exactive Plus mass spectrometer'",
-    "paper": "To estimate protein abundances in the human milk proteome, 800 ng of the mixture of nonenriched tryptic peptides were analyzed using an Agilent 1290 Infinity high-performance liquid chromatography (HPLC) system | coupled on-line to a Q Exactive HF mass spectrometer (Thermo Fisher Scientific, Bremen, Germany)"
+    "paper": "To estimate protein abundances in the human milk proteome, 800 ng of the mixture of nonenriched tryptic peptides were analyzed using an Agilent 1290 Infinity high-performance liquid chromatography (HPLC) system | coupled on-line to a Q Exactive HF mass spectrometer (Thermo Fisher Scientific, Bremen, Germany)",
+    "raw-instrument-block": "'Q Exactive HF Orbitrap' in 27 of 27 runs (serial Exactive Series slot #1)"
    },
    "scope": {
     "column": "comment[instrument]",
@@ -505,6 +512,44 @@
       "data_file": "20180519_OR12_Ag4_Zhu00015_SA_Whey8_03.raw"
      }
     ]
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive",
+      "locator": "instruments: MS:1001911"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive Plus",
+      "locator": "sampleProcessingProtocol"
+     },
+     {
+      "source_id": "paper",
+      "value": "Q Exactive HF",
+      "locator": "Methods"
+     },
+     {
+      "source_id": "raw-instrument-block",
+      "locator": "instrument block (model name), 27 of 27 runs",
+      "value": "Q Exactive HF Orbitrap"
+     }
+    ],
+    "chosen": "NT=Q Exactive HF;AC=MS:1002523",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive Plus"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The raw files name the Q Exactive HF, which settles the instrument for the runs read; the earlier value 'Q Exactive' was wrong."
    }
   },
   {
@@ -1136,7 +1181,7 @@
    "source_ids": [
     "paper"
    ],
-   "evidence": "Full-scan MS range 375-1600 m/z on the Q Exactive.",
+   "evidence": "Full-scan MS range 375-1600 m/z on the Q Exactive. Note of 2026-12-23: 'Q Exactive' in this text is the instrument as published before the re-check; it is the Q Exactive HF (see the claim on comment[instrument]).",
    "locators": {
     "paper": "The mass spectrometer was set to acquire full-scan MS spectra (375–1600 m/z)"
    },
@@ -1310,14 +1355,9 @@
   "The HILIC elution series (75, 70, 65% ACN and 0.5% FA) is stated by the paper, but the deposit does not number the fractions; comment[fraction identifier] 1-4 follows elution order (75% = 1, 0.5% FA = 4).",
   "parse_sdrf validate-sdrf warns 'Invalid value ... must be one of the allowed values' for the three characteristics[pooled sample] SN= lists; the SDRF 2.0.0 spec (README.adoc, pooled samples) documents exactly this SN=sample1;SN=sample2 form, and the validator checks only the fixed values ('not pooled'/'pooled').",
   "characteristics[developmental stage] is not written and characteristics[ancestry category] is 'not available': no source states the donor's developmental stage or ancestry. characteristics[sampling time] holds the lactation week post partum, which is what the study compares.",
-  "No RAW header could be read offline, so the instrument assignment per run type rests on the manuscript and the PRIDE record, and the two disagree on the model of the Q Exactive (see uncertainties)."
+  "Update 2026-12-23: the instrument block of 31 of the 171 raw files, every run with the disputed value included, has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: No RAW header could be read offline, so the instrument assignment per run type rests on the manuscript and the PRIDE record, and the two disagree on the model of the Q Exactive (see uncertainties)."
  ],
  "uncertainties": [
-  {
-   "column": "comment[instrument]",
-   "reason": "For the 27 full-proteome runs the PRIDE instruments field says 'Q Exactive' (MS:1001911, written), the PRIDE sampleProcessingProtocol says 'Q Exactive Plus' (MS:1002634) and the manuscript Methods say 'Q Exactive HF' (MS:1002523). No RAW header was available to decide.",
-   "candidate_sources": "raw headers of 20180519_OR12_Ag4_Zhu00015_SA_Whey*_*.raw (instrument model), PRIDE sampleProcessingProtocol"
-  },
   {
    "column": "comment[dissociation method]",
    "reason": "The glycopeptide runs combine HCD (30% NCE) and HCD-triggered EThcD (27% supplemental NCE) on the same precursor, but the column holds one method; EThcD (MS:1002631) is written because only EThcD spectra were accepted for identification. The RAW method records both ActivationType = HCD and ActivationType = ETD.",

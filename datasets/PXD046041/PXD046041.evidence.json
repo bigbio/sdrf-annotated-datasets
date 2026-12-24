@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD046041.sdrf.tsv",
- "artifact_sha256": "895f69ccd97884dfa78d34732797627f3e06fc4d559f3ed8a660d8b6ef38ceff",
+ "artifact_sha256": "eb2be48ce240342a0f660e1a2ebc6ea86d0d5210029af44b093d36dd14b4d67c",
  "dataset": "PXD046041",
  "sources": [
   {
@@ -1020,12 +1020,14 @@
    "value": "10 ppm",
    "source_ids": [
     "paper",
-    "pride"
+    "pride",
+    "mzid"
    ],
-   "evidence": "Publication and PRIDE dataProcessingProtocol, identical wording: 'Data were searched using a local copy of Byonic with the following parameters: ... peptide mass tolerance (10 ppm)'. The deposited mzIdentML instead carries 5 ppm in SpectrumIdentificationProtocol (Scaffold export defaults) - see limitations; no Byonic parameter file is deposited.",
+   "evidence": "Re-check of 2026-12-23: the value is right. The PSMs of the deposited mzIdentML files refute the 5 ppm written in their own protocol block and confirm 10 ppm: over all 87 files (515,532 PSMs) the precursor deviation (experimentalMassToCharge vs calculatedMassToCharge) runs evenly out to +/-10 ppm and then drops from 4,355 PSMs at -9..-10 ppm to 615 at -10..-11, and from 4,466 at 9..10 ppm to 241 at 10..11; about 62,000 PSMs lie between 5 and 10 ppm, some in every file. The 5 ppm block belongs to the export: id=\"Scaffold mzIdentML Export\", analysisSoftware_ref=\"Scaffold\", identical in 87 of 87 files. The paper and PRIDE say 'peptide mass tolerance (10 ppm)'. Checked: 87 of 87 mzIdentML files. Before the re-check: Publication and PRIDE dataProcessingProtocol, identical wording: 'Data were searched using a local copy of Byonic with the following parameters: ... peptide mass tolerance (10 ppm)'. The deposited mzIdentML instead carries 5 ppm in SpectrumIdentificationProtocol (Scaffold export defaults) - see limitations; no Byonic parameter file is deposited.",
    "locators": {
     "paper": "evidence/manuscript.txt:70",
-    "pride": "evidence/pride.json dataProcessingProtocol"
+    "pride": "evidence/pride.json dataProcessingProtocol",
+    "mzid": "SpectrumIdentificationItem, all 87 files"
    },
    "scope": {
     "column": "comment[precursor mass tolerance]",
@@ -1033,19 +1035,50 @@
     "expected_rows": 87,
     "basis": "direct"
    },
-   "id": "claim-12"
+   "id": "claim-12",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "10 ppm",
+      "locator": "evidence/manuscript.txt:70"
+     },
+     {
+      "source_id": "pride",
+      "value": "10 ppm",
+      "locator": "dataProcessingProtocol"
+     },
+     {
+      "source_id": "mzid",
+      "value": "5 ppm",
+      "locator": "SpectrumIdentificationProtocol"
+     }
+    ],
+    "chosen": "10 ppm",
+    "rejected": [
+     {
+      "source_id": "mzid",
+      "value": "5 ppm"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "The PSMs of all 87 deposited files run out to 10 ppm; the 5 ppm stands only in the Scaffold export block."
+   }
   },
   {
    "location": "comment[fragment mass tolerance] rows 1-87",
    "value": "0.02 Da",
    "source_ids": [
     "paper",
-    "pride"
+    "pride",
+    "mzid"
    ],
-   "evidence": "Publication and PRIDE dataProcessingProtocol: 'fragment mass tolerance (0.02 Da)'. The mzIdentML carries 10 ppm instead (Scaffold export) - see limitations.",
+   "evidence": "Re-check of 2026-12-23: the value is right. The paper and PRIDE state 'fragment mass tolerance (0.02 Da)' for the Byonic search. The only contrary source, 10 ppm, comes from the Scaffold export block whose other tolerance (5 ppm precursor) is shown to be wrong by the PSMs of the same files (see the claim on the precursor tolerance) and which also writes the fixed carbamidomethyl as fixedMod=\"false\"; it is not evidence of the Byonic setting. The fragment window itself cannot be measured from the deposit (no fragment ions in the mzIdentML); 0.02 Da rests on the paper and PRIDE. Checked: 87 of 87 mzIdentML files; no Byonic parameter file in the deposit, the 249 files in the figshare collection (10.6084/m9.figshare.c.6851571) are all .raw. Before the re-check: Publication and PRIDE dataProcessingProtocol: 'fragment mass tolerance (0.02 Da)'. The mzIdentML carries 10 ppm instead (Scaffold export) - see limitations.",
    "locators": {
     "paper": "evidence/manuscript.txt:70",
-    "pride": "evidence/pride.json dataProcessingProtocol"
+    "pride": "evidence/pride.json dataProcessingProtocol",
+    "mzid": "SpectrumIdentificationProtocol analysisSoftware_ref=\"Scaffold\", FragmentTolerance, 87 of 87"
    },
    "scope": {
     "column": "comment[fragment mass tolerance]",
@@ -1053,7 +1086,36 @@
     "expected_rows": 87,
     "basis": "direct"
    },
-   "id": "claim-13"
+   "id": "claim-13",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "value": "0.02 Da",
+      "locator": "evidence/manuscript.txt:70"
+     },
+     {
+      "source_id": "pride",
+      "value": "0.02 Da",
+      "locator": "dataProcessingProtocol"
+     },
+     {
+      "source_id": "mzid",
+      "value": "10 ppm",
+      "locator": "SpectrumIdentificationProtocol"
+     }
+    ],
+    "chosen": "0.02 Da",
+    "rejected": [
+     {
+      "source_id": "mzid",
+      "value": "10 ppm"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "Paper and PRIDE agree on 0.02 Da; the contrary value stands only in the Scaffold export block, whose precursor tolerance the same files refute."
+   }
   },
   {
    "location": "comment[reduction reagent] rows 1-87",
@@ -1857,7 +1919,7 @@
  ],
  "limitations": [
   "RAW headers (instrument, HCD activation 30 %, stepped collision energy off, MS1 Orbitrap 60K, MS2 Orbitrap, method 'M-Class 30min FT_HCD_FT_3s AltEnz MTP.meth') were read for 7 of the 87 files, one per acquisition date/batch: MSB53637{Tryp,Chym,Elas}112621, MSB56989Chym022422, MSB57551Tryp040922, MSB60747Tryp071122, MSB60750Elas071222, MSB61239Tryp090422, MSB61242Tryp090522. All seven agree exactly. The other 80 files were not read individually; they come from the same MS Bioworks Lumos3 acquisition series with the same method name and are therefore inferred, not verified per file.",
-  "Only 3 of the 87 RESULT (Byonic/Scaffold mzIdentML) files were read, all from sample MSB53637; the search settings of the other 84 exports were not re-read.",
+  "Update 2026-12-23: the matches of all 87 files have been read since for their precursor deviation. Published text of this limitation: Only 3 of the 87 RESULT (Byonic/Scaffold mzIdentML) files were read, all from sample MSB53637; the search settings of the other 84 exports were not re-read.",
   "The semen-analysis group is recoverable for only 5 of the 29 sample IDs (Scaffold sample folder inside the mzIdentML: 'Normal' for MSB53637, 'OAT' for MSB56991/MSB57551/MSB60747/MSB61246). The remaining 24 sample IDs carry only internal codes (e.g. 1063, D265, BRWE, AXO-1) and are 'not available' in characteristics[semen analysis group], characteristics[disease] and factor value[semen analysis group] (72 of 87 runs). The paper's asthenozoospermia level therefore cannot be assigned to any run, so the SDRF factor must not be read as a complete two-group design: it names a group for 15 runs and a sentinel for 72.",
   "The deposit holds 29 sample IDs / 87 runs, while the publication describes 18 normozoospermia + 14 asthenozoospermia/asthenoteratozoospermia men processed individually and 24 OAT men pooled; the deposit does not name which man is which sample, and the paper's per-sample table could not be read (article not open access).",
   "No per-sample age or clinical data are deposited or reported per sample; characteristics[age] is 'not available' (the paper gives group-level values only).",
@@ -1882,17 +1944,6 @@
    ],
    "status": "open (re-checked in this revision)",
    "resolution": "Re-attempted the only realistic source: Europe PMC supplementaryFiles/PMC11116066 -> 'not open access'; the paper text itself summarises individual semen parameters only for the western-blot cohort (supplemental Table 1), not for the MS samples. No run-level group can be derived, so 'not available' stays and the limitation is kept. 'AXO-1' (MSB53640) is suggestive but no source states a group for it, so it is not used."
-  },
-  {
-   "column": "comment[precursor mass tolerance] / comment[fragment mass tolerance]",
-   "reason": "the deposited mzIdentML says 5 ppm / 10 ppm while the publication and the PRIDE dataProcessingProtocol say 10 ppm / 0.02 Da; the mzID values look like Scaffold export defaults, but no Byonic parameter file is deposited to settle it.",
-   "candidate_sources": [
-    "Byonic parameter export for these searches (not deposited)",
-    "evidence/mzid/*.mzid.gz SpectrumIdentificationProtocol",
-    "PRIDE dataProcessingProtocol (evidence/pride.json)"
-   ],
-   "status": "open (no new evidence available)",
-   "resolution": "No Byonic parameter file is deposited; both deposited and external sources were re-read and still disagree (mzIdentML SpectrumIdentificationProtocol 5 ppm / 10 ppm vs publication + PRIDE dataProcessingProtocol 10 ppm / 0.02 Da). The SDRF keeps the stated Byonic parameters and discloses the conflict."
   },
   {
    "column": "comment[cleavage agent details]",

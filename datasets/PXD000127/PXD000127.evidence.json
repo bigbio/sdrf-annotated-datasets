@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD000127.sdrf.tsv",
+  "dataset": "PXD000127",
+  "sources": [
+    {
+      "id": "pride-record",
+      "kind": "repository",
+      "location": "evidence/pride.json (PRIDE project record, https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD000127)"
+    },
+    {
+      "id": "file-list",
+      "kind": "repository",
+      "location": "evidence/files.json (PRIDE file list for PXD000127)"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt (Europe PMC record of Taubert M, von Bergen M, Seifert J, Anal Bioanal Chem 2013;405:3989-96, DOI 10.1007/s00216-013-6828-y, PMID 23503746; abstract only, no open full text)"
+    },
+    {
+      "id": "raw-header",
+      "kind": "raw-file",
+      "location": "Thermo RAW 15N_002B.RAW and 15N_100B.RAW, instrument method section (Activation Type), as read by the pipeline prefill"
+    },
+    {
+      "id": "prefill",
+      "kind": "pipeline-artifact",
+      "location": "PXD000127.prefill.json (facts extracted from the PRIDE record, the manuscript and the deposited RAW headers without a model)"
+    },
+    {
+      "id": "sdrf-spec",
+      "kind": "spec",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml and /opt/sdrf-skills/spec/sdrf-proteomics/README.adoc (SDRF-Proteomics specification v2.0.0)"
+    },
+    {
+      "id": "sdrf-tools",
+      "kind": "tool",
+      "location": "/opt/sdrf-skills/pyproject.toml [project] version = 0.1.0 (the sdrf-tools helper that built the file, `sdrf-tools build`)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-24",
+      "value": "study sample",
+      "source_ids": [
+        "pride-record",
+        "manuscript"
+      ],
+      "evidence": "The 24 runs are the study's own P. fluorescens cultivations at defined 15N ratios; neither the record nor the abstract calls them controls, calibrators, blanks, single cells, multiplexed pools or environmental samples, so the default child of sample type (PRIDE:0000895) applies.",
+      "locators": {
+        "pride-record": "title '15N Limitation of detection in Pseudomonas fluorescens'; projectDescription 'Cells were grown in the presence of 0.1%15N to 10% 15N'"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-24",
+      "value": "Pseudomonas fluorescens",
+      "source_ids": [
+        "pride-record",
+        "manuscript"
+      ],
+      "evidence": "PRIDE lists the organism as NEWT:294 Pseudomonas fluorescens; the abstract names the strain: 'cultivations of Pseudomonas fluorescens ATCC 17483 with different ratios of (14)N/(15)N were performed'.",
+      "locators": {
+        "pride-record": "organisms[0] = {cvLabel NEWT, accession NEWT:294, name Pseudomonas fluorescens}",
+        "manuscript": "ABSTRACT, sentence 'For this, cultivations of Pseudomonas fluorescens ATCC 17483 with different ratios of (14)N/(15)N were performed, from 10 % down to 0.1 % (15)N.'"
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-24",
+      "value": "cell",
+      "source_ids": [
+        "manuscript",
+        "pride-record"
+      ],
+      "evidence": "Inferred: the sample is a bacterial culture (cells), not a tissue, organ part or cell line - 'cultivations of Pseudomonas fluorescens', 'After incubation leading to complete labeling of biomass, proteins were extracted'. 'cell' is the fixed material-type value that fits a whole-culture lysate; organism part is therefore 'not applicable'.",
+      "locators": {
+        "manuscript": "ABSTRACT, sentences 'cultivations of Pseudomonas fluorescens ATCC 17483' and 'After incubation leading to complete labeling of biomass, proteins were extracted and separated by one-dimensional gel electrophoresis'"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-24",
+      "value": "1, 2, 3 (one per _A/_B/_C run of each 15N level)",
+      "source_ids": [
+        "file-list",
+        "manuscript"
+      ],
+      "evidence": "Inferred: each 15N level of the deposit has three run files whose stem differs only in the suffix A, B or C (15N_000A/B/C ... 15N_100A/B/C), i.e. three replicate runs per condition. Nothing in the deposit states whether they are independent cultivations or repeat injections; they are annotated as three separate samples (distinct source names) numbered 1-3, and the alternative (technical replicates) is listed under uncertainties.",
+      "locators": {
+        "file-list": "files: 15N_000A.RAW, 15N_000B.RAW, 15N_000C.RAW ... 15N_100A.RAW, 15N_100B.RAW, 15N_100C.RAW (8 levels x 3)"
+      }
+    },
+    {
+      "id": "ria-characteristic",
+      "location": "characteristics[15N relative isotope abundance] rows 1-24",
+      "value": "0%, 0.1%, 0.2%, 0.5%, 1%, 2%, 5%, 10%",
+      "source_ids": [
+        "file-list",
+        "manuscript",
+        "pride-record"
+      ],
+      "evidence": "Inferred: the numeric token in the run name is the 15N relative isotope abundance in per-mille notation (100 -> 10 %, 050 -> 5 %, 020 -> 2 %, 010 -> 1 %, 005 -> 0.5 %, 002 -> 0.2 %, 001 -> 0.1 %, 000 -> 0 %), which reproduces the range the abstract and the record state, 'from 10 % down to 0.1 % (15)N'; '15N relative isotope abundance (RIA)' is the paper's own quantity. The deposit does not give a percentage per file, so the mapping is the annotation's inference.",
+      "locators": {
+        "manuscript": "ABSTRACT, 'cultivations ... with different ratios of (14)N/(15)N were performed, from 10 % down to 0.1 % (15)N' and '(15)N relative isotope abundance (RIA) was calculated based on isotopic patterns from identified peptides'",
+        "pride-record": "projectDescription 'Cells were grown in the presence of 0.1%15N to 10% 15N'"
+      }
+    },
+    {
+      "id": "ria-factor",
+      "location": "factor value[15N relative isotope abundance] rows 1-24",
+      "value": "0%, 0.1%, 0.2%, 0.5%, 1%, 2%, 5%, 10%",
+      "source_ids": [
+        "manuscript",
+        "pride-record"
+      ],
+      "evidence": "The compared variable of the study is the 15N amount of the cultivation: 'The distribution of (15)N RIA values among peptides was analyzed in samples with different (15)N amount' and 'significant differences (p <= 0.05) in (15)N incorporation were found between samples of different (15)N RIA down to 0.1 %'. The factor mirrors characteristics[15N relative isotope abundance].",
+      "locators": {
+        "manuscript": "ABSTRACT, sentences on the distribution of 15N RIA values and on significant differences between samples of different 15N RIA"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-24",
+      "value": "run file stem (15N_000A ... 15N_100C)",
+      "source_ids": [
+        "file-list"
+      ],
+      "evidence": "sdrf-tools build defaults assay name to the stem of the file in the row's `files` entry; one file per assay, so the stem identifies the run.",
+      "locators": {
+        "file-list": "files array of the PRIDE file list"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-24",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "sdrf-spec",
+        "pride-record"
+      ],
+      "evidence": "Written by sdrf-tools build from the ms-proteomics template (technology type is template-derived, not an annotated value); the study is bottom-up LC-MS/MS proteomics (PRIDE experimentTypes PRIDE:0000428 Bottom-up proteomics).",
+      "locators": {
+        "pride-record": "experimentTypes[0] = {cvLabel PRIDE, accession PRIDE:0000428, name Bottom-up proteomics}"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-24",
+      "value": "15N_000A.RAW ... 15N_100C.RAW (24 vendor RAW files)",
+      "source_ids": [
+        "file-list"
+      ],
+      "evidence": "The 24 run files of the deposit, one per row, written exactly as named in the PRIDE file list. Peak lists (PRIDE_Exp_Complete_Ac_2827*.pride.mgf.gz) and the mzTab/XML result files are not used as data files.",
+      "locators": {
+        "file-list": "files: [15N_000A.RAW ... 15N_100C.RAW]; other_files hold the mgf/mztab/xml exports"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-24",
+      "value": "v2.0.0",
+      "source_ids": [
+        "sdrf-spec"
+      ],
+      "evidence": "The specification version of the SDRF-Proteomics spec the file is written against (its :spec-version: in spec/sdrf-proteomics/README.adoc); a new or re-annotated file declares v2.0.0.",
+      "locators": {
+        "sdrf-spec": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc, :spec-version: line"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-24 (three columns)",
+      "value": "NT=base;VV=v2.0.0 | NT=sample-metadata;VV=v2.0.0 | NT=ms-proteomics;VV=v2.0.0",
+      "source_ids": [
+        "sdrf-spec"
+      ],
+      "evidence": "Base + sample-metadata + ms-proteomics, each pinned to its released `latest` version 2.0.0 in templates.yaml. ms-proteomics is the technology layer (LC-MS/MS, bottom-up); sample-metadata and base are its required parents. No organism-specific template fits a bacterial pure culture (human/vertebrates/invertebrates/plants are for those clades, metaproteomics is for community samples), and the study is neither DIA, single-cell, XL-MS, immunopeptidomics, top-down nor targeted, so no experiment layer is added.",
+      "locators": {
+        "sdrf-spec": "templates.yaml: base latest 2.0.0, sample-metadata latest 2.0.0, ms-proteomics latest 2.0.0"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-24",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "sdrf-tools"
+      ],
+      "evidence": "The SDRF was written by `sdrf-tools build` from samples.tsv and technical.tsv; the sdrf-skills tool bundle declares version 0.1.0.",
+      "locators": {
+        "sdrf-tools": "pyproject.toml [project] name = sdrf-skills-tools, version = 0.1.0"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-24",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "pride-record",
+        "manuscript"
+      ],
+      "evidence": "Inferred from the workflow: 'UPLC Orbitrap MS/MS analysis' with MS/MS spectra searched peptide by peptide by Mascot ('Search was performed by tandem mass spectrometry ion search algorithms ... Only rank 1 peptides ... were considered'), i.e. data-dependent MS/MS. Neither source mentions DIA, PRM or SRM. Descendant of PRIDE:0000659.",
+      "locators": {
+        "pride-record": "projectDescription '... followed by tryptic digest and UPLC Orbitrap MS/MS analysis' and 'Search was performed by tandem mass spectrometry ion search algorithms from the Mascot house server (v2.2.1)'"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-24",
+      "value": "NT=LTQ Orbitrap;AC=MS:1000449",
+      "source_ids": [
+        "pride-record",
+        "manuscript"
+      ],
+      "evidence": "The PRIDE record's instrument field and the abstract's 'UPLC Orbitrap MS/MS analysis' agree on an LTQ Orbitrap; no RAW header contradicts it. Project-level or per-run instruments are the same for all 24 runs.",
+      "locators": {
+        "pride-record": "instruments[0] = {cvLabel MS, accession MS:1000449, name LTQ Orbitrap}",
+        "manuscript": "ABSTRACT, 'followed by tryptic digest and UPLC Orbitrap MS/MS analysis'"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-24",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pride-record",
+        "manuscript"
+      ],
+      "evidence": "One enzyme only, trypsin: the record's data-processing text states 'tryptic cleavage, maximal two missed cleavage sites'; the abstract states 'followed by tryptic digest'. No second enzyme is mentioned, so a single cleavage-agent column is correct.",
+      "locators": {
+        "pride-record": "projectDescription 'The following parameters were selected: /Pseudomonas fluorescens/ sequences of NCBInr ... as criterion for taxonomy, tryptic cleavage, maximal two missed cleavage sites.'"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-24",
+      "value": "label free sample (MS:1002038)",
+      "source_ids": [
+        "file-list",
+        "pride-record"
+      ],
+      "evidence": "No TMT/iTRAQ/SILAC reagent is named anywhere in the record, the abstract or the file list, and each 15N culture has its own RAW file (24 files, one row each) - the 15N incorporation is a metabolic label of separate samples, captured in characteristics/factor value[15N relative isotope abundance], not a multiplexing channel.",
+      "locators": {
+        "file-list": "files: 24 separate RAW files, no channel names",
+        "pride-record": "no quantificationMethod, no reagent in keywords (Protein-sip, 15n, Lc-msms)"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-24",
+      "value": "1",
+      "source_ids": [
+        "file-list"
+      ],
+      "evidence": "One RAW file per sample and no fraction token in any run name (15N_<level><replicate>.RAW), so every run is the single, unfractionated injection of its sample; build writes 1 for a single-file assay.",
+      "locators": {
+        "file-list": "files: 15N_000A.RAW ... 15N_100C.RAW, no fraction numbering"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-24",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": [
+        "raw-header",
+        "prefill"
+      ],
+      "evidence": "The instrument method embedded in the deposited RAW files states 'Activation Type: CID' (read from 15N_002B.RAW and 15N_100B.RAW); the prefill reports it with basis 'raw', confidence high, ambiguous false, and no other activation type. The publication (abstract only) states no dissociation method, so the RAW header stands.",
+      "locators": {
+        "raw-header": "instrument method, 'Activation Type: CID'",
+        "prefill": "dissociation_method[0]: value NT=collision-induced dissociation;AC=MS:1000133, basis raw, evidence ['Activation Type: CID', 'Activation Type: CID']"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-24",
+      "value": "10 ppm",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "The deposited search description gives the MS1 tolerance first in its 'precursor ... and MS/MS ... respectively' sentence: 'A peptide tolerance threshold of +/- 10 ppm and an MS/MS tolerance threshold of +/- 0.2 Da were chosen.'",
+      "locators": {
+        "pride-record": "projectDescription, 'A peptide tolerance threshold of ± 10 ppm and an MS/MS tolerance threshold of ± 0.2 Da were chosen.'"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-24",
+      "value": "0.2 Da",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "Second half of the same sentence: the MS/MS tolerance is +/- 0.2 Da (ion-trap MS2, not the 10 ppm precursor value).",
+      "locators": {
+        "pride-record": "projectDescription, '... an MS/MS tolerance threshold of ± 0.2 Da were chosen.'"
+      }
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-24",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "Carbamidomethylation of cysteines was set as the static modification, which is produced by iodoacetamide alkylation, and the record's identifiedPTMStrings list MOD:00397 'iodoacetamide derivatized residue'.",
+      "locators": {
+        "pride-record": "projectDescription 'Carbamidomethylation at cysteines was given as static and oxidation of methionines as variable modification.'; identifiedPTMStrings[1] = {cvLabel MOD, accession MOD:00397, name iodoacetamide derivatized residue}"
+      }
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] (first column) rows 1-24",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "The record's search parameters name exactly two modifications: 'Carbamidomethylation at cysteines was given as static and oxidation of methionines as variable modification.' Carbamidomethyl = UNIMOD:4, target C, fixed.",
+      "locators": {
+        "pride-record": "projectDescription, same sentence; identifiedPTMStrings also lists MOD:00397 iodoacetamide derivatized residue"
+      }
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] (second column) rows 1-24",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "Same search-parameter sentence: 'oxidation of methionines as variable modification'. Oxidation = UNIMOD:35 (not UNIMOD:34 methyl), target M, variable; the record's MOD:00425 'monohydroxylated residue' is the same modification in MOD vocabulary.",
+      "locators": {
+        "pride-record": "projectDescription, 'oxidation of methionines as variable modification'; identifiedPTMStrings[0] = {cvLabel MOD, accession MOD:00425, name monohydroxylated residue}"
+      }
+    },
+    {
+      "id": "ms2-mass-analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-24",
+      "value": "NT=linear ion trap;AC=MS:1000291",
+      "source_ids": [
+        "pride-record",
+        "manuscript"
+      ],
+      "evidence": "Inferred from the instrument model: on an LTQ Orbitrap the MS1 spectra are acquired in the Orbitrap and the MS2 spectra in the LTQ linear ion trap (the two analyzers the model name combines), and the deposited MS/MS tolerance of 0.2 Da is a trapping-analyzer value rather than an Orbitrap value. No source states the MS2 analyzer explicitly, so this is the weakest claim in this manifest.",
+      "locators": {
+        "pride-record": "instruments[0] = LTQ Orbitrap (MS:1000449); projectDescription MS/MS tolerance +/- 0.2 Da"
+      }
+    },
+    {
+      "id": "publication-identity",
+      "location": "report and dataset identity (not an SDRF column)",
+      "value": "Taubert M, von Bergen M, Seifert J, Anal Bioanal Chem 2013 May;405(12):3989-96; DOI 10.1007/s00216-013-6828-y; PMID 23503746",
+      "source_ids": [
+        "pride-record",
+        "manuscript"
+      ],
+      "evidence": "The DOI and PubMed ID are taken from the PRIDE record's references entry and the Europe PMC record of the abstract - the only citations available; the full text is not open access.",
+      "locators": {
+        "pride-record": "references[0] = {referenceLine 'Taubert M, von Bergen M, Seifert J; Limitations in detection of 15N incorporation ...', pubmedID 23503746, doi 10.1007/s00216-013-6828-y}",
+        "manuscript": "PUBLICATION header: pmid 23503746, doi 10.1007/s00216-013-6828-y"
+      }
+    }
+  ],
+  "limitations": [
+    "The publication is abstract-only (Europe PMC holds no open full text), and PRIDE's sampleProcessingProtocol and dataProcessingProtocol are 'Not available': cultivation, cell lysis, gel separation and in-gel digestion details beyond the abstract could not be checked.",
+    "It is not stated anywhere whether the three runs per 15N level (_A/_B/_C) are independent cultivations or repeat injections of one digest. They are annotated as three separate samples (distinct source names) with characteristics[biological replicate] 1-3; comment[technical replicate] is therefore omitted rather than filled with a placeholder 1.",
+    "The file-name tokens 000/001/002/005/010/020/050/100 are read as 15N relative isotope abundance in per-mille (0 % ... 10 %) to reproduce the abstract's range 'from 10 % down to 0.1 % (15)N'; the deposit gives no percentage per file.",
+    "comment[ms2 mass analyzer] is inferred from the LTQ Orbitrap configuration (Orbitrap MS1, LTQ linear ion trap MS2) plus the 0.2 Da MS/MS tolerance; no source states the MS2 analyzer.",
+    "Not stated in any available source, and therefore omitted: reduction reagent, collision energy, acquisition dates, chromatography duration, sample preparation and LC batches, fractionation method (the 1-DE step of the abstract is not described per run).",
+    "PRIDE's projectDescription opens with 'The limit of 15N detection in proteins of Pseudomonas putida'; the organism field, the identifiedPTMStrings context and the abstract all say Pseudomonas fluorescens (strain ATCC 17483). The annotation follows the organism field and the abstract, and the strain is carried in the source names because no strain column belongs to the selected templates.",
+    "The 15N metabolic labelling is recorded as characteristics/factor value[15N relative isotope abundance] rather than in comment[label], because each labelled culture was measured in its own run and the record names no quantification reagent.",
+    "Two recommended columns are absent: characteristics[cell type] (no bacterial cell-type term fits a whole-culture lysate) and comment[technical replicate] (unknown replicate structure); sdrf-tools score reports 98/100 for this reason."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[15N relative isotope abundance] / factor value[15N relative isotope abundance]",
+      "reason": "The mapping of the run-name tokens 000/001/002/005/010/020/050/100 to 0 %/0.1 %/0.2 %/0.5 %/1 %/2 %/5 %/10 % 15N is inferred from the geometric series and the abstract's stated range; the deposit gives no per-file percentage and there is no 0 % point in the abstract's range.",
+      "candidate_sources": "Methods of Taubert et al. 2013 (Anal Bioanal Chem 405:3989-96), not open access; the per-run annotations in the deposited result files PRIDE_Exp_Complete_Ac_28270...28293.pride.mztab.gz (one per RAW file)"
+    },
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "Whether _A/_B/_C are independent cultivations (biological replicates, as annotated) or repeat injections of one digest (technical replicates) is not stated; the alternative would be one source name per 15N level with three technical replicates.",
+      "candidate_sources": "Methods of Taubert et al. 2013; the sample/preparation description in the deposited PRIDE_Exp_Complete_Ac_28xxx.xml.gz files"
+    },
+    {
+      "column": "comment[proteomics data acquisition method]",
+      "reason": "Data-dependent acquisition is inferred from the Mascot MS/MS workflow; neither the record nor the abstract names the acquisition mode.",
+      "candidate_sources": "Instrument method of the RAW files (scan event / activation type records); Methods of Taubert et al. 2013"
+    }
+  ],
+  "artifact_sha256": "6580929bd421d0869532bde3694a317c07278c007468e9995979b6baff4ec5ee"
+}

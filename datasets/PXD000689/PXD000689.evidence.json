@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD000689.sdrf.tsv",
-  "artifact_sha256": "5150003d9c0efc2b86599fb132b25ae9734b2d02f7fab934d8c5d5d8f7506093",
+  "artifact_sha256": "87bdb1c05f9bebab103a646c9f6e878f244f3c88db796ae29e537f4b0e441555",
   "dataset": "PXD000689",
   "sources": [
     {
@@ -38,6 +38,11 @@
       "id": "spec",
       "kind": "specification",
       "location": "/opt/sdrf-skills/spec/sdrf-proteomics (README.adoc :spec-version: 2.0.0; TERMS.tsv; sdrf-templates/templates.yaml)"
+    },
+    {
+      "id": "raw-instrument-block",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD000689/ (instrument block of 87 of 87 deposited raw files, read by HTTP range requests on 2026-12-23)"
     }
   ],
   "claims": [
@@ -231,15 +236,50 @@
     {
       "id": "instrument",
       "location": "comment[instrument], rows 1-87",
-      "value": "NT=LTQ Orbitrap;AC=MS:1000449",
+      "value": "NT=LTQ Orbitrap Discovery;AC=MS:1000555",
       "source_ids": [
         "pride",
-        "paper"
+        "paper",
+        "raw-instrument-block"
       ],
-      "evidence": "PRIDE instruments: MS:1000449 LTQ Orbitrap (submitter record). Disagreement kept on record: the PRIDE data-processing protocol says 'a nanospray LTQ XL Orbitrap MS', i.e. the LTQ Orbitrap XL (MS:1000556). No RAW-header reader was available in this environment, so the PRIDE record value is kept (rule: RAW header > PRIDE record > manuscript).",
+      "evidence": "Re-check of 2026-12-23: the instrument block of the raw files names 'LTQ Orbitrap Discovery' in 87 of 87 runs (serial 01445B). This settles the disagreement; the earlier value 'LTQ Orbitrap' was wrong. Before the re-check: PRIDE instruments: MS:1000449 LTQ Orbitrap (submitter record). Disagreement kept on record: the PRIDE data-processing protocol says 'a nanospray LTQ XL Orbitrap MS', i.e. the LTQ Orbitrap XL (MS:1000556). No RAW-header reader was available in this environment, so the PRIDE record value is kept (rule: RAW header > PRIDE record > manuscript).",
       "locators": {
         "pride": "instruments[0]; dataProcessingProtocol",
-        "paper": "n/a (full text not open)"
+        "paper": "n/a (full text not open)",
+        "raw-instrument-block": "'LTQ Orbitrap Discovery' in 87 of 87 runs (serial 01445B)"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "value": "LTQ Orbitrap",
+            "locator": "instruments[0]"
+          },
+          {
+            "source_id": "pride",
+            "value": "LTQ XL Orbitrap",
+            "locator": "dataProcessingProtocol"
+          },
+          {
+            "source_id": "raw-instrument-block",
+            "locator": "instrument block (model name), 87 of 87 runs",
+            "value": "LTQ Orbitrap Discovery"
+          }
+        ],
+        "chosen": "NT=LTQ Orbitrap Discovery;AC=MS:1000555",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "LTQ Orbitrap"
+          },
+          {
+            "source_id": "pride",
+            "value": "LTQ XL Orbitrap"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The raw files name the LTQ Orbitrap Discovery, which settles the instrument for the runs read; the earlier value 'LTQ Orbitrap' was wrong."
       }
     },
     {
@@ -411,7 +451,7 @@
     "Europe PMC holds no open full text for J Proteomics 2014;106:1-16 (ABSTRACT ONLY), so the Methods were taken from the PRIDE sample-processing and data-processing protocols and from the deposited Mascot .pep.xml search summaries, not from the article.",
     "67 of the 87 runs are gel-based (2-DE) runs recorded only as 'D:\\Thermo-PC_Data\\Yin\\Gel-based\\<n> - Copy.RAW' / '<n>-1.RAW'; neither the deposit nor the abstract says which flooding time point or which sample each belongs to, so characteristics[growth condition] and factor value[growth condition] are 'not available' for them.",
     "The deposit does not state whether the four gel-free runs per time point (RAW names R1/R2/R3/R4 of one sample number) are biological or technical replicates. To avoid asserting either, characteristics[biological replicate] and comment[technical replicate] were left out ('1' is not used as a placeholder); the four runs are separate sources named rep1-rep4.",
-    "No RAW-header reader (techsdrf) is installed here, so the instrument model could not be read from a deposited .RAW file; the PRIDE record value (MS:1000449) is kept although the deposit's data-processing protocol names 'LTQ XL Orbitrap' (MS:1000556).",
+    "Update 2026-12-23: the instrument block of all 87 raw files has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: No RAW-header reader (techsdrf) is installed here, so the instrument model could not be read from a deposited .RAW file; the PRIDE record value (MS:1000449) is kept although the deposit's data-processing protocol names 'LTQ XL Orbitrap' (MS:1000556).",
     "Reduction reagent is not stated by any source (only the Carbamidomethyl static modification and the iodoacetamide-derivatized residue are reported); the optional column is omitted rather than filled.",
     "The number of missed cleavages (1) and the Mascot protein database (Gmax189) are recorded in the .pep.xml files but have no home in the ms-proteomics template, so they appear only in evidence/search-parameters.tsv.",
     "PRIDE's sampleAttributes list organism part 'plant cell' (CL:0000610); that CL term is obsolete ('obsolete plant cell' -> PO:0009002), so characteristics[cell type] was omitted.",
@@ -422,11 +462,6 @@
       "column": "characteristics[organism part]",
       "reason": "PRIDE lists 'Root' (BTO:0001188) while the article's title/abstract specify root tips (PO:0000025 / BTO:0001191); the narrower term was written and the repository value recorded in the claim.",
       "candidate_sources": "evidence/pride.json organismParts; evidence/manuscript.txt title and abstract"
-    },
-    {
-      "column": "comment[instrument]",
-      "reason": "PRIDE record says LTQ Orbitrap (MS:1000449), the deposit's data-processing protocol says 'nanospray LTQ XL Orbitrap MS', i.e. LTQ Orbitrap XL (MS:1000556).",
-      "candidate_sources": "RAW header of any deposited .RAW file (needs techsdrf); evidence/pride.json dataProcessingProtocol"
     },
     {
       "column": "characteristics[growth condition]",

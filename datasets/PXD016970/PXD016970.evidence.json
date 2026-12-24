@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD016970.sdrf.tsv",
-  "artifact_sha256": "83c424a6b3bc4577310b8928e80fea65c1f1bf88b6d778ebc812337ec7748d9f",
+  "artifact_sha256": "758110192c9eb2b732f71f5a5411f56b6d68c67e1c00840d7352af36add280bc",
   "dataset": "PXD016970",
   "sources": [
     {
@@ -58,6 +58,11 @@
       "id": "ols",
       "kind": "ontology",
       "location": "EBI OLS4/OBO lookups run with sdrf-tools verify and sdrf-tools ols (MS, PRIDE, NCBITaxon, Unimod)"
+    },
+    {
+      "id": "raw-instrument-block",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/07/PXD016970/ (instrument block of 56 of 56 deposited raw files, read by HTTP range requests on 2026-12-23)"
     }
   ],
   "claims": [
@@ -1541,17 +1546,20 @@
     },
     {
       "location": "comment[instrument], data rows 1-56",
-      "value": "NT=Q Exactive;AC=MS:1001911",
+      "value": "NT=Q Exactive Plus;AC=MS:1002634",
       "source_ids": [
         "pride-record",
         "manuscript",
-        "ols"
+        "ols",
+        "pride-sample-protocol",
+        "raw-instrument-block"
       ],
-      "evidence": "PRIDE record instruments: MS:1001911 'Q Exactive'. The PRIDE sample-processing protocol states 'A Thermo Scientific Q Exactive Plus Hybrid Quadrupole-Orbitrap mass spectrometer'. No RAW header was available to break the tie; following RAW header > PRIDE record > manuscript, the PRIDE record value is used and the disagreement is kept in limitations.",
+      "evidence": "Re-check of 2026-12-23: the instrument block of the raw files names 'Q Exactive Plus Orbitrap' in 56 of 56 runs (serial Exactive Series slot #675). This settles the disagreement; the earlier value 'Q Exactive' was wrong. Before the re-check: PRIDE record instruments: MS:1001911 'Q Exactive'. The PRIDE sample-processing protocol states 'A Thermo Scientific Q Exactive Plus Hybrid Quadrupole-Orbitrap mass spectrometer'. No RAW header was available to break the tie; following RAW header > PRIDE record > manuscript, the PRIDE record value is used and the disagreement is kept in limitations.",
       "locators": {
         "pride-record": "instruments[0]",
         "manuscript": "pride-sample-protocol: 'Q Exactive Plus Hybrid Quadrupole-Orbitrap'",
-        "ols": "sdrf-tools verify MS:1001911 and MS:1002634"
+        "ols": "sdrf-tools verify MS:1001911 and MS:1002634",
+        "raw-instrument-block": "'Q Exactive Plus Orbitrap' in 56 of 56 runs (serial Exactive Series slot #675)"
       },
       "scope": {
         "column": "comment[instrument]",
@@ -1559,7 +1567,35 @@
         "expected_rows": 56,
         "basis": "direct"
       },
-      "id": "34-comment-instrument-data-rows-1-56"
+      "id": "34-comment-instrument-data-rows-1-56",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride-record",
+            "value": "Q Exactive",
+            "locator": "instruments[0]"
+          },
+          {
+            "source_id": "pride-sample-protocol",
+            "value": "Q Exactive Plus"
+          },
+          {
+            "source_id": "raw-instrument-block",
+            "locator": "instrument block (model name), 56 of 56 runs",
+            "value": "Q Exactive Plus Orbitrap"
+          }
+        ],
+        "chosen": "NT=Q Exactive Plus;AC=MS:1002634",
+        "rejected": [
+          {
+            "source_id": "pride-record",
+            "value": "Q Exactive"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The raw files name the Q Exactive Plus, which settles the instrument for the runs read; the earlier value 'Q Exactive' was wrong."
+      }
     },
     {
       "location": "comment[proteomics data acquisition method], data rows 1-56",
@@ -2046,7 +2082,7 @@
   ],
   "limitations": [
     "The publication is abstract-only in Europe PMC (no open full text); no Methods section of the article could be read, so all method facts come from the PRIDE protocols and the deposited pepXML search files.",
-    "Instrument: the PRIDE record says 'Q Exactive' (MS:1001911) while the PRIDE sample-processing protocol says 'Q Exactive Plus' (MS:1002634). No RAW header was read in this task, so the PRIDE record value is used per the RAW > record > manuscript precedence.",
+    "Update 2026-12-23: the instrument block of all 56 raw files has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: Instrument: the PRIDE record says 'Q Exactive' (MS:1001911) while the PRIDE sample-processing protocol says 'Q Exactive Plus' (MS:1002634). No RAW header was read in this task, so the PRIDE record value is used per the RAW > record > manuscript precedence.",
     "Which filename token marks the 30 kDa fraction and which marks the sample preparation / injection is not stated in the deposit; the fraction assignment (fraction 1 = 20180525/20180601 runs, fraction 2 = 20180710/20180720 runs) is inferred from the deposited pepXML input-data blocks (chymotrypsin Full/Semi searches vs No-Enzyme 'Final' searches).",
     "sdrf-tools reconcile reports BLOCKER cleavage_agent_contradicted: the project-level digest is 'Chymotrypsin' but the flow-through rows carry 'no cleavage'. Kept deliberately on per-run search evidence and protocol prose (see claim).",
     "characteristics[biological replicate] is not written: each beer is one biological sample and the four runs per (beer, fraction) are preparation/injection replicates, so a replicate index would be a placeholder (validate-sdrf warning only).",
@@ -2060,11 +2096,6 @@
       "column": "comment[cleavage agent details]",
       "reason": "The retentate/flow-through split of the runs rests on matching pepXML input-data file lists to the three-enzyme-setting vs No-Enzyme searches; the deposit does not say in words which filename suffix is the 30 kDa fraction.",
       "candidate_sources": "the 26 remaining deposited pepXML files (20180525_VC-MD_Beer2A_* .. Beer7A_*, 20180710_VC-MD_Beer2B_Final .. Beer7B_Final); the .msf/.pdResult search files; the article's Methods/Figure S-1 (SDS-PAGE of the digest)"
-    },
-    {
-      "column": "comment[instrument]",
-      "reason": "PRIDE record says Q Exactive, the PRIDE sample-processing protocol says Q Exactive Plus.",
-      "candidate_sources": "the RAW file headers of any deposited .raw file (instrument model), or 20180525_VC-MD_Beer1A_Full-1.msf / .pdResult which store the instrument model of the searched spectra"
     },
     {
       "column": "comment[technical replicate]",

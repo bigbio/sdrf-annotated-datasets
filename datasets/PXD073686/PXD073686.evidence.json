@@ -1,13 +1,28 @@
 {
   "schema_version": 1,
   "artifact": "PXD073686.sdrf.tsv",
-  "artifact_sha256": "b016b956240ee6a38ed1d20afd3a8d97955939ed115a13fcec2ac987a39d71fd",
+  "artifact_sha256": "e52c6eaaff456485e62c75d86f8c47a286434bdad05ea02cff28b765b9ab3061",
   "dataset": "PXD073686",
   "sources": [
     {
       "id": "pr",
       "kind": "correction",
       "location": "pull request description"
+    },
+    {
+      "id": "pride-qc",
+      "kind": "raw-file",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD073686/qc/runs"
+    },
+    {
+      "id": "pride-record",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD073686"
+    },
+    {
+      "id": "dia-template",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/sdrf-templates/blob/main/dia-acquisition/1.1.0/dia-acquisition.yaml"
     }
   ],
   "claims": [
@@ -55,6 +70,49 @@
         "pr"
       ],
       "evidence": "Correct characteristics[cell type] labels to current CL/BTO terms and set unavailable values to 'not available'/'not applicable'; see the PR description"
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-9",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "pride-qc",
+        "pride-record"
+      ],
+      "evidence": "PRIDE QC calls 9 of the 9 changed runs data-dependent (marked INFERRED_NOT_OBSERVED). Independent check: 9 of 9 runs have varying precursor charges (mean charge more than 0.005 from a whole number), which DIA scans do not. Example 20250819_MSC1971_4_1.raw: 3823 MS1 and 41350 MS2 spectra.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride-qc",
+            "locator": "acquisition method inference and scan metrics per run",
+            "value": "Data-dependent acquisition"
+          },
+          {
+            "source_id": "pride-record",
+            "locator": "experimentTypes",
+            "value": "Data-independent acquisition"
+          }
+        ],
+        "chosen": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+        "rejected": [
+          {
+            "source_id": "pride-record",
+            "value": "Data-independent acquisition"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "dia-template-removed",
+      "location": "comment[sdrf template] (the column that declared NT=dia-acquisition;VV=v1.1.0)",
+      "value": "column removed",
+      "source_ids": [
+        "dia-template",
+        "pride-qc"
+      ],
+      "evidence": "The dia-acquisition template accepts only DIA values, so it cannot be declared on a file with data-dependent runs. The other template declarations are unchanged."
     }
   ]
 }

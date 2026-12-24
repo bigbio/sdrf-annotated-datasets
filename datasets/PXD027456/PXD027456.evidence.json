@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD027456.sdrf.tsv",
- "artifact_sha256": "270536b54d33190df6d9d5e19bb865cce32c4522e4085a49de51de3ed059f6c3",
+ "artifact_sha256": "8302202f2d5dfd51d94fb723378faa2a0fac9251b64f985bd0d33b1b498c6a40",
  "dataset": "PXD027456",
  "sources": [
   {
@@ -38,6 +38,11 @@
    "id": "spec",
    "kind": "specification",
    "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc (spec-version 2.0.0) and /opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+  },
+  {
+   "id": "uberon-angular-gyrus",
+   "kind": "ontology",
+   "location": "http://purl.obolibrary.org/obo/UBERON_0002686"
   }
  ],
  "claims": [
@@ -58,15 +63,41 @@
   {
    "id": "organism_part",
    "location": "characteristics[organism part] rows 1-70",
-   "value": "brain",
+   "value": "angular gyrus",
    "source_ids": [
+    "manuscript",
     "pride",
-    "manuscript"
+    "uberon-angular-gyrus"
    ],
-   "evidence": "PRIDE record lists organism part BTO:0000142 brain; the manuscript states that sections of angular gyrus (a gyrus of the cerebral cortex) tissue were used, so the deposited BTO term 'brain' is kept as the record value.",
+   "evidence": "Correction of 2026-12-24: the earlier value 'brain' was too coarse. The paper and the PRIDE sample protocol both say that sections of angular gyrus tissue were used (UBERON:0002686); only the structured field of the archive says brain. Before the correction: PRIDE record lists organism part BTO:0000142 brain; the manuscript states that sections of angular gyrus (a gyrus of the cerebral cortex) tissue were used, so the deposited BTO term 'brain' is kept as the record value.",
    "locators": {
     "pride": "organismParts[0] = BTO:0000142 'Brain'",
-    "manuscript": "line 64: 'Two hundred milligram sections of angular gyrus tissue were sectioned on dry ice from five subjects diagnosed with Alzheimer's disease and five age, sex and PMI-matched controls.'"
+    "manuscript": "line 64: 'Two hundred milligram sections of angular gyrus tissue were sectioned on dry ice from five subjects diagnosed with Alzheimer's disease and five age, sex and PMI-matched controls.'",
+    "uberon-angular-gyrus": "UBERON:0002686, angular gyrus"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "manuscript",
+      "locator": "line 64",
+      "value": "angular gyrus"
+     },
+     {
+      "source_id": "pride",
+      "locator": "organismParts[0]",
+      "value": "Brain (BTO:0000142)"
+     }
+    ],
+    "chosen": "angular gyrus",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Brain (BTO:0000142)"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The paper text names the dissected region; the archive field names the organ."
    }
   },
   {
@@ -515,19 +546,13 @@
   "comment[fragment mass tolerance] 20 ppm is the FTMS entry of the deposited MaxQuant mqpar file (msmsParamsArray/MatchTolerance); it is MaxQuant's instrument-class default rather than a per-run submitter setting. The precursor tolerance 4.5 ppm comes from mainSearchTol of the same file. The manuscript states no mass tolerances.",
   "The deposited MaxQuant parameters name the enzyme 'Trypsin/P' while the manuscript says trypsin; the SDRF carries the single PSI-MS term Trypsin (MS:1001251).",
   "The run letter in the file names (A-J) is mapped to disease status and age only through the deposited demographics_table.csv (column Subject/Condition/Age); no other file in the deposit links run names to subjects.",
-  "The deposited result archive txt.zip was not downloaded (size not checked against the 524288000-byte limit and no needed value lives only there); modifications, enzyme, tolerances and label were read from mqpar_txt.txt and PRIDE.",
-  "Found in the re-check of 2026-12-23: characteristics[organism part] says brain; the paper and the PRIDE sample protocol name the angular gyrus (UBERON:0002686). Not corrected here."
+  "The deposited result archive txt.zip was not downloaded (size not checked against the 524288000-byte limit and no needed value lives only there); modifications, enzyme, tolerances and label were read from mqpar_txt.txt and PRIDE."
  ],
  "uncertainties": [
   {
    "column": "comment[fragment mass tolerance]",
    "reason": "The deposited mqpar_txt.txt states FTMS MatchTolerance 20 ppm, which is also MaxQuant's built-in instrument-class default and cannot be distinguished from a submitter choice; the correct value could be 'not available' instead.",
    "candidate_sources": "evidence/mqpar_txt.txt msmsParamsArray; MaxQuant documentation of default MS/MS tolerances; the paper's methods (silent)"
-  },
-  {
-   "column": "characteristics[organism part]",
-   "reason": "The record and SDRF carry 'brain' (BTO:0000142), whereas the manuscript and the sample processing describe the more specific 'angular gyrus' (UBERON:0002686); the record value was kept.",
-   "candidate_sources": "evidence/manuscript.txt line 64; evidence/pride.json organismParts"
   }
  ]
 }

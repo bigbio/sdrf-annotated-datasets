@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD011161.sdrf.tsv",
- "artifact_sha256": "a9b32a134ebf590df116a20a73249ca9be89c72846aaea15c81c7f2608465734",
+ "artifact_sha256": "a1f473eb46cc4e449037581ba10a490d5853b67bf8c6ed20cb6fa35c12edf05c",
  "dataset": "PXD011161",
  "sources": [
   {
@@ -44,6 +44,16 @@
    "id": "msf",
    "kind": "search-output",
    "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/01/PXD011161/150107_VE1_PM1_AO_high_pressure_CDiff_WT_1_FE.msf"
+  },
+  {
+   "id": "msf-parameters",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/01/PXD011161/ (table ProcessingNodeParameters of all 12 deposited .msf files, read by HTTP range requests)"
+  },
+  {
+   "id": "raw-method-all",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/01/PXD011161/ (instrument method embedded in all 120 raw files, read by HTTP range requests on 2026-12-24)"
   }
  ],
  "claims": [
@@ -374,6 +384,24 @@
    }
   },
   {
+   "id": "collision-energy",
+   "location": "comment[collision energy], all rows",
+   "value": "35 NCE",
+   "source_ids": [
+    "raw-method-all"
+   ],
+   "evidence": "Correction of 2026-12-24: the column was missing. The instrument method of all 120 raw files says 'Activation Type: CID' and 'Normalized Coll. Energy: 35.0'.",
+   "locators": {
+    "raw-method-all": "The instrument method of all 120 raw files says 'Activation Type: CID' and 'Normalized Coll. Energy: 35.0'."
+   },
+   "scope": {
+    "column": "comment[collision energy]",
+    "all_rows": true,
+    "expected_rows": 120,
+    "basis": "direct"
+   }
+  },
+  {
    "location": "comment[ms2 mass analyzer] rows 1-120",
    "value": "NT=linear ion trap;AC=MS:1000291",
    "source_ids": [
@@ -428,30 +456,26 @@
    "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
    "source_ids": [
     "manuscript",
-    "pride"
+    "pride",
+    "msf-parameters"
    ],
-   "evidence": "The only modification the search parameters state is 'variable modification = methionine (15.99 Da)', i.e. variable oxidation of methionine. The deposited result files that would list a fixed modification are 3.2 GB (.msf) and 8.3 GB (.sf3), above the download limit - see limitations. Update 2026-12-23: the search database of one .msf file has been read since, not its modification settings.",
+   "evidence": "The only modification the search parameters state is 'variable modification = methionine (15.99 Da)', i.e. variable oxidation of methionine. The deposited result files that would list a fixed modification are 3.2 GB (.msf) and 8.3 GB (.sf3), above the download limit - see limitations. Update 2026-12-23: the search database of one .msf file has been read since, not its modification settings. Update 2026-12-24: the parameter tables of all 12 deposited .msf files have been read. The Sequest HT node has one dynamic modification, 'Oxidation / +15.995 Da (M)', and no static modification of cysteine, so the list in this SDRF is complete.",
    "locators": {
     "manuscript": "'variable modification = methionine (15.99 Da); a maximum of three modifications per peptide was allowed'",
-    "pride": "pride.json identifiedPTMStrings: 'monohydroxylated residue' (MOD:00425)"
+    "pride": "pride.json identifiedPTMStrings: 'monohydroxylated residue' (MOD:00425)",
+    "msf-parameters": "IseNode, DynamicModification1; the only static entry is 'MappingL / +113.084 Da (X)', the residue X"
    }
   }
  ],
  "limitations": [
   "Update 2026-12-23: settled by a re-check of the sources, see the claim. Published text of this limitation: The PRIDE record's organism is the strain-level NEWT name 'Clostridioides difficile 050-p50-2011' (NEWT:997828) while the manuscript and the search database use C. difficile 630Δerm; characteristics[organism] is therefore written at species level and the strain in characteristics[strain or breed]. The disagreement is not resolvable from the deposited files.",
-  "Update 2026-12-23: the search database of one .msf file has been read since, not its modification settings. Published text of this limitation: No small search-parameter file is deposited: the only result files are twelve Proteome Discoverer .msf files (3.2-3.4 GB each) and one Scaffold .sf3 (8.3 GB), all above the 524288000-byte download limit, so a fixed modification (e.g. carbamidomethyl cysteine) or other Sequest HT settings could not be verified from them. Only the modifications stated in the manuscript and the PRIDE data-processing protocol are annotated.",
+  "Update 2026-12-24: the parameter tables of all 12 .msf files have been read; they set no fixed modification of cysteine and confirm Oxidation (M), 10 ppm and 0.6 Da. Published text of this limitation: No small search-parameter file is deposited: the only result files are twelve Proteome Discoverer .msf files (3.2-3.4 GB each) and one Scaffold .sf3 (8.3 GB), all above the 524288000-byte download limit, so a fixed modification (e.g. carbamidomethyl cysteine) or other Sequest HT settings could not be verified from them. Only the modifications stated in the manuscript and the PRIDE data-processing protocol are annotated.",
   "comment[technical replicate] is not written: the ten runs of each sample are the ten gel slices of one lane (fractions), and no re-injected technical replicate is documented, so no replicate index can be assigned without inventing one.",
   "The deposit does not define the FE / noFE token of the file names; the mapping to '15 uM iron-sulfate added' / 'no iron-sulfate added' rests on the manuscript's design (growth in CDMM with and without 15 μM iron-sulfate, unsupplemented medium containing 0.2 μM iron).",
   "Ionic strength/iron concentrations are written in ASCII ('15 uM iron-sulfate') because the manuscript uses the Greek mu; the value is unchanged.",
-  "No deposited sample-to-file table exists (submissionType PARTIAL); the 12 samples and their 10 slices each were reconstructed from the run names, which the manuscript's '10 slices' statement corroborates.",
-  "comment[collision energy] is omitted: no source states the normalized collision energy used for the CID scans."
+  "No deposited sample-to-file table exists (submissionType PARTIAL); the 12 samples and their 10 slices each were reconstructed from the run names, which the manuscript's '10 slices' statement corroborates."
  ],
  "uncertainties": [
-  {
-   "column": "comment[modification parameters]",
-   "reason": "whether the Sequest HT search also used a fixed carbamidomethyl cysteine modification cannot be checked: the deposited .msf (3.2 GB) and .sf3 (8.3 GB) files exceed the download limit; the manuscript lists only variable methionine oxidation. Update 2026-12-23: the search database of one .msf file has been read since, not its modification settings.",
-   "candidate_sources": "150107_VE1_PM1_AO_high_pressure_CDiff_WT_1_FE.msf (search parameters of the Proteome Discoverer 1.4 project)"
-  },
   {
    "column": "characteristics[iron supplementation]",
    "reason": "the FE/noFE token is not defined by the deposit; FE is read as iron-sulfate supplemented",

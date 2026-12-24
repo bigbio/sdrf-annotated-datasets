@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "revised/PXD007159.sdrf.tsv",
-  "artifact_sha256": "5eb75c3ec9cc28b2d7a46628ce50c9f7d273d2385303a5a5ff3c8a216da9a261",
+  "artifact_sha256": "aa9ac0a01caf1f8b808fbc79fa7c2b6faf27193fe02209c26bcb4aff50ce0f03",
   "dataset": "PXD007159",
   "sources": [
     {
@@ -50,6 +50,11 @@
       "id": "raw-instrument-block",
       "kind": "raw-file",
       "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/03/PXD007159/ (instrument block of 157 of 157 deposited raw files, read by HTTP range requests on 2026-12-23)"
+    },
+    {
+      "id": "raw-header-date",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/03/PXD007159/ (start time in the header of all 157 raw files, read by HTTP range requests on 2026-12-24)"
     }
   ],
   "claims": [
@@ -550,22 +555,47 @@
     },
     {
       "location": "comment[acquisition date] (157 rows)",
-      "value": "YYYY-MM-DD taken from the leading date of each deposited raw file name (e.g. 20141219_AN_MD_BY4741.raw -> 2014-12-19)",
+      "value": "the local start date of the run in its raw-file header",
       "source_ids": [
+        "raw-header-date",
         "files"
       ],
-      "evidence": "Every deposited raw file name starts with an 8-digit acquisition date (Thermo Xcalibur naming) and no other available source states per-run dates: the deposited design, mqpar.xml and the PRIDE record carry none. The basis is therefore the file-name date and not a read scan header - the deposited raw files could not be opened from this node (the PRIDE FTP host ftp.pride.ebi.ac.uk is unreachable here, and each raw file is far above the 524288000-byte download limit). Recorded as an uncertainty. Update 2026-12-23: the raw files have been opened since, for the instrument block only.",
+      "evidence": "Correction of 2026-12-24: the column gives the local date on which the run started, from the raw-file header. The earlier value was the date in the file name: 15 runs started on that day, 140 runs 1 to 5 days after it and 2 runs the day before. The header holds the start twice, in local time and, one or two hours earlier (Paris time), in UTC; for the runs that started shortly after midnight the UTC date is a day too early. That the first one is local time shows in other deposits, where it equals the time stamp that Xcalibur adds to the file name. Before the correction: Every deposited raw file name starts with an 8-digit acquisition date (Thermo Xcalibur naming) and no other available source states per-run dates: the deposited design, mqpar.xml and the PRIDE record carry none. The basis is therefore the file-name date and not a read scan header - the deposited raw files could not be opened from this node (the PRIDE FTP host ftp.pride.ebi.ac.uk is unreachable here, and each raw file is far above the 524288000-byte download limit). Recorded as an uncertainty. Update 2026-12-23: the raw files have been opened since, for the instrument block only.",
       "locators": {
-        "files": "files.json 'files'"
+        "files": "files.json 'files'",
+        "raw-header-date": "file time at byte 40 of the header; the UTC time is in the preamble of the raw-file information"
       },
-      "id": "comment-acquisition-date"
+      "id": "comment-acquisition-date",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw-header-date",
+            "locator": "start time, e.g. 20150513_AN_MD_*: 2015-05-14 to 2015-05-18",
+            "value": "local start date of the run"
+          },
+          {
+            "source_id": "files",
+            "locator": "leading 8 digits of the raw file name",
+            "value": "file-name date"
+          }
+        ],
+        "chosen": "the local start date of the run in its raw-file header",
+        "rejected": [
+          {
+            "source_id": "files",
+            "value": "file-name date"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The header records when the run started; the date in the name differs from it for most runs."
+      }
     }
   ],
   "limitations": [
     "The pipeline's evidence/manuscript.txt holds only the Europe PMC abstract ('ABSTRACT ONLY'); the Methods quoted here were taken from the published version (EMBO J 2018, PMC6213285) fetched into evidence/manuscript_pmc.txt.",
     "The prides-tools 'curated' lookup for PXD007159 failed with HTTP 403 (rate limit), so no already-curated SDRF could be compared.",
     "Update 2026-12-23: the instrument block of all 157 raw files has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: Instrument: the deposit says LTQ Orbitrap Velos, the EMBO J Methods say 'LTQ-Orbitrap Velos mass spectrometer or LTQ-Orbitrap XL'. Velos is written for every row from the project record; the per-run instrument was not re-read because ftp.pride.ebi.ac.uk is unreachable from this node and the raw files exceed the 524288000-byte download limit. If some of the 157 runs were acquired on the XL the column is wrong for those rows.",
-    "comment[acquisition date] is the 8-digit date prefix of each deposited raw-file name; no per-file acquisition timestamp was read (raw files not reachable, see above).",
     "The 'CRAP' and 'TAP' tokens of the deposited raw-file names are not defined by any source available here (no hit in manuscript_pmc.txt, pride.json, mqpar.xml or experimentalDesignTemplate.txt). They are therefore recorded in no column, and no tag position is derived from them; characteristics[tag position] is written only where the paper states the position.",
     "The token 'HA' in 20150914_AN_MD_NAM7-CRAP_HA_1Purif.raw and the operator prefixes LD (6 runs) / MD (151 runs) of the raw-file names are not encoded in any column: no available source defines them and they do not split a compared group (the paper's HA-tagged strains Nmd4-HA/Ebs1-HA were used for immunoblot validation, Fig 2G, not for the MS runs).",
     "characteristics[strain or breed] is 'not available' for 137 runs because no available source maps those runs to a strain: the paper states 'The list of used strains is provided in Appendix Table S3', and that appendix is not deposited. The strain identifiers that are written come verbatim from the raw-file names.",
@@ -575,15 +605,9 @@
     "Per-run fraction numbers do not exist in the deposit (design column Fraction is empty), so comment[fraction identifier] is 1 for every run.",
     "comment[technical replicate] is the position of the raw file within its deposited experiment; the deposit does not say whether such repeated injections of one sample are re-injections or parallel LC runs.",
     "sdrf-tools check reports no cell-line, PTM-swap or ontology problem; the only remaining conversion warning is parse_sdrf convert-openms' 'Warning no TA= specified' for the PP=Protein N-term acetyl modification, which is the correct SDRF encoding.",
-    "The prefill record (PXD007159.prefill.json) written by an earlier stage from two raw headers is not part of this work directory; its two statements are cross-supported (CID by the paper's 'CID fragmentation in the linear ion trap', the instrument by the PRIDE record), so no claim rests on it alone.",
-    "Found in the re-check of 2026-12-23: comment[acquisition date] holds the date in the file name; the start date in the raw header differs from it in 137 of 157 runs, by up to 5 days. Not corrected here."
+    "The prefill record (PXD007159.prefill.json) written by an earlier stage from two raw headers is not part of this work directory; its two statements are cross-supported (CID by the paper's 'CID fragmentation in the linear ion trap', the instrument by the PRIDE record), so no claim rests on it alone."
   ],
   "uncertainties": [
-    {
-      "column": "comment[acquisition date]",
-      "reason": "taken from the 8-digit date prefix of the raw-file names; no per-file timestamp was read",
-      "candidate_sources": "raw-file scan headers / file creation timestamps (not reachable from this node)"
-    },
     {
       "column": "comment[technical replicate]",
       "reason": "the deposit does not say whether repeated injections sharing one MaxQuant Experiment are re-injections or parallel LC-MS runs of one sample",

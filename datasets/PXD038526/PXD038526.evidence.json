@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "artifact": "PXD038526.sdrf.tsv",
-  "artifact_sha256": "61f29b6493cc9c1cae72c0db5187cec1af7c22ad378f04e033788c4d0d02893a",
+  "artifact": "datasets/PXD038526/PXD038526.sdrf.tsv",
+  "artifact_sha256": "50b0a1e341a793e8b4554f649a29e61f6c366718be83d5d1ff37d0cf7abaf83c",
   "dataset": "PXD038526",
   "sources": [
     {
@@ -54,6 +54,11 @@
       "id": "spec_readme",
       "kind": "specification",
       "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc"
+    },
+    {
+      "id": "wiff_times",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/12/PXD038526/ (creation time in the compound file directory of all 63 .wiff files)"
     }
   ],
   "claims": [
@@ -1016,9 +1021,10 @@
       "source_ids": [
         "files",
         "gene_groups",
-        "paper"
+        "paper",
+        "wiff_times"
       ],
-      "evidence": "The five runs A9.wiff-E9.wiff are the only deposited names outside the <A-I><digit 1-5> pattern (nine letters x five time points = 45 runs), and the deposited gene-group table has exactly 50 study sample columns named A1...J5, i.e. ten individuals x five time points. The five <letter>9 files are therefore the five time points of the tenth individual (J): a 96-well plate has rows A-H/columns 1-12, so the tenth individual's samples fall in column 9 of rows A-E instead of a non-existent row J. Which of A9-E9 is which time point is not recorded (see uncertainties).",
+      "evidence": "The five runs A9.wiff-E9.wiff are the only deposited names outside the <A-I><digit 1-5> pattern (nine letters x five time points = 45 runs), and the deposited gene-group table has exactly 50 study sample columns named A1...J5, i.e. ten individuals x five time points. The five <letter>9 files are therefore the five time points of the tenth individual (J): a 96-well plate has rows A-H/columns 1-12, so the tenth individual's samples fall in column 9 of rows A-E instead of a non-existent row J. The acquisition order confirms it: see run_order_individual_j.",
       "locators": {
         "files": "files[]: A9.wiff, B9.wiff, C9.wiff, D9.wiff, E9.wiff",
         "gene_groups": "row 1 header sample columns A1, A2, A3, A4, A5, B1, B2, B3, B4, B5, C1, C2, C3, C4, C5, D1, D2, D3, D4, D5, E1, E2, E3, E4, E5, F1, F2, F3, F4, F5, G1, G2, G3, G4, G5, H1, H2, H3, H4, H5, I1, I2, I3, I4, I5, J1, J2, J3, J4, J5, QC_1, QC_10, QC_11, QC_12, QC_13, QC_2, QC_3, QC_4, QC_5, QC_6, QC_7, QC_8, QC_9",
@@ -1670,21 +1676,22 @@
     {
       "id": "comment_dissociation_method_rows_1_63",
       "location": "comment[dissociation method] rows 1-63",
-      "value": "not available",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
       "source_ids": [
         "raw_a1",
-        "paper"
+        "paper",
+        "pride"
       ],
-      "evidence": "Neither the deposit nor the paper states the fragmentation method. The MS acquisition method referenced in the .wiff header ('...Acquisition Methods\\40win_35acc_20min_03_2018.dam') is not deposited, and the deposited .wiff files (5 MB each) contain only the LC method, so no RAW evidence could be recovered.",
+      "evidence": "The .wiff header and the paper name a TripleTOF 6600, a quadrupole time-of-flight instrument that fragments by collision-induced dissociation only. No deposited source spells out the method: the acquisition method in the header (40win_35acc_20min_03_2018.dam) is not deposited.",
       "locators": {
-        "raw_a1": "embedded LC (nACQUITY) method only; no collision-energy or dissociation parameter in the file",
-        "paper": "Methods give the DIA scan scheme but no fragmentation term"
+        "raw_a1": "instrument model in the .wiff header",
+        "paper": "Methods, SWATH acquisition on a TripleTOF 6600"
       },
       "scope": {
         "column": "comment[dissociation method]",
         "all_rows": true,
         "expected_rows": 63,
-        "basis": "direct"
+        "basis": "inferred"
       }
     },
     {
@@ -2059,15 +2066,26 @@
         ],
         "basis": "inferred"
       }
+    },
+    {
+      "id": "run_order_individual_j",
+      "location": "characteristics[feeding state], characteristics[time point], factor value[feeding state] rows 6,12,18,24,30",
+      "value": "A9 = J1 baseline (day 0); B9 = J2 CR day 1; C9 = J3 CR day 2; D9 = J4 RF day 3; E9 = J5 RF day 4",
+      "source_ids": [
+        "wiff_times",
+        "gene_groups",
+        "paper"
+      ],
+      "evidence": "The sample columns of the deposited CR_-_gene_groups.tsv are not sorted by name (QC_1, QC_2, A4, D4, J2, E2, F5, QC_3, B1, J5, ...). Sorting the 63 .wiff files by creation time gives the same sequence in all 58 positions of the runs that carry the same name in both places, and A9 to E9 fall on the five J columns: B9 (2018-07-24 17:45 UTC) between D4 and E2 = J2; E9 (2018-07-24 20:23) between B1 and H5 = J5; D9 (2018-07-25 06:59) between QC_6 and G4 = J4; C9 (2018-07-25 08:02) between G4 and I3 = J3; A9 (2018-07-25 14:26) between QC_8 and G1 = J1. So the letter gives the time point: A9 = J1, B9 = J2, C9 = J3, D9 = J4, E9 = J5."
     }
   ],
   "limitations": [
-    "Dissociation/fragmentation method is not stated by the deposit or the publication: written as 'not available'. The MS acquisition method file referenced in the .wiff header (40win_35acc_20min_03_2018.dam) is not deposited and the deposited .wiff files contain only the LC method, so no RAW evidence could be recovered.",
+    "The dissociation method is not spelled out by the deposit or the publication; collision-induced dissociation follows from the instrument type (TripleTOF 6600).",
     "No search-parameter file, spectral library or DIA-NN log is deposited, so the complete modification set of the search cannot be verified; only the carbamidomethyl fixed modification is documented (from the IAA alkylation). Possible variable modifications (e.g. methionine oxidation) are unknown.",
     "Isolation window width is reported only as 'variable'; no numeric width is given, so comment[isolation window width] is 'not available'.",
     "Per-sample age is not available (the paper reports only a cohort mean of 23.8 years), so characteristics[age] is 'not available'.",
     "Ancestry of the participants is not stated, so characteristics[ancestry category] is 'not available'.",
-    "Which of the five deposited files A9.wiff-E9.wiff is which time point of the tenth individual is not recorded anywhere; those runs have characteristics[individual]=J (inferred) and characteristics[feeding state], characteristics[time point] and factor value[feeding state] = 'not available'.",
+    "No source names the time point of A9.wiff to E9.wiff in words; it follows from the acquisition order (claim run_order_individual_j).",
     "The gradient duration is reported inconsistently (21-min gradient in the text, 23-min non-linear gradient in the same paragraph, and '20min' in the acquisition-method file name 40win_35acc_20min_03_2018.dam), so comment[chromatography duration] was left out.",
     "The PRIDE structured instrument field (MS:1000932 TripleTOF 5600) disagrees with the RAW header, the manuscript and the record's own sample-processing protocol (TripleTOF 6600); the RAW header value (MS:1002533) was used.",
     "'sdrf-tools reconcile' reports organism_part_contradicted for 'eat': this is a keyword false positive - the matched word is the verb in the project description ('invited to eat freely'), while the title ('Human plasma proteome of caloric restriction') and organismParts (BTO:0000131 blood plasma) both state plasma.",
@@ -2076,16 +2094,6 @@
     "The mother of the QC samples is not described: organism, organism part and sample type of QC_1-QC_13 are taken from the study context ('QC samples were run among every 10 sample runs'), while sex, age and disease of the QC pool are 'not available'."
   ],
   "uncertainties": [
-    {
-      "column": "comment[dissociation method]",
-      "reason": "The fragmentation method of the SWATH acquisition is not written in any deposited source; the .wiff header names the acquisition method (40win_35acc_20min_03_2018.dam) but the deposited .wiff files are 5 MB stubs holding only the LC method.",
-      "candidate_sources": "The TripleTOF 6600 MS acquisition method (.dam) used for the CR study, or the platform paper cited in the Methods as the source of the SWATH scheme"
-    },
-    {
-      "column": "characteristics[individual]",
-      "reason": "A9.wiff-E9.wiff are inferred to be the five time points of the tenth individual J, but which file is which time point is not recorded.",
-      "candidate_sources": "The original DIA-NN report or Spectronaut export (not deposited); the acquisition sample sheet"
-    },
     {
       "column": "characteristics[feeding state]",
       "reason": "The digit-to-feeding-state mapping (1=baseline, 2-3=CR, 4-5=RF) is inferred from the deposited gene-group intensities matching the directions of change stated in the Results.",

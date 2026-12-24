@@ -1,0 +1,483 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD036789.sdrf.tsv",
+  "dataset": "PXD036789",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json (PRIDE API v2 project record, https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD036789)"
+    },
+    {
+      "id": "file-list",
+      "kind": "repository",
+      "location": "evidence/files.json (deposited file list and sizes, PRIDE FTP /pride/data/archive/2022/09/PXD036789/)"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt (Eckhardt J et al., eLife 2023;12:e83618, DOI 10.7554/eLife.83618, PMID 36862731, PMC10038659)"
+    },
+    {
+      "id": "design-file",
+      "kind": "supplementary",
+      "location": "evidence/Filename_Overview.xlsx (https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/09/PXD036789/Filename_Overview.xlsx)"
+    },
+    {
+      "id": "raw-qc",
+      "kind": "raw-file",
+      "location": "prideQC read of the instrument method embedded in the 78 deposited RAW files (https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/09/PXD036789/), summarised in PXD036789.prefill.json (raw QC and design-hint tables) and in PXD036789.sheet.md section 'Raw-file QC (prideQC)'"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc and spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+    },
+    {
+      "id": "tooling",
+      "kind": "specification",
+      "location": "sdrf-tools 0.1.0 (/opt/sdrf-skills, sdrf_skills_tools.egg-info/PKG-INFO: Version: 0.1.0)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-726",
+      "value": "Mus musculus",
+      "source_ids": ["pride", "manuscript"],
+      "evidence": "PRIDE organisms: NEWT:10090 'Mus musculus (mouse)'; the manuscript Methods state the muscles come from mice.",
+      "locators": {
+        "pride": "organisms[0] = {NEWT:10090, Mus musculus (mouse)}",
+        "manuscript": "METHODS: 'EDL, soleus and EOM muscles from 5 male WT and 5 male dHT, 12 weeks old mice were excised'"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-726",
+      "value": "extensor digitorum longus | soleus muscle | extra-ocular muscle",
+      "source_ids": ["manuscript", "design-file", "pride"],
+      "evidence": "The three muscles dissected per mouse are EDL (UBERON:0001386 extensor digitorum longus), soleus (UBERON:0001389 soleus muscle) and EOM (UBERON:0001601 extra-ocular muscle). PRIDE's organism part dropdown says 'Heart', which contradicts the paper and the run names; the paper wins for a sample property.",
+      "locators": {
+        "manuscript": "METHODS: 'EDL, soleus and EOM muscles from 5 male WT and 5 male dHT ... were excised, weighed, snap frozen'; Figure 1 caption: 'Three different types of muscles were isolated per mouse, namely EDL, soleus and EOMs.'",
+        "design-file": "Filename_Overview.xlsx column 'TMT10 Experiment': 'WT, EDL ...', 'WT, SOL ...', 'WT, EOM ...'; PRM section 'Targeted MS Analysis of WT, EDL/SOL/EOM'",
+        "pride": "organismParts[0] = {BTO:0000562, Heart}"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "locator": "organismParts / sampleAttributes organism part", "value": "Heart (BTO:0000562)"},
+          {"source_id": "manuscript", "locator": "METHODS, first paragraph", "value": "EDL, soleus and EOM muscles"},
+          {"source_id": "design-file", "locator": "Filename_Overview.xlsx, column 'TMT10 Experiment'", "value": "EDL, SOL, EOM"}
+        ],
+        "chosen": "extensor digitorum longus | soleus muscle | extra-ocular muscle",
+        "rejected": [
+          {"source_id": "pride", "value": "Heart (BTO:0000562)"}
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "For a sample property the paper and the deposit's own design file outrank the PRIDE dropdown, which is a submitter selection and here plainly wrong (no cardiac tissue was dissected)."
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-726",
+      "value": "study sample",
+      "source_ids": ["pride", "manuscript"],
+      "evidence": "All runs are the EDL/soleus/EOM samples of the ten mice; neither the record nor the paper mentions a control, blank, calibration or single-cell sample, so every row takes the default child 'study sample'.",
+      "locators": {
+        "manuscript": "METHODS: 5 male WT and 5 male dHT mice, three muscles each",
+        "pride": "projectDescription and sampleProcessingProtocol name only the mouse muscle samples"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-726",
+      "value": "1-5 (TMT rows; one per mouse of a genotype x muscle group), 1-2 (PRM rows)",
+      "source_ids": ["manuscript", "design-file"],
+      "evidence": "Five mice per genotype (n=5), so five biological replicates per genotype x muscle group; the design file assigns channels 1-5 to one group and 6-10 to the other, i.e. five individuals per group. The PRM arm is n=2 mouse samples per muscle.",
+      "locators": {
+        "manuscript": "METHODS: 'EDL, soleus and EOM muscles from 5 male WT and 5 male dHT, 12 weeks old mice'; Figure 3 caption: 'three to five mice'; Figure 5 caption: 'PRM/SID (n=2)'",
+        "design-file": "Filename_Overview.xlsx: 'WT, EDL (Channel 1-5) vs. KO, EDL (Channel 6-10)'; PRM rows: two runs per 'Targeted MS Analysis of WT, EDL/SOL/EOM'"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-726",
+      "value": "normal (WT rows) | RYR1-related myopathy (dHT rows)",
+      "source_ids": ["manuscript"],
+      "evidence": "The dHT mouse carries compound heterozygous Ryr1 mutations from a child with a severe congenital myopathy and is described as a mouse model of RYR1-related congenital myopathy (MONDO:0100150 RYR1-related myopathy); the WT littermates are unaffected.",
+      "locators": {
+        "manuscript": "RESULTS/INTRODUCTION: 'we created a mouse model knocked in for compound heterozygous mutations identified in a severely affected child with RYR1-related congenital myopathy'; 'a mouse model (RyR1 dHT) of congenital muscle disorders carrying the p.Q1970fsX16 mutation in one allele and the mis-sense p.A4329D mutation in the other allele'"
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-726",
+      "value": "tissue",
+      "source_ids": ["manuscript"],
+      "evidence": "Whole muscle tissue was excised and homogenised; no cell or cell-line material is involved.",
+      "locators": {
+        "manuscript": "METHODS: 'EDL, soleus and EOM muscles ... were excised, weighed, snap frozen in liquid nitrogen and mechanically grinded'; 'Total homogenates of EDL, soleus and EOM muscles'"
+      }
+    },
+    {
+      "id": "tissue-mass",
+      "location": "characteristics[tissue mass] rows 1-720 (TMT rows)",
+      "value": "10 mg (EDL) | 8 mg (soleus) | 6 mg (EOM)",
+      "source_ids": ["manuscript"],
+      "evidence": "The Methods give the amount of each muscle grinded: approximately 10 mg EDL, 8 mg soleus, 6 mg EOM.",
+      "locators": {
+        "manuscript": "METHODS: 'Approximately 10 mg of EDL, 8 mg for of Soleus and 6 mg of EOM muscle tissue was grinded'"
+      }
+    },
+    {
+      "id": "developmental-stage",
+      "location": "characteristics[developmental stage] rows 1-726",
+      "value": "adult",
+      "source_ids": ["manuscript"],
+      "evidence": "All mice were 12 weeks old, i.e. adult (EFO:0001272).",
+      "locators": {
+        "manuscript": "METHODS: 'All experiments involving animals were carried out on 12 weeks old male WT and dHT mice littermates.'"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-726",
+      "value": "male",
+      "source_ids": ["manuscript"],
+      "evidence": "Only male mice were used.",
+      "locators": {
+        "manuscript": "METHODS: '5 male WT and 5 male dHT, 12 weeks old mice'"
+      }
+    },
+    {
+      "id": "genotype",
+      "location": "characteristics[genotype] rows 1-726; factor value[genotype] rows 1-726",
+      "value": "wild type | compound heterozygous Ryr1 p.Q1970fsX16/p.A4329D",
+      "source_ids": ["manuscript", "design-file"],
+      "evidence": "The compared variable is the Ryr1 genotype: WT littermates versus the double knock-in dHT mouse (p.Q1970fsX16 in one allele, p.A4329D in the other). The design file calls the mutant group 'KO' in the plex descriptions, which is the same dHT knock-in group.",
+      "locators": {
+        "manuscript": "INTRODUCTION: 'The double knock in mouse, henceforth referred to as double heterozygous or dHT mouse, carries the RyR1 p.Q1970fsX16 mutation in one allele ... and the mis-sense RyR1 p.A4329D mutation in the other allele'",
+        "design-file": "Filename_Overview.xlsx: 'WT, EDL (Channel 1-5) vs. KO, EDL (Channel 6-10)'"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-726",
+      "value": "the 78 deposited .raw files",
+      "source_ids": ["file-list"],
+      "evidence": "Every comment[data file] value is one of the 78 run files in the deposit's file list; all 78 are claimed exactly once as runs (720 TMT rows = 6 plexes x 12 fractions x 10 channels, plus 6 PRM runs).",
+      "locators": {
+        "file-list": "files[] = the 78 *_TMT-F*_C19.raw / *_SDS_PRM_F20.raw names"
+      }
+    },
+    {
+      "id": "label-tmt",
+      "location": "comment[label] rows 1-720 (TMT rows)",
+      "value": "TMT126, TMT127N, TMT127C, TMT128N, TMT128C, TMT129N, TMT129C, TMT130N, TMT130C, TMT131",
+      "source_ids": ["manuscript", "design-file", "raw-qc"],
+      "evidence": "Samples were labelled with the TMT 10-plex reagent, so each plex run carries the ten reporter channels; the design file states that channels 1-5 are one group and 6-10 the other, which defines the channel set of every run. prideQC finds reporter signal for TMT10 in 72/78 runs (the TMT runs).",
+      "locators": {
+        "manuscript": "METHODS: 'Sample aliquots containing 25 µg of peptides were dried and labeled with tandem mass isobaric tags (TMT 10-plex, Thermo Fisher Scientific)'",
+        "design-file": "Filename_Overview.xlsx: 'WT, EDL (Channel 1-5) vs. KO, EDL (Channel 6-10)' for each of the six plexes",
+        "raw-qc": "isobaric reporter ions: TMT10 positive in 72/78 runs, channels 126, 127N, 127C, 128N, 128C, 129N, 129C, 130N, 130C, 131"
+      }
+    },
+    {
+      "id": "label-prm",
+      "location": "comment[label] rows 721-726 (PRM rows)",
+      "value": "label free sample",
+      "source_ids": ["manuscript", "raw-qc"],
+      "evidence": "The six targeted runs contain no TMT reagent (prideQC: the six runs without reporter signal are the PRM files) and the paper quantifies them by PRM/SID with spiked heavy peptides, not by isobaric labelling of the samples.",
+      "locators": {
+        "manuscript": "METHODS: 'Peptide samples for PRM analysis were resuspended in 0.1% aqueous formic acid, spiked with iRT peptides and the heavy reference peptide mix'",
+        "raw-qc": "'no reporter-ion signal: 001_SDS_PRM_F20.raw ... 006_SDS_PRM_F20.raw (6 of 78 runs)'"
+      }
+    },
+    {
+      "id": "preparation-batch",
+      "location": "comment[sample preparation batch] rows 1-726",
+      "value": "TMT10plex_F1 ... TMT10plex_F6 (TMT rows) | not available (PRM rows)",
+      "source_ids": ["design-file"],
+      "evidence": "The design file groups the runs into six TMT10 experiments (the TMT-F1..F6 token of every file name); the six PRM runs are not part of a TMT plex and the deposit states no preparation batch for them.",
+      "locators": {
+        "design-file": "Filename_Overview.xlsx: 'File Name' / 'TMT10 Experiment' / 'Fraction' - six experiments (TMT-F1..TMT-F6), each with fractions 1-12"
+      }
+    },
+    {
+      "id": "fraction",
+      "location": "comment[fraction identifier] rows 1-726",
+      "value": "1-12 (TMT rows) | 1 (PRM rows)",
+      "source_ids": ["design-file", "manuscript", "file-list"],
+      "evidence": "The design file numbers each TMT10 experiment's runs as fractions 1-12 in the same order as the deposited file names (001..012; for TMT-F6 the files 007r..012r are fractions 7-12, the 'r' marking the re-acquired run). The PRM files are single injections.",
+      "locators": {
+        "design-file": "Filename_Overview.xlsx column 'Fraction': 1..12 for every plex; TMT-F6 rows are 007..012 while the deposited names are 007r..012r",
+        "manuscript": "METHODS: 'A total of 36 fractions were collected, pooled into 12 fractions'",
+        "file-list": "files[]: 001..012_TMT-F*_C19.raw, and 007r..012r_TMT-F6_C19.raw for the sixth plex"
+      }
+    },
+    {
+      "id": "acquisition-tmt",
+      "location": "comment[proteomics data acquisition method] rows 1-720 (TMT rows)",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": ["manuscript", "raw-qc", "pride"],
+      "evidence": "The TMT runs were acquired in DDA (top-10 HCD). PRIDE additionally lists the experiment type 'SRM/MRM' for the whole project, which describes only the six targeted PRM runs, so the acquisition method is written per run class rather than project-wide.",
+      "locators": {
+        "manuscript": "METHODS: 'Each MS1 scan was followed by high-collision-dissociation (HCD) of the 10 most abundant precursor ions with dynamic exclusion for 20 s'",
+        "raw-qc": "'Acquisition method (inferred): Data-dependent acquisition (72 runs)'",
+        "pride": "experimentTypes: SRM/MRM (PRIDE:0000311) and Shotgun proteomics (PRIDE:0000429)"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "locator": "experimentTypes", "value": "SRM/MRM; Shotgun proteomics"},
+          {"source_id": "manuscript", "locator": "METHODS, LC-MS/MS paragraph", "value": "DDA for the TMT experiments; PRM for the targeted experiments"},
+          {"source_id": "raw-qc", "locator": "instrument method, 72 runs", "value": "Data-dependent acquisition"}
+        ],
+        "chosen": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+        "rejected": [
+          {"source_id": "pride", "value": "SRM/MRM; Shotgun proteomics"}
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The project-level experiment type is a submitter tag covering both arms; the per-run source order (RAW header, then paper Methods, then record) decides, and 72 of 78 runs are DDA."
+      }
+    },
+    {
+      "id": "acquisition-prm",
+      "location": "comment[proteomics data acquisition method] rows 721-726 (001_SDS_PRM_F20.raw ... 006_SDS_PRM_F20.raw)",
+      "value": "NT=Parallel reaction monitoring;AC=PRIDE:0000629",
+      "source_ids": ["manuscript", "design-file", "pride"],
+      "evidence": "The six SDS_PRM runs are the targeted PRM/SID analysis of WT EDL, soleus and EOM described in the Methods and in the design file's 'Targeted Proteomics LC-MS Experiments' block.",
+      "locators": {
+        "manuscript": "METHODS: 'A scheduled (window width 12 min) mass isolation list containing the iRT peptides was exported form SpectroDive and imported into the Q Exactive plus operating software for PRM analysis.'",
+        "design-file": "Filename_Overview.xlsx: section 'Targeted Proteomics LC-MS Experiments', 'Targeted MS Analysis of WT, EDL/SOL/EOM'",
+        "pride": "experimentTypes includes SRM/MRM"
+      }
+    },
+    {
+      "id": "instrument-tmt",
+      "location": "comment[instrument] rows 1-720 (TMT rows)",
+      "value": "NT=Q Exactive HF;AC=MS:1002523",
+      "source_ids": ["raw-qc", "pride", "manuscript"],
+      "evidence": "The RAW headers of the 72 TMT runs name a Q Exactive HF Orbitrap, which agrees with the PRIDE instrument dropdown; the manuscript's second LC-MS paragraph describes a Q Exactive Plus but belongs to the PRM analysis (next claim).",
+      "locators": {
+        "raw-qc": "instrument model: Q Exactive HF Orbitrap, 72/78 runs (observed)",
+        "pride": "instruments[0] = {MS:1002523, Q Exactive HF}",
+        "manuscript": "METHODS: 'The generated 12 peptide samples fractions were analyzed by LC-MS as described previously'"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "raw-qc", "locator": "instrument model read from the 72 TMT raw headers", "value": "Q Exactive HF Orbitrap"},
+          {"source_id": "pride", "locator": "instruments", "value": "Q Exactive HF"},
+          {"source_id": "manuscript", "locator": "METHODS, 'Peptides were subjected to LC–MS/MS analysis using a Q Exactive Plus mass spectrometer'", "value": "Q Exactive Plus"}
+        ],
+        "chosen": "NT=Q Exactive HF;AC=MS:1002523",
+        "rejected": [
+          {"source_id": "manuscript", "value": "Q Exactive Plus"}
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The Q Exactive Plus sentence introduces the PRM analysis (scheduled inclusion list, NCE 27 %), and the RAW headers of the 72 TMT runs say Q Exactive HF; the RAW header outranks both the paper and the record."
+      }
+    },
+    {
+      "id": "instrument-prm",
+      "location": "comment[instrument] rows 721-726 (001_SDS_PRM_F20.raw ... 006_SDS_PRM_F20.raw)",
+      "value": "NT=Q Exactive Plus;AC=MS:1002634",
+      "source_ids": ["raw-qc", "manuscript", "pride"],
+      "evidence": "Six of the 78 runs were acquired on a Q Exactive Plus Orbitrap according to their RAW headers; these are the six PRM files (the only runs without reporter ions, and the ones at NCE 27 %), which matches the Methods' PRM paragraph naming a Q Exactive Plus. PRIDE lists only the Q Exactive HF.",
+      "locators": {
+        "raw-qc": "instrument model: Q Exactive Plus Orbitrap, 6/78 runs; collision energy 27 eV, 6/78 runs; those six are the SDS_PRM files without reporter signal",
+        "manuscript": "METHODS: 'Peptides were subjected to LC–MS/MS analysis using a Q Exactive Plus mass spectrometer ... normalized collision energy was set to 27%'",
+        "pride": "instruments: only MS:1002523 Q Exactive HF"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "raw-qc", "locator": "instrument model of the six PRM raw headers", "value": "Q Exactive Plus Orbitrap"},
+          {"source_id": "pride", "locator": "instruments", "value": "Q Exactive HF (only)"},
+          {"source_id": "manuscript", "locator": "METHODS, PRM paragraph", "value": "Q Exactive Plus"}
+        ],
+        "chosen": "NT=Q Exactive Plus;AC=MS:1002634",
+        "rejected": [
+          {"source_id": "pride", "value": "Q Exactive HF (only)"}
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The record names one instrument for the whole project and omits the second; the RAW header of the PRM runs and the paper's PRM Methods agree on the Q Exactive Plus."
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-726",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["manuscript", "pride"],
+      "evidence": "Single-enzyme digest with sequencing-grade trypsin; the search required full tryptic specificity. No second enzyme is used, so one column is correct.",
+      "locators": {
+        "manuscript": "METHODS: 'protein samples were digested by incubated overnight at 37 °C with sequencing-grade modified trypsin (1/50, w/w; Promega)'",
+        "pride": "sampleProcessingProtocol and dataProcessingProtocol repeat the trypsin digest and the full tryptic specificity"
+      }
+    },
+    {
+      "id": "dissociation",
+      "location": "comment[dissociation method] rows 1-726",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": ["raw-qc", "manuscript"],
+      "evidence": "The instrument method in the deposited RAW files specifies HCD fragmentation (beam-type CID) for every run; the manuscript describes HCD for the TMT experiments and NCE 27 % HCD for the PRM runs. One activation type only, so the value is not ambiguous.",
+      "locators": {
+        "raw-qc": "dissociation: beam-type collision-induced dissociation (MS:1000422), 78/78 runs; method fragments: '<Fragmentation_HCD FullInternalName=\"decimal?\" EnergyType=\"normalized\">27</Fragmentation_HCD>', '<Fragmentation_HCD FullInternalName=\"decimal?\" EnergyType=\"normalized\">35</Fragmentation_HCD>' (evidence recorded in PXD036789.prefill.json, basis 'raw')",
+        "manuscript": "METHODS: 'Each MS1 scan was followed by high-collision-dissociation (HCD) of the 10 most abundant precursor ions'"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-726",
+      "value": "35 NCE (TMT rows) | 27 NCE (PRM rows 721-726)",
+      "source_ids": ["raw-qc", "manuscript"],
+      "evidence": "The embedded instrument methods give a normalized collision energy of 35 for the 72 TMT runs and 27 for the six PRM runs; the manuscript's PRM paragraph states NCE 27 %.",
+      "locators": {
+        "raw-qc": "collision energy: 35 eV, 72/78 runs (observed); 27 eV, 6/78 runs (observed)",
+        "manuscript": "METHODS: 'the normalized collision energy was set to 27%' (PRM paragraph)"
+      }
+    },
+    {
+      "id": "fractionation",
+      "location": "comment[fractionation method] rows 1-726",
+      "value": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564 (TMT rows) | not applicable (PRM rows)",
+      "source_ids": ["manuscript"],
+      "evidence": "The pooled TMT-labelled peptides were fractionated by high-pH reversed-phase HPLC into 12 fractions; the PRM samples were not fractionated.",
+      "locators": {
+        "manuscript": "METHODS: 'Half of the pooled TMT-labeled peptides ... were fractionated by high-pH reversed phase separation using a XBridge Peptide BEH C18 column'; 'A total of 36 fractions were collected, pooled into 12 fractions'"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-720 (TMT rows)",
+      "value": "10 ppm",
+      "source_ids": ["manuscript", "pride"],
+      "evidence": "The SpectroMine search used a precursor ion tolerance of 10 ppm; the PRM runs are quantified in SpectroDive without a stated search tolerance, so their cells are 'not available'.",
+      "locators": {
+        "manuscript": "METHODS / Data processing: 'In brief, the precursor ion tolerance was set to 10 ppm and fragment ion tolerance was set to 0.02 Da.'",
+        "pride": "dataProcessingProtocol: same sentence"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-720 (TMT rows)",
+      "value": "0.02 Da",
+      "source_ids": ["manuscript", "pride"],
+      "evidence": "The SpectroMine search used a fragment ion tolerance of 0.02 Da (Orbitrap HCD); the PRM runs have no stated search tolerance ('not available').",
+      "locators": {
+        "manuscript": "METHODS / Data processing: 'the precursor ion tolerance was set to 10 ppm and fragment ion tolerance was set to 0.02 Da.'",
+        "pride": "dataProcessingProtocol: same sentence"
+      }
+    },
+    {
+      "id": "reduction",
+      "location": "comment[reduction reagent] rows 1-726",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+      "source_ids": ["manuscript", "pride"],
+      "evidence": "Lysis buffer contained 10 mM TCEP.",
+      "locators": {
+        "manuscript": "METHODS: 'lysis buffer containing 100 mM TRIS, 1% sodium deoxycholate (SDC), 10 mM TCEP and 15 mM chloroacetamide'",
+        "pride": "sampleProcessingProtocol: same sentence"
+      }
+    },
+    {
+      "id": "alkylation",
+      "location": "comment[alkylation reagent] rows 1-726",
+      "value": "NT=Chloroacetamide (ClAA);AC=PRIDE:0000600",
+      "source_ids": ["manuscript", "pride"],
+      "evidence": "Lysis buffer contained 15 mM chloroacetamide, which carbamidomethylates cysteine (the fixed modification of the search).",
+      "locators": {
+        "manuscript": "METHODS: '10 mM TCEP and 15 mM chloroacetamide'",
+        "pride": "sampleProcessingProtocol: same sentence"
+      }
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] rows 1-726 (four columns)",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Fixed | NT=TMT6plex;AC=UNIMOD:737;PP=Any N-term;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": ["manuscript", "pride"],
+      "evidence": "The SpectroMine search (TMT 10-plex defaults) set carbamidomethylation of C and TMT6plex on K and on the peptide N-terminus as fixed modifications and oxidation of M as variable. The lysine and the N-terminus sites of the TMT reagent are written as two columns; the 229.1629 Da TMT10plex tag is UNIMOD:737.",
+      "locators": {
+        "manuscript": "METHODS / Data processing: 'carbamidomethylation (C), TMT6plex (K and peptide n-terminus) were set as fixed modification and oxidation (M) as a variable modification'",
+        "pride": "dataProcessingProtocol: same sentence; identifiedPTMStrings says 'No PTMs are included in the dataset', which is contradicted by the search settings in the same record"
+      }
+    },
+    {
+      "id": "factor-organism-part",
+      "location": "factor value[organism part] rows 1-726",
+      "value": "extensor digitorum longus | soleus muscle | extra-ocular muscle",
+      "source_ids": ["manuscript"],
+      "evidence": "Muscle type is one of the two compared variables of the study (EDL vs soleus vs EOM contrasts, Figures 2 and 5-6 and the absolute-quantification table).",
+      "locators": {
+        "manuscript": "RESULTS: 'the content of more than 1800 proteins are differentially expressed (q<0.05) in soleus compared to EDL muscles from WT mice'; 'the content of more than 2500 proteins are differentially expressed (q<0.05) in EOM compared to EDL'"
+      }
+    },
+    {
+      "id": "factor-genotype",
+      "location": "factor value[genotype] rows 1-726",
+      "value": "wild type | compound heterozygous Ryr1 p.Q1970fsX16/p.A4329D",
+      "source_ids": ["manuscript", "design-file"],
+      "evidence": "Genotype is the second compared variable: WT versus dHT muscles for all three muscle types.",
+      "locators": {
+        "manuscript": "RESULTS: 'the proteome of three different muscles from dHT mice vs those of WT mice were compared'",
+        "design-file": "Filename_Overview.xlsx: 'WT, EDL (Channel 1-5) vs. KO, EDL (Channel 6-10)'"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-726",
+      "value": "v2.0.0",
+      "source_ids": ["spec"],
+      "evidence": "Every new SDRF declares the released specification version 2.0.0; the core templates base, sample-metadata and ms-proteomics are pinned to their 2.0.0 release and vertebrates keeps its released 1.1.0.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc ':spec-version: 2.0.0'; spec/sdrf-proteomics/sdrf-templates/templates.yaml: base/sample-metadata/ms-proteomics latest 2.0.0, vertebrates latest 1.1.0"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-726 (four columns)",
+      "value": "NT=base;VV=v2.0.0 | NT=sample-metadata;VV=v2.0.0 | NT=ms-proteomics;VV=v2.0.0 | NT=vertebrates;VV=v1.1.0",
+      "source_ids": ["spec"],
+      "evidence": "ms-proteomics is the technology layer (MS proteomics), vertebrates the organism layer for a mouse study; base and sample-metadata are their 2.0.0 core dependencies.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml (layers and extends)"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-726",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": ["tooling"],
+      "evidence": "The SDRF was expanded from samples.tsv/technical.tsv/runs.tsv by sdrf-tools build (version 0.1.0) and checked with the same tool.",
+      "locators": {
+        "tooling": "sdrf_skills_tools.egg-info/PKG-INFO: Version: 0.1.0"
+      }
+    }
+  ],
+  "limitations": [
+    "characteristics[strain or breed]: the mouse strain/background of the WT and dHT knock-in lines is not stated in the PRIDE record, the manuscript text or the deposited design file, so every row carries 'not available'.",
+    "characteristics[cell type] is left out: the samples are whole-muscle homogenates, not a sorted cell population, and no source names a cell type.",
+    "comment[technical replicate] is left out: SDRF 2.0.0 forbids a placeholder 1, all channels of one TMT run share the injection, and the deposit does not document re-injections (sdrf-tools structure rejects a replicate value that varies within a file).",
+    "The deposited result file mascot_daemon_merge__F068156_.mzid.gz (222 MB) was not read; the search settings (10 ppm / 0.02 Da, trypsin, carbamidomethyl/TMT6plex/oxidation) come from the PRIDE data processing protocol and the manuscript, which state them explicitly.",
+    "characteristics[spiked compound] is not captured: the TMT samples received a six-protein calibration mixture in differing amounts and the PRM samples received iRT peptides plus a heavy reference peptide mix (10 fmol/µg), but no source gives a per-sample quantity of the TMT calibration mixture.",
+    "The iRT/heavy-peptide spike-in of the PRM arm and the TMT calibration mixture are described in the manifest limitations rather than as a factor, because they are sample preparation, not a compared variable."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[label]",
+      "reason": "The design file assigns channels 1-5 and 6-10 to the two sample groups of each TMT10 plex but not which mouse is on which channel; individuals are numbered in ascending channel order within each block (mouse 1 = TMT126 ... mouse 5 = TMT128C, mouse 6 = TMT129N ... mouse 10 = TMT131). A different channel order would permute the per-mouse assignment while leaving every group comparison intact.",
+      "candidate_sources": "design-file (Filename_Overview.xlsx), the sample legend of the quantification workbook or the reporter-ion intensities of the raw files"
+    },
+    {
+      "column": "source name",
+      "reason": "Which of the 78 runs was acquired on the Q Exactive Plus is inferred: prideQC reports 6 runs on that instrument and 6 runs at NCE 27 %, and those are the six SDS_PRM files (the only runs without TMT reporter ions). The individual RAW header of each PRM file was not re-read by hand.",
+      "candidate_sources": "raw-qc, the instrument method of 001_SDS_PRM_F20.raw ... 006_SDS_PRM_F20.raw"
+    },
+    {
+      "column": "factor value[genotype]",
+      "reason": "The design file names the mutant group 'KO', while the manuscript calls the same double knock-in line 'dHT' (double heterozygous). The two are taken to be the same group because the deposit has no other mutant line; the manuscript genotype is written.",
+      "candidate_sources": "design-file, manuscript"
+    }
+  ]
+}

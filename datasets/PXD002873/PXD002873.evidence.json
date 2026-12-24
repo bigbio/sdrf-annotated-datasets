@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD002873.sdrf.tsv",
- "artifact_sha256": "bd06cd8799014fddafb431878b0fb053e31028456f211a03eb958b77bbe7fb76",
+ "artifact_sha256": "bb6802d5251dc1401340fe1a04b20f319ee11ab34c8630d27e38004824b0f149",
  "dataset": "PXD002873",
  "sources": [
   {
@@ -42,6 +42,11 @@
    "id": "raw-header",
    "kind": "raw-data",
    "location": "Headers of the deposited .RAW files vg120629_P1_1021.RAW, vg120329_P2_1116c.RAW, vg120629_P4_1017c.RAW and vg120629_P1_1287.RAW, https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/11/PXD002873/ (first 3 MB of each by HTTP range request; the header block is UTF-16LE text)"
+  },
+  {
+   "id": "msf-xlsx",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/11/PXD002873/<run>.msf (26 XLSX peptide exports)"
   }
  ],
  "claims": [
@@ -278,6 +283,35 @@
     "all_rows": true,
     "expected_rows": 113,
     "basis": "direct"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw-header",
+      "value": "LCQ Deca XP",
+      "locator": "instrument block of vg120629_P1_1021.RAW and others"
+     },
+     {
+      "source_id": "publication",
+      "value": "LCQ Deca XP",
+      "locator": "Materials and methods"
+     },
+     {
+      "source_id": "pride-record",
+      "value": "LCQ Classic",
+      "locator": "instruments[0] MS:1000168"
+     }
+    ],
+    "chosen": "NT=LCQ Deca XP Plus;AC=MS:1000169",
+    "rejected": [
+     {
+      "source_id": "pride-record",
+      "value": "LCQ Classic"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The RAW header and the publication name the LCQ Deca XP; the PRIDE record's LCQ Classic is contradicted by both and not used."
    }
   },
   {
@@ -429,23 +463,49 @@
   {
    "id": "mod-carbamidomethyl",
    "location": "comment[modification parameters] (second column), rows 1-113 (every data row)",
-   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Variable",
    "source_ids": [
     "publication",
     "pride-record",
-    "msf-search-output"
+    "msf-search-output",
+    "msf-xlsx"
    ],
-   "evidence": "'Oxidation of methionine and carbamidomethylation on cysteine were searched as dynamic and static modifications, respectively' - carbamidomethylation is the static (fixed) one, and PRIDE identifiedPTMStrings lists MOD:00397 iodoacetamide derivatized residue, i.e. the cysteines were alkylated. The deposited .msf modification block (ProcessingNodeParameters) lists DynModification_1 = Oxidation / +15.995 Da (M) and DynModification_2 = Carbamidomethyl / +57.021 Da (C), so the submitter's own search configured carbamidomethyl as dynamic; MT=Fixed follows the publication and the PRIDE data processing protocol (the alkylation chemistry) and the conflict is recorded as a limitation.",
+   "evidence": "Re-check of 2026-12-23: the earlier setting 'MT=Fixed' was wrong. All 87 Proteome Discoverer 1.4 results list 'Carbamidomethyl / +57.021 Da (C)' as a dynamic modification in the SEQUEST node (DynMod_2) and 'Carbamidomethyl (C)' in the Mascot node (DynMod_3 / DynModification_2); no static modification on C is set. The results themselves exclude a static setting: 91 high-confidence cysteines are reported without the modification against 547 with it (e.g. VVMEVECLK in vg120329_P2_1116c.msf), and 12 of the 26 XLSX exports also list unmodified cysteines (e.g. ACAAESK, and cVGFDEGNAATDFPCLDVSAGP with only C1 modified). The paper's 'searched as dynamic and static modifications, respectively' does not describe the deposited search. Checked: 113 of 113 .msf files opened: 87 SQLite results, 26 XLSX exports. Before the re-check: 'Oxidation of methionine and carbamidomethylation on cysteine were searched as dynamic and static modifications, respectively' - carbamidomethylation is the static (fixed) one, and PRIDE identifiedPTMStrings lists MOD:00397 iodoacetamide derivatized residue, i.e. the cysteines were alkylated. The deposited .msf modification block (ProcessingNodeParameters) lists DynModification_1 = Oxidation / +15.995 Da (M) and DynModification_2 = Carbamidomethyl / +57.021 Da (C), so the submitter's own search configured carbamidomethyl as dynamic; MT=Fixed follows the publication and the PRIDE data processing protocol (the alkylation chemistry) and the conflict is recorded as a limitation.",
    "locators": {
     "publication": "Materials and methods > ... data acquisition and database searching",
     "pride-record": "identifiedPTMStrings[1] MOD:00397; dataProcessingProtocol",
-    "msf-search-output": "ProcessingNodeParameters: DynModification_1 Oxidation (M), DynModification_2 Carbamidomethyl (C), Static_X MappingL / MascotXValue only"
+    "msf-search-output": "ProcessingNodeParameters: DynModification_1 Oxidation (M), DynModification_2 Carbamidomethyl (C), Static_X MappingL / MascotXValue only",
+    "msf-xlsx": "columns Sequence and Modifications"
    },
    "scope": {
     "column": "comment[modification parameters]",
     "all_rows": true,
     "expected_rows": 113,
     "basis": "direct"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "publication",
+      "value": "static",
+      "locator": "Materials and methods"
+     },
+     {
+      "source_id": "msf-search-output",
+      "value": "dynamic",
+      "locator": "ProcessingNodeParameters DynModification_2 Carbamidomethyl (C)"
+     }
+    ],
+    "chosen": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Variable",
+    "rejected": [
+     {
+      "source_id": "publication",
+      "value": "static"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "All 87 readable Proteome Discoverer results searched it as a dynamic modification, and unmodified cysteines are reported; the paper's 'static' does not describe the deposited search."
    }
   },
   {
@@ -496,7 +556,7 @@
   "The compartment is unknown for 26 of the 113 runs. 87 runs resolve to Mycelium (63) or Secretome (24) from the spectrum-file path stored in their .msf; the other 26 .msf files are not databases but 11-25 kB Proteome Discoverer PSM spreadsheets whose single 'Spectrum File' cell points at a different run, so they carry no compartment evidence, and characteristics[organism part] / factor value[organism part] say 'not available' for them instead of a guessed value.",
   "Among the 87 resolved runs the run-name prefix correlates perfectly with the compartment (P1+P2 = mycelium, P3+P4 = secretome), so the four prefixes are probably compartment-specific batches. That correlation is not used to assign the 26 unresolved runs: a batch-level coincidence is not per-run evidence, and a wrong assignment would silently corrupt the mycelium vs culture-fluid contrast. A submitter-supplied sample sheet would settle it.",
   "characteristics[biological replicate] and comment[technical replicate] are absent: the publication uses four biological replicates per arm and compartment, and the run-name suffix (bare, c, e, f) may be a replicate tag, but nothing in the deposit states the correspondence for an individual run, and a placeholder '1' is not allowed by the specification. parse_sdrf reports the two missing recommended columns as warnings for this reason.",
-  "The static/dynamic status of carbamidomethylation conflicts between sources: the publication and the PRIDE data processing protocol call it static, while the deposited Proteome Discoverer search (ProcessingNodeParameters DynModification_2) configured carbamidomethyl on C as a dynamic modification. MT=Fixed was written from the two textual sources, which describe the alkylation chemistry.",
+  "Update 2026-12-23: all 87 readable .msf results have been read: the modification was searched as dynamic, and MT=Variable is written now. Published text of this limitation: The static/dynamic status of carbamidomethylation conflicts between sources: the publication and the PRIDE data processing protocol call it static, while the deposited Proteome Discoverer search (ProcessingNodeParameters DynModification_2) configured carbamidomethyl on C as a dynamic modification. MT=Fixed was written from the two textual sources, which describe the alkylation chemistry.",
   "The instrument term is MS:1000169 'LCQ Deca XP Plus', although the RAW header says 'LCQ Deca XP MS' and the publication says 'LCQ Deca XP': the MS ontology has no plain 'LCQ Deca XP', and the 'Plus' suffix is not stated by any source. MS:1000554 'LCQ Deca' was rejected because it drops the XP model.",
   "The publication's spot tables (Supplemental Table S1 intracellular and S2 extracellular, delivered as the binary Excel files Table1.XLS/Table2.XLS from Europe PMC) could not be retrieved: the Europe PMC supplementaryFiles endpoint answered 500 and the guessed Frontiers static URLs 404, and no XLS reader is installed here. Their spot-to-treatment mapping was therefore not used.",
   "The PRIDE sample processing protocol field is truncated to section headings ('PROTEIN EXTRACTIONS, 2D-PAGE AND DENSITOMETRIC GEL ANALYSESIN-GEL DIGESTION ...'), so it states no experimental detail; all method values come from the publication's full text, the deposited .msf parameters and the RAW headers."

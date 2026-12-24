@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD019454.sdrf.tsv",
-  "artifact_sha256": "63c7bf4669e3172a5afadbc6ceb16c09f78c1bf006759733498c811267a3d94e",
+  "artifact_sha256": "787ec29c2456eb736a53922b10aed2e8b804058a6422e8eba992a7921457c52e",
   "dataset": "PXD019454",
   "sources": [
     {
@@ -38,6 +38,16 @@
       "id": "spec",
       "kind": "specification",
       "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc (:spec-version: v2.0.0)"
+    },
+    {
+      "id": "raw-instrument-block",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/09/PXD019454/ (instrument block of 12 of 12 deposited raw files, read by HTTP range requests on 2026-12-23)"
+    },
+    {
+      "id": "raw-method",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/09/PXD019454/ (embedded instrument method of every deposited raw file, read by HTTP range requests)"
     }
   ],
   "claims": [
@@ -676,18 +686,49 @@
     },
     {
       "location": "comment[instrument] rows 1-12",
-      "value": "NT=LTQ Orbitrap Velos;AC=MS:1001742",
+      "value": "NT=Orbitrap Velos Pro;AC=MS:1003096",
       "source_ids": [
         "pride",
-        "manuscript"
+        "manuscript",
+        "raw-instrument-block"
       ],
-      "evidence": "PRIDE record instruments: MS:1001742 LTQ Orbitrap Velos. DISAGREEMENT: the manuscript Methods say 'the Orbitrap Velos Pro mass spectrometer (Thermo Fisher, Germany)', i.e. MS:1003096; the deposited RAW headers were not read, so the PRIDE record value is kept (precedence: RAW header > PRIDE record > manuscript).",
+      "evidence": "Re-check of 2026-12-23: the instrument block of the raw files names 'Orbitrap Velos Pro' in 12 of 12 runs (serial sn03233B). This settles the disagreement; the earlier value 'LTQ Orbitrap Velos' was wrong. Before the re-check: PRIDE record instruments: MS:1001742 LTQ Orbitrap Velos. DISAGREEMENT: the manuscript Methods say 'the Orbitrap Velos Pro mass spectrometer (Thermo Fisher, Germany)', i.e. MS:1003096; the deposited RAW headers were not read, so the PRIDE record value is kept (precedence: RAW header > PRIDE record > manuscript).",
       "id": "instrument",
       "scope": {
         "column": "comment[instrument]",
         "all_rows": true,
         "expected_rows": 12,
         "basis": "direct"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "value": "LTQ Orbitrap Velos"
+          },
+          {
+            "source_id": "manuscript",
+            "value": "Orbitrap Velos Pro"
+          },
+          {
+            "source_id": "raw-instrument-block",
+            "locator": "instrument block (model name), 12 of 12 runs",
+            "value": "Orbitrap Velos Pro"
+          }
+        ],
+        "chosen": "NT=Orbitrap Velos Pro;AC=MS:1003096",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "LTQ Orbitrap Velos"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The raw files name the Orbitrap Velos Pro, which settles the instrument for the runs read; the earlier value 'LTQ Orbitrap Velos' was wrong."
+      },
+      "locators": {
+        "raw-instrument-block": "'Orbitrap Velos Pro' in 12 of 12 runs (serial sn03233B)"
       }
     },
     {
@@ -751,18 +792,117 @@
       }
     },
     {
-      "location": "comment[collision energy] rows 1-12",
-      "value": "35% NCE",
+      "location": "comment[collision energy], 9 runs listed in scope.runs",
+      "value": "40% NCE",
       "source_ids": [
-        "manuscript"
+        "manuscript",
+        "raw-method"
       ],
-      "evidence": "Methods: 'fragmented in the linear ion trap ... a normalized collision energy of 35%'.",
+      "evidence": "Re-check of 2026-12-23: the instrument method embedded in the raw files gives NCE 40 in 9 runs; NCE 32 in 3 runs (12 of 12 runs read). Before the re-check: Methods: 'fragmented in the linear ion trap ... a normalized collision energy of 35%'.",
       "id": "collision_energy",
       "scope": {
         "column": "comment[collision energy]",
-        "all_rows": true,
-        "expected_rows": 12,
+        "runs": [
+          {
+            "data_file": "20160106VS22.raw"
+          },
+          {
+            "data_file": "20160106VS35.raw"
+          },
+          {
+            "data_file": "20160622VS11.raw"
+          },
+          {
+            "data_file": "20161205VS134.raw"
+          },
+          {
+            "data_file": "20160106VS38.raw"
+          },
+          {
+            "data_file": "20160622VS13.raw"
+          },
+          {
+            "data_file": "20161205VS132.raw"
+          },
+          {
+            "data_file": "20160622VS15.raw"
+          },
+          {
+            "data_file": "20160622VS17.raw"
+          }
+        ],
         "basis": "direct"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "manuscript",
+            "value": "35% NCE"
+          },
+          {
+            "source_id": "raw-method",
+            "locator": "Normalized Coll. Energy, 9 runs",
+            "value": "NCE 40"
+          }
+        ],
+        "chosen": "40% NCE",
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The instrument method of these runs says NCE 40. The setting differs between runs.",
+        "rejected": [
+          {
+            "source_id": "manuscript",
+            "value": "35% NCE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "collision-energy-nce32",
+      "location": "comment[collision energy], 3 runs listed in scope.runs",
+      "value": "32% NCE",
+      "source_ids": [
+        "manuscript",
+        "raw-method"
+      ],
+      "evidence": "Re-check of 2026-12-23: the instrument method embedded in the raw files gives NCE 40 in 9 runs; NCE 32 in 3 runs (12 of 12 runs read). Before the re-check: Methods: 'fragmented in the linear ion trap ... a normalized collision energy of 35%'.",
+      "scope": {
+        "column": "comment[collision energy]",
+        "runs": [
+          {
+            "data_file": "20140511VS13.raw"
+          },
+          {
+            "data_file": "20140511VS11.raw"
+          },
+          {
+            "data_file": "20140511VS15.raw"
+          }
+        ],
+        "basis": "direct"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "manuscript",
+            "value": "35% NCE"
+          },
+          {
+            "source_id": "raw-method",
+            "locator": "Normalized Coll. Energy, 3 runs",
+            "value": "NCE 32"
+          }
+        ],
+        "chosen": "32% NCE",
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The instrument method of these runs says NCE 32. The setting differs between runs.",
+        "rejected": [
+          {
+            "source_id": "manuscript",
+            "value": "35% NCE"
+          }
+        ]
       }
     },
     {
@@ -912,8 +1052,8 @@
     }
   ],
   "limitations": [
-    "The deposited RAW files were not opened (no instrument-method extraction): the prefill carried no 'raw'-basis dissociation method, so comment[dissociation method] rests on the manuscript sentence and on the CID naming of the deposited MaxQuant allSpectra.CID.* files.",
-    "comment[instrument]: the PRIDE record (LTQ Orbitrap Velos, MS:1001742) and the manuscript ('Orbitrap Velos Pro', MS:1003096) disagree. No RAW header was read; the PRIDE record value is kept.",
+    "Update 2026-12-23: the raw files have been read since for comment[collision energy], comment[instrument]; see the claims on them. Published text of this limitation: The deposited RAW files were not opened (no instrument-method extraction): the prefill carried no 'raw'-basis dissociation method, so comment[dissociation method] rests on the manuscript sentence and on the CID naming of the deposited MaxQuant allSpectra.CID.* files.",
+    "Update 2026-12-23: the instrument block of all 12 raw files has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: comment[instrument]: the PRIDE record (LTQ Orbitrap Velos, MS:1001742) and the manuscript ('Orbitrap Velos Pro', MS:1003096) disagree. No RAW header was read; the PRIDE record value is kept.",
     "The deposit has no PRIDE sample table: the run-to-group assignment (bait, crosslinked/non-crosslinked, replicate number) comes from the MaxQuant summary.txt 'Experiment' column of the deposited search, not from a submitter-supplied sample sheet.",
     "comment[technical replicate] is left out: every sample was injected once (one raw file per MaxQuant Experiment); no re-injections are documented, and '1' is not written as a placeholder.",
     "The crosslinking status of the two LAP3-KO negative controls is not stated in the deposit or the paper; factor value[crosslinking] / characteristics[crosslinking] are 'not available' for those two runs.",
@@ -922,11 +1062,6 @@
     "Identified PTM strings in the PRIDE record say 'No PTMs are included in the dataset' (PRIDE:0000398); this contradicts the search, which applies four modifications. The search files were followed for comment[modification parameters]."
   ],
   "uncertainties": [
-    {
-      "column": "comment[instrument]",
-      "reason": "PRIDE record gives MS:1001742 LTQ Orbitrap Velos, the manuscript gives 'Orbitrap Velos Pro' (MS:1003096); the tie-breaker (RAW header instrument method) was not read",
-      "candidate_sources": "instrument method in the deposited RAW files, e.g. 20160106VS22.raw / 20160622VS11.raw"
-    },
     {
       "column": "factor value[crosslinking]",
       "reason": "crosslinking status of the two LAP3-KO negative control runs is not stated anywhere in the deposit or the paper",

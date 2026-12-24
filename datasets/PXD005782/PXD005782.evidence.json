@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD005782.sdrf.tsv",
+  "dataset": "PXD005782",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json (PRIDE project record of PXD005782, https://www.ebi.ac.uk/pride/archive/projects/PXD005782)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt (Mohtar MA et al., Mol Cell Proteomics 2018, doi:10.1074/mcp.ra118.000573, PMID 29339412; line numbers refer to this file)"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json (deposited file list of PXD005782: 67 .raw files in 'files' and 6 SequestHT .msf outputs in 'other_files')"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc and /opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+    },
+    {
+      "id": "tool",
+      "kind": "software",
+      "location": "/opt/venv/lib/python3.12/site-packages/sdrf_skills_tools-0.1.0.dist-info (installed sdrf-tools)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source_name",
+      "location": "source name rows 1-67",
+      "value": "one source name per deposited sample (the RAW file stem), 67 distinct source names",
+      "source_ids": [
+        "files",
+        "spec",
+        "paper"
+      ],
+      "evidence": "Each row is one distinct sample of this study: a distinct deuteration reaction quenched at its own time point, or the peptide-mapping / non-deuterated acquisition of one protein preparation, and the deposit contains no repeat measurement of any of them (67 RAW files, no replicate numbering, no reinjection). Grouping several such rows under one source name would assert that they are the same sample measured repeatedly, and the build refuses that unless comment[technical replicate] carries a number the sources do not support (README.adoc 'sample-technical-biological-replicates': rows sharing a source name belong to the same biological sample; leave the column out rather than fill it with 1). Source names are therefore the deposited sample identifiers, and the compared variables are carried by the characteristics and factor columns, not by the names.",
+      "locators": {
+        "files": "files[0..66]",
+        "spec": "spec/sdrf-proteomics/README.adoc lines 846-860",
+        "paper": "line 91 ('biological replicates ... performed on four different days' - no run is mapped to a replicate)"
+      }
+    },
+    {
+      "id": "sample_type",
+      "location": "characteristics[sample type] rows 1-67",
+      "value": "study sample",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "All 67 runs are the study's own HDX-MS preparations (the deuterated time courses and their non-deuterated/peptide-map acquisitions). Neither the deposit nor the paper calls any of them a control, calibration, blank, single-cell, multiplex or environmental sample.",
+      "locators": {
+        "paper": "lines 89-101 (Methods, HDX sample processing and LC-MS)"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-67",
+      "value": "Escherichia coli",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "The record states organism Escherichia coli (NEWT:562); the paper states that the analysed proteins were produced in bacterial expression systems (recombinant His-AGR2, His-EpEX/EpCAM and GST-MDM2 purified from E. coli).",
+      "locators": {
+        "pride": "organisms[0] = Escherichia coli (NEWT:562)",
+        "paper": "line 95 'purified from Escherichia coli lysates'; line 125 'purified from bacterial expression systems'"
+      }
+    },
+    {
+      "id": "organism_part_cell_type_disease_sentinels",
+      "location": "characteristics[organism part], characteristics[cell type], characteristics[disease] rows 1-67",
+      "value": "not available",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "Documented disagreement with the record. The deposit's submitter dropdowns carry organism part CL:0000066 'epithelial cell' and disease DOID:1612 'breast cancer' (used for the MCF-7 cell-biology experiments of the paper), while every deposited MS run is a purified recombinant protein expressed in E. coli; the record's own organism field (Escherichia coli) excludes a human tissue/cell-type/disease annotation for these samples, so the three columns are written as the sentinel instead of asserting a value that is not true of the analysed material.",
+      "locators": {
+        "pride": "sampleAttributes: organism part CL:0000066, disease DOID:1612, organism NEWT:562 E. coli",
+        "paper": "line 125 (proteins purified from bacterial expression systems); lines 126-131 (MCF-7 cells used only for the cell-based assays)"
+      }
+    },
+    {
+      "id": "protein",
+      "location": "characteristics[protein] and factor value[protein] rows 1-67",
+      "value": "AGR2 / EpCAM / MDM2",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "The run names carry the protein token (AGR2, EpCAM, MDM2) and the paper describes the three HDX targets: mature His-tagged AGR2 (aa 21-175), the EpCAM extracellular domain (aa 24-265) and full-length MDM2.",
+      "locators": {
+        "paper": "line 89 (16mer AGR2 peptide, constructs), line 91 (AGR2 WT/S134A deuteration), line 95 (MDM2), line 98 (EpCAM)",
+        "files": "files[0..66]"
+      }
+    },
+    {
+      "id": "variant",
+      "location": "characteristics[variant] and factor value[variant] rows 1-67",
+      "value": "wild type / S134A / Y251A",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "AGR2 runs named S134A are the His-AGR2S134A point mutant compared with wt-AGR2; EpCAM runs named Y251A are the EpCAMY251A mutant compared with wt-EpCAM; the remaining runs are the wild-type proteins.",
+      "locators": {
+        "paper": "line 91 'Deuteration of the His-AGR2 WT and His-AGR2S134A proteins', line 137 (AGR2S134A HDX), line 98 'EpCAM WT or EpCAMY251A proteins', line 143 (EpCAMY251A HDX)"
+      }
+    },
+    {
+      "id": "ligand",
+      "location": "characteristics[ligand] and factor value[ligand] rows 1-67",
+      "value": "not applicable (buffer only) / DMSO / P16 peptide / AGR2 / Nutlin-3; not available for MDM2_ND.raw",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "AGR2_WT_P16 runs: AGR2 with the 16mer peptide SGSG-HLPTTIYYGPPG (peptide P16) at 10:1 and 1% DMSO; AGR2_WT_DMSO / MDM2_DMSO runs: 1% DMSO vehicle only; AGR2_WT, AGR2_S134A, EpCAM_WT, EpCAM_Y251A runs: protein in buffer without ligand; EpCAM_*_AGR2 runs: EpCAM pre-incubated with AGR2 WT at a 4:1 molar ratio; MDM2_Nutlin runs: Nutlin-3 8 uM. MDM2_ND.raw carries no ligand token in its name and neither source states its ligand.",
+      "locators": {
+        "paper": "line 89 'stock solution is at 5 mg/ml in DMSO ... final concentration of DMSO was 1%'; line 91 (peptide-binding mapping, 10 uM peptide); line 95 'with DMSO at 1% or with Nutlin-3 (8 um final concentration)'; line 98 'buffer ... or with the AGR2 WT protein (2.2 ug)', molar ratio 4:1",
+        "files": "run names AGR2_WT_P16_*, AGR2_WT_DMSO_*, MDM2_DMSO_*, MDM2_Nutlin_*, EpCAM_*_AGR2_*"
+      }
+    },
+    {
+      "id": "deuteration_time",
+      "location": "characteristics[deuteration time] and factor value[deuteration time] rows 1-67",
+      "value": "30 s, 1 min, 3 min, 10 min, 30 min, 1 h, 3 h (AGR2); 2 min, 10 min, 60 min, 197 min (EpCAM); 40 s, 2 min, 5 min, 10 min, 30 min, 1 h, 3 h, 5 h (MDM2); not applicable for the peptide-map and non-deuterated runs",
+      "source_ids": [
+        "paper",
+        "pride",
+        "files"
+      ],
+      "evidence": "The deuteration time of each run is the time token in its deposited name, read against the published time courses: AGR2 was quenched at 30 s, 1 min, 3 min, 10 min, 30 min, 1 h and 3 h; EpCAM at 2, 10, 60 and 197 min; the MDM2 reactions were incubated from 40 to 18,000 s (5 h).",
+      "locators": {
+        "paper": "line 91 'quenched ... at 30 s, 1 min, 3 min, 10 min, 30 min, 1 h, and 3 h'; line 96 'incubated from 40 to 18,000 s'",
+        "pride": "sampleProcessingProtocol 'with pepsin at 2 min, 10 min, 60 min, and 197 min'",
+        "files": "time tokens 30s/40s/1min/2min/2m/3min/5min/10min/10m/30min/60m/197m/1h/1hod/3h/3hod/5hod"
+      }
+    },
+    {
+      "id": "run_type",
+      "location": "characteristics[run type] rows 1-67",
+      "value": "time course / peptide mapping / non-deuterated control",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "Runs with a deuteration-time token are the deuterated time course. Runs whose name ends in MAP are the peptide-mapping acquisitions the paper describes ('operated in a data-dependent mode for peptide mapping (HPLC-MS/MS)'); this reading is corroborated by the deposit, whose only six MS/MS search outputs (files.json 'other_files') are exactly the six *_MAP .msf files. Runs ending in ND are the non-deuterated samples the paper refers to ('all samples (nondeuterated and deuterated time intervals)'); the deposit gives no explicit key for the ND token, so that half of the reading remains an inference from the file-name token and that sentence.",
+      "locators": {
+        "paper": "line 91 'nondeuterated and deuterated time intervals'; line 101 'data-dependent mode for peptide mapping'",
+        "files": "names containing _MAP and _ND; other_files = AGR2_WT_DMSO_MAP.msf, AGR2_WT_MAP.msf, Agr2_S134A_MAP.msf, EpCAM_WT_MAP.msf, EpCAM_Y251A_MAP.msf, MDM2_DMSO_MAP.msf"
+      }
+    },
+    {
+      "id": "data_file",
+      "location": "comment[data file] rows 1-67",
+      "value": "the 67 deposited RAW file names of PXD005782, one per row, exactly as listed in the deposit",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Every comment[data file] value is a member of files.json's 'files' array (all 67 deposited RAW files are claimed by exactly one row; no name was invented or renamed).",
+      "locators": {
+        "files": "files[0..66]"
+      }
+    },
+    {
+      "id": "assay_name",
+      "location": "assay name rows 1-67",
+      "value": "file stem of the run (e.g. AGR2_WT_30s for AGR2_WT_30s.raw)",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "build assigns assay name from the data-file stem; each assay is one injection, so no override was needed.",
+      "locators": {
+        "files": "files[0..66]"
+      }
+    },
+    {
+      "id": "technology_type",
+      "location": "technology type rows 1-67",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec",
+        "paper"
+      ],
+      "evidence": "Written by build from the ms-proteomics template union; the study is an LC-MS/MS (HDX-MS) experiment on an Orbitrap Elite.",
+      "locators": {
+        "spec": "templates.yaml ms-proteomics@2.0.0",
+        "paper": "line 101"
+      }
+    },
+    {
+      "id": "sdrf_version",
+      "location": "comment[sdrf version] rows 1-67",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The specification declares :spec-version: 2.0.0; the core templates base, sample-metadata and ms-proteomics are at their latest release 2.0.0.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc line 12 ':spec-version: 2.0.0'; templates.yaml latest: base 2.0.0, sample-metadata 2.0.0, ms-proteomics 2.0.0"
+      }
+    },
+    {
+      "id": "sdrf_template",
+      "location": "comment[sdrf template] rows 1-67 (three columns)",
+      "value": "NT=base;VV=v2.0.0 | NT=sample-metadata;VV=v2.0.0 | NT=ms-proteomics;VV=v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Template selection: ms-proteomics (LC-MS/MS technology) + sample-metadata + base. No organism template applies to an E. coli expression host (the human/vertebrates/plants templates describe the sample organism), no dia-acquisition (DDA data), no cell-lines (the analysed material is purified recombinant protein), no clinical/oncology template (no patient samples).",
+      "locators": {
+        "spec": "templates.yaml (latest versions) and sdrf-annotate reference templates.md decision tree"
+      }
+    },
+    {
+      "id": "annotation_tool",
+      "location": "comment[sdrf annotation tool] rows 1-67",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "tool"
+      ],
+      "evidence": "The SDRF was built with sdrf-tools (package sdrf_skills_tools 0.1.0) from samples.tsv and technical.tsv.",
+      "locators": {
+        "tool": "dist-info directory sdrf_skills_tools-0.1.0.dist-info"
+      }
+    },
+    {
+      "id": "replicate_columns",
+      "location": "characteristics[biological replicate] and comment[technical replicate] (columns absent)",
+      "value": "both columns omitted; the replicate structure is unknown",
+      "source_ids": [
+        "paper",
+        "spec",
+        "files"
+      ],
+      "evidence": "Neither source maps a replicate to a deposited run: the paper states that the deuteration reaction and sample processing were performed on biological replicates on four different days but gives no run-to-replicate key, and the deposit carries no replicate numbering. comment[technical replicate] cannot be filled either - no file in the deposit is a repeat injection of another (67 distinct samples, no reinjection documented). README.adoc lines 846-848: when the structure is not known the column SHOULD be left out rather than filled with a placeholder 1, and validators report a warning per absent column (parse_sdrf reports both, see PXD005782.validation.txt).",
+      "locators": {
+        "paper": "line 91 'Samples were processed in biological replicates (e.g. the deuteration reaction and sample processing were performed on four different days)'",
+        "spec": "spec/sdrf-proteomics/README.adoc lines 846-860",
+        "files": "files[0..66]"
+      }
+    },
+    {
+      "id": "acquisition_method",
+      "location": "comment[proteomics data acquisition method] rows 1-67",
+      "value": "NT=data-dependent acquisition;AC=PRIDE:0000627 on all 67 rows (per-run-type support: DDA is stated for the six peptide-mapping *_MAP runs; the 55 deuterated time-course and 6 non-deuterated HDX runs were acquired in HPLC-MS (MS1) mode)",
+      "source_ids": [
+        "paper",
+        "pride",
+        "files"
+      ],
+      "evidence": "Per-run-type mapping of the two primary sources. Paper line 101: 'The instrument was operated in a data-dependent mode for peptide mapping (HPLC-MS/MS). Each MS scan was followed by MS/MS scans of the top three most intensive ions from both CID and HCD fragmentation spectra' - this covers the six *_MAP runs only. The same paragraph then states 'Analysis of deuterated samples was performed in HPLC-MS mode with ion detection in the orbital ion trap', and the PRIDE dataProcessingProtocol repeats 'Analysis of deuterated samples was performed in LC-MS mode with ion detection in the orbital ion trap', i.e. the 61 HDX runs (55 time-course + 6 non-deuterated) were MS1 measurements. The deposit agrees: its only MS/MS search outputs are the six *_MAP .msf files. The column is REQUIRED and accepts only a descendant of PRIDE:0000659 (TERMS.tsv: allow_not_available=false, allow_not_applicable=false); the PRIDE ontology has no descendant for an MS1-only acquisition (children of PRIDE:0000659 are Data-dependent, Data-independent, PRM, SRM and their descendants), so no truthful term exists for the 61 MS1-mode runs. DDA is therefore written on every row as the only expressible value, the over-representation of the 61 MS1-mode runs is recorded as a limitation, and no MS2 is claimed for them in comment[dissociation method].",
+      "locators": {
+        "paper": "line 101 (both the peptide-mapping DDA sentence and the 'HPLC-MS mode' sentence)",
+        "pride": "dataProcessingProtocol 'Analysis of deuterated samples was performed in LC-MS mode with ion detection in the orbital ion trap'; sampleProcessingProtocol ends at the peptide-mapping CID/HCD sentence",
+        "files": "other_files = the six *_MAP .msf search outputs"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-67",
+      "value": "NT=Orbitrap Elite;AC=MS:1001910",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "The record's instruments field is MS:1001910, which the submitter names 'LTQ Orbitrap Elite'; the paper states 'Mass spectrometric analysis was carried out using an Orbitrap Elite mass spectrometer (Thermo Fisher Scientific)'. The CV label of MS:1001910 is 'Orbitrap Elite' (parse_sdrf reported 'LTQ Orbitrap Elite' as an exact synonym), so the label is written. No disagreement between record, paper and RAW header beyond the synonym.",
+      "locators": {
+        "pride": "instruments[0] = MS:1001910 LTQ Orbitrap Elite",
+        "paper": "line 101"
+      }
+    },
+    {
+      "id": "cleavage_agent",
+      "location": "comment[cleavage agent details] rows 1-67",
+      "value": "NT=PepsinA;AC=MS:1001311",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "The digestion is on-line peptic digestion for HDX: 'the remaining samples (AGR2 or MDM2) were snap-frozen, thawed, and injected onto an immobilized pepsin column'; the EpCAM reactions were quenched 'with pepsin (0.042 mg/ml final concentration)'; PRIDE sampleProcessingProtocol states the samples were 'injected onto an immobilized pepsin column'. The database search was run with 'no enzyme specificity' (peptic peptides are non-specific), so no trypsin/Lys-C column applies. This answers the reconcile finding 'the record never names PepsinA as a digest reagent'.",
+      "locators": {
+        "paper": "line 101 'injected onto an immobilized pepsin column'; line 98 'with pepsin (0.042 mg/ml final concentration)'",
+        "pride": "sampleProcessingProtocol 'injected onto an immobilized pepsin column'"
+      }
+    },
+    {
+      "id": "dissociation_method",
+      "location": "comment[dissociation method] rows 1-67 (61 rows 'not applicable', 6 rows CID)",
+      "value": "not applicable on the 61 rows whose characteristics[run type] is 'time course' (55) or 'non-deuterated control' (6); NT=collision-induced dissociation;AC=MS:1000133 on the six *_MAP rows",
+      "source_ids": [
+        "paper",
+        "files",
+        "spec"
+      ],
+      "evidence": "Paper line 101 restricts MS/MS to peptide mapping ('data-dependent mode for peptide mapping (HPLC-MS/MS)') and states that the deuterated samples were analysed in HPLC-MS (MS1) mode, so no dissociation took place in the 55 time-course runs; the deposit's only MS/MS search outputs are the six *_MAP .msf files, and the six non-deuterated (*_ND) runs, which feed the same HDExaminer analysis ('all samples (nondeuterated and deuterated time intervals)'), also have none. CID is written for the six peptide-mapping runs, whose MS/MS events the paper describes. The column is single-valued (ms-proteomics 2.0.0 contract) while the paper says each MS2 event was fragmented by both CID and HCD (MS:1000422); HCD is recorded in 'uncertainties' and in 'limitations' rather than in a second column.",
+      "locators": {
+        "paper": "line 101 'data-dependent mode for peptide mapping (HPLC-MS/MS) ... from both CID and HCD fragmentation spectra' and 'Analysis of deuterated samples was performed in HPLC-MS mode'",
+        "files": "other_files = the six *_MAP .msf search outputs; names containing _ND",
+        "spec": "/opt/sdrf-skills/spec/sdrf-proteomics/TERMS.tsv line 169 (dissociation method: allow_not_available, allow_not_applicable)"
+      }
+    },
+    {
+      "id": "precursor_tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-67",
+      "value": "10 ppm",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Paper: 'mass tolerance for precursor ions of 10 ppm'. PRIDE dataProcessingProtocol states the same for the SequestHT search. Precursor and fragment values are written in their own units.",
+      "locators": {
+        "paper": "line 101",
+        "pride": "dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "fragment_tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-67",
+      "value": "0.6 Da",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Paper: 'mass tolerance for fragment ions of 0.6 Da'. PRIDE dataProcessingProtocol states the same.",
+      "locators": {
+        "paper": "line 101",
+        "pride": "dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "modification_parameters",
+      "location": "comment[modification parameters] rows 1-67",
+      "value": "not applicable",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "The search applied no modifications: 'no fixed or variable modifications were applied' (paper and PRIDE dataProcessingProtocol); the record's identifiedPTMStrings is PRIDE:0000398 'No PTMs are included in the dataset'. No modification is therefore listed, and the column is written as the sentinel rather than inventing a fixed carbamidomethyl (the HDX workflow here is not alkylated).",
+      "locators": {
+        "paper": "line 101 'no fixed or variable modifications were applied'",
+        "pride": "dataProcessingProtocol; identifiedPTMStrings PRIDE:0000398"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-67",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "The record's quantificationMethods is PRIDE:0000323 (TIC), i.e. label-free; neither the paper nor the methods name a TMT/iTRAQ/SILAC reagent, and the reads are separate LC-MS injections.",
+      "locators": {
+        "pride": "quantificationMethods[0] = PRIDE:0000323 TIC",
+        "paper": "lines 89-101 (no labelling step)"
+      }
+    },
+    {
+      "id": "fraction_identifier",
+      "location": "comment[fraction identifier] rows 1-67",
+      "value": "1",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "Every run is a single injection: the Methods describe one pepsin column, one trap and one analytical column per sample, and the deposit holds one RAW file per sample with no fraction numbering. No fractionation was performed, so every file is fraction 1.",
+      "locators": {
+        "paper": "line 101 (single column set-up, no fractionation)",
+        "files": "files[0..66]"
+      }
+    }
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[proteomics data acquisition method] for the 61 MS1-mode runs",
+      "reason": "The 55 time-course and 6 non-deuterated runs were acquired in HPLC-MS (MS1) mode per both primary sources, but the column is REQUIRED, accepts only a descendant of PRIDE:0000659, and that ontology has no term for an MS1-only acquisition; 'not available' and 'not applicable' are not allowed for the column (TERMS.tsv). DDA, which is true only for the six *_MAP runs, is therefore written on every row and the over-representation is disclosed in 'limitations' and in the acquisition_method claim.",
+      "candidate_sources": "paper line 101 ('Analysis of deuterated samples was performed in HPLC-MS mode with ion detection in the orbital ion trap'); pride dataProcessingProtocol; scan-level MS2 counts (comment[number of MS2 spectra]) that could be read from the deposited RAW files - not inspected in this run"
+    },
+    {
+      "column": "comment[dissociation method] for the six *_MAP rows",
+      "reason": "The paper states that each MS2 event was fragmented by both CID and HCD; the column is single-valued, so CID (MS:1000133) is written and HCD (MS:1000422) cannot be represented. No dissociation is claimed for the other 61 rows ('not applicable').",
+      "candidate_sources": "paper line 101 ('from both CID and HCD fragmentation spectra')"
+    },
+    {
+      "column": "characteristics[run type] for the six *_ND runs",
+      "reason": "The deposit gives no key for the ND file-name token. MAP is corroborated by the six *_MAP .msf search outputs; ND is read as the non-deuterated sample of the same preparation from the token and from paper line 91 ('all samples (nondeuterated and deuterated time intervals)').",
+      "candidate_sources": "evidence/files.json (names, other_files); paper line 91 and line 101; the HDExaminer processing described in pride dataProcessingProtocol"
+    },
+    {
+      "column": "characteristics[ligand] for MDM2_ND.raw",
+      "reason": "MDM2_ND.raw carries no ligand token and no source states whether that sample was the DMSO or the Nutlin-3 condition; written as 'not available'.",
+      "candidate_sources": "evidence/files.json run names; paper lines 95-96 (MDM2 with 1% DMSO or with Nutlin-3)"
+    },
+    {
+      "column": "characteristics[organism part] / characteristics[cell type] / characteristics[disease]",
+      "reason": "The record's submitter dropdowns (CL:0000066 epithelial cell, DOID:1612 breast cancer) describe the MCF-7 cell line used for the cell-biology experiments, not the recombinant proteins that were measured; they are written as 'not available'. Only the submitter could confirm whether PRIDE intends them as project-level context.",
+      "candidate_sources": "evidence/pride.json sampleAttributes; paper lines 125-131 (cellular assays use MCF-7)"
+    }
+  ],
+  "limitations": [
+    "comment[proteomics data acquisition method] is DDA on every row because the column is REQUIRED, only accepts a descendant of PRIDE:0000659, and the PRIDE ontology has no term for an MS1-only acquisition (nor does the column allow 'not available'/'not applicable'). Both primary sources state that only the six *_MAP runs were acquired in data-dependent MS/MS mode and that the 55 deuterated time-course and 6 non-deuterated runs were HPLC-MS (MS1) measurements; that over-representation is disclosed here and in the acquisition_method claim, and comment[dissociation method] carries 'not applicable' on those 61 rows instead of claiming MS2.",
+    "comment[dissociation method] is single-valued, so HCD (MS:1000422), which the paper says accompanied CID in every MS2 event of the six *_MAP runs, cannot be written; CID is recorded and HCD is documented here and in 'uncertainties'.",
+    "No replicate annotation: characteristics[biological replicate] and comment[technical replicate] are both omitted. The deposit maps no replicate to any run (the paper reports biological replicates on four different days without a run key), and README.adoc says to leave the columns out rather than fill a placeholder 1; parse_sdrf consequently warns twice for the missing recommended columns.",
+    "Because the replicate columns are absent, each row is its own sample and the SDRF carries 67 distinct source names (the deposited sample identifiers). The sample grouping is carried by characteristics[...] and factor value[...], not by the source names.",
+    "The six deposited .msf search-parameter files (AGR2_WT_DMSO_MAP.msf, AGR2_WT_MAP.msf, Agr2_S134A_MAP.msf, EpCAM_WT_MAP.msf, EpCAM_Y251A_MAP.msf, MDM2_DMSO_MAP.msf) could not be fetched: the connection to ftp.pride.ebi.ac.uk was refused. Search settings are taken from the paper Methods and the PRIDE data-processing protocol, which agree word for word (10 ppm, 0.6 Da, no enzyme specificity, no fixed or variable modifications).",
+    "comment[modification parameters] is written as 'not applicable' because both the paper and the record state that no fixed or variable modifications were applied; if the .msf exports show otherwise this column must be revisited.",
+    "comment[reduction reagent] and comment[alkylation reagent] are omitted: DTT reduction is stated only for the EpCAM samples (14 mM, 2 min) and for some purification buffers, and no alkylation step is described anywhere, so a single file-wide value would be wrong for part of the runs.",
+    "comment[sdrf template] lists base v2.0.0, sample-metadata v2.0.0 and ms-proteomics v2.0.0. README.adoc ('Specifying Templates in SDRF Files') calls base and sample-metadata implied, but the annotation pipeline this file is produced for requires the three core templates to be declared at their released 2.0.0 version, and sdrf-tools structure accepts the declaration; this is a deliberate, documented deviation.",
+    "Values that neither the deposit nor the paper supports (per-run biological replicate, deuteration temperature per run, collision energies, per-run MS2 counts) are left out rather than filled with a guess."
+  ]
+}

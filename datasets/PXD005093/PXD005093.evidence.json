@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD005093.sdrf.tsv",
-  "artifact_sha256": "ce8451ffd5c9e3713cf40a71d2d73f34036080b8b1dce59456b4721933c251f3",
+  "artifact_sha256": "d9b40407ff572e476ad042aba349cdca8a89f3e34f9e85849ace55f4f49c98a0",
   "dataset": "PXD005093",
   "sources": [
     {
@@ -48,6 +48,11 @@
       "id": "ols",
       "kind": "ontology",
       "location": "EBI OLS4, https://www.ebi.ac.uk/ols4 (lookups: MONDO:0005036, CL:0000066, PRIDE:0000513, PRIDE:0000608, PRIDE:0000599, PRIDE:0000561, PRIDE:0000627, MS:1000449, MS:1000133, MS:1000264, MS:1001309, MS:1001251, UNIMOD:4/21/35/36/510)"
+    },
+    {
+      "id": "raw-instrument-block",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/03/PXD005093/ (instrument block of 168 of 168 deposited raw files, read by HTTP range requests on 2026-12-23)"
     }
   ],
   "claims": [
@@ -308,15 +313,17 @@
     {
       "id": "instrument",
       "location": "comment[instrument] rows 1-168",
-      "value": "NT=LTQ Orbitrap;AC=MS:1000449",
+      "value": "NT=LTQ Orbitrap XL;AC=MS:1000556",
       "source_ids": [
         "record",
         "ols",
-        "paper"
+        "paper",
+        "raw-instrument-block"
       ],
-      "evidence": "record.instruments = MS:1000449 'LTQ Orbitrap'. The record's own protocol text names an 'LTQ-Orbitrap XL (Thermo Scientific)' (MS:1000556); PRIDE's declared CV term is used because the raw-file header could not be read (see limitations), and the disagreement is recorded there.",
+      "evidence": "Re-check of 2026-12-23: the instrument block of the raw files names 'LTQ Orbitrap XL' in 168 of 168 runs (serial SN02070B). This settles the disagreement; the earlier value 'LTQ Orbitrap' was wrong. Before the re-check: record.instruments = MS:1000449 'LTQ Orbitrap'. The record's own protocol text names an 'LTQ-Orbitrap XL (Thermo Scientific)' (MS:1000556); PRIDE's declared CV term is used because the raw-file header could not be read (see limitations), and the disagreement is recorded there.",
       "locators": {
-        "record": "instruments[0]: MS:1000449 LTQ Orbitrap"
+        "record": "instruments[0]: MS:1000449 LTQ Orbitrap",
+        "raw-instrument-block": "'LTQ Orbitrap XL' in 168 of 168 runs (serial SN02070B)"
       },
       "scope": {
         "column": "comment[instrument]",
@@ -335,18 +342,23 @@
             "source_id": "record",
             "value": "LTQ-Orbitrap XL",
             "locator": "protocol text"
+          },
+          {
+            "source_id": "raw-instrument-block",
+            "locator": "instrument block (model name), 168 of 168 runs",
+            "value": "LTQ Orbitrap XL"
           }
         ],
-        "chosen": "NT=LTQ Orbitrap;AC=MS:1000449",
+        "chosen": "NT=LTQ Orbitrap XL;AC=MS:1000556",
         "rejected": [
           {
             "source_id": "record",
-            "value": "LTQ-Orbitrap XL"
+            "value": "LTQ Orbitrap"
           }
         ],
         "rule": "acquisition",
-        "status": "unresolved",
-        "note": "PRIDE's declared CV term was used over the record's own protocol text (LTQ-Orbitrap XL) because the raw header could not be read, against the order that puts archive protocols above structured fields."
+        "status": "resolved",
+        "note": "The raw files name the LTQ Orbitrap XL, which settles the instrument for the runs read; the earlier value 'LTQ Orbitrap' was wrong."
       }
     },
     {
@@ -4104,7 +4116,7 @@
   ],
   "limitations": [
     "Full text not available: evidence/manuscript.txt holds only the abstract ('ABSTRACT ONLY: Europe PMC holds no open full text'), and the curated-record lookup failed (HTTP 403 rate limit, evidence/curated.txt). Publication-level detail beyond the abstract therefore rests on the PRIDE record's protocol prose.",
-    "Raw-file headers could not be read: ftp.pride.ebi.ac.uk refused ranged reads of the 246 MB .raw files (connection refused / remote end closed after repeated attempts), so the instrument model and the dissociation method cannot be confirmed from the RAW header. comment[instrument] follows the PRIDE record CV term (MS:1000449 LTQ Orbitrap) while the record's protocol text names an LTQ-Orbitrap XL (MS:1000556); comment[dissociation method] is CID from the protocol and from the prefilled raw-header fact.",
+    "Update 2026-12-23: the instrument block of all 168 raw files has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: Raw-file headers could not be read: ftp.pride.ebi.ac.uk refused ranged reads of the 246 MB .raw files (connection refused / remote end closed after repeated attempts), so the instrument model and the dissociation method cannot be confirmed from the RAW header. comment[instrument] follows the PRIDE record CV term (MS:1000449 LTQ Orbitrap) while the record's protocol text names an LTQ-Orbitrap XL (MS:1000556); comment[dissociation method] is CID from the protocol and from the prefilled raw-header fact.",
     "comment[label] names the labelling strategy (PRIDE:0000513 Dimethyl Labeling) and not a channel: both dimethyl channels are in every one of the 168 raw files, and one SDRF row per data file cannot state two channels. The channel map from the sources is: light = DIMETHYL0/UNIMOD:36 on the DMSO control, heavy = DIMETHYL6/'Dimethyl:2H(4)13C(2)'/UNIMOD:510 on the TIIA treatment (record.sampleProcessingProtocol, MQ summary.txt Labels0/Labels1). 'sdrf-tools build' accepts a row per channel only for TMT/iTRAQ/SILAC label spellings, so a two-row-per-file dimethyl annotation is not representable with the bundled tooling.",
     "parse_sdrf convert-openms -t2 fails on this file with 'Label Dimethyl Labeling is not recognized': the OpenMS/quantms converter recognises only 'label free sample', TMT*, SILAC* and ITRAQ* labels and has no dimethyl branch, so the failure is independent of the value written. Dimethyl channel names (DIMETHYL0 ... DIMETHYL8) are supported by the DIA-NN plexDIA converter only.",
     "'sdrf-tools check' reports one wrong_ontology finding for comment[label]: its column->ontology map expects PSI-MS for label, while the bundled spec (TERMS.tsv line for 'label': ontology PRIDE, accession PRIDE:0000514) and sdrf-tools contract require PRIDE, and PSI-MS has no dimethyl-labelling term (OLS4: 'dimethyl' matches only DiLeu terms). The PRIDE term PRIDE:0000513 was verified in OLS4 and is kept.",
@@ -4122,15 +4134,6 @@
         "evidence/pride.json sampleProcessingProtocol",
         "deposit/summary.txt columns Multiplicity, Labels0, Labels1",
         "sdrf-pipelines converters/channel_map.yaml (dimethyl2plex...dimethyl5plex)"
-      ]
-    },
-    {
-      "column": "comment[instrument]",
-      "reason": "PRIDE record declares MS:1000449 'LTQ Orbitrap' while the record's protocol text says 'LTQ-Orbitrap XL' (MS:1000556); the raw-file header that would settle it could not be downloaded.",
-      "candidate_sources": [
-        "raw file header (unreadable: ftp.pride.ebi.ac.uk refused ranged reads)",
-        "evidence/pride.json instruments",
-        "evidence/pride.json sampleProcessingProtocol"
       ]
     },
     {

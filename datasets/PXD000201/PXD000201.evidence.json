@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD000201.sdrf.tsv",
- "artifact_sha256": "02c5a01d78c3dde0c8dd3a491447e2fb4a0571afb71edcc07888a33a2f1e3ed7",
+ "artifact_sha256": "7821e78cb557bfdc1ea0a4372c92c76ceccb5f6659f14c448d8ef9b3818934e2",
  "dataset": "PXD000201",
  "sources": [
   {
@@ -38,6 +38,11 @@
    "id": "spec",
    "kind": "spec",
    "location": "/opt/sdrf-skills/spec/sdrf-proteomics (README.adoc ':spec-version: 2.0.0'; sdrf-templates/templates.yaml: ms-proteomics 2.0.0, plants 1.1.0)"
+  },
+  {
+   "id": "raw-instrument-block",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2013/12/PXD000201/ (instrument block of 90 of 90 deposited raw files, read by HTTP range requests on 2026-12-23)"
   }
  ],
  "claims": [
@@ -868,13 +873,15 @@
   {
    "id": "instrument",
    "location": "comment[instrument] rows 1-90",
-   "value": "NT=LTQ Orbitrap;AC=MS:1000449",
+   "value": "NT=LTQ Orbitrap Discovery;AC=MS:1000555",
    "source_ids": [
-    "pride"
+    "pride",
+    "raw-instrument-block"
    ],
-   "evidence": "pride.json instruments: MS:1000449 LTQ Orbitrap (submitter dropdown and record). The free-text protocol says 'nanospray LTQ XL Orbitrap MS'; the RAW header was not available to arbitrate, so the PRIDE record is used and the disagreement is recorded under uncertainties.",
+   "evidence": "Re-check of 2026-12-23: the instrument block of the raw files names 'LTQ Orbitrap Discovery' in 90 of 90 runs (serial 01445B). This settles the disagreement; the earlier value 'LTQ Orbitrap' was wrong. Before the re-check: pride.json instruments: MS:1000449 LTQ Orbitrap (submitter dropdown and record). The free-text protocol says 'nanospray LTQ XL Orbitrap MS'; the RAW header was not available to arbitrate, so the PRIDE record is used and the disagreement is recorded under uncertainties.",
    "locators": {
-    "pride": "instruments[0]"
+    "pride": "instruments[0]",
+    "raw-instrument-block": "'LTQ Orbitrap Discovery' in 90 of 90 runs (serial 01445B)"
    },
    "scope": {
     "column": "comment[instrument]",
@@ -893,18 +900,27 @@
       "source_id": "pride",
       "value": "LTQ XL Orbitrap",
       "locator": "free-text protocol"
+     },
+     {
+      "source_id": "raw-instrument-block",
+      "locator": "instrument block (model name), 90 of 90 runs",
+      "value": "LTQ Orbitrap Discovery"
      }
     ],
-    "chosen": "NT=LTQ Orbitrap;AC=MS:1000449",
+    "chosen": "NT=LTQ Orbitrap Discovery;AC=MS:1000555",
     "rejected": [
+     {
+      "source_id": "pride",
+      "value": "LTQ Orbitrap"
+     },
      {
       "source_id": "pride",
       "value": "LTQ XL Orbitrap"
      }
     ],
     "rule": "acquisition",
-    "status": "unresolved",
-    "note": "The structured dropdown (LTQ Orbitrap) was kept over the protocol's 'LTQ XL Orbitrap', against the archive protocols > structured fields order."
+    "status": "resolved",
+    "note": "The raw files name the LTQ Orbitrap Discovery, which settles the instrument for the runs read; the earlier value 'LTQ Orbitrap' was wrong."
    }
   },
   {
@@ -1122,7 +1138,7 @@
   "The deposit has no design or sample table: the group of a run is read from its file name (RT / RwoT / Hypo / Hypo3DAF prefix, 2d or 30mL/60mL/120mL token, replicate digit) together with the organ abbreviations named in the PRIDE projectDescription.",
   "Reduction and alkylation reagents are stated by no available source (only the carbamidomethyl modification of cysteine is), so comment[reduction reagent] and comment[alkylation reagent] are omitted rather than guessed.",
   "The soybean cultivar is not stated in the deposit or the abstract: characteristics[strain or breed] is 'not available'.",
-  "No RAW file was downloaded, so the instrument header could not be re-read; the dissociation method is taken from PXD000201.prefill.json (basis 'raw', ambiguous false).",
+  "Update 2026-12-23: the instrument block of all 90 raw files has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: No RAW file was downloaded, so the instrument header could not be re-read; the dissociation method is taken from PXD000201.prefill.json (basis 'raw', ambiguous false).",
   "Missed cleavages (one allowed in the Mascot search) have no SDRF column in this template set and are therefore not recorded."
  ],
  "uncertainties": [
@@ -1130,11 +1146,6 @@
    "column": "characteristics[growth condition]",
    "reason": "The token '2d' is read as the two-day-old seedling of the project description and a bare volume (30mL/60mL/120mL) as the amount of floodwater used; the deposit spells out neither mapping.",
    "candidate_sources": "PRIDE projectDescription in evidence/pride.json; Methods of doi 10.1021/pr4002349 (full text not open)"
-  },
-  {
-   "column": "comment[instrument]",
-   "reason": "The PRIDE record and submitter dropdown say 'LTQ Orbitrap' (MS:1000449) while the free-text protocol says 'nanospray LTQ XL Orbitrap MS' (LTQ Orbitrap XL would be MS:1000556); the RAW header that would arbitrate was not available.",
-   "candidate_sources": "RAW header of e.g. Hypo3DAF30mL3.RAW (deposited, not downloaded); PRIDE projectDescription in evidence/pride.json"
   },
   {
    "column": "comment[technical replicate]",

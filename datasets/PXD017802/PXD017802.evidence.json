@@ -26,6 +26,11 @@
       "kind": "pipeline-input",
       "location": "PXD017802.prefill.json",
       "description": "Facts already read from the PRIDE record and RAW headers by the pipeline"
+    },
+    {
+      "id": "mgf-header",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/03/PXD017802/ ('Instrument:' line of all 220 deposited MGF files)"
     }
   ],
   "claims": [
@@ -318,15 +323,17 @@
     {
       "id": "instrument",
       "location": "comment[instrument] rows 1-220",
-      "value": "NT=maXis;AC=MS:1001541",
+      "value": "NT=maXis II;AC=MS:1003004",
       "source_ids": [
         "pride",
-        "manuscript"
+        "manuscript",
+        "mgf-header"
       ],
-      "evidence": "PRIDE instruments: maXis (MS:1001541). The manuscript (line 92) says 'a Maxis II quadrupole-time-of-flight mass spectrometer (Bruker, Billerica, MA, USA)' for the same LC-HRMS/MS run, i.e. the more specific MS:1003004. No RAW header exists in the deposit to arbitrate (only MGF peak lists), so the record value is used and the disagreement is recorded under uncertainties/limitations.",
+      "evidence": "Re-check of 2026-12-23: the 'Instrument:' line in the header of every deposited MGF file (220 of 220) says 'maXis II', as the manuscript does. The earlier value 'maXis' was wrong. Before the re-check: PRIDE instruments: maXis (MS:1001541). The manuscript (line 92) says 'a Maxis II quadrupole-time-of-flight mass spectrometer (Bruker, Billerica, MA, USA)' for the same LC-HRMS/MS run, i.e. the more specific MS:1003004. No RAW header exists in the deposit to arbitrate (only MGF peak lists), so the record value is used and the disagreement is recorded under uncertainties/limitations.",
       "locators": {
         "pride": "instruments[0] = MS:1001541 maXis",
-        "manuscript": "line 92"
+        "manuscript": "line 92",
+        "mgf-header": "'maXis II' in 220 of 220 runs"
       },
       "conflict": {
         "observations": [
@@ -339,18 +346,23 @@
             "source_id": "manuscript",
             "value": "Maxis II",
             "locator": "line 92"
+          },
+          {
+            "source_id": "mgf-header",
+            "locator": "MGF header, 'Instrument:' line, 220 of 220 runs",
+            "value": "maXis II"
           }
         ],
-        "chosen": "NT=maXis;AC=MS:1001541",
+        "chosen": "NT=maXis II;AC=MS:1003004",
         "rejected": [
           {
-            "source_id": "manuscript",
-            "value": "Maxis II"
+            "source_id": "pride",
+            "value": "maXis"
           }
         ],
         "rule": "acquisition",
-        "status": "unresolved",
-        "note": "The PRIDE record's maXis was kept over the manuscript's 'Maxis II' (MS:1003004) because no RAW header exists, which is against the acquisition order (paper Methods over archive structured fields)."
+        "status": "resolved",
+        "note": "The headers of the deposited MGF files name the maXis II, which settles the instrument for the runs read; the earlier value 'maXis' was wrong."
       }
     },
     {
@@ -545,9 +557,9 @@
     }
   ],
   "limitations": [
-    "The deposit contains only 220 MGF peak lists plus peptides.txt/proteinGroups.txt - no vendor RAW and no MaxQuant parameter file - so comment[data file] names peak lists, and instrument, acquisition and search settings could not be verified from a RAW header or a deposited parameter file.",
+    "Update 2026-12-23: the headers of the MGF files have been read since for comment[instrument]; see the claims on it. Published text of this limitation: The deposit contains only 220 MGF peak lists plus peptides.txt/proteinGroups.txt - no vendor RAW and no MaxQuant parameter file - so comment[data file] names peak lists, and instrument, acquisition and search settings could not be verified from a RAW header or a deposited parameter file.",
     "comment[fragment mass tolerance] is 'not available': no source states an MS/MS fragment tolerance for the MaxQuant proteome search (manuscript line 94 gives only the two MS1 search tolerances; PRIDE says 'default parameters'). parse_sdrf convert-openms therefore aborts ('Cannot read fragment mass tolerance: not available'); see PXD017802.validation.txt.",
-    "PRIDE lists the instrument as maXis (MS:1001541) while manuscript line 92 names a Maxis II (MS:1003004); no RAW header exists to arbitrate, so the record value was kept (skill rule: RAW header, then PRIDE record, then manuscript).",
+    "Update 2026-12-23: the 'Instrument:' line of the 220 deposited MGF files has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: PRIDE lists the instrument as maXis (MS:1001541) while manuscript line 92 names a Maxis II (MS:1003004); no RAW header exists to arbitrate, so the record value was kept (skill rule: RAW header, then PRIDE record, then manuscript).",
     "characteristics[strain or breed] 'CD-1' has no NCBITaxon term (validator warning 'not found in the given ontology list ncbitaxon'); the name was kept as free text because the manuscript states it.",
     "comment[technical replicate] is absent: each SCX fraction is a single LC-MS/MS injection and no re-injection is documented (validator warning about the missing recommended column).",
     "characteristics[cell type] is 'not applicable' (whole tissue); characteristics[developmental stage] 'adult' is inferred from the age at infection plus 110 days, not stated as a stage.",
@@ -555,11 +567,6 @@
     "Biological replicate numbers come from the mouse token in the file names (A1..D4); the deposit does not state which individual animal each token is beyond the group letter convention in the PRIDE protocol."
   ],
   "uncertainties": [
-    {
-      "column": "comment[instrument]",
-      "reason": "PRIDE says maXis (MS:1001541); the manuscript says 'Maxis II quadrupole-time-of-flight mass spectrometer' (MS:1003004). Dictionary/header evidence is missing (only MGFs deposited).",
-      "candidate_sources": "evidence/pride.json instruments; evidence/manuscript.txt line 92"
-    },
     {
       "column": "comment[precursor mass tolerance]",
       "reason": "The manuscript reports two MS1 search tolerances ('70 and 6 mDa for the first and main peptide searches'); 0.006 Da (main search) is written. It is a MaxQuant setting, so a deposited mqpar.xml would settle both this and the fragment tolerance.",
@@ -576,5 +583,5 @@
       "candidate_sources": "evidence/pride.json sampleProcessingProtocol; sample names in evidence/files.json"
     }
   ],
-  "artifact_sha256": "bbb9e8be82d3fd6255808580cdd32ecd5422ebf54e5f861600a05319ccaad709"
+  "artifact_sha256": "c05bcc1ccabeff8ead590179df6dcd17c5e9824c1bf4601a76ea683410860657"
 }

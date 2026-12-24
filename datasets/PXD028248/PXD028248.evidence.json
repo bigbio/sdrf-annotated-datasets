@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD028248.sdrf.tsv",
- "artifact_sha256": "f2a1107e20d1f579e752fc1296750f1b7a321d71a8731bc501168e801d8290d3",
+ "artifact_sha256": "0a72c22027584bf69efeb3ccf3d63dde75ce2f7c7106b01e5bfab1fe751113b7",
  "dataset": "PXD028248",
  "sources": [
   {
@@ -55,6 +55,16 @@
    "id": "spec",
    "kind": "specification",
    "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc and sdrf-templates/templates.yaml (ms-proteomics v2.0.0, human v1.1.0)"
+  },
+  {
+   "id": "raw-instrument-block",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/11/PXD028248/ (instrument block of 441 of 441 deposited raw files, read by HTTP range requests on 2026-12-23)"
+  },
+  {
+   "id": "raw-method",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/11/PXD028248/ (embedded instrument method of every deposited raw file, read by HTTP range requests)"
   }
  ],
  "claims": [
@@ -315,18 +325,21 @@
    }
   },
   {
+   "id": "instrument",
    "location": "comment[instrument] rows 1-441",
-   "value": "NT=Q Exactive HF;AC=MS:1002523",
+   "value": "NT=Q Exactive;AC=MS:1001911",
    "source_ids": [
     "pride",
     "marmoset",
-    "rawhead"
+    "rawhead",
+    "raw-instrument-block"
    ],
-   "evidence": "PRIDE record instruments = 'Q Exactive HF' (MS:1002523) and all run names contain 'QEx'. The MARMoSET tune-data dump of the same raw files reports AdditionalTuneData Model 'Q Exactive' and Instrument 'Exactive Series slot #1'; the Xcalibur method block in the first 2 MB of a raw file contains only the LC gradient. The disagreement is recorded under uncertainties/limitations; the PRIDE value is kept.",
+   "evidence": "Re-check of 2026-12-23: the instrument block of the raw files names 'Q Exactive Orbitrap' in 441 of 441 runs (serial Exactive Series slot #1). This settles the disagreement; the earlier value 'Q Exactive HF' was wrong. Before the re-check: PRIDE record instruments = 'Q Exactive HF' (MS:1002523) and all run names contain 'QEx'. The MARMoSET tune-data dump of the same raw files reports AdditionalTuneData Model 'Q Exactive' and Instrument 'Exactive Series slot #1'; the Xcalibur method block in the first 2 MB of a raw file contains only the LC gradient. The disagreement is recorded under uncertainties/limitations; the PRIDE value is kept.",
    "locators": {
     "pride": "instruments field",
     "marmoset": "G*.Files.<raw>.AdditionalTuneData",
-    "rawhead": "bytes 0-2000000, '<method>...Xcalibur Method...' block"
+    "rawhead": "bytes 0-2000000, '<method>...Xcalibur Method...' block",
+    "raw-instrument-block": "'Q Exactive Orbitrap' in 441 of 441 runs (serial Exactive Series slot #1)"
    },
    "conflict": {
     "observations": [
@@ -339,18 +352,23 @@
       "source_id": "marmoset",
       "value": "Q Exactive",
       "locator": "AdditionalTuneData Model"
+     },
+     {
+      "source_id": "raw-instrument-block",
+      "locator": "instrument block (model name), 441 of 441 runs",
+      "value": "Q Exactive Orbitrap"
      }
     ],
-    "chosen": "NT=Q Exactive HF;AC=MS:1002523",
+    "chosen": "NT=Q Exactive;AC=MS:1001911",
     "rejected": [
      {
-      "source_id": "marmoset",
-      "value": "Q Exactive"
+      "source_id": "pride",
+      "value": "Q Exactive HF"
      }
     ],
     "rule": "acquisition",
-    "status": "unresolved",
-    "note": "The PRIDE value was kept over the raw-file tune data (Model 'Q Exactive'), against the raw header > PRIDE order."
+    "status": "resolved",
+    "note": "The raw files name the Q Exactive, which settles the instrument for the runs read; the earlier value 'Q Exactive HF' was wrong."
    }
   },
   {
@@ -419,7 +437,7 @@
    "source_ids": [
     "mqparams"
    ],
-   "evidence": "MaxQuant parameters.txt: 'MS/MS tol. (FTMS) 20 ppm'. FTMS is the analyzer of the MS2 scans of a Q Exactive HF (Orbitrap); the same file lists ITMS 0.5 Da and TOF 40 ppm for other analyzers. Inferred from the instrument's MS2 analyzer.",
+   "evidence": "MaxQuant parameters.txt: 'MS/MS tol. (FTMS) 20 ppm'. FTMS is the analyzer of the MS2 scans of a Q Exactive HF (Orbitrap); the same file lists ITMS 0.5 Da and TOF 40 ppm for other analyzers. Inferred from the instrument's MS2 analyzer. Note of 2026-12-23: 'Q Exactive HF' in this text is the instrument as published before the re-check; it is the Q Exactive (see the claim on comment[instrument]).",
    "locators": {
     "mqparams": "tolerance block"
    }
@@ -502,37 +520,38 @@
     "mqdesign": "pairing of 50Asc/5FCS Experiment values per patient",
     "paper": "Methods, ascites vs FCS culture"
    }
+  },
+  {
+   "id": "dissociation-method",
+   "location": "comment[dissociation method] rows 1-441",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "raw-method"
+   ],
+   "evidence": "Re-check of 2026-12-23: the instrument method of all 441 runs gives '(N)CE / stepped (N)CE nce: 25' with Fragmentation_HCD 25, i.e. HCD.",
+   "locators": {
+    "raw-method": "'(N)CE / stepped (N)CE  nce: 25' and Fragmentation_HCD 25 in the method text"
+   },
+   "scope": {
+    "column": "comment[dissociation method]",
+    "all_rows": true,
+    "expected_rows": 441,
+    "basis": "direct"
+   }
   }
  ],
  "limitations": [
-  "comment[dissociation method] is 'not available': the PRIDE record, the publication text (its MS settings are in the Supporting Information, not in the article), the MaxQuant parameter files and the MARMoSET tune-data dump in MaxQuant_txt.zip do not state it, and no Thermo raw-header reader is available here (techsdrf not installed). parse_sdrf convert-openms assumes HCD; that assumption is not evidence.",
+  "Update 2026-12-23: the instrument method of all raw files says HCD at NCE 25; the column is filled now. Published text of this limitation: comment[dissociation method] is 'not available': the PRIDE record, the publication text (its MS settings are in the Supporting Information, not in the article), the MaxQuant parameter files and the MARMoSET tune-data dump in MaxQuant_txt.zip do not state it, and no Thermo raw-header reader is available here (techsdrf not installed). parse_sdrf convert-openms assumes HCD; that assumption is not evidence.",
   "The Supporting Information 'MS settings' file (CTM2-11-e633-s002.pdf) could not be downloaded: Europe PMC supplementaryFiles returned 500/incomplete responses and PMC bin/ URLs returned an HTML error page, so MS-level settings (dissociation method, collision energy, MS2 analyzer) could not be verified from it.",
   "MaxQuant_txt.zip is 18.6 GB (over the 524288000-byte download limit); only its small members were read through HTTP range requests (mqpar.xml, parameters.txt, experimentalDesignTemplate_JG.txt, instrument_parameters.json, summary.txt, #runningTimes.txt). msms.txt, msmsScans.txt, evidence.txt and peptides.txt were not parsed.",
   "characteristics[age] and characteristics[sex] are 'not available': the deposit has no per-sample demographics and the paper's sample table is a supplementary table that was not retrieved.",
   "comment[technical replicate] and characteristics[biological replicate] are absent: the design has one culture and one injection per (sample, gel slice); no replicates exist in the deposit, and a placeholder 1 is not written.",
   "characteristics[individual] '0Wert' is the donor code used in the run names and MaxQuant experiment names; the paper does not name this donor, so nothing beyond the code is asserted.",
   "Sample geometry (which runs belong to one culture, and the gel-slice order) comes from the MaxQuant experimental design template in the deposit, not from a sample sheet in the PRIDE record.",
-  "Whether the community repository already holds an SDRF for PXD028248 is unknown: the prefetched curated lookup in evidence/curated.txt records 'curated lookup failed: HTTP Error 403: rate limit exceeded', and no community lookup was re-run."
+  "Whether the community repository already holds an SDRF for PXD028248 is unknown: the prefetched curated lookup in evidence/curated.txt records 'curated lookup failed: HTTP Error 403: rate limit exceeded', and no community lookup was re-run.",
+  "Found in the re-check of 2026-12-23: there is no comment[collision energy] column; the instrument method of all 441 runs says NCE 25. Not corrected here."
  ],
  "uncertainties": [
-  {
-   "column": "comment[dissociation method]",
-   "reason": "No source states the activation type; the value is written 'not available'. convert-openms silently assumes HCD.",
-   "candidate_sources": [
-    "Supporting Information MS settings, CTM2-11-e633-s002.pdf (DOI 10.1002/ctm2.633)",
-    "instrument method embedded in the deposited .raw files",
-    "MaxQuant msmsScans.txt in MaxQuant_txt.zip"
-   ]
-  },
-  {
-   "column": "comment[instrument]",
-   "reason": "PRIDE record says 'Q Exactive HF' (MS:1002523) while the MARMoSET tune-data dump in the deposit reports AdditionalTuneData Model 'Q Exactive' / Instrument 'Exactive Series slot #1'. PRIDE was preferred (order: raw header > PRIDE record > manuscript; the raw header read here contains no MS method block).",
-   "candidate_sources": [
-    "MaxQuant_txt.zip member instrument_parameters.json",
-    "PRIDE record instruments field",
-    "Thermo raw header of any run"
-   ]
-  },
   {
    "column": "characteristics[organism part]",
    "reason": "The four cell populations are omentum-derived (ADI, MESO, CAF are stated as omental), but the paper describes both omental (omTU) and ascites (ascTU) tumour cells and the run names say only 'Tumor', so the 72+72 Tumor rows carry 'not available' instead of a guessed anatomical part.",

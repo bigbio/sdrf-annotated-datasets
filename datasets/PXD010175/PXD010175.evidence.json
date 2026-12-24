@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD010175.sdrf.tsv",
-  "artifact_sha256": "72751be51cf2dcb0584c88e41786d6ba6402fa781931cfd6ec8cd57b6f8c8a53",
+  "artifact_sha256": "51a50d6e3645315788936702bb857050baa5ec29b42e8007b87dcbb7e26e5fe1",
   "dataset": "PXD010175",
   "sources": [
     {
@@ -33,6 +33,16 @@
       "id": "sdrf_spec",
       "kind": "spec",
       "location": "/opt/sdrf-skills/spec/sdrf-proteomics (README.adoc ':spec-version: 2.0.0'; sdrf-templates/templates.yaml; TERMS.tsv)"
+    },
+    {
+      "id": "raw-instrument-block",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/02/PXD010175/ (instrument block of 216 of 216 deposited raw files, read by HTTP range requests on 2026-12-23)"
+    },
+    {
+      "id": "raw-method",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/02/PXD010175/ (embedded instrument method of every deposited raw file, read by HTTP range requests)"
     }
   ],
   "claims": [
@@ -200,7 +210,7 @@
       "location": "technology type rows 1-2160",
       "value": "proteomic profiling by mass spectrometry",
       "source_ids": ["paper", "sdrf_spec"],
-      "evidence": "All 216 runs are LC-MS/MS acquisitions on a Q Exactive; the value is the one the ms-proteomics template declares for technology type.",
+      "evidence": "All 216 runs are LC-MS/MS acquisitions on a Q Exactive; the value is the one the ms-proteomics template declares for technology type. Note of 2026-12-23: 'Q Exactive' in this text is the instrument as published before the re-check; it is the Q Exactive HF (see the claim on comment[instrument]).",
       "locators": {
         "paper": "Methods: 'Extracted peptide fractions were separated using an Ultimate 3000 RSLCnano system coupled to a Q Exactive'",
         "sdrf_spec": "sdrf-templates/ms-proteomics/2.0.0/ms-proteomics.yaml (technology type)"
@@ -256,7 +266,7 @@
       "location": "comment[proteomics data acquisition method] rows 1-2160",
       "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
       "source_ids": ["paper"],
-      "evidence": "Methods: 'The Q Exactive was operated in a data-dependent manner, selecting top 10 precursors for fragmentation by HCD.' (DDA, a child of PRIDE:0000659).",
+      "evidence": "Methods: 'The Q Exactive was operated in a data-dependent manner, selecting top 10 precursors for fragmentation by HCD.' (DDA, a child of PRIDE:0000659). Note of 2026-12-23: 'Q Exactive' in this text is the instrument as published before the re-check; it is the Q Exactive HF (see the claim on comment[instrument]).",
       "locators": {
         "paper": "Methods, LC-MS/MS paragraph"
       }
@@ -264,13 +274,51 @@
     {
       "id": "instrument",
       "location": "comment[instrument] rows 1-2160",
-      "value": "NT=Q Exactive;AC=MS:1001911",
-      "source_ids": ["pride", "paper", "raw_header"],
-      "evidence": "The project record names MS:1001911 Q Exactive and the Methods agree ('coupled to a Q Exactive'); no disagreement with the RAW header was reported by the prefill, which also found the same instrument class. Record and paper agree, so the record value stands.",
+      "value": "NT=Q Exactive HF;AC=MS:1002523",
+      "source_ids": [
+        "pride",
+        "paper",
+        "raw_header",
+        "raw-instrument-block"
+      ],
+      "evidence": "Re-check of 2026-12-23: the instrument block of the raw files names 'Q Exactive HF Orbitrap' in 216 of 216 runs (serial Exactive Series slot #2376). This settles the disagreement; the earlier value 'Q Exactive' was wrong. Before the re-check: The project record names MS:1001911 Q Exactive and the Methods agree ('coupled to a Q Exactive'); no disagreement with the RAW header was reported by the prefill, which also found the same instrument class. Record and paper agree, so the record value stands.",
       "locators": {
         "pride": "instruments[0] = MS:1001911 Q Exactive",
         "paper": "Methods, LC-MS/MS paragraph",
-        "raw_header": "PXD010175.prefill.json instrument (basis 'record', no raw-header conflict reported)"
+        "raw_header": "PXD010175.prefill.json instrument (basis 'record', no raw-header conflict reported)",
+        "raw-instrument-block": "'Q Exactive HF Orbitrap' in 216 of 216 runs (serial Exactive Series slot #2376)"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "value": "Q Exactive"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, LC-MS/MS paragraph",
+            "value": "Q Exactive"
+          },
+          {
+            "source_id": "raw-instrument-block",
+            "locator": "instrument block (model name), 216 of 216 runs",
+            "value": "Q Exactive HF Orbitrap"
+          }
+        ],
+        "chosen": "NT=Q Exactive HF;AC=MS:1002523",
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The raw files name the Q Exactive HF, which settles the instrument for the runs read; the earlier value 'Q Exactive' was wrong.",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Q Exactive"
+          },
+          {
+            "source_id": "paper",
+            "value": "Q Exactive"
+          }
+        ]
       }
     },
     {
@@ -317,10 +365,14 @@
     },
     {
       "id": "collision_energy",
-      "location": "comment[collision energy] rows 1-2160",
+      "location": "comment[collision energy], 44 runs listed in scope.runs",
       "value": "30% NCE",
-      "source_ids": ["paper", "raw_header"],
-      "evidence": "Methods: 'For generation of HCD fragmentation spectra, a max ion injection time of 140 ms and AGC of 1 x 105 were used before fragmentation at 30% normalized collision energy, 35,000 resolution.' The embedded instrument method instead states 34 eV, which cannot be converted to NCE; the publication value is written and the disagreement is recorded under uncertainties.",
+      "source_ids": [
+        "paper",
+        "raw_header",
+        "raw-method"
+      ],
+      "evidence": "Re-check of 2026-12-23: the instrument method embedded in the raw files gives NCE 30 in 44 runs; NCE 34 in 172 runs (216 of 216 runs read). The energy was raised from 30 to 34 within set A, after fraction 44. The method text names the unit; the eV noted earlier is an XML attribute of the same method. Before the re-check: Methods: 'For generation of HCD fragmentation spectra, a max ion injection time of 140 ms and AGC of 1 x 105 were used before fragmentation at 30% normalized collision energy, 35,000 resolution.' The embedded instrument method instead states 34 eV, which cannot be converted to NCE; the publication value is written and the disagreement is recorded under uncertainties.",
       "locators": {
         "paper": "Methods, LC-MS/MS paragraph"
       },
@@ -333,18 +385,944 @@
           {
             "source_id": "raw_header",
             "value": "34 eV"
+          },
+          {
+            "source_id": "raw-method",
+            "locator": "dd-MS2 block, NCE / stepped NCE, 44 runs",
+            "value": "NCE 30"
           }
         ],
         "chosen": "30% NCE",
         "rule": "acquisition",
-        "status": "unresolved",
-        "note": "The publication's 30% NCE was written over the embedded instrument method's 34 eV, which cannot be converted to NCE; this is against the raw-first acquisition order.",
+        "status": "resolved",
+        "note": "The instrument method of these runs says NCE 30. The '34 eV' was read in two runs of set C, whose method says 'NCE / stepped NCE 34'; it does not describe these runs.",
         "rejected": [
           {
             "source_id": "raw_header",
             "value": "34 eV"
           }
         ]
+      },
+      "scope": {
+        "column": "comment[collision energy]",
+        "runs": [
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr01.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr02.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr03.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr04.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr05.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr06.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr07.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr08.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr09.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr10.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr11.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr12.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr13.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr14.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr15.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr16.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr17.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr18.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr19.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr20.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr21.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr22.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr23.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr24.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr25.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr26.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr27.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr28.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr29.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr30.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr31.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr32.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr33.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr34.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr35.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr36.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr37.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr38.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr39.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr40.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr41.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr42.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr43.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr44.raw",
+            "all_labels": true
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "collision-energy-nce34",
+      "location": "comment[collision energy], 172 runs listed in scope.runs",
+      "value": "34% NCE",
+      "source_ids": [
+        "paper",
+        "raw_header",
+        "raw-method"
+      ],
+      "evidence": "Re-check of 2026-12-23: the instrument method embedded in the raw files gives NCE 30 in 44 runs; NCE 34 in 172 runs (216 of 216 runs read). The energy was raised from 30 to 34 within set A, after fraction 44. The method text names the unit; the eV noted earlier is an XML attribute of the same method. Before the re-check: Methods: 'For generation of HCD fragmentation spectra, a max ion injection time of 140 ms and AGC of 1 x 105 were used before fragmentation at 30% normalized collision energy, 35,000 resolution.' The embedded instrument method instead states 34 eV, which cannot be converted to NCE; the publication value is written and the disagreement is recorded under uncertainties.",
+      "locators": {
+        "paper": "Methods, LC-MS/MS paragraph"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "value": "30% NCE"
+          },
+          {
+            "source_id": "raw_header",
+            "value": "34 eV"
+          },
+          {
+            "source_id": "raw-method",
+            "locator": "dd-MS2 block, NCE / stepped NCE, 172 runs",
+            "value": "NCE 34"
+          }
+        ],
+        "chosen": "34% NCE",
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The instrument method of these runs says NCE 34. The '34 eV' noted earlier is an XML attribute of the same method, whose text says 'NCE / stepped NCE 34'.",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "30% NCE"
+          },
+          {
+            "source_id": "raw_header",
+            "value": "34 eV"
+          }
+        ]
+      },
+      "scope": {
+        "column": "comment[collision energy]",
+        "runs": [
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr01.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr02.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr03.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr04.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr05.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr06.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr07.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr08.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr09.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr10.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr11.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr12.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr13.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr14.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr15.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr16.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr17.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr18.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr19.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr20.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr21.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr22.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr23.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr24.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr25.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr26.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr27.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr28.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr29.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr30.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr31.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr32.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr33.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr34.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr35.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr36.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr37.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr38.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr39.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr40.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr41.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr42.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr43.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr44.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr45.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr46.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr47.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr48.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr49.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr50.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr51.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr52.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr53.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr54.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr55.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr56.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr57.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr58.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr59.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr60.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr61.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr62.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr63.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr64.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr65.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr66.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr67.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr68.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr69.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr70.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr71.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160809_setB_IPG3-10_7of15ul_fr72.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr01.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr02.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr03.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr04.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr05.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr06.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr07.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr08.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr09.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr10.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr11.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr12.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr13.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr14.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr15.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr16.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr17.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr18.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr19.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr20.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr21.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr22.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr23.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr24.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr25.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr26.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr27.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr28.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr29.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr30.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr31.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr32.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr33.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr34.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr35.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr36.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr37.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr38.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr39.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr40.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr41.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr42.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr43.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr44.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr45.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr46.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr47.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr48.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr49.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr50.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr51.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr52.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr53.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr54.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr55.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr56.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr57.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr58.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr59.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr60.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr61.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr62.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr63.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr64.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr65.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr66.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr67.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr68.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr69.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr70.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr71.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160815_setC_IPG3-10_7of15ul_fr72.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr45.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr46.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr47.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr48.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr49.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr50.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr51.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr52.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr53.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr54.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr55.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr56.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr57.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr58.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr59.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr60.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr61.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr62.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr63.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr64.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr65.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr66.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr67.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr68.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr69.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr70.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr71.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "MVKPLU_20160805_setA_IPG3-10_7of15ul_fr72.raw",
+            "all_labels": true
+          }
+        ],
+        "basis": "direct"
       }
     },
     {
@@ -456,17 +1434,12 @@
     "No per-case clinical table is available: characteristics[age] and characteristics[sex] are 'not available' for all 27 cases because the paper reports only cohort totals (median age 3-5 years; 52 boys / 37 girls for the 89-case cohort).",
     "The tissue of each case (bone marrow vs peripheral blood) is not stated per sample anywhere in the record, the paper or the deposited sample table, so characteristics[organism part] is 'not available' for the tumour rows.",
     "The fragment mass tolerance is not stated in any source (no mqpar.xml/parameters file is deposited; files.json search_parameter_files is empty), so it is 'not available'. parse_sdrf convert-openms therefore stops with 'Cannot read fragment mass tolerance: not available' - the file cannot be converted to the OpenMS/quantms layout as is.",
-    "The instrument method embedded in the RAW files reports the HCD energy as 34 eV while the paper reports 30% normalised collision energy; the paper value is written in comment[collision energy] and the disagreement cannot be resolved without the RAW headers (the RAW files were not downloaded).",
+    "Update 2026-12-23: read since: the method says NCE 34 (not eV) for 172 runs and NCE 30 for 44; see the claim. Published text of this limitation: The instrument method embedded in the RAW files reports the HCD energy as 34 eV while the paper reports 30% normalised collision energy; the paper value is written in comment[collision energy] and the disagreement cannot be resolved without the RAW headers (the RAW files were not downloaded).",
     "comment[technical replicate] is omitted: every sample is a single injection, and a shared reference measured in three TMT sets is written as one source name per set (per the structure rule that all rows of one run share the technical replicate).",
-    "The 216 RAW files were not downloaded in this task; comment[data file], fraction identifiers and per-set grouping come from evidence/files.json and the file names, and the dissociation method from the instrument-method extract in PXD010175.prefill.json (basis 'raw').",
+    "Update 2026-12-23: the raw files have been read since for comment[collision energy], comment[instrument]; see the claims on them. Published text of this limitation: The 216 RAW files were not downloaded in this task; comment[data file], fraction identifiers and per-set grouping come from evidence/files.json and the file names, and the dissociation method from the instrument-method extract in PXD010175.prefill.json (basis 'raw').",
     "The deposit's only search metadata is 'Galaxy pipeline; MSGFplus; Ensembl human; protein, peptide and PSM FDR 1%' plus the paper's MSGF+ paragraph; no search-parameter file was deposited, so modifications and tolerances rest on the paper."
   ],
   "uncertainties": [
-    {
-      "column": "comment[collision energy]",
-      "reason": "The paper states 30% normalised collision energy for HCD, the instrument method embedded in the deposited RAW files states 34 eV; the two cannot be converted into each other, so the written value is the publication's.",
-      "candidate_sources": "evidence/manuscript.txt Methods LC-MS/MS paragraph; PXD010175.prefill.json dissociation_method.evidence; RAW header of MVKPLU_20160815_setC_IPG3-10_7of15ul_fr69.raw"
-    },
     {
       "column": "characteristics[organism part]",
       "reason": "Bone marrow vs peripheral blood is stated only for the cohort as a whole; if the supplementary sample table (Supplementary Data of the paper) lists the tissue per case, the column could be filled per row.",

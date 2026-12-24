@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD007281.sdrf.tsv",
-  "artifact_sha256": "02952ac4d308fabfbdd170fdb3ca15e5aa471119413064e11832bf02f10a867a",
+  "artifact_sha256": "4677390d92894b9b16db2b1b3352363edc96d9f42e5632ab45548f8790f5aec5",
   "dataset": "PXD007281",
   "sources": [
     {
@@ -453,13 +453,15 @@
       "source_ids": [
         "pride",
         "sheet",
-        "manuscript"
+        "manuscript",
+        "pd_study"
       ],
-      "evidence": "Deposit wins over the paper: PRIDE dataProcessingProtocol (Proteome Discoverer 2.1, the search that produced the deposited results) says 'the MS/MS tolerance was set to 0.6 Da'; the manuscript general proteomics paragraph says 0.8 Da with PD 2.2 and three search engines. The discrepancy is recorded under limitations.",
+      "evidence": "Re-check of 2026-12-23: the value is right. The deposited study file 'Full Search.pdStudy' (SEARCH.rar) holds the workflow that wrote the deposited 150214_Fusion_BP_HMDP_FullSearch_.msf, and its SequestHT node sets 'FragmentTolerance ... 0.6 Da' (and 'PeptideTolerance ... 20 ppm'). It has one search engine only, as the PRIDE protocol says; the paper's 0.8 Da belongs to a differently described analysis ('Proteome Discoverer (v.2.2) using Sequest, Byonoic and Mascot') that is not deposited. Checked: the one deposited study file, whole; the 113 GB .msf and 128 GB .pdResult were not unpacked. Before the re-check: Deposit wins over the paper: PRIDE dataProcessingProtocol (Proteome Discoverer 2.1, the search that produced the deposited results) says 'the MS/MS tolerance was set to 0.6 Da'; the manuscript general proteomics paragraph says 0.8 Da with PD 2.2 and three search engines. The discrepancy is recorded under limitations.",
       "locators": {
         "pride": "dataProcessingProtocol 'the MS/MS tolerance was set to 0.6 Da with a maximum of 2 miss-cleavage'",
         "sheet": "section 3, fragment tolerance 0.6 Da (confirm)",
-        "manuscript": "line 65 'the MS/MS tolerance was set to 0.8 Da'"
+        "manuscript": "line 65 'the MS/MS tolerance was set to 0.8 Da'",
+        "pd_study": "WorkflowDefinition PWF_Fusion_Reporter_Based_Quan_SPS_MS3_SequestHT_Percolator, ProcessingNodeParameter FragmentTolerance"
       },
       "scope": {
         "column": "comment[fragment mass tolerance]",
@@ -478,12 +480,23 @@
             "source_id": "manuscript",
             "value": "0.8 Da",
             "locator": "line 65"
+          },
+          {
+            "source_id": "pd_study",
+            "locator": "WorkflowDefinition PWF_Fusion_Reporter_Based_Quan_SPS_MS3_SequestHT_Percolator, ProcessingNodeParameter FragmentTolerance",
+            "value": "FragmentTolerance 0.6 Da"
           }
         ],
         "chosen": "0.6 Da",
         "rule": "search",
-        "status": "unresolved",
-        "note": "The PRIDE data-processing protocol's 0.6 Da was taken over the manuscript's 0.8 Da, against the search rule's order (paper Methods above archive protocol); the text argues it is the search behind the deposited results."
+        "status": "resolved",
+        "note": "The deposited Proteome Discoverer study that wrote the deposited results sets 0.6 Da; the paper's 0.8 Da belongs to another analysis that is not deposited.",
+        "rejected": [
+          {
+            "source_id": "manuscript",
+            "value": "0.8 Da"
+          }
+        ]
       }
     },
     {
@@ -673,11 +686,12 @@
     "Reporter ions were quantified in a separate MS3 event with HCD (55% normalized collision energy, orbitrap detection), while comment[dissociation method] can hold one value and describes the MS2 activation (CID, ion trap). The MS3/HCD level cannot be expressed in this template.",
     "The protocol states 9 HILIC fractions per plex; the 150214 series has files numbered up to 11 (fraction 4 is missing for TMT5, TMT6 and TMT7; TMT5inject2 covers 4-11). comment[fraction identifier] keeps the numbers in the file names.",
     "'a maximum of 2 miss-cleavage' is stated in the deposit and the manuscript but the ms-proteomics template has no column for it.",
-    "Fragment tolerance: the deposited dataProcessingProtocol (Proteome Discoverer 2.1, 0.6 Da) and the manuscript's proteomics paragraph (PD 2.2, Sequest+Byonic+Mascot, 0.8 Da) disagree. The deposit value is annotated.",
+    "Update 2026-12-23: the deposited study file sets 0.6 Da; see the claim. Published text of this limitation: Fragment tolerance: the deposited dataProcessingProtocol (Proteome Discoverer 2.1, 0.6 Da) and the manuscript's proteomics paragraph (PD 2.2, Sequest+Byonic+Mascot, 0.8 Da) disagree. The deposit value is annotated.",
     "The Labelling Key names 102 distinct study strains, the manuscript speaks of 107 strains (105 in the QTL analyses); the paper's count includes samples measured only in the lipidomics layers. 34 plexes x 9 strains = 306 study samples, matching the manuscript's '306 mice'.",
     "Strain names are kept exactly as the deposit writes them, including variants that may be one strain spelled two ways (BXD21/Tyj vs BXD21/Tyj-1) and the AXB19 set (AXB19/PgnJ, AXB19a/PgnJ, AXB19b/PgnJ).",
     "The PRIDE 'curated' metadata lookup failed (HTTP 403, rate limit exceeded), so no curated SDRF or curated sample metadata was available for this record.",
-    "parse_sdrf validate-sdrf --template vertebrates could not complete: it resolves every strain name through the OLS API and that API answered 500 / stopped responding (two attempts, 600 s and 1800 s, timed out). The ms-proteomics validation and sdrf-tools check are reported in PXD007281.validation.txt."
+    "parse_sdrf validate-sdrf --template vertebrates could not complete: it resolves every strain name through the OLS API and that API answered 500 / stopped responding (two attempts, 600 s and 1800 s, timed out). The ms-proteomics validation and sdrf-tools check are reported in PXD007281.validation.txt.",
+    "Found in the re-check of 2026-12-23: comment[modification parameters] lacks a setting of the deposited search: 'Full Search.pdStudy' also sets Acetyl (UNIMOD:1) at the protein N-terminus as a variable modification. Not corrected here."
   ],
   "uncertainties": [
     {

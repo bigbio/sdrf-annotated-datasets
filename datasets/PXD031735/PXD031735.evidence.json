@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD031735.sdrf.tsv",
-  "artifact_sha256": "0e046c9fbe4175293d2f42dcbac390c695176aefdd6bb5fa7120eabf789ac283",
+  "artifact_sha256": "f6ccc557d88f87036b08984516505fd677286ebacabe7586068b60b13549d232",
   "dataset": "PXD031735",
   "sources": [
     {
@@ -59,6 +59,11 @@
       "id": "ols_efo_mondo_pato",
       "kind": "ontology",
       "location": "https://www.ebi.ac.uk/ols4/ontologies/{efo,mondo,pato,uberon,ms} (via `sdrf-tools verify`)"
+    },
+    {
+      "id": "pepxml_candidates",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/10/PXD031735/appkiB03_{f1,f9,f12,f19,f25,f31,f38,f44,f50,f57,p1,p3,p6,p9}.pepXML"
     }
   ],
   "analyses": [
@@ -528,11 +533,15 @@
       "value": "6 ppm",
       "source_ids": [
         "pride_record",
-        "paper"
+        "paper",
+        "pepxml_candidates",
+        "pepxml_f1"
       ],
       "evidence": "The dataset's own data-processing protocol states a 6 ppm precursor tolerance due to the JUMP auto mass correction. The paper's method section instead states 10 ppm for both ion types; the dataset-specific statement was preferred and the disagreement is recorded in limitations.",
       "locators": {
-        "pride_record": "dataProcessingProtocol: '6 ppm mass tolerance for precursor ions due to JUMP's auto mass correction function'"
+        "pride_record": "dataProcessingProtocol: '6 ppm mass tolerance for precursor ions due to JUMP's auto mass correction function'",
+        "pepxml_candidates": "1.5-4 MB from the middle of each file, search_hit: precursor_neutral_mass minus calc_neutral_pep_mass",
+        "pepxml_f1": "search_summary"
       },
       "scope": {
         "column": "comment[precursor mass tolerance]",
@@ -551,6 +560,11 @@
             "source_id": "paper",
             "value": "10 ppm",
             "locator": "method section"
+          },
+          {
+            "source_id": "pepxml_candidates",
+            "locator": "search_hit masses in 14 of 70 files",
+            "value": "candidates from -15.0 to +15.6 ppm"
           }
         ],
         "chosen": "6 ppm",
@@ -558,11 +572,15 @@
           {
             "source_id": "paper",
             "value": "10 ppm"
+          },
+          {
+            "source_id": "pepxml_candidates",
+            "value": "candidates from -15.0 to +15.6 ppm"
           }
         ],
         "rule": "search",
         "status": "unresolved",
-        "note": "The archive data-processing protocol's 6 ppm was preferred over the paper Methods' 10 ppm, against paper Methods > archive data-processing protocol."
+        "note": "Still open. The candidates in the deposited pepXML files (14 of 70 read) fill a window of -15.0 to +15.6 ppm and then stop, which fits neither PRIDE's 6 ppm nor the paper's 10 ppm; a mass window alone does not establish the setting. The JUMP parameter file or the authors would settle it."
       }
     },
     {
@@ -605,7 +623,7 @@
         ],
         "rule": "search",
         "status": "unresolved",
-        "note": "The data-processing protocol's 15 ppm was kept over the paper Methods' 10 ppm, against the paper Methods > archive protocol order."
+        "note": "Still open. The deposited pepXML files carry no tolerance and no fragment masses; the JUMP parameter file or the authors would settle it."
       }
     },
     {
@@ -776,7 +794,7 @@
   "limitations": [
     "The channel-to-sample map is not in the PRIDE record nor in the paper text; it comes from Supplementary Table 2 of the biorxiv preprint (media-1.xlsx sheet 2), a file the deposit does not cite. The 10 channels assigned to PXD031735 are consistent with the 10 samples, 4/4 replicated groups and the remaining 6 unused TMTpro channels.",
     "The run files are named appkiB03_* while Supplementary Table 2 calls this plex batch B8. The mapping rests on the internal-to-published batch correspondence cross-checked on the sibling deposits (appkiB02 = PXD031734 = B7, app_b04 = PXD031769 = B9, appkiB03 = PXD031735 = B8); no file-level statement from the authors links 'appkiB03' to 'B8'.",
-    "Only the 4096-byte header of two pepXML files was downloaded (the files are 179 MB each) and no raw file was opened; instrument, dissociation method, collision energy, tolerances, reduction/alkylation and the modification list therefore come from the record and the paper, not from the raw headers.",
+    "Update 2026-12-23: parts of 14 of the 70 pepXML files have been read since for the masses of the reported candidates; no raw file was opened. Published text of this limitation: Only the 4096-byte header of two pepXML files was downloaded (the files are 179 MB each) and no raw file was opened; instrument, dissociation method, collision energy, tolerances, reduction/alkylation and the modification list therefore come from the record and the paper, not from the raw headers.",
     "The paper's method section states 10 ppm for precursor and fragment ions, while the dataset's own PRIDE data-processing protocol states 6 ppm precursor (JUMP auto mass correction) and 15 ppm fragment. The dataset-specific values were annotated.",
     "The record never names the digest enzymes; Lys-C and trypsin come from the paper (two-step digest). `sdrf-tools reconcile` reports this as a MINOR disagreement with the record.",
     "characteristics[developmental stage], characteristics[strain or breed] and characteristics[cell type] are reserved words: no source states an EFO developmental stage, the mouse background strain, or a cell type for these bulk cortical samples.",
@@ -790,6 +808,16 @@
     "Collision energy of the phosphoproteome runs: the method paragraph quotes one LC-MS/MS setting for the proteome analyses and does not restate the phospho CE; 32% NCE is annotated for all 70 runs and a raw-header check could split the value per run (candidate sources: paper Methods, raw headers, which were not opened).",
     "Digest enzymes: the paper states a two-step Lys-C + trypsin digest, but the pepXML sample_enzyme can hold only the 'tryptic' rule; both enzymes are annotated for all runs (candidate sources: paper Methods, pepxml_f1/p1 sample_enzyme).",
     "Plex composition: no file states that the 60 whole-proteome and the 10 phospho runs come from the same 10-sample TMT plex. Both are named Batch3/Batch3_pho004 and share the TMTpro chemistry, so they are modelled as one plex with two materials per sample (candidate sources: pepXML base_name paths, Supplementary Table 2).",
-    "Batch label: run files say 'appkiB03', the publication's Supplementary Table 2 calls this plex B8; the correspondence is inferred from the sibling deposits (appkiB02 = PXD031734 = B7, app_b04 = PXD031769 = B9) and from PXD031735's own accession row in the table (candidate sources: sibling_deposits file listings, supp_table2)."
+    "Batch label: run files say 'appkiB03', the publication's Supplementary Table 2 calls this plex B8; the correspondence is inferred from the sibling deposits (appkiB02 = PXD031734 = B7, app_b04 = PXD031769 = B9) and from PXD031735's own accession row in the table (candidate sources: sibling_deposits file listings, supp_table2).",
+    {
+      "column": "comment[precursor mass tolerance]",
+      "reason": "PRIDE says 6 ppm, the paper 10 ppm, and the deposited pepXML candidates fill -15 to +15.6 ppm; none of the three is confirmed as the setting.",
+      "candidate_sources": "the JUMP parameter file of the search, or the authors"
+    },
+    {
+      "column": "comment[fragment mass tolerance]",
+      "reason": "PRIDE says 15 ppm for fragment ions, the paper 10 ppm; the deposit carries no parameter file and no fragment masses.",
+      "candidate_sources": "the JUMP parameter file of the search, or the authors"
+    }
   ]
 }

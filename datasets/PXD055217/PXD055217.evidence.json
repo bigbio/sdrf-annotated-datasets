@@ -1,0 +1,661 @@
+{
+  "schema_version": 1,
+  "artifact": "revised/PXD055217.sdrf.tsv",
+  "dataset": "PXD055217",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json"
+    },
+    {
+      "id": "msf",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/02/PXD055217/DTB-10h-G6PD-2.msf ; https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/02/PXD055217/DTB-10h-PHGDH-3.msf ; https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/02/PXD055217/PHGDH-shCtrl-3.msf ; https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/02/PXD055217/shCtrl-G6PD-3.msf (saved as revised/downloads/*.msf, read with `sdrf-tools search-params`)"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json"
+    },
+    {
+      "id": "rawqc",
+      "kind": "raw-file",
+      "location": "PXD055217.sheet.md section 'Raw-file QC (prideQC)' - prideQC header read of the 25 deposited RAW files, e.g. https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/02/PXD055217/DTB-10h-G6PD-2.raw and https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/02/PXD055217/shCAD-G6PD-1.raw"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "https://api.cellosaurus.org/cell-line/CVCL_0027?format=json (sdrf-tools cellline lookup HepG2)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/api (UBERON:0002107, MONDO:0018666, MS:1002634, MS:1000422, MS:1000484, MS:1001251, MS:1001306, PRIDE:0000627)"
+    },
+    {
+      "id": "unimod",
+      "kind": "ontology",
+      "location": "https://www.unimod.org/obo/unimod.obo (UNIMOD:1, UNIMOD:4, UNIMOD:7, UNIMOD:21, UNIMOD:35, UNIMOD:765; copy in revised/downloads/unimod.obo)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc (:spec-version: 2.0.0) and /opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+    },
+    {
+      "id": "annotation",
+      "kind": "correction",
+      "location": "this annotation run: sdrf-tools build 2.0.0 from samples.tsv, technical.tsv and runs.tsv"
+    }
+  ],
+  "claims": [
+    {
+      "location": "characteristics[sample type], rows 1-25",
+      "value": "study sample",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "All 25 runs are HepG2 cell-line samples of one study (knockdown and cell-cycle arms); the deposit names no control, calibration, blank, single-cell, multiplex or environmental sample, so the template default 'study sample' applies. PRIDE title: 'Determine G6PD/PHGDH deamidation in HepG2 cells with CAD depletion or in cell cycles'."
+    },
+    {
+      "location": "characteristics[organism], rows 1-25",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Record: organisms NEWT:9606 'Homo sapiens (human)'.",
+      "locators": {
+        "pride": "pride.json organisms[0]"
+      }
+    },
+    {
+      "location": "characteristics[organism part], rows 1-25",
+      "value": "liver",
+      "source_ids": [
+        "cellosaurus",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Cellosaurus Hep-G2 (CVCL_0027) 'Tissue: Liver' (UBERON:0002107 liver); the PRIDE record also tags the study 'Liver' in its keywords. The PRIDE organismPart dropdown says 'hepatocyte' (CL:0000182), which is a cell type, not an organ part; it is recorded in characteristics[cell type] instead.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "pride.json organismParts[0] / sampleAttributes EFO:0000635",
+            "value": "Hepatocyte"
+          },
+          {
+            "source_id": "cellosaurus",
+            "locator": "CVCL_0027 field 'Tissue'",
+            "value": "Liver"
+          }
+        ],
+        "chosen": "liver",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Hepatocyte"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The PRIDE organism-part dropdown is the lowest source, and 'hepatocyte' (CL:0000182) names a cell type rather than a tissue; the cell line's tissue of origin from Cellosaurus is the organ part, and the dropdown value is kept in characteristics[cell type]."
+      }
+    },
+    {
+      "location": "characteristics[cell type], rows 1-25",
+      "value": "hepatocyte",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "The PRIDE sample attribute EFO:0000635 'organism part' carries CL:0000182 'hepatocyte' for this cell line; recorded as the cell type after organism part was set to the tissue of origin."
+    },
+    {
+      "location": "characteristics[biological replicate], rows 1-25",
+      "value": "1-3 (PHGDH-shCtrl also 4)",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "The trailing index of every deposited run name is the biological replicate within its group: DTB-*-1/-2/-3, PHGDH-shCAD-1/-2/-3, PHGDH-shCtrl-1..4, shCAD-G6PD-1/-2/-3, shCtrl-G6PD-1/-2/-3 (evidence/files.json). No separate design file is deposited, so the replicate number is taken from the run names."
+    },
+    {
+      "location": "characteristics[disease], rows 1-25",
+      "value": "hepatoblastoma",
+      "source_ids": [
+        "cellosaurus",
+        "ols"
+      ],
+      "evidence": "Cellosaurus Hep-G2 (CVCL_0027) 'Disease: Hepatoblastoma' (MONDO:0018666).",
+      "locators": {
+        "cellosaurus": "CVCL_0027 field 'Disease'"
+      }
+    },
+    {
+      "location": "characteristics[material type], rows 1-25",
+      "value": "cell line",
+      "source_ids": [
+        "pride",
+        "cellosaurus"
+      ],
+      "evidence": "The samples are cultured HepG2 (Hep-G2, CVCL_0027) cells, a cell line, not a tissue or whole organism: 'We depleted CAD from HepG2/Flag-G6PD knockin or HepG2/Flag-PHGDH knockin cells'."
+    },
+    {
+      "location": "characteristics[sampling time], rows 1-12 (DTB-2h/10h-G6PD/PHGDH files)",
+      "value": "2 hour / 10 hour",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "'we synchronized ... cells with double thymidine blockade (DTB), and then enriched G6PD or PHGDH by affinity purification at 2 h (S phase) or 10 h (G2/M phase) after release for MS analysis.' The knockdown arm carries no sampling time (not available)."
+    },
+    {
+      "location": "characteristics[age], rows 1-25",
+      "value": "15Y",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus Hep-G2 donor 'Age: 15Y'.",
+      "locators": {
+        "cellosaurus": "CVCL_0027 field 'Age'"
+      }
+    },
+    {
+      "location": "characteristics[sex], rows 1-25",
+      "value": "male",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus Hep-G2 donor 'Sex: Male'.",
+      "locators": {
+        "cellosaurus": "CVCL_0027 field 'Sex'"
+      }
+    },
+    {
+      "location": "characteristics[cell line], rows 1-25",
+      "value": "HepG2",
+      "source_ids": [
+        "cellosaurus",
+        "pride"
+      ],
+      "evidence": "Cellosaurus 'Hep-G2 (CVCL_0027)', synonyms HEPG2/HEP-G2; the PRIDE title and protocols name the cells 'HepG2'."
+    },
+    {
+      "location": "characteristics[cellosaurus accession], rows 1-25",
+      "value": "CVCL_0027",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus accession of Hep-G2.",
+      "locators": {
+        "cellosaurus": "CVCL_0027"
+      }
+    },
+    {
+      "location": "characteristics[cellosaurus name], rows 1-25",
+      "value": "Hep-G2",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus preferred name of CVCL_0027 is 'Hep-G2'.",
+      "locators": {
+        "cellosaurus": "CVCL_0027 field 'ID'"
+      }
+    },
+    {
+      "location": "characteristics[cell cycle phase], rows 1-25",
+      "value": "G2/M (rows 1-6) / S (rows 7-12) / not applicable (rows 13-25)",
+      "source_ids": [
+        "pride",
+        "spec"
+      ],
+      "evidence": "'at 2 h (S phase) or 10 h (G2/M phase) after release' - the 12 DTB runs are assigned S (2 h) and G2/M (10 h); the knockdown arm has no cell-cycle synchronization (not applicable). The values are the fixed vocabulary of the term in spec/sdrf-proteomics/TERMS.tsv (GO:0022403: G1, S, G2, G2/M, M, G0, not determined).",
+      "locators": {
+        "pride": "pride.json sampleProcessingProtocol",
+        "spec": "TERMS.tsv row 'cell cycle phase'"
+      }
+    },
+    {
+      "location": "characteristics[genotype], rows 1-25",
+      "value": "Flag-G6PD knockin / Flag-PHGDH knockin",
+      "source_ids": [
+        "pride",
+        "files"
+      ],
+      "evidence": "'HepG2/Flag-G6PD knockin or HepG2/Flag-PHGDH knockin cells': runs whose name contains G6PD come from the Flag-G6PD knockin line, runs whose name contains PHGDH from the Flag-PHGDH knockin line."
+    },
+    {
+      "location": "comment[data file], rows 1-25",
+      "value": "the 25 deposited .raw file names",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "One row per deposited run; the names are exactly the run_files of evidence/files.json, which lists 25 .raw files.",
+      "locators": {
+        "files": "files.json files[]"
+      }
+    },
+    {
+      "location": "comment[sdrf version], rows 1-25",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The specification declares ':spec-version: 2.0.0'; a new SDRF declares v2.0.0.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc line 12"
+      }
+    },
+    {
+      "location": "comment[sdrf template] (5 repeated columns), rows 1-25",
+      "value": "base v2.0.0, sample-metadata v2.0.0, ms-proteomics v2.0.0, human v1.1.0, cell-lines v1.1.0",
+      "source_ids": [
+        "spec",
+        "annotation"
+      ],
+      "evidence": "Templates passed to sdrf-tools build at the released versions: the three core templates at their 2.0.0 'latest' in templates.yaml, human and cell-lines at their released 1.1.0. MS proteomics of a human cell line requires base + sample-metadata + ms-proteomics + human + cell-lines."
+    },
+    {
+      "location": "comment[sdrf annotation tool], rows 1-25",
+      "value": "NT=sdrf-annotate;VV=v2.0.0",
+      "source_ids": [
+        "annotation"
+      ],
+      "evidence": "Written by this annotation run (sdrf-annotate skill with sdrf-tools build, sdrf-pipelines 2.0.0)."
+    },
+    {
+      "location": "comment[proteomics data acquisition method], rows 1-25",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "pride",
+        "rawqc",
+        "ols"
+      ],
+      "evidence": "'MS/MS fragmentation of the 14 most abundant ions were analyzed ... Dynamic exclusion was set to 20 s', i.e. DDA; the raw-file QC also infers data-dependent acquisition for all 25 runs. PRIDE:0000627 is the DDA child of PRIDE:0000659.",
+      "locators": {
+        "pride": "pride.json dataProcessingProtocol",
+        "rawqc": "sheet section 'Experimental design hints from the raw files'"
+      }
+    },
+    {
+      "location": "comment[instrument], rows 1-25",
+      "value": "NT=Q Exactive Plus;AC=MS:1002634",
+      "source_ids": [
+        "rawqc",
+        "pride",
+        "ols"
+      ],
+      "evidence": "The instrument method embedded in the RAW files reports the instrument model 'Q Exactive Plus Orbitrap' for 25/25 runs (basis observed), so the SDRF takes MS:1002634 Q Exactive Plus. The PRIDE dropdown says only 'Q Exactive' (MS:1001911).",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "pride.json instruments[0]",
+            "value": "Q Exactive (MS:1001911)"
+          },
+          {
+            "source_id": "rawqc",
+            "locator": "sheet section 'Raw-file QC', field 'instrument model', 25/25 runs",
+            "value": "Q Exactive Plus Orbitrap"
+          }
+        ],
+        "chosen": "NT=Q Exactive Plus;AC=MS:1002634",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Q Exactive (MS:1001911)"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The RAW header is the higher-ranked acoustic source for the instrument model and names the Plus variant; the PRIDE dropdown is a submitter dropdown and gives the base model. The manuscript has no Methods section (no publication), so it cannot arbitrate."
+      }
+    },
+    {
+      "location": "comment[cleavage agent details] (1st column), rows 1-25",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pride",
+        "msf",
+        "ols"
+      ],
+      "evidence": "'G6PD was digested by trypsin and PHGDH was digested sequentially with trypsin and chymotrypsin'. The deposited search export of the four .msf files read names Trypsin as the cleavage reagent for the G6PD runs (DTB-10h-G6PD-2, shCtrl-G6PD-3).",
+      "locators": {
+        "pride": "pride.json dataProcessingProtocol",
+        "msf": "`sdrf-tools search-params revised/downloads/DTB-10h-G6PD-2.msf` -> NT=Trypsin;AC=MS:1001251",
+        "ols": "OLS PSI-MS MS:1001251 Trypsin"
+      }
+    },
+    {
+      "location": "comment[cleavage agent details] (2nd column), rows 1-25",
+      "value": "NT=Chymotrypsin;AC=MS:1001306 on the 13 PHGDH runs, not applicable on the 12 G6PD runs",
+      "source_ids": [
+        "pride",
+        "msf",
+        "ols"
+      ],
+      "evidence": "Same protocol sentence: PHGDH samples (DTB-*-PHGDH-*, PHGDH-shCAD-*, PHGDH-shCtrl-*; 13 runs, see runs.tsv) were digested sequentially with trypsin and chymotrypsin; the G6PD samples with trypsin only, so the second position is 'not applicable' there. The deposited search export confirms it per run: 'NT=Tryp/Chymo' for DTB-10h-PHGDH-3 and PHGDH-shCtrl-3, trypsin only for DTB-10h-G6PD-2 and shCtrl-G6PD-3.",
+      "locators": {
+        "pride": "pride.json dataProcessingProtocol",
+        "msf": "`sdrf-tools search-params` on revised/downloads/{DTB-10h-PHGDH-3,PHGDH-shCtrl-3,DTB-10h-G6PD-2,shCtrl-G6PD-3}.msf",
+        "ols": "OLS PSI-MS MS:1001306 Chymotrypsin"
+      }
+    },
+    {
+      "location": "comment[label], rows 1-25",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "rawqc"
+      ],
+      "evidence": "Quantification used the Minora LFQ node on MS1 peptide areas ('The relative abundance of parental peptides was calculated by integration of the area under the curve of the MS1 peaks using the Minora LFQ node'), the record's quantification method is NSAF (PRIDE:0000440) and the raw-file QC finds no isobaric reporter ions in any of the 25 runs: label free, one row per run.",
+      "locators": {
+        "pride": "pride.json dataProcessingProtocol",
+        "rawqc": "sheet section 'Isobaric reporter ions'"
+      }
+    },
+    {
+      "location": "comment[fraction identifier], rows 1-25",
+      "value": "1",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "One run file per sample and no fractionation step in the protocols, so every run is fraction 1 (positions in the files list)."
+    },
+    {
+      "location": "comment[dissociation method], rows 1-25",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "rawqc",
+        "pride",
+        "ols"
+      ],
+      "evidence": "The instrument method embedded in the deposited RAW files carries '<Fragmentation_HCD ... EnergyType=\"normalized\">26</Fragmentation_HCD>' (HCD = beam-type collision-induced dissociation, MS:1000422) for 25/25 runs; the data-processing protocol states a normalized collision energy of 26, consistent with HCD.",
+      "locators": {
+        "rawqc": "sheet section 'Raw-file QC', field 'dissociation'; prefill evidence for DTB-10h-G6PD-2.raw and shCAD-G6PD-1.raw"
+      }
+    },
+    {
+      "location": "comment[collision energy], rows 1-25",
+      "value": "26 NCE",
+      "source_ids": [
+        "pride",
+        "rawqc"
+      ],
+      "evidence": "'normalized collision energy of 26' in the data-processing protocol; the RAW header records the same HCD energy 26 (normalized)."
+    },
+    {
+      "location": "comment[precursor mass tolerance], rows 1-25",
+      "value": "10 ppm",
+      "source_ids": [
+        "msf",
+        "pride",
+        "rawqc"
+      ],
+      "evidence": "The deposited Proteome Discoverer parameter export of the .msf files (DTB-10h-G6PD-2, DTB-10h-PHGDH-3, PHGDH-shCtrl-3, shCtrl-G6PD-3) reports a precursor mass tolerance of 10 ppm, matching the protocol ('The maximum parental mass error was set to 10 ppm') and the workflow description 'Sequest_10ppm, 0.05Da-Percolator-human_fasta'. The raw-file QC's suggested 6.01 ppm is the measured instrument mass error, not a search tolerance, and is not used.",
+      "locators": {
+        "msf": "`sdrf-tools search-params revised/downloads/DTB-10h-G6PD-2.msf` -> comment[precursor mass tolerance] 10 ppm",
+        "pride": "pride.json dataProcessingProtocol",
+        "rawqc": "sheet section 'Raw-file QC', field 'precursor tolerance ppm' (inferred, not for write-back)"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "pride.json dataProcessingProtocol",
+            "value": "10 ppm"
+          },
+          {
+            "source_id": "msf",
+            "locator": "search-params on the 4 .msf files under the size limit",
+            "value": "10 ppm"
+          },
+          {
+            "source_id": "rawqc",
+            "locator": "sheet section 'Raw-file QC', field 'precursor tolerance ppm' (inferred, not for write-back)",
+            "value": "6.01 ppm (median; 3.29-8.96)"
+          }
+        ],
+        "chosen": "10 ppm",
+        "rejected": [
+          {
+            "source_id": "rawqc",
+            "value": "6.01 ppm (median; 3.29-8.96)"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "The deposited search export and the search protocol agree on 10 ppm; the QC figure is an observed instrument mass error and is explicitly marked as not for SDRF write-back."
+      }
+    },
+    {
+      "location": "comment[fragment mass tolerance], rows 1-25 (all 25 data files)",
+      "value": "0.05 Da",
+      "source_ids": [
+        "msf",
+        "pride",
+        "rawqc"
+      ],
+      "evidence": "The deposited Proteome Discoverer parameter export of the search (Workflows/WorkflowXML of the .msf) configures a fragment mass tolerance of 0.05 Da, and the workflow description says the search was 'Sequest_10ppm, 0.05Da-Percolator-human_fasta'. It was read from four deposited .msf files covering both arms, both knockin lines and both digestion schemes (DTB-10h-G6PD-2, DTB-10h-PHGDH-3, PHGDH-shCtrl-3, shCtrl-G6PD-3); all four give 10 ppm / 0.05 Da. The PRIDE data-processing protocol states 0.03 Da, which ranks below the deposited parameter file for the search-settings class, so 0.05 Da is written. The raw-file QC's 19.1 ppm median observed error is an instrument mass error, not a search tolerance, and is not used.",
+      "locators": {
+        "msf": "`sdrf-tools search-params revised/downloads/DTB-10h-G6PD-2.msf` -> comment[fragment mass tolerance] 0.05 Da; Workflows.WorkflowDescription 'Sequest_10ppm, 0.05Da-Percolator-human_fasta'",
+        "pride": "pride.json dataProcessingProtocol ('the MS/MS mass tolerance was set to 0.03 Da')",
+        "rawqc": "sheet section 'Raw-file QC', field 'fragment tolerance ppm' (inferred, not for write-back)"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "msf",
+            "locator": "search-params on the 4 .msf files under the 524288000-byte limit",
+            "value": "0.05 Da"
+          },
+          {
+            "source_id": "pride",
+            "locator": "pride.json dataProcessingProtocol",
+            "value": "0.03 Da"
+          },
+          {
+            "source_id": "rawqc",
+            "locator": "sheet section 'Raw-file QC', field 'fragment tolerance ppm'",
+            "value": "19.1 ppm (median; 16.5-20.9)"
+          }
+        ],
+        "chosen": "0.05 Da",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "0.03 Da"
+          },
+          {
+            "source_id": "rawqc",
+            "value": "19.1 ppm (median; 16.5-20.9)"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "Source order for search settings: deposited parameter file > paper Methods > PRIDE data-processing protocol > PRIDE fields. The deposited search export (0.05 Da) outranks the protocol prose (0.03 Da), so the export is written; the 21 remaining .msf files exceed the per-file download limit and were not read, so a per-run variation of the tolerance cannot be excluded (see limitations)."
+      }
+    },
+    {
+      "location": "comment[ms2 mass analyzer], rows 1-25",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "'MS/MS fragmentation of the 14 most abundant ions were analyzed at a resolution of 17,500' - a resolution figure means the MS2 spectra were acquired in the Orbitrap (MS:1000484)."
+    },
+    {
+      "location": "comment[ms1 scan range], rows 1-25",
+      "value": "350m/z-1800m/z",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "'MS1 survey scans were acquired at the resolution of 70,000 from 350 to 1800 m/z'."
+    },
+    {
+      "location": "factor value[cell cycle phase], rows 1-25",
+      "value": "G2/M / S / not applicable (mirrors characteristics[cell cycle phase])",
+      "source_ids": [
+        "pride",
+        "spec"
+      ],
+      "evidence": "Mirrors characteristics[cell cycle phase]: the DTB arm compares S (2 h after release) with G2/M (10 h after release); the knockdown arm is not part of that comparison (not applicable).",
+      "locators": {
+        "pride": "pride.json sampleProcessingProtocol",
+        "spec": "TERMS.tsv row 'cell cycle phase'"
+      }
+    },
+    {
+      "location": "factor value[genotype], rows 1-25",
+      "value": "Flag-G6PD knockin / Flag-PHGDH knockin",
+      "source_ids": [
+        "pride",
+        "files"
+      ],
+      "evidence": "Mirrors characteristics[genotype]: the two knockin lines (Flag-G6PD, Flag-PHGDH) are separate sample materials that are never mixed, so any comparison keeps them apart."
+    },
+    {
+      "location": "characteristics[treatment], rows 1-25",
+      "value": "double thymidine block (rows 1-12: DTB-2h/DTB-10h) / shCAD (rows 13-15 and 20-22) / shCtrl (rows 16-19 and 23-25)",
+      "source_ids": [
+        "pride",
+        "files"
+      ],
+      "evidence": "PRIDE sampleProcessingProtocol: 'We synchronized HepG2/Flag-G6PD knockin or HepG2/Flag-PHGDH knockin cells with double thymidine blockade (DTB)' for the 12 DTB runs, and 'We depleted CAD from HepG2/Flag-G6PD knockin or HepG2/Flag-PHGDH knockin cells' for the 13 knockdown runs, whose deposited file names carry the shRNA reagent (shCAD = CAD shRNA, shCtrl = control shRNA). Each row's value is the perturbation applied to that sample; the values are free text because neither NCIT nor EFO has a term for a double thymidine block or for an shRNA knockdown of CAD.",
+      "locators": {
+        "pride": "pride.json sampleProcessingProtocol",
+        "files": "files.json files[] (run names)"
+      }
+    },
+    {
+      "location": "factor value[treatment], rows 1-25",
+      "value": "double thymidine block / shCAD / shCtrl (mirrors characteristics[treatment])",
+      "source_ids": [
+        "pride",
+        "files"
+      ],
+      "evidence": "Mirrors characteristics[treatment] on every row: the study compares CAD knockdown (shCAD) with control shRNA (shCtrl) within the knockdown arm, and the synchronized DTB arm is a thymidine-block treatment with no shRNA.",
+      "locators": {
+        "pride": "pride.json sampleProcessingProtocol",
+        "files": "files.json files[] (run names)"
+      }
+    },
+    {
+      "location": "comment[modification parameters] (1st column), rows 1-25",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "msf",
+        "pride",
+        "unimod"
+      ],
+      "evidence": "UNIMOD:35 Oxidation (+15.995 Da on M), configured as a dynamic modification in the deposited search and named by the protocol ('Dynamic modifications were set to oxidation on methionine (M, +15.995 Da)').",
+      "locators": {
+        "msf": "`sdrf-tools search-params revised/downloads/DTB-10h-G6PD-2.msf` (identical list in DTB-10h-PHGDH-3, PHGDH-shCtrl-3, shCtrl-G6PD-3)",
+        "pride": "pride.json dataProcessingProtocol",
+        "unimod": "unimod.obo entries UNIMOD:35, 21, 7, 1, 765, 4"
+      }
+    },
+    {
+      "location": "comment[modification parameters] (2nd column), rows 1-25",
+      "value": "NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable",
+      "source_ids": [
+        "msf",
+        "pride",
+        "unimod"
+      ],
+      "evidence": "UNIMOD:21 Phospho, configured as a DynamicModification on S, T and Y in the deposited Proteome Discoverer search but not mentioned in the PRIDE protocol prose - read from the .msf parameter export, which lists it in all four files read.",
+      "locators": {
+        "msf": "`sdrf-tools search-params revised/downloads/DTB-10h-G6PD-2.msf` (identical list in DTB-10h-PHGDH-3, PHGDH-shCtrl-3, shCtrl-G6PD-3)",
+        "pride": "pride.json dataProcessingProtocol",
+        "unimod": "unimod.obo entries UNIMOD:35, 21, 7, 1, 765, 4"
+      }
+    },
+    {
+      "location": "comment[modification parameters] (3rd column), rows 1-25",
+      "value": "NT=Deamidated;AC=UNIMOD:7;TA=N,Q;MT=Variable",
+      "source_ids": [
+        "msf",
+        "pride",
+        "unimod"
+      ],
+      "evidence": "UNIMOD:7 Deamidated (+0.985 Da on N and Q), the modification the study measures; the protocol names it ('deamidation on asparagine and glutamine (N and Q, +0.984 Da)') and the deposited search configures it as one DynamicModification on N,Q.",
+      "locators": {
+        "msf": "`sdrf-tools search-params revised/downloads/DTB-10h-G6PD-2.msf` (identical list in DTB-10h-PHGDH-3, PHGDH-shCtrl-3, shCtrl-G6PD-3)",
+        "pride": "pride.json dataProcessingProtocol",
+        "unimod": "unimod.obo entries UNIMOD:35, 21, 7, 1, 765, 4"
+      }
+    },
+    {
+      "location": "comment[modification parameters] (4th column), rows 1-25",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Any N-term;MT=Variable",
+      "source_ids": [
+        "msf",
+        "pride",
+        "unimod"
+      ],
+      "evidence": "UNIMOD:1 Acetyl on any N-terminus, configured as a DynamicModification (IntendedPurpose DynamicModification, any N-term) in the deposited Proteome Discoverer search of all four .msf files read; the protocol prose does not mention it.",
+      "locators": {
+        "msf": "`sdrf-tools search-params revised/downloads/DTB-10h-G6PD-2.msf` (identical list in DTB-10h-PHGDH-3, PHGDH-shCtrl-3, shCtrl-G6PD-3)",
+        "pride": "pride.json dataProcessingProtocol",
+        "unimod": "unimod.obo entries UNIMOD:35, 21, 7, 1, 765, 4"
+      }
+    },
+    {
+      "location": "comment[modification parameters] (5th column), rows 1-25",
+      "value": "NT=Met-loss;AC=UNIMOD:765;TA=M;MT=Variable",
+      "source_ids": [
+        "msf",
+        "pride",
+        "unimod"
+      ],
+      "evidence": "UNIMOD:765 Met-loss (+M), configured as a DynamicModification on M in the deposited Proteome Discoverer search of all four .msf files read; the protocol prose does not mention it.",
+      "locators": {
+        "msf": "`sdrf-tools search-params revised/downloads/DTB-10h-G6PD-2.msf` (identical list in DTB-10h-PHGDH-3, PHGDH-shCtrl-3, shCtrl-G6PD-3)",
+        "pride": "pride.json dataProcessingProtocol",
+        "unimod": "unimod.obo entries UNIMOD:35, 21, 7, 1, 765, 4"
+      }
+    },
+    {
+      "location": "comment[modification parameters] (6th column), rows 1-25",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "msf",
+        "pride",
+        "unimod"
+      ],
+      "evidence": "UNIMOD:4 Carbamidomethyl (+57.021 Da on C), configured as a StaticModification in the deposited search and named by the protocol ('Carbamidomethylation on cysteine residues (C, +57.021 Da) was set as a fixed modification').",
+      "locators": {
+        "msf": "`sdrf-tools search-params revised/downloads/DTB-10h-G6PD-2.msf` (identical list in DTB-10h-PHGDH-3, PHGDH-shCtrl-3, shCtrl-G6PD-3)",
+        "pride": "pride.json dataProcessingProtocol",
+        "unimod": "unimod.obo entries UNIMOD:35, 21, 7, 1, 765, 4"
+      }
+    }
+  ],
+  "limitations": [
+    "No publication: the PRIDE record has no DOI, no reference list and submissionType PARTIAL, so there is no manuscript or Methods section and no supplementary file. The submitter's PRIDE protocols (sample processing and data processing), the deposited .msf parameter exports and the deposited RAW-file headers are the only sources; evidence/pride.json references[] is empty and doi is an empty string.",
+    "Search settings were read from 4 of the 25 deposited .msf files (DTB-10h-G6PD-2, DTB-10h-PHGDH-3, PHGDH-shCtrl-3, shCtrl-G6PD-3): they are the only ones under the 524288000-byte per-file download limit (the other 21 are 517-737 MB). All four give the same tolerances and the same modification list, but a per-run variation over the 21 unread files cannot be excluded. Across the four, the settings are identical and the two digestion schemes (trypsin vs trypsin+chymotrypsin) match the run groups.",
+    "The deposited search configures one further fixed modification that has no UNIMOD or PSI-MOD accession and is therefore not written as a comment[modification parameters] column: NT=MappingL;TA=J;MT=Fixed (+113.084 Da on J, listed by the .msf export as unmapped). Writing it produced a validation/score penalty ('Modification missing AC') and convert-openms drops it, so it is recorded here instead.",
+    "Sample-preparation details not stated anywhere (passage number, culture medium, storage temperature, reduction and alkylation reagents, knockin clone identity) are written as not available.",
+    "The community repository could not be enumerated for an existing SDRF of PXD055217 (GitHub API rate limit); the raw.githubusercontent.com paths annotated-projects/PXD055217/PXD055217.sdrf.tsv and PXD055217-1.sdrf.tsv returned 404. The request specified 'reannotate'.",
+    "characteristics[treatment] carries free text ('double thymidine block', 'shCAD', 'shCtrl') because neither NCIT nor EFO has a term for a double thymidine block or for an shRNA knockdown of CAD; validate-sdrf reports these three values as not found in ncit;efo (warnings only, exit 0)."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "The replicate index is taken from the trailing number in each deposited run name; no design file states it, and one group (PHGDH-shCtrl) has four runs. The WorkflowInputFiles/Workflows tables of the .msf files read carry only the run name (e.g. '20240729-DTB-10h-G6PD-2'), which confirms the file identity but not a replicate index.",
+      "candidate_sources": [
+        "evidence/files.json",
+        "the deposited .msf files (replicate identity not stored)"
+      ]
+    },
+    {
+      "column": "characteristics[cell cycle phase]",
+      "reason": "The S / G2/M assignment rests on one protocol sentence ('at 2 h (S phase) or 10 h (G2/M phase) after release'); no per-run cell-cycle measurement is deposited to confirm that each 2 h and 10 h harvest really was in that phase. The 21 .msf files above the download limit were not read, so a per-run clue cannot be excluded.",
+      "candidate_sources": [
+        "evidence/pride.json sampleProcessingProtocol",
+        "the study's publication (not deposited, no DOI)"
+      ]
+    }
+  ]
+}

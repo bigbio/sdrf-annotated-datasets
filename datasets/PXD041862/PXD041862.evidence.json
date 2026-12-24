@@ -1,0 +1,864 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD041862.sdrf.tsv",
+  "artifact_sha256": "d9da7b692a0ef986ee60e50a5c313f9ce261198125bf34c6340ab52bee111eac",
+  "dataset": "PXD041862",
+  "sources": [
+    {
+      "id": "pride-record",
+      "kind": "repository",
+      "location": "evidence/pride.json"
+    },
+    {
+      "id": "article-text",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt"
+    },
+    {
+      "id": "supp-info",
+      "kind": "supplementary",
+      "location": "evidence/moesm1.txt"
+    },
+    {
+      "id": "deposit-whole",
+      "kind": "search-output",
+      "location": "evidence/Wholeproteomics.txt"
+    },
+    {
+      "id": "deposit-ubiq",
+      "kind": "search-output",
+      "location": "evidence/Ubiquitinomics.txt"
+    },
+    {
+      "id": "files-json",
+      "kind": "repository",
+      "location": "evidence/files.json"
+    },
+    {
+      "id": "raw-qc",
+      "kind": "raw-file",
+      "location": "evidence/qc/ (PXD041862 *.raw.mzQC, one per deposited RAW file; also summarised in evidence/run-qc-summary.tsv)"
+    },
+    {
+      "id": "raw-header",
+      "kind": "raw-file",
+      "location": "evidence/raw-header.txt"
+    },
+    {
+      "id": "pride-cv",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/ontologies/pride"
+    },
+    {
+      "id": "unimod",
+      "kind": "ontology",
+      "location": "https://www.unimod.org/obo/unimod.obo"
+    },
+    {
+      "id": "spec-sdrf",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/skills/sdrf-annotate/references/format-rules.md"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-names",
+      "location": "source name rows 1-363",
+      "value": "w1118_rep1..w1118_rep6 (control) and App1d_rep1..App1d_rep5 (Appl mutant)",
+      "source_ids": [
+        "deposit-whole",
+        "article-text"
+      ],
+      "evidence": "The deposited tables carry a label row above the channel columns reading A1-w1118..A6-w1118 and A7-App1d..A11-App1d, i.e. six control and five mutant channels; the paper states 'Six replicates for control and five replicates for Appl null were performed'. One source name per biological replicate, built from the deposited group label (App1d is the deposited spelling of the Appl null allele the paper calls Appl-).",
+      "locators": {
+        "deposit-whole": "Wholeproteomics.txt line 1 (label row over columns 126_sn sum..131c_sn sum) and the same label row in Ubiquitinomics.txt",
+        "article-text": "manuscript.txt line 80 (Methods): 'Six replicates for control and five replicates for Appl null were performed.'"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-363",
+      "value": "study sample",
+      "source_ids": [
+        "article-text",
+        "deposit-whole"
+      ],
+      "evidence": "All 11 channels are head samples of the w1118 vs Appl comparison; the deposit describes no single-cell, environmental, quality-control or reference samples, so the default child of PRIDE:0000895 for study material applies.",
+      "locators": {
+        "article-text": "manuscript.txt line 100: 'we performed proteomics and ubiquitinomics on whole fly heads'"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-363",
+      "value": "Drosophila melanogaster",
+      "source_ids": [
+        "pride-record",
+        "deposit-whole",
+        "article-text"
+      ],
+      "evidence": "PRIDE record organism = NCBITaxon:7227 Drosophila melanogaster; every protein description in the deposited tables carries 'OS=Drosophila melanogaster OX=7227'; the paper works on D. melanogaster Appl mutants.",
+      "locators": {
+        "pride-record": "evidence/pride.json organisms[0] = NCBITaxon:7227",
+        "deposit-whole": "Wholeproteomics.txt Description column, all 6600 protein rows"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-363",
+      "value": "head",
+      "source_ids": [
+        "article-text",
+        "pride-record"
+      ],
+      "evidence": "Paper: 'Next we performed proteomics and ubiquitinomics on whole fly heads using mass-spectrometry' and 'Initially, heads were isolated and lysed in a lysis buffer containing 8 M urea'; PRIDE's sampleProcessingProtocol says the same. The record's organismParts value 'Brain' is rejected: the brain dissection in the same paper belongs to the single-cell RNA-seq experiment ('brains were then dissected from heads ... Three replicates were used for each genotype. Twenty male and female flies were used for each replicate'), which does not match the proteomics design (6 + 5 replicates, 550 flies per replicate, heads lysed whole), so no proteomics sample is brain-only. 'head' is UBERON:0000033.",
+      "locators": {
+        "article-text": "manuscript.txt line 80 (proteomics methods), line 100 (results) and line 78 (single-cell methods, the brain dissection)",
+        "pride-record": "evidence/pride.json organismParts = Brain (BTO:0000142); sampleProcessingProtocol = 'heads were isolated'"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "article-text",
+            "locator": "manuscript.txt line 80 and line 100",
+            "value": "head"
+          },
+          {
+            "source_id": "pride-record",
+            "locator": "evidence/pride.json organismParts",
+            "value": "Brain"
+          }
+        ],
+        "chosen": "head",
+        "rejected": [
+          {
+            "source_id": "pride-record",
+            "value": "Brain"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "For a sample property the publication outranks the PRIDE dropdown, and the same record's sample processing protocol ('heads were isolated') agrees with the paper; 'head' is UBERON:0000033."
+      },
+      "scope": {
+        "column": "characteristics[organism part]",
+        "all_rows": true,
+        "expected_rows": 363,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-363",
+      "value": "1,2,3,4,5,6 for w1118_rep1..w1118_rep6 and 1,2,3,4,5 for App1d_rep1..App1d_rep5",
+      "source_ids": [
+        "article-text",
+        "deposit-whole"
+      ],
+      "evidence": "'Six replicates for control and five replicates for Appl null were performed. For each replicate, 550 flies were used.' The deposited channel order maps the first six channels to w1118 (A1-A6) and the last five to App1d (A7-A11), which fixes which replicate number belongs to which channel.",
+      "locators": {
+        "article-text": "manuscript.txt line 80",
+        "deposit-whole": "Wholeproteomics.txt line 1"
+      }
+    },
+    {
+      "id": "pooled-sample",
+      "location": "characteristics[pooled sample] rows 1-363",
+      "value": "not pooled",
+      "source_ids": [
+        "pride-record",
+        "article-text"
+      ],
+      "evidence": "Each of the eleven TMT channels is one biological replicate: 'Six replicates for control and five replicates for Appl null were performed. For each replicate, 550 flies were used', and heads were lysed, digested and labelled per replicate. Neither the record nor the paper describes combining material from several samples into one channel.",
+      "locators": {
+        "pride-record": "pride.json sampleProcessingProtocol, sentences 2-3",
+        "article-text": "manuscript.txt line 80 (Methods, 'Proteomics and ubiquitinomics')"
+      }
+    },
+    {
+      "id": "developmental-stage",
+      "location": "characteristics[developmental stage] rows 1-363",
+      "value": "adult",
+      "source_ids": [
+        "article-text"
+      ],
+      "evidence": "'Flies were collected and aged for 10 days' before head isolation, so every sample is adult tissue (EFO:0001272 adult). The paper never uses the word adult, hence the value is inferred from the ageing protocol.",
+      "locators": {
+        "article-text": "manuscript.txt line 80"
+      },
+      "scope": {
+        "column": "characteristics[developmental stage]",
+        "all_rows": true,
+        "expected_rows": 363,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "strain-or-breed",
+      "location": "characteristics[strain or breed] and factor value[strain or breed] rows 1-363",
+      "value": "w1118 for TMT126..TMT129N (w1118_rep1..6); App1d for TMT129C..TMT131C (App1d_rep1..5)",
+      "source_ids": [
+        "supp-info",
+        "deposit-whole",
+        "article-text"
+      ],
+      "evidence": "Supplementary Information: 'Control is w1118'. The deposited label row names the channels A1-w1118..A6-w1118 and A7-App1d..A11-App1d, and the paper compares Appl null (Appl-) flies with w1118 controls. The same column is mirrored into factor value[strain or breed] because the genotype comparison is the experimental variable.",
+      "locators": {
+        "supp-info": "moesm1.txt (Supplementary Information, legend of the proteomics figure): 'Control is w1118'",
+        "deposit-whole": "Wholeproteomics.txt line 1",
+        "article-text": "manuscript.txt line 80 and line 100 ('Appl deleted flies')"
+      }
+    },
+    {
+      "id": "enrichment-process",
+      "location": "characteristics[enrichment process] rows 1-363",
+      "value": "not available",
+      "source_ids": [
+        "pride-record",
+        "article-text"
+      ],
+      "evidence": "The deposit describes two experiments on the same eleven TMT channels - '35 ug protein per channel was used for whole proteomics, and 2 mg per channel was used for ubiquitinomics' - so each sample was prepared once without and once with ubiquitin/diGly enrichment, but no source states which of the 33 RAW files belongs to which experiment: the record has no per-file experiment label, and the two deposited result tables (Wholeproteomics.txt, Ubiquitinomics.txt) are project-level exports whose 11 channel columns are summed over the runs of that experiment, with no file, fraction or run column to join on. The run-to-preparation map is therefore unrecoverable and the column carries the permitted value 'not available' instead of a guess; the runs are additionally separated into the two acquisition series the deposit does show (see limitations), and the diGly search setting is written once for all runs (see claim mod-diglycine).",
+      "locators": {
+        "pride-record": "pride.json sampleProcessingProtocol, sentence 7-9 ('35 ug protein per channel was used for whole proteomics, and 2 mg per channel was used for ubiquitinomics. Samples were TMT labeled, fractionated...')",
+        "article-text": "manuscript.txt line 80 (Methods, 'Proteomics and ubiquitinomics' paragraph, same sentences)"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-363",
+      "value": "file stem of comment[data file] (e.g. ea08152), shared by the 11 channels of that run",
+      "source_ids": [
+        "spec-sdrf",
+        "files-json"
+      ],
+      "evidence": "SDRF 2.0.0: the assay name defaults to the data file stem and is deliberately shared by all label channels of one multiplexed injection; sdrf-tools build assigned it, it was not typed. The 33 file names come from the deposited file list.",
+      "locators": {
+        "spec-sdrf": "format-rules.md, 'Row identity' and Step 6 of SKILL.md",
+        "files-json": "evidence/files.json files[]"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-363",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec-sdrf",
+        "article-text"
+      ],
+      "evidence": "All 33 runs are LC-MS/MS TMT acquisitions ('liquid chromatography-mass spectrometry was performed'); the value is the ms-proteomics template default written by build.",
+      "locators": {
+        "article-text": "manuscript.txt line 80"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-363",
+      "value": "the 33 deposited RAW files ea08152.raw .. ea08196.raw",
+      "source_ids": [
+        "files-json",
+        "pride-record"
+      ],
+      "evidence": "PRIDE file list of PXD041862 contains exactly these 33 RAW files (plus the two result tables). Every file is listed once per TMT channel, 11 rows per run, 363 rows.",
+      "locators": {
+        "files-json": "evidence/files.json files[] (33 entries)",
+        "pride-record": "evidence/pride.json"
+      }
+    },
+    {
+      "id": "sdrf-version-declaration",
+      "location": "comment[sdrf version] and comment[sdrf template] rows 1-363",
+      "value": "v2.0.0; NT=base;VV=v2.0.0 | NT=sample-metadata;VV=v2.0.0 | NT=ms-proteomics;VV=v2.0.0 | NT=invertebrates;VV=v1.1.0",
+      "source_ids": [
+        "spec-sdrf"
+      ],
+      "evidence": "The file declares SDRF specification v2.0.0; the three core templates are pinned to their released 2.0.0 versions and the invertebrates template to its released 1.1.0, as passed to sdrf-tools build -t.",
+      "locators": {
+        "spec-sdrf": "SKILL.md Step 8 and Step 3 (pin each template to its released version)"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-363",
+      "value": "sdrf-tools v2.0.0",
+      "source_ids": [
+        "spec-sdrf"
+      ],
+      "evidence": "The table was produced by sdrf-tools build (sdrf-pipelines 2.0.0) from samples.tsv, technical.tsv and runs.tsv; the annotation run itself is recorded by the pipeline in PXD041862.provenance.json.",
+      "locators": {
+        "spec-sdrf": "SKILL.md Step 8 (annotation tool and version)"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-363",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "raw-header",
+        "raw-qc",
+        "pride-cv"
+      ],
+      "evidence": "The stored instrument methods are top-speed DDA methods ('TMT SPS-MS3 RTS', 'TMT MS2 FAIMS -40/-60/-80 CV'), and the mzQC of every file infers PRIDE:0000627 from MS2 isolation widths and acquisition-cycle structure (e.g. ea08152.raw: classification INFERRED_NOT_OBSERVED from 40211/40211 MS2 scans). No DIA or PRM evidence exists. The accession itself was re-checked live because validate-sdrf's OLS-cache mode reported \"Accession 'pride:0000627' ... could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup\": OLS4 PRIDE returns label 'Data-dependent acquisition' (synonym DDA, definition 'Data-dependent acquisition', cross-reference MS:1003221) for PRIDE:0000627, and `sdrf-tools verify PRIDE:0000627 --label \"Data-dependent acquisition\"` reports Exists: True, Label match: True. No finding against the accession.",
+      "locators": {
+        "raw-header": "evidence/raw-header.txt (method names per probed file)",
+        "raw-qc": "evidence/qc/ea08152.raw.mzQC, metric 'acquisition method inference evidence'",
+        "pride-cv": "https://www.ebi.ac.uk/ols4/ontologies/pride (term PRIDE:0000627, iri http://purl.obolibrary.org/obo/PRIDE_0000627)"
+      },
+      "scope": {
+        "column": "comment[proteomics data acquisition method]",
+        "all_rows": true,
+        "expected_rows": 363,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-363",
+      "value": "NT=Orbitrap Eclipse;AC=MS:1003029",
+      "source_ids": [
+        "raw-header",
+        "pride-record"
+      ],
+      "evidence": "The RAW header of every probed file names the instrument: '<owner>Orbitrap Eclipse</owner>' and 'THERMO-JPH61Q2\\Orbitrap Eclipse' (ea08181, ea08152, ea08163b, ea08183, ea08165, ea08172, ea08195). The PRIDE record lists Orbitrap Eclipse (MS:1003029). The publication does not name the instrument, so the RAW header decides; header and record agree.",
+      "locators": {
+        "raw-header": "evidence/raw-header.txt",
+        "pride-record": "evidence/pride.json instruments[0] = MS:1003029"
+      },
+      "scope": {
+        "column": "comment[instrument]",
+        "all_rows": true,
+        "expected_rows": 363,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-363",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "article-text",
+        "pride-record",
+        "deposit-ubiq"
+      ],
+      "evidence": "Methods: 'Samples were reduced, and alkylated, followed by precipitation, resuspension, and trypsin digestion'; the ubiquitinomics figure legend speaks of 'the GG remnants of ubiquitinated regions following trypsin digestion', and the deposited DiGly peptides are tryptic (e.g. 'K.EEQSALVTYK#NVPEGSYTQESVGQTQGQK.A'). One enzyme, so one cleavage agent column.",
+      "locators": {
+        "article-text": "manuscript.txt line 80 and line 100 (Fig. 3a legend)",
+        "deposit-ubiq": "Ubiquitinomics.txt sequence column"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-363",
+      "value": "TMT126, TMT127N, TMT127C, TMT128N, TMT128C, TMT129N, TMT129C, TMT130N, TMT130C, TMT131N, TMT131C",
+      "source_ids": [
+        "deposit-whole",
+        "deposit-ubiq",
+        "pride-cv",
+        "article-text"
+      ],
+      "evidence": "Both deposited tables have exactly 11 quantification channels named 126, 127n, 127c, 128n, 128c, 129n, 129c, 130n, 130c, 131, 131c, and the paper states the samples were TMT labelled ('Samples were TMT labeled'). The deposited '131' is written TMT131N because the 11-plex kit splits the nominal 131 into 131N (131.13818) and 131C (131.14445); PRIDE CV holds TMT131N (PRIDE:0000580) and TMT131C (PRIDE:0000581). Every channel of every file is claimed, 11 rows per RAW file.",
+      "locators": {
+        "deposit-whole": "Wholeproteomics.txt line 2, columns 6-16 (126_sn sum..131c_sn sum)",
+        "deposit-ubiq": "Ubiquitinomics.txt line 2, columns 11-21",
+        "pride-cv": "OLS4 PRIDE: TMT131N = PRIDE:0000580, TMT131C = PRIDE:0000581"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-363",
+      "value": "the run's fraction slot within its own acquisition series: 1-16 for the 16 SPS-MS3 runs (ea08152-ea08163 = 1-12, ea08183-ea08186 = 13-16) and 18-32 for the 15 HCD-MS2 runs (ea08165-ea08169=18-22, ea08172-ea08177=23-28, ea08180=29, ea08181=30, ea08195=31, ea08196=32); the re-injections ea08163b and ea08177b repeat their twin's slot (12 and 28) with technical replicate 2",
+      "source_ids": [
+        "article-text",
+        "raw-qc",
+        "spec-sdrf"
+      ],
+      "evidence": "The only statement about fractionation is that 'Samples were TMT labeled, fractionated, and liquid chromatography-mass spectrometry was performed'; the deposit gives no fraction count, no fraction number per file and no file name that encodes one. The 33 runs nevertheless form two clearly separate acquisition series - 17 runs quantified by SPS-MS3 (MS3 present, MS2 in the ion trap, CID) and 16 runs quantified from HCD-MS2 reporters (no MS3) - which are the two preparations' fraction sets. Each series is numbered in the order it was acquired, from 1 for the first series and from 18 for the second, because (source name, comment[label], comment[technical replicate], comment[fraction identifier]) must stay unique per row and sdrf-tools build refuses two rows of one source and label that repeat a fraction slot. The values are therefore nominal slots within a series, not the authors' fraction numbers; both facts are recorded in limitations.",
+      "locators": {
+        "article-text": "manuscript.txt line 80 (Methods): 'Samples were TMT labeled, fractionated, and liquid chromatography-mass spectrometry was performed.'",
+        "raw-qc": "evidence/run-qc-summary.tsv (per-file MS2/MS3 counts and FAIMS voltages that define the two series)",
+        "spec-sdrf": "/opt/sdrf-skills/skills/sdrf-annotate/references/patterns/fractions.md ('the files of one fractionated sample keep its source name and technical replicate and number the fractions 1..n') and format-rules.md (row coordinate uniqueness)"
+      }
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate] rows 1-363",
+      "value": "1 for the 31 files that were injected once (341 rows); 2 for ea08163b.raw and ea08177b.raw (22 rows), which repeat the acquisition number and the fraction slot of ea08163.raw and ea08177.raw",
+      "source_ids": [
+        "files-json",
+        "raw-qc"
+      ],
+      "evidence": "The facility numbers acquisitions sequentially and the deposited set has exactly two files that repeat an existing number with a 'b' suffix (ea08163b after ea08163, ea08177b after ea08177); every other acquisition number in the range ea08152-ea08196 is unique. Each 'b' file also reproduces its twin's scan profile: ea08163 = 11310 MS1 / 39358 MS2 / 5461 MS3 versus ea08163b = 11730 / 40937 / 5543, and ea08177 = 9314 MS1 / 20027 MS2 versus ea08177b = 10508 / 18176. Two runs of one fraction of one sample are technical replicates, so they share the source name and the fraction slot of their twin and are numbered 2; all other runs are the first injection of their fraction.",
+      "locators": {
+        "files-json": "files.json, the 33 .raw names (ea08163b.raw, ea08177b.raw are the only 'b' names)",
+        "raw-qc": "evidence/run-qc-summary.tsv, columns ms1_spectra / ms2_spectra / ms3_spectra for ea08163, ea08163b, ea08177, ea08177b"
+      }
+    },
+    {
+      "id": "dissociation-cid",
+      "location": "comment[dissociation method] of the 17 SPS-MS3 runs (ea08152-ea08163, ea08163b, ea08183-ea08186)",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": [
+        "raw-header",
+        "raw-qc",
+        "pride-record"
+      ],
+      "evidence": "These are the files with MS3 spectra (v5000-6000 MS3 per file) and no reporter ions in MS2, i.e. SPS-MS3 acquisitions with a low-resolution ion-trap MS2; the instrument method stored in ea08163b.raw was read and reports only CID (the prefill's raw_dissociation evidence: ActivationType = CID), and the other SPS-MS3 files store the same 'TMT SPS-MS3 RTS' method. Alternatives considered: HCD, MS:1000422 - rejected because HCD would put the reporter ions into the Orbitrap MS2 (positive fraction 0.000 here) and because the activation type read from the method is CID.",
+      "locators": {
+        "raw-header": "evidence/raw-header.txt (ea08163b.raw, ea08152.raw, ea08183.raw: 'TMT SPS-MS3 RTS')",
+        "raw-qc": "evidence/qc/ea08163b.raw.mzQC (MS3 = 5461, MS2 reporter positive fraction 0.000)"
+      },
+      "scope": {
+        "column": "comment[dissociation method]",
+        "runs": [
+          {
+            "data_file": "ea08152.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08153.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08154.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08155.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08156.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08157.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08158.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08159.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08160.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08161.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08162.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08163.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08163b.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08183.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08184.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08185.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08186.raw",
+            "all_labels": true
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "dissociation-hcd",
+      "location": "comment[dissociation method] of the 16 MS2-quantified runs (ea08165-ea08169, ea08172-ea08177, ea08177b, ea08180, ea08181, ea08195, ea08196)",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw-header",
+        "raw-qc",
+        "pride-record"
+      ],
+      "evidence": "These files have no MS3 spectra and 60-95% of their MS2 centroids carry all 11 TMT reporter ions at high resolution, i.e. HCD MS2 in the Orbitrap; the instrument method of ea08181.raw was read and reports HCD only ('TMT MS2 FAIMS -40/-60/-80 CV'; prefill raw_dissociation evidence: ActivationType = HCD). Alternatives considered: CID (MS:1000133) - rejected because a low-resolution ion trap cannot resolve the 11 reporters, which these files do.",
+      "locators": {
+        "raw-header": "evidence/raw-header.txt (ea08181.raw, ea08172.raw, ea08195.raw)",
+        "raw-qc": "evidence/qc/ea08181.raw.mzQC (MS2 reporter positive fraction 0.927, no MS3)"
+      },
+      "scope": {
+        "column": "comment[dissociation method]",
+        "runs": [
+          {
+            "data_file": "ea08165.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08166.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08167.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08168.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08169.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08172.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08173.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08174.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08175.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08176.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08177.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08177b.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08180.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08181.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08195.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08196.raw",
+            "all_labels": true
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "mod-tmt-lysine",
+      "location": "comment[modification parameters] rows 1-363, first and second modification columns",
+      "value": "NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Fixed and NT=TMT6plex;AC=UNIMOD:737;PP=Any N-term;MT=Fixed",
+      "source_ids": [
+        "article-text",
+        "deposit-whole",
+        "unimod",
+        "raw-qc"
+      ],
+      "evidence": "'Samples were TMT labeled'; the 11 quantified channels are TMT channels, so the tag is a fixed modification of lysine and of the peptide N-terminus. UNIMOD:737 (TMT6plex, 229.162932 Da) is the accession UNIMOD defines for the 229-chemistry series including TMT10plex/11plex; UNIMOD:2016 (TMTpro, 304.207 Da) is the alternative and is rejected because the deposited channel set (126..131 plus 131c, no 131n split of the 10plex set, no 132-134 channels) is the 11-plex 229-chemistry set.",
+      "locators": {
+        "article-text": "manuscript.txt line 80",
+        "deposit-whole": "Wholeproteomics.txt line 2 (11 TMT channels)",
+        "unimod": "unimod.obo UNIMOD:737 comment 'Also applies to TMT10plex'; UNIMOD:2016 = TMTpro 16plex"
+      }
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] rows 1-363, third modification column",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "article-text",
+        "raw-qc",
+        "unimod"
+      ],
+      "evidence": "The protocol states 'Samples were reduced, and alkylated' without naming the reagent; the only alkylation consistent with the data is iodoacetamide/carbamidomethyl: all 33 deposited RAW files show a co-eluting MS1 mass shift of 57.021 Da (support 9-118 pairs per file, candidate list names 'Iodoacetamide derivative'), which is the carbamidomethyl mass. Alternatives considered: no fixed cysteine modification, or another alkylating agent - neither is supported by the observed 57.021 Da shift. The value is an inference from the protocol plus the raw files, not a stated search parameter.",
+      "locators": {
+        "article-text": "manuscript.txt line 80 ('Samples were reduced, and alkylated')",
+        "raw-qc": "evidence/run-qc-summary.tsv column shift_57.021 (all 33 files)",
+        "unimod": "unimod.obo UNIMOD:4 = 'Iodoacetamide derivative'"
+      },
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 363,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] rows 1-363, fourth modification column",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "deposit-ubiq",
+        "unimod"
+      ],
+      "evidence": "The deposited peptide export marks oxidised methionine with '*': 163 of the 2098 DiGly peptide sequences carry an M* (e.g. 'R.YVDM*DK#ASPEYQR.H'), which is a search-result modification of the deposited search, i.e. a variable oxidation.",
+      "locators": {
+        "deposit-ubiq": "Ubiquitinomics.txt sequence column, 163 '*' occurrences, all on M"
+      }
+    },
+    {
+      "id": "mod-diglycine",
+      "location": "comment[modification parameters] rows 1-363, fifth modification column",
+      "value": "NT=GG;AC=UNIMOD:121;TA=K;MT=Variable",
+      "source_ids": [
+        "deposit-ubiq",
+        "article-text",
+        "pride-record",
+        "unimod"
+      ],
+      "evidence": "The ubiquitinomics experiment used antibodies against diglycine-modified lysine ('We used antibodies that recognize diglycine-modified lysine residues present at ubiquitin-modified sites') and the deposited site table marks the modified lysine with '#': 2112 K# sites in 2098 peptide rows, which is the diGly remnant of ubiquitin (UNIMOD:121, 'two glycine residues left on ubiquitinylated lysine after tryptic digestion'). The PRIDE record lists the modification as MOD:00492 ubiquitination signature dipeptidyl lysine.",
+      "locators": {
+        "deposit-ubiq": "Ubiquitinomics.txt sequence column (2112 K# sites); header 'sequence'",
+        "article-text": "manuscript.txt line 100 (Fig. 3a legend)",
+        "pride-record": "evidence/pride.json modifications_reported[0] = MOD:00492"
+      }
+    },
+    {
+      "id": "ms2-analyzer-iontrap",
+      "location": "comment[ms2 mass analyzer] of the 17 SPS-MS3 runs (ea08152-ea08163, ea08163b, ea08183-ea08186)",
+      "value": "NT=ion trap;AC=MS:1000264",
+      "source_ids": [
+        "raw-qc"
+      ],
+      "evidence": "In these files 0.0% of the MS2 centroids carry detectable TMT reporter ions, i.e. the MS2 spectra were acquired at low resolution in the linear ion trap and quantification came from the MS3 scans on the Orbitrap (positive fraction 0.89-0.93 across all 11 channels). Alternatives considered: orbitrap MS2 (MS:1000484) - rejected because an Orbitrap MS2 would resolve the reporters.",
+      "locators": {
+        "raw-qc": "evidence/run-qc-summary.tsv, columns MS2_reporter_pos_frac (0.000) and MS3_reporter_pos_frac (0.89-0.93)"
+      },
+      "scope": {
+        "column": "comment[ms2 mass analyzer]",
+        "runs": [
+          {
+            "data_file": "ea08152.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08153.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08154.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08155.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08156.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08157.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08158.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08159.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08160.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08161.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08162.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08163.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08163b.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08183.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08184.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08185.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08186.raw",
+            "all_labels": true
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "ms2-analyzer-orbitrap",
+      "location": "comment[ms2 mass analyzer] of the 16 MS2-quantified runs (ea08165-ea08169, ea08172-ea08177, ea08177b, ea08180, ea08181, ea08195, ea08196)",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "raw-qc"
+      ],
+      "evidence": "In these files 60-95% of the MS2 centroids carry all 11 TMT reporter ions at 1-2 ppm mass error, which requires high-resolution Orbitrap MS2 spectra; the files have no MS3 at all, so the reporter signal must come from MS2.",
+      "locators": {
+        "raw-qc": "evidence/run-qc-summary.tsv, column MS2_reporter_pos_frac (0.598-0.948)"
+      },
+      "scope": {
+        "column": "comment[ms2 mass analyzer]",
+        "runs": [
+          {
+            "data_file": "ea08165.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08166.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08167.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08168.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08169.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08172.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08173.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08174.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08175.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08176.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08177.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08177b.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08180.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08181.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08195.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "ea08196.raw",
+            "all_labels": true
+          }
+        ],
+        "basis": "inferred"
+      }
+    }
+  ],
+  "limitations": [
+    "The deposit states that the same eleven TMT channels were measured twice - '35 ug protein per channel was used for whole proteomics, and 2 mg per channel was used for ubiquitinomics' - but never says which of the 33 RAW files belong to which experiment, and no per-run experiment label exists in the record, the two project-level result tables or any supplement. characteristics[enrichment process] is therefore written as 'not available' for every run (a permitted value) and no factor value separates the two preparations; the ubiquitinome is present in the table only through comment[modification parameters] NT=GG and through the second run series.",
+    "No search parameter file is deposited (no .msf/.pdResult/mqpar.xml/parameters.txt, and the Supplementary Information, Peer Review File and Reporting Summary of the paper contain no search settings), so comment[precursor mass tolerance] and comment[fragment mass tolerance] are 'not available'; parse_sdrf convert-openms (the conversion quantms runs) stops on that sentinel, so the file cannot be converted to OpenMS as it stands.",
+    "The reduction and alkylation reagents are not named in the record or the paper ('Samples were reduced, and alkylated'); the carbamidomethyl modification is an inference from that statement plus the 57.021 Da mass shift seen in all 33 RAW files, and comment[reduction reagent] / comment[alkylation reagent] are therefore omitted.",
+    "The fractionation structure of the 33 runs is not documented (no fraction count, no fraction number per file, no fraction in the file names). The runs are split into the two acquisition series that the data do show - 17 SPS-MS3 runs (ea08152-ea08163 incl. ea08163b, ea08183-ea08186) and 16 HCD-MS2 runs (ea08165-ea08169, ea08172-ea08177 incl. ea08177b, ea08180, ea08181, ea08195, ea08196) - and comment[fraction identifier] numbers the fraction slots within each series from 1 (first series) and from 18 (second series, offset only because the row coordinate (source name, label, technical replicate, fraction identifier) must stay unique). The values are nominal slots in acquisition order, not the authors' fraction numbers: a pipeline that merges them across a sample would merge two preparations.",
+    "The instrument method stored inside a RAW file does not always describe the acquisition: ea08165.raw stores 'TMT SPS-MS3 RTS' but contains no MS3 spectra, and ea08195.raw stores 'TMT MS2 FAIMS -65/-50 CV' while its acquired FAIMS voltages are -55/-45 V. Per-run acquisition settings were therefore taken from the acquired data (mzQC) and not from the stored method names.",
+    "The activation type was read from the instrument method of two files only (ea08163b.raw = CID, ea08181.raw = HCD); comment[dissociation method] extrapolates that split to the other 31 files using the MS3-present / MS2-reporter evidence of each file.",
+    "The isobaric reagent chemistry could not be proven from the sources: the 11 channel names follow the TMT 11-plex (229 Da) nomenclature, but 12 of the 16 MS2-quantified files show a 304.207 Da putative MS1 mass shift (the TMTpro tag mass) and no file shows a 229.163 Da shift. UNIMOD:737 is written; see uncertainties.",
+    "characteristics[strain or breed] holds the free-text Drosophila strain/allele names w1118 and App1d; parse_sdrf warns that they are not NCBITaxon terms, but neither a strain ontology term for w1118 nor a FlyBase allele accession is available in the ontologies the contract names for this column.",
+    "The per-file TMT channel intensities of the two deposited result tables are project-level exports (summed over all runs); they cannot be joined to individual RAW files, so they support the channel-to-sample map but not the run-to-experiment map.",
+    "comment[modification parameters] NT=GG;AC=UNIMOD:121;TA=K;MT=Variable is written on all 363 rows because it is the search setting of the ubiquitinomics runs only and which runs those are cannot be recovered (see the enrichment-process claim). The whole-proteome runs therefore carry a diGly variable modification that was not searched in them; a per-run assignment needs the facility's acquisition queue or the .msf/.pdResult of each experiment.",
+    "comment[technical replicate] is written from the facility's file naming and from the scan profiles of the two 'b' files (ea08163b, ea08177b), which repeat an existing acquisition number and reproduce their twin's MS1/MS2/MS3 counts; that they are re-injections of the same fraction rather than of a different fraction is an inference, recorded in uncertainties.",
+    "sdrf-tools audit-existing reports one MINOR convention finding (source names are not <ACCESSION>-Sample-<n>): the descriptive source names w1118_rep1..w1118_rep6 and App1d_rep1..App1d_rep5 are kept because they carry the genotype group the paper reports, which is also written in characteristics[strain or breed] and factor value[strain or breed]; the curation rule gate (sdrf-tools rules) and validate-sdrf do not require the convention."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[enrichment process]",
+      "reason": "The deposit does not say which runs are whole-proteome and which are ubiquitinome, so the column is written as 'not available'. The data split cleanly in two acquisition series - 17 runs with SPS-MS3 quantification (ea08152-ea08163b, ea08183-ea08186) and 16 runs with HCD-MS2 quantification (ea08165-ea08169, ea08172-ea08177b, ea08180, ea08181, ea08195, ea08196) - and the 16 MS2 runs are the only ones that show a 114.043 Da (diGly-size) MS1 mass shift (19-73 pairs), which weakly suggests the ubiquitinome set, but no source states it, so neither series is labelled.",
+      "candidate_sources": [
+        "facility run records / Proteome Discoverer .msf or .pdResult files of the two experiments",
+        "the instrument method names inside the 33 RAW files (inconsistent, see limitations)",
+        "the acquisition date order of the runs"
+      ]
+    },
+    {
+      "column": "comment[modification parameters]",
+      "reason": "Isobaric tag chemistry: TMT 11-plex (UNIMOD:737, 229.162932 Da) versus TMTpro (UNIMOD:2016, 304.207146 Da). The channel nomenclature (126..131 plus 131c, i.e. the 11-plex set) and the PRIDE CV terms support the 11-plex, but a 304.207 Da co-eluting MS1 mass shift appears in 12 of the 16 MS2-quantified files and no 229.163 Da shift appears in any file. A reprinted or facility-level protocol naming the kit would settle it.",
+      "candidate_sources": [
+        "the TMT labelling kit/protocol of the laboratory that prepared the samples",
+        "MS2 spectra of the remaining 31 RAW files (a TMT tag fragment near 229.16 vs 304.21 Da)"
+      ]
+    },
+    {
+      "column": "comment[modification parameters]",
+      "reason": "Carbamidomethyl is inferred from 'reduced, and alkylated' plus a 57.021 Da mass shift in every RAW file; the alkylating reagent itself is never named, so the fixed cysteine modification could not be confirmed from a search parameter file.",
+      "candidate_sources": [
+        "the facility's sample preparation protocol",
+        "a deposited .msf/.pdResult of the search"
+      ]
+    },
+    {
+      "column": "comment[dissociation method]",
+      "reason": "Only 2 of the 33 instrument methods were read (ea08163b CID, ea08181 HCD); the remaining 31 runs are assigned from their MS3/reporter-ion structure, and the stored method names are unreliable for at least two files.",
+      "candidate_sources": [
+        "the instrument method embedded in each remaining RAW file",
+        "the acquisition dates and method history on the instrument"
+      ]
+    },
+    {
+      "column": "comment[fraction identifier]",
+      "reason": "The authors' fraction numbers are unknown, so the column holds a nominal fraction slot per acquisition series (1-16 and 18-32, re-injections sharing their twin's slot with technical replicate 2) instead of the fraction the sample was injected in; the offset of the second series is a format requirement, not a measured value.",
+      "candidate_sources": [
+        "the facility's acquisition queue / Proteome Discoverer result files",
+        "the raw file creation order"
+      ]
+    }
+  ]
+}

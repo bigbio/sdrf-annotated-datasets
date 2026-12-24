@@ -1,0 +1,428 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD017776.sdrf.tsv",
+ "artifact_sha256": "d6e88ea17de21caa066f74ee011027a23c74a80ce4e332414199d9ae9416bd28",
+ "dataset": "PXD017776",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD017776 (local copy: evidence/pride.json)"
+  },
+  {
+   "id": "pride-files",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD017776/files (local copy: evidence/files.json; file sizes from evidence/pride_files_v3.json)"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "doi:10.1016/j.actbio.2020.02.018 / PMID 32081780 (local copy of the abstract: evidence/manuscript.txt; the full text is not retrievable - see limitations)"
+  },
+  {
+   "id": "sample-names",
+   "kind": "supplementary",
+   "location": "evidence/Samplenames.xlsx (deposited sample-name sheet, https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/02/PXD017776/Samplenames.xlsx)"
+  },
+  {
+   "id": "mzid",
+   "kind": "search-output",
+   "location": "evidence/hs_1_PXD.mzID.gz (deposited PEAKS mzIdentML, SpectrumIdentificationProtocol of hs_1_PXD.mzID.gz; one file per run, same protocol)"
+  },
+  {
+   "id": "raw-qc",
+   "kind": "raw-file",
+   "location": "instrument method embedded in the 12 deposited .raw files, read by prideQC and recorded in PXD017776.prefill.json (dissociation_method) and the raw-file QC table of PXD017776.sheet.md"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics (sdrf-templates/templates.yaml; ms-proteomics v2.0.0, human v1.1.0)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "source-name",
+   "location": "source name rows 1-12",
+   "value": "DOPC liposome-1..3, DOPCG liposome-1..3, DOPG liposome-1..3, Human serum-1..3",
+   "source_ids": [
+    "sample-names"
+   ],
+   "evidence": "Samplenames.xlsx maps every deposited file stem to the sample name used in the manuscript: 'Sample names used in the manuscript' column = DOPC liposome-1/2/3, DOPCG liposme-1/2/3, DOPG liposome-1/2/3, Human serum-1/2/3 ('Original sample names' column = dopc_chol_cleancorona_1 ... hs-3).",
+   "locators": {
+    "sample-names": "sheet1 rows 2-13, columns A (original sample names) and B (sample names used in the manuscript)"
+   }
+  },
+  {
+   "id": "sample-type",
+   "location": "characteristics[sample type] rows 1-12",
+   "value": "study sample",
+   "source_ids": [
+    "pride",
+    "sample-names"
+   ],
+   "evidence": "The deposit describes one study of liposome corona isolates and serum; nothing in the record or the sample sheet marks a control, calibration, blank, single-cell, multiplex or environmental sample. 'study sample' is the SDRF default for the rows of a study.",
+   "locators": {
+    "pride": "projectDescription, sampleProcessingProtocol",
+    "sample-names": "sheet1 rows 2-13"
+   }
+  },
+  {
+   "id": "organism",
+   "location": "characteristics[organism] rows 1-12",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "mzid"
+   ],
+   "evidence": "PRIDE organisms = NEWT:9606 Homo sapiens (human); every identified protein in the deposited mzIdentML is a human entry (e.g. P02768|ALBU_HUMAN 'Serum albumin OS=Homo sapiens').",
+   "locators": {
+    "pride": "organisms[0]",
+    "mzid": "DBSequence P02768|ALBU_HUMAN, protein description"
+   }
+  },
+  {
+   "id": "organism-part",
+   "location": "characteristics[organism part] rows 1-12",
+   "value": "blood serum",
+   "source_ids": [
+    "pride",
+    "paper",
+    "sample-names"
+   ],
+   "evidence": "The corona was formed in human serum and the serum proteins themselves were measured: the title and abstract say 'human serum', PRIDE keywords include 'Human serum', and the sample sheet names the three reference runs 'Human serum-1/2/3'. UBERON:0001977 blood serum (BTO:0000133).",
+   "locators": {
+    "paper": "title and abstract of evidence/manuscript.txt",
+    "pride": "keywords, projectDescription",
+    "sample-names": "sheet1 rows 11-13"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "organismParts[0] / sampleAttributes 'organism part' = BTO:0000131 Blood plasma",
+      "value": "blood plasma"
+     },
+     {
+      "source_id": "paper",
+      "locator": "title '... Corona Forming in Human Serum ...' and abstract 'the corona forming in human serum'",
+      "value": "human serum"
+     },
+     {
+      "source_id": "sample-names",
+      "locator": "sheet1 rows 11-13 'Human serum-1/2/3'",
+      "value": "human serum"
+     }
+    ],
+    "chosen": "blood serum",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "blood plasma"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "Sample-metadata order: paper text (and the authors' own sample names) outrank the archive structured field. Serum and plasma are different blood fractions; the study used serum (clotted blood), so the submitter's 'Blood plasma' dropdown value is the lower, coarser source."
+   }
+  },
+  {
+   "id": "biological-replicate",
+   "location": "characteristics[biological replicate] rows 1-12",
+   "value": "1, 2, 3 (three per sample group)",
+   "source_ids": [
+    "sample-names",
+    "paper"
+   ],
+   "evidence": "Samplenames.xlsx gives three separately named samples per formulation and three for human serum (-1, -2, -3), each with its own deposited raw file, and the abstract states 'mass spectrometry of replicate corona isolations showed excellent reproducibility', i.e. separate isolations rather than reinjections of one isolate; they are therefore three biological replicates. Whether the three human-serum runs come from three independent serum donations and how many serum batches were used is still unstated (recorded as an uncertainty).",
+   "locators": {
+    "sample-names": "sheet1 rows 2-13",
+    "paper": "evidence/manuscript.txt, abstract: 'mass spectrometry of replicate corona isolations showed excellent reproducibility'"
+   }
+  },
+  {
+   "id": "sample-group",
+   "location": "characteristics[sample group] rows 1-12",
+   "value": "DOPC liposome, DOPCG liposome, DOPG liposome, human serum",
+   "source_ids": [
+    "sample-names",
+    "pride"
+   ],
+   "evidence": "The manuscript sample names in Samplenames.xlsx fall into four groups that follow the liposome formulation (DOPC, DOPC/DOPG, DOPG) plus the human-serum reference runs. projectDescription: 'liposomes of different charge were prepared by mixing negatively charged and zwitterionic lipids to different ratios. The series obtained was used as a model system'.",
+   "locators": {
+    "sample-names": "sheet1 rows 2-13",
+    "pride": "projectDescription"
+   }
+  },
+  {
+   "id": "factor-sample-group",
+   "location": "factor value[sample group] rows 1-12",
+   "value": "DOPC liposome, DOPCG liposome, DOPG liposome, human serum",
+   "source_ids": [
+    "sample-names",
+    "pride"
+   ],
+   "evidence": "The compared variable is the liposome formulation whose corona was isolated (DOPC vs DOPC/DOPG vs DOPG), with the human-serum runs as the serum reference; projectDescription: 'the amount and identity of the most abundant proteins adsorbed from serum differed' between formulations.",
+   "locators": {
+    "sample-names": "sheet1 rows 2-13",
+    "pride": "projectDescription"
+   }
+  },
+  {
+   "id": "assay-name",
+   "location": "assay name rows 1-12",
+   "value": "raw file stem (dopc_chol_cleancorona_1 ... hs_3)",
+   "source_ids": [
+    "pride-files",
+    "spec"
+   ],
+   "evidence": "One raw file per sample; the SDRF builder sets assay name to the file stem, and the contract requires assay name unique per (source name, comment[label]).",
+   "locators": {
+    "pride-files": "files[]",
+    "spec": "ms-proteomics@2.0.0 assay name rule"
+   }
+  },
+  {
+   "id": "technology-type",
+   "location": "technology type rows 1-12",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec",
+    "pride"
+   ],
+   "evidence": "Value fixed by the ms-proteomics template the SDRF declares; the deposit is a shotgun LC-MS/MS experiment (experimentTypes PRIDE:0000429 Shotgun proteomics).",
+   "locators": {
+    "spec": "sdrf-templates/ms-proteomics@2.0.0",
+    "pride": "experimentTypes"
+   }
+  },
+  {
+   "id": "data-file",
+   "location": "comment[data file] rows 1-12",
+   "value": "the 12 deposited .raw files",
+   "source_ids": [
+    "pride-files"
+   ],
+   "evidence": "Each SDRF row names one deposited raw file exactly as PRIDE lists it; the deposit has 12 raw files and every one is claimed by exactly one row.",
+   "locators": {
+    "pride-files": "files[] = dopc_chol_cleancorona_1.raw ... hs_3.raw"
+   }
+  },
+  {
+   "id": "sdrf-version",
+   "location": "comment[sdrf version] rows 1-12",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Every new SDRF declares the released SDRF-Proteomics specification version; the core templates are at v2.0.0 in templates.yaml.",
+   "locators": {
+    "spec": "sdrf-proteomics README.adoc :spec-version:, sdrf-templates/templates.yaml"
+   }
+  },
+  {
+   "id": "sdrf-template",
+   "location": "comment[sdrf template] rows 1-12",
+   "value": "NT=ms-proteomics;VV=v2.0.0 and NT=human;VV=v1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "MS shotgun proteomics of human material: core ms-proteomics v2.0.0 (latest) plus the released organism template human v1.1.0.",
+   "locators": {
+    "spec": "sdrf-templates/templates.yaml (ms-proteomics latest 2.0.0, human latest 1.1.0)"
+   }
+  },
+  {
+   "id": "annotation-tool",
+   "location": "comment[sdrf annotation tool] rows 1-12",
+   "value": "NT=sdrf-tools;VV=v0.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The file was produced by sdrf-tools build (version 0.1.0) from samples.tsv/technical.tsv; no earlier SDRF existed to preserve provenance from.",
+   "locators": {
+    "spec": "annotation-tool format NT=name;VV=vX.Y.Z"
+   }
+  },
+  {
+   "id": "acquisition-method",
+   "location": "comment[proteomics data acquisition method] rows 1-12",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "raw-qc",
+    "mzid",
+    "pride"
+   ],
+   "evidence": "prideQC reads data-dependent acquisition (inferred) in 12/12 raw files, and the deposited search is an ms-ms search (MS:1001083) with MS2 identifications for every run; PRIDE experimentTypes is PRIDE:0000429 Shotgun proteomics. No readable primary text states DDA/DIA in words: the paper Methods are not retrievable (see limitations) and the PRIDE record has no acquisition-method field, so DDA is the only supported reading (recorded as an uncertainty). Check message and lookup recorded for the parent-term rule: parse_sdrf validate-sdrf emits 'could not check that pride:0000627 is under parent term PRIDE:0000659 without a live ontology lookup' only in offline mode; with the network available the same validation exits 0 without that warning, and sdrf-tools ols PRIDE:0000627 resolves to 'Data-dependent acquisition' (PRIDE ontology).",
+   "locators": {
+    "raw-qc": "PXD017776.sheet.md raw-file QC table, 'acquisition method: Data-dependent acquisition, 12/12, inferred'",
+    "mzid": "SpectrumIdentificationProtocol/SearchType MS:1001083 ms-ms search",
+    "pride": "experimentTypes PRIDE:0000429 Shotgun proteomics; sdrf-tools ols PRIDE:0000627 -> 'Data-dependent acquisition' (pride); parse_sdrf validate-sdrf -t ms-proteomics -t human exit 0"
+   }
+  },
+  {
+   "id": "instrument",
+   "location": "comment[instrument] rows 1-12",
+   "value": "NT=Q Exactive Plus;AC=MS:1002634",
+   "source_ids": [
+    "raw-qc",
+    "pride"
+   ],
+   "evidence": "prideQC reads instrument model 'Q Exactive Plus Orbitrap' from all 12 raw-file headers (observed, 12/12); MS:1002634 Q Exactive Plus is the matching PSI-MS term.",
+   "locators": {
+    "raw-qc": "PXD017776.sheet.md raw-file QC table, 'instrument model: Q Exactive Plus Orbitrap, 12/12, observed'; PXD017776.prefill.json instrument",
+    "pride": "instruments[0] MS:1001911 Q Exactive"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw-qc",
+      "locator": "raw-file headers of all 12 runs",
+      "value": "Q Exactive Plus"
+     },
+     {
+      "source_id": "pride",
+      "locator": "instruments[0] = MS:1001911",
+      "value": "Q Exactive"
+     }
+    ],
+    "chosen": "NT=Q Exactive Plus;AC=MS:1002634",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "Acquisition order: raw-file header ('observed') outranks the archive structured field; the PRIDE dropdown records the parent model Q Exactive."
+   }
+  },
+  {
+   "id": "cleavage-agent",
+   "location": "comment[cleavage agent details] rows 1-12",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "mzid",
+    "pride"
+   ],
+   "evidence": "The deposited PEAKS mzIdentML search protocol declares one enzyme: EnzymeName MS:1001251 Trypsin, semiSpecific=false, missedCleavages=2, cleavage site regexp (?<=[KR])(?!P). The PRIDE record does not describe the digest at all (no sampleProcessingProtocol step), so the deposited search parameter is the available source.",
+   "locators": {
+    "mzid": "SpectrumIdentificationProtocol/Enzymes/Enzyme ENZ_0",
+    "pride": "sampleProcessingProtocol (silent on digestion)"
+   }
+  },
+  {
+   "id": "label",
+   "location": "comment[label] rows 1-12",
+   "value": "label free sample",
+   "source_ids": [
+    "pride",
+    "raw-qc"
+   ],
+   "evidence": "PRIDE quantificationMethods is empty and no labelling keyword appears in the record; prideQC finds no TMT/iTRAQ reporter-ion signal in any of the 12 runs and only a minority SILAC-like precursor signature. The search protocol defines no isobaric or SILAC modification.",
+   "locators": {
+    "pride": "quantificationMethods, identifiedPTMStrings",
+    "raw-qc": "PXD017776.sheet.md 'Isobaric reporter ions' (no reporter-ion signal in 12 runs)"
+   }
+  },
+  {
+   "id": "fraction",
+   "location": "comment[fraction identifier] rows 1-12",
+   "value": "1",
+   "source_ids": [
+    "pride-files",
+    "sample-names"
+   ],
+   "evidence": "Each sample was injected once: 12 samples and exactly 12 raw files, one per sample in Samplenames.xlsx; there is no fractionation (no fraction numbering in the file names or the sample sheet).",
+   "locators": {
+    "pride-files": "files[]",
+    "sample-names": "sheet1 rows 2-13"
+   }
+  },
+  {
+   "id": "dissociation-method",
+   "location": "comment[dissociation method] rows 1-12",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "raw-qc"
+   ],
+   "evidence": "Instrument method inside the deposited raw files: '<Fragmentation_HCD FullInternalName=\"decimal?\" EnergyType=\"normalized\">28</Fragmentation_HCD>' (HCD, beam-type CID). prideQC reports 'beam-type collision-induced dissociation (MS:1000422)', observed, 12/12 runs; the prefill records the same as basis 'raw' with ambiguous=false.",
+   "locators": {
+    "raw-qc": "PXD017776.prefill.json dissociation_method.evidence (instrument method of dopg_chol_cleancorona_2.raw, hs_3.raw); PXD017776.sheet.md QC table 'dissociation: beam-type collision-induced dissociation, 12/12, observed'"
+   }
+  },
+  {
+   "id": "collision-energy",
+   "location": "comment[collision energy] rows 1-12",
+   "value": "28 NCE",
+   "source_ids": [
+    "raw-qc"
+   ],
+   "evidence": "Same HCD fragmentation method in every raw file: normalized collision energy 28 (EnergyType='normalized' = NCE); prideQC reports 28 eV for 12/12 runs, observed.",
+   "locators": {
+    "raw-qc": "PXD017776.sheet.md QC table 'collision energy: 28 eV, 12/12, observed'; prefill dissociation_method.evidence"
+   }
+  },
+  {
+   "id": "precursor-tolerance",
+   "location": "comment[precursor mass tolerance] rows 1-12",
+   "value": "10 ppm",
+   "source_ids": [
+    "mzid"
+   ],
+   "evidence": "Deposited search parameters: ParentTolerance search tolerance plus/minus = 10.0, unitAccession UO:0000169 parts per million.",
+   "locators": {
+    "mzid": "SpectrumIdentificationProtocol/ParentTolerance"
+   }
+  },
+  {
+   "id": "fragment-tolerance",
+   "location": "comment[fragment mass tolerance] rows 1-12",
+   "value": "0.02 Da",
+   "source_ids": [
+    "mzid"
+   ],
+   "evidence": "Deposited search parameters: FragmentTolerance search tolerance plus/minus = 0.02, unitAccession UO:0000221 dalton.",
+   "locators": {
+    "mzid": "SpectrumIdentificationProtocol/FragmentTolerance"
+   }
+  },
+  {
+   "id": "modifications",
+   "location": "comment[modification parameters] rows 1-12 (3 columns)",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Any N-term;MT=Variable",
+   "source_ids": [
+    "mzid",
+    "pride",
+    "spec"
+   ],
+   "evidence": "The deposited search protocol (hs_1_PXD.mzID.gz) lists exactly three SearchModification entries: Carbamidomethyl on C, massDelta 57.021465, fixedMod true (UNIMOD:4); Oxidation on M, massDelta 15.994915, fixedMod false (UNIMOD:35); and Acetyl, residues='.', massDelta 42.010567, fixedMod false, carrying SpecificityRules cvParam MS:1001189 (UNIMOD:1) - the only specificity rule in the protocol. sdrf-tools ols resolves MS:1001189 as 'modification specificity peptide N-term'; the protein-specific rule is a different term, MS:1002057 'modification specificity protein N-term', which the deposited file does not use. The search therefore acetylated peptide N-termini, including the N-terminus of internal peptides: the only two acetylated peptides in the file carry the modification at location 0 of PEPTIDE_104719 (VNPTVFFDIAVDGEPLGR) and PEPTIDE_105645 (VFPLSLCSTQPDGNVVIACLVQGFFPQEPLSVTWSESGQGVTAR) while their PeptideEvidence start at 2 and 8, which a Protein-N-term-only search could not have assigned. The SDRF consequently writes PP=Any N-term with no TA (a terminal position that applies to any residue needs no target residue; SDRF-Proteomics README.adoc 'Position in the polypeptide' lists Anywhere, Protein N-term, Protein C-term, Any N-term, Any C-term). PRIDE identifiedPTMStrings lists the same three PTMs (UNIMOD:4, UNIMOD:35, UNIMOD:1) together with their PSI-MOD equivalents MOD:00397 iodoacetamide derivatized residue and MOD:00425 monohydroxylated residue.",
+   "locators": {
+    "mzid": "SpectrumIdentificationProtocol/ModificationParams (3 SearchModification elements; the Acetyl entry's SpecificityRules is MS:1001189); SpectrumIdentificationResult peptide PEPTIDE_104719, PEPTIDE_105645 with location 0 and PeptideEvidence start 2 / 8",
+    "pride": "identifiedPTMStrings",
+    "spec": "sdrf-proteomics README.adoc 'Position in the polypeptide' (PP values); sdrf-tools ols MS:1001189 = 'modification specificity peptide N-term', MS:1002057 = 'modification specificity protein N-term'"
+   }
+  }
+ ],
+ "limitations": [
+  "The full text of the publication (Acta Biomater 2020, doi:10.1016/j.actbio.2020.02.018, PMID 32081780) could not be retrieved, re-checked this round: Europe PMC core metadata reports pmcid=null, inEPMC=N, hasPDF=N, hasSuppl=N (no open full text, https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1016/j.actbio.2020.02.018&format=json&resultType=core), and the only open copy Unpaywall lists (research.rug.nl/files/125084417/1_s2.0_S1742706120300970_main.pdf) plus the publisher landing page answer HTTP 403 behind a Cloudflare bot check. No Methods text and no supplementary files (e.g. Supplementary Table S1 of lipid compositions) could be read; the SDRF rests on the PRIDE record, the deposited search output, the deposited sample-name sheet, the abstract and the raw-file QC.",
+  "Donor demographics (age, sex) and disease state of the human serum are not stated in the PRIDE record, the abstract or the sample sheet, and the Methods were not readable: characteristics[age], characteristics[sex] and characteristics[disease] are 'not available'.",
+  "comment[technical replicate] is absent: the abstract supports separate corona isolations rather than reinjections, but nothing states how many injections per isolate were made, and the specification forbids a placeholder '1'. The three isolates per formulation are recorded as three biological replicates.",
+  "PEAKS version disagrees between sources: the PRIDE dataProcessingProtocol names PEAKS Studio 8.5, the deposited mzIdentML declares 'PEAKS Studio 10.0 (2019-01-29)'. It is not an SDRF column; noted for the record.",
+  "comment[cleavage agent details] is taken from the search protocol in the deposited mzIdentML (Trypsin); the paper Methods, which would state the digestion enzyme directly, were not readable (see the first limitation).",
+  "The other 11 deposited mzIdentML files were not opened; hs_1_PXD.mzID.gz was read and the same PEAKS protocol is assumed for the remaining runs of the same submission (instrument, tolerances and modifications must match to have been searched together)."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[proteomics data acquisition method]",
+   "reason": "Data-dependent acquisition is not stated in a readable primary source: the paper full text is unavailable (see limitations), the PRIDE record has no acquisition-method field, and the deposited mzIdentML only shows a generic ms-ms search (MS:1001083). It is supported by three secondary sources - PRIDE experimentType PRIDE:0000429 Shotgun proteomics, the pipeline's raw-file read of all 12 runs (prideQC: data-dependent acquisition, 12/12, inferred) and the HCD/NCE 28 method prideQC read from the raw headers - but a DIA acquisition processed as a library search is not formally excluded, and a partial read of the hs_1.raw header (first 3 MB, saved as revised/downloads/hs_1.raw.head3MB) carries no plain-text instrument method, so the method could not be re-read here. The SDRF keeps DDA, the only supported reading.",
+   "candidate_sources": "the paper Methods (LC-MS/MS measurement); the instrument method section of any deposited raw file, read with a Thermo raw parser"
+  },
+  {
+   "column": "characteristics[biological replicate]",
+   "reason": "Resolved for the liposome series: the abstract (evidence/manuscript.txt) states 'mass spectrometry of replicate corona isolations showed excellent reproducibility', so the three runs per formulation are three separate corona isolations, not reinjections of one isolate. Still unstated: whether the three human-serum runs used three independent serum donations/aliquots, and how many serum batches served all formulations; they are recorded as three biological replicates on the strength of the separate sample names and files.",
+   "candidate_sources": "the paper Methods (corona isolation and serum source); PXD017776 protocol fields"
+  }
+ ]
+}

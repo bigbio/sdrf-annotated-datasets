@@ -1,0 +1,903 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD016282.sdrf.tsv",
+ "artifact_sha256": "e9a1b3a69770a0c4042ec1d989cfe48389f6df2f0d84610079a070edeef54826",
+ "dataset": "PXD016282",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json (copy of https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD016282)"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json (copy of https://www.ebi.ac.uk/pride/ws/archive/v2/files/byProject?accession=PXD016282)"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "PMID 32859632, PMCID PMC7472454, doi:10.21873/cgp.20210 (Cancer Genomics Proteomics 17(5):543-553, 2020); text at evidence/manuscript.txt"
+  },
+  {
+   "id": "rawqc",
+   "kind": "raw-file",
+   "location": "revised/downloads/PXD016282.sheet.md lines 118-155 (local copy of the pipeline's PXD016282.sheet.md: the prideQC/PRIDE-QC summary of the headers of the 36 deposited RAW files of PXD016282)"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "ontology",
+   "location": "https://api.cellosaurus.org/search/cell-line?q=CVCL_0035&format=txt and ...?q=CVCL_9555&format=txt (local copies: revised/downloads/cellosaurus_search_CVCL_0035.txt, revised/downloads/cellosaurus_search_CVCL_9555.txt); https://www.cellosaurus.org/CVCL_0035, https://www.cellosaurus.org/CVCL_9555"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4 (UBERON, CL, EFO, NCIT, DOID, MS, PRIDE ontologies)"
+  },
+  {
+   "id": "unimod",
+   "kind": "ontology",
+   "location": "https://www.unimod.org/obo/unimod.obo"
+  },
+  {
+   "id": "maxquant",
+   "kind": "search-output",
+   "location": "evidence/proteinGroups_Global.txt and evidence/proteinGroups_phosphorylation.txt (deposited MaxQuant tables: headers, experiment names, modification columns)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec (SDRF specification; templates base/sample-metadata/ms-proteomics v2.0.0, human v1.1.0, cell-lines v1.1.0)"
+  },
+  {
+   "id": "tools",
+   "kind": "code-repository",
+   "location": "/opt/sdrf-skills/tools (sdrf-tools v0.1.0)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "source-name",
+   "location": "source name rows 1-72",
+   "value": "PC-3 phospho | PC-3M phospho | PC-3 global | PC-3M global",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "files.json splits the 36 RAW files into a phospho arm (20181223_phos_SILAC_F0_1st ... 20181225_phos_SILAC_F8_2nd) and a global arm (20190217_PC3_PC3M_SILAC_250ng_FO_1st ... _F8_2nd); each arm is one SILAC mix of the two cell lines, and the paper profiles both arms (global proteome and phosphoproteome of PC-3 vs PC-3M). One source per (arm, channel), so the two channels of a shared run file stay distinct rows.",
+   "locators": {
+    "files": "submissionFileMappingSdrf / file names",
+    "paper": "Results 'Proteomics screening of phosphorylation in PCa cells'; Figure 1A"
+   }
+  },
+  {
+   "id": "sample-type",
+   "location": "characteristics[sample type] rows 1-72",
+   "value": "study sample",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Both arms measure the deposited study samples (PC-3 and PC-3M cell lines); the deposit declares no reference, pool or standard sample, so no row is 'reference sample'.",
+   "locators": {
+    "pride": "submissionType PARTIAL, sampleProcessingProtocol",
+    "paper": "Methods, Prostate cancer cell culture"
+   }
+  },
+  {
+   "id": "organism",
+   "location": "characteristics[organism] rows 1-72",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "PRIDE organism field 'Homo sapiens'; the paper works with the human prostate cancer cell lines PC-3 and PC-3M.",
+   "locators": {
+    "pride": "organism[].name",
+    "paper": "Abstract; Methods, Prostate cancer cell culture"
+   }
+  },
+  {
+   "id": "organism-part",
+   "location": "characteristics[organism part] rows 1-72",
+   "value": "prostate gland",
+   "source_ids": [
+    "paper",
+    "cellosaurus",
+    "ols"
+   ],
+   "evidence": "The samples are human prostate cancer cell lines (PC-3, PC-3M), so the tissue the cells come from is the prostate: UBERON:0002367 'prostate gland'. Cellosaurus gives the metastatic bone site as the sampling site, not as the tissue of origin. `sdrf-tools rules` warns 'prostate gland differs from the tissue of origin of cell line PC-3, lung'; that warning comes from `sdrf-tools cellline lookup PC-3` resolving to CVCL_S982 'PC-3 [Human lung carcinoma]', whereas Cellosaurus CVCL_0035 is 'PC-3', prostate carcinoma (see limitations).",
+   "locators": {
+    "paper": "Abstract 'Prostate cancer cells'; Methods",
+    "cellosaurus": "CVCL_0035 'Derived from site: Metastatic; Bone'; Disease: Carcinoma, prostate",
+    "ols": "UBERON:0002367 prostate gland"
+   }
+  },
+  {
+   "id": "cell-type",
+   "location": "characteristics[cell type] rows 1-72",
+   "value": "epithelial cell of prostate",
+   "source_ids": [
+    "paper",
+    "cellosaurus",
+    "ols"
+   ],
+   "evidence": "Inferred: PC-3 and PC-3M are adherent epithelial prostate adenocarcinoma cell lines (Cellosaurus disease 'Carcinoma, prostate'); CL:0002231 'epithelial cell of prostate' names the cell type of the cultured cells. No source states a cell type for these lines, so the narrowest defensible term was taken.",
+   "locators": {
+    "cellosaurus": "CVCL_0035 / CVCL_9555 Disease: Carcinoma, prostate",
+    "ols": "CL:0002231 epithelial cell of prostate",
+    "paper": "Methods, Prostate cancer cell culture"
+   }
+  },
+  {
+   "id": "disease",
+   "location": "characteristics[disease] rows 1-72",
+   "value": "prostate adenocarcinoma",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "PRIDE disease field 'prostate adenocarcinoma' (DOID:2526); the paper calls PC-3 and PC-3M prostate cancer (PCa) cell lines derived from a prostate adenocarcinoma patient.",
+   "locators": {
+    "pride": "disease[].name",
+    "paper": "Introduction; Methods"
+   }
+  },
+  {
+   "id": "material-type",
+   "location": "characteristics[material type] rows 1-72",
+   "value": "cell line",
+   "source_ids": [
+    "paper",
+    "cellosaurus"
+   ],
+   "evidence": "Every sample is a cultured cell line (PC-3 or PC-3M), not tissue or an organism.",
+   "locators": {
+    "paper": "Methods, Prostate cancer cell culture",
+    "cellosaurus": "CVCL_0035, CVCL_9555"
+   }
+  },
+  {
+   "id": "sex",
+   "location": "characteristics[sex] rows 1-72",
+   "value": "male",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus records both lines as male (patient 62 years old).",
+   "locators": {
+    "cellosaurus": "CVCL_0035 'Sex: Male'; CVCL_9555 'Sex: Male'"
+   }
+  },
+  {
+   "id": "ancestry-category",
+   "location": "characteristics[ancestry category] rows 1-72",
+   "value": "European ancestry",
+   "source_ids": [
+    "cellosaurus",
+    "ols"
+   ],
+   "evidence": "Both Cellosaurus entries the SDRF cites for the donor state 'CC Population: Caucasian' (CVCL_0035 'PC-3' and CVCL_9555 'PC-3M', the same donor). Mapped to the HANCESTRO term for that population: HANCESTRO:0005 'European ancestry' (the mapping named in the skill's cell-line rules, 'European' -> HANCESTRO:0005). No other source states a donor population.",
+   "locators": {
+    "cellosaurus": "CVCL_0035 line 289 and CVCL_9555 line 40 of the local copies: 'CC   Population: Caucasian.'",
+    "ols": "HANCESTRO:0005 European ancestry (sdrf-tools ols 'European ancestry' --ontology hancestro)"
+   }
+  },
+  {
+   "id": "age",
+   "location": "characteristics[age] rows 1-72",
+   "value": "62Y",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus gives the age of the patient the lines were established from (62 years) for both PC-3 and PC-3M.",
+   "locators": {
+    "cellosaurus": "CVCL_0035 'Age: 62 years'; CVCL_9555 'Age: 62 years'"
+   }
+  },
+  {
+   "id": "cell-line-pc3",
+   "location": "characteristics[cell line] rows 1-9, 19-27, rows 37-45, 55-63",
+   "value": "PC-3",
+   "source_ids": [
+    "paper",
+    "cellosaurus",
+    "ols"
+   ],
+   "evidence": "The paper names PC-3 (Korea Cell Line Bank) as one of the two lines; the value equals the EFO label EFO:0002074 'PC-3' (synonym 'PC-3 cell') so the cell-line cell resolves in CLO/BTO/EFO.",
+   "locators": {
+    "paper": "Methods, Prostate cancer cell culture",
+    "cellosaurus": "CVCL_0035 label 'PC-3'",
+    "ols": "EFO:0002074 PC-3"
+   }
+  },
+  {
+   "id": "cell-line-pc3m",
+   "location": "characteristics[cell line] rows 10-18, 28-36, rows 46-54, 64-72",
+   "value": "PC-3M cell",
+   "source_ids": [
+    "paper",
+    "cellosaurus",
+    "ols"
+   ],
+   "evidence": "The paper names PC-3M as the metastatic variant line; written as the ontology label 'PC-3M cell' (EFO:0022442, BTO:0005220) because the bare string 'PC-3M' is not an ontology label and `parse_sdrf validate-sdrf` warned about it.",
+   "locators": {
+    "paper": "Methods, Prostate cancer cell culture",
+    "cellosaurus": "CVCL_9555 label 'PC-3M'",
+    "ols": "EFO:0022442 PC-3M cell; BTO:0005220 PC-3M cell"
+   }
+  },
+  {
+   "id": "cellosaurus-accession-pc3",
+   "location": "characteristics[cellosaurus accession] rows 1-9, 19-27, rows 37-45, 55-63",
+   "value": "CVCL_0035",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus CVCL_0035 is PC-3 (prostate carcinoma). `sdrf-tools cellline lookup PC-3` returns CVCL_S982 'PC-3 [Human lung carcinoma]' with confidence 1.00; that entry is a different (lung) line and was rejected after checking api.cellosaurus.org/cellosaurus/CVCL_0035.",
+   "locators": {
+    "cellosaurus": "https://api.cellosaurus.org/cellosaurus/CVCL_0035"
+   }
+  },
+  {
+   "id": "cellosaurus-accession-pc3m",
+   "location": "characteristics[cellosaurus accession] rows 10-18, 28-36, rows 46-54, 64-72",
+   "value": "CVCL_9555",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus CVCL_9555 is PC-3M, the same prostate carcinoma patient as PC-3.",
+   "locators": {
+    "cellosaurus": "https://api.cellosaurus.org/cellosaurus/CVCL_9555"
+   }
+  },
+  {
+   "id": "cellosaurus-name",
+   "location": "characteristics[cellosaurus name] rows 1-72",
+   "value": "PC-3 for the PC-3 rows, PC-3M for the PC-3M cell rows",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "The Cellosaurus entry names are 'PC-3' (CVCL_0035) and 'PC-3M' (CVCL_9555).",
+   "locators": {
+    "cellosaurus": "CVCL_0035 'PC-3'; CVCL_9555 'PC-3M'"
+   }
+  },
+  {
+   "id": "sampling-site",
+   "location": "characteristics[sampling site] rows 1-72",
+   "value": "bone",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus 'Derived from site: Metastatic; Bone; UBERON=UBERON_0002481' for both lines; the paper states no site.",
+   "locators": {
+    "cellosaurus": "CVCL_0035, CVCL_9555 Category: Derived from site"
+   }
+  },
+  {
+   "id": "biorepository",
+   "location": "characteristics[biorepository] rows 1-72",
+   "value": "Korea Cell Line Bank",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods: the PC-3 and PC-3M cells were obtained from the Korea Cell Line Bank.",
+   "locators": {
+    "paper": "Methods, Prostate cancer cell culture ('purchased from the Korea Cell Line Bank')"
+   }
+  },
+  {
+   "id": "culture-medium",
+   "location": "characteristics[culture medium] rows 1-72",
+   "value": "Roswell Park Memorial Institute 1640 Medium",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "Methods: PC-3 was grown in SILAC RPMI 1640 (K4R6) and PC-3M in RPMI 1640 (K0R0); written as the NCIt label.",
+   "locators": {
+    "paper": "Methods, Prostate cancer cell culture",
+    "ols": "NCIT:C178973 Roswell Park Memorial Institute 1640 Medium"
+   }
+  },
+  {
+   "id": "enrichment-process",
+   "location": "characteristics[enrichment process] rows 1-9, 19-27, rows 10-18, 28-36",
+   "value": "enrichment of phosphorylated protein",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "Methods: phosphorylated peptides were enriched on a TiO2 Phosphopeptide Enrichment Kit tip (one TiO2 tip per 1 mg peptides). The global arm was not enriched, so those rows carry 'not applicable'.",
+   "locators": {
+    "paper": "Methods, 'Phosphorylated peptides, enriched by the TiO2 column'",
+    "ols": "EFO:0010806 enrichment of phosphorylated protein (child of EFO:0009090)"
+   }
+  },
+  {
+   "id": "biological-replicate",
+   "location": "characteristics[biological replicate] rows 1-72",
+   "value": "1",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "Inferred: the paper reports one SILAC labelling and one mix per arm and states no replicate number; the '1st'/'2nd' files are recorded as technical repeats (comment[technical replicate]) of that single biological sample. See uncertainties.",
+   "locators": {
+    "paper": "Methods, SILAC labelling and peptide preparation",
+    "files": "file names *_1st / *_2nd"
+   }
+  },
+  {
+   "id": "technical-replicate",
+   "location": "comment[technical replicate] rows 1-72",
+   "value": "1 for the '..._1st' files, 2 for the '..._2nd' files",
+   "source_ids": [
+    "files",
+    "paper",
+    "maxquant"
+   ],
+   "evidence": "Every run exists as a '1st' and a '2nd' measurement of the same fraction of the same SILAC mix (file-name suffix *_1st / *_2nd), and the paper reports these as repeated measurements of one mix: the Results compare technical duplicates ('coefficiency among technical duplicates'), Figure 2C is 'Correlation of technically replication of MS data', and the deposited MaxQuant tables carry the matching per-experiment 'Ratio H/L 1st'/'Ratio H/L 2nd' and 'Intensity L/H 1st/2nd' column pairs. One biological replicate per arm is kept because the paper reports a single labelling and mix per arm; each source name therefore keeps biological replicate 1 and gains technical replicate 1 and 2.",
+   "locators": {
+    "files": "2018122*_phos_SILAC_F*_1st/2nd.raw, 20190217_PC3_PC3M_SILAC_250ng_F*_1st/2nd.raw",
+    "paper": "Results, 'coefficiency among technical duplicates' (p. ~248); Figure 2C legend 'Correlation of technically replication of MS data'",
+    "maxquant": "evidence/proteinGroups_Global.txt and evidence/proteinGroups_phosphorylation.txt headers: 'Ratio H/L 1st', 'Ratio H/L 2nd', 'Intensity L 1st', 'Intensity H 2nd'"
+   }
+  },
+  {
+   "id": "factor-value",
+   "location": "factor value[cell line] rows 1-72",
+   "value": "PC-3 | PC-3M cell",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "The compared factor of the study is the cell line: the SILAC mix compares PC-3 (K4R6) with PC-3M (K0R0) in both the global and the phospho arm, so the factor value repeats characteristics[cell line] verbatim on every row ('PC-3' on rows 1-9, 19-27, 37-45, 55-63 and 'PC-3M cell' on rows 10-18, 28-36, 46-54, 64-72), including the ontology label of the PC-3M rows.",
+   "locators": {
+    "paper": "Abstract; Results 'Proteomics screening of phosphorylation in PCa cells'",
+    "files": "file names 20190217_PC3_PC3M_SILAC_250ng_* (both cell lines in one mix)"
+   }
+  },
+  {
+   "id": "assay-name",
+   "location": "assay name rows 1-72",
+   "value": "the data file name without .raw",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "One assay per data file: `sdrf-tools build` derives assay name from comment[data file]; a multiplexed file's channels share the assay and are told apart by comment[label] (spec uniqueness rule on (source name, assay name, comment[label])).",
+   "locators": {
+    "spec": "SDRF specification, uniqueness constraints"
+   }
+  },
+  {
+   "id": "technology-type",
+   "location": "technology type rows 1-72",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec",
+    "paper"
+   ],
+   "evidence": "The ms-proteomics template fixes the technology type; the paper acquires the peptides by nano-LC-MS/MS on an LTQ Orbitrap Velos.",
+   "locators": {
+    "spec": "ms-proteomics template, technology type",
+    "paper": "Methods, LC-MS analysis"
+   }
+  },
+  {
+   "id": "data-file",
+   "location": "comment[data file] rows 1-72",
+   "value": "one of the 36 deposited RAW file names",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Each comment[data file] value is a name from the deposit's file list; no row names a file that is not deposited, and every deposited .raw appears in exactly two rows (one per SILAC channel).",
+   "locators": {
+    "files": "submissionFileMappingSdrf, files[] names"
+   }
+  },
+  {
+   "id": "sdrf-version",
+   "location": "comment[sdrf version] and comment[sdrf template] rows 1-72",
+   "value": "v2.0.0; templates base/sample-metadata/ms-proteomics v2.0.0, human v1.1.0, cell-lines v1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The declared versions are the ones `parse_sdrf validate-sdrf` validated against: the installed registry reports base 2.0.0, sample-metadata 2.0.0, ms-proteomics 2.0.0, human 1.1.0, cell-lines 1.1.0.",
+   "locators": {
+    "spec": "/opt/sdrf-skills/spec template versions"
+   }
+  },
+  {
+   "id": "annotation-tool",
+   "location": "comment[sdrf annotation tool] rows 1-72",
+   "value": "NT=sdrf-tools;VV=v0.1.0",
+   "source_ids": [
+    "tools"
+   ],
+   "evidence": "The SDRF was built with sdrf-tools v0.1.0 from samples.tsv/technical.tsv/runs.tsv.",
+   "locators": {
+    "tools": "/opt/sdrf-skills/tools/__init__.py (version string)"
+   }
+  },
+  {
+   "id": "acquisition-method",
+   "location": "comment[proteomics data acquisition method] rows 1-72",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods: 'MS data were acquired in the data-dependent mode', with the 20 most abundant ions of each full scan fragmented.",
+   "locators": {
+    "paper": "Methods, LC-MS analysis"
+   }
+  },
+  {
+   "id": "instrument",
+   "location": "comment[instrument] rows 1-72",
+   "value": "NT=LTQ Orbitrap Velos;AC=MS:1001742",
+   "source_ids": [
+    "pride",
+    "paper",
+    "rawqc"
+   ],
+   "evidence": "The PRIDE record names LTQ Orbitrap Velos, the paper says the nano-LC was coupled with the LTQ Orbitrap Velos MS, and the RAW headers report the same model in 36 of 36 runs (sheet line 124 'instrument model LTQ Orbitrap Velos 36/36 observed'). Checked against the RAW header as required; all three agree, so there is no conflict to record.",
+   "locators": {
+    "pride": "instruments[].name",
+    "paper": "Methods, LC-MS analysis",
+    "rawqc": "PXD016282.sheet.md line 124"
+   }
+  },
+  {
+   "id": "cleavage-agent",
+   "location": "comment[cleavage agent details] rows 1-72",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "paper",
+    "maxquant"
+   ],
+   "evidence": "Methods: in-solution digestion with sequencing-grade modified trypsin (Promega); the deposited MaxQuant tables were searched with enzyme 'Trypsin/P', which is the search-rule variant of the same enzyme, not a different cleavage agent.",
+   "locators": {
+    "paper": "Methods, peptide preparation ('sequencing-grade modified trypsin')",
+    "maxquant": "proteinGroups header/parameters: Enzyme Trypsin/P"
+   }
+  },
+  {
+   "id": "label-medium",
+   "location": "comment[label] rows 1-9, 19-27, 37-45, 55-63 (the 36 PC-3 rows: characteristics[cell line] = 'PC-3')",
+   "value": "SILAC medium",
+   "source_ids": [
+    "paper",
+    "rawqc"
+   ],
+   "evidence": "PC-3 was SILAC-labelled in 'medium' RPMI 1640 containing K4R6 (Lys4/Arg6, Cambridge Isotope Lab) and mixed 1:1 with unlabelled PC-3M; the paper's Methods state \"PC-3 cells were cultured in SILAC RPMI 1640 media containing 'medium' (K4R6)\" and 'Lys4 and Arg6 were chosen as the isotope labels'. The label composition itself therefore comes from the paper only; the RAW-header summary adds an aggregate 'SILAC Arg+6 or Lys+6 (13C6)' precursor-mass signature (6.0201 Da) in 33 of 36 runs, which is consistent with the 13C6 arginine of this channel but cannot tell Lys4 from Lys6, so it is not used to support the lysine label. Channel name follows the spec ('SILAC medium', not a plex name); the corresponding PRIDE term is PRIDE:0000327. Covers one row of each of the 36 files: the PC-3 row of every phospho (*_phos_SILAC_F*_1st/2nd.raw) and global (20190217_PC3_PC3M_SILAC_250ng_F*_1st/2nd.raw) run.",
+   "locators": {
+    "paper": "Methods, Prostate cancer cell culture (\"SILAC RPMI 1640 media containing 'medium' (K4R6)\"; 'Lys4 and Arg6 were chosen as the isotope labels')",
+    "rawqc": "revised/downloads/PXD016282.sheet.md line 150 ('SILAC Arg+6 or Lys+6 (13C6)' 6.0201 Da, 33/36 runs)"
+   }
+  },
+  {
+   "id": "label-light",
+   "location": "comment[label] rows 10-18, 28-36, 46-54, 64-72 (the 36 PC-3M rows: characteristics[cell line] = 'PC-3M cell')",
+   "value": "SILAC light",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "PC-3M was grown in normal RPMI 1640 (K0R0, i.e. no heavy isotope), so it is the light channel of the SILAC mix; the paper's Methods say 'PC-3M cells were cultured in RPMI 1640 (K0R0)'. Channel name follows the spec ('SILAC light', not a plex name); the corresponding PRIDE term is PRIDE:0000326. Covers one row of each of the 36 files: the PC-3M cell row of every phospho (*_phos_SILAC_F*_1st/2nd.raw) and global (20190217_PC3_PC3M_SILAC_250ng_F*_1st/2nd.raw) run.",
+   "locators": {
+    "paper": "Methods, Prostate cancer cell culture ('PC-3M cells were cultured in RPMI 1640 (K0R0)')"
+   }
+  },
+  {
+   "id": "fraction-identifier",
+   "location": "comment[fraction identifier] rows 1-72",
+   "value": "1-9, from the F0-F8 token of each file name",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "Inferred from the file names: each arm was measured as nine fractions F0-F8 (plus 'FO' in the global arm, read as fraction 0). The paper documents peptide-level fractionation by high-pH reversed phase for the phospho arm only. See uncertainties.",
+   "locators": {
+    "files": "file names *_F0_*, *_F1_* ... *_F8_*, *_FO_*",
+    "paper": "Methods, TiO2 section"
+   }
+  },
+  {
+   "id": "dissociation-method",
+   "location": "comment[dissociation method] rows 1-72",
+   "value": "NT=collision-induced dissociation;AC=MS:1000133",
+   "source_ids": [
+    "rawqc",
+    "paper"
+   ],
+   "scope": {
+    "column": "comment[dissociation method]",
+    "all_rows": true,
+    "expected_rows": 72,
+    "basis": "direct"
+   },
+   "evidence": "The RAW headers report collision-induced dissociation in 36 of 36 runs (sheet line 125), which the Methods also state ('Tandem MS was obtained using the collision-induced dissociation mode'). The same paragraph later says the ions were 'fragmented in high-energy collisional dissociation mode, with 35% normalized collision energy'; the observed header value outranks that sentence under the acquisition order.",
+   "locators": {
+    "rawqc": "PXD016282.sheet.md line 125",
+    "paper": "Methods, LC-MS analysis (both sentences)"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "rawqc",
+      "locator": "PXD016282.sheet.md line 125: dissociation 36/36 observed",
+      "value": "collision-induced dissociation (MS:1000133)"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Methods, LC-MS analysis: 'Tandem MS was obtained using the collision-induced dissociation mode'",
+      "value": "collision-induced dissociation"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Methods, LC-MS analysis: 'were fragmented in high-energy collisional dissociation mode, with 35% normalized collision energy'",
+      "value": "high-energy collisional dissociation"
+     }
+    ],
+    "chosen": "NT=collision-induced dissociation;AC=MS:1000133",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "high-energy collisional dissociation"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "An observed RAW-header value outranks the paper (gather-context, acquisition class), and the paper contradicts itself within one paragraph; 36/36 headers say CID. The 35% normalized collision energy belongs to the rejected HCD sentence, which is why comment[collision energy] is left 'not available'."
+   }
+  },
+  {
+   "id": "fractionation-method",
+   "location": "comment[fractionation method] rows 1-9, 19-27, rows 10-18, 28-36",
+   "value": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564",
+   "source_ids": [
+    "paper"
+   ],
+   "scope": {
+    "column": "comment[fractionation method]",
+    "runs": [
+     {
+      "data_file": "20181223_phos_SILAC_F0_1st.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181224_phos_SILAC_F1_1st.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181224_phos_SILAC_F2_1st.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181224_phos_SILAC_F3_1st.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181224_phos_SILAC_F4_1st.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181224_phos_SILAC_F5_1st.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181224_phos_SILAC_F6_1st.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181224_phos_SILAC_F7_1st.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181224_phos_SILAC_F8_1st.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181225_phos_SILAC_F0_2nd.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181225_phos_SILAC_F1_2nd.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181225_phos_SILAC_F2_2nd.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181225_phos_SILAC_F3_2nd.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181225_phos_SILAC_F4_2nd.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181225_phos_SILAC_F5_2nd.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181225_phos_SILAC_F6_2nd.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181225_phos_SILAC_F7_2nd.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181225_phos_SILAC_F8_2nd.raw",
+      "all_labels": true
+     }
+    ],
+    "basis": "direct"
+   },
+   "evidence": "Methods: 'Eluted peptides were fractionated, using a high-pH, reversed-phase, peptide fractionation kit (Thermo Fisher Scientific)' before the phospho LC-MS runs, which matches the nine F0-F8 fractions of the phospho arm.",
+   "locators": {
+    "paper": "Methods, 'Phosphorylated peptides, enriched by the TiO2 column'"
+   }
+  },
+  {
+   "id": "reduction-reagent",
+   "location": "comment[reduction reagent] rows 1-72",
+   "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods: proteins were reduced with 5 mM DTT at 56 degrees C for 30 min.",
+   "locators": {
+    "paper": "Methods, peptide preparation"
+   }
+  },
+  {
+   "id": "alkylation-reagent",
+   "location": "comment[alkylation reagent] rows 1-72",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods: alkylation with 15 mM iodoacetamide at room temperature for 45 min.",
+   "locators": {
+    "paper": "Methods, peptide preparation"
+   }
+  },
+  {
+   "id": "mod-carbamidomethyl",
+   "location": "comment[modification parameters] rows 1-72",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+   "source_ids": [
+    "paper",
+    "unimod"
+   ],
+   "evidence": "Fixed carbamidomethyl on cysteine follows from the iodoacetamide alkylation in the Methods; the deposited MaxQuant tables carry a 'Carbamidomethyl (C)' fixed modification column.",
+   "locators": {
+    "paper": "Methods, peptide preparation (IAA)",
+    "unimod": "UNIMOD:4 Carbamidomethyl"
+   }
+  },
+  {
+   "id": "mod-oxidation",
+   "location": "comment[modification parameters] rows 1-72",
+   "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "pride",
+    "unimod"
+   ],
+   "evidence": "PRIDE data-processing protocol lists 'Oxidation' among the variable modifications of the MaxQuant search.",
+   "locators": {
+    "pride": "protocols[].protocolSteps, data processing 'Variable modifications: Oxidation; Acetyl (Protein N-term); Phosphorylation'",
+    "unimod": "UNIMOD:35 Oxidation"
+   }
+  },
+  {
+   "id": "mod-acetyl",
+   "location": "comment[modification parameters] rows 1-72",
+   "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+   "source_ids": [
+    "pride",
+    "unimod"
+   ],
+   "evidence": "PRIDE data-processing protocol lists 'Acetyl (Protein N-term)' as a variable modification.",
+   "locators": {
+    "pride": "data processing protocol",
+    "unimod": "UNIMOD:1 Acetyl"
+   }
+  },
+  {
+   "id": "mod-phospho",
+   "location": "comment[modification parameters] rows 1-9, 19-27, rows 10-18, 28-36",
+   "value": "NT=Phospho;AC=UNIMOD:21;TA=S,T,Y,H;MT=Variable",
+   "source_ids": [
+    "pride",
+    "paper",
+    "unimod",
+    "maxquant"
+   ],
+   "scope": {
+    "column": "comment[modification parameters]",
+    "runs": [
+     {
+      "data_file": "20181223_phos_SILAC_F0_1st.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181224_phos_SILAC_F1_1st.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181224_phos_SILAC_F2_1st.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181224_phos_SILAC_F3_1st.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181224_phos_SILAC_F4_1st.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181224_phos_SILAC_F5_1st.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181224_phos_SILAC_F6_1st.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181224_phos_SILAC_F7_1st.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181224_phos_SILAC_F8_1st.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181225_phos_SILAC_F0_2nd.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181225_phos_SILAC_F1_2nd.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181225_phos_SILAC_F2_2nd.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181225_phos_SILAC_F3_2nd.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181225_phos_SILAC_F4_2nd.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181225_phos_SILAC_F5_2nd.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181225_phos_SILAC_F6_2nd.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181225_phos_SILAC_F7_2nd.raw",
+      "all_labels": true
+     },
+     {
+      "data_file": "20181225_phos_SILAC_F8_2nd.raw",
+      "all_labels": true
+     }
+    ],
+    "basis": "direct"
+   },
+   "evidence": "PRIDE lists 'Phosphorylation' among the variable modifications; the paper's Methods (Database search) state 'for the phosphorylated peptide analysis data search, phosphorylation (SYTH) was added as an option in the variable modifications', so histidine is part of the searched target set; the deposited evidence/proteinGroups_phosphorylation.txt header carries the columns 'phosphorylation(STHY) site IDs' and 'phosphorylation(STHY) site positions', i.e. the MaxQuant modification was defined on S,T,Y,H, and the Results detect and validate phospho-histidine (anti-phosphohistidine antibody). The modification applies to the phospho arm only; in the global arm the same position holds 'not applicable'.",
+   "locators": {
+    "pride": "data processing protocol (variable modifications)",
+    "paper": "Methods, Database search ('phosphorylation (SYTH) was added as an option in the variable modifications'); Results, phosphorylation patterns of Ser/Thr/Tyr/His",
+    "unimod": "UNIMOD:21 Phospho",
+    "maxquant": "evidence/proteinGroups_phosphorylation.txt header: 'phosphorylation(STHY) site IDs', 'phosphorylation(STHY) site positions'"
+   }
+  },
+  {
+   "id": "mod-silac-arg6",
+   "location": "comment[modification parameters] rows 1-72",
+   "value": "NT=Label:13C(6);AC=UNIMOD:188;TA=R;MT=Variable",
+   "source_ids": [
+    "paper",
+    "unimod",
+    "rawqc"
+   ],
+   "evidence": "Methods: PC-3 was labelled with Arg6 (13C6 arginine: 'Lys4 and Arg6 were chosen as the isotopes', 'K4R6'); the RAW-header summary shows the consistent aggregate 13C6 SILAC signature ('SILAC Arg+6 or Lys+6 (13C6)', 6.0201 Da, 33/36 runs). UNIMOD:188 is 'Label:13C(6)'.",
+   "locators": {
+    "paper": "Methods, Prostate cancer cell culture",
+    "unimod": "UNIMOD:188 Label:13C(6)",
+    "rawqc": "revised/downloads/PXD016282.sheet.md line 150"
+   }
+  },
+  {
+   "id": "mod-silac-lys4",
+   "location": "comment[modification parameters] rows 1-72",
+   "value": "NT=Label:2H(4);AC=UNIMOD:481;TA=K;MT=Variable",
+   "source_ids": [
+    "paper",
+    "unimod"
+   ],
+   "evidence": "Methods: PC-3 was labelled with Lys4 (2H4 lysine) in the same mix. UNIMOD:481 is 'Label:2H(4)', documented for SILAC experiments.",
+   "locators": {
+    "paper": "Methods, Prostate cancer cell culture ('K4R6')",
+    "unimod": "UNIMOD:481 Label:2H(4)"
+   }
+  },
+  {
+   "id": "ms1-scan-range",
+   "location": "comment[ms1 scan range] rows 1-72",
+   "value": "300m/z-1800m/z",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods: 'The precursor ion scans, ranging from m/z 300-1,800, were acquired at a resolution of 60,000'.",
+   "locators": {
+    "paper": "Methods, LC-MS analysis"
+   }
+  }
+ ],
+ "limitations": [
+  "No MaxQuant parameter file (mqpar.xml) and no msms.txt are deposited: files.json lists 36 RAW files plus proteinGroups_Global.txt and proteinGroups_phosphorylation.txt. Precursor and fragment mass tolerances, the fixed-modification list and the search enzyme are therefore known only from the two proteinGroups headers and the Methods, so comment[precursor mass tolerance] and comment[fragment mass tolerance] are 'not available' rather than filled with MaxQuant defaults (10/20 ppm was never used).",
+  "comment[collision energy] is 'not available': the RAW-header summary reports an observed collision energy of 35 eV for 20 of 36 runs and 28 eV for 16 (revised/downloads/PXD016282.sheet.md line 126) but gives no per-file mapping. Checked for one: the per-run PRIDE-QC exports that the pipeline holds (qc_public/PXD016282/*.mzQC) carry only aggregate metrics - acquisition-method evidence, MS-level coverage, reporter-ion evidence, putative modification mass shifts - and no collision-energy metric, and their per-run annotations.tsv files are unreadable symlinks, so the two values cannot be assigned to files from the evidence available here; the RAW files themselves were not downloaded. The paper's '35% normalized collision energy' belongs to the HCD sentence that is rejected on comment[dissociation method]. The column therefore stays 'not available' and the gap is also stated in PXD016282.revision.md.",
+  "The 36 RAW files were not downloaded (Orbitrap runs of hundreds of MB each; the sheet already summarises the headers of all 36), so the per-run evidence for instrument, dissociation and label is the RAW-header summary in PXD016282.sheet.md (prideQC), not a fresh header read.",
+  "The deposited MaxQuant version disagrees between sources: the PRIDE record says 1.3.0.5, the paper says 'MaxQuant version 1.5'. The SDRF has no search-engine-version column, so the disagreement is recorded here only; it does not change any annotated value.",
+  "`sdrf-tools rules` warns that characteristics[organism part] 'prostate gland' differs from the tissue of origin of cell line PC-3, 'lung'. Check message (verbatim): 'WARNING (organism-part, rows 1-9, 19-21...): `prostate gland` differs from the tissue of origin of cell line PC-3, lung (Cellosaurus); keep it only if the paper gives this site. Suggested: `lung`.' The tool's own lookup is wrong here: `sdrf-tools cellline lookup PC-3` returned CVCL_S982 'PC-3 [Human lung carcinoma]' (confidence 1.00), while a direct check of https://api.cellosaurus.org/cellosaurus/CVCL_0035 returns CVCL_0035 'PC-3', prostate carcinoma, and CVCL_9555 'PC-3M' the same. The paper's lines are prostate cancer lines from the Korea Cell Line Bank, so 'prostate gland' was kept and the suggested 'lung' rejected.",
+  "`parse_sdrf convert-openms` fails with 'Cannot read precursor mass tolerance: not available'. The value is genuinely not stated in any deposited or published source, so it was not invented to make the conversion pass; the SDRF itself passes `parse_sdrf validate-sdrf` and `sdrf-tools check`/`structure`/`reconcile`.",
+  "comment[label] carries the bare channel name ('SILAC medium'/'SILAC light') because that is the form the SDRF specification and `sdrf-tools build` use; the matching PRIDE accessions (PRIDE:0000327 medium, PRIDE:0000326 light) are recorded in the label claims rather than in the cell.",
+  "Step 9.5 is handed to an external reviewer: this work directory is outside git and the caller runs `sdrf-adversarial-review` in a fresh context, so no provenance record, review entry or gate approval was produced here (status REVIEW_PENDING_EXTERNAL).",
+  "characteristics[ancestry category] is filled from Cellosaurus, not from the paper: both lines state 'CC   Population: Caucasian' for the donor, mapped to HANCESTRO:0005 'European ancestry'. The paper states no donor population; the value describes the cell-line donor, not an experiment variable."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[fraction identifier]",
+   "reason": "The global arm names its first fraction 'FO' (letters), read as fraction 0 -> identifier 1; it could be an unbound flow-through rather than fraction 0. The ordering of F0-F8 as identifiers 1-9 also assumes the kit's elution order.",
+   "candidate_sources": [
+    "files",
+    "paper"
+   ]
+  },
+  {
+   "column": "comment[fractionation method]",
+   "reason": "The global arm also has nine fractions (F0-F8/FO) but the Methods describe high-pH reversed-phase fractionation only for the eluted phosphopeptides; the global rows therefore carry 'not available'. A global fractionation step would make hpHRP the value for those rows too.",
+   "candidate_sources": [
+    "paper",
+    "rawqc"
+   ]
+  },
+  {
+   "column": "characteristics[cell type]",
+   "reason": "No source states a cell type for PC-3/PC-3M; 'epithelial cell of prostate' (CL:0002231) is inferred from the lines' epithelial prostate adenocarcinoma origin.",
+   "candidate_sources": [
+    "cellosaurus",
+    "paper"
+   ]
+  },
+  {
+   "column": "characteristics[cell line]",
+   "reason": "The PC-3M rows carry the ontology label 'PC-3M cell' (EFO:0022442 / BTO:0005220) instead of the deposit's spelling 'PC-3M', so that the cell resolves in CLO/BTO/EFO; the PC-3 rows use the EFO label 'PC-3'.",
+   "candidate_sources": [
+    "ols"
+   ]
+  },
+  {
+   "column": "comment[collision energy]",
+   "reason": "Two collision energies are observed (35 eV in 20 runs, 28 eV in 16) and the paper's 35% NCE belongs to the rejected HCD sentence. No per-file mapping exists in the available evidence (the per-run QC exports carry no collision-energy metric and the RAW files were not downloaded), so the column stays 'not available'.",
+   "candidate_sources": [
+    "raw files of the 36 runs (per-run header)",
+    "submitter/lab records"
+   ]
+  }
+ ]
+}

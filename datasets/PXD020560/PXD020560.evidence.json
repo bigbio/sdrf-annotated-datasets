@@ -1,0 +1,471 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD020560.sdrf.tsv",
+  "artifact_sha256": "7f71cb4a3b1e37edf1248adafc95ae1d1b476b68a46731bb13680d54ade0b9d7",
+  "dataset": "PXD020560",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json (PRIDE API record for PXD020560, https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD020560)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt (Meier-Menches et al., Chemistry 2020, doi:10.1002/chem.202003495, PMID 32902006, PMCID PMC7756355)"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json (PRIDE file list of PXD020560, ftp.pride.ebi.ac.uk/pride/data/archive/2020/09/PXD020560/)"
+    },
+    {
+      "id": "mzid",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/09/PXD020560/A2780_CYT_Con_3.mzid.gz (one deposited identification file, opened and parsed: AnalysisProtocolCollection/SpectrumIdentificationProtocol)"
+    },
+    {
+      "id": "rawqc",
+      "kind": "raw-file",
+      "location": "PXD020560.sheet.md, section 'Raw-file QC (prideQC)' and PXD020560.prefill.json field dissociation_method.evidence (instrument method read from the headers of all 24 deposited RAW files)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "sdrf-tools cellline lookup A2780 -> Cellosaurus CVCL_0134 (Tissue: Ovary; Sex: Female; Disease: Ovarian endometrioid adenocarcinoma)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "sdrf-tools verify / sdrf-tools ols against EBI OLS (MS, UNIMOD, PRIDE, MONDO, UBERON, NCBITaxon, NCIT)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-24",
+      "value": "study sample",
+      "source_ids": ["pride", "paper"],
+      "evidence": "The deposit and the paper describe one shotgun-proteomics experiment on treated and control A2780 cultures; nothing calls any run a control/calibration/blank/environmental sample in the SDRF sense (the 'controls' are DMSO vehicle arms of the study, carried in factor value[compound]). 'study sample' is therefore the sample type of every run.",
+      "locators": {
+        "pride": "projectDescription and sampleProcessingProtocol",
+        "paper": "Results and Discussion, 'Mass spectrometry-based shotgun proteomics was applied ...'"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-24",
+      "value": "Homo sapiens",
+      "source_ids": ["pride", "paper", "ols"],
+      "evidence": "PRIDE organisms = NEWT:9606 Homo sapiens; the paper works with the human ovarian cancer cell line A2780.",
+      "locators": {
+        "pride": "organisms[0] = NEWT:9606 Homo sapiens (human)",
+        "paper": "Methods: 'The ovarian cancer cell line (A2780) ...'",
+        "ols": "NCBITaxon:9606 = Homo sapiens (verified)"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-24",
+      "value": "ovary",
+      "source_ids": ["paper", "cellosaurus", "pride", "ols"],
+      "evidence": "A2780 is a cell line, so the organism part is its tissue of origin: Cellosaurus CVCL_0134 gives Tissue = Ovary; the paper calls A2780 'the ovarian cancer cell line'. The PRIDE dropdown values ('Cell culture' BTO:0000214, 'Epithelial cell' CL:0000066) are not organism parts and were not used.",
+      "locators": {
+        "paper": "Methods, Cell culture: 'The ovarian cancer cell line (A2780) was kindly provided by Thomas Grunt'",
+        "cellosaurus": "sdrf-tools cellline lookup A2780: Tissue: Ovary",
+        "pride": "organismParts = [Epithelial cell (CL:0000066), Cell culture (BTO:0000214)]",
+        "ols": "UBERON:0000992 = ovary (verified)"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "locator": "organismParts / sampleAttributes[organism part]", "value": "Cell culture (BTO:0000214); Epithelial cell (CL:0000066)"},
+          {"source_id": "cellosaurus", "locator": "cellline lookup A2780, field Tissue", "value": "Ovary"},
+          {"source_id": "paper", "locator": "Methods, Cell culture", "value": "ovarian cancer cell line A2780"}
+        ],
+        "chosen": "ovary",
+        "rejected": [
+          {"source_id": "pride", "value": "Cell culture (BTO:0000214); Epithelial cell (CL:0000066)"}
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The archive's organism-part field is a submitter dropdown and holds 'cell culture'/'epithelial cell', which are not organism parts; the published description and the cell line's Cellosaurus record (tissue of origin) outrank it. For a cell line the organism part is the tissue of origin, per the cell-line rule in the annotation brief."
+      }
+    },
+    {
+      "id": "cell-line",
+      "location": "characteristics[cell line] rows 1-24",
+      "value": "A2780",
+      "source_ids": ["paper", "cellosaurus", "files"],
+      "evidence": "The paper names the cell line A2780 repeatedly; every deposited run name starts with A2780.",
+      "locators": {
+        "paper": "Methods, Cell culture: 'The ovarian cancer cell line (A2780)'",
+        "cellosaurus": "Cell line: A2780, match exact (confidence 1.00)",
+        "files": "files.json files[] = A2780_CYT_Au_1.raw ... A2780_NE_Con_6.raw"
+      }
+    },
+    {
+      "id": "cellosaurus-accession",
+      "location": "characteristics[cellosaurus accession] rows 1-24",
+      "value": "CVCL_0134",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus record for A2780 is CVCL_0134 (sdrf-tools cellline lookup, exact match).",
+      "locators": {"cellosaurus": "Cellosaurus: A2780 (CVCL_0134); synonyms A2780PAR; A2780S; NAN; A-2780; 2780"},
+      "scope": {"column": "characteristics[cellosaurus accession]", "all_rows": true, "expected_rows": 24, "basis": "direct"}
+    },
+    {
+      "id": "cellosaurus-name",
+      "location": "characteristics[cellosaurus name] rows 1-24",
+      "value": "A2780",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus preferred name of CVCL_0134 is A2780.",
+      "locators": {"cellosaurus": "Cell line: A2780"}
+    },
+    {
+      "id": "culture-medium",
+      "location": "characteristics[culture medium] rows 1-24",
+      "value": "Roswell Park Memorial Institute 1640 Medium",
+      "source_ids": ["paper", "ols"],
+      "evidence": "The paper states 'A2780 cells were cultured in RPMI-1640 medium including l-glutamine ... 10 % foetal calf serum ... 1 % penicillin/streptomycin'. The NCIT label for RPMI-1640 is 'Roswell Park Memorial Institute 1640 Medium' (NCIT:C178973).",
+      "locators": {
+        "paper": "Methods, Cell culture",
+        "ols": "sdrf-tools ols --ontology ncit RPMI -> NCIT:C178973 Roswell Park Memorial Institute 1640 Medium"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-24",
+      "value": "ovarian cancer",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "The paper studies ovarian cancer cells (A2780); PRIDE diseases = DOID:2144 malignant neoplasm of ovary, the same concept in DOID. MONDO:0008170 (ovarian cancer) is the term for the wording the paper uses.",
+      "locators": {
+        "paper": "Introduction/Results: 'ovarian cancer cell line A2780'",
+        "pride": "diseases[0] = DOID:2144 Malignant neoplasm of ovary",
+        "ols": "MONDO:0008170 = ovarian cancer (verified)"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "locator": "diseases[0]", "value": "Malignant neoplasm of ovary (DOID:2144)"},
+          {"source_id": "paper", "locator": "Methods, Cell culture", "value": "ovarian cancer"}
+        ],
+        "chosen": "ovarian cancer",
+        "rejected": [{"source_id": "pride", "value": "Malignant neoplasm of ovary (DOID:2144)"}],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "Same disease concept, two vocabularies; the published description (MONDO:0008170 'ovarian cancer') was preferred over the archive dropdown's DOID term. Neither is a placeholder, so either would be defensible; the value names the disease as the paper does."
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-24",
+      "value": "cell line",
+      "source_ids": ["paper", "pride"],
+      "evidence": "The samples are cultured A2780 cells, i.e. a cell line grown in vitro (PRIDE organism part dropdown 'cell culture' BTO:0000214; paper 'cell line').",
+      "locators": {
+        "paper": "Methods, Cell culture: 'The ovarian cancer cell line (A2780) was cultured in RPMI-1640'",
+        "pride": "sampleAttributes[organism part] includes BTO:0000214 cell culture"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-24",
+      "value": "female",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus records the donor sex of CVCL_0134 as Female; the SDRF carries the cell line donor's sex, since the samples are cultured cells and not individuals.",
+      "locators": {"cellosaurus": "cellline lookup A2780: Age: not available, Sex: Female"}
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-6, 7-12, 13-18, 19-24",
+      "value": "1,2,3,4,5,6",
+      "source_ids": ["paper", "pride", "files"],
+      "evidence": "Six biological replicates per condition: 'Six biological replicates were analysed per condition' (PRIDE sampleProcessingProtocol and paper). The run names A2780_{CYT,NE}_{Au,Con}_1..6 give the replicate index and the treatment/fraction assignment.",
+      "locators": {
+        "paper": "Results: 'Six biological replicates were analysed in each condition'",
+        "pride": "sampleProcessingProtocol, Treatment for Proteomics Analysis: 'Six biological replicates were analysed per condition.'",
+        "files": "files.json files[] grouped by the CYT/NE, Au/Con and _1.._6 tokens"
+      }
+    },
+    {
+      "id": "compound",
+      "location": "characteristics[compound] and factor value[compound] rows 1-6, 13-18 = AuTMX2; rows 7-12, 19-24 = DMSO",
+      "value": "AuTMX2 / DMSO",
+      "source_ids": ["pride", "paper", "files"],
+      "evidence": "The proteomics comparison is AuTMX2-treated vs DMSO vehicle-treated A2780 cells at 8 uM for 24 h: 'the medium was exchanged for fresh medium + DMSO (controls) or fresh medium containing freshly dissolved AuTMX2 (treatments, 8 uM from a 10 mM stock solution in DMSO) and incubated for another 24 h'. Run-name token 'Au' marks the treated arm and 'Con' the DMSO control arm.",
+      "locators": {
+        "pride": "sampleProcessingProtocol, Treatment for Proteomics Analysis",
+        "paper": "Results: 'The compound was administered at sub-cytotoxic concentrations corresponding to 8 uM for 24 h'",
+        "files": "files.json: A2780_CYT_Au_1.raw ... A2780_NE_Con_6.raw"
+      }
+    },
+    {
+      "id": "subcellular-fraction",
+      "location": "characteristics[subcellular fraction] and factor value[subcellular fraction] rows 1-6, 7-12 = cytoplasmic fraction; rows 13-24 = nuclear fraction",
+      "value": "cytoplasmic fraction / nuclear fraction",
+      "source_ids": ["pride", "paper", "files"],
+      "evidence": "After treatment the cells were fractionated into cytoplasmic and nuclear extracts: 'the cells were fractionated into cytoplasmic and nuclear extracts as previously described'. Run-name tokens CYT and NE mark the two fractions.",
+      "locators": {
+        "pride": "sampleProcessingProtocol, Protein Sample Preparation: 'the cells were fractionated into cytoplasmic and nuclear extracts'",
+        "paper": "Results: 'the cells were fractionated into cytoplasmic (CYT) and nuclear (NE) fractions'",
+        "files": "files.json: run names begin A2780_CYT_ or A2780_NE_"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-24",
+      "value": "file stem of comment[data file]",
+      "source_ids": ["files"],
+      "evidence": "'build' set assay name to the stem of the deposited run file (one injection per run, no multiplexing).",
+      "locators": {"files": "files.json files[]"}
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-24",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["pride", "paper"],
+      "evidence": "PRIDE experimentTypes = PRIDE:0000429 Shotgun proteomics; the paper describes LC-MS/MS on a QExactive with a nanoLC system.",
+      "locators": {
+        "pride": "experimentTypes[0]",
+        "paper": "Methods, LC-MS/MS analysis"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-24",
+      "value": "A2780_CYT_Au_1.raw ... A2780_NE_Con_6.raw",
+      "source_ids": ["files", "pride"],
+      "evidence": "The 24 deposited RAW files, one row per run; each name is taken verbatim from the deposit's file list.",
+      "locators": {
+        "files": "files.json files[]",
+        "pride": "raw file names as listed for PXD020560"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-24",
+      "value": "v2.0.0",
+      "source_ids": ["ols"],
+      "evidence": "Declared SDRF specification version for every new annotation: v2.0.0 (SDRF-Proteomics README.adoc :spec-version:).",
+      "locators": {"ols": "spec/sdrf-proteomics/README.adoc :spec-version:"}
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-24",
+      "value": "NT=base;VV=v2.0.0 | NT=sample-metadata;VV=v2.0.0 | NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0 | NT=cell-lines;VV=v1.1.0",
+      "source_ids": ["ols"],
+      "evidence": "Templates written by 'build' from the -t arguments: the three core templates at their released 2.0.0 version, human and cell-lines at their released 1.1.0 (templates.yaml latest).",
+      "locators": {"ols": "spec/sdrf-proteomics/sdrf-templates/templates.yaml"}
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-24",
+      "value": "sdrf-tools v0.1.0",
+      "source_ids": ["ols"],
+      "evidence": "The file was produced with sdrf-tools (sdrf-skills-tools) version 0.1.0 via 'sdrf-tools build'.",
+      "locators": {"ols": "sdrf-skills-tools 0.1.0 (installed package version)"}
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-24",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": ["paper", "rawqc", "pride", "ols"],
+      "evidence": "The paper states 'A top 8 method was used in the mass range of 400-1400' (data-dependent acquisition); the RAW-header QC infers DDA for 24/24 runs and finds high-resolution MS2. PRIDE:0000627 is the PRIDE term for data-dependent acquisition under PRIDE:0000659.",
+      "locators": {
+        "paper": "Methods, LC-MS/MS analysis: 'A top 8 method was used in the mass range of 400–1400.'",
+        "rawqc": "Raw-file QC table: acquisition method Data-dependent acquisition (inferred), 24/24 runs",
+        "pride": "experimentTypes = PRIDE:0000429 Shotgun proteomics",
+        "ols": "PRIDE:0000627 = Data-dependent acquisition"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-24",
+      "value": "NT=Q Exactive;AC=MS:1001911",
+      "source_ids": ["pride", "paper", "rawqc", "ols"],
+      "evidence": "All three sources agree: PRIDE instruments = MS:1001911 Q Exactive; the paper's Methods say 'The data was acquired on a QExactive orbitrap mass spectrometer (Thermo Scientific, Germany)'; the RAW-header QC reports 'Q Exactive Orbitrap' for 24/24 runs. No disagreement to record.",
+      "locators": {
+        "pride": "instruments[0] = MS:1001911 Q Exactive",
+        "paper": "Methods, LC-MS/MS analysis",
+        "rawqc": "Raw-file QC table: instrument model Q Exactive Orbitrap (observed), 24/24",
+        "ols": "MS:1001911 = Q Exactive (verified)"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-24 (two repeated columns)",
+      "value": "NT=Trypsin;AC=MS:1001251 | NT=Lys-C;AC=MS:1001309",
+      "source_ids": ["paper", "pride", "mzid", "ols"],
+      "evidence": "The digestion is a co-digestion with trypsin/lys-C, so one column per enzyme: paper and PRIDE protocol both say 'The samples were then digested over night with trypsin/lys-C (Promega, Germany) at 37 °C.' The deposited mzid records the database-search enzyme as Trypsin/P with 2 missed cleavages, i.e. the search used trypsin specificity only.",
+      "locators": {
+        "paper": "Methods, Digestion protocol",
+        "pride": "sampleProcessingProtocol, Digestion Protocol",
+        "mzid": "AnalysisProtocolCollection/SpectrumIdentificationProtocol/Enzymes/Enzyme id='Trypsin/P' missedCleavages='2'",
+        "ols": "MS:1001251 = Trypsin; MS:1001309 = Lys-C (verified)"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-24",
+      "value": "label free sample",
+      "source_ids": ["pride", "paper", "rawqc", "ols"],
+      "evidence": "PRIDE quantificationMethods = PRIDE:0000425 MS1 intensity based label-free quantification; the paper states 'Global changes in protein expression upon treatment were obtained using a label-free quantification (LFQ) approach'. No reporter ions were found in any of the 24 RAW files (TMT/iTRAQ checked), and no SILAC labelling is described.",
+      "locators": {
+        "pride": "quantificationMethods[0] = PRIDE:0000425",
+        "paper": "Results and Discussion: 'label-free quantification (LFQ) approach'",
+        "rawqc": "Experimental design hints: no reporter-ion signal in 24/24 runs",
+        "ols": "MS:1002038 = label free sample"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-24",
+      "value": "1",
+      "source_ids": ["paper", "pride", "files"],
+      "evidence": "Each biological sample was injected once ('Each biological sample was recorded once by injecting 2 uL per analysis'), and every deposited run is one such injection; the cytoplasmic and nuclear extracts are separate samples, not fractions of one injection. No run is therefore part of a multi-file fractionation series.",
+      "locators": {
+        "paper": "Methods, LC-MS/MS analysis: 'Each biological sample was recorded once by injecting 2 μL per analysis.'",
+        "pride": "sampleProcessingProtocol, LC-MS/MS analyses",
+        "files": "files.json: 24 raw files, one per sample name"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-24",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": ["rawqc", "ols"],
+      "evidence": "Read from the instrument method embedded in the deposited RAW files (basis 'raw', unambiguous, 24/24 runs): the fragmentation element is HCD at 30 eV, i.e. beam-type collision-induced dissociation. The paper does not name the fragmentation type, so there is no contradicting statement.",
+      "locators": {
+        "rawqc": "prefill dissociation_method.evidence: '<Fragmentation_HCD unit=\"eV\" FullInternalName=\"decimal?\">30</Fragmentation_HCD>' (A2780_NE_Au_5.raw, A2780_CYT_Au_6.raw); sheet Raw-file QC: dissociation beam-type collision-induced dissociation (MS:1000422), 24/24, observed",
+        "ols": "MS:1000422 = beam-type collision-induced dissociation (verified)"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-24",
+      "value": "30 eV",
+      "source_ids": ["rawqc"],
+      "evidence": "The RAW-header QC reports 30 eV for all 24 runs (observed, HCD collision energy in the instrument method); the same value appears in the embedded instrument method quoted for the dissociation method.",
+      "locators": {
+        "rawqc": "Raw-file QC table: collision energy 30 eV, 24/24 runs (observed); prefill dissociation_method.evidence '<Fragmentation_HCD unit=\"eV\">30</Fragmentation_HCD>'"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-24",
+      "value": "50 ppm",
+      "source_ids": ["pride", "paper", "mzid"],
+      "evidence": "PRIDE dataProcessingProtocol: 'Proteome Discoverer 2.2 ... running Mascot 2.4 ... allowing a mass tolerance of 50ppm for MS spectra and 100mmu for MS/MS spectra'. The paper's Data analysis paragraph instead describes a MaxQuant reanalysis with 'The first and main search peptide tolerance was 50 and 25 ppm, respectively'; that MaxQuant parameter file was not deposited. The deposited identification files are Proteome Discoverer/Mascot mzid, so the deposited search's stated precursor tolerance (50 ppm) is written; the manuscript's MaxQuant main-search value (25 ppm) was rejected.",
+      "locators": {
+        "pride": "dataProcessingProtocol, sentence 'allowing a mass tolerance of 50ppm for MS spectra and 100mmu for MS/MS spectra'",
+        "paper": "Methods, Data analysis: 'The first and main search peptide tolerance was 50 and 25 ppm, respectively.'",
+        "mzid": "SpectrumIdentificationProtocol analysisSoftware_ref='Proteome Discoverer' (Mascot/PD search); the mzid does not itself record tolerances"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "locator": "dataProcessingProtocol (Proteome Discoverer 2.2 / Mascot 2.4 search)", "value": "50 ppm for MS spectra"},
+          {"source_id": "paper", "locator": "Methods, Data analysis (MaxQuant 1.6.3.4 first search)", "value": "50 ppm (first search)"},
+          {"source_id": "paper", "locator": "Methods, Data analysis (MaxQuant 1.6.3.4 main search)", "value": "25 ppm (main search)"}
+        ],
+        "chosen": "50 ppm",
+        "rejected": [{"source_id": "paper", "value": "25 ppm (main search)"}],
+        "rule": "search",
+        "status": "resolved",
+        "note": "Two searches are described: a Mascot/Proteome Discoverer identification (deposited as .mzid) and a MaxQuant/Perseus LFQ reanalysis (no parameter file deposited). The deposited search-output file is the higher-ranked source for search settings and matches the PRIDE data-processing protocol, so its 50 ppm precursor tolerance is used. The two statements agree on the 50 ppm first/Mascot search; only the MaxQuant main-search 25 ppm was not adopted."
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-24",
+      "value": "0.1 Da",
+      "source_ids": ["pride", "mzid"],
+      "evidence": "PRIDE dataProcessingProtocol: '... allowing a mass tolerance of 50ppm for MS spectra and 100mmu for MS/MS spectra'; 100 mmu = 100 milli-mass-units = 0.1 Da, the unit the SDRF column requires. The manuscript states no fragment tolerance for either search.",
+      "locators": {
+        "pride": "dataProcessingProtocol, same sentence as the precursor tolerance",
+        "mzid": "SpectrumIdentificationProtocol of the deposited Proteome Discoverer result (no tolerance element recorded)"
+      }
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent] rows 1-24",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "'Equal amounts of 20 ug protein per sample were reduced with DTT at 37 °C' (PRIDE sampleProcessingProtocol, identical in the paper's Digestion protocol).",
+      "locators": {
+        "paper": "Methods, Digestion protocol",
+        "pride": "sampleProcessingProtocol, Digestion Protocol",
+        "ols": "PRIDE:0000608 = Dithiothreitol (DTT)"
+      }
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-24",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "'The samples were carbamidomethylated with iodacetamide' (paper and PRIDE protocol), which corresponds to the fixed carbamidomethyl modification in the search.",
+      "locators": {
+        "paper": "Methods, Digestion protocol",
+        "pride": "sampleProcessingProtocol, Digestion Protocol",
+        "ols": "PRIDE:0000599 = Iodoacetamide (IAA)"
+      }
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] column 1, rows 1-24",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": ["pride", "paper", "ols"],
+      "evidence": "PRIDE dataProcessingProtocol: 'search criteria included carbamidomethylation on cysteines as fixed modification'; PRIDE identifiedPTMStrings = MOD:00397 iodoacetamide derivatized residue, the same chemistry. UNIMOD:4 Carbamidomethyl is the Unimod term for the iodoacetamide derivative on C.",
+      "locators": {
+        "pride": "dataProcessingProtocol and identifiedPTMStrings[0] = MOD:00397",
+        "paper": "Methods, Data analysis (search criteria are given in the PRIDE data-processing protocol; the manuscript's Data analysis paragraph does not list modifications)",
+        "ols": "UNIMOD:4 = Carbamidomethyl (Iodoacetamide derivative)"
+      }
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] column 2, rows 1-24",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": ["pride", "ols"],
+      "evidence": "PRIDE dataProcessingProtocol: 'methionine oxidation as well as N-terminal protein acetylation as variable modifications'.",
+      "locators": {
+        "pride": "dataProcessingProtocol",
+        "ols": "UNIMOD:35 = Oxidation"
+      }
+    },
+    {
+      "id": "mod-acetyl",
+      "location": "comment[modification parameters] column 3, rows 1-24",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": ["pride", "ols"],
+      "evidence": "PRIDE dataProcessingProtocol: 'N-terminal protein acetylation as variable modification'. A protein N-terminus is a position, so it is written in PP= (per the protein-nterm-acetyl pattern), with no TA=.",
+      "locators": {
+        "pride": "dataProcessingProtocol",
+        "ols": "UNIMOD:1 = Acetyl"
+      }
+    }
+  ],
+  "limitations": [
+    "The Wiley Supporting Information of the paper (Figures S1-S6, Tables S1 and S2) is not in the deposit and could not be downloaded: Europe PMC's supplementary-files endpoint returns only figure GIFs, and the archive holds no supplementary document. Nothing in the SDRF depends on it (the tables list regulated proteins); recorded as unread evidence.",
+    "No MaxQuant mqpar.xml, parameter export or proteinGroups table is deposited for the MaxQuant/Perseus LFQ reanalysis the manuscript describes, so its tolerance/modification settings can only be quoted from the manuscript sentence (50/25 ppm first/main search) and were not used for the SDRF search settings.",
+    "characteristics[age] is 'not available': neither the paper nor Cellosaurus gives an age of the A2780 cell-line donor.",
+    "characteristics[passage number] and characteristics[sample storage temperature] are not in the SDRF: the paper states no passage number for the proteomics experiment, and the -20 C storage sentence refers to dried peptide eluates after FASP, which the contract's storage-temperature column does not describe unambiguously.",
+    "No orthogonal design metadata (sample sheet, acquisition dates, batch assignment) is deposited; the treatment and subcellular-fraction assignment of the 24 runs comes from the run-name tokens Au/Con and CYT/NE together with the paper's design description, and no per-run date or batch is available.",
+    "The community repository lookup for an existing PXD020560 SDRF could not be completed (GitHub code-search API rate-limited; the conventional raw path returns HTTP 404). The caller's instruction is 'reannotate', which was followed.",
+    "Cellosaurus CVCL_0134 could not be verified through OLS ('not found in OLS'): Cellosaurus is not served by the OLS instance used; the accession comes from the local curated Cellosaurus subset behind 'sdrf-tools cellline lookup A2780' and was accepted by 'sdrf-tools check'."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[precursor mass tolerance]",
+      "reason": "The manuscript describes a MaxQuant/Andromeda search with a 50 ppm first and 25 ppm main search, while the PRIDE data-processing protocol describes a Mascot/Proteome Discoverer search with 50 ppm; the deposited .mzid files are the Proteome Discoverer output but record no tolerance. 50 ppm was written; 25 ppm is the alternative if the MaxQuant main search is the one meant.",
+      "candidate_sources": "evidence/manuscript.txt Methods, Data analysis; evidence/pride.json dataProcessingProtocol; a MaxQuant mqpar.xml/parameters.txt if one is ever deposited"
+    },
+    {
+      "column": "comment[fragment mass tolerance]",
+      "reason": "'100mmu' was converted to 0.1 Da because the column requires ppm or Da; if the authors meant 100 ppm (some Mascot exports print 'mmu' for low-resolution MS2), the value would be wrong.",
+      "candidate_sources": "evidence/pride.json dataProcessingProtocol; Mascot/Proteome Discoverer parameter file (not deposited)"
+    },
+    {
+      "column": "characteristics[material type]",
+      "reason": "'cell line' was chosen from the allowed fixed values; 'cell' would also be defensible for cultured cells, and the deposit's own dropdown says 'cell culture'.",
+      "candidate_sources": "spec/sdrf-proteomics/sdrf-templates/sample-metadata; evidence/pride.json sampleAttributes"
+    }
+  ]
+}

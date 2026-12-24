@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD041752.sdrf.tsv",
-  "artifact_sha256": "93deb4c46ddc216f82cc0e06b0087cd41680b47b25cc158c7e35541947221a40",
+  "artifact_sha256": "551372cd71630cf3f0bb8c753a6889a8a3157ee13f774acd14c78fc399400e57",
   "dataset": "PXD041752",
   "sources": [
     {
@@ -32,6 +32,11 @@
       "kind": "repository",
       "location": "PXD041752.prefill.json (pipeline prefill of the PRIDE record)",
       "sha256": "b18f86e359469e882b2fd22990a529b74314604a65046f1231aebf6ce22164eb"
+    },
+    {
+      "id": "wiff-instrument",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/09/PXD041752/ (instrument entry 'Component ID' in the Log stream of 107 of 107 deposited .wiff files, read by HTTP range requests on 2026-12-23)"
     }
   ],
   "claims": [
@@ -696,15 +701,18 @@
     },
     {
       "location": "comment[instrument], rows 1-107",
-      "value": "NT=TripleTOF 5600;AC=MS:1000932",
+      "value": "NT=TripleTOF 5600+;AC=MS:1002584",
       "source_ids": [
         "pride",
-        "prefill"
+        "prefill",
+        "paper",
+        "wiff-instrument"
       ],
-      "evidence": "The PRIDE record and the pipeline prefill name the instrument as 'TripleTOF 5600' (MS:1000932). The manuscript instead says 'A TripleTOF 5600+ (quadrupole-time-of-flight) mass spectrometer (Sciex ...)', i.e. MS:1002584; the record was kept because no RAW header could be read here. The disagreement is listed under limitations.",
+      "evidence": "Re-check of 2026-12-23: the instrument entry 'Component ID' in the Log stream of the .wiff files names 'TripleTOF 5600+' in 107 of 107 runs (serial AY21891109, readable in 38 of them). This settles the disagreement; the earlier value 'TripleTOF 5600' was wrong. Before the re-check: The PRIDE record and the pipeline prefill name the instrument as 'TripleTOF 5600' (MS:1000932). The manuscript instead says 'A TripleTOF 5600+ (quadrupole-time-of-flight) mass spectrometer (Sciex ...)', i.e. MS:1002584; the record was kept because no RAW header could be read here. The disagreement is listed under limitations.",
       "locators": {
         "pride": "evidence/pride.json: instruments[0] = MS:1000932 'TripleTOF 5600'",
-        "prefill": "PXD041752.prefill.json: instrument[0] value 'TripleTOF 5600', basis record, MS:1000932"
+        "prefill": "PXD041752.prefill.json: instrument[0] value 'TripleTOF 5600', basis record, MS:1000932",
+        "wiff-instrument": "'TripleTOF 5600+' in 107 of 107 runs (serial AY21891109, readable in 38 of them)"
       },
       "scope": {
         "column": "comment[instrument]",
@@ -712,7 +720,34 @@
         "all_rows": true,
         "expected_rows": 107
       },
-      "id": "21-comment-instrument"
+      "id": "21-comment-instrument",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "value": "TripleTOF 5600"
+          },
+          {
+            "source_id": "paper",
+            "value": "TripleTOF 5600+"
+          },
+          {
+            "source_id": "wiff-instrument",
+            "locator": "instrument entry 'Component ID' in the Log stream, 107 of 107 runs",
+            "value": "TripleTOF 5600+"
+          }
+        ],
+        "chosen": "NT=TripleTOF 5600+;AC=MS:1002584",
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The raw files name the TripleTOF 5600+, which settles the instrument for the runs read; the earlier value 'TripleTOF 5600' was wrong.",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "TripleTOF 5600"
+          }
+        ]
+      }
     },
     {
       "location": "comment[proteomics data acquisition method], rows 1-107",
@@ -778,7 +813,7 @@
       "source_ids": [
         "paper"
       ],
-      "evidence": "The activation is not named; the IDA method states a collision-offset voltage for every MS/MS ('Each MS/MS was performed with a collision-offset voltage (CE) of 30 +/- 10 V'), which is collision-induced dissociation in the collision cell of a QTOF. Alternatives considered: HCD/beam-type CID (no HCD cell on a TripleTOF 5600), ETD (not described). Marked inferred.",
+      "evidence": "The activation is not named; the IDA method states a collision-offset voltage for every MS/MS ('Each MS/MS was performed with a collision-offset voltage (CE) of 30 +/- 10 V'), which is collision-induced dissociation in the collision cell of a QTOF. Alternatives considered: HCD/beam-type CID (no HCD cell on a TripleTOF 5600), ETD (not described). Marked inferred. Note of 2026-12-23: 'TripleTOF 5600' in this text is the instrument as published before the re-check; it is the TripleTOF 5600+ (see the claim on comment[instrument]).",
       "locators": {
         "paper": "evidence/manuscript.txt: Methods line 77 'Each MS/MS was performed with a collision-offset voltage (CE) of 30 +/- 10 V and accumulation time of 50 ms'"
       },
@@ -945,7 +980,7 @@
   ],
   "limitations": [
     "comment[precursor mass tolerance] and comment[fragment mass tolerance] are 'not available': the search was run with ProteinPilot 5.0.3 / Paragon (Sciex OneOmics), which sets its own calibration/error tolerances; neither the manuscript, the PRIDE record nor any deposited search-parameter file states a precursor or fragment tolerance, and no value was invented. This is also why `parse_sdrf convert-openms -t2` aborts with 'Cannot read precursor mass tolerance: not available'.",
-    "Instrument disagreement: the PRIDE record (and the pipeline prefill) state 'TripleTOF 5600' (MS:1000932) while the manuscript Methods say 'A TripleTOF 5600+ (quadrupole-time-of-flight) mass spectrometer (Sciex, Concord, ON, Canada)'. No RAW header was read here, so the record value was kept per the instrument precedence rule; a reviewer with access to the .wiff headers should confirm MS:1002584.",
+    "Update 2026-12-23: the instrument entry 'Component ID' in the Log stream of all 107 .wiff files has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: Instrument disagreement: the PRIDE record (and the pipeline prefill) state 'TripleTOF 5600' (MS:1000932) while the manuscript Methods say 'A TripleTOF 5600+ (quadrupole-time-of-flight) mass spectrometer (Sciex, Concord, ON, Canada)'. No RAW header was read here, so the record value was kept per the instrument precedence rule; a reviewer with access to the .wiff headers should confirm MS:1002584.",
     "characteristics[biological replicate] is not written: the deposit does not document whether the named volunteers of the on-strip and off-strip digestion experiments are the same individuals, nor which volunteer(s) supplied the four high-pH HPLC samples, so any replicate numbering would assert an unverified identity. parse_sdrf reports the column as a missing recommended column.",
     "The four high-pH HPLC samples (Tears_Both_eyes_F1-F8, Tears_Fractionation_Left_and_right_eye_F1-F8, Tears_Fractionation_Lefteye_F1-F8, Tears_Fractionation_Righteye_F1-F6+F8) carry characteristics[individual] = 'not available': neither the deposit nor the paper identifies the donor(s). The paper only says that left and right eye tears of one volunteer were combined for the eight HPLC fractions.",
     "The 16 method-development runs (200701_Tears_Incubation_*, Tears_A{1,2}B{2,1}_Digestion_*, Tears_A{1,2}B{2,1}_Incubation_{100,200}_*) are not described in the manuscript or the deposit beyond their run names; characteristics[sample preparation] therefore repeats the deposited tokens ('incubation 0 min', 'incubation 30 min', 'Incubation_100', 'Incubation_200', 'on/off strips') without interpreting what 'Incubation_100'/'Incubation_200' varied.",
@@ -969,11 +1004,6 @@
       "column": "characteristics[sample preparation]",
       "reason": "The run-name tokens 'Incubation_100' and 'Incubation_200' (Tears_A1B2_Incubation_100_*, Tears_A2B1_Incubation_200_*) are not explained by any source; they are kept verbatim rather than interpreted.",
       "candidate_sources": "deposited run names (evidence/files.json); PRIDE sampleProcessingProtocol; manuscript Methods > Sample Preparation"
-    },
-    {
-      "column": "comment[instrument]",
-      "reason": "PRIDE record says TripleTOF 5600 (MS:1000932), the manuscript says TripleTOF 5600+ (MS:1002584).",
-      "candidate_sources": "RAW (.wiff) instrument headers; manuscript Methods line 76; evidence/pride.json instruments"
     }
   ]
 }

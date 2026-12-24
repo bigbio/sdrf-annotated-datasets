@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD003284.sdrf.tsv",
-  "artifact_sha256": "3956520b12cf74d9affa694c0fd846d2492e0518637a7d989506288d19b82566",
+  "artifact_sha256": "d9a6a0f5542d7a79ca185b8c71e0d3dfaaa45478f2b738d12a4a109dd5c834b6",
   "dataset": "PXD003284",
   "sources": [
     {
@@ -106,6 +106,16 @@
       "kind": "database-query",
       "location": "revised/ols_lookups_revision.txt",
       "sha256": "21e3f05fed11408a9d5fa1229286e069395196760b0378ca4357566a6a4dbdd8"
+    },
+    {
+      "id": "raw-instrument-block",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/06/PXD003284/ (instrument block of 139 of 139 deposited raw files, read by HTTP range requests on 2026-12-23)"
+    },
+    {
+      "id": "rawheaders",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/06/PXD003284/20121022_VelosProElite_FrPa_HUVEC_ConfluentProt_tc1_24h_pH11.raw"
     }
   ],
   "claims": [
@@ -117,10 +127,40 @@
         "mq-confluency-design",
         "mq-bafilomycin-design",
         "mq-bafilomycinCM-design",
-        "mq-siatg5-design"
+        "mq-siatg5-design",
+        "rawheaders"
       ],
-      "evidence": "The MaxQuant experimental design templates deposited with the search output name the experimental group of every raw file, e.g. confluency: \"20121022_VelosProElite_FrPa_HUVEC_ConfluentProt_sc1_4d_pH3\t1\t4d_1\"; bafilomycin: \"20130209_VELOSPROELITE_FrPa_BAFI_01\t\tsc DMSO_1\"; supernatant: \"20130402_Elite_FP_BAFIsn_1\t\tBAFI SN_1\"; siRNA: \"20130412_Elite_FrPa_Autof_ATG5_1_pH3\t1\tATG5_1\" and \"..._NC_1_pH3\t1\tNC_1\".",
-      "id": "source-name"
+      "evidence": "Re-check of 2026-12-23: the value is right. The raw file was written under the name tc1_24h_pH11 at acquisition and it sits inside the tc1 sequence: vial A7 at 2012-10-23 21:10, followed by tc1 pH8 (A8, 10-24 01:31), pH6 (A9, 05:52) ... pH3 (A12, 18:54). The tc2 set, with its own pH11 run (A7), was acquired five days later (2012-10-28 12:03 to 10-29). The design template names 'tc_2' for both pH11 rows, so tc_2 has fraction 6 twice and tc_1 has none: a fill slip in that one cell, not a second reading. For all other runs the SDRF grouping is identical to the four deposited design templates. Checked: all 139 runs against the four deposited experimentalDesignTemplate.txt files (138 rows listed; the only mismatch is this run; 20130209_VELOSPROELITE_FrPa_BAFI_B02.raw is not listed, its _2ndstagetip re-run is); sequence rows of all 12 tc1/tc2 runs, acquisition times of 8 of them. Before the re-check: The MaxQuant experimental design templates deposited with the search output name the experimental group of every raw file, e.g. confluency: \"20121022_VelosProElite_FrPa_HUVEC_ConfluentProt_sc1_4d_pH3\t1\t4d_1\"; bafilomycin: \"20130209_VELOSPROELITE_FrPa_BAFI_01\t\tsc DMSO_1\"; supernatant: \"20130402_Elite_FP_BAFIsn_1\t\tBAFI SN_1\"; siRNA: \"20130412_Elite_FrPa_Autof_ATG5_1_pH3\t1\tATG5_1\" and \"..._NC_1_pH3\t1\tNC_1\".",
+      "id": "source-name",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "mq-confluency-design",
+            "value": "tc_2",
+            "locator": "confluency MaxQuant design, ConfluentProt_tc1_24h_pH11.raw"
+          },
+          {
+            "source_id": "pride-files",
+            "value": "tc_1",
+            "locator": "raw file name ConfluentProt_tc1_24h_pH11.raw"
+          },
+          {
+            "source_id": "rawheaders",
+            "locator": "sequence row and acquisition time in the file header",
+            "value": "tc1_24h_pH11, vial A7, 2012-10-23 21:10"
+          }
+        ],
+        "chosen": "48 sources: 12 confluency samples (sc/4d/8d/tc x 3 biological replicates), 24 bafilomycin cell samples (4 culture arms x 2 treatments x 3 replicates), 6 bafilomycin supernatant samples and 6 siRNA samples (ATG5/NC x 3). Each source appears twice, once per SILAC channel.",
+        "rejected": [
+          {
+            "source_id": "mq-confluency-design",
+            "value": "tc_2"
+          }
+        ],
+        "rule": "design",
+        "status": "resolved",
+        "note": "The raw file was written under the name tc1_24h_pH11 and measured within the tc1 series; the design template's tc_2 is a slip in one cell."
+      }
     },
     {
       "location": "characteristics[sample type], rows 2-279",
@@ -374,16 +414,49 @@
       "value": "NT=Orbitrap Elite;AC=MS:1001910",
       "source_ids": [
         "pride-record",
-        "mq-confluency-summary"
+        "mq-confluency-summary",
+        "raw-instrument-block"
       ],
-      "evidence": "pride.json instruments: MS:1001910 \"LTQ Orbitrap Elite\" (the OLS label for that accession is \"Orbitrap Elite\", hence NT=Orbitrap Elite). File names carry VelosProElite/Elite. Recorded disagreement: the MaxQuant summary of the confluency search reports Instrument \"LTQ VELOS\" for its 72 runs.",
+      "evidence": "Re-check of 2026-12-23: the instrument block of the raw files names 'Orbitrap Elite' in 139 of 139 runs (serial SN03364B). This confirms the value and settles the disagreement. Before the re-check: pride.json instruments: MS:1001910 \"LTQ Orbitrap Elite\" (the OLS label for that accession is \"Orbitrap Elite\", hence NT=Orbitrap Elite). File names carry VelosProElite/Elite. Recorded disagreement: the MaxQuant summary of the confluency search reports Instrument \"LTQ VELOS\" for its 72 runs.",
       "scope": {
         "column": "comment[instrument]",
         "all_rows": true,
         "expected_rows": 278,
         "basis": "direct"
       },
-      "id": "comment-instrument"
+      "id": "comment-instrument",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride-record",
+            "value": "LTQ Orbitrap Elite",
+            "locator": "instruments"
+          },
+          {
+            "source_id": "mq-confluency-summary",
+            "value": "LTQ VELOS",
+            "locator": "Instrument, confluency search"
+          },
+          {
+            "source_id": "raw-instrument-block",
+            "locator": "instrument block (model name), 139 of 139 runs",
+            "value": "Orbitrap Elite"
+          }
+        ],
+        "chosen": "NT=Orbitrap Elite;AC=MS:1001910",
+        "rejected": [
+          {
+            "source_id": "mq-confluency-summary",
+            "value": "LTQ VELOS"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The raw files name the Orbitrap Elite, which settles the instrument for the runs read."
+      },
+      "locators": {
+        "raw-instrument-block": "'Orbitrap Elite' in 139 of 139 runs (serial SN03364B)"
+      }
     },
     {
       "location": "comment[label], rows 2-279",
@@ -1076,9 +1149,10 @@
       "source_ids": [
         "pride-files",
         "mq-confluency-design",
-        "pride-record"
+        "pride-record",
+        "rawheaders"
       ],
-      "evidence": "The run 20121022_VelosProElite_FrPa_HUVEC_ConfluentProt_tc1_24h_pH11.raw belongs to the tc1 culture: its raw file name carries the sample token \"tc1_24h\" and it is fraction 6 (pH11) of that six-fraction SAX set. The deposited MaxQuant design (evidence/maxquant/confluency_experimentalDesignTemplate.txt) instead names experiment \"tc_2\" for this one row, while the five other tc1 fractions (pH3, pH4, pH5, pH6, pH8) are \"tc_1\" and the tc2 set already has its own pH11 row as fraction 6 of \"tc_2\". A tc_2 experiment holding two fraction-6 rows would make MaxQuant merge two different fractions, so the experiment name is read as a slip in the deposited design and the file-name assignment (tc_1, biological replicate 1) is kept. The discrepancy is recorded in limitations and uncertainties.",
+      "evidence": "Re-check of 2026-12-23: the value is right. The raw file was written under the name tc1_24h_pH11 at acquisition and it sits inside the tc1 sequence: vial A7 at 2012-10-23 21:10, followed by tc1 pH8 (A8, 10-24 01:31), pH6 (A9, 05:52) ... pH3 (A12, 18:54). The tc2 set, with its own pH11 run (A7), was acquired five days later (2012-10-28 12:03 to 10-29). The design template names 'tc_2' for both pH11 rows, so tc_2 has fraction 6 twice and tc_1 has none: a fill slip in that one cell, not a second reading. Checked: sequence rows of all 12 tc1/tc2 runs, acquisition times of 8 of them; whole design template. Before the re-check: The run 20121022_VelosProElite_FrPa_HUVEC_ConfluentProt_tc1_24h_pH11.raw belongs to the tc1 culture: its raw file name carries the sample token \"tc1_24h\" and it is fraction 6 (pH11) of that six-fraction SAX set. The deposited MaxQuant design (evidence/maxquant/confluency_experimentalDesignTemplate.txt) instead names experiment \"tc_2\" for this one row, while the five other tc1 fractions (pH3, pH4, pH5, pH6, pH8) are \"tc_1\" and the tc2 set already has its own pH11 row as fraction 6 of \"tc_2\". A tc_2 experiment holding two fraction-6 rows would make MaxQuant merge two different fractions, so the experiment name is read as a slip in the deposited design and the file-name assignment (tc_1, biological replicate 1) is kept. The discrepancy is recorded in limitations and uncertainties.",
       "scope": {
         "column": "characteristics[biological replicate]",
         "runs": [
@@ -1088,6 +1162,35 @@
           }
         ],
         "basis": "inferred"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "mq-confluency-design",
+            "value": "tc_2",
+            "locator": "evidence/maxquant/confluency_experimentalDesignTemplate.txt"
+          },
+          {
+            "source_id": "pride-files",
+            "value": "tc1",
+            "locator": "raw file name ConfluentProt_tc1_24h_pH11.raw"
+          },
+          {
+            "source_id": "rawheaders",
+            "locator": "sequence row and acquisition time in the file header",
+            "value": "tc1_24h_pH11, vial A7, 2012-10-23 21:10"
+          }
+        ],
+        "chosen": "1",
+        "rejected": [
+          {
+            "source_id": "mq-confluency-design",
+            "value": "tc_2"
+          }
+        ],
+        "rule": "design",
+        "status": "resolved",
+        "note": "The raw file was written under the name tc1_24h_pH11 and measured within the tc1 series; the design template's tc_2 is a slip in one cell."
       }
     },
     {
@@ -6144,9 +6247,9 @@
     "characteristics[age] is \"not available\": Cellosaurus gives the donor age only as \"<1D\", which is not expressible as number+unit; the newborn donor is recorded in characteristics[developmental stage] (neonate) instead.",
     "The culture-condition tokens \"sc\" and \"tc\" of the deposited design are not expanded in any available source; they are carried verbatim in characteristics[sample group] / factor value[sample group].",
     "Technical replicate 1 on every row is a statement that each run is the first (and usually only) injection of its sample; only 20130209_VELOSPROELITE_FrPa_BAFI_B02.raw and its _2ndstagetip counterpart are two injections of one sample.",
-    "The MaxQuant summary of the confluency search reports the instrument as \"LTQ VELOS\" while the PRIDE record deposits MS:1001910 (Orbitrap Elite) and the file names read VelosProElite/Elite; the PRIDE accession was kept and the RAW header could not be re-read here.",
-    "comment[dissociation method] rests on the instrument method read from two of the 139 deposited raw files (prefill, basis raw); the other 137 files were not inspected, and no publication method contradicts it.",
-    "The deposited confluency MaxQuant design names experiment tc_2 for 20121022_VelosProElite_FrPa_HUVEC_ConfluentProt_tc1_24h_pH11.raw, while its file name and its five sibling tc1 fractions (pH3-pH8) place it in tc_1. The SDRF follows the file name (source name HUVEC_confluency_tc_1, biological replicate 1) because the tc_2 experiment already contains a fraction-6 (pH11) row of its own and MaxQuant would merge the two; the conflict is disclosed in the claim characteristics-biological-replicate-run-tc1-24h-ph11 and in uncertainties.",
+    "Update 2026-12-23: the instrument block of all 139 raw files has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: The MaxQuant summary of the confluency search reports the instrument as \"LTQ VELOS\" while the PRIDE record deposits MS:1001910 (Orbitrap Elite) and the file names read VelosProElite/Elite; the PRIDE accession was kept and the RAW header could not be re-read here.",
+    "Update 2026-12-23: the instrument block of all 139 files has been read since; the instrument method of the other 137 has not. Published text of this limitation: comment[dissociation method] rests on the instrument method read from two of the 139 deposited raw files (prefill, basis raw); the other 137 files were not inspected, and no publication method contradicts it.",
+    "Update 2026-12-23: the raw header confirms tc1; see the claim. Published text of this limitation: The deposited confluency MaxQuant design names experiment tc_2 for 20121022_VelosProElite_FrPa_HUVEC_ConfluentProt_tc1_24h_pH11.raw, while its file name and its five sibling tc1 fractions (pH3-pH8) place it in tc_1. The SDRF follows the file name (source name HUVEC_confluency_tc_1, biological replicate 1) because the tc_2 experiment already contains a fraction-6 (pH11) row of its own and MaxQuant would merge the two; the conflict is disclosed in the claim characteristics-biological-replicate-run-tc1-24h-ph11 and in uncertainties.",
     "characteristics[sample type] is \"study sample\" on all 278 rows, including the comment[label] = SILAC heavy rows, which represent the spiked SILAC internal standard (a reference material). The standard has no identity, batch or source name in the deposit and both channels of a run share one source name, so typing the heavy rows \"reference\" would give one source name two sample types; the simplification is stated in the claim characteristics-sample-type instead of only here.",
     "characteristics[treatment] keeps the free-text labels \"bafilomycin\", \"ATG5 siRNA\" and \"non-targeting siRNA\": the column allows NCIT/EFO only, and no such label exists for bafilomycin A1 (CHEBI:22689 only) or for the two siRNA reagents (only the class term NCIT:C2191). parse_sdrf therefore reports three ontology warnings; they are recorded in the claim treatment-vocabulary-note.",
     "characteristics[sample group] and characteristics[sample material] are free-text columns that TERMS.tsv and the active templates do not define, which deviates from the Extending Templates rule; no defined term carries their values (see the claim custom-columns-note).",
@@ -6172,11 +6275,6 @@
       "column": "characteristics[sample material]",
       "reason": "The six 20130402 runs are called \"BAFI SN\"/\"DMSO SN\" in the deposited design and carry the token \"sn\", and their search archive is named txtBafilomycinCM.zip (conditioned medium); that SN/CM means culture supernatant (secreted proteins) is an inference from those two naming clues, not a stated protocol sentence.",
       "candidate_sources": "evidence/maxquant/bafilomycinCM_experimentalDesignTemplate.txt; evidence/pride.json sampleProcessingProtocol"
-    },
-    {
-      "column": "characteristics[biological replicate]",
-      "reason": "For 20121022_VelosProElite_FrPa_HUVEC_ConfluentProt_tc1_24h_pH11.raw the raw file name (tc1) and the deposited MaxQuant design (experiment tc_2) disagree. The SDRF follows the file name; the deposit cannot settle which of the two the submitter meant.",
-      "candidate_sources": "evidence/maxquant/confluency_experimentalDesignTemplate.txt; evidence/files.json (raw file name); the J Proteome Res 2016 methods (abstract only in evidence/manuscript.txt)"
     },
     {
       "column": "characteristics[sample type]",

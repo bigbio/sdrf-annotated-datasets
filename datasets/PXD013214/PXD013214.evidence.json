@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD013214.sdrf.tsv",
-  "artifact_sha256": "b3014afd97963f1a212f712f63c4abcc6dc1f5ec21976c68d7fb1fc47552d859",
+  "artifact_sha256": "9342053361579354da2b39eb4fbde3c749b80f6ad303c3fa85e39ef468e31986",
   "dataset": "PXD013214",
   "sources": [
     {
@@ -37,6 +37,16 @@
       "id": "spec",
       "kind": "specification",
       "location": "sdrf-proteomics v2.0.0 README.adoc (spec-version line) and sdrf-templates/templates.yaml (ms-proteomics 2.0.0, plants 1.1.0)"
+    },
+    {
+      "id": "rawheaders",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/10/PXD013214/"
+    },
+    {
+      "id": "zenodo",
+      "kind": "data-repository",
+      "location": "https://zenodo.org/records/3706915 (protein_identification.zip)"
     }
   ],
   "claims": [
@@ -242,12 +252,50 @@
       "value": "3-50 with 46 absent (47 values)",
       "source_ids": [
         "pride",
-        "pride-files"
+        "pride-files",
+        "rawheaders",
+        "zenodo"
       ],
-      "evidence": "'Data are from collected fractions 3-50 (excluding 47).' The run file names carry the fraction number (Wheatgrass_SEC_<NN>x_<date>.raw); the deposited list contains fractions 3-45, 47-50, i.e. one run per fraction with 46 missing. The NO VALUE from the file name is used; see uncertainties for the 46/47 disagreement.",
+      "evidence": "Re-check of 2026-12-23: the value is right. The autosampler wells in the raw headers settle it: fraction 3 is well A1, 12 is A10, 35 is C9, 44 is D6, 45 is D7, 47 is D9, 48 is D10, 49 is D11, i.e. well = fraction - 2 without a break. The run named 47 was injected from D9, the well of fraction 47; the skipped well is D8, the one of fraction 46. The authors' own peptide-count matrix for this fractionation (Zenodo 3706915) also has columns 45a, 47b, 48a and no 46. 'Data are from collected fractions 3-50 (excluding 47).' in the project description is therefore a slip for 46. Checked: vial position of 8 of 47 raw files (both sides of the gap and the start of the plate); all 47 file names; whole header of the authors' count matrix. Before the re-check: 'Data are from collected fractions 3-50 (excluding 47).' The run file names carry the fraction number (Wheatgrass_SEC_<NN>x_<date>.raw); the deposited list contains fractions 3-45, 47-50, i.e. one run per fraction with 46 missing. The NO VALUE from the file name is used; see uncertainties for the 46/47 disagreement.",
       "locators": {
         "pride": "projectDescription",
-        "pride-files": "files[]"
+        "pride-files": "files[]",
+        "rawheaders": "sequence row (vial) of Wheatgrass_SEC_03a, 12b, 35b, 44a, 45a, 47b, 48a, 49a .raw",
+        "zenodo": "consolidated_pepcounts/OP_WheatGrassSEC_20170202.pepcount.gz, header row"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride-files",
+            "value": "3-45, 47-50",
+            "locator": "files[]"
+          },
+          {
+            "source_id": "pride",
+            "value": "3-50 (excluding 47)",
+            "locator": "projectDescription"
+          },
+          {
+            "source_id": "rawheaders",
+            "locator": "sequence row (vial) of Wheatgrass_SEC_03a, 12b, 35b, 44a, 45a, 47b, 48a, 49a .raw",
+            "value": "GD7 = 45, GD9 = 47, GD10 = 48 (autosampler wells)"
+          },
+          {
+            "source_id": "zenodo",
+            "locator": "consolidated_pepcounts/OP_WheatGrassSEC_20170202.pepcount.gz, header row",
+            "value": "columns 45a, 47b, 48a, no 46"
+          }
+        ],
+        "chosen": "3-50 with 46 absent (47 values)",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "3-50 (excluding 47)"
+          }
+        ],
+        "rule": "design",
+        "status": "resolved",
+        "note": "The autosampler wells show that fraction 46 was skipped, not 47; the project description has a slip."
       }
     },
     {
@@ -344,7 +392,7 @@
   "limitations": [
     "Full text unavailable: Europe PMC holds only the abstract of doi:10.1101/815837, so all method values come from the PRIDE sample-processing/data-processing protocols and the deposited search output, not from the manuscript Methods.",
     "The community-repository lookup for an existing annotation (`sdrf-tools curated PXD013214`) failed with 'HTTP Error 403: rate limit exceeded'; the re-annotation decision comes from the request ('existing annotation: reannotate').",
-    "The project description says the data cover fractions 3-50 excluding 47, but the deposited run files contain no fraction 46 and do contain fraction 47. Fraction identifiers were taken from the file names as deposited; which numbering is correct cannot be resolved from the available sources.",
+    "Update 2026-12-23: the autosampler wells in the raw headers show that fraction 46 was skipped; see the claim. Published text of this limitation: The project description says the data cover fractions 3-50 excluding 47, but the deposited run files contain no fraction 46 and do contain fraction 47. Fraction identifiers were taken from the file names as deposited; which numbering is correct cannot be resolved from the available sources.",
     "Four files carry a 'b' suffix and a re-export timestamp (Wheatgrass_SEC_12b, 23b, 35b, 47b); no 'a' counterpart for those fractions is deposited. They are treated as the single run of their fraction, so no comment[technical replicate] column was written (parse_sdrf warns that the recommended column is missing).",
     "Only the Comet branch of the search is documented in a deposited parameter file; MS-GF+ and X!Tandem settings are not deposited (no tandem/fragger parameter file, and the .tandemK.out files carry no search-parameter header), so the tolerances are those of the Comet search.",
     "No factor value column: the deposit describes one extract and one SEC fractionation with no compared groups. parse_sdrf convert-openms therefore warns 'No factors specified' and uses the characteristics as the condition.",
@@ -367,11 +415,6 @@
       "column": "comment[fractionation method]",
       "reason": "SEC was applied to the intact protein extract (co-fractionation of native complexes), whereas the column is defined for peptide-level fractionation before MS; the value is informative but not a strict instance of the term.",
       "candidate_sources": "spec S1 templates guide, section on fractionation method; publication Methods (co-fractionation MS)"
-    },
-    {
-      "column": "comment[fraction identifier]",
-      "reason": "The project description says fractions 3-50 excluding 47, while the deposited files miss fraction 46 and include 47; the identifiers are taken from the file names, so this disagreement is unresolved.",
-      "candidate_sources": "PRIDE projectDescription; the deposited RAW file names and the original SEC fraction records"
     }
   ]
 }

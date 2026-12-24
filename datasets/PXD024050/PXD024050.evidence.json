@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD024050.sdrf.tsv",
- "artifact_sha256": "f4e3208a59fbed9d3c3942606cb0622e8f4be739e333619fd744cde4b7f6f40c",
+ "artifact_sha256": "a828d6d965d5ae7aa358afe0978301c475897d973483f62e409ef8af5ca09f14",
  "dataset": "PXD024050",
  "sources": [
   {
@@ -33,6 +33,16 @@
    "id": "spec",
    "kind": "specification",
    "location": "spec/sdrf-proteomics/README.adoc of the sdrf-proteomics specification v2.0.0 (SDRF_SKILLS_ROOT=/opt/sdrf-skills)"
+  },
+  {
+   "id": "raw-instrument-block",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/03/PXD024050/ (instrument block of 213 of 215 deposited raw files, read by HTTP range requests on 2026-12-23)"
+  },
+  {
+   "id": "raw-method",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/03/PXD024050/ (embedded instrument method of every deposited raw file, read by HTTP range requests)"
   }
  ],
  "claims": [
@@ -105,18 +115,53 @@
   {
    "id": "instrument_qexactive",
    "location": "comment[instrument] rows 1-215",
-   "value": "NT=Q Exactive;AC=MS:1001911",
+   "value": "NT=Q Exactive Plus;AC=MS:1002634",
    "source_ids": [
     "pride",
     "paper",
-    "ols"
+    "ols",
+    "raw-instrument-block",
+    "raw-method"
    ],
-   "evidence": "Kept the PRIDE record value (instruments[0] = MS:1001911 Q Exactive). The paper (line 117) says 'Q Exactive Plus Orbitrap', but the nine .mzid.gz files carry no InstrumentConfiguration element (PEAKS omits it) and HTTP range reads of the first 300 kB of 20070101.raw, 17051003.raw and 20091104.raw contained no ASCII instrument string (Thermo binary), so the conflict could not be settled from a checked file. Decision recorded in revision.md.",
+   "evidence": "Re-check of 2026-12-23: the instrument block of the raw files names 'Q Exactive Plus Orbitrap' in 213 of 215 runs (serial Exactive Series slot #561); the other two (20070121.raw, 20070122.raw) are cut off in the deposit, before the address of the block, but their instrument method is headed 'Method of Q Exactive Plus' like the others. This settles the disagreement; the earlier value 'Q Exactive' was wrong. Before the re-check: Kept the PRIDE record value (instruments[0] = MS:1001911 Q Exactive). The paper (line 117) says 'Q Exactive Plus Orbitrap', but the nine .mzid.gz files carry no InstrumentConfiguration element (PEAKS omits it) and HTTP range reads of the first 300 kB of 20070101.raw, 17051003.raw and 20091104.raw contained no ASCII instrument string (Thermo binary), so the conflict could not be settled from a checked file. Decision recorded in revision.md.",
    "scope": {
     "column": "comment[instrument]",
     "all_rows": true,
     "expected_rows": 215,
     "basis": "direct"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive",
+      "locator": "instruments[0]"
+     },
+     {
+      "source_id": "paper",
+      "value": "Q Exactive Plus Orbitrap",
+      "locator": "line 117"
+     },
+     {
+      "source_id": "raw-instrument-block",
+      "locator": "instrument block (model name), 213 of 215 runs",
+      "value": "Q Exactive Plus Orbitrap"
+     }
+    ],
+    "chosen": "NT=Q Exactive Plus;AC=MS:1002634",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The raw files name the Q Exactive Plus, which settles the instrument for the runs read; the earlier value 'Q Exactive' was wrong."
+   },
+   "locators": {
+    "raw-instrument-block": "'Q Exactive Plus Orbitrap' in 213 of 215 runs (serial Exactive Series slot #561)",
+    "raw-method": "heading 'Method of Q Exactive Plus' (20070121.raw, 20070122.raw)"
    }
   },
   {
@@ -214,17 +259,21 @@
   {
    "id": "dissociation_not_available",
    "location": "comment[dissociation method] rows 1-215",
-   "value": "not available",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
    "source_ids": [
     "paper",
-    "mzid"
+    "mzid",
+    "raw-method"
    ],
-   "evidence": "Neither the .mzid.gz protocol blocks nor the paper name the activation method; the raw instrument methods were not readable (no Thermo raw reader; 300 kB header probes returned no ASCII strings).",
+   "evidence": "Re-check of 2026-12-23: the instrument method of all 215 runs gives a stepped HCD collision energy ('NCE / stepped NCE' 24, 28 in 211 runs and 26, 28 in 4; a further block at NCE 25 in 108 runs is HCD as well). Before the re-check: Neither the .mzid.gz protocol blocks nor the paper name the activation method; the raw instrument methods were not readable (no Thermo raw reader; 300 kB header probes returned no ASCII strings).",
    "scope": {
     "column": "comment[dissociation method]",
     "all_rows": true,
     "expected_rows": 215,
-    "basis": "inferred"
+    "basis": "direct"
+   },
+   "locators": {
+    "raw-method": "'NCE / stepped NCE' and Fragmentation_HCD in the method text"
    }
   },
   {
@@ -1263,12 +1312,13 @@
   "The gut region of the 87 sorted-cell runs and of the 47 HDF_Proximal_and_distal_colon runs is not stated per run (the files pool the regions), so characteristics[organism part] is 'not available' for the sorted cells and the coarse 'colon' for the pooled colon file.",
   "characteristics[organism part] carries the coarsest accurate UBERON term: neither UBERON nor BTO has a term for proximal small intestine, distal small intestine or mid colon (SNOMED CT does, but it is not an allowed ontology for the column), so the finer region label lives in characteristics[sample group] / factor value[sample group] and the parent term in organism part.",
   "characteristics[strain or breed] is 'not available' on every row. The paper states a 'C57BL/6 N J background' for the mice and NeuroD1-Cre/EYFP for the EEC experiments, but neither label resolves in NCBITaxon through OLS (`sdrf-tools ols 'C57BL/6' --ontology ncbitaxon` and 'C57BL/6J' both return no match), so no unresolvable value was written; the EEC genotype is recorded in characteristics[sample material].",
-  "comment[instrument] keeps the PRIDE record's Q Exactive (MS:1001911) although the paper says 'Q Exactive Plus Orbitrap' (MS:1002634). The nine .mzid.gz files contain no InstrumentConfiguration element and the Thermo .raw headers could not be read (no raw reader available; 300 kB HTTP range probes of three .raw files held no ASCII strings).",
-  "comment[dissociation method] and comment[reduction reagent] remain 'not available': the .mzid.gz protocol blocks and the paper state neither, and the paper only says samples were 'reduced and alkylated as described in Kay et al.'.",
+  "Update 2026-12-23: the instrument block of 213 of the 215 raw files has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: comment[instrument] keeps the PRIDE record's Q Exactive (MS:1001911) although the paper says 'Q Exactive Plus Orbitrap' (MS:1002634). The nine .mzid.gz files contain no InstrumentConfiguration element and the Thermo .raw headers could not be read (no raw reader available; 300 kB HTTP range probes of three .raw files held no ASCII strings).",
+  "Update 2026-12-23: the instrument method of all raw files gives a stepped HCD collision energy; comment[dissociation method] is filled now. comment[reduction reagent] is still not available. Published text of this limitation: comment[dissociation method] and comment[reduction reagent] remain 'not available': the .mzid.gz protocol blocks and the paper state neither, and the paper only says samples were 'reduced and alkylated as described in Kay et al.'.",
   "The modifications are the ones in the deposited search output: Carbamidomethyl (fixed, C), Oxidation (M), Amidated (C-term) and Gln->pyro-Glu (N-term Q) on all 215 runs; Acetyl (protein N-term) on the 154 runs of the five .mzid.gz files whose ModificationParams contain UNIMOD:1; Octanoyl (UNIMOD:426, T/S/C) on the 15 HFD_Stomach runs. The 46 runs of HFD_Distal_small_intestine, HFD_Mid_colon and HFD_Proximal_small_intestine carry no fifth modification ('not applicable'). The 313-modification PEAKS PTM search mentioned in the paper is not representable as search modifications.",
   "characteristics[biological replicate] and comment[technical replicate] are omitted: eight name pairs (<n>.raw / <n>_A.raw for 17051003, 17051010, 17051011, 17051020, 17051031, 17051032, 17051037, 17051038) plus 07.raw/07_170626002253.raw look like re-injections, but the deposit documents neither their identity nor how many mice stand behind a group, so no value was invented (`parse_sdrf validate-sdrf` reports the two missing-column warnings).",
   "The human GI tissue peptidomics described in the same paper are deposited as PXD009788 ('Peptidomics profiling of human intestine', Homo sapiens) and contribute no run to PXD024050, so no human row or human mucosa value appears in this file.",
-  "Two HFD .mzid.gz files are spelled with the submitter's typo (HDF_Proximal_and_distal_colon, HFD_Proximal_small_intestine); group labels keep the file names so the assignment stays checkable."
+  "Two HFD .mzid.gz files are spelled with the submitter's typo (HDF_Proximal_and_distal_colon, HFD_Proximal_small_intestine); group labels keep the file names so the assignment stays checkable.",
+  "Found in the re-check of 2026-12-23: the instrument method of 108 runs holds a scheduled PRM block besides the data-dependent scans; comment[proteomics data acquisition method] says data-dependent acquisition for all runs. There is no comment[collision energy] column; the values are in the claim on the dissociation method. Not corrected here."
  ],
  "uncertainties": [
   {
@@ -1285,16 +1335,6 @@
    "column": "characteristics[sex]",
    "reason": "The EEC cohort used male and female NeuroD1-Cre/EYFP mice and the secretion cohort's sex is unstated; per-run sex is not recorded.",
    "candidate_sources": "Submitter's mouse list (paper Supplementary Table S1), if obtainable"
-  },
-  {
-   "column": "comment[instrument]",
-   "reason": "PRIDE says Q Exactive (MS:1001911), the paper says Q Exactive Plus (MS:1002634); no .mzid.gz InstrumentConfiguration exists and the .raw headers were not readable here.",
-   "candidate_sources": "A Thermo raw reader (ThermoRawFileParser/msaccess) on any .raw header, or the PEAKS project settings deposited by the submitter"
-  },
-  {
-   "column": "comment[dissociation method]",
-   "reason": "Not stated in the record, the paper or the .mzid.gz protocol blocks.",
-   "candidate_sources": "The raw instrument method of any run, or the 'as previously described' reference cited for the LC-MS/MS method"
   },
   {
    "column": "comment[technical replicate]",

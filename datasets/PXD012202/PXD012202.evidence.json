@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "revised/PXD012202.sdrf.tsv",
- "artifact_sha256": "b7fd9b99a7793b4211ecab63aa7dbab4f671febea3a8b3402314c2df6a94803a",
+ "artifact_sha256": "0b29e937f0a866175ceb57ed663a2eeec337dac6a78d0af69d0e9b0a65f77e68",
  "dataset": "PXD012202",
  "sources": [
   {
@@ -23,6 +23,21 @@
    "id": "ols",
    "kind": "ontology",
    "location": "EBI OLS4 lookups made with `sdrf-tools ols` and `sdrf-tools verify`"
+  },
+  {
+   "id": "rawheaders",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/05/PXD012202/ (URL per file in files.json)"
+  },
+  {
+   "id": "sky-tio2",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/05/PXD012202/pY39_alpha_Syn_K0K8_1fm_TiO2_Pep_Ratio_Optimization.sky"
+  },
+  {
+   "id": "supp-quant",
+   "kind": "supplementary",
+   "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7197159.1/12014_2020_9277_MOESM3_ESM.xlsx"
   }
  ],
  "claims": [
@@ -234,12 +249,52 @@
    "value": "CT=peptide;PS=EGVLpYVGSK;QY=1 fmol;CN=heavy pY39 alpha/beta-synuclein peptide (13C6,15N2-lysine)",
    "source_ids": [
     "files",
-    "manuscript"
+    "manuscript",
+    "rawheaders",
+    "sky-tio2",
+    "supp-quant"
    ],
-   "evidence": "The run names state a 1 fmol heavy-peptide spike for these two optimisation series (alpha_Syn_pY39_K8_1fmol_{2p5,5,10,20,40,80}ugAb, alpha_Syn_pY39_K8_1fmol_TiO2_*mg). The manuscript agrees for the antibody-bead series ('One femtomole of heavy pY39 ab-syn peptide') but says '2 femtomoles' for the TiO2 series; the run names were followed and the disagreement is recorded under uncertainties.",
+   "evidence": "Re-check of 2026-12-23: the value is right. Two author records say 1 fmol for the TiO2 series: the original names in the raw headers of all 18 runs ('alpha_Syn_pY39_K8_1fmol_PRM_TiO2_0p1mg_Optimized_030918_r1.raw') and the title of the authors' Skyline document of exactly these runs ('pY39_alpha_Syn_K0K8_1fm_TiO2_Pep_Ratio_Optimization.sky'), while their documents for the 2 fmol series are titled '2fm'. Against it stands one sentence of the Results ('2 femtomoles of heavy pY39 ab-syn peptide was incubated with various amounts of TiO2 beads'). The '1fmol' name token proved right where it can be tested: for the CSF runs named '1fmol_1ml_CSF' the authors' concentrations (Additional file 3) only follow with 1 fmol heavy peptide (9435.54/1893230.01 x 1000 amol = 4.98 amol/ml, as printed). Checked: raw headers of all 24 runs; all 10 deposited .sky documents; paper and its 5 additional files. Before the re-check: The run names state a 1 fmol heavy-peptide spike for these two optimisation series (alpha_Syn_pY39_K8_1fmol_{2p5,5,10,20,40,80}ugAb, alpha_Syn_pY39_K8_1fmol_TiO2_*mg). The manuscript agrees for the antibody-bead series ('One femtomole of heavy pY39 ab-syn peptide') but says '2 femtomoles' for the TiO2 series; the run names were followed and the disagreement is recorded under uncertainties.",
    "locators": {
     "files": "evidence/files.json: alpha_Syn_pY39_K8_1fmol_* run names",
-    "manuscript": "RESULTS: 'One femtomole of heavy pY39 ab-syn peptide was incubated with various volumes of antibody-conjugated beads'"
+    "manuscript": "RESULTS: 'One femtomole of heavy pY39 ab-syn peptide was incubated with various volumes of antibody-conjugated beads'",
+    "rawheaders": "sequence row, original file name, 24 of 24 runs",
+    "sky-tio2": "file name; measured_results, 18 replicates 0p1mg_r1 ... 3p2mg_r3",
+    "supp-quant": "sheet 'pY39 aSyn', concentration table"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "files",
+      "value": "alpha_Syn_pY39_K8_1fmol_TiO2_*mg",
+      "locator": "evidence/files.json run names"
+     },
+     {
+      "source_id": "manuscript",
+      "value": "2 femtomoles",
+      "locator": "TiO2 series"
+     },
+     {
+      "source_id": "rawheaders",
+      "locator": "sequence row, original file name, 24 of 24 runs",
+      "value": "1fmol (original run names, all 18 TiO2 runs)"
+     },
+     {
+      "source_id": "sky-tio2",
+      "locator": "file name; measured_results, 18 replicates 0p1mg_r1 ... 3p2mg_r3",
+      "value": "1fm (title of the Skyline document)"
+     }
+    ],
+    "chosen": "CT=peptide;PS=EGVLpYVGSK;QY=1 fmol;CN=heavy pY39 alpha/beta-synuclein peptide (13C6,15N2-lysine)",
+    "rejected": [
+     {
+      "source_id": "manuscript",
+      "value": "2 femtomoles"
+     }
+    ],
+    "rule": "design",
+    "status": "resolved",
+    "note": "The original run names in the raw headers and the authors' Skyline document say 1 fmol; only one sentence of the paper says 2 femtomoles."
    }
   },
   {
@@ -602,11 +657,35 @@
     "ols",
     "pride"
    ],
-   "evidence": "Taken from the publication's Methods, the only description of the acquisition: 'The prepared peptides were analyzed on an Orbitrap Fusion Lumos Tribrid Mass Spectrometer coupled to an EASY-nLC 1200 nano-flow liquid chromatography system'. The manuscript's acquisition parameters agree (MS1 120,000 / MS2 30,000 resolution at m/z 200, AGC 5e5/1e5, lock mass 445.1200025, EASY-nLC 1200). DISAGREEMENT: the PRIDE record's submitter instrument field says MS:1001911 Q Exactive. No RAW file could be downloaded (no route to ftp.pride.ebi.ac.uk) to read the embedded instrument method, so the prose that describes these runs outranks the archive's dropdown field; the conflict is recorded under limitations.",
+   "evidence": "Taken from the publication's Methods, the only description of the acquisition: 'The prepared peptides were analyzed on an Orbitrap Fusion Lumos Tribrid Mass Spectrometer coupled to an EASY-nLC 1200 nano-flow liquid chromatography system'. The manuscript's acquisition parameters agree (MS1 120,000 / MS2 30,000 resolution at m/z 200, AGC 5e5/1e5, lock mass 445.1200025, EASY-nLC 1200). DISAGREEMENT: the PRIDE record's submitter instrument field says MS:1001911 Q Exactive. No RAW file could be downloaded (no route to ftp.pride.ebi.ac.uk) to read the embedded instrument method, so the prose that describes these runs outranks the archive's dropdown field; the conflict is recorded under limitations. Update 2026-12-23: the raw headers of all 24 runs have been read since and name the Orbitrap Fusion Lumos.",
    "locators": {
     "manuscript": "METHODS, 'LC-MS/MS analysis': 'analyzed on an Orbitrap Fusion Lumos Tribrid Mass Spectrometer coupled to an EASY-nLC 1200'",
     "pride": "instruments[0] = MS:1001911 Q Exactive (submitter dropdown; disagrees with the publication)",
     "ols": "sdrf-tools ols MS:1002732 -> Orbitrap Fusion Lumos"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "manuscript",
+      "value": "Orbitrap Fusion Lumos Tribrid Mass Spectrometer",
+      "locator": "METHODS, 'LC-MS/MS analysis'"
+     },
+     {
+      "source_id": "pride",
+      "value": "Q Exactive",
+      "locator": "instruments[0] = MS:1001911"
+     }
+    ],
+    "chosen": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The publication's Methods name the Orbitrap Fusion Lumos, which outranks the PRIDE submitter dropdown's Q Exactive."
    }
   },
   {
@@ -666,7 +745,7 @@
     "manuscript",
     "ols"
    ],
-   "evidence": "The manuscript states HCD: 'MS2 scan was acquired by fragmenting precursor ions using the higher-energy collisional dissociation (HCD) method'; the deposits' optimisation series scan HCD NCE 24-32. OLS: MS:1000422 beam-type CID, synonym HCD. (The prefill carried no raw-derived value: prefetched.dissociation_method was empty because no RAW file could be opened.)",
+   "evidence": "The manuscript states HCD: 'MS2 scan was acquired by fragmenting precursor ions using the higher-energy collisional dissociation (HCD) method'; the deposits' optimisation series scan HCD NCE 24-32. OLS: MS:1000422 beam-type CID, synonym HCD. (The prefill carried no raw-derived value: prefetched.dissociation_method was empty because no RAW file could be opened.) Update 2026-12-23: raw files have been opened since; see the limitations for their collision energies.",
    "locators": {
     "manuscript": "METHODS: 'fragmenting precursor ions using the higher-energy collisional dissociation (HCD) method'",
     "ols": "sdrf-tools verify MS:1000422 -> beam-type collision-induced dissociation, synonym HCD"
@@ -808,18 +887,19 @@
   }
  ],
  "limitations": [
-  "No RAW file could be downloaded (no network route to ftp.pride.ebi.ac.uk; curl exits with code 7; the RAW files also exceed the 524288000-byte limit), so the instrument method embedded in the RAW files could not be read and no RAW-header check of instrument, dissociation method, collision energy, capillary temperature or ESI voltage was possible.",
-  "comment[instrument] follows the publication's Methods (Orbitrap Fusion Lumos, MS:1002732), which is the only description of the acquisition; the PRIDE record's submitter instrument field still declares Q Exactive (MS:1001911). No RAW header was reachable to arbitrate, so this deposit-versus-publication conflict stays open; `sdrf-tools reconcile` accepts the Methods value.",
+  "Update 2026-12-23: the raw headers of all 24 runs have been read since (original run names, instrument, instrument method). Published text of this limitation: No RAW file could be downloaded (no network route to ftp.pride.ebi.ac.uk; curl exits with code 7; the RAW files also exceed the 524288000-byte limit), so the instrument method embedded in the RAW files could not be read and no RAW-header check of instrument, dissociation method, collision energy, capillary temperature or ESI voltage was possible.",
+  "Update 2026-12-23: the raw headers of all 24 runs have been read since and name the Orbitrap Fusion Lumos, as the Methods do. Published text of this limitation: comment[instrument] follows the publication's Methods (Orbitrap Fusion Lumos, MS:1002732), which is the only description of the acquisition; the PRIDE record's submitter instrument field still declares Q Exactive (MS:1001911). No RAW header was reachable to arbitrate, so this deposit-versus-publication conflict stays open; `sdrf-tools reconcile` accepts the Methods value.",
   "No search parameter or result file is deposited (files.json: search_parameter_files = [], result_files = []); this is a targeted PRM assay quantified in Skyline, so comment[precursor mass tolerance] and comment[fragment mass tolerance] are 'not available'. For the same reason `parse_sdrf convert-openms` cannot convert the file (ValueError: Cannot read precursor mass tolerance: not available) although it validates.",
   "characteristics[biological replicate] is omitted: 159 of the 192 runs are synthetic-peptide standard, optimisation or calibration runs with no biological replicate, and the column accepts only an integer or 'pooled' (no reserved word), so it cannot be filled on every row. Biological identity is carried by one source name per donor (9 CSF donors: 4 control, 4 PD, 1 NPH), each shared by that donor's two assays.",
   "Per-sample demographics (age, sex, ancestry) are only in Additional file 1: Table S1, which is not deposited, so characteristics[age], characteristics[sex] and characteristics[ancestry category] are 'not available'.",
   "Whether the optimisation series (HCD NCE, capillary temperature, ESI voltage, antibody-bead and TiO2-bead amounts) were run in CSF or in buffer is not stated; their characteristics[organism part] and characteristics[sample matrix] are 'not available' and characteristics[sample type]='standard' records their role.",
   "The HBA2 peptide that the PRIDE protocol also spikes into the 5 ug CSF-peptide samples ('20 fmol of heavy a-syn peptide and 20 fmol of HBA2 peptide') has no deposited sequence and could not be added as a second characteristics[spiked compound] value.",
-  "The 10 deposited Skyline documents (.sky) could not be downloaded (no route to ftp.pride.ebi.ac.uk), so the transition/extraction settings they may hold were not used as mass tolerances.",
+  "Update 2026-12-23: all ten Skyline documents have been read since, for their titles and run names. Published text of this limitation: The 10 deposited Skyline documents (.sky) could not be downloaded (no route to ftp.pride.ebi.ac.uk), so the transition/extraction settings they may hold were not used as mass tolerances.",
   "comment[technical replicate] numbers the injections of one source sequentially across its two preparations (1-3 = the three injections of the 5 ug Y39 assay, 4 = the single 1 mL two-step pY39 injection) because the row coordinate (source, biological replicate, technical replicate, fraction, label) has to be unique; the preparation itself is named by comment[assay name] and characteristics[sample group].",
   "Capillary temperature and ESI voltage of the optimisation series are recorded only in the free-text characteristics[sample group]; no SDRF column exists for them.",
   "factor value[sample group] is a free-text series label (50 levels: assay series and optimisation parameter values) rather than a TERMS-defined variable; the only biological contrast of the study is factor value[disease] (normal / Parkinson's disease / normal pressure hydrocephalus).",
-  "`sdrf-tools check` still reports 1 'wrong ontology' for comment[label] PRIDE:0000320 AQUA: tools/column_ontology_map.py maps comment[label] to the MS ontology only, while TERMS.tsv names PRIDE as its ontology. The value is the correct PRIDE term and `parse_sdrf validate-sdrf` accepts it; the flag is a tool artefact, not an SDRF error."
+  "`sdrf-tools check` still reports 1 'wrong ontology' for comment[label] PRIDE:0000320 AQUA: tools/column_ontology_map.py maps comment[label] to the MS ontology only, while TERMS.tsv names PRIDE as its ontology. The value is the correct PRIDE term and `parse_sdrf validate-sdrf` accepts it; the flag is a tool artefact, not an SDRF error.",
+  "Found in the re-check of 2026-12-23: characteristics[spiked compound] of rows 27-34 says 20 fmol after the Methods, while the run names and the authors' concentration table use 1 fmol; and comment[collision energy] says 25 NCE for the TiO2 series, while the instrument methods of all 18 TiO2 runs say 28 and that of row 25 says 32. Not corrected here."
  ],
  "uncertainties": [
   {
@@ -828,19 +908,14 @@
    "candidate_sources": "manuscript RESULTS (Fig. 2/Fig. 3 paragraphs) and supplementary figure legends; the .sky files"
   },
   {
-   "column": "characteristics[spiked compound]",
-   "reason": "TiO2-bead series (rows 35-57, with row 26): the run names say 1 fmol, the manuscript sentence says '2 femtomoles of heavy pY39 ab-syn peptide'; the run names were followed",
-   "candidate_sources": "run file names alpha_Syn_pY39_K8_1fmol_TiO2_*_r*.raw vs manuscript RESULTS paragraph on TiO2 optimisation"
-  },
-  {
    "column": "characteristics[sample group]",
    "reason": "antibody-bead series (rows 26, 35-39): the run names give the bead amount in ug (alpha_Syn_pY39_K8_1fmol_20ugAb) while the manuscript gives bead volumes in ul (2.5 ul to 80 ul); the run names were followed",
    "candidate_sources": "run file names alpha_Syn_pY39_K8_1fmol_*ugAb.raw vs manuscript RESULTS paragraph on antibody-bead optimisation"
   },
   {
    "column": "comment[precursor mass tolerance]",
-   "reason": "no search engine was used (Skyline PRM) and no parameter file is deposited; the .sky documents that may record MS1/MS2 mass accuracy could not be downloaded, so both tolerances stay 'not available' and convert-openms cannot read them",
-   "candidate_sources": "the 10 deposited .sky files (e.g. pY39_alpha_Syn_K0K8_CSF_pTyr_TiO2_4PD_4Con.sky), unreachable from this host"
+   "reason": "no search engine was used (Skyline PRM) and no parameter file is deposited; the .sky documents that may record MS1/MS2 mass accuracy could not be downloaded, so both tolerances stay 'not available' and convert-openms cannot read them. Update 2026-12-23: the ten .sky documents have been read since, for their titles and run names; their mass accuracy settings were not evaluated.",
+   "candidate_sources": "the 10 deposited .sky files (e.g. pY39_alpha_Syn_K0K8_CSF_pTyr_TiO2_4PD_4Con.sky)"
   }
  ]
 }

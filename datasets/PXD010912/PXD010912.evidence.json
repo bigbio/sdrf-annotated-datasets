@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "revised/PXD010912.sdrf.tsv",
- "artifact_sha256": "1b3e1945ae78f8b8c0531384bf65b09739e57f80e65edb13dd39cdd805521c35",
+ "artifact_sha256": "61c6da55b62ea95f9b5051864a27a9e4f823225f536db807ef4f66196c115562",
  "dataset": "PXD010912",
  "sources": [
   {
@@ -44,6 +44,11 @@
    "id": "sdrf-tools",
    "kind": "tool",
    "location": "sdrf-tools build with templates ms-proteomics@2.0.0 + human@1.1.0 (/opt/sdrf-skills/tools)"
+  },
+  {
+   "id": "wiff-instrument",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/03/PXD010912/ (instrument entry 'Component ID' in the Log stream of 78 of 78 deposited .wiff files, read by HTTP range requests on 2026-12-23)"
   }
  ],
  "analyses": [
@@ -1635,23 +1640,54 @@
   {
    "id": "instrument",
    "location": "comment[instrument] rows 1-78",
-   "value": "NT=TripleTOF 5600;AC=MS:1000932",
+   "value": "NT=TripleTOF 5600+;AC=MS:1002584",
    "source_ids": [
     "pride",
     "raw-headers",
-    "paper"
+    "paper",
+    "wiff-instrument"
    ],
-   "evidence": "The deposit record is the explicit source of this value: evidence/pride.json 'instruments' = CvParam MS:1000932 'TripleTOF 5600'. The three methods paragraphs instead say 'TripleTOF 5600 plus' (MS:1002584), and the .wiff headers carry no instrument model string (only 'Analyst TF 1.7.1' and host ZHU5600), so nothing in the raw files settles the variant. The deposit record - the instrument the submitter declared for these runs - was kept, and the disagreement with the paper's wording is recorded as a limitation instead of silently switching accessions.",
+   "evidence": "Re-check of 2026-12-23: the instrument entry 'Component ID' in the Log stream of the .wiff files names 'TripleTOF 5600+' in 78 of 78 runs (serial BN22471403H). This settles the disagreement; the earlier value 'TripleTOF 5600' was wrong. Before the re-check: The deposit record is the explicit source of this value: evidence/pride.json 'instruments' = CvParam MS:1000932 'TripleTOF 5600'. The three methods paragraphs instead say 'TripleTOF 5600 plus' (MS:1002584), and the .wiff headers carry no instrument model string (only 'Analyst TF 1.7.1' and host ZHU5600), so nothing in the raw files settles the variant. The deposit record - the instrument the submitter declared for these runs - was kept, and the disagreement with the paper's wording is recorded as a limitation instead of silently switching accessions.",
    "locators": {
     "pride": "instruments[0] = {cvLabel:'MS', accession:'MS:1000932', name:'TripleTOF 5600'}",
     "raw-headers": "no model string in the first 60 kB of any .wiff; only 'Analyst TF 1.7.1' and host name ZHU5600",
-    "paper": "lines 174, 182, 186: 'TripleTOF 5600 plus mass spectrometer (AB Sciex, Framingham, MA)'"
+    "paper": "lines 174, 182, 186: 'TripleTOF 5600 plus mass spectrometer (AB Sciex, Framingham, MA)'",
+    "wiff-instrument": "'TripleTOF 5600+' in 78 of 78 runs (serial BN22471403H)"
    },
    "scope": {
     "column": "comment[instrument]",
     "basis": "direct",
     "all_rows": true,
     "expected_rows": 78
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "value": "TripleTOF 5600",
+      "locator": "instruments[0]"
+     },
+     {
+      "source_id": "paper",
+      "value": "TripleTOF 5600 plus",
+      "locator": "lines 174, 182, 186"
+     },
+     {
+      "source_id": "wiff-instrument",
+      "locator": "instrument entry 'Component ID' in the Log stream, 78 of 78 runs",
+      "value": "TripleTOF 5600+"
+     }
+    ],
+    "chosen": "NT=TripleTOF 5600+;AC=MS:1002584",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "TripleTOF 5600"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The raw files name the TripleTOF 5600+, which settles the instrument for the runs read; the earlier value 'TripleTOF 5600' was wrong."
    }
   },
   {
@@ -1702,7 +1738,7 @@
     "paper",
     "raw-headers"
    ],
-   "evidence": "No source names the fragmentation method. The instrument is a QTOF (TripleTOF 5600/5600+) whose MS/MS is collision-induced dissociation in the collision cell; the DDA method uses rolling collision energy and the DIA method is SWATH on the same instrument, the only MS2 modalities of which are CID. HCD and ETD are not available on this instrument and are not mentioned, so CID was concluded from the acquisition method rather than read from a source.",
+   "evidence": "No source names the fragmentation method. The instrument is a QTOF (TripleTOF 5600/5600+) whose MS/MS is collision-induced dissociation in the collision cell; the DDA method uses rolling collision energy and the DIA method is SWATH on the same instrument, the only MS2 modalities of which are CID. HCD and ETD are not available on this instrument and are not mentioned, so CID was concluded from the acquisition method rather than read from a source. Note of 2026-12-23: 'TripleTOF 5600' in this text is the instrument as published before the re-check; it is the TripleTOF 5600+ (see the claim on comment[instrument]).",
    "locators": {
     "paper": "line 182: 'rolling collision energy'; line 186: SWATH on the same TripleTOF 5600 plus system",
     "raw-headers": "acquisition method names IDA_Micro_90min_* and SWATH_100vw_Micro_90min_* (no fragmentation field, no HCD/ETD method)"
@@ -2084,9 +2120,9 @@
   "The SILAC internal-standard CES1 assay (HepG2 13C6-Lys/13C15N4-Arg, MRM) used as the reference method is not deposited; none of the 78 runs is labelled and no HepG2 run is in files.json.",
   "files.json also lists .wiff.scan companion files and one entry without a partner (HLS9_DIA17.scan); those are the analogous scan files of the .wiff runs and are not separate acquisitions, so only the 78 .wiff files are SDRF rows.",
   "The deposit genuinely contains two acquisition methods for the same battery of samples: 36 DDA (IDA) reference-library runs and 42 DIA (SWATH) runs, documented as separate experiments in the paper (lines 182 and 186) and in the original acquisition names (IDA_HLS9-L<n> vs SWATH_*). sdrf-tools structure therefore reports 'mixed-acquisition-methods' and the file keeps both methods annotated row by row instead of being split. Reasons, in order: (1) this revision was asked to keep every deposited run in one output file, so splitting would drop 36 or 42 deposited runs from the deliverable and break run coverage; (2) the per-row acquisition method is the truthful annotation - forcing a single method on all 78 rows would assert a false value for 36 runs; (3) every row is unambiguous because the DDA/DIA split is carried in comment[data file], confirmed by the raw-file acquisition names (evidence/raw_file_headers.txt) and by the MaxQuant vs Spectronaut processing described in the paper. A consumer that needs one acquisition method per file can filter this SDRF on comment[proteomics data acquisition method] without losing information.",
-  "The .wiff headers are SCIEX OLE compound files whose embedded Analyst acquisition method is empty, so the raw files contribute the original acquisition names, injection volume and run length, but no instrument model and no fragmentation or scan-window parameters.",
+  "Update 2026-12-23: the instrument entry 'Component ID' in the Log stream of all 78 .wiff files has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: The .wiff headers are SCIEX OLE compound files whose embedded Analyst acquisition method is empty, so the raw files contribute the original acquisition names, injection volume and run length, but no instrument model and no fragmentation or scan-window parameters.",
   "comment[chromatography duration] is 'not available' on all 78 rows: its definition is the observed retention-time span, and no measured span exists in the record (the paper gives only the programmed 90-min gradient; the deposited MaxQuant parameters.txt/summary.txt have no retention-time table). The earlier 5400 s value was the programmed run length and was removed.",
-  "comment[instrument] follows the deposit record ('TripleTOF 5600', MS:1000932) while all three methods paragraphs of the paper say 'TripleTOF 5600 plus' (MS:1002584); the .wiff headers carry no instrument model string, so the variant cannot be settled from the deposited files. The deposit-record value was kept deliberately and the disagreement is recorded here.",
+  "Update 2026-12-23: the instrument entry 'Component ID' in the Log stream of all 78 .wiff files has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: comment[instrument] follows the deposit record ('TripleTOF 5600', MS:1000932) while all three methods paragraphs of the paper say 'TripleTOF 5600 plus' (MS:1002584); the .wiff headers carry no instrument model string, so the variant cannot be settled from the deposited files. The deposit-record value was kept deliberately and the disagreement is recorded here.",
   "characteristics[sex] is 'pooled' on the six pool rows and 'not available' on the 72 donor rows, matching age/individual/pooled sample on the same rows; the pooled materials are mixtures of many donors, so no single sex exists for them."
  ],
  "uncertainties": [

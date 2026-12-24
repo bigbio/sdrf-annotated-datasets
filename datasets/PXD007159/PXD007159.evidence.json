@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "revised/PXD007159.sdrf.tsv",
-  "artifact_sha256": "25594e30423cc7fd2671966c3707539bf6e4f89a03e7669b06393a5279b42f61",
+  "artifact_sha256": "5eb75c3ec9cc28b2d7a46628ce50c9f7d273d2385303a5a5ff3c8a216da9a261",
   "dataset": "PXD007159",
   "sources": [
     {
@@ -45,6 +45,11 @@
       "kind": "raw-file",
       "location": "PXD007159.prefill.json: dissociation method read from the instrument method embedded in 20150513_AN_MD_NMD4-CRAP_RNase_1.raw and 20151113_AN_MD_NMD4-CRAP-dNAM7_A.raw",
       "sha256": "ac08cc7787118810a4ae8cda56e2e57ac1d04426e9fb69351848cbae2370976b"
+    },
+    {
+      "id": "raw-instrument-block",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/03/PXD007159/ (instrument block of 157 of 157 deposited raw files, read by HTTP range requests on 2026-12-23)"
     }
   ],
   "claims": [
@@ -372,13 +377,15 @@
       "source_ids": [
         "pride",
         "prefill",
-        "paper"
+        "paper",
+        "raw-instrument-block"
       ],
-      "evidence": "PRIDE record instrument MS:1001742 LTQ Orbitrap Velos - the only instrument the deposit names - so Velos is written for every run. The EMBO J methods say 'coupled to an LTQ-Orbitrap Velos mass spectrometer or LTQ-Orbitrap XL', a disagreement recorded under limitations. The per-run instrument could not be re-verified in this revision: the 157 deposited raw files were not opened (ftp.pride.ebi.ac.uk is unreachable from this node and each file is larger than the 524288000-byte limit), so the column rests on the deposit record, not on a per-file header.",
+      "evidence": "Re-check of 2026-12-23: the instrument block of the raw files names 'LTQ Orbitrap Velos' in 157 of 157 runs (serial 30182). This confirms the value and settles the disagreement. Before the re-check: PRIDE record instrument MS:1001742 LTQ Orbitrap Velos - the only instrument the deposit names - so Velos is written for every run. The EMBO J methods say 'coupled to an LTQ-Orbitrap Velos mass spectrometer or LTQ-Orbitrap XL', a disagreement recorded under limitations. The per-run instrument could not be re-verified in this revision: the 157 deposited raw files were not opened (ftp.pride.ebi.ac.uk is unreachable from this node and each file is larger than the 524288000-byte limit), so the column rests on the deposit record, not on a per-file header.",
       "locators": {
         "pride": "instruments[0]",
         "prefill": "instrument[0] basis 'record'",
-        "paper": "section 'Mass spectrometry, sample preparation, acquisition and data analysis'"
+        "paper": "section 'Mass spectrometry, sample preparation, acquisition and data analysis'",
+        "raw-instrument-block": "'LTQ Orbitrap Velos' in 157 of 157 runs (serial 30182)"
       },
       "scope": {
         "column": "comment[instrument]",
@@ -386,7 +393,36 @@
         "expected_rows": 157,
         "basis": "direct"
       },
-      "id": "comment-instrument"
+      "id": "comment-instrument",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "value": "LTQ Orbitrap Velos",
+            "locator": "instruments[0]"
+          },
+          {
+            "source_id": "paper",
+            "value": "LTQ-Orbitrap XL",
+            "locator": "section 'Mass spectrometry, sample preparation, acquisition and data analysis'"
+          },
+          {
+            "source_id": "raw-instrument-block",
+            "locator": "instrument block (model name), 157 of 157 runs",
+            "value": "LTQ Orbitrap Velos"
+          }
+        ],
+        "chosen": "NT=LTQ Orbitrap Velos;AC=MS:1001742",
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The raw files name the LTQ Orbitrap Velos, which settles the instrument for the runs read.",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "LTQ-Orbitrap XL"
+          }
+        ]
+      }
     },
     {
       "location": "comment[cleavage agent details] columns 1-2 (157 rows)",
@@ -518,7 +554,7 @@
       "source_ids": [
         "files"
       ],
-      "evidence": "Every deposited raw file name starts with an 8-digit acquisition date (Thermo Xcalibur naming) and no other available source states per-run dates: the deposited design, mqpar.xml and the PRIDE record carry none. The basis is therefore the file-name date and not a read scan header - the deposited raw files could not be opened from this node (the PRIDE FTP host ftp.pride.ebi.ac.uk is unreachable here, and each raw file is far above the 524288000-byte download limit). Recorded as an uncertainty.",
+      "evidence": "Every deposited raw file name starts with an 8-digit acquisition date (Thermo Xcalibur naming) and no other available source states per-run dates: the deposited design, mqpar.xml and the PRIDE record carry none. The basis is therefore the file-name date and not a read scan header - the deposited raw files could not be opened from this node (the PRIDE FTP host ftp.pride.ebi.ac.uk is unreachable here, and each raw file is far above the 524288000-byte download limit). Recorded as an uncertainty. Update 2026-12-23: the raw files have been opened since, for the instrument block only.",
       "locators": {
         "files": "files.json 'files'"
       },
@@ -528,7 +564,7 @@
   "limitations": [
     "The pipeline's evidence/manuscript.txt holds only the Europe PMC abstract ('ABSTRACT ONLY'); the Methods quoted here were taken from the published version (EMBO J 2018, PMC6213285) fetched into evidence/manuscript_pmc.txt.",
     "The prides-tools 'curated' lookup for PXD007159 failed with HTTP 403 (rate limit), so no already-curated SDRF could be compared.",
-    "Instrument: the deposit says LTQ Orbitrap Velos, the EMBO J Methods say 'LTQ-Orbitrap Velos mass spectrometer or LTQ-Orbitrap XL'. Velos is written for every row from the project record; the per-run instrument was not re-read because ftp.pride.ebi.ac.uk is unreachable from this node and the raw files exceed the 524288000-byte download limit. If some of the 157 runs were acquired on the XL the column is wrong for those rows.",
+    "Update 2026-12-23: the instrument block of all 157 raw files has been read since; comment[instrument] is settled (see its claim). Published text of this limitation: Instrument: the deposit says LTQ Orbitrap Velos, the EMBO J Methods say 'LTQ-Orbitrap Velos mass spectrometer or LTQ-Orbitrap XL'. Velos is written for every row from the project record; the per-run instrument was not re-read because ftp.pride.ebi.ac.uk is unreachable from this node and the raw files exceed the 524288000-byte download limit. If some of the 157 runs were acquired on the XL the column is wrong for those rows.",
     "comment[acquisition date] is the 8-digit date prefix of each deposited raw-file name; no per-file acquisition timestamp was read (raw files not reachable, see above).",
     "The 'CRAP' and 'TAP' tokens of the deposited raw-file names are not defined by any source available here (no hit in manuscript_pmc.txt, pride.json, mqpar.xml or experimentalDesignTemplate.txt). They are therefore recorded in no column, and no tag position is derived from them; characteristics[tag position] is written only where the paper states the position.",
     "The token 'HA' in 20150914_AN_MD_NAM7-CRAP_HA_1Purif.raw and the operator prefixes LD (6 runs) / MD (151 runs) of the raw-file names are not encoded in any column: no available source defines them and they do not split a compared group (the paper's HA-tagged strains Nmd4-HA/Ebs1-HA were used for immunoblot validation, Fig 2G, not for the MS runs).",
@@ -539,14 +575,10 @@
     "Per-run fraction numbers do not exist in the deposit (design column Fraction is empty), so comment[fraction identifier] is 1 for every run.",
     "comment[technical replicate] is the position of the raw file within its deposited experiment; the deposit does not say whether such repeated injections of one sample are re-injections or parallel LC runs.",
     "sdrf-tools check reports no cell-line, PTM-swap or ontology problem; the only remaining conversion warning is parse_sdrf convert-openms' 'Warning no TA= specified' for the PP=Protein N-term acetyl modification, which is the correct SDRF encoding.",
-    "The prefill record (PXD007159.prefill.json) written by an earlier stage from two raw headers is not part of this work directory; its two statements are cross-supported (CID by the paper's 'CID fragmentation in the linear ion trap', the instrument by the PRIDE record), so no claim rests on it alone."
+    "The prefill record (PXD007159.prefill.json) written by an earlier stage from two raw headers is not part of this work directory; its two statements are cross-supported (CID by the paper's 'CID fragmentation in the linear ion trap', the instrument by the PRIDE record), so no claim rests on it alone.",
+    "Found in the re-check of 2026-12-23: comment[acquisition date] holds the date in the file name; the start date in the raw header differs from it in 137 of 157 runs, by up to 5 days. Not corrected here."
   ],
   "uncertainties": [
-    {
-      "column": "comment[instrument]",
-      "reason": "deposit and the earlier raw-header read say LTQ Orbitrap Velos, the EMBO J Methods say 'LTQ-Orbitrap Velos ... or LTQ-Orbitrap XL': some runs may have been acquired on the XL. Not checkable in this revision - ftp.pride.ebi.ac.uk is unreachable from this node and the raw files exceed the download limit.",
-      "candidate_sources": "instrument field of each deposited RAW header (e.g. via techsdrf); evidence/manuscript_pmc.txt Materials and Methods"
-    },
     {
       "column": "comment[acquisition date]",
       "reason": "taken from the 8-digit date prefix of the raw-file names; no per-file timestamp was read",

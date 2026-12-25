@@ -1,93 +1,1604 @@
 {
   "schema_version": 1,
-  "artifact": "datasets/PXD082708/PXD082708.sdrf.tsv",
-  "artifact_sha256": "d210393edc09d767b542693a9996445139aace7b9ea9a0b645a0bc72253a8b59",
+  "artifact": "PXD082708.sdrf.tsv",
+  "artifact_sha256": "56b662872c70c5915b9e42b79d7574a4138ce7ccf2b7f69352e17d9098042159",
   "dataset": "PXD082708",
   "sources": [
     {
       "id": "pride",
       "kind": "repository",
-      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD082708"
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD082708 (record in evidence/pride.json)",
+      "sha256": "b30cdd30e867008b7e518d0b0317ff11960b720c3ea389067f270bab3eba3ae3"
     },
     {
-      "id": "files",
+      "id": "pride-files",
       "kind": "repository",
-      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD082708/files/all"
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD082708/ (file list in evidence/files.json)",
+      "sha256": "f68d08684ff054e0a61634796c091b217fb3b6ce4c8c4b9708062c8f0cf50749"
+    },
+    {
+      "id": "pride-ptm",
+      "kind": "repository",
+      "location": "PXD082708 identifiedPTMStrings and instruments fields, in evidence/pride.json",
+      "sha256": "b30cdd30e867008b7e518d0b0317ff11960b720c3ea389067f270bab3eba3ae3"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "doi:10.3389/fimmu.2026.1843935 (PMID 42936050, PMC13696522); text in evidence/manuscript.txt",
+      "sha256": "8c5778546bf1d33732c815b87b137510e0be25a2c92afa8758a8e07421144473"
+    },
+    {
+      "id": "suppl",
+      "kind": "supplementary",
+      "location": "Frontiers in Immunology supplementary file (Supplementary Figure legends) evidence/SupplementaryFile1.pdf; text in scratch/suppl.txt",
+      "sha256": "4c13ad90de0ae6bf8a15ef649e197b1dd77619b2909c022313ba7abe9f419dab"
+    },
+    {
+      "id": "raw-header",
+      "kind": "raw-file",
+      "location": "first 300 kB of each of the 45 deposited .raw files (scratch/heads/*.raw); per-file embedded sample names in evidence/raw-header-sample-names.tsv",
+      "sha256": "b03bc821e3faad0395ef090c43ccae76955ee74debba1399bd855665ac54d358"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "Cellosaurus CVCL_0062 (MDA-MB-231), https://www.cellosaurus.org/CVCL_0062, read with `sdrf-tools cellline lookup MDA-MB-231`"
     },
     {
       "id": "spec",
       "kind": "specification",
-      "location": "https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc"
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics + sdrf-pipelines 2.0.0 templates (ms-proteomics@2.0.0, human@1.1.0, cell-lines@1.1.0)"
+    },
+    {
+      "id": "toolchain",
+      "kind": "code-repository",
+      "location": "/opt/sdrf-skills (sdrf-tools CLI, sdrf-skills-tools v0.1.0) writing the file with `sdrf-tools build`"
     }
   ],
   "claims": [
     {
-      "id": "c1",
+      "id": "data-file",
+      "location": "comment[data file] rows 1-45",
+      "value": "the 45 deposited .raw file names",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "The deposit lists 45 .raw files; every comment[data file] value is one of them, unchanged.",
+      "locators": {
+        "pride-files": "evidence/files.json, files[] (45 .raw + 45 PEAKS .raw.mgf + 1 .mzid)"
+      }
+    },
+    {
+      "id": "source-name",
+      "location": "source name rows 1-45",
+      "value": "PXD082708-Sample-1 ... PXD082708-Sample-45, one per run, numbered in deposited run order (1b, 2, ... 45)",
+      "source_ids": [
+        "raw-header",
+        "pride-files"
+      ],
+      "evidence": "Positional identifiers in the corpus convention; the run-to-condition mapping is carried by the characteristics and factor value columns, and the assay name/comment[data file] keep the deposited file name. Numbering follows the deposited run numbers in evidence/raw-header-sample-names.tsv.",
+      "locators": {
+        "raw-header": "evidence/raw-header-sample-names.tsv (one line per deposited .raw, in run-number order)"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-45",
+      "value": "file stem, one assay per run",
+      "source_ids": [
+        "pride-files",
+        "toolchain"
+      ],
+      "evidence": "One assay per deposited .raw file, named after the file stem by `sdrf-tools build`."
+    },
+    {
+      "id": "sample-material-lysate",
+      "location": "characteristics[sample material] and factor value[sample material] rows 1-30",
+      "value": "cell lysate",
+      "source_ids": [
+        "raw-header",
+        "pride",
+        "suppl"
+      ],
+      "evidence": "Runs 1-30 (Service_Sounni_090622_1b-30) name a 6 h or 24 h timepoint in the header sample series; the sample protocol collects \"the cell pellets at 6 and 24 hours\" while conditioned media were collected at 24 h only, and the supplement reports proteomics of both \"cell lysates\" and \"conditioned media\". The 30 runs with two timepoints are therefore the pellets.",
+      "locators": {
+        "raw-header": "sample names \"1 Ctl-FBS 0%-1 6h\", \"22 FABPi 24h-1\", ... (evidence/raw-header-sample-names.tsv)",
+        "pride": "sampleProcessingProtocol: \"the conditioned media at 24 hours, as well as the cell pellets at 6 and 24 hours, were collected\"",
+        "suppl": "Supplementary Figure 3 legend: \"cell lysates (A, B, D, E) and conditioned media (C, F)\""
+      },
+      "scope": {
+        "column": "characteristics[sample material]",
+        "runs": [
+          {
+            "data_file": "Service_Sounni_090622_1b.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_2.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_3.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_4.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_5.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_6.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_7.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_8.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_9.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_10.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_11.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_12.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_13.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_14.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_15.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_16.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_17.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_18.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_19.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_20.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_21.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_22.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_23.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_24.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_25.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_26.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_27.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_28.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_29.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_30.raw"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "sample-material-cm",
+      "location": "characteristics[sample material] and factor value[sample material] rows 31-45",
+      "value": "conditioned medium",
+      "source_ids": [
+        "raw-header",
+        "pride",
+        "suppl"
+      ],
+      "evidence": "Runs 31-45 (Service_Sounni_090622_31-45) are a second 15-sample series whose header names restart at replicate 1 and give 24 h for all five conditions; the sample protocol collected conditioned media at 24 h only. See limitations: the header sample names do not state the material.",
+      "locators": {
+        "raw-header": "sample names \"1-Ctl- FBS 0% 24h-1\", \"7 FABPi 24h-1\", ... (evidence/raw-header-sample-names.tsv)",
+        "pride": "sampleProcessingProtocol: \"the conditioned media at 24 hours, as well as the cell pellets at 6 and 24 hours, were collected\"",
+        "suppl": "Supplementary Figure 3 legend: \"cell lysates (A, B, D, E) and conditioned media (C, F)\""
+      },
+      "scope": {
+        "column": "characteristics[sample material]",
+        "runs": [
+          {
+            "data_file": "Service_Sounni_090622_31.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_32.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_33.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_34.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_35.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_36.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_37.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_38.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_39.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_40.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_41.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_42.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_43.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_44.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_45.raw"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "treatment-scd1i",
+      "location": "characteristics[treatment] and factor value[treatment] rows of the SCD1i series",
+      "value": "SCD1 inhibitor",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "raw-header"
+      ],
+      "evidence": "SCD1i (15 uM) in FBS-free DMEM for 6 or 24 h; raw sample names use the abbreviation \"SCDi\".",
+      "locators": {
+        "manuscript": "Methods, Treatments: \"MDA-MB-231 cells were treated in Petri dishes with SCD1i (15 uM), or RSL3 (1 uM) for 6 or 24 hours. SCD1i and RSL3 were diluted in DMEM medium without FBS.\"",
+        "pride": "sampleProcessingProtocol, same sentence",
+        "raw-header": "header sample names \"13 SCDi 6h-1\", \"28 SCDi 24h-1\", \"43 SCDi 24h-1\""
+      },
+      "scope": {
+        "column": "characteristics[treatment]",
+        "runs": [
+          {
+            "data_file": "Service_Sounni_090622_13.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_14.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_15.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_28.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_29.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_30.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_43.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_44.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_45.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "treatment-rsl3",
+      "location": "characteristics[treatment] and factor value[treatment] rows of the RSL3 series",
+      "value": "RSL3",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "raw-header"
+      ],
+      "evidence": "RSL3 (1 uM) in FBS-free DMEM for 6 or 24 h.",
+      "locators": {
+        "manuscript": "Methods, Treatments: \"treated in Petri dishes with SCD1i (15 uM), or RSL3 (1 uM) for 6 or 24 hours ... diluted in DMEM medium without FBS\"",
+        "pride": "sampleProcessingProtocol, same sentence",
+        "raw-header": "header sample names \"10 RSL3, 6h-1\", \"25 RSL3, 24h-1\", \"40 RSL3, 24h-1\""
+      },
+      "scope": {
+        "column": "characteristics[treatment]",
+        "runs": [
+          {
+            "data_file": "Service_Sounni_090622_10.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_11.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_12.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_25.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_26.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_27.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_40.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_41.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_42.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "treatment-fabp4i",
+      "location": "characteristics[treatment] and factor value[treatment] rows of the FABP4i series",
+      "value": "FABP4 inhibitor",
+      "source_ids": [
+        "pride",
+        "raw-header"
+      ],
+      "evidence": "FABP4i (20 uM) diluted in DMEM containing 1% FBS for 6 or 24 h; the raw sample names use \"FABPi\". The paper does not describe this arm (see limitations).",
+      "locators": {
+        "pride": "sampleProcessingProtocol: \"MDA-MB-231 cells were treated in Petri dishes with SCD1i (15uM), RSL3 (1uM), or FABP4i (20uM) for 6 or 24 hours ... FABP4i was diluted in DMEM medium containing 1% FBS\"",
+        "raw-header": "header sample names \"7 FABPi 6h-1\", \"22 FABPi 24h-1\", \"37 FABPi 24h-1\""
+      },
+      "scope": {
+        "column": "characteristics[treatment]",
+        "runs": [
+          {
+            "data_file": "Service_Sounni_090622_7.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_8.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_9.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_22.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_23.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_24.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_37.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_38.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_39.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "treatment-vehicle-0fbs",
+      "location": "characteristics[treatment] and factor value[treatment] rows of the FBS-free vehicle series",
+      "value": "DMSO vehicle control (FBS-free medium)",
+      "source_ids": [
+        "raw-header",
+        "pride",
+        "suppl"
+      ],
+      "evidence": "Vehicle (DMSO) control for the SCD1i and RSL3 arms, which were diluted in FBS-free DMEM; raw names \"Ctl-FBS 0%\".",
+      "locators": {
+        "raw-header": "header sample names \"1 Ctl-FBS 0%-1 6h\", \"16 Ctl-FBS 0%-1 24h\", \"31 1-Ctl- FBS 0% 24h-1\"",
+        "pride": "sampleProcessingProtocol: SCD1i and RSL3 \"were diluted in DMEM medium without FBS\" (the vehicle-matched medium)",
+        "suppl": "Supplementary Figure 3 legend: \"compared with vehicle-treated (DMSO) controls\""
+      },
+      "scope": {
+        "column": "characteristics[treatment]",
+        "runs": [
+          {
+            "data_file": "Service_Sounni_090622_1b.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_2.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_3.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_16.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_17.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_18.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_31.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_32.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_33.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "treatment-vehicle-1fbs",
+      "location": "characteristics[treatment] and factor value[treatment] rows of the 1% FBS vehicle series",
+      "value": "DMSO vehicle control (1% FBS medium)",
+      "source_ids": [
+        "raw-header",
+        "pride"
+      ],
+      "evidence": "Vehicle (DMSO) control for the FABP4i arm, which was diluted in DMEM containing 1% FBS; raw names \"Ctl-FBS 1%\".",
+      "locators": {
+        "raw-header": "header sample names \"4 Ctl-FBS 1%-1 6h\", \"19 Ctl-FBS 1%-1 24h\", \"34 4- Ctl- FBS 1% 24h-1\"",
+        "pride": "sampleProcessingProtocol: \"FABP4i was diluted in DMEM medium containing 1% FBS\" (the vehicle-matched medium)"
+      },
+      "scope": {
+        "column": "characteristics[treatment]",
+        "runs": [
+          {
+            "data_file": "Service_Sounni_090622_4.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_5.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_6.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_19.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_20.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_21.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_34.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_35.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_36.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "sampling-time-6h",
+      "location": "characteristics[sampling time] and factor value[sampling time] rows 1-30 (6 h series)",
+      "value": "6 hour",
+      "source_ids": [
+        "raw-header",
+        "pride"
+      ],
+      "evidence": "Runs whose header sample name ends in \"6h\"; the sample protocol treats cells \"for 6 or 24 hours\" and collects pellets at 6 and 24 h.",
+      "locators": {
+        "raw-header": "header sample names \"1 Ctl-FBS 0%-1 6h\" ... \"13 SCDi 6h-1\"",
+        "pride": "sampleProcessingProtocol: \"for 6 or 24 hours ... cell pellets at 6 and 24 hours\""
+      },
+      "scope": {
+        "column": "characteristics[sampling time]",
+        "runs": [
+          {
+            "data_file": "Service_Sounni_090622_1b.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_2.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_3.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_4.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_5.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_6.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_7.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_8.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_9.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_10.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_11.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_12.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_13.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_14.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_15.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "sampling-time-24h",
+      "location": "characteristics[sampling time] and factor value[sampling time] rows of the 24 h series",
+      "value": "24 hour",
+      "source_ids": [
+        "raw-header",
+        "pride"
+      ],
+      "evidence": "Runs whose header sample name ends in \"24h\" (all 30 pellet runs of the second timepoint plus all 15 medium runs).",
+      "locators": {
+        "raw-header": "header sample names \"16 Ctl-FBS 0%-1 24h\" ... \"45 15 SCDi 24h-3\"",
+        "pride": "sampleProcessingProtocol: \"conditioned media at 24 hours ... cell pellets at 6 and 24 hours\""
+      },
+      "scope": {
+        "column": "characteristics[sampling time]",
+        "runs": [
+          {
+            "data_file": "Service_Sounni_090622_16.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_17.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_18.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_19.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_20.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_21.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_22.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_23.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_24.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_25.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_26.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_27.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_28.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_29.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_30.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_31.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_32.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_33.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_34.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_35.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_36.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_37.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_38.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_39.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_40.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_41.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_42.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_43.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_44.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_45.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "biological-replicate-1",
+      "location": "characteristics[biological replicate] rows with replicate 1",
+      "value": "1",
+      "source_ids": [
+        "raw-header",
+        "pride"
+      ],
+      "evidence": "Replicate number is written in the raw-file header sample name (e.g. \"... -1\"), and each of the 15 condition/material/time groups holds exactly replicates 1-3.",
+      "locators": {
+        "raw-header": "trailing replicate index of the header sample name (evidence/raw-header-sample-names.tsv)"
+      },
+      "scope": {
+        "column": "characteristics[biological replicate]",
+        "runs": [
+          {
+            "data_file": "Service_Sounni_090622_1b.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_4.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_7.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_10.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_13.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_16.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_19.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_22.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_25.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_28.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_31.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_34.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_37.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_40.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_43.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "biological-replicate-2",
+      "location": "characteristics[biological replicate] rows with replicate 2",
+      "value": "2",
+      "source_ids": [
+        "raw-header",
+        "pride"
+      ],
+      "evidence": "Replicate number is written in the raw-file header sample name (e.g. \"... -2\"), and each of the 15 condition/material/time groups holds exactly replicates 1-3.",
+      "locators": {
+        "raw-header": "trailing replicate index of the header sample name (evidence/raw-header-sample-names.tsv)"
+      },
+      "scope": {
+        "column": "characteristics[biological replicate]",
+        "runs": [
+          {
+            "data_file": "Service_Sounni_090622_2.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_5.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_8.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_11.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_14.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_17.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_20.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_23.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_26.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_29.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_32.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_35.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_38.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_41.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_44.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "biological-replicate-3",
+      "location": "characteristics[biological replicate] rows with replicate 3",
+      "value": "3",
+      "source_ids": [
+        "raw-header",
+        "pride"
+      ],
+      "evidence": "Replicate number is written in the raw-file header sample name (e.g. \"... -3\"), and each of the 15 condition/material/time groups holds exactly replicates 1-3.",
+      "locators": {
+        "raw-header": "trailing replicate index of the header sample name (evidence/raw-header-sample-names.tsv)"
+      },
+      "scope": {
+        "column": "characteristics[biological replicate]",
+        "runs": [
+          {
+            "data_file": "Service_Sounni_090622_3.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_6.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_9.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_12.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_15.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_18.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_21.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_24.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_27.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_30.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_33.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_36.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_39.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_42.raw"
+          },
+          {
+            "data_file": "Service_Sounni_090622_45.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-45",
+      "value": "study sample",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "Every run is a cultured-cell sample (pellet or conditioned medium); the deposit has no reference channel, pool, standard or control-to-sample relationship.",
+      "scope": {
+        "column": "characteristics[sample type]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "organism",
       "location": "characteristics[organism] rows 1-45",
-      "value": "homo sapiens",
+      "value": "Homo sapiens",
       "source_ids": [
+        "manuscript",
+        "cellosaurus",
         "pride"
       ],
-      "evidence": "The organism value(s) were derived by the pride-scp pipeline from the PRIDE project record and deposited file metadata for PXD082708 and canonicalised to the SDRF ontology; cells left as 'not available' where the sources did not determine the value."
+      "evidence": "Methods: \"Human breast cancer cells (MDA-MB-231, BT-549, SK-BR-3, HCC-1954, MCF-7, T47-D)\"; Cellosaurus gives the species of CVCL_0062 as Homo sapiens; PRIDE organism attribute NEWT:9606.",
+      "locators": {
+        "manuscript": "Methods, Cell lines: \"Human breast cancer cells (MDA-MB-231, ...)\"",
+        "pride": "sampleAttributes: organism NEWT:9606 Homo sapiens",
+        "cellosaurus": "CVCL_0062, Species of origin: Homo sapiens"
+      },
+      "scope": {
+        "column": "characteristics[organism]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      }
     },
     {
-      "id": "c2",
+      "id": "organism-part",
       "location": "characteristics[organism part] rows 1-45",
-      "value": "Cell culture",
+      "value": "breast",
       "source_ids": [
+        "manuscript",
+        "cellosaurus",
         "pride"
       ],
-      "evidence": "The organism part value(s) were derived by the pride-scp pipeline from the PRIDE project record and deposited file metadata for PXD082708 and canonicalised to the SDRF ontology; cells left as 'not available' where the sources did not determine the value."
+      "evidence": "The cells are MDA-MB-231, a breast-adenocarcinoma line, so the sample tissue is breast; Cellosaurus records Tissue: Breast. The PRIDE structured attribute \"cell culture\" (BTO:0000214) is not a tissue and was rejected.",
+      "locators": {
+        "manuscript": "Methods, Cell lines: \"Human breast cancer cells (MDA-MB-231, ...)\"; title: \"triple-negative breast cancer\"",
+        "cellosaurus": "CVCL_0062, Tissue: Breast",
+        "pride": "sampleAttributes: organism part BTO:0000214 cell culture (rejected)"
+      },
+      "scope": {
+        "column": "characteristics[organism part]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "manuscript",
+            "locator": "Methods, Cell lines; title",
+            "value": "breast cancer cells (MDA-MB-231), triple-negative breast cancer"
+          },
+          {
+            "source_id": "cellosaurus",
+            "locator": "CVCL_0062 \"Tissue\"",
+            "value": "Breast"
+          },
+          {
+            "source_id": "pride",
+            "locator": "sampleAttributes organism part",
+            "value": "BTO:0000214 cell culture"
+          }
+        ],
+        "chosen": "breast",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "BTO:0000214 cell culture"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "Sample metadata order: paper text > archive structured fields. \"cell culture\" names the sample type, not the tissue, so the paper/Cellosaurus tissue was taken."
+      }
     },
     {
-      "id": "c3",
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-45",
+      "value": "breast cancer",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "Methods name the cells \"Human breast cancer cells\" and the title \"triple-negative breast cancer\"; MDA-MB-231 is a breast adenocarcinoma line.",
+      "locators": {
+        "manuscript": "Methods, Cell lines: \"Human breast cancer cells (MDA-MB-231, ...)\"; title"
+      },
+      "scope": {
+        "column": "characteristics[disease]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cell-line",
+      "location": "characteristics[cell line] rows 1-45",
+      "value": "MDA-MB-231",
+      "source_ids": [
+        "manuscript",
+        "cellosaurus"
+      ],
+      "evidence": "Methods: \"(MDA-MB-231, ...) were purchased from American Type Culture Collection (ATCC)\"; Cellosaurus preferred name for CVCL_0062 is MDA-MB-231.",
+      "locators": {
+        "manuscript": "Methods, Cell lines: \"Human breast cancer cells (MDA-MB-231, ...) were purchased from American Type Culture Collection (ATCC)\"",
+        "cellosaurus": "CVCL_0062 identifier and preferred name MDA-MB-231"
+      },
+      "scope": {
+        "column": "characteristics[cell line]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cellosaurus-accession",
+      "location": "characteristics[cellosaurus accession] rows 1-45",
+      "value": "CVCL_0062",
+      "source_ids": [
+        "cellosaurus",
+        "manuscript"
+      ],
+      "evidence": "Cellosaurus lookup of MDA-MB-231 returns exactly one record, CVCL_0062.",
+      "locators": {
+        "cellosaurus": "CVCL_0062"
+      },
+      "scope": {
+        "column": "characteristics[cellosaurus accession]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cellosaurus-name",
+      "location": "characteristics[cellosaurus name] rows 1-45",
+      "value": "MDA-MB-231",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Preferred name of CVCL_0062 is MDA-MB-231.",
+      "locators": {
+        "cellosaurus": "CVCL_0062 preferred name MDA-MB-231"
+      },
+      "scope": {
+        "column": "characteristics[cellosaurus name]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "age",
+      "location": "characteristics[age] rows 1-45",
+      "value": "51Y",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus CVCL_0062 donor age 51 years (51Y). No per-sample age is given for the culture itself; the donor age of the line is the only value available.",
+      "locators": {
+        "cellosaurus": "CVCL_0062 \"Age at sampling: 51Y\""
+      },
+      "scope": {
+        "column": "characteristics[age]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-45",
+      "value": "female",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus CVCL_0062 donor sex female.",
+      "locators": {
+        "cellosaurus": "CVCL_0062 \"Sex: Female\""
+      },
+      "scope": {
+        "column": "characteristics[sex]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cell-line-authentication",
+      "location": "characteristics[cell line authentication] rows 1-45",
+      "value": "interspecies contamination testing by DSMZ; mycoplasma-free (MycoAlert Kit 139, Lonza)",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "Methods: authentication for interspecies contamination by DSMZ; cells tested with MycoAlert Kit 139 (Lonza) to be mycoplasma-free.",
+      "locators": {
+        "manuscript": "Methods, Cell lines: \"Cell line authentication for interspecies contamination was performed by ... (DSMZ) ... tested by MycoALert Kit 139 (Lonza ...) to ensure that they were Mycoplasma-free\""
+      },
+      "scope": {
+        "column": "characteristics[cell line authentication]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "culture-medium",
+      "location": "characteristics[culture medium] rows 1-45",
+      "value": "Dulbecco's Modified Eagle Medium",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "Methods: MDA-MB-231 were grown in DMEM supplemented with 10% FBS, 2 mM L-glutamine and 1% penicillin-streptomycin; the value is the NCIT label (NCIT:C185409) for DMEM.",
+      "locators": {
+        "manuscript": "Methods, Cell lines: \"MCF7, SK-BR-3, BT-549 and MDA-MB-231 cells were grown in Dulbecco's modified Eagles's medium (DMEM) ..., supplemented with 10% fetal bovine serum (FBS) ..., L-glutamine (2 mM) ... and 1% Penicillin-Streptomycin ... at 37 C, in a 5% CO2 humid atmosphere\""
+      },
+      "scope": {
+        "column": "characteristics[culture medium]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "storage-temperature",
+      "location": "characteristics[sample storage temperature] rows 1-45",
+      "value": "-80 °C",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "Methods and the sample protocol: pellets and media were \"collected and stored at -80 C until analysis\".",
+      "locators": {
+        "manuscript": "Methods, Treatments: \"were collected and stored at -80 C until analysis\"",
+        "pride": "sampleProcessingProtocol, same sentence (-80°C)"
+      },
+      "scope": {
+        "column": "characteristics[sample storage temperature]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-45",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "manuscript",
+        "raw-header"
+      ],
+      "evidence": "Methods: \"Each full MS spectrum ... was followed by tandem-MS (MS-MS) spectra acquisition on the most abundant multiply charged precursor ions for a maximum of 3s\"; the raw method block sets data-dependent MS2.",
+      "locators": {
+        "manuscript": "Methods, MS: \"Each full MS spectrum acquired at a resolution of 120,000 was followed by tandem-MS (MS-MS) spectra acquisition on the most abundant multiply charged precursor ions for a maximum of 3s.\"",
+        "raw-header": "scratch/heads/Service_Sounni_090622_1b.raw, instrument method block (data-dependent MS2)"
+      },
+      "scope": {
+        "column": "comment[proteomics data acquisition method]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "instrument",
       "location": "comment[instrument] rows 1-45",
       "value": "NT=Orbitrap Fusion;AC=MS:1002416",
       "source_ids": [
+        "raw-header",
+        "manuscript",
         "pride"
       ],
-      "evidence": "The instrument value(s) were derived by the pride-scp pipeline from the PRIDE project record and deposited file metadata for PXD082708 and canonicalised to the SDRF ontology; cells left as 'not available' where the sources did not determine the value."
+      "evidence": "The raw-file header names the instrument \"Orbitrap Fusion\" and the Methods say \"an Easy nLC-1000 connected to an Orbitrap Fusion (Thermo Fisher Scientific, San Jose, CA)\"; the PRIDE instrument field says \"LTQ Orbitrap\" (MS:1000449) and was rejected.",
+      "locators": {
+        "raw-header": "scratch/heads/Service_Sounni_090622_1b.raw: \"Orbitrap Fusion\" (header) and \"Ion Source Type Orbitrap Fusion Method Summary\"",
+        "manuscript": "Methods, MS: \"on an Easy nLC-1000 connected to an Orbitrap Fusion (Thermo Fisher Scientific, San Jose, CA)\"",
+        "pride": "instruments: MS:1000449 LTQ Orbitrap (rejected)"
+      },
+      "scope": {
+        "column": "comment[instrument]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw-header",
+            "locator": "header string 24 / method summary of Service_Sounni_090622_1b.raw",
+            "value": "Orbitrap Fusion"
+          },
+          {
+            "source_id": "manuscript",
+            "locator": "Methods, mass spectrometry",
+            "value": "Orbitrap Fusion (Thermo Fisher Scientific, San Jose, CA)"
+          },
+          {
+            "source_id": "pride",
+            "locator": "instruments",
+            "value": "MS:1000449 LTQ Orbitrap"
+          }
+        ],
+        "chosen": "NT=Orbitrap Fusion;AC=MS:1002416",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "MS:1000449 LTQ Orbitrap"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Acquisition order: raw-file header > paper Methods > archive structured fields. The header and the Methods agree on Orbitrap Fusion; the archive field is the lowest source and names a different model family."
+      }
     },
     {
-      "id": "c4",
-      "location": "comment[label] rows 1-45",
-      "value": "NT=label free sample;AC=MS:1002038",
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-45",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
       "source_ids": [
-        "pride"
+        "raw-header",
+        "manuscript"
       ],
-      "evidence": "The label / multiplex channel value(s) were derived by the pride-scp pipeline from the PRIDE project record and deposited file metadata for PXD082708 and canonicalised to the SDRF ontology; cells left as 'not available' where the sources did not determine the value."
+      "evidence": "Raw method block: \"ActivationType = CID\"; Methods: \"Tandem-MS experiments were performed using collision-induced dissociation (CID)\".",
+      "locators": {
+        "raw-header": "scratch/heads/Service_Sounni_090622_1b.raw: \"ActivationType = CID\"",
+        "manuscript": "Methods, MS: \"Tandem-MS experiments were performed using collision-induced dissociation (CID) at a collision energy of 30%.\""
+      },
+      "scope": {
+        "column": "comment[dissociation method]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      }
     },
     {
-      "id": "c5",
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-45",
+      "value": "30% NCE",
+      "source_ids": [
+        "raw-header",
+        "manuscript"
+      ],
+      "evidence": "Raw method block: \"Collision Energy Mode = Fixed\", \"Collision Energy (%) = 30\"; Methods: \"collision energy of 30%\".",
+      "locators": {
+        "raw-header": "scratch/heads/Service_Sounni_090622_1b.raw: \"Collision Energy Mode = Fixed\" / \"Collision Energy (%) = 30\"",
+        "manuscript": "Methods, MS: \"collision-induced dissociation (CID) at a collision energy of 30%\""
+      },
+      "scope": {
+        "column": "comment[collision energy]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "ms2-mass-analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-45",
+      "value": "NT=ion trap;AC=MS:1000264",
+      "source_ids": [
+        "raw-header"
+      ],
+      "evidence": "Raw method block: MS1 \"Detector Type = Orbitrap\", MS2 \"Detector Type = IonTrap\".",
+      "locators": {
+        "raw-header": "scratch/heads/Service_Sounni_090622_1b.raw: \"Detector Type = IonTrap\" (MS2), \"Detector Type = Orbitrap\" (MS1)"
+      },
+      "scope": {
+        "column": "comment[ms2 mass analyzer]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cleavage-agent",
       "location": "comment[cleavage agent details] rows 1-45",
       "value": "NT=Trypsin;AC=MS:1001251",
       "source_ids": [
+        "manuscript",
         "pride"
       ],
-      "evidence": "The cleavage agent value(s) were derived by the pride-scp pipeline from the PRIDE project record and deposited file metadata for PXD082708 and canonicalised to the SDRF ontology; cells left as 'not available' where the sources did not determine the value."
+      "evidence": "Methods: \"One microgram of trypsin was added, and digestion was performed for 8 h at 37 C\"; same sentence in the sample protocol.",
+      "locators": {
+        "manuscript": "Methods, Treatments: \"One microgram of trypsin was added, and digestion was performed for 8 h at 37 C.\"",
+        "pride": "sampleProcessingProtocol, same sentence"
+      },
+      "scope": {
+        "column": "comment[cleavage agent details]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      }
     },
     {
-      "id": "c6",
-      "location": "comment[proteomics data acquisition method] rows 1-45",
-      "value": "NT=data-dependent acquisition;AC=PRIDE:0000627",
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent] rows 1-45",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
       "source_ids": [
+        "manuscript",
         "pride"
       ],
-      "evidence": "The data acquisition method value(s) were derived by the pride-scp pipeline from the PRIDE project record and deposited file metadata for PXD082708 and canonicalised to the SDRF ontology; cells left as 'not available' where the sources did not determine the value."
+      "evidence": "Methods: \"reconstituted in 50 mM ammonium bicarbonate with 10 mM TCEP [Tris(2-carboxyethyl) phosphine hydrochloride]\".",
+      "locators": {
+        "manuscript": "Methods, Treatments: \"Samples were reconstituted in 50 mM ammonium bicarbonate with 10 mM TCEP [Tris(2-carboxyethyl) phosphine hydrochloride; Thermo Fisher Scientific]\"",
+        "pride": "sampleProcessingProtocol, same sentence"
+      },
+      "scope": {
+        "column": "comment[reduction reagent]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      }
     },
     {
-      "id": "c7",
-      "location": "comment[technical replicate] rows 1-45",
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-45",
+      "value": "NT=Chloroacetamide (ClAA);AC=PRIDE:0000600",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "pride-ptm"
+      ],
+      "evidence": "Methods: \"Chloroacetamide (Sigma-Aldrich) was added for alkylation to a final concentration of 55 mM\". The PRIDE identifiedPTMStrings field instead lists an iodoacetamide-derived residue (MOD:00397); both reagents give carbamidomethyl cysteine, but the protocol text and the paper agree on chloroacetamide.",
+      "locators": {
+        "manuscript": "Methods, Treatments: \"Chloroacetamide (Sigma-Aldrich) was added for alkylation to a final concentration of 55 mM.\"",
+        "pride": "sampleProcessingProtocol, same sentence",
+        "pride-ptm": "identifiedPTMStrings: MOD:00397 \"iodoacetamide derivatized residue\" (rejected)"
+      },
+      "scope": {
+        "column": "comment[alkylation reagent]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "manuscript",
+            "locator": "Methods, Treatments",
+            "value": "Chloroacetamide (Sigma-Aldrich) ... 55 mM"
+          },
+          {
+            "source_id": "pride",
+            "locator": "sampleProcessingProtocol",
+            "value": "Chloroacetamide (Sigma-Aldrich) ... 55 mM"
+          },
+          {
+            "source_id": "pride-ptm",
+            "locator": "identifiedPTMStrings",
+            "value": "MOD:00397 iodoacetamide derivatized residue"
+          }
+        ],
+        "chosen": "NT=Chloroacetamide (ClAA);AC=PRIDE:0000600",
+        "rejected": [
+          {
+            "source_id": "pride-ptm",
+            "value": "MOD:00397 iodoacetamide derivatized residue"
+          }
+        ],
+        "rule": "preparation",
+        "status": "resolved",
+        "note": "Preparation order: paper Methods > archive sample protocol > archive structured fields. The structured PTM string is the lowest source and does not name the reagent that was added."
+      }
+    },
+    {
+      "id": "precursor-mass-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-45",
+      "value": "10 ppm",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "Methods: \"Mass tolerances on precursor and fragment ions were 10 ppm and 0.3 Da, respectively\"; same in the data-processing protocol.",
+      "locators": {
+        "manuscript": "Methods, data analysis: \"Mass tolerances on precursor and fragment ions were 10 ppm and 0.3 Da, respectively.\"",
+        "pride": "dataProcessingProtocol, same sentence"
+      },
+      "scope": {
+        "column": "comment[precursor mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "fragment-mass-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-45",
+      "value": "0.3 Da",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "Methods: fragment-ion tolerance 0.3 Da (PEAKS search).",
+      "locators": {
+        "manuscript": "Methods, data analysis: \"Mass tolerances on precursor and fragment ions were 10 ppm and 0.3 Da, respectively.\"",
+        "pride": "dataProcessingProtocol, same sentence"
+      },
+      "scope": {
+        "column": "comment[fragment mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-45",
+      "value": "NT=label free sample;AC=MS:1002038",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "The deposit reports no quantification method or labelling reagent, the search lists no label modification, and the paper quantifies by label-free log2 fold change between treatments.",
+      "locators": {
+        "pride": "quantificationMethods: empty; the search is PEAKS X Pro label-free",
+        "manuscript": "Methods, data analysis: fold changes from a two-sample t-test, no labelling described"
+      }
+    },
+    {
+      "id": "fraction",
+      "location": "comment[fraction identifier] rows 1-45",
       "value": "1",
       "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "No fractionation is described: each sample is one pellet/medium preparation run once on a single 56-min gradient; one fraction per run.",
+      "locators": {
+        "pride": "sampleProcessingProtocol: single reversed-phase separation, no fractionation step",
+        "manuscript": "Methods, MS: \"Peptides were loaded and separated on a home-made reversed-phase column ... with a 56-min gradient\""
+      },
+      "scope": {
+        "column": "comment[fraction identifier]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] rows 1-45",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "manuscript",
         "pride"
       ],
-      "evidence": "The technical replicate value(s) were derived by the pride-scp pipeline from the PRIDE project record and deposited file metadata for PXD082708 and canonicalised to the SDRF ontology; cells left as 'not available' where the sources did not determine the value."
+      "evidence": "Fixed modification was carbamidomethyl (C). The SDRF value names the residue/position given by the source.",
+      "locators": {
+        "manuscript": "Methods, data analysis: \"Fixed modification was carbamidomethyl (C).\"",
+        "pride": "dataProcessingProtocol, same sentence"
+      },
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] rows 1-45",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "Variable modification oxidation (M). The SDRF value names the residue/position given by the source.",
+      "locators": {
+        "manuscript": "Methods, data analysis: \"Variable selected posttranslational modifications were oxidation (M), deamidation (NQ), phosphorylation (STY) along acetylation (N-ter).\"",
+        "pride": "dataProcessingProtocol, same sentence"
+      },
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "mod-deamidated",
+      "location": "comment[modification parameters] rows 1-45",
+      "value": "NT=Deamidated;AC=UNIMOD:7;TA=N,Q;MT=Variable",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "Variable modification deamidation (NQ). The SDRF value names the residue/position given by the source.",
+      "locators": {
+        "manuscript": "Methods, data analysis: \"Variable selected posttranslational modifications were oxidation (M), deamidation (NQ), phosphorylation (STY) along acetylation (N-ter).\"",
+        "pride": "dataProcessingProtocol, same sentence"
+      },
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "mod-phospho",
+      "location": "comment[modification parameters] rows 1-45",
+      "value": "NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "Variable modification phosphorylation (STY). The SDRF value names the residue/position given by the source.",
+      "locators": {
+        "manuscript": "Methods, data analysis: \"Variable selected posttranslational modifications were ... phosphorylation (STY) ...\"",
+        "pride": "dataProcessingProtocol, same sentence"
+      },
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "mod-acetyl",
+      "location": "comment[modification parameters] rows 1-45",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "Variable modification acetylation (N-ter). The SDRF value names the residue/position given by the source.",
+      "locators": {
+        "manuscript": "Methods, data analysis: \"... along acetylation (N-ter).\"",
+        "pride": "dataProcessingProtocol, same sentence"
+      },
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-45",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The file follows the SDRF specification v2.0.0, as declared."
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-45",
+      "value": "NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0 | NT=cell-lines;VV=v1.1.0",
+      "source_ids": [
+        "spec",
+        "manuscript"
+      ],
+      "evidence": "ms-proteomics (technology/experiment) with human and cell-lines sample layers: the samples are a human cell line measured by LC-MS/MS."
+    },
+    {
+      "id": "sdrf-annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-45",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "toolchain"
+      ],
+      "evidence": "The file was written by `sdrf-tools build` (sdrf-skills-tools v0.1.0)."
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-45",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec",
+        "pride"
+      ],
+      "evidence": "All runs are bottom-up LC-MS/MS acquisitions (PRIDE experimentType PRIDE:0000428 Bottom-up proteomics); the template default for ms-proteomics is used.",
+      "locators": {
+        "pride": "experimentTypes: PRIDE:0000428 Bottom-up proteomics"
+      }
     }
   ],
   "limitations": [
-    "Annotation produced by the pride-scp automated SDRF pipeline from the cited public sources (PRIDE project record, deposited file metadata and search-result files, and, where available, the linked publication via Europe PMC), then validated with parse_sdrf validate-sdrf.",
-    "The pipeline is fail-closed: where the cited sources did not determine a value, the cell is left as 'not available' rather than guessed. Quoted evidence is verbatim from the cited sources.",
-    "Runs are identified only by opaque names or run numbers (e.g. \"Service_Sounni_090622_10.raw\", \"Service_Sounni_090622_11.raw\", \"Service_Sounni_090622_12.raw\" (+42 more)); the publication abstract describes an experimental design (mentions 'treated'), but no deposited file-to-sample legend maps runs to that design, so every run is kept as its own sample with biological replicate 1."
+    "The user-supplied prefill states the PRIDE instrument field as \"LTQ Orbitrap\"; the raw-file header and the Methods both name an Orbitrap Fusion, and the PRIDE value was rejected as the lowest source (recorded as a conflict on comment[instrument]).",
+    "Manuscript Methods give a 56-min gradient from 10 to 30% ACN, while the raw-file method block of Service_Sounni_090622_1b.raw contains a 120-min LC method (5-30% B over 106 min, 600 nL/min). comment[chromatography duration] was therefore left out rather than resolving the disagreement from one file.",
+    "The FABP4i arm (20 uM, DMEM with 1% FBS) and its 1% FBS vehicle control are described only in the PRIDE sample protocol: the paper Methods name SCD1i and RSL3 only, and Supplementary Figure 3 shows SCD1i and RSL3 conditions. Treatment values for those runs rest on the deposit protocol plus the raw-file header sample names.",
+    "The deposited search output (db.mzidentml_1_1_0.mzid, 1.97 GB) was not downloaded, so the search engine parameters were taken from the data-processing protocol and Methods (PEAKS X Pro, 10 ppm / 0.3 Da, carbamidomethyl fixed, oxidation/deamidation/phospho/acetyl variable) rather than read from the result file.",
+    "The raw-file header sample names do not state whether a run is a cell pellet or conditioned medium; that split is an inference (see uncertainties), and it is the one design fact not stated by any single source.",
+    "No technical replicates are annotated: the deposit holds one injection per sample and the paper reports no repeated injections, so comment[technical replicate] is absent rather than filled with a placeholder.",
+    "The internal raw-file path strings read \"Service_Pirson_090622_N.raw\" while the deposited names are \"Service_Sounni_090622_N.raw\"; this is a file-naming artefact and no SDRF column is affected.",
+    "comment[chromatography instrument] and other LC columns were left out because the only LC statement is the paper Methods sentence (\"Easy nLC-1000\"), which the raw method block names as \"EASY-nLC\"; no column was needed for this dataset."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[sample material]",
+      "reason": "Runs 1-30 and 31-45 are two sample series with matching condition sets but the raw-file header sample names never state the material. The split (1-30 = cell pellets at 6 and 24 h, 31-45 = conditioned media at 24 h) follows the PRIDE protocol (\"conditioned media at 24 hours, as well as the cell pellets at 6 and 24 hours\"), the fact that only the 31-45 series lacks a 6 h timepoint, and the supplement reporting proteomics of \"cell lysates ... and conditioned media\". Supplementary Figure 3 also labels a conditioned-medium panel as 6 h, which the deposit does not contain; the deposited header names (all 24 h) were followed.",
+      "candidate_sources": [
+        "pride",
+        "suppl",
+        "raw-header",
+        "the PEAKS search output db.mzidentml_1_1_0.mzid, which may carry per-file sample descriptions"
+      ]
+    },
+    {
+      "column": "characteristics[treatment]",
+      "reason": "The vehicle-control groups are recorded as \"DMSO vehicle control (FBS-free medium)\" and \"DMSO vehicle control (1% FBS medium)\" because the header names (\"Ctl-FBS 0%\", \"Ctl-FBS 1%\") and the protocol describe the medium the compounds were diluted in; the paper says only \"vehicle-treated (DMSO) controls\" and no explicit DMSO concentration is given for the vehicle arms.",
+      "candidate_sources": [
+        "manuscript",
+        "pride"
+      ]
+    }
   ]
 }

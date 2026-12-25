@@ -1,605 +1,261 @@
 {
-  "schema_version": 1,
-  "artifact": "PXD001500.sdrf.tsv",
-  "artifact_sha256": "d25c6250e2a96c32283be7324497a9a59c54759e7cc2134ee4b4896f851c3bf4",
-  "dataset": "PXD001500",
-  "sources": [
-    {
-      "id": "pride_record",
-      "kind": "repository",
-      "location": "evidence/pride.json (PRIDE project record, https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD001500)"
-    },
-    {
-      "id": "pride_files",
-      "kind": "repository",
-      "location": "evidence/files.json (PRIDE files endpoint for PXD001500, 240 deposited .raw files plus txt.zip)"
-    },
-    {
-      "id": "publication",
-      "kind": "publication",
-      "location": "evidence/manuscript.txt (Europe PMC abstract record, PMID 26299573, DOI 10.1016/j.stem.2015.07.007; full text not open access)"
-    },
-    {
-      "id": "sdrf_spec",
-      "kind": "specification",
-      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/TERMS.tsv and /opt/sdrf-skills/spec/sdrf-proteomics/README.adoc (SDRF-Proteomics specification v2.0.0)"
-    },
-    {
-      "id": "sdrf_templates",
-      "kind": "specification",
-      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml (ms-proteomics 2.0.0, vertebrates 1.1.0)"
-    },
-    {
-      "id": "maxquant_txt",
-      "kind": "search-output",
-      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/08/PXD001500/txt.zip members txt/parameters.txt, txt/summary.txt and txt/proteinGroups.txt, read with HTTP range requests (archive is 1,899,314,832 bytes and was not downloaded)"
-    },
-    {
-      "id": "raw_header",
-      "kind": "raw-file",
-      "location": "instrument method embedded in deposited .raw files; the first 4,000,001 bytes of 120105_JH_HSC_pIC_Rep1_1.raw and of 120503_JH_IFNAR_KO_Prog_56a_1.raw were read with HTTP range requests"
-    }
-  ],
-  "claims": [
-    {
-      "id": "source-name",
-      "location": "source name, rows 1-480 (20 values)",
-      "value": "one source name per sample per channel: PXD001500-wt-{HSC|Prog}-{1|2|3}-{PBS|pIC} for wild type (the channel's treatment), PXD001500-Ifnar1-KO-{HSC|Prog}-{1|2}-{light|heavy} for IFNAR-/- (treatment of the channel not recoverable)",
-      "source_ids": [
-        "pride_files",
-        "pride_record",
-        "maxquant_txt"
-      ],
-      "evidence": "The deposited run names carry cell population, genotype and replicate, e.g. '120105_JH_HSC_pIC_Rep1_1.raw' (wt HSC replicate 1), '120503_JH_IFNAR_KO_Prog_56a_1.raw' (IFNAR-/- progenitor), and the protocol confirms 'three (wt) and two (IFNAR-/-) biological replicates'. Because every run is a 2-plex mixture of a PBS and a pI:C sample, each channel is its own sample and gets its own source name (format-rules: mixed samples get one source name per channel and a differing treatment factor). The wild-type suffix is the recovered per-channel treatment, the IFNAR-/- suffix names the channel because their channel treatment cannot be recovered (see claim channel-assignment).",
-      "locators": {
-        "pride_files": "files.json files[] (the 240 .raw names)",
-        "pride_record": "sampleProcessingProtocol paragraphs 1-2",
-        "maxquant_txt": "txt/proteinGroups.txt columns 'Ratio H/L Normalized <experiment>'"
-      }
-    },
-    {
-      "id": "sample-type",
-      "location": "characteristics[sample type], rows 1-240",
-      "value": "study sample",
-      "source_ids": [
-        "pride_record",
-        "sdrf_spec"
-      ],
-      "evidence": "The deposit describes FACS-sorted primary cells from wildtype and IFNAR-/- mice analysed after PBS or pI:C treatment; nothing in the deposit or the abstract designates a control, calibration, blank, single-cell, multiplexed or environmental sample, so the default child of PRIDE:0000895 applies. Permitted child 'study sample' = PRIDE:0001013.",
-      "locators": {
-        "pride_record": "sampleProcessingProtocol, paragraph 1",
-        "sdrf_spec": "TERMS.tsv row 'sample type' (values: children of PRIDE:0000895)"
-      }
-    },
-    {
-      "id": "organism",
-      "location": "characteristics[organism], rows 1-240",
-      "value": "Mus musculus",
-      "source_ids": [
-        "pride_record",
-        "pride_files"
-      ],
-      "evidence": "PRIDE organisms: NEWT:10090 'Mus musculus (mouse)'. The protocol says 'FACS-sorted from wildtype and IFNAR-/- mice', and every run name contains 'JH' (mouse) sample series with a mouse bone-marrow cell population.",
-      "locators": {
-        "pride_record": "organisms[0] (NEWT:10090)",
-        "pride_files": "all 240 run names"
-      }
-    },
-    {
-      "id": "organism-part",
-      "location": "characteristics[organism part], rows 1-240",
-      "value": "bone marrow",
-      "source_ids": [
-        "pride_record"
-      ],
-      "evidence": "PRIDE organismParts: BTO:0000141 'Bone marrow'. The HSC and progenitor populations sorted here are bone-marrow populations; the PRIDE record lists bone marrow as the organism part of the sample.",
-      "locators": {
-        "pride_record": "organismParts[0] (BTO:0000141); sampleAttributes tuple 'organism part'"
-      }
-    },
-    {
-      "id": "cell-type",
-      "location": "characteristics[cell type] and factor value[cell type], rows 1-240",
-      "value": "hematopoietic stem cell (HSC runs) / hematopoietic multipotent progenitor cell (Prog runs)",
-      "source_ids": [
-        "pride_record",
-        "pride_files"
-      ],
-      "evidence": "Protocol: 'Lin-cKit+CD150+CD48- HSCs and Lin-cKit+CD150+CD48+ progenitors were FACS-sorted'. PRIDE organismParts list CL:0000037 'Hematopoietic stem cell' and CL:0000837 'Hematopoietic multipotent progenitor cell'. Run names carry the token 'HSC' or 'Prog', which assigns each run to one population.",
-      "locators": {
-        "pride_record": "sampleProcessingProtocol paragraph 1; organismParts[1], organismParts[2]",
-        "pride_files": "run-name tokens 'HSC'/'Prog'"
-      }
-    },
-    {
-      "id": "biological-replicate",
-      "location": "characteristics[biological replicate], rows 1-240",
-      "value": "1..3 for wild-type HSC and progenitor, 1..2 for IFNAR-/- HSC and progenitor",
-      "source_ids": [
-        "pride_record",
-        "pride_files"
-      ],
-      "evidence": "Protocol: 'subjected to quantitative proteome analaysis in three (wt) and two (IFNAR-/-) biological replicates'. Run names give Rep1/Rep1b/Rep2/Rep2b/Rep3/Rep3b (wt HSC), Rep1a..Rep3b (wt progenitor), 12a/12b and 34a/34b (IFNAR-/- HSC), 56a/56b and 78a/78b (IFNAR-/- progenitor), i.e. three and two independent replicates per group.",
-      "locators": {
-        "pride_record": "sampleProcessingProtocol paragraph 1",
-        "pride_files": "run-name replicate tokens"
-      }
-    },
-    {
-      "id": "disease",
-      "location": "characteristics[disease], rows 1-240",
-      "value": "normal",
-      "source_ids": [
-        "pride_record",
-        "publication"
-      ],
-      "evidence": "PRIDE diseases is empty. The abstract and the protocol describe healthy mice that receive PBS or the TLR3 agonist poly(I:C) to trigger acute inflammation; no disease, tumour or patient material is reported, so the samples are healthy/control material ('normal', PATO:0000461).",
-      "locators": {
-        "pride_record": "diseases []; sampleProcessingProtocol paragraph 1 ('16 hours after PBS or pI:C treatment')",
-        "publication": "abstract, first sentence"
-      }
-    },
-    {
-      "id": "material-type",
-      "location": "characteristics[material type], rows 1-240",
-      "value": "cell",
-      "source_ids": [
-        "pride_record"
-      ],
-      "evidence": "Protocol: cells were FACS-sorted and 'Cell pellets corresponding to 4.5x105 cells were lysed with 0.1% RapiGest' - the analysed material is sorted cells, not tissue or a cell line.",
-      "locators": {
-        "pride_record": "sampleProcessingProtocol paragraph 1"
-      }
-    },
-    {
-      "id": "genotype",
-      "location": "characteristics[genotype] and factor value[genotype], rows 1-240",
-      "value": "wild type (runs without IFNAR_KO) / IFNAR knockout (runs named IFNAR_KO)",
-      "source_ids": [
-        "pride_record",
-        "pride_files"
-      ],
-      "evidence": "Protocol: 'FACS-sorted from wildtype and IFNAR-/- mice'; the run names carry the genotype token: '120105_JH_HSC_pIC_Rep1_1.raw' is wild type, '120510_JH_IFNAR_KO_HSC_12a_1.raw' is the IFNAR-/- line. The deposit writes the allele as 'IFNAR-/-' and never names the gene, so the free-text value 'IFNAR knockout' keeps the deposit's wording.",
-      "locators": {
-        "pride_record": "sampleProcessingProtocol paragraph 1",
-        "pride_files": "run-name token 'IFNAR_KO'"
-      }
-    },
-    {
-      "id": "assay-name",
-      "location": "assay name, rows 1-480",
-      "value": "<deposited file stem>-<channel>, e.g. 120105_JH_HSC_pIC_Rep1_1-light / -heavy",
-      "source_ids": [
-        "pride_files",
-        "sdrf_spec"
-      ],
-      "evidence": "One row per channel per run needs one assay name per row; the row-identity rule is (source name, assay name, comment[label]), so the channel is appended to the deposited file stem. This is the convention the skill's own channel pattern uses (assay name carries the channel; e.g. <file>-light / <file>-heavy).",
-      "locators": {
-        "pride_files": "files.json files[]",
-        "sdrf_spec": "format-rules.md, row identity and label-channel rules"
-      }
-    },
-    {
-      "id": "technology-type",
-      "location": "technology type, rows 1-240",
-      "value": "proteomic profiling by mass spectrometry",
-      "source_ids": [
-        "pride_record",
-        "sdrf_templates"
-      ],
-      "evidence": "Filled by sdrf-tools build from the templates passed (ms-proteomics 2.0.0). PRIDE experimentTypes: PRIDE:0000429 'Shotgun proteomics'; the deposit contains Thermo .raw LC-MS/MS files searched with MaxQuant 1.2.2.5.",
-      "locators": {
-        "pride_record": "experimentTypes[0]; softwares[0] (MaxQuant MS:1001583)",
-        "sdrf_templates": "ms-proteomics 2.0.0"
-      }
-    },
-    {
-      "id": "technical-replicate",
-      "location": "comment[technical replicate], rows 1-480",
-      "value": "1 for the a/first injection, 2 for the b injection of the same sample",
-      "source_ids": [
-        "pride_record",
-        "pride_files",
-        "maxquant_txt"
-      ],
-      "evidence": "Protocol: 'LC-ESI-MS/MS analysis. In technical duplicates, peptides were separated using the nanoACQUITY UltraPerformance LC system'. Every biological sample was injected twice ('120105_..._Rep1' with '120114_..._Rep1b', '120119_..._Rep1a' with '120119_..._Rep1b', '120510_..._HSC_12a' with '..._HSC_12b'). The recovered channel map confirms the reading: the light/heavy direction is constant across all 24 runs of an experiment in proteinGroups.txt, so the injection pairs are not label-swap experiments, only technical duplicates.",
-      "locators": {
-        "pride_record": "sampleProcessingProtocol, 'LC-ESI-MS/MS analysis' sentence",
-        "pride_files": "run-name suffix pairs a/b and <none>/b",
-        "maxquant_txt": "txt/proteinGroups.txt 'Ratio H/L Normalized <experiment>' (one value per experiment, i.e. per biological sample group)"
-      }
-    },
-    {
-      "id": "data-file",
-      "location": "comment[data file], rows 1-480",
-      "value": "the 240 deposited .raw run names, each on two rows (one per dimethyl channel)",
-      "source_ids": [
-        "pride_files",
-        "maxquant_txt"
-      ],
-      "evidence": "Every comment[data file] value is a name from files.json; the 240 files are claimed exactly twice, once per channel, matching summary.txt, which lists all 240 raw files with Multiplicity=2. Two deposited names are misspelled and were assigned to the run whose missing fraction they supply: '120510_JH_IFNAR_KO_HSc_12a_9.raw' to IFNAR-/- HSC replicate 1 injection a fraction 9 (that set lacks fraction 9 and 'HSc' is a misspelling of 'HSC'), and '120510_JH_IFNAR_KO_Prog_12b_12.raw' to IFNAR-/- HSC replicate 1 injection b fraction 12 (no IFNAR_KO_Prog_12b run exists; the HSC_12b set lacks exactly fraction 12). Both keep the deposited spelling and are listed in limitations with the run they belong to.",
-      "locators": {
-        "pride_files": "files.json files[] (240 entries)",
-        "maxquant_txt": "txt/summary.txt column 'Raw File' (240 rows, Multiplicity=2)"
-      }
-    },
-    {
-      "id": "sdrf-version",
-      "location": "comment[sdrf version], rows 1-240",
-      "value": "v2.0.0",
-      "source_ids": [
-        "sdrf_spec"
-      ],
-      "evidence": "SDRF-Proteomics specification version v2.0.0 (:spec-version: of spec/sdrf-proteomics/README.adoc), the released specification version every new SDRF declares.",
-      "locators": {
-        "sdrf_spec": "spec/sdrf-proteomics/README.adoc, :spec-version: line"
-      }
-    },
-    {
-      "id": "sdrf-template",
-      "location": "comment[sdrf template] (two columns), rows 1-240",
-      "value": "NT=ms-proteomics;VV=v2.0.0 and NT=vertebrates;VV=v1.1.0",
-      "source_ids": [
-        "sdrf_templates"
-      ],
-      "evidence": "Technology layer ms-proteomics 2.0.0 (LC-MS/MS shotgun proteomics) plus organism layer vertebrates 1.1.0 (Mus musculus). Neither cell-lines (primary sorted cells, not a cell line) nor dia-acquisition nor clinical/oncology layers apply. Versions are the 'latest' entries of spec/sdrf-proteomics/sdrf-templates/templates.yaml.",
-      "locators": {
-        "sdrf_templates": "templates.ms-proteomics.latest = 2.0.0; templates.vertebrates.latest = 1.1.0"
-      }
-    },
-    {
-      "id": "annotation-tool",
-      "location": "comment[sdrf annotation tool], rows 1-240",
-      "value": "manual curation",
-      "source_ids": [
-        "sdrf_spec"
-      ],
-      "evidence": "The values were curated by reading the PRIDE record and protocols with sdrf-tools build; no automated annotation pipeline produced them, so the value is 'manual curation', the reserved value the contract allows for this column.",
-      "locators": {
-        "sdrf_spec": "TERMS.tsv 'sdrf annotation tool' (pattern: ... or 'manual curation')"
-      }
-    },
-    {
-      "id": "acquisition-method",
-      "location": "comment[proteomics data acquisition method], rows 1-240",
-      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
-      "source_ids": [
-        "pride_record"
-      ],
-      "evidence": "Protocol: 'From each full-scan spectra, the 15 ions with the highest relative intensity were selected for fragmentation in the ion trap' - a top-15 data-dependent method, i.e. DDA (PRIDE:0000627, a child of PRIDE:0000659).",
-      "locators": {
-        "pride_record": "sampleProcessingProtocol, 'LC-ESI-MS/MS analysis' paragraph"
-      }
-    },
-    {
-      "id": "instrument",
-      "location": "comment[instrument], rows 1-480",
-      "value": "NT=Orbitrap Velos Pro;AC=MS:1003096",
-      "source_ids": [
-        "pride_record",
-        "raw_header"
-      ],
-      "evidence": "Three sources, two of which agree on the Velos Pro: (1) the submitter's protocol prose says 'The outlet of the analytical column was coupled directly to an Orbitrap Velos Pro (Thermo Fisher Scientific) using a Proxeon nanospray source'; (2) the instrument method embedded in the deposited RAW files names the MS device of the instrument configuration 'Orbitrap Velos Pro MS' (identical in a January 2012 and a May 2012 run, next to the LC devices 'Waters ACQUITY'); (3) PRIDE's instruments field carries MS:1001742 'LTQ Orbitrap Velos', which is a submitter dropdown and is the only disagreeing source. The residual 'LTQ Velos' strings in the same method blob are Xcalibur authoring metadata ('Creator: LTQ Velos / Last modified 10/31/2011 by LTQ Velos') and the device type, not the model of the run. With MS:1003096 written, sdrf-tools reconcile reports 'every annotated value agrees with the deposit record'.",
-      "locators": {
-        "pride_record": "sampleProcessingProtocol 'LC-ESI-MS/MS analysis' paragraph vs instruments[0]",
-        "raw_header": "instrument-configuration block ('Waters ACQUITY', 'Orbitrap Velos Pro MS') in 120105_JH_HSC_pIC_Rep1_1.raw and 120503_JH_IFNAR_KO_Prog_56a_1.raw"
-      },
-      "conflict": {
-        "observations": [
-          {
-            "source_id": "raw_header",
-            "value": "Orbitrap Velos Pro",
-            "locator": "instrument-configuration block in 120105_JH_HSC_pIC_Rep1_1.raw and 120503_JH_IFNAR_KO_Prog_56a_1.raw"
-          },
-          {
-            "source_id": "pride_record",
-            "value": "LTQ Orbitrap Velos",
-            "locator": "instruments[0]"
-          }
-        ],
-        "chosen": "NT=Orbitrap Velos Pro;AC=MS:1003096",
-        "rejected": [
-          {
-            "source_id": "pride_record",
-            "value": "LTQ Orbitrap Velos"
-          }
-        ],
-        "rule": "acquisition",
-        "status": "resolved",
-        "note": "The RAW instrument method names the Orbitrap Velos Pro; PRIDE's instruments field (a submitter dropdown) gives LTQ Orbitrap Velos and is the only disagreeing source."
-      }
-    },
-    {
-      "id": "cleavage-agent",
-      "location": "comment[cleavage agent details], rows 1-240",
-      "value": "NT=Trypsin;AC=MS:1001251",
-      "source_ids": [
-        "pride_record"
-      ],
-      "evidence": "One enzyme only, no co-digestion: 'followed by protein digestion with sequencing grade modified trypsin (Promega) at 37 ºC overnight'. The search specificity is trypsin/P ('Enzyme specificity was set to trypsin/P'), which is the same enzyme; the single cleavage-agent column is therefore correct.",
-      "locators": {
-        "pride_record": "sampleProcessingProtocol paragraph 1; dataProcessingProtocol sentence 2"
-      }
-    },
-    {
-      "id": "label",
-      "location": "comment[label], rows 1-480",
-      "value": "NT=DIMETHYL0;AC=PRIDE:0000848 on the light row and NT=DIMETHYL4;AC=PRIDE:0000850 on the heavy row of every run",
-      "source_ids": [
-        "pride_record",
-        "maxquant_txt",
-        "sdrf_spec"
-      ],
-      "evidence": "Protocol: 'Peptides of PBS- and pI:C condition were differentially labeled with stable isotope dimethyl labeling on column' with the light reagent 'CH2O (Fisher) + NaBH3CN (Fluka)' and the heavy reagent 'CD2O (Isotec) + NaBH3CN'. MaxQuant summary.txt confirms the two channels for all 240 runs: Labels0=DimethLys0;DimethNter0 and Labels1=DimethLys4;DimethNter4, i.e. UNIMOD:36 (light) and UNIMOD:199 (heavy, 2H(4)). PRIDE's 2-plex channel terms PRIDE:0000848 (DIMETHYL0) and PRIDE:0000850 (DIMETHYL4) declare them one channel per row; the strategy term PRIDE:0000513 alone names no channel and could not express the mixture.",
-      "locators": {
-        "pride_record": "sampleProcessingProtocol, dimethyl labelling sentences",
-        "maxquant_txt": "txt/summary.txt columns 'Labels0' and 'Labels1' (240 rows)",
-        "sdrf_spec": "TERMS.tsv comment[label] <- PRIDE; channels are children of PRIDE:0000514"
-      }
-    },
-    {
-      "id": "fraction-identifier",
-      "location": "comment[fraction identifier], rows 1-240",
-      "value": "1-12, taken from the _N suffix of each run file (OFFGEL fraction)",
-      "source_ids": [
-        "pride_record",
-        "pride_files"
-      ],
-      "evidence": "Protocol: 'fractionated according to manufacturer's instructions using pH 3-10 IPG strips and 3100 OFFGEL fractionator (Agilent). The 12 fractions resolved were acidified and desalted with C18 Stagetips'. Each run-set has 12 deposited files whose suffixes _1.._12 are those fractions.",
-      "locators": {
-        "pride_record": "sampleProcessingProtocol, OFFGEL fractionation sentences",
-        "pride_files": "file-name suffixes _1.._12"
-      }
-    },
-    {
-      "id": "dissociation-method",
-      "location": "comment[dissociation method], rows 1-480",
-      "value": "NT=collision-induced dissociation;AC=MS:1000133",
-      "source_ids": [
-        "pride_record",
-        "raw_header"
-      ],
-      "evidence": "The RAW instrument method states it directly for scan event 2: '2: ITMS + c norm Dep Wideband MS/MS Most intense ion from (1) / Activation Type: CID / Isolation Width: 2.00 / Normalized Coll. Energy: 40.0 / Activation Q: 0.250'. The protocol agrees ('selected for fragmentation in the ion trap. Normalized collision energy of 40% was used'); no HCD or ETD is configured.",
-      "locators": {
-        "pride_record": "sampleProcessingProtocol, 'LC-ESI-MS/MS analysis' paragraph",
-        "raw_header": "instrument method scan-event block of 120105_JH_HSC_pIC_Rep1_1.raw"
-      }
-    },
-    {
-      "id": "fractionation-method",
-      "location": "comment[fractionation method], rows 1-240",
-      "value": "NT=Isoelectric focusing;AC=PRIDE:0000553",
-      "source_ids": [
-        "pride_record"
-      ],
-      "evidence": "Protocol: 'fractionated according to manufacturer's instructions using pH 3-10 IPG strips and 3100 OFFGEL fractionator (Agilent)' - OFFGEL is off-gel isoelectric focusing, PRIDE:0000553.",
-      "locators": {
-        "pride_record": "sampleProcessingProtocol, OFFGEL fractionation sentence"
-      }
-    },
-    {
-      "id": "collision-energy",
-      "location": "comment[collision energy], rows 1-480",
-      "value": "40 NCE",
-      "source_ids": [
-        "pride_record",
-        "raw_header"
-      ],
-      "evidence": "RAW instrument method: 'Normalized Coll. Energy: 40.0' for the MS/MS scan event, with 'Stepped collision energy not enabled'; the protocol states 'Normalized collision energy of 40% was used'. The value is instrument-normalized, so the unit is NCE.",
-      "locators": {
-        "pride_record": "sampleProcessingProtocol, 'LC-ESI-MS/MS analysis' paragraph",
-        "raw_header": "instrument method scan-event block of 120105_JH_HSC_pIC_Rep1_1.raw"
-      }
-    },
-    {
-      "id": "precursor-tolerance",
-      "location": "comment[precursor mass tolerance], rows 1-240",
-      "value": "6 ppm",
-      "source_ids": [
-        "pride_record"
-      ],
-      "evidence": "Protocol: 'Initial maximal allowed mass tolerance was set to 20 ppm for peptide masses, followed by 6 ppm in the main search, and 0.5 Dalton for fragment ion masses.' The 6 ppm is the MaxQuant main-search precursor tolerance; the 20 ppm first-search value is not the reported search tolerance.",
-      "locators": {
-        "pride_record": "dataProcessingProtocol, tolerance sentence"
-      }
-    },
-    {
-      "id": "fragment-tolerance",
-      "location": "comment[fragment mass tolerance], rows 1-240",
-      "value": "0.5 Da",
-      "source_ids": [
-        "pride_record"
-      ],
-      "evidence": "Same sentence: 'and 0.5 Dalton for fragment ion masses', consistent with ion-trap MS2 (comment[ms2 mass analyzer] = ion trap).",
-      "locators": {
-        "pride_record": "dataProcessingProtocol, tolerance sentence"
-      }
-    },
-    {
-      "id": "reduction-reagent",
-      "location": "comment[reduction reagent], rows 1-240",
-      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
-      "source_ids": [
-        "pride_record"
-      ],
-      "evidence": "Protocol: 'Cysteine disulfide bonds were reduced with 5 mM DTT for 30 minutes at 56 ºC'.",
-      "locators": {
-        "pride_record": "sampleProcessingProtocol paragraph 1"
-      }
-    },
-    {
-      "id": "alkylation-reagent",
-      "location": "comment[alkylation reagent], rows 1-240",
-      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
-      "source_ids": [
-        "pride_record"
-      ],
-      "evidence": "Protocol: 'alkylated with 10 mM iodoacetamide for 30 minutes at room temperature in the dark'.",
-      "locators": {
-        "pride_record": "sampleProcessingProtocol paragraph 1"
-      }
-    },
-    {
-      "id": "mod-carbamidomethyl",
-      "location": "comment[modification parameters], first column, rows 1-240",
-      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
-      "source_ids": [
-        "pride_record"
-      ],
-      "evidence": "Data processing: 'Cysteine carbamidomethylation and methionine oxidation were selected as fixed and variable modifications, respectively.' PRIDE identifiedPTMStrings: MOD:00397 'iodoacetamide derivatized residue'.",
-      "locators": {
-        "pride_record": "dataProcessingProtocol sentence 3; identifiedPTMStrings[2]"
-      }
-    },
-    {
-      "id": "mod-oxidation",
-      "location": "comment[modification parameters], second column, rows 1-240",
-      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
-      "source_ids": [
-        "pride_record"
-      ],
-      "evidence": "Same sentence ('methionine oxidation ... variable'). PRIDE identifiedPTMStrings: MOD:00425 'monohydroxylated residue'.",
-      "locators": {
-        "pride_record": "dataProcessingProtocol sentence 3; identifiedPTMStrings[0]"
-      }
-    },
-    {
-      "id": "mod-dimethyl-light",
-      "location": "comment[modification parameters], third and fourth columns, light rows (240 of 480)",
-      "value": "NT=Dimethyl;AC=UNIMOD:36;TA=K;MT=Fixed and NT=Dimethyl;AC=UNIMOD:36;PP=Any N-term;MT=Fixed",
-      "source_ids": [
-        "pride_record",
-        "maxquant_txt"
-      ],
-      "evidence": "Light reagent ('CH2O (Fisher) + NaBH3CN') and PRIDE identifiedPTMStrings MOD:00429 'dimethylated residue'. MT=Fixed now has a deposited basis: summary.txt declares Labels0=DimethLys0;DimethNter0 as the search's own label for all 240 runs, i.e. the light dimethyl is defined on lysine and the peptide N-terminus by the search configuration, while parameters.txt lists only 'Fixed modifications Carbamidomethyl (C)'. Because each row is one channel, only the light variant is declared here (the heavy variant belongs to the sibling row).",
-      "locators": {
-        "pride_record": "sampleProcessingProtocol dimethyl sentences; identifiedPTMStrings[1]",
-        "maxquant_txt": "txt/summary.txt 'Labels0'; txt/parameters.txt 'Fixed modifications'"
-      }
-    },
-    {
-      "id": "mod-dimethyl-heavy",
-      "location": "comment[modification parameters], third and fourth columns, heavy rows (240 of 480)",
-      "value": "NT=Dimethyl:2H(4);AC=UNIMOD:199;TA=K;MT=Fixed and NT=Dimethyl:2H(4);AC=UNIMOD:199;PP=Any N-term;MT=Fixed",
-      "source_ids": [
-        "pride_record",
-        "maxquant_txt"
-      ],
-      "evidence": "Heavy reagent 'CD2O (Isotec) + NaBH3CN' gives the d4 form (UNIMOD:199 'Dimethyl:2H(4)'); PRIDE identifiedPTMStrings MOD:00552 '4x(2)H labeled dimethylated residue'; summary.txt declares Labels1=DimethLys4;DimethNter4 for all 240 runs. Declaring one variant per channel row also removes the previous contradiction of asserting both mutually exclusive lysine states on the same row.",
-      "locators": {
-        "pride_record": "sampleProcessingProtocol dimethyl sentences; identifiedPTMStrings[3]",
-        "maxquant_txt": "txt/summary.txt 'Labels1'; txt/parameters.txt 'Fixed modifications'"
-      }
-    },
-    {
-      "id": "ms2-mass-analyzer",
-      "location": "comment[ms2 mass analyzer], rows 1-480",
-      "value": "NT=ion trap;AC=MS:1000264",
-      "source_ids": [
-        "pride_record",
-        "raw_header"
-      ],
-      "evidence": "RAW instrument method: scan event 2 is 'ITMS + c norm Dep Wideband MS/MS', i.e. product ions are measured in the linear ion trap while the full scans are Orbitrap (FTMS) scans; the protocol says the same ('fragmentation in the ion trap', full scans 'in the Orbitrap MS' at 30,000 FWHM).",
-      "locators": {
-        "pride_record": "sampleProcessingProtocol, 'LC-ESI/MS/MS analysis' paragraph",
-        "raw_header": "instrument method scan-event block of 120105_JH_HSC_pIC_Rep1_1.raw"
-      }
-    },
-    {
-      "id": "factor-cell-type",
-      "location": "factor value[cell type], rows 1-240",
-      "value": "hematopoietic stem cell / hematopoietic multipotent progenitor cell",
-      "source_ids": [
-        "pride_record",
-        "pride_files"
-      ],
-      "evidence": "The study compares the two sorted bone-marrow populations (HSC vs progenitor) whose proteomes were quantified; the run names assign every run to one population. The value mirrors characteristics[cell type].",
-      "locators": {
-        "pride_record": "sampleProcessingProtocol paragraph 1; projectDescription",
-        "pride_files": "run-name tokens 'HSC'/'Prog'"
-      }
-    },
-    {
-      "id": "factor-genotype",
-      "location": "factor value[genotype], rows 1-240",
-      "value": "wild type / IFNAR knockout",
-      "source_ids": [
-        "pride_record",
-        "pride_files"
-      ],
-      "evidence": "The study compares wildtype with IFNAR-/- mice ('FACS-sorted from wildtype and IFNAR-/- mice'); the run names assign every run to one genotype. The value mirrors characteristics[genotype].",
-      "locators": {
-        "pride_record": "sampleProcessingProtocol paragraph 1",
-        "pride_files": "run-name token 'IFNAR_KO' vs its absence"
-      }
-    },
-    {
-      "id": "row-granularity",
-      "location": "all rows 1-480",
-      "value": "one row per channel per deposited run: 240 runs x 2 dimethyl channels = 480 rows",
-      "source_ids": [
-        "pride_files",
-        "maxquant_txt",
-        "sdrf_spec"
-      ],
-      "evidence": "Every run is a light/heavy 2-plex mixture (summary.txt: Multiplicity=2 for all 240 raw files), so a run cannot be represented as one sample. Rows = samples x fractions x label channels x technical replicates = 20 x 12 x 1 x 2 x ... reduces to 240 files x 2 channels; 12 fractions and 2 injections are carried by comment[fraction identifier] and comment[technical replicate].",
-      "locators": {
-        "pride_files": "files.json files[] (240)",
-        "maxquant_txt": "txt/summary.txt 'Multiplicity'",
-        "sdrf_spec": "format-rules.md row-count formula and row identity"
-      }
-    },
-    {
-      "id": "treatment",
-      "location": "characteristics[treatment] and factor value[treatment], rows 1-480",
-      "value": "poly(I:C) / PBS per channel for the 288 wild-type rows; 'not available' for the 192 IFNAR-/- rows",
-      "source_ids": [
-        "pride_record",
-        "maxquant_txt"
-      ],
-      "evidence": "The deposit's only contrast is PBS vs pI:C: 'Lin-cKit+CD150+CD48- HSCs and Lin-cKit+CD150+CD48+ progenitors were FACS-sorted from wildtype and IFNAR-/- mice 16 hours after PBS or pI:C treatment' and 'Peptides of PBS- and pI:C condition were differentially labeled'. The per-channel assignment for the wild-type runs comes from proteinGroups.txt (see claim channel-assignment). For the IFNAR-/- runs the data carry no direction (no IFN response), and no deposited file gives their reagent map, so those rows state 'not available' instead of a guess. Values are the submitter's own terms; NCIT/EFO have no term for either condition ('Poly IC' NCIT:C758 and 'Dulbecco's Phosphate-Buffered Saline' NCIT:C178908 were considered and rejected because the deposit states neither the exact polynucleotide nor the buffer formulation).",
-      "locators": {
-        "pride_record": "sampleProcessingProtocol paragraph 1 and the dimethyl labelling sentences",
-        "maxquant_txt": "txt/proteinGroups.txt 'Ratio H/L Normalized <experiment>' columns"
-      }
-    },
-    {
-      "id": "channel-assignment",
-      "location": "characteristics[treatment], characteristics[biological replicate] and comment[label] of the wild-type rows",
-      "value": "light = PBS and heavy = pI:C in wild-type replicates 1 and 3; light = pI:C and heavy = PBS in wild-type replicate 2 (both cell populations)",
-      "source_ids": [
-        "maxquant_txt",
-        "pride_record"
-      ],
-      "evidence": "Recovered from maxquant_txt: in every run Labels0=DimethLys0;DimethNter0 (light, UNIMOD:36) and Labels1=DimethLys4;DimethNter4 (heavy, UNIMOD:199), and proteinGroups.txt gives 'Ratio H/L Normalized <experiment>' per biological sample group (H = heavy channel). Median log2(H/L) over the type-I-IFN response proteins Isg15, Ifit1/2/3, Oasl2, Rsad2, Cxcl10, Stat1, Usp18, Bst2, Isg20, Ube2l6, Parp14, Ifi44, Oas1a, Oasl1 is +3.29 (WT_HSC_Rep1), -3.39 (WT_HSC_Rep2), +3.54 (WT_HSC_Rep3), +2.83 (WT_Prog_Rep1), -3.04 (WT_Prog_Rep2), +3.21 (WT_Prog_Rep3), while housekeeping proteins (Actb, Gapdh, Hsp90ab1, Tuba1a, Tubb5, Rpl13a, Eef1a1, Pkm, Eno1, Vim, Ywhaz, Aldoa) stay at log2(H/L) 0.01-0.23 in the same experiments, so the heavy channel carries the pI:C sample in wild-type replicates 1 and 3 and the light channel in wild-type replicate 2 - one reagent swap, in the second biological replicate, in both wild-type cell populations, as the protocol states ('the light and heavy labeled samples were mixed'). In the four IFNAR-/- experiments the same proteins show no coherent direction (log2(H/L) between -0.8 and +0.9, single outlier Bst2 -2.03) because IFNAR-/- cells cannot respond to pI:C, so their per-channel treatment is 'not available'.",
-      "locators": {
-        "maxquant_txt": "txt/proteinGroups.txt 'Ratio H/L Normalized WT_HSC_Rep1..3' and 'Ratio H/L Normalized WT_Prog_Rep1..3'; txt/summary.txt 'Labels0'/'Labels1'",
-        "pride_record": "sampleProcessingProtocol, 'In a second (wt and IFNaRKO) and third (wt) biological replicate experiment ... the light and heavy labeled samples were mixed in 1:1 ratio'"
-      }
-    }
-  ],
-  "uncertainties": [
-    {
-      "column": "characteristics[treatment] / comment[label] of the IFNAR-/- rows",
-      "reason": "The per-channel PBS/pI:C assignment is recovered for the wild-type runs from proteinGroups.txt, but not for the four IFNAR-/- experiments: IFNAR-/- cells cannot respond to pI:C, so the type-I-IFN marker proteins that identify the pI:C channel in wild type stay at log2(H/L) ~ 0 there (values -0.8..+0.9, single Bst2 outlier -2.03). Their 192 rows therefore name the channel (light/heavy) and state characteristics[treatment] = 'not available'. The protocol states that the reagents were swapped in a second replicate experiment, but it also claims a third-replicate swap that the data contradict, so it cannot be used to infer the IFNAR-/- direction.",
-      "candidate_sources": "the MaxQuant experimental design file named in txt/parameters.txt ('...\\combined\\experimentalDesign.txt'), which is not deposited; the publication's supplementary methods (PMID 26299573, not open access); the submitter"
-    },
-    {
-      "column": "comment[instrument]",
-      "reason": "Settled on MS:1003096 from the protocol prose and from the 'Orbitrap Velos Pro MS' device name in the RAW instrument configuration; a residual ambiguity remains because the same method blob carries 'Creator: LTQ Velos / Last modified 10/31/2011 by LTQ Velos' (Xcalibur authoring metadata and device type) and PRIDE's own instruments field says MS:1001742. Both Velos models exist as separate PSI-MS terms, so a submitter who upgraded an LTQ Orbitrap Velos to a Velos Pro would produce exactly this string set.",
-      "candidate_sources": "a RAW file trailer from a different run date, a paper Methods section (not open access), or the submitter; the two terms are MS:1001742 and MS:1003096"
-    }
-  ],
-  "limitations": [
-    "The publication (Haas et al., Cell Stem Cell 2015, PMID 26299573, DOI 10.1016/j.stem.2015.07.007) is not open access: Europe PMC returns ABSTRACT ONLY and no supplementary file is available, so no paper Methods or supplement was read. Every method value in this SDRF comes from the deposit's own protocols, its PTM strings, or the MaxQuant output and RAW instrument methods read during this revision.",
-    "The MaxQuant archive txt.zip (1,899,314,832 bytes) was not downloaded; only txt/parameters.txt, txt/summary.txt and the proteinGroups.txt columns needed for the channel map were read through HTTP range requests. Not read: mqpar.xml (not in the archive), txt/msms.txt, txt/evidence.txt, txt/allPeptides.txt, and the experimental design file that parameters.txt names ('C:\\Users\\Proteome Discoverer\\Documents\\JH\\pIC_HSC_Prog_KO_WT\\combined\\experimentalDesign.txt'), which is not deposited at all.",
-    "No .raw file was downloaded. Only the first 4,000,001 bytes of 120105_JH_HSC_pIC_Rep1_1.raw and of 120503_JH_IFNAR_KO_Prog_56a_1.raw were range-read; they yielded the instrument method (model string, activation type CID, normalized collision energy 40, ITMS product-ion scans) but not spectra-level metadata.",
-    "The IFNAR-/- runs carry no recoverable PBS/pI:C channel assignment (see uncertainties): 192 of the 480 rows state 'not available' for characteristics[treatment] and factor value[treatment] and are named by channel (-light/-heavy). The wild-type 288 rows carry the treatment per channel.",
-    "Two deposited run names are misspelled and are assigned by inference, kept verbatim: 120510_JH_IFNAR_KO_HSc_12a_9.raw -> PXD001500-Ifnar1-KO-HSC-1 (fraction 9, technical replicate 1; 'HSc' is a misspelling of 'HSC' and that run-set otherwise lacks fraction 9) and 120510_JH_IFNAR_KO_Prog_12b_12.raw -> PXD001500-Ifnar1-KO-HSC-1 (fraction 12, technical replicate 2; no IFNAR_KO_Prog_12b run exists, IFNAR-/- progenitors use 56a/56b and 78a/78b, and the HSC_12b set otherwise lacks fraction 12). The second name therefore looks like a progenitor run but is an HSC run.",
-    "characteristics[strain or breed] and characteristics[developmental stage] are 'not available': the deposit names neither the mouse strain/substrain (only 'wildtype and IFNAR-/- mice') nor the age of the mice (only '16 hours after PBS or pI:C treatment').",
-    "characteristics[genotype] is not part of the ms-proteomics/vertebrates contract (TERMS.tsv lists it for clinical-metadata, invertebrates and oncology-metadata). It is kept as a documented extra column because no in-template characteristic can carry the wild-type vs IFNAR-/- contrast: strain or breed is 'not available', disease is 'normal' in every sample, and cell type differs for a different reason. The same contrast is also declared as factor value[genotype].",
-    "characteristics[treatment] values are the submitter's terms 'PBS' and 'poly(I:C)'; parse_sdrf validate-sdrf warns that neither is in the declared NCIT/EFO ontologies (the column declares no accession form), and NCIT offers only the narrower 'Poly IC' (NCIT:C758) and 'Dulbecco's Phosphate-Buffered Saline' (NCIT:C178908), which would add a formulation the deposit does not state. The warnings are ontology-lookup warnings, not errors (exit code 0).",
-    "sdrf-tools check reports 'Wrong ontology: 2' for comment[label]. That is a checker artifact, not a bad value: its fallback column map hardcodes label -> MS (tools/column_ontology_map.py) while TERMS.tsv assigns comment[label] to PRIDE, and the count equals the number of distinct label values (with the single strategy value PRIDE:0000513 it reports 1). parse_sdrf validate-sdrf accepts both channel terms as children of PRIDE:0000514.",
-    "parse_sdrf convert-openms cannot convert this file for the same class of reason: openms.py::_process_label accepts only 'label free sample' or labels starting with TMT/SILAC/iTRAQ, so no dimethyl label value can pass. This is a converter limitation and is not fixable inside the SDRF; the per-channel rows, labels and factor values are what a converter would need."
-  ]
+ "schema_version": 1,
+ "artifact": "PXD001500.sdrf.tsv",
+ "artifact_sha256": "6dd1125e49d74dbbe03c627a3af5dcd42fc734ee148312f93ff65bf9ca147922",
+ "dataset": "PXD001500",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD001500"
+  },
+  {
+   "id": "pride-files",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD001500/files/all"
+  },
+  {
+   "id": "mq-summary",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/08/PXD001500/txt.zip (member txt/summary.txt, MaxQuant 1.2.2.5)"
+  },
+  {
+   "id": "mq-parameters",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/08/PXD001500/txt.zip (member txt/parameters.txt)"
+  },
+  {
+   "id": "mq-evidence",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/08/PXD001500/txt.zip (member txt/evidence.txt, first 181 MB decompressed: Raw File / Fraction / Experiment columns)"
+  },
+  {
+   "id": "mq-proteingroups",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/08/PXD001500/txt.zip (member txt/proteinGroups.txt, Ratio H/L Normalized <experiment> columns)"
+  },
+  {
+   "id": "raw-headers",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/08/PXD001500/<file>.raw (first 256 KiB of all 240 RAW files, UTF-16 instrument and path strings)"
+  },
+  {
+   "id": "paper-abstract",
+   "kind": "publication",
+   "location": "PMID:26299573 doi:10.1016/j.stem.2015.07.007 (Europe PMC abstract only; full text HTTP 403 at cell.com and sciencedirect)"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, characteristics[biological replicate], comment[data file], comment[technical replicate], comment[fraction identifier] (all 480 rows)",
+   "value": "<genotype>_<cell>_Rep<n>_<PBS|pIC|light|heavy>; biorep WT 1-3, KO 1-2; techrep 1-2; fraction 1-12",
+   "source_ids": [
+    "mq-evidence",
+    "pride",
+    "pride-files",
+    "raw-headers"
+   ],
+   "evidence": "MaxQuant evidence.txt assigns every one of the 240 deposited RAW files to one of 10 experiments (WT_HSC_Rep1-3, WT_Prog_Rep1-3, KO_HSC_Rep1-2, KO_Prog_Rep1-2), 24 files each. PRIDE protocol: 'FACS-sorted from wildtype and IFNAR-/- mice 16 hours after PBS or pI:C treatment ... in three (wt) and two (IFNAR-/-) biological replicates'; 'The 12 fractions resolved' (OFFGEL); 'In technical duplicates, peptides were separated'. Each experiment = 12 OFFGEL fractions (file suffix _1.._12) x 2 injections: WT HSC series 120105_*RepN (techrep 1) and 120114_*RepNb (techrep 2); other series suffix a (1) / b (2). PBS and pI:C mice are distinct animals, so each channel is its own source; the two injections of one labelled mix share the source. Two misnamed files kept in their MaxQuant experiment: 120510_JH_IFNAR_KO_HSc_12a_9.raw (= HSC_12a fraction 9, MQ fraction 89 like HSC_12b_9) and 120510_JH_IFNAR_KO_Prog_12b_12.raw (= HSC_12b fraction 12; MQ Experiment KO_HSC_Rep1, MQ fraction 92 like HSC_12a_12; autosampler vial 2:B,4 directly after HSC_12b_11 at 2:B,3; no other Prog file from 120510; KO Prog series 56/78 already complete with 12 fractions each)."
+  },
+  {
+   "location": "comment[label] (all rows); comment[modification parameters] Dimethyl columns",
+   "value": "light rows NT=DIMETHYL0;AC=PRIDE:0000848 with Dimethyl UNIMOD:36 (K, Any N-term); heavy rows NT=DIMETHYL4;AC=PRIDE:0000850 with Dimethyl:2H(4) UNIMOD:199 (K, Any N-term)",
+   "source_ids": [
+    "mq-summary",
+    "pride"
+   ],
+   "evidence": "summary.txt per raw file: Multiplicity 2, Labels0 'DimethLys0;DimethNter0', Labels1 'DimethLys4;DimethNter4'. PRIDE protocol: light CH2O + NaBH3CN, heavy CD2O + NaBH3CN (+28.0313 / +32.0564 Da = UNIMOD:36 / UNIMOD:199). Written per channel: the label is fixed within a channel. Built with SILAC light/heavy placeholders because sdrf-tools build models only TMT/iTRAQ/SILAC channels, then relabelled deterministically (light->DIMETHYL0, heavy->DIMETHYL4 and UNIMOD:36->UNIMOD:199 on heavy rows only)."
+  },
+  {
+   "location": "characteristics[treatment] / factor value[treatment] WT rows (288 rows)",
+   "value": "Rep1 and Rep3: light = Vehicle Control (PBS), heavy = Poly IC; Rep2: light = Poly IC, heavy = Vehicle Control (both HSC and Prog)",
+   "source_ids": [
+    "mq-proteingroups",
+    "pride"
+   ],
+   "evidence": "PRIDE protocol: 'Peptides of PBS- and pI:C condition were differentially labeled ... (light or heavy ...)'; 'In a second (wt and IFNaRKO) and third (wt) biological replicate experiment, cell population reagents were swapped once'. Channel direction INFERRED from deposited proteinGroups log2 normalized H/L of type-I-interferon-stimulated proteins (strongly induced by pI:C): Isg15 WT_HSC 4.12/-4.55/4.61, WT_Prog 4.19/-4.14/4.17; Ifit1 4.19/-3.90/4.85 and 4.20/-4.52/4.86; Bst2 4.24/-4.76/4.52 and 4.20/-4.50/4.00; Stat1 2.20/-2.29/2.36 and 2.10/-2.35/2.62 (Rep1/Rep2/Rep3). Whole-proteome H/L correlation: Rep2 anti-correlates with Rep1 and Rep3 (r -0.32 to -0.50) in both cell types. Hence heavy=pI:C in Rep1/Rep3 and the single swap is Rep2. Treatment terms: NCIT:C758 'Poly IC' (polyinosinic:polycytidylic acid); NCIT:C184728 'Vehicle Control' for the PBS injection."
+  },
+  {
+   "location": "characteristics[treatment] / factor value[treatment] KO rows (192 rows); source name suffix _light/_heavy",
+   "value": "not available",
+   "source_ids": [
+    "mq-proteingroups",
+    "pride"
+   ],
+   "evidence": "IFNAR-/- abolishes the interferon response used to orient WT channels (Isg15/Ifit1/Oasl1 not quantified in KO; Stat1 KO_HSC -0.11/0.94, KO_Prog -0.27/0.75; whole-proteome correlation with WT pI:C/PBS pattern -0.08 to 0.41, not decisive), and the protocol sentence on which KO replicate was swapped is ambiguous. One channel per KO run is PBS and the other pI:C, but which is which is not established, so treatment is left 'not available' rather than guessed; sources are named by channel."
+  },
+  {
+   "location": "characteristics[genotype] / factor value[genotype] (all rows)",
+   "value": "wild type (WT_* sources); IFNAR-/- (KO_* sources)",
+   "source_ids": [
+    "pride",
+    "mq-evidence"
+   ],
+   "evidence": "PRIDE protocol: 'FACS-sorted from wildtype and IFNAR-/- mice'; file names and MaxQuant experiments 'IFNAR_KO' / 'KO_*' vs 'WT_*'. Genotype written as stated (IFNAR-/-); the targeted subunit gene is not named in the available text."
+  },
+  {
+   "location": "characteristics[cell type] / factor value[cell type] (HSC 240 rows / progenitor 240 rows)",
+   "value": "hematopoietic stem cell (CL:0000037) on HSC_* sources; hematopoietic precursor cell (CL:0008001) on Prog_* sources",
+   "source_ids": [
+    "pride",
+    "mq-evidence"
+   ],
+   "evidence": "PRIDE protocol: 'Lin-cKit+CD150+CD48- HSCs and Lin-cKit+CD150+CD48+ progenitors were FACS-sorted'; run names and MaxQuant experiments HSC vs Prog. Exact sort gates per cell type: hematopoietic stem cell = Lin- cKit+ CD150+ CD48- (no Sca-1 gate; the authors' 'phenotypic HSC compartment'); hematopoietic precursor cell = Lin- cKit+ CD150+ CD48+. The progenitor gate is not a single CL type, so the generic CL:0008001 is used; PRIDE organismParts lists CL:0000037 and CL:0000837. The gates are recorded here rather than in an SDRF column, because no TERMS.tsv column holds an immunophenotype gate for these templates."
+  },
+  {
+   "location": "characteristics[organism] (all rows)",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE organisms NEWT:10090; MaxQuant searched the Uniprot mouse database."
+  },
+  {
+   "location": "characteristics[organism part] (all rows)",
+   "value": "bone marrow",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE organismParts BTO:0000141 bone marrow; HSCs/progenitors sorted from mouse bone marrow (UBERON:0002371)."
+  },
+  {
+   "location": "characteristics[material type] (all rows)",
+   "value": "cell",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "FACS-sorted primary cells: 'Cell pellets corresponding to 4.5x105 cells were lysed'."
+  },
+  {
+   "location": "characteristics[sampling time] (all rows)",
+   "value": "16 hour",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE protocol: cells sorted '16 hours after PBS or pI:C treatment'."
+  },
+  {
+   "location": "characteristics[disease] (all 480 rows)",
+   "value": "normal",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Healthy wild-type and IFNAR-/- mice; PRIDE diseases empty; the PBS/poly(I:C) injection is a treatment (characteristics[treatment]), not a disease model. vertebrates 1.1.0 / TERMS.tsv: use 'normal' (PATO) for healthy animals."
+  },
+  {
+   "location": "characteristics[enrichment process] (all 480 rows)",
+   "value": "fluorescence-activated cell sorting",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE protocol: 'Lin-cKit+CD150+CD48- HSCs and Lin-cKit+CD150+CD48+ progenitors were FACS-sorted'. EFO:0009108, a child of EFO:0009090 enrichment process as the contract requires."
+  },
+  {
+   "location": "comment[instrument] (all rows)",
+   "value": "NT=Orbitrap Velos Pro;AC=MS:1003096",
+   "source_ids": [
+    "raw-headers",
+    "pride"
+   ],
+   "evidence": "All 240 RAW headers read: every one contains 'Orbitrap Velos Pro MS'. PRIDE protocol text also says Orbitrap Velos Pro. PRIDE instruments field (LTQ Orbitrap Velos, MS:1001742) is overruled."
+  },
+  {
+   "location": "comment[cleavage agent details] (all rows)",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "pride",
+    "mq-summary"
+   ],
+   "evidence": "PRIDE protocol: 'sequencing grade modified trypsin (Promega)'; summary.txt Protease 'Trypsin/P'."
+  },
+  {
+   "location": "comment[modification parameters] Carbamidomethyl/Oxidation (all rows)",
+   "value": "Carbamidomethyl C Fixed; Oxidation M Variable",
+   "source_ids": [
+    "mq-parameters",
+    "mq-summary"
+   ],
+   "evidence": "parameters.txt 'Fixed modifications Carbamidomethyl (C)'; summary.txt Variable modifications 'Oxidation (M)'. 'Acetyl (Protein N-term)' appears only under 'Variable modifications first search' and is not part of the main search, so it is not listed."
+  },
+  {
+   "location": "comment[reduction reagent]; comment[alkylation reagent] (all rows)",
+   "value": "DTT PRIDE:0000608; IAA PRIDE:0000599",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE protocol: 'reduced with 5 mM DTT ... alkylated with 10 mM iodoacetamide'."
+  },
+  {
+   "location": "comment[fractionation method] (all rows)",
+   "value": "NT=Isoelectric focusing;AC=PRIDE:0000553",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE protocol: 'fractionated ... using pH 3-10 IPG strips and 3100 OFFGEL fractionator (Agilent). The 12 fractions resolved'."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] (all rows)",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "pride",
+    "raw-headers"
+   ],
+   "evidence": "PRIDE protocol: 'the 15 ions with the highest relative intensity were selected for fragmentation'; RAW method name '120min_grad_145min_run_Waters_Top15'."
+  },
+  {
+   "location": "comment[dissociation method]; comment[collision energy]; comment[ms2 mass analyzer] (all rows)",
+   "value": "CID MS:1000133; 40 NCE; radial ejection linear ion trap MS:1000083",
+   "source_ids": [
+    "pride",
+    "mq-parameters"
+   ],
+   "evidence": "PRIDE protocol: 'selected for fragmentation in the ion trap. Normalized collision energy of 40% was used'; MS/MS in an LTQ ion trap (parameters.txt uses ITMS 0.5 Da tolerance)."
+  },
+  {
+   "location": "comment[precursor mass tolerance]; comment[fragment mass tolerance] (all rows)",
+   "value": "6 ppm; 0.5 Da",
+   "source_ids": [
+    "pride",
+    "mq-parameters"
+   ],
+   "evidence": "PRIDE data processing: 'Initial maximal allowed mass tolerance was set to 20 ppm ... followed by 6 ppm in the main search, and 0.5 Dalton for fragment ion masses'; parameters.txt 'MS/MS tol. (ITMS) 0.5 Da'."
+  },
+  {
+   "location": "comment[ms1 scan range] (all rows)",
+   "value": "300m/z-1700m/z",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE protocol: 'Full scan spectra from m/z 300 to 1700 at resolution 30,000'."
+  },
+  {
+   "location": "characteristics[developmental stage]; characteristics[strain or breed]; characteristics[sex] (all rows)",
+   "value": "not available",
+   "source_ids": [
+    "pride",
+    "paper-abstract"
+   ],
+   "evidence": "Mouse age, sex and background strain are not stated in the PRIDE record or abstract; paper full text not retrievable."
+  },
+  {
+   "location": "comment[sdrf version]; comment[sdrf template]; comment[sdrf annotation tool]; technology type (all rows)",
+   "value": "v2.0.0; ms-proteomics v1.1.0 + vertebrates v1.1.0; manual curation; proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "MS shotgun study of mouse samples (PRIDE experimentTypes Shotgun proteomics, organism Mus musculus); templates pinned to released versions; DDA so no dia-acquisition."
+  }
+ ],
+ "limitations": [
+  "Paper full text (Haas et al., Cell Stem Cell 2015) not retrievable: Europe PMC abstract only, cell.com and sciencedirect return HTTP 403, MDC and Lund repository records hold no PDF. Design taken from PRIDE protocol text and deposited MaxQuant output.",
+  "WT channel->treatment map is INFERRED from deposited proteinGroups interferon-stimulated-protein H/L ratios (unambiguous, |log2| ~4) plus the protocol's single label swap; it is not stated per replicate in any available text.",
+  "KO (IFNAR-/-) channel->treatment map not established: characteristics[treatment]/factor value[treatment] are 'not available' on all 192 KO rows. Partial evidence (re-computed by the producer from proteinGroups 'Ratio H/L Normalized', after the external review raised it): of proteins with |log2 pI:C/PBS| > 1.5 in all three WT replicates (95 HSC, 74 Prog), KO Rep2 H/L agrees in sign with heavy = poly(I:C) for 79% (HSC, 45/57 quantified, median signed log2 +0.40) and 82% (Prog, 32/39, +0.34); KO Rep1 leans the other way (32% HSC, 17/53, median -0.29; 44% Prog, 18/41, -0.12). This suggests KO Rep1 light = poly(I:C) and KO Rep2 heavy = poly(I:C), but the residual (IFNAR-independent) signal is weak. The protocol sentence ('In a second (wt and IFNaRKO) and third (wt) biological replicate experiment ... swapped once') does not say which KO replicate is swapped and, read literally, conflicts with this pattern, so no value is asserted.",
+  "Two RAW files carry inconsistent names (120510_JH_IFNAR_KO_HSc_12a_9.raw, 120510_JH_IFNAR_KO_Prog_12b_12.raw); assigned per MaxQuant evidence.txt Experiment/Fraction and autosampler order to KO_HSC_Rep1 tech 1 fraction 9 and tech 2 fraction 12.",
+  "Whether HSC and progenitor populations of one replicate came from the same mice, and how many mice were pooled per sample, is not stated; no pooled-sample column written.",
+  "IFNAR-/- written as stated; the knocked-out gene (presumably Ifnar1) is not named in the available text.",
+  "SDRF built with SILAC light/heavy placeholder labels (sdrf-tools build has no dimethyl channel model) and relabelled by a deterministic script to DIMETHYL0/DIMETHYL4 with per-channel Dimethyl / Dimethyl:2H(4) modifications.",
+  "parse_sdrf convert-openms rejects DIMETHYL labels (converter supports only SILAC/iTRAQ/TMT/label-free); tool limitation, not an SDRF error.",
+  "sdrf-tools check reports 2 'wrong ontology' items: the DIMETHYL0/DIMETHYL4 labels, which the tool expects from MS while TERMS.tsv and the ms-proteomics template require PRIDE for comment[label] (tool false positive, identified by the round-1 reviewer).",
+  "Precursor tolerance given as the 6 ppm main-search value from the PRIDE data-processing text (MaxQuant 1.2.2.5 parameters.txt does not print it)."
+ ]
 }

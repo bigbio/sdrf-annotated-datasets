@@ -1,0 +1,749 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD047164.sdrf.tsv",
+  "artifact_sha256": "88820c30d6bd1f640ea1ac0f057494d4553b56442df97fbc8ac4e34cc962b9d1",
+  "dataset": "PXD047164",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD047164 (copy: evidence/pride.json)"
+    },
+    {
+      "id": "deposit-files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/09/PXD047164/ (listing: evidence/files.json)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1039/d4mo00100a (PMID 39282972, from evidence/pride.json; text: evidence/manuscript.txt)"
+    },
+    {
+      "id": "labelkey",
+      "kind": "supplementary",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/09/PXD047164/TMTpro_labeling_key.xlsx (copy: evidence/TMTpro_labeling_key.xlsx, sheet1 A1:M27)"
+    },
+    {
+      "id": "pd-imac",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/09/PXD047164/Req102-MB-Bakal_IMAC_setA_B_26JUN22.pdStudy (copy: evidence/)"
+    },
+    {
+      "id": "pd-tp",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/09/PXD047164/Req102-MB-Bakal_TP_setA_B_30JUN22.pdStudy (copy: evidence/)"
+    },
+    {
+      "id": "pd-18plex",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/09/PXD047164/Req102-MB-Bakal_18plex_TP_19AUG22.pdStudy (copy: evidence/)"
+    },
+    {
+      "id": "pd-pepgroups",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/09/PXD047164/Req102-MB-Bakal_IMAC_setA_B_26JUN22_PeptideGroups.txt (header only: evidence/imac_pepgroups_head.txt)"
+    },
+    {
+      "id": "raw-header",
+      "kind": "raw-file",
+      "location": "HTTP range reads of Req102-MB-Bakal_{TP_setA_01,IMAC_setA_01,18plex_TP_01}.raw (excerpts: evidence/raw-header-excerpt.txt)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "https://api.cellosaurus.org/cell-line/CVCL_0553 (also CVCL_0179, CVCL_0033, CVCL_0419, CVCL_0062, CVCL_5998, CVCL_5423, CVCL_0598; lookup: sdrf-tools cellline lookup)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/api/ontologies (EFO, MONDO, UBERON, PRIDE, NCIT terms; lookup: sdrf-tools ols)"
+    },
+    {
+      "id": "unimod",
+      "kind": "ontology",
+      "location": "https://www.unimod.org/obo/unimod.obo"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/ (README.adoc spec-version, TERMS.tsv, SAMPLE-GUIDELINES.adoc PTM Enrichment; sdrf-templates ms-proteomics/2.0.0, human/1.1.0, cell-lines/1.1.0)"
+    },
+    {
+      "id": "cellosaurus-packaged",
+      "kind": "ontology",
+      "location": "sdrf-tools cellline lookup SUM159PT (bundled Cellosaurus release of sdrf-tools v0.1.0); the same lookup for the other seven lines agrees with the live records"
+    }
+  ],
+  "claims": [
+    {
+      "id": "design-channel-map",
+      "location": "source name, characteristics[biological replicate], comment[technical replicate], comment[sample preparation batch], comment[label], comment[fraction identifier], assay name, comment[data file] lines 2-1331",
+      "value": "82 source rows over 1330 run rows: 16plex setA (TP_setA_01-16 + IMAC_setA_01-16), 16plex setB (TP_setB_01-13,14_rep2,15_rep2,16 + IMAC_setB_01-16), 18plex total proteome (18plex_TP_01-17)",
+      "source_ids": [
+        "labelkey",
+        "deposit-files",
+        "pd-imac",
+        "pd-tp",
+        "pd-18plex"
+      ],
+      "evidence": "TMTpro_labeling_key.xlsx sheet1 lists the channel-to-sample map of the two 16plex sets and the 18plex set: setA 126 T47D_R1 ... 134N MCF10A_R2; setB 126 MCF10A+TGFB_R1 ... 134N MDA-MB-231_tech_R2; 18plex = setA channels plus 134C MCF10A+TGFB_R1 and 135N MCF10A+TGFB_R2. Its note row states 'R1, R2 = biological repeats; tech_R* = technical repeats between 16plex sets; the same cell extracts were used between 16plex and 18plex batches'. The three .pdStudy files give the run-to-file mapping: IMAC study = 2 FileSets x 16 files (FractionNumber 1-16 per set), TP study = 32 files (setA 1-16, setB 1-16 including the two *_rep2 re-injections at fractions 14 and 15), 18plex study = 17 files (fractions 1-17). One row per channel per run file; the fraction identifier is the fraction number carried by the file name (FT series 1-N) and, for the IMAC eluates, 17-32 (see uncertainties). assign: assay name = file stem, shared by every channel of one run. comment[sample preparation batch] is assigned from the same key and file names (see sample-preparation-batch).",
+      "locators": {
+        "labelkey": "sheet1 cells A1:D27 (channel table) and A27 note row",
+        "deposit-files": "files.json 'files' (81 entries: 17 18plex + 16+16 IMAC + 16+13+2+1 TP)",
+        "pd-imac": "FileSets/FileSet 1-2 (16 files each), FractionNumber 1-16",
+        "pd-tp": "FileSets setA (16 files) and setB (16 files incl. TP_setB_14_rep2, TP_setB_15_rep2)",
+        "pd-18plex": "17 files, FractionNumber 1-17"
+      }
+    },
+    {
+      "id": "label-channels",
+      "location": "comment[label] lines 2-1331",
+      "value": "TMT126, TMT127N, TMT127C, TMT128N, TMT128C, TMT129N, TMT129C, TMT130N, TMT130C, TMT131N, TMT131C, TMT132N, TMT132C, TMT133N, TMT133C, TMT134N, TMT134C, TMT135N",
+      "source_ids": [
+        "labelkey",
+        "pd-imac",
+        "ols"
+      ],
+      "evidence": "Every run is TMTpro-labelled and the labelling key names the channel per sample; the plex sizes are 16 (setA, setB) and 18 (18plex), so the channel names run TMT126 to TMT134N and TMT126 to TMT135N. The bare channel name is the value form the spec and the curated corpus use for comment[label] (one channel per row, never a plex name); the PRIDE reporter-ion terms for these channels were verified in OLS (PRIDE:0000516 TMT126 ... PRIDE:0000633 133C, PRIDE:0000643 134N, PRIDE:0000642 134C, PRIDE:0000670 135N). The two 16plex runs define no 134C/135N channel, so no row carries those channels for the setA/setB files.",
+      "locators": {
+        "labelkey": "sheet1 column headers 126-135N, rows 2-26",
+        "pd-imac": "QuantificationMethod 'TMTpro_16plex_XA339839_24JUN22'",
+        "ols": "http://purl.obolibrary.org/obo/PRIDE_0000516 ... PRIDE_0000670"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] lines 2-1331",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "cellosaurus",
+        "pride"
+      ],
+      "evidence": "Cellosaurus gives OX NCBI_TaxID=9606 'Homo sapiens' for all eight cell lines used; the PRIDE record and the manuscript describe human breast cell lines.",
+      "locators": {
+        "cellosaurus": "OX line of CVCL_0553, CVCL_0179, CVCL_0033, CVCL_0419, CVCL_0062, CVCL_5998, CVCL_5423, CVCL_0598",
+        "pride": "title/submission description ('Breast cell lines')"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] lines 2-1331",
+      "value": "breast",
+      "source_ids": [
+        "cellosaurus",
+        "ols"
+      ],
+      "evidence": "The dataset is cell lines only, so the organism part is the tissue the lines came from: Cellosaurus reports 'Tissue: Breast' for each of CVCL_0553, CVCL_0179, CVCL_0033, CVCL_0419, CVCL_0062, CVCL_5998, CVCL_5423 and CVCL_0598. UBERON:0000310 is 'breast'. The manuscript states the lines are breast cell lines (title: 'Proteomic profiling of Breast cell lines').",
+      "locators": {
+        "cellosaurus": "SX/CC 'Derived from site: ... Breast' and the Tissue field of each record",
+        "ols": "sdrf-tools ols 'breast' --ontology uberon --exact -> UBERON:0000310"
+      }
+    },
+    {
+      "id": "cell-line-identity",
+      "location": "characteristics[cell line], characteristics[cellosaurus accession], characteristics[cellosaurus name] lines 2-1331",
+      "value": "T-47D (CVCL_0553), BT-474 (CVCL_0179), SK-BR-3 (CVCL_0033), MDA-MB-468 (CVCL_0419), MDA-MB-231 (CVCL_0062), MDA231-LM2-4175 (CVCL_5998), SUM159PT (CVCL_5423), MCF-10A (CVCL_0598)",
+      "source_ids": [
+        "labelkey",
+        "cellosaurus",
+        "paper"
+      ],
+      "evidence": "The labelling key names the samples T47D, BT474, SKBR3, MDA-MB-468, MDA-MB-231, MDA-MB-LM2, SUM159PT and MCF10A. Each maps to a Cellosaurus record by exact or synonym match (sdrf-tools cellline lookup): T47D->T-47D, BT474->BT-474, SKBR3->SK-BR-3, SUM159PT->SUM159PT, MCF10A->MCF-10A (exact); MDA-MB-LM2->MDA231-LM2-4175 (Cellosaurus synonyms 'MDA231-LM2', 'MDA-MB-231 #4175', 'LM2-4175'; the manuscript describes 'LM2 cells (a highly metastatic subpopulation 4175 from MDA-MB-231)'). Cellosaurus identifier and accession are written verbatim in the two cellosaurus columns; characteristics[cell line] carries the same Cellosaurus name so that the identifier and the accession cannot drift apart.",
+      "locators": {
+        "labelkey": "sheet1 rows 2-26 (sample names)",
+        "cellosaurus": "ID/AC lines of the eight records; SY lines of CVCL_5998",
+        "paper": "Results, cell-line panel paragraph naming LM2 / 4175"
+      }
+    },
+    {
+      "id": "donor-age",
+      "location": "characteristics[age] lines 2-1331",
+      "value": "54Y (T-47D), 60Y (BT-474), 43Y (SK-BR-3), 51Y (MDA-MB-468, MDA-MB-231, MDA231-LM2-4175), 71Y (SUM159PT), 36Y (MCF-10A); MDA231-LM2-4175 inherits 51Y from its parent line",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "AG line of the Cellosaurus record of each line; CVCL_5998 (MDA231-LM2-4175) is a subline of MDA-MB-231 and its own record gives AG 51Y.",
+      "locators": {
+        "cellosaurus": "AG 54Y / 60Y / 43Y / 51Y / 51Y / 51Y / 71Y / 36Y for CVCL_0553, CVCL_0179, CVCL_0033, CVCL_0419, CVCL_0062, CVCL_5998, CVCL_5423, CVCL_0598"
+      }
+    },
+    {
+      "id": "donor-sex",
+      "location": "characteristics[sex] lines 2-1331",
+      "value": "female",
+      "source_ids": [
+        "cellosaurus",
+        "cellosaurus-packaged"
+      ],
+      "evidence": "SX line 'Female' on the Cellosaurus records of all eight lines: CVCL_0553 T-47D, CVCL_0179 BT-474, CVCL_0033 SK-BR-3, CVCL_0419 MDA-MB-468, CVCL_0062 MDA-MB-231, CVCL_5998 MDA231-LM2-4175, CVCL_5423 SUM159PT ('SX Female', 'AG 71Y') and CVCL_0598 MCF-10A. The value therefore covers every row, SUM159PT included. The packaged Cellosaurus index of sdrf-tools v0.1.0 still prints 'Sex: not available' for SUM159PT; the live record does carry the SX line, so the packaged copy is a stale snapshot of the same database and 'female' is written (see limitations).",
+      "locators": {
+        "cellosaurus": "SX Female (CVCL_0553, CVCL_0179, CVCL_0033, CVCL_0419, CVCL_0062, CVCL_5998, CVCL_5423, CVCL_0598); CVCL_5423 read live: https://api.cellosaurus.org/cell-line/CVCL_5423?format=txt, lines 'SX   Female' and 'AG   71Y' (copy: revised/downloads/CVCL_5423_cellosaurus.txt)"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "cellosaurus",
+            "locator": "api.cellosaurus.org/cell-line/CVCL_5423?format=txt, line 'SX   Female'",
+            "value": "Female"
+          },
+          {
+            "source_id": "cellosaurus-packaged",
+            "locator": "'sdrf-tools cellline lookup SUM159PT' output: 'Age: 71Y, Sex: not available'",
+            "value": "not available"
+          }
+        ],
+        "chosen": "female",
+        "rejected": [
+          {
+            "source_id": "cellosaurus-packaged",
+            "value": "not available"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "Both readings are Cellosaurus: the live canonical record of CVCL_5423 carries 'SX Female', the packaged index shipped with sdrf-tools v0.1.0 predates that line and answers 'not available'. Where two releases of one reference database disagree, the current canonical record of the cited accession decides, so 'female' is written; the stale copy is kept here as the rejected observation so the earlier 'not available' and its cause stay visible."
+      }
+    },
+    {
+      "id": "disease-invasive-carcinoma",
+      "location": "characteristics[disease] lines 2-65, 258-321, 610-673, 866-929, 1026-1093",
+      "value": "invasive breast carcinoma",
+      "source_ids": [
+        "cellosaurus",
+        "ols"
+      ],
+      "evidence": "Cellosaurus disease-list of T-47D and BT-474: 'Invasive breast carcinoma' (NCIt C9245), which resolves to MONDO:0006256 'invasive breast carcinoma' in OLS.",
+      "locators": {
+        "cellosaurus": "DI line of CVCL_0553 and CVCL_0179",
+        "ols": "sdrf-tools ols 'invasive breast carcinoma' --ontology mondo"
+      }
+    },
+    {
+      "id": "disease-adenocarcinoma",
+      "location": "characteristics[disease] lines 66-193, 322-449, 674-769, 930-1025, 1094-1229",
+      "value": "breast adenocarcinoma",
+      "source_ids": [
+        "cellosaurus",
+        "ols"
+      ],
+      "evidence": "Cellosaurus disease-list of SK-BR-3, MDA-MB-468, MDA-MB-231 and MDA231-LM2-4175: 'Breast adenocarcinoma' (NCIt C5214) -> MONDO:0004988 'breast adenocarcinoma' (OLS).",
+      "locators": {
+        "cellosaurus": "DI line of CVCL_0033, CVCL_0419, CVCL_0062, CVCL_5998",
+        "ols": "sdrf-tools ols 'breast adenocarcinoma' --ontology mondo"
+      }
+    },
+    {
+      "id": "disease-pleomorphic-carcinoma",
+      "location": "characteristics[disease] lines 194-225, 450-481, 1230-1263",
+      "value": "pleomorphic breast carcinoma",
+      "source_ids": [
+        "cellosaurus",
+        "ols"
+      ],
+      "evidence": "Cellosaurus disease-list of SUM159PT: 'Pleomorphic breast carcinoma' -> MONDO:0006050 'pleomorphic breast carcinoma' (OLS).",
+      "locators": {
+        "cellosaurus": "DI line of CVCL_5423",
+        "ols": "sdrf-tools ols 'pleomorphic breast carcinoma' --ontology mondo"
+      }
+    },
+    {
+      "id": "disease-not-available-mcf10a",
+      "location": "characteristics[disease] lines 226-257, 482-609, 770-865, 1264-1331",
+      "value": "not available",
+      "source_ids": [
+        "cellosaurus",
+        "pride",
+        "paper"
+      ],
+      "evidence": "MCF-10A (CVCL_0598) is the non-tumour line of the panel: its Cellosaurus record gives 'Disease: not available', the PRIDE description calls it 'one non-tumour cell line' and the manuscript uses it as the non-tumourigenic reference. No source names a non-neoplastic condition for it, so the reserved word is written instead of PATO 'normal' (which would assert a healthy donor).",
+      "locators": {
+        "cellosaurus": "DI/CC of CVCL_0598 ('Disease: not available')",
+        "pride": "project description, cell-line list",
+        "paper": "cell-line panel paragraph"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] lines 2-1331",
+      "value": "study sample",
+      "source_ids": [
+        "deposit-files",
+        "labelkey"
+      ],
+      "evidence": "All 81 deposited run files are study runs of the labelled extracts, and the labelling key maps every channel to a cell-line sample; the deposit contains no QC, reference or pooled-bead channel, so every row is a study sample.",
+      "locators": {
+        "deposit-files": "files.json 'files'",
+        "labelkey": "sheet1 rows 2-26"
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] lines 2-1331",
+      "value": "cell line",
+      "source_ids": [
+        "cellosaurus",
+        "paper"
+      ],
+      "evidence": "All samples are cultured cell lines (Cellosaurus 'Cell line' category; the manuscript describes cell culture, TGF-beta1 treatment and washout of MCF-10A).",
+      "locators": {
+        "cellosaurus": "category of the eight records",
+        "paper": "Methods, cell culture"
+      }
+    },
+    {
+      "id": "treatment-tgfb",
+      "location": "characteristics[treatment] lines 514-577, 770-833, 1298-1331",
+      "value": "Transforming Growth Factor Beta-1",
+      "source_ids": [
+        "labelkey",
+        "paper",
+        "ols"
+      ],
+      "evidence": "The labelling key names 'MCF10A+TGFB_R1/R2' (treated) and 'MCF10A+TGFB_WO_R1/R2' (washout); the manuscript describes the effect of TGF-beta1 during 10 days and the washout/recovery for 40 days. The characteristic holds the ontology-backed agent name - NCIT:C20457 'Transforming Growth Factor Beta-1' (parse_sdrf: 'TGF-beta1' is a synonym of that label) - and the experimental arm is carried by factor value[treatment].",
+      "locators": {
+        "labelkey": "sheet1 rows 2-26, samples MCF10A+TGFB*",
+        "paper": "Abstract/Results: TGF-beta1 treatment for 10 days, washout and recovery for 40 days",
+        "ols": "NCIT:C20457 label"
+      }
+    },
+    {
+      "id": "treatment-not-applicable",
+      "location": "characteristics[treatment] lines 2-513, 578-769, 834-1297",
+      "value": "not applicable",
+      "source_ids": [
+        "labelkey"
+      ],
+      "evidence": "No source describes any treatment for these extracts: the labelling key names them by cell line and repeat only (T47D, BT474, SKBR3, MDA-MB-468, MDA-MB-231, MDA-MB-LM2, SUM159PT, MCF10A), and the manuscript applies TGF-beta1 to MCF-10A only.",
+      "locators": {
+        "labelkey": "sheet1 rows 2-26"
+      }
+    },
+    {
+      "id": "factor-treatment-levels",
+      "location": "factor value[treatment] lines 2-513, 578-769, 834-1297 (untreated), 514-545, 770-801, 1298-1331 (TGF-beta1), 546-577, 802-833 (TGF-beta1 washout)",
+      "value": "untreated / TGF-beta1 / TGF-beta1 washout",
+      "source_ids": [
+        "labelkey",
+        "paper"
+      ],
+      "evidence": "Three treatment levels are in the deposit: the untreated extracts (all eight lines), MCF10A+TGFB (10 days TGF-beta1) and MCF10A+TGFB_WO (10 days TGF-beta1 followed by 40 days washout). The arm is recorded as the factor level so that the two MCF-10A arms stay distinguishable while characteristics[treatment] keeps the ontology-backed agent name.",
+      "locators": {
+        "labelkey": "sheet1 rows 2-26 (MCF10A+TGFB, MCF10A+TGFB_WO vs the other samples)",
+        "paper": "Results: TGF-beta1 treatment and washout/recovery"
+      }
+    },
+    {
+      "id": "enrichment-phospho",
+      "location": "characteristics[enrichment process] lines 258-513, 770-1025",
+      "value": "enrichment of phosphorylated protein",
+      "source_ids": [
+        "paper",
+        "pd-imac",
+        "spec"
+      ],
+      "evidence": "The manuscript used the High-Select Fe-NTA phosphopeptide enrichment kit and analysed 'both the flow-through solutions and IMAC eluents ... for bulk proteome and phosphoproteome analysis respectively'; the IMAC study's search carries Phospho S/T/Y as a dynamic modification while the TP studies do not. 'enrichment of phosphorylated protein' is the value the spec's sample guidelines give for phosphoproteomics enrichment (EFO:0010806 in OLS).",
+      "locators": {
+        "paper": "Methods, phosphopeptide enrichment paragraph",
+        "pd-imac": "DynamicModifications incl. Phospho (S,T,Y)",
+        "spec": "SAMPLE-GUIDELINES.adoc section 'PTM Enrichment'"
+      }
+    },
+    {
+      "id": "enrichment-not-applicable",
+      "location": "characteristics[enrichment process] lines 2-257, 514-769, 1026-1331",
+      "value": "not applicable",
+      "source_ids": [
+        "paper",
+        "pd-tp",
+        "pd-18plex"
+      ],
+      "evidence": "These are the flow-through (total proteome) and 18plex total-proteome runs: the manuscript says the flow-through solutions were analysed for bulk proteome, and neither TP search configures any enrichment or phospho modification.",
+      "locators": {
+        "paper": "Methods ('flow-through solutions ... bulk proteome')",
+        "pd-tp": "DynamicModifications (Oxidation, Deamidated only)",
+        "pd-18plex": "DynamicModifications (Oxidation, Deamidated only)"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] lines 2-1331",
+      "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+      "source_ids": [
+        "raw-header",
+        "paper",
+        "pride"
+      ],
+      "evidence": "The RAW headers of Req102-MB-Bakal_TP_setA_01.raw and Req102-MB-Bakal_18plex_TP_01.raw name the acquiring system '<Instrument value=\"Lumos3\">' and '<Instrument value=\"Lumos2\">' (two Thermo Orbitrap Fusion Lumos instruments of the lab) and Req102-MB-Bakal_IMAC_setA_01.raw likewise reads Lumos3; the manuscript states 'LC-MS analysis was performed on an UltiMate 3000 system coupled with the Orbitrap Fusion Lumos Mass Spectrometer (Thermo)'. RAW, manuscript and the PRIDE instrument field agree; the acquisition-method names disagree with the manuscript only on the MS2 resolution (MS2_HCD_50k_* vs '30k Orbitrap resolution') and on the 18plex gradient ('120min' vs 95 min), which are not SDRF columns and are recorded under limitations.",
+      "locators": {
+        "raw-header": "evidence/raw-header-excerpt.txt (first 1-2 MB of each file)",
+        "paper": "Methods, last paragraph",
+        "pride": "instrument field of the PRIDE record"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] lines 2-1331",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw-header",
+        "paper"
+      ],
+      "evidence": "The RAW header of Req102-MB-Bakal_TP_setA_01.raw carries the injection instrument method 'MS2_HCD_50k_phospho_90min_16plex' and the 18plex run 'MS2_HCD_50k_120min_11plex', i.e. HCD fragmentation; the manuscript: 'precursors were targeted for HCD fragmentation in the top speed mode with collision energy 36%'. HCD is beam-type CID (MS:1000422), not resonant CID (MS:1000133).",
+      "locators": {
+        "raw-header": "InstrumentMethod property of TP_setA_01 and 18plex_TP_01",
+        "paper": "Methods, last paragraph"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] lines 2-1331",
+      "value": "36% NCE",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The manuscript fixes one HCD setting for all runs: 'precursors were targeted for HCD fragmentation in the top speed mode with collision energy 36%'. No deposited file states a per-run energy, and the same setting covers the FT (95 min) and IMAC (65 min) gradients.",
+      "locators": {
+        "paper": "Methods, last paragraph"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] lines 2-1331",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "paper",
+        "pd-imac",
+        "pd-tp",
+        "pd-18plex"
+      ],
+      "evidence": "The manuscript: 'Aliquots of 60 ug of total protein were digested overnight with trypsin (Pierce, ratio 1:20)'; all three deposited searches use the enzyme Trypsin with cleavage sites KR and at most 2 missed cleavages, i.e. one enzyme and one specificity.",
+      "locators": {
+        "paper": "Methods, digestion paragraph",
+        "pd-imac": "Enzyme 'Trypsin', CleavageSites 'KR', MissedCleavages 2",
+        "pd-tp": "Enzyme 'Trypsin', CleavageSites 'KR'",
+        "pd-18plex": "Enzyme 'Trypsin', CleavageSites 'KR'"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] lines 2-1331",
+      "value": "20 ppm",
+      "source_ids": [
+        "paper",
+        "pd-imac",
+        "pd-tp",
+        "pd-18plex"
+      ],
+      "evidence": "Manuscript: 'The precursor mass tolerance was set at 20 ppm'; the three deposited searches set PeptideTolerance 20 ppm for the Sequest HT node (the only search stage in the deposit). No source gives a different precursor tolerance, so none is written.",
+      "locators": {
+        "paper": "Methods, search paragraph",
+        "pd-imac": "PeptideTolerance 20 ppm",
+        "pd-tp": "PeptideTolerance 20 ppm",
+        "pd-18plex": "PeptideTolerance 20 ppm"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] lines 2-1331",
+      "value": "0.02 Da",
+      "source_ids": [
+        "paper",
+        "pd-imac",
+        "pd-tp",
+        "pd-18plex"
+      ],
+      "evidence": "Manuscript: 'the fragment ion mass tolerance was 0.02 Da'; the three deposited searches set FragmentTolerance 0.02 Da. Kept separate from the precursor tolerance - it is a different unit and a different value.",
+      "locators": {
+        "paper": "Methods, search paragraph",
+        "pd-imac": "FragmentTolerance 0.02 Da",
+        "pd-tp": "FragmentTolerance 0.02 Da",
+        "pd-18plex": "FragmentTolerance 0.02 Da"
+      }
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] (column 1) lines 2-1331",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=fixed",
+      "source_ids": [
+        "paper",
+        "pd-imac",
+        "pd-tp",
+        "pd-18plex",
+        "pd-pepgroups",
+        "unimod"
+      ],
+      "evidence": "Manuscript: 'carbamidomethyl at C were defined as static modifications' after IAA alkylation; all three searches list Carbamidomethyl (C) as a static modification and the deposited PeptideGroups header shows '1xCarbamidomethyl [C17]' on identified peptides. UNIMOD:4 = Carbamidomethyl.",
+      "locators": {
+        "paper": "Methods, search paragraph",
+        "pd-imac": "StaticModifications",
+        "pd-tp": "StaticModifications",
+        "pd-18plex": "StaticModifications",
+        "pd-pepgroups": "header 'Modifications' column sample values",
+        "unimod": "UNIMOD:4"
+      }
+    },
+    {
+      "id": "mod-tmtpro",
+      "location": "comment[modification parameters] (columns 2-3) lines 2-1331",
+      "value": "NT=TMTpro;AC=UNIMOD:2016;TA=K;MT=fixed | NT=TMTpro;AC=UNIMOD:2016;TA=N-term;MT=fixed",
+      "source_ids": [
+        "paper",
+        "pd-imac",
+        "pd-tp",
+        "pd-18plex",
+        "pd-pepgroups",
+        "labelkey",
+        "unimod"
+      ],
+      "evidence": "Manuscript: 'TMTpro at N-terminus/K ... defined as static modifications'; all three searches list TMTpro on K and on the peptide N-terminus as static, and the PeptideGroups header shows '1xTMTpro [N-Term]'. The reagent is TMTpro (16plex/18plex per the labelling key and the quant method names), so UNIMOD:2016, not UNIMOD:737.",
+      "locators": {
+        "paper": "Methods, search paragraph",
+        "labelkey": "filename TMTpro_labeling_key.xlsx, channel table",
+        "pd-imac": "StaticModifications; QuantificationMethod 'TMTpro_16plex_XA339839_24JUN22'",
+        "pd-tp": "StaticModifications",
+        "pd-18plex": "StaticModifications; 'TMTpro_18plex_...'",
+        "pd-pepgroups": "header 'Modifications' ('1xTMTpro [N-Term]')",
+        "unimod": "UNIMOD:2016"
+      }
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] (column 4) lines 2-1331",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=variable",
+      "source_ids": [
+        "paper",
+        "pd-imac",
+        "pd-tp",
+        "pd-18plex",
+        "unimod"
+      ],
+      "evidence": "Manuscript: 'Dynamic modifications were oxidation of M ...'; all three searches list Oxidation (M) as dynamic. UNIMOD:35 = Oxidation.",
+      "locators": {
+        "paper": "Methods, search paragraph",
+        "pd-imac": "DynamicModifications",
+        "pd-tp": "DynamicModifications",
+        "pd-18plex": "DynamicModifications",
+        "unimod": "UNIMOD:35"
+      }
+    },
+    {
+      "id": "mod-deamidated",
+      "location": "comment[modification parameters] (column 5) lines 2-1331",
+      "value": "NT=Deamidated;AC=UNIMOD:7;TA=N,Q;MT=variable",
+      "source_ids": [
+        "paper",
+        "pd-imac",
+        "pd-tp",
+        "pd-18plex",
+        "unimod"
+      ],
+      "evidence": "Manuscript: '... and deamidation of N/Q'; all three searches list Deamidated (N,Q) as dynamic. UNIMOD:7 = Deamidated.",
+      "locators": {
+        "paper": "Methods, search paragraph",
+        "pd-imac": "DynamicModifications",
+        "pd-tp": "DynamicModifications",
+        "pd-18plex": "DynamicModifications",
+        "unimod": "UNIMOD:7"
+      }
+    },
+    {
+      "id": "mod-phospho-imac-runs",
+      "location": "comment[modification parameters] (column 6) lines 258-513, 770-1025",
+      "value": "NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=variable",
+      "source_ids": [
+        "paper",
+        "pd-imac",
+        "pd-pepgroups",
+        "unimod"
+      ],
+      "evidence": "Only the Fe-NTA/IMAC search configured phosphorylation: manuscript '... as well as phosphorylation of S/T/Y for the phosphoproteome analysis', and the IMAC study lists Phospho (S,T,Y) as dynamic, while the two TP studies do not. The deposited IMAC PeptideGroups header shows '1xPhospho [S3(100)]'. UNIMOD:21 = Phospho.",
+      "locators": {
+        "paper": "Methods, search paragraph",
+        "pd-imac": "DynamicModifications incl. Phospho (S,T,Y)",
+        "pd-pepgroups": "header 'Modifications' ('1xPhospho [S3(100)]')",
+        "unimod": "UNIMOD:21"
+      }
+    },
+    {
+      "id": "mod-phospho-not-applicable",
+      "location": "comment[modification parameters] (column 6) lines 2-257, 514-769, 1026-1331",
+      "value": "not applicable",
+      "source_ids": [
+        "pd-tp",
+        "pd-18plex",
+        "paper"
+      ],
+      "evidence": "The flow-through (total proteome) and 18plex searches configured five modifications - Oxidation (M), Deamidated (N,Q), Carbamidomethyl (C), TMTpro (K, N-term) - and no phosphorylation, so the sixth parameter position holds nothing for these runs. The reserved word marks that position; it does not assert that the samples are unphosphorylated.",
+      "locators": {
+        "pd-tp": "DynamicModifications (no Phospho)",
+        "pd-18plex": "DynamicModifications (no Phospho)",
+        "paper": "Methods, search paragraph"
+      }
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent] lines 2-1331",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "Manuscript lysis buffer: '5 mM tris-2-carboxyethyl phosphine (TCEP)'. PRIDE:0000609 is that reagent ('Tris(2-carboxyethyl)phosphine (TCEP)', OLS/PRIDE); the label is written exactly as the ontology gives it.",
+      "locators": {
+        "paper": "Methods, lysis paragraph",
+        "ols": "PRIDE:0000609 label"
+      }
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] lines 2-1331",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "Manuscript lysis buffer: '10 mM iodoacetamide (IAA)'. PRIDE:0000599 is that reagent ('Iodoacetamide (IAA)', OLS/PRIDE).",
+      "locators": {
+        "paper": "Methods, lysis paragraph",
+        "ols": "PRIDE:0000599 label"
+      }
+    },
+    {
+      "id": "fractionation-method",
+      "location": "comment[fractionation method] lines 2-1331",
+      "value": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564",
+      "source_ids": [
+        "paper",
+        "pd-imac",
+        "pd-tp",
+        "ols"
+      ],
+      "evidence": "Manuscript: 'The peptide mixture was fractionated with high pH reversed-phase (RP) chromatography using the XBridge C18 column ... over a 1% gradient in 35 min'. The deposited studies number the fractions 1-16 (per 16plex set) and 1-17 (18plex), and the IMAC eluates are the enriched aliquots of the same fractions. PRIDE:0000564 = High-pH reversed-phase chromatography (hpHRP).",
+      "locators": {
+        "paper": "Methods, fractionation paragraph",
+        "pd-imac": "FractionNumber 1-16 per FileSet",
+        "pd-tp": "FractionNumber 1-16 per set",
+        "ols": "PRIDE:0000564 label"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] lines 2-1331",
+      "value": "NT=data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "paper",
+        "pd-imac"
+      ],
+      "evidence": "The manuscript acquires MS2 in 'top speed mode' with dynamic exclusion of targeted precursors, which is data-dependent acquisition (each survey scan selects the precursors to fragment); every deposited study is an MS2 search of those spectra. Inferred from the acquisition description - a DIA scheme would have fixed isolation windows and no dynamic exclusion.",
+      "locators": {
+        "paper": "Methods, last paragraph ('top speed mode', dynamic exclusion 45/30 s)",
+        "pd-imac": "MS2 (Sequest HT) search of every file"
+      },
+      "scope_basis": "inferred"
+    },
+    {
+      "id": "ms2-analyzer",
+      "location": "comment[ms2 mass analyzer] lines 2-1331",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "paper",
+        "raw-header"
+      ],
+      "evidence": "Manuscript: MS2 were acquired 'at 30k Orbitrap resolution' (FT) / 'at 30k Orbitrap resolution' (IMAC elution) after HCD; the acquisition method names read MS2_HCD_50k_*. The analyzer is the Orbitrap in both descriptions; the resolving power differs between the method name (50k) and the manuscript (30k) and is not an SDRF column, so it is recorded under limitations.",
+      "locators": {
+        "paper": "Methods, last paragraph",
+        "raw-header": "InstrumentMethod property"
+      }
+    },
+    {
+      "id": "factor-cell-line",
+      "location": "factor value[cell line] lines 2-1331",
+      "value": "one level per Cellosaurus name: T-47D, BT-474, SK-BR-3, MDA-MB-468, MDA-MB-231, MDA231-LM2-4175, SUM159PT, MCF-10A",
+      "source_ids": [
+        "labelkey",
+        "cellosaurus",
+        "pride"
+      ],
+      "evidence": "The compared variable of the study is the cell line (title: 'Proteomic profiling of Breast cell lines exhibiting epithelial or mesenchymal morphology'; eight lines in the labelling key). The factor level repeats characteristics[cell line], so the two columns cannot disagree.",
+      "locators": {
+        "labelkey": "sheet1 rows 2-26",
+        "cellosaurus": "ID lines",
+        "pride": "title"
+      }
+    },
+    {
+      "id": "technical-replicate-rounds",
+      "location": "comment[technical replicate] lines 2-1331",
+      "value": "1 = the 16plex TMTpro round (setA and setB), 2 = the 18plex TMTpro round; constant within a run and 1..n within every source name",
+      "source_ids": [
+        "labelkey",
+        "pd-imac",
+        "pd-tp",
+        "pd-18plex"
+      ],
+      "evidence": "The same cell extracts were labelled and acquired in three TMTpro batches (TMTpro_labeling_key.xlsx note row: 'R1, R2 = biological repeats; tech_R* = technical repeats between 16plex sets; the same cell extracts were used between 16plex and 18plex batches'): 16plex setA, 16plex setB (which repeats six setA extracts as *_tech_R* and adds the TGF-beta1 / washout extracts) and the 18plex set. comment[technical replicate] counts the acquisition round of one sample, numbered from 1 in acquisition order, and every row of one run carries the same value (quantms' converter requires one technical replicate per data file). The three batches cannot be numbered 1,2,3: MDA-MB-LM2 and SUM159PT are absent from 16plex setB and MCF10A+TGF-beta1 / washout are absent from setA, so a 3-level per-batch series leaves gaps (previous revision: MDA-MB-LM2 [1,3], MCF10A+TGF-beta1 [2,3]) that 'sdrf-tools structure' reports as technical-replicate-not-contiguous, while a per-source 1..n numbering puts two values inside one 18plex run file, which the same check reports as technical-replicate-varies-within-file and the quantms converter refuses. Both checks hold only when the two 16plex plexes share one round number, so 1 = 16plex (setA + setB) and 2 = 18plex; the finer batch is not lost - comment[sample preparation batch] names it per run, and the file names (TP_setA / TP_setB / 18plex_TP) carry it as well.",
+      "locators": {
+        "labelkey": "sheet1 note row 27 (A27)",
+        "pd-imac": "FileSets setA and setB, 16 files each",
+        "pd-tp": "FileSets setA (16 files) and setB (16 files incl. TP_setB_14_rep2/15_rep2)",
+        "pd-18plex": "17 files, FractionNumber 1-17"
+      },
+      "scope_basis": "inferred"
+    },
+    {
+      "id": "sample-preparation-batch",
+      "location": "comment[sample preparation batch] lines 2-1331",
+      "value": "'16plex setA' (16 TP_setA + 16 IMAC_setA runs); '16plex setB' (16 TP_setB + 16 IMAC_setB runs); '18plex set' (17 18plex_TP runs)",
+      "source_ids": [
+        "labelkey",
+        "deposit-files"
+      ],
+      "evidence": "The labelling key names its three channel tables '16plex setA', '16plex setB' and '18plex set' (sheet1), and the deposited file names carry the same tokens (Req102-MB-Bakal_{TP,IMAC}_set{A,B}_NN.raw and Req102-MB-Bakal_18plex_TP_NN.raw). The column is free text in the contract and is the preparation/labelling batch of the run - a per-run property, not a compared variable - so it is written per data file and never as a factor value.",
+      "locators": {
+        "labelkey": "sheet1 cells C27 (16plex setA), H1 (16plex setB), A19 (18plex set)",
+        "deposit-files": "files.json 'files': 17 18plex + 16 TP_setA + 16 IMAC_setA + 16 TP_setB + 16 IMAC_setB = 81 runs"
+      }
+    },
+    {
+      "id": "sdrf-metadata",
+      "location": "comment[sdrf version], comment[sdrf template] (x3), comment[sdrf annotation tool], technology type lines 2-1331",
+      "value": "v2.0.0; NT=ms-proteomics;VV=v2.0.0, NT=human;VV=v1.1.0, NT=cell-lines;VV=v1.1.0; NT=sdrf-tools;VV=v0.1.0; technology type 'proteomic profiling by mass spectrometry'",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The spec declares version 2.0.0 (:spec-version: in README.adoc) and the core templates used (base, sample-metadata, ms-proteomics) are released at 2.0.0, while the human and cell-lines templates are used at their released 1.1.0. The file was generated from samples.tsv/technical.tsv/runs.tsv by sdrf-tools build (bundle tools 0.1.0), which also fills comment[sdrf template] and technology type from the templates.",
+      "locators": {
+        "spec": "README.adoc ':spec-version: 2.0.0'; VERSIONING.adoc; sdrf-templates/*/"
+      }
+    }
+  ],
+  "limitations": [
+    "The PRIDE 'curated' view could not be retrieved for this accession (HTTP 429); every value was checked against the PRIDE record JSON, the publication text, the three deposited Proteome Discoverer study files, the PeptideGroups header, the TMTpro labelling key and the RAW headers instead.",
+    "The deposited RAW files are ~600 MB each, above the download limit, so no run was opened in full: the instrument and the dissociation method were verified from the RAW header section read with HTTP range requests (three runs, evidence/raw-header-excerpt.txt) plus the manuscript and the three study files.",
+    "MS2 resolving power: the acquisition method names read MS2_HCD_50k_* while the manuscript states '30k Orbitrap resolution'; the 18plex method name also reads '120min' where the manuscript gives a 95 min FT gradient. Neither resolving power nor gradient length is an SDRF column, so no value was written - recorded for the reviewer.",
+    "TP_setB fractions 14 and 15 exist only as re-injections (Req102-MB-Bakal_TP_setB_14_rep2.raw and TP_setB_15_rep2.raw); the original acquisitions are not deposited, so these two fractions are represented once, without a technical-replicate distinction.",
+    "The IMAC-eluate runs carry fraction identifiers 17-32 while the FT runs of the same high-pH fraction carry 1-16/1-17: FT and eluate of one fraction are two LC-MS series of the same peptides and share source, biological replicate, technical replicate and label, so the identifier has to differ for the row coordinate to stay unique. The deposit numbers both series 1-16.",
+    "MCF-10A (including the TGF-beta1 and washout arms) has characteristics[disease] = 'not available': Cellosaurus gives no disease for CVCL_0598 and no source names a non-neoplastic condition, so PATO 'normal' was not asserted.",
+    "comment[label] carries the bare channel name (TMT126 ... TMT135N) as the spec and the curated corpus do; the PRIDE reporter-ion accessions for those channels were verified separately and are listed in the label-channels claim.",
+    "The packaged Cellosaurus index used by 'sdrf-tools cellline lookup' (sdrf-tools v0.1.0) has no sex line for SUM159PT and prints 'Sex: not available'; the live record https://api.cellosaurus.org/cell-line/CVCL_5423 gives 'SX Female', which is the value written. Only the live record was read for the 'female' of that line."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[fraction identifier]",
+      "reason": "The IMAC-eluate series is numbered 17-32 so that the FT and IMAC runs of the same high-pH fraction have a unique (source, biological replicate, technical replicate, fraction) coordinate; the deposit numbers both series 1-16. If a consumer pairs FT and eluate runs by fraction number, the IMAC fractions should be read as 17-32 = fractions 1-16 of the eluate series.",
+      "candidate_sources": [
+        "pd-imac",
+        "pd-tp"
+      ]
+    },
+    {
+      "column": "characteristics[treatment]",
+      "reason": "The ontology-backed value must be the agent label (NCIT:C20457 'Transforming Growth Factor Beta-1'), so the washout arm is not visible in this column; it is carried by the source name (MCF10A+TGFB_WO_R1/R2) and by factor value[treatment] = 'TGF-beta1 washout'.",
+      "candidate_sources": [
+        "labelkey",
+        "paper"
+      ]
+    }
+  ]
+}

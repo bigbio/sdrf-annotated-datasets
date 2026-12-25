@@ -1,0 +1,910 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD048761.sdrf.tsv",
+ "artifact_sha256": "76cbd52a74b1f5775732f8ed3b5e232a3550631c0f9eed3dc57d1721f2586baa",
+ "dataset": "PXD048761",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD048761",
+   "sha256": "15d179e5233f83422d7dc6754a2d2f4893e60630dc7178aef6282cdee1b8bc23"
+  },
+  {
+   "id": "filelist",
+   "kind": "repository",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/01/PXD048761/",
+   "sha256": "83393cd59e00dc2c74ad10364cb2050bf2fc5a35acd0a7cc8f599d173afedd41"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13753573/",
+   "sha256": "77a3abaf4fc99756164d3f45c9d54fcee918251ccf6fe69a08bab8878334a990"
+  },
+  {
+   "id": "supp",
+   "kind": "supplementary",
+   "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13753573/supplementaryFiles"
+  },
+  {
+   "id": "rawqc",
+   "kind": "raw-file",
+   "location": "PXD048761.prefill.json",
+   "sha256": "f0d251569d5ac7c082b920597a058a93faf51fb52bf18090f381509d5bd2e646"
+  },
+  {
+   "id": "itdrms",
+   "kind": "code-repository",
+   "location": "https://github.com/SamPazicky/ITDRMS"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics"
+  }
+ ],
+ "claims": [
+  {
+   "id": "source_name",
+   "location": "source name rows 1-1200",
+   "value": "40 source names MMV019127_lysate_<temperature>C_<concentration>uM (4 heat-challenge temperatures x 10 TMT channels); the _tr2 sets at 37 C and 55 C reuse the source names of their temperature and are told apart by comment[technical replicate]",
+   "source_ids": [
+    "filelist",
+    "pride",
+    "itdrms"
+   ],
+   "evidence": "One source name per (heat-challenge temperature, drug concentration) cell of the ITDR series: 4 temperatures x 10 concentrations = 40 sources, each measured in 20 fractions (and twice at 37 C and 55 C, where the second 20-fraction set is comment[technical replicate] 2 of the same source). The six labelled sets are visible in the run names (MMV019127_Lysate_ITDR_{37,37_tr2,50,55,55_tr2,60}_F1..F20.raw, files.json); the ten concentrations per set come from the paper and the record (nine 4-fold doses from 100 uM + one solvent control). Source names are assembly identifiers, not a deposit field.",
+   "locators": {
+    "filelist": "files[*], 120 raw file names",
+    "pride": "sampleProcessingProtocol: 'Ten aliquots of 20 ug of proteins were added to all MMV compounds at 100 uM top concentration or an equivalent volume of their respective solvent at 0.1% concentration, incubated at room temperature for 3 minutes, and heated at 37C, 50C, 55C, or 60C for 3 minutes'",
+    "itdrms": "R/ITDRMS.load.R lines 31-34,41-50"
+   }
+  },
+  {
+   "id": "sample_type",
+   "location": "characteristics[sample type] rows 1-1200",
+   "value": "study sample",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "No row is a reference, bridge or pooled channel: every channel of a set is an aliquot of the same parasite lysate challenged with a different MMV019127 concentration, and the vehicle tube is the 0 uM point of the same series. The record calls the solvent tube an 'untreated control' only in the sense used for normalisation ('normalized against untreated control', dataProcessingProtocol); the paper describes it as 'one tube with DMSO control' inside the ten-tube series. Neither source describes a separate control arm or a pooled/reference channel, so the default study sample is used for all 1200 rows.",
+   "locators": {
+    "pride": "sampleProcessingProtocol (ten aliquots); dataProcessingProtocol ('normalized against untreated control')",
+    "paper": "Results/Methods: 'nine tubes of 4-fold drug dilution series starting at final concentration of 100 uM and to one tube with DMSO control'"
+   },
+   "scope": {
+    "column": "characteristics[sample type]",
+    "basis": "inferred",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "organism",
+   "location": "characteristics[organism] rows 1-1200",
+   "value": "Plasmodium falciparum",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Record organisms and the whole sample protocol (parasite culture, saponin-released parasite pellet, parasite lysate); the paper works on P. falciparum 3D7 cultures. The isolate is recorded separately in characteristics[strain or breed].",
+   "locators": {
+    "pride": "organisms[0] 'Plasmodium falciparum'; sampleProcessingProtocol 'Parasite lysate was then centrifuged and supernatant containing soluble parasite proteins was isolated'",
+    "paper": "Parasite Cultures: 'P. falciparum 3D7 cultures were maintained in RPM-1640 medium'"
+   },
+   "scope": {
+    "column": "characteristics[organism]",
+    "basis": "direct",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "organism_part",
+   "location": "characteristics[organism part] rows 1-1200",
+   "value": "not applicable",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "P. falciparum is a single-celled eukaryote, so a tissue/organ part does not apply to the annotated organism; the record's structured organismParts value 'Erythrocyte' (CL:0000232, BTO:0000424) names the human host cell the parasite was cultured in, and that host cell is removed by the saponin lysis before the lysate is made. Curation rule: 'not applicable' may be used for a single-celled eukaryote (sdrf-tools organism_part.py).",
+   "locators": {
+    "pride": "organismParts[0] 'Erythrocyte' (CL:0000232) / organismParts[1] (BTO:0000424) vs sampleProcessingProtocol 'incubated with 10x volume of 0.1% saponin in PBS ... whilst intact parasite pellet was washed 3 times with PBS ... supernatant containing soluble parasite proteins was isolated'",
+    "paper": "Results: 'CETSA can detect protein-drug engagement either in total protein lysates (lysate CETSA) or in intact cells within its erythrocyte host'"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "organismParts[0]/organismParts[1]",
+      "value": "Erythrocyte (CL:0000232, BTO:0000424)"
+     },
+     {
+      "source_id": "pride",
+      "locator": "sampleProcessingProtocol (0.1% saponin lysis, intact parasite pellet kept)",
+      "value": "not applicable (the sample is the parasite, a single-celled eukaryote; no host erythrocyte remains)"
+     }
+    ],
+    "chosen": "not applicable",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Erythrocyte (CL:0000232, BTO:0000424)"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The structured organismParts field describes the culture host (human erythrocyte), not the measured sample: the record's own protocol lyses the erythrocytes with 0.1% saponin and keeps the intact parasite pellet, and the annotated organism is unicellular, for which the organism-part rules allow 'not applicable' and forbid a host-cell part."
+   },
+   "scope": {
+    "column": "characteristics[organism part]",
+    "basis": "direct",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "cell_type",
+   "location": "characteristics[cell type] rows 1-1200",
+   "value": "trophozoite",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "The lysate was made from synchronized mid-trophozoite-stage parasites: record 'Synchronized mid-trophozoite stage (28+4 HPI) culture was used to generate lysate material'; the paper works with trophozoite-stage cultures ('well-synchronized parasite culture at trophozoite stage (32-38 hpi)'). P. falciparum is a single-celled parasite, so the life-cycle stage the cells are in is what the cell-type column can carry; 'trophozoite' is a term in EFO (EFO:0002592) and BTO (BTO:0001397).",
+   "locators": {
+    "pride": "sampleProcessingProtocol (first sentence)",
+    "paper": "Methods, Intact Cell Sample Preparation"
+   },
+   "scope": {
+    "column": "characteristics[cell type]",
+    "basis": "direct",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "biological_replicate",
+   "location": "characteristics[biological replicate] rows 1-1200",
+   "value": "1",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "The paper states the screen was not replicated: 'The screen was performed as a single biological replicate per compound' and 'No technical replicates were performed in any experiments'. All rows are therefore biological replicate 1; the second file set at 37 C and 55 C is a repeated measurement of the same labelled pool (comment[technical replicate] 2).",
+   "locators": {
+    "paper": "Results, paragraph on replication; Methods, statistics paragraph"
+   },
+   "scope": {
+    "column": "characteristics[biological replicate]",
+    "basis": "direct",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "material_type",
+   "location": "characteristics[material type] rows 1-1200",
+   "value": "cell",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "The measured material is a lysate of cultured parasite cells (record: 'intact parasite pellet', 'parasite lysate'), not a tissue, organ part or whole organism; every aliquot is 20 ug of that lysate.",
+   "locators": {
+    "pride": "sampleProcessingProtocol: 'intact parasite pellet was washed 3 times with PBS. Parasite was then resuspended in lysis buffer ... subjected to 3x freeze/thaw cycle'"
+   },
+   "scope": {
+    "column": "characteristics[material type]",
+    "basis": "inferred",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "drug_concentration",
+   "location": "characteristics[drug concentration] rows 1-1200",
+   "value": "100, 25, 6.25, 1.5625, 0.39063, 0.09766, 0.02441, 0.0061, 0.00153 uM and 0 uM (solvent control), one value per TMT channel",
+   "source_ids": [
+    "pride",
+    "paper",
+    "itdrms"
+   ],
+   "evidence": "The ITDR series is nine 4-fold dilutions from a 100 uM top concentration plus one solvent/DMSO tube: record 'added to all MMV compounds at 100 uM top concentration or an equivalent volume of their respective solvent at 0.1% concentration'; paper 'nine tubes of 4-fold drug dilution series starting at final concentration of 100 uM and to one tube with DMSO control'. The authors' ITDRMS analysis code fixes the same series and its order: ITDRMS.load() defaults dilution=4, tubes=10 ('Default is 10 assuming TMT10 labeling'), direction='decreasing' (highest concentration first in the loaded data) and control.tube='last', and produces concentrations=round(top.conc/dilution^(0:8),5) followed by 0; the authors' own session calls this function for this screen with temperatures=c(37,50,55,60), top.conc=100, dilution=4 and leaves direction and control.tube at those defaults (.Rhistory:303-305), i.e. the abundance columns were exported highest concentration first with the control last. The channel order itself (TMT126..TMT131 = PD 'Abundance: 126'..'Abundance: 131') is the Proteome Discoverer export order and was not verified against the deposited .msf (4.5 GB, above the download limit).",
+   "locators": {
+    "pride": "sampleProcessingProtocol (100 uM top concentration / solvent at 0.1%), dataProcessingProtocol",
+    "paper": "Methods, TMT Labeling and Fractionation / CETSA",
+    "itdrms": "R/ITDRMS.load.R lines 9-17,31-50; .Rhistory:303-305; vignettes/introduction.Rmd lines 33-47"
+   }
+  },
+  {
+   "id": "strain",
+   "location": "characteristics[strain or breed] rows 1-1200",
+   "value": "3D7",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "All cultures are P. falciparum 3D7 (paper: 'P. falciparum 3D7 cultures were maintained in RPM-1640 medium'); the record searches against 'Sanger Institute P. falciparum 3D7 coding sequences database'. PRIDE's organism name is the isolate-qualified 'Plasmodium falciparum (isolate 3D7)' (NEWT:36329).",
+   "locators": {
+    "paper": "Parasite Cultures",
+    "pride": "dataProcessingProtocol (3D7 database); organisms[0]"
+   },
+   "scope": {
+    "column": "characteristics[strain or breed]",
+    "basis": "direct",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "temperature",
+   "location": "characteristics[temperature] rows 1-1200",
+   "value": "37 °C (sets 37, 37_tr2), 50 °C (set 50), 55 °C (sets 55, 55_tr2), 60 °C (set 60)",
+   "source_ids": [
+    "pride",
+    "paper",
+    "filelist"
+   ],
+   "evidence": "Heat challenge temperatures: record 'heated at 37C, 50C, 55C, or 60C for 3 minutes'; paper 'subjected to heat challenge at 37, 50, 55 and 60 °C for 3 min'; the run names carry the same four temperatures (MMV019127_Lysate_ITDR_{37,50,55,60}_F*.raw) and no other value appears in the 120 file names.",
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "paper": "Methods, CETSA",
+    "filelist": "files[*] (6 sets)"
+   }
+  },
+  {
+   "id": "assay_name",
+   "location": "assay name rows 1-1200",
+   "value": "the data-file stem (e.g. MMV019127_Lysate_ITDR_37_F1), shared by the ten channels of that file",
+   "source_ids": [
+    "filelist"
+   ],
+   "evidence": "One assay per data file, as the specification requires for multiplexed runs; the channels of a file are told apart by comment[label]. Derived by sdrf-tools build from comment[data file].",
+   "locators": {
+    "filelist": "files[*]"
+   }
+  },
+  {
+   "id": "technology_type",
+   "location": "technology type rows 1-1200",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Template-level constant of the base template (technology type column), written by sdrf-tools build from the contract.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/sdrf-templates/base/2.0.0/base.yaml (technology type)"
+   }
+  },
+  {
+   "id": "technical_replicate",
+   "location": "comment[technical replicate] rows 1-1200",
+   "value": "1 for the files without _tr2 (sets 37, 50, 55, 60), 2 for the _tr2 files (sets 37_tr2, 55_tr2)",
+   "source_ids": [
+    "filelist",
+    "paper"
+   ],
+   "evidence": "Two of the four temperatures were measured twice: MMV019127_Lysate_ITDR_37_tr2_F1..F20.raw and MMV019127_Lysate_ITDR_55_tr2_F1..F20.raw repeat the 37 C and 55 C sets with the same 20 fractions. The 'tr2' token is the submitter's own, and a repeated LC-MS measurement of the same labelled pool is a technical replicate; the rows must be told apart from the first set, so they carry 2. No new source name is created: the annotate rule keeps technical replicates on one source name.",
+   "locators": {
+    "filelist": "files[*]: MMV019127_Lysate_ITDR_37_tr2_*.raw, MMV019127_Lysate_ITDR_55_tr2_*.raw",
+    "paper": "statistics paragraph: 'No technical replicates were performed in any experiments'"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "filelist",
+      "locator": "run names *_tr2_F1..F20.raw",
+      "value": "a second 20-fraction set exists at 37 C and at 55 C (named tr2 by the submitter)"
+     },
+     {
+      "source_id": "paper",
+      "locator": "statistics paragraph",
+      "value": "'No technical replicates were performed in any experiments'"
+     }
+    ],
+    "chosen": "1 for the files without _tr2 (sets 37, 50, 55, 60), 2 for the _tr2 files (sets 37_tr2, 55_tr2)",
+    "rule": "design",
+    "status": "unresolved",
+    "note": "The paper's sentence describes the experimental design (each compound tested once, one biological replicate), and it does not mention the repeated file sets; the file names are the only source for the second measurement and are the lowest-ranked design source. What would settle it is the deposited .msf (sample/channel annotations) or the authors' PD study file, both unavailable (the .msf files are 4.5 GB, above the download limit). The column is listed under uncertainties."
+   }
+  },
+  {
+   "id": "data_file",
+   "location": "comment[data file] rows 1-1200",
+   "value": "each row names one of the 120 deposited raw files; every file appears in 10 rows, one per TMT channel, with comment[fraction identifier] 1-20",
+   "source_ids": [
+    "filelist"
+   ],
+   "evidence": "All 120 run files of the deposit are used once per channel (6 labelled sets x 20 fractions x 10 channels = 1200 rows); no other deposited file is a vendor raw file (the six .msf files are search outputs and were not annotated as raw data). File names are taken verbatim from files.json.",
+   "locators": {
+    "filelist": "files[*] (120 entries)"
+   }
+  },
+  {
+   "id": "sdrf_version",
+   "location": "comment[sdrf version] rows 1-1200",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "SDRF-Proteomics specification 2.0.0 (the ':spec-version:' of the spec README); a new annotation declares v2.0.0, not a template or draft version.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/README.adoc (spec-version)"
+   }
+  },
+  {
+   "id": "sdrf_template",
+   "location": "comment[sdrf template] rows 1-1200 (three repeated columns)",
+   "value": "NT=base;VV=v2.0.0, NT=sample-metadata;VV=v2.0.0, NT=ms-proteomics;VV=v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The three templates this SDRF was built and validated against, at the released 2.0.0 versions of the 'latest' track (templates.yaml).",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+   }
+  },
+  {
+   "id": "annotation_tool",
+   "location": "comment[sdrf annotation tool] rows 1-1200",
+   "value": "sdrf-tools v0.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Annotation produced with sdrf-tools (build/validate/check), version reported by the installed package metadata.",
+   "locators": {
+    "spec": "/opt/sdrf-skills/tools (sdrf_skills_tools 0.1.0)"
+   }
+  },
+  {
+   "id": "acquisition_method",
+   "location": "comment[proteomics data acquisition method] rows 1-1200",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "pride",
+    "paper",
+    "rawqc"
+   ],
+   "evidence": "Record: 'MS data were acquired using data-dependent acquisition (DDA) with full scan MS spectra acquired in the range of 350-1550 m/z ... Top12 MS2'. Paper: 'Mass spectrometric data were acquired using data-dependent acquisition (DDA)'. The raw-file QC export infers DDA for 120/120 runs; raw header method is the same for every file.",
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "paper": "Methods, Mass Spectrometry and Protein Quantification (CETSA)",
+    "rawqc": "Raw-file QC: acquisition method (inferred) 120/120 runs"
+   },
+   "scope": {
+    "column": "comment[proteomics data acquisition method]",
+    "basis": "direct",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "instrument",
+   "location": "comment[instrument] rows 1-1200",
+   "value": "NT=Q Exactive HF;AC=MS:1002523",
+   "source_ids": [
+    "rawqc",
+    "pride",
+    "paper"
+   ],
+   "evidence": "Raw-file header (highest rank for acquisition settings): 'Q Exactive HF Orbitrap', observed in 120/120 runs. Record instruments field: Q Exactive HF; its protocol text spells the same instrument 'Q Executive HF' (typo, same model). Paper: 'coupled with a Q Exactive HF mass spectrometer (Thermo Fisher Scientific)'. All three agree on the model; Q Exactive HF-X (MS:1002877) is a different instrument and was not used.",
+   "locators": {
+    "rawqc": "Raw-file QC: instrument model 'Q Exactive HF Orbitrap' 120/120 runs (observed)",
+    "pride": "instruments[0]; sampleProcessingProtocol",
+    "paper": "Methods, Mass Spectrometry and Protein Quantification (CETSA)"
+   },
+   "scope": {
+    "column": "comment[instrument]",
+    "basis": "direct",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "dissociation_method",
+   "location": "comment[dissociation method] rows 1-1200",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "rawqc"
+   ],
+   "evidence": "Read from the instrument method embedded in the raw files: '<Fragmentation_HCD FullInternalName=\"decimal?\" EnergyType=\"normalized\">36</Fragmentation_HCD>' in the methods of MMV019127_Lysate_ITDR_55_F19.raw and MMV019127_Lysate_ITDR_55_tr2_F4.raw (recorded per run in the prefill). HCD is MS:1000422 (beam-type collision-induced dissociation) in the MS ontology. Neither the record nor the paper names the fragmentation method, so the raw header is the only and the highest source.",
+   "locators": {
+    "rawqc": "PXD048761.prefill.json dissociation_method.evidence[0..1]; Raw-file QC: dissociation 120/120 runs (observed)"
+   },
+   "scope": {
+    "column": "comment[dissociation method]",
+    "basis": "direct",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "collision_energy",
+   "location": "comment[collision energy] rows 1-1200",
+   "value": "36 NCE",
+   "source_ids": [
+    "rawqc"
+   ],
+   "evidence": "Same raw-header tag: '<Fragmentation_HCD ... EnergyType=\"normalized\">36</Fragmentation_HCD>' - a normalized collision energy of 36, i.e. 36 NCE, in 120/120 runs. The prideQC summary table in the discovery sheet (PXD048761.sheet.md) prints the same header value as '36 eV'; the tag's EnergyType=\"normalized\" makes NCE the correct unit, and the unit is recorded here so that the two renderings are not read as a disagreement.",
+   "locators": {
+    "rawqc": "PXD048761.prefill.json dissociation_method.evidence[0]; Raw-file QC: collision energy 36 (observed) 120/120 runs"
+   },
+   "scope": {
+    "column": "comment[collision energy]",
+    "basis": "direct",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "ms2_mass_analyzer",
+   "location": "comment[ms2 mass analyzer] rows 1-1200",
+   "value": "NT=orbitrap;AC=MS:1000484",
+   "source_ids": [
+    "paper",
+    "rawqc"
+   ],
+   "evidence": "MS2 spectra were acquired in the Orbitrap: paper 'Top12 MS2 spectra (resolution: 35,000, AGC target: 1e5 ...)' and record 'Top12 MS2 35,000'; the raw-file QC reports high-resolution MS2 for 120/120 runs. A resolution of 35,000 is Orbitrap detection, not an ion trap.",
+   "locators": {
+    "paper": "Methods, Mass Spectrometry and Protein Quantification (CETSA)",
+    "rawqc": "Isobaric/reporter section: 'MS2 resolution: high-resolution (120 runs)'"
+   },
+   "scope": {
+    "column": "comment[ms2 mass analyzer]",
+    "basis": "inferred",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "ms1_scan_range",
+   "location": "comment[ms1 scan range] rows 1-1200",
+   "value": "350m/z-1550m/z",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Record: 'full scan MS spectra acquired in the range of 350-1550 m/z at a resolution of 70,000'; paper: 'full scan MS spectra (350-1550 m/z, resolution: 70,000, AGC target: 3e6)'.",
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "paper": "Methods, Mass Spectrometry and Protein Quantification (CETSA)"
+   },
+   "scope": {
+    "column": "comment[ms1 scan range]",
+    "basis": "direct",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "chromatography_duration",
+   "location": "comment[chromatography duration] rows 1-1200",
+   "value": "4200 s",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "70-minute gradient per fraction (record: 'in 70 minutes gradient of programmed mixture of mobile phase A ... 1-55 min (2-25%), 55-57 min (25-50%), 57-58 min (50-85%), 58-63 min (85%), 63-70 min (2%)'; paper: 'over a 70-min gradient'), written in the column's unit as 70 min = 4200 s.",
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "paper": "Methods, Mass Spectrometry and Protein Quantification (CETSA)"
+   },
+   "scope": {
+    "column": "comment[chromatography duration]",
+    "basis": "direct",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "fractionation_method",
+   "location": "comment[fractionation method] rows 1-1200",
+   "value": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Offline high-pH reversed-phase pre-fractionation: record 'separated using high pH reverse phase Zorbax 300 extend C-18 4.6 mm x 250 mm (Agilent) column ... offline sample pre-fractionation into 96 fractions ... concatenated into 20 fractions'; paper 'run through high pH reverse phase liquid chromatography column ... Collected fractions were concatenated into 20 fractions'. PRIDE:0000564 is the high-pH reversed-phase term under PRIDE:0000550.",
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "paper": "Methods, TMT Labeling and Fractionation"
+   },
+   "scope": {
+    "column": "comment[fractionation method]",
+    "basis": "direct",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "fraction_identifier",
+   "location": "comment[fraction identifier] rows 1-1200",
+   "value": "1-20, one per concatenated fraction (F1..F20) of each labelled set",
+   "source_ids": [
+    "pride",
+    "filelist"
+   ],
+   "evidence": "96 collected fractions were concatenated into 20 and each of the 20 was run as one LC-MS file; the run names end in F1..F20, and comment[fraction identifier] is taken in numeric file order within each set (1..20), not as a row counter.",
+   "locators": {
+    "pride": "sampleProcessingProtocol ('concatenated into 20 fractions')",
+    "filelist": "files[*] (F1..F20 per set)"
+   }
+  },
+  {
+   "id": "label_plex",
+   "location": "comment[label] rows 1-1200",
+   "value": "TMT10plex: TMT126, TMT127N, TMT127C, TMT128N, TMT128C, TMT129N, TMT129C, TMT130N, TMT130C, TMT131 (one channel value per row)",
+   "source_ids": [
+    "pride",
+    "paper",
+    "rawqc"
+   ],
+   "evidence": "Reagent and plex: record 'Digested peptides were labelled with TMT10plex Isobaric Label Reagent Set (Thermo Fisher Scientific)'; paper '8 ug of digested peptides were labeled with 4ul TMT10plex Isobaric Label Reagent Set'. Ten aliquots per set (record) and TMT10 labeling (ITDRMS: tubes=10 assuming TMT10) fix a 10-plex, so the channel set is the TMT10plex set: 126, 127N, 127C, 128N, 128C, 129N, 129C, 130N, 130C, 131 (format-rules TMT10plex row). Raw-file reporter-ion evidence shows signal in exactly those ten channels for 120/120 runs, and a 6-plex or 11-plex pattern does not fit (the six nominal channels and the 131N/131C split are contradicted by the same QC). Channel accessions (PRIDE) are those of the labels used: TMT126 PRIDE:0000516, TMT127N 0000519, TMT127C 0000518, TMT128N 0000522, TMT128C 0000521, TMT129N 0000525, TMT129C 0000524, TMT130N 0000528, TMT130C 0000527, TMT131 0000529.",
+   "locators": {
+    "pride": "sampleProcessingProtocol (TMT10plex); quantificationMethods",
+    "paper": "Methods, TMT Labeling and Fractionation",
+    "rawqc": "Isobaric reporter ions: TMT10 120/120 runs, channels 126-131 all with signal"
+   }
+  },
+  {
+   "id": "reduction_reagent",
+   "location": "comment[reduction reagent] rows 1-1200",
+   "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Record sampleProcessingProtocol: lysis buffer contains '2 mM TCEP', and the digestion buffer '20 mM tris(2-carboxyethyl)phosphine) (pH 7.0)'.",
+   "locators": {
+    "pride": "sampleProcessingProtocol"
+   },
+   "scope": {
+    "column": "comment[reduction reagent]",
+    "basis": "direct",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "alkylation_reagent",
+   "location": "comment[alkylation reagent] rows 1-1200",
+   "value": "NT=Chloroacetamide (ClAA);AC=PRIDE:0000600",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Record sampleProcessingProtocol: 'followed by alkylation with 55 mM chloroacetamide at room temperature for 30 minutes'.",
+   "locators": {
+    "pride": "sampleProcessingProtocol"
+   },
+   "scope": {
+    "column": "comment[alkylation reagent]",
+    "basis": "direct",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "cleavage_agent_lysc",
+   "location": "comment[cleavage agent details] column 1 rows 1-1200",
+   "value": "NT=Lys-C;AC=MS:1001309",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Two enzymes were used sequentially, so each gets its own column. Record: 'Samples were then sequentially digested with Lys-C (0.23 AU LysC/ug of protein) for 3 hours, followed by trypsin (0.05 ug trypsin/ug of protein) for 18 hours at 37C'; the paper uses the same Lys-C + trypsin digest for the lysate CETSA samples.",
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "paper": "Methods (digestion with Lys-C and trypsin)"
+   },
+   "scope": {
+    "column": "comment[cleavage agent details]",
+    "basis": "direct",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "cleavage_agent_trypsin",
+   "location": "comment[cleavage agent details] column 2 rows 1-1200",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Same record sentence: trypsin (0.05 ug/ug protein) for 18 hours at 37 C after Lys-C; the search additionally allowed up to 3 missed cleavages (dataProcessingProtocol), consistent with a two-enzyme digest.",
+   "locators": {
+    "pride": "sampleProcessingProtocol; dataProcessingProtocol ('maximum missed cleavage sites of 3')",
+    "paper": "Methods (digestion with Lys-C and trypsin)"
+   },
+   "scope": {
+    "column": "comment[cleavage agent details]",
+    "basis": "direct",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "mod_carbamidomethyl",
+   "location": "comment[modification parameters] column 1 rows 1-1200",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Record dataProcessingProtocol: 'static modification includes carbamidomethyl (C)'; the reagent is chloroacetamide (sampleProcessingProtocol '55 mM chloroacetamide'), which yields the same +57.021 Da carbamidomethyl cysteine, so the search's name maps to UNIMOD:4. The record's identifiedPTMStrings list 'iodoacetamide derivatized residue' (MOD:00397) for the same chemistry; that is the result-level name of the same +57.021 Da modification, not a different search setting.",
+   "locators": {
+    "pride": "dataProcessingProtocol; sampleProcessingProtocol; identifiedPTMStrings",
+    "paper": "Methods, search description ('static modification includes carbamidomethyl (C)')"
+   },
+   "scope": {
+    "column": "comment[modification parameters]",
+    "basis": "direct",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "mod_tmt_lysine",
+   "location": "comment[modification parameters] column 2 rows 1-1200",
+   "value": "NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Fixed",
+   "source_ids": [
+    "pride",
+    "paper",
+    "rawqc"
+   ],
+   "evidence": "The samples are TMT10plex-labelled (record, sampleProcessingProtocol; paper) and the deposited results quantify TMT reporter ions (quantificationMethods TMT; raw-file QC reporter-positive 120/120 runs), so the search must carry the TMT mass on every lysine. The reagent is a 10-plex (UNIMOD:737 TMT6plex is the reagent family term for the 126-131 nominal reporter mass tag; TMTpro/UNIMOD:2016 would be the 16/18-plex reagent and is not used here). The search is the deposited PD 2.1/Sequest HT search, where TMT is applied as a static modification; the paper's FragPipe re-analysis lists the same TMT on lysine as a variable modification (see the uncertainty on MT).",
+   "locators": {
+    "pride": "sampleProcessingProtocol (TMT10plex); dataProcessingProtocol; quantificationMethods",
+    "paper": "Methods, TMT Labeling and Fractionation; FragPipe parameter paragraph",
+    "rawqc": "Isobaric reporter ions"
+   },
+   "scope": {
+    "column": "comment[modification parameters]",
+    "basis": "inferred",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "mod_tmt_nterm",
+   "location": "comment[modification parameters] column 3 rows 1-1200",
+   "value": "NT=TMT6plex;AC=UNIMOD:737;PP=Any N-term;MT=Fixed",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "TMT labels every peptide N-terminus as well as every lysine, so it takes a second column (format rule: a reagent on a residue and on a terminus takes two columns; TA=K with PP=Any N-term in one cell would search only N-terminal lysines). Reagent as for mod_tmt_lysine; the paper's FragPipe list names 'TMT labeling of lysine residues and peptide N-termini'.",
+   "locators": {
+    "pride": "sampleProcessingProtocol (TMT10plex)",
+    "paper": "FragPipe parameter paragraph"
+   },
+   "scope": {
+    "column": "comment[modification parameters]",
+    "basis": "inferred",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "mod_oxidation",
+   "location": "comment[modification parameters] column 4 rows 1-1200",
+   "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Record dataProcessingProtocol: 'Dynamic modifications include oxidation (M)'; the paper lists 'methionine oxidation'. UNIMOD:35 is oxidation (+15.995), not UNIMOD:34 (methyl).",
+   "locators": {
+    "pride": "dataProcessingProtocol",
+    "paper": "search description"
+   },
+   "scope": {
+    "column": "comment[modification parameters]",
+    "basis": "direct",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "mod_deamidation",
+   "location": "comment[modification parameters] column 5 rows 1-1200",
+   "value": "NT=Deamidated;AC=UNIMOD:7;TA=N,Q;MT=Variable",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Record dataProcessingProtocol: 'deamidated (NQ)' - deamidation on asparagine and glutamine, the two residues the search declares. The record also reports 'deamidated residue' (MOD:00400) among the identified PTMs.",
+   "locators": {
+    "pride": "dataProcessingProtocol; identifiedPTMStrings",
+    "paper": "search description ('deamidated (NQ)')"
+   },
+   "scope": {
+    "column": "comment[modification parameters]",
+    "basis": "direct",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "mod_acetyl_nterm",
+   "location": "comment[modification parameters] column 6 rows 1-1200",
+   "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Record dataProcessingProtocol: 'acetylation (N-terminal protein)' as a dynamic modification; the paper lists 'protein N-terminal acetylation'. Protein N-terminus, so PP=Protein N-term (not Any N-term) and UNIMOD:1 (acetyl), not UNIMOD:21 (phospho).",
+   "locators": {
+    "pride": "dataProcessingProtocol; identifiedPTMStrings ('acetylated residue')",
+    "paper": "search description"
+   },
+   "scope": {
+    "column": "comment[modification parameters]",
+    "basis": "direct",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "precursor_tolerance",
+   "location": "comment[precursor mass tolerance] rows 1-1200",
+   "value": "30 ppm",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Record dataProcessingProtocol (this deposit's search, Proteome Discoverer 2.1 + Sequest HT): 'MS precursor mass tolerance was set at 30 ppm'. The paper's 20 ppm belongs to a different search of the same runs (FragPipe v22.0 / MSFragger re-analysis of the 25-compound screen), so the deposited search's value is annotated. The raw-file QC 'precursor tolerance ppm 12 ppm (median)' is measured mass error, i.e. instrument precision, not a search tolerance.",
+   "locators": {
+    "pride": "dataProcessingProtocol",
+    "paper": "FragPipe parameter paragraph ('precursor tolerance of 20 ppm')"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "dataProcessingProtocol",
+      "value": "30 ppm"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Methods, FragPipe/MSFragger parameter paragraph",
+      "value": "20 ppm"
+     }
+    ],
+    "chosen": "30 ppm",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "20 ppm"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "Both values are real but belong to two different searches of the same 120 runs. A fact about this dataset decides it: the deposited results are the six Proteome Discoverer 2.1/Sequest HT .msf files (files.json search_parameter_files) and the record's dataProcessingProtocol describes that search, while the paper's 20 ppm/5 ppm describe the FragPipe re-analysis used for the ITDR curves. The column annotates the deposited search."
+   },
+   "scope": {
+    "column": "comment[precursor mass tolerance]",
+    "basis": "direct",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "fragment_tolerance",
+   "location": "comment[fragment mass tolerance] rows 1-1200",
+   "value": "0.06 Da",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Record dataProcessingProtocol: 'fragment mass tolerance set at 0.06 Da' for the same PD 2.1/Sequest HT search; the paper's re-analysis used 5 ppm (MSFragger), a different search of the same files. Kept separate from the precursor tolerance.",
+   "locators": {
+    "pride": "dataProcessingProtocol",
+    "paper": "FragPipe parameter paragraph ('fragment mass tolerance of 5 ppm')"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "dataProcessingProtocol",
+      "value": "0.06 Da"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Methods, FragPipe/MSFragger parameter paragraph",
+      "value": "5 ppm"
+     }
+    ],
+    "chosen": "0.06 Da",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "5 ppm"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "Same reasoning as the precursor tolerance: 0.06 Da is the deposited PD 2.1/Sequest HT search, 5 ppm the paper's FragPipe re-analysis of the same runs."
+   },
+   "scope": {
+    "column": "comment[fragment mass tolerance]",
+    "basis": "direct",
+    "all_rows": true,
+    "expected_rows": 1200
+   }
+  },
+  {
+   "id": "factor_temperature",
+   "location": "factor value[temperature] rows 1-1200",
+   "value": "37 °C, 50 °C, 55 °C, 60 °C (mirrors characteristics[temperature])",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "The heat-challenge temperature is one of the two experimental variables of the ITDR-CETSA design (four temperatures, record 'heated at 37C, 50C, 55C, or 60C'; paper 'heat challenge at 37, 50, 55 and 60 °C'); protein thermal stability is compared across them, so it is a factor, mirroring the characteristic.",
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "paper": "Methods, CETSA"
+   }
+  },
+  {
+   "id": "factor_drug_concentration",
+   "location": "factor value[drug concentration] rows 1-1200",
+   "value": "100, 25, 6.25, 1.5625, 0.39063, 0.09766, 0.02441, 0.0061, 0.00153 uM and 0 uM (mirrors characteristics[drug concentration])",
+   "source_ids": [
+    "pride",
+    "paper",
+    "itdrms"
+   ],
+   "evidence": "The compound concentration is the second experimental variable: the ITDR dose-response is measured over nine 4-fold dilutions plus the solvent control (record, paper), and the authors' ITDRMS pipeline fits the melt curves against exactly this series (R/ITDRMS.load.R). The channel-to-concentration assignment is the inferred part; see the claim on characteristics[drug concentration] and the uncertainties entry.",
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "paper": "Methods, CETSA",
+    "itdrms": "R/ITDRMS.load.R; .Rhistory:303-305"
+   }
+  }
+ ],
+ "limitations": [
+  "Channel-to-sample map is not deposited: neither the record, the paper, the supplementary files (mmc1-mmc13 were fetched and searched) nor the ITDRMS code contain a table naming which TMT channel holds which concentration. The assignment written here is reconstructed: the ITDR series (nine 4-fold doses from 100 uM + one DMSO/solvent tube) from the record and the paper, and the order (highest concentration first, control last) from the authors' own ITDRMS analysis defaults (direction='decreasing', control.tube='last') as called in their session history. It rests on the assumption that the Proteome Discoverer abundance export lists the channels in channel order (126, 127N, ... 131).",
+  "The deposited search output (the six .msf files, about 4.5 GB each) and the raw files (about 847-881 MB each) exceed the 524,288,000-byte download limit, so the channel-to-sample map, the search modifications' fixed/variable status and the acquisition settings could not be read from the deposited parameter/sample tables. The only access to raw-header values is the per-run header extract recorded in PXD048761.prefill.json (instrument, HCD fragmentation, normalized collision energy 36) and the prideQC summary in PXD048761.sheet.md.",
+  "characteristics[disease] is not annotated. The record's structured field gives 'Plasmodium falciparum malaria' (DOID:14067), but that names the disease the parasite causes, not a property of these in-vitro culture samples, and the study has a vehicle-control arm (sdrf-tools reconcile flags a project-level disease as not holding for every row). The deposit value is recorded here instead of being written on the rows.",
+  "characteristics[organism part] is 'not applicable' rather than the record's 'Erythrocyte': the record's structured value names the human host cell of the culture, which the deposit's own protocol removes (0.1% saponin, intact parasite pellet kept), and P. falciparum is a single-celled eukaryote.",
+  "No sample was called a reference/bridge/pooled/control sample by any source, so characteristics[sample type] is 'study sample' for all 1200 rows, including the 0 uM vehicle channels (the paper's 'one tube with DMSO control' inside the same ten-tube series).",
+  "The supplementary files of the paper (mmc1-mmc13: result tables, compound lists, references, PDFs) were fetched and searched for a channel or design table; none was found, so they contribute no design evidence.",
+  "The paper states 'No technical replicates were performed in any experiments' while the deposit contains a second file set per temperature for 37 C and 55 C (names ending _tr2_); the second set is encoded as comment[technical replicate] 2 on the same source names, and the disagreement is recorded as an unresolved conflict on that column.",
+  "characteristics[cell type] carries the parasite's life-cycle stage (trophozoite, EFO:0002592/BTO:0001397) since P. falciparum is single-celled; no CL cell-type term exists for a Plasmodium blood-stage cell, so an ontology reviewer may prefer a developmental-stage column (not in these templates)."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[drug concentration]",
+   "reason": "The concentration written for each TMT channel is reconstructed, not deposited: the dose series itself is stated (nine 4-fold dilutions from 100 uM + DMSO control), but which channel holds which dose rests on the authors' ITDRMS defaults (direction='decreasing', control.tube='last') plus the assumption that the Proteome Discoverer abundance export lists channels as 126, 127N, 127C, 128N, 128C, 129N, 129C, 130N, 130C, 131. If the export order or the loading direction differs, the series is reversed or permuted.",
+   "candidate_sources": [
+    "the six deposited .msf files (PD 2.1 study/channel annotations; 4.5 GB each, above the download limit)",
+    "the authors' Proteome Discoverer study file or the exported abundance tables used by ITDRMS (not deposited)",
+    "raw-file reporter-ion intensities per channel cross-referenced with the ITDRMS curves"
+   ]
+  },
+  {
+   "column": "factor value[drug concentration]",
+   "reason": "Mirrors characteristics[drug concentration]; inherits the same reconstruction.",
+   "candidate_sources": [
+    "same as characteristics[drug concentration]"
+   ]
+  },
+  {
+   "column": "comment[technical replicate]",
+   "reason": "The paper states that no technical replicates were performed, but the deposit's file names carry a second set (tr2) at 37 C and 55 C. Encoded as technical replicate 2 of the same source; whether the second set is a re-injection of the same labelled pool or an independent labelling of a new aliquot cannot be read from the available sources.",
+   "candidate_sources": [
+    "the deposited .msf files (per-run sample/channel names)",
+    "the authors' acquisition log"
+   ]
+  },
+  {
+   "column": "comment[modification parameters]",
+   "reason": "The TMT modification (UNIMOD:737 on K and on any N-terminus) is not listed in the record's search-modification sentence; it is required by the TMT10plex labelling and the reporter-ion quantification. It is written as fixed, matching the deposited Proteome Discoverer TMT search and the corpus convention, while the paper's FragPipe re-analysis lists TMT as one of its variable modifications. The fixed/variable status of TMT in the deposited PD 2.1 search is not stated by any available source.",
+   "candidate_sources": [
+    "the deposited .msf search parameters (4.5 GB each, above the download limit)"
+   ]
+  }
+ ]
+}

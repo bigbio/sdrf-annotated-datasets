@@ -1,0 +1,732 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD058430.sdrf.tsv",
+  "artifact_sha256": "a170e09d24ed63a24f948b56b3e974eebcbc8d9daae36bfa0781ddce0b25be93",
+  "dataset": "PXD058430",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD058430 (copy: evidence/pride_v3.json)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "doi:10.1021/acs.jproteome.4c01030, PMC12767268 (author manuscript; copy: evidence/manuscript.txt)"
+    },
+    {
+      "id": "tableS1",
+      "kind": "supplementary",
+      "location": "PMC12767268 supplementary Table S1, sheet quantClusteringSampleComparison (copy: evidence/TableS1.txt)"
+    },
+    {
+      "id": "pepxml",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/01/PXD058430/052123_c2c12_mito_Ca_ADP_triton_10_11_14_rep2.pep.xml (249 .pep.xml, one per RAW; header copy: scratchpad/PXD058430/pepxml_head.txt)"
+    },
+    {
+      "id": "pride-files",
+      "kind": "data-repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/files/PXD058430 (copy: evidence/files_all.json; 249 RAW + 249 .pep.xml)"
+    },
+    {
+      "id": "raw-qc",
+      "kind": "raw-file",
+      "location": "RAW headers read by prideQC over all 249 deposited .raw files (sheet: PXD058430.sheet.md)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "https://api.cellosaurus.org/cell-line/CVCL_0188?format=txt (copy: evidence/Cellosaurus_CVCL_0188.txt)"
+    },
+    {
+      "id": "xlmod",
+      "kind": "ontology",
+      "location": "http://purl.obolibrary.org/obo/xlmod.obo (copy: scratchpad/PXD058430/xlmod.obo)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4 via `sdrf-tools ols` (PSI-MS, PRIDE, UBERON, NCBITaxon, CLO)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/TERMS.tsv and sdrf-templates/{ms-proteomics/2.0.0,crosslinking/1.0.0,vertebrates/1.1.0}"
+    }
+  ],
+  "claims": [
+    {
+      "location": "characteristics[sample type], all 249 rows",
+      "value": "study sample",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "TERMS.tsv: characteristics[sample type] is PRIDE:0000895 and 'study sample' is its default child; nothing in the deposit describes cells sorted from a single cell, an environmental sample or a reference standard.",
+      "locators": {
+        "spec": "TERMS.tsv line for characteristics[sample type] (PRIDE:0000895)"
+      }
+    },
+    {
+      "location": "characteristics[organism], all 249 rows",
+      "value": "Mus musculus",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "PRIDE lists a single organism, Mus musculus (mouse); the paper restricts the quantified cross-links to 'a H. sapiens or M. musculus protein' and the mouse datasets are listed under the same PXD family; every search database in the pepXML headers is a mouse FASTA (uniprot-mouse_092319_fwd_rev.fasta, mmus-mito3-uniprot-220913-sp-fwd-rev.fasta).",
+      "locators": {
+        "pride": "organisms[0].name = 'Mus musculus (mouse)'",
+        "paper": "Methods, 1st paragraph ('H. sapiens or M. musculus protein')"
+      }
+    },
+    {
+      "location": "characteristics[organism part], the 109 rows whose source name starts with c2c12_ (cell line material)",
+      "value": "skeletal muscle tissue",
+      "source_ids": [
+        "cellosaurus",
+        "spec",
+        "pride-files"
+      ],
+      "evidence": "C2C12 is Cellosaurus CVCL_0188; its entry gives 'Derived from site: In situ; Skeletal muscle; UBERON=UBERON_0001134' and 'Cell type: Myoblast; CL=CL_0000056'. The SDRF declares characteristics[material type] = cell line for these rows, so organism part is the line's tissue of origin (SAMPLE-GUIDELINES: 'cervix for HeLa').",
+      "locators": {
+        "cellosaurus": "ST/CC block: 'Derived from site: In situ; Skeletal muscle; UBERON=UBERON_0001134'",
+        "spec": "SAMPLE-GUIDELINES.adoc, organism part of a cell line = tissue of origin"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride-files",
+            "locator": "run names 040221_c2c12_diff_fwd_fr_6_7_2hr, 041423_c2c12_mito_BKA_6_7, ...",
+            "value": "C2C12 (an immortalised mouse myoblast line, no tissue named)"
+          },
+          {
+            "source_id": "cellosaurus",
+            "locator": "CC 'Derived from site: In situ; Skeletal muscle; UBERON=UBERON_0001134'",
+            "value": "skeletal muscle tissue (tissue of origin)"
+          }
+        ],
+        "chosen": "skeletal muscle tissue",
+        "rejected": [
+          {
+            "source_id": "pride-files",
+            "value": "C2C12 (an immortalised mouse myoblast line, no tissue named)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "a cell line has an anatomical source, its tissue of origin; the line itself is named in characteristics[material type] = cell line"
+      }
+    },
+    {
+      "location": "characteristics[organism part], the 69 AB_mito_old_young_*/ss31_*_sk_* rows",
+      "value": "skeletal muscle tissue",
+      "source_ids": [
+        "tableS1",
+        "paper"
+      ],
+      "evidence": "Table S1 rows 1829-1833 describe 'sk_mito_OY' (old_1..old_4 vs young_*), i.e. skeletal-muscle mitochondria, and rows 1563-1565/1581-1584 are 'old_17_1_sk_ss31', 'old_17_4_sk_ss31' and 'young_29_1_sk_ss31', the same two mice plus one young mouse of the same tissue; the run names carry the matching '_sk_' token. The paper's Results say the ACADV clusters 'were shown to have unchanged abundance in young versus old mouse muscle'.",
+      "locators": {
+        "tableS1": "rows 1829-1833 (sk_mito_OY); rows 1581-1584 (old_17_4_sk / old_17_1_sk / young_29_1_sk, acute_ss31)",
+        "paper": "Results and Discussion, ACADV_MOUSE paragraph ('young versus old mouse muscle')"
+      }
+    },
+    {
+      "location": "characteristics[organism part], the 19 kidney_Ca_95_1_* rows",
+      "value": "kidney",
+      "source_ids": [
+        "tableS1",
+        "pride-files"
+      ],
+      "evidence": "Table S1 rows 2182-2188 name the same preparation: '95_1_old_kidney_mito_treated_with_100uM_Ca / 300uM_Ca / 600uM_Ca / 600uM_Ca_and_CsA'; the run names carry 'kidney' in the same position.",
+      "locators": {
+        "tableS1": "rows 2182-2188 (description '95_1_old_kidney_mito_treated_with_...')",
+        "pride-files": "run names 110223_kidney_Ca_95_1_{00,100,300,600,CsA}_*"
+      }
+    },
+    {
+      "location": "characteristics[organism part], the 52 ELAM_*_heart rows",
+      "value": "heart",
+      "source_ids": [
+        "tableS1",
+        "pride-files"
+      ],
+      "evidence": "Table S1 rows 1730-1750 describe 'old_young_heart' on heart mitochondria of mice 16_1/16_2/18_5; the run names carry 'heart' in the same position (e.g. 20240625_ELAM_Female_W_heart_F1_5_r1).",
+      "locators": {
+        "tableS1": "rows 1730-1750 (description 'old_young_heart')",
+        "pride-files": "run names 20240625/20240628_ELAM_{Female,Male}_*_heart_F*_r*"
+      }
+    },
+    {
+      "location": "characteristics[cell type], the 79 c2c12_mito* rows",
+      "value": "myoblast",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus CVCL_0188: 'Cell type: Myoblast; CL=CL_0000056'. The c2c12_diff rows are left 'not available' because each of those runs pairs differentiated with non-differentiated C2C12 (Table S1 'diff_RH vs nondiff_SH', description differentiation_of_c2c12).",
+      "locators": {
+        "cellosaurus": "CC 'Cell type: Myoblast; CL=CL_0000056'"
+      }
+    },
+    {
+      "location": "characteristics[material type], the 109 c2c12_* rows",
+      "value": "cell line",
+      "source_ids": [
+        "cellosaurus",
+        "pride-files"
+      ],
+      "evidence": "Cellosaurus CVCL_0188 'C2C12' is a 'Spontaneously immortalized cell line' of Mus musculus; the run names use the C2C12 token throughout.",
+      "locators": {
+        "cellosaurus": "CA 'Spontaneously immortalized cell line'; OX 'NCBI_TaxID=10090'",
+        "pride-files": "run names *_c2c12_mito_*, *_c2c12_diff_*"
+      }
+    },
+    {
+      "location": "characteristics[material type], the 140 tissue rows",
+      "value": "organism part",
+      "source_ids": [
+        "tableS1",
+        "spec"
+      ],
+      "evidence": "These samples are isolated mitochondria from skeletal muscle, kidney and heart (Table S1 descriptions 'sk_mito_OY', '95_1_old_kidney_mito_...', 'old_young_heart'): an anatomical part of the organism, which is what the fixed vocabulary of characteristics[material type] calls 'organism part'.",
+      "locators": {
+        "tableS1": "rows 1829-1833, 2182-2188, 1730-1750",
+        "spec": "TERMS.tsv: characteristics[material type] fixed values tissue, cell, cell line, organism part, ..."
+      }
+    },
+    {
+      "location": "characteristics[sex], the 109 c2c12_* rows",
+      "value": "female",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus CVCL_0188 records 'SX Female' for C2C12.",
+      "locators": {
+        "cellosaurus": "SX 'Female'"
+      }
+    },
+    {
+      "location": "characteristics[sex], the 52 ELAM rows",
+      "value": "female / male",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "The run names carry the donor sex (ELAM_Female_W..Z, ELAM_Male_W) and the deposited pepXML base_name paths keep the same grouping (20240628_ELAM_Mouse/Male|Female).",
+      "locators": {
+        "pride-files": "run names 2024062{5,8}_ELAM_{Female,Male}_*; pepXML base_name .../ELAM_Mouse/{Male,Female}/"
+      }
+    },
+    {
+      "location": "characteristics[biological replicate], all 249 rows",
+      "value": "1",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "No source states which injections are biological replicates. Each source name is one sample (one animal, one cell-line preparation or one pooled fraction set); the '_rep2'/'_rep3'/'_r2' suffixes repeat the same sample and are therefore read as technical replicates, so every source is biological replicate 1.",
+      "locators": {
+        "pride-files": "run names *_rep2, *_rep3, *_r2 repeat a sample name, never a new one"
+      }
+    },
+    {
+      "location": "characteristics[treatment], the 30 c2c12_diff rows",
+      "value": "differentiation of C2C12",
+      "source_ids": [
+        "tableS1"
+      ],
+      "evidence": "Table S1 rows 1063/1064 and 1112/1113 compare 'diff_RH vs nondiff_SH' / 'diff_SH vs nondiff_RH' with description 'differentiation_of_c2c12'. The differentiation contrast is inside each run (one isobaric iqPIR channel per state), so the per-row value names the preparation.",
+      "locators": {
+        "tableS1": "rows 1063, 1064, 1112, 1113 (description differentiation_of_c2c12)"
+      }
+    },
+    {
+      "location": "characteristics[treatment], the 5 c2c12_mito_BKA rows",
+      "value": "bongkrekic acid 2 uM",
+      "source_ids": [
+        "tableS1"
+      ],
+      "evidence": "Table S1 row 864: exp_condition 'BKA_2uM' vs ref_condition 'DMSO' (fwd); the run names carry 'BKA'.",
+      "locators": {
+        "tableS1": "row 864 (BKA_2uM vs DMSO)"
+      }
+    },
+    {
+      "location": "characteristics[treatment], the 5 c2c12_mito_CATR rows",
+      "value": "carboxyatractyloside",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "Only the run names name the compound (041423_c2c12_mito_CATR_*); Table S1 has no CATR comparison row, and the paper does not describe it, so the dose is not stated anywhere.",
+      "locators": {
+        "pride-files": "run names 041423_c2c12_mito_CATR_{6_7,8,9,10,11_14}.raw"
+      }
+    },
+    {
+      "location": "characteristics[treatment], the 55 c2c12_mito_*calcium* rows",
+      "value": "calcium / calcium and ADP",
+      "source_ids": [
+        "pride-files",
+        "tableS1"
+      ],
+      "evidence": "Run names carry 'Ca' or 'Ca_ADP' (052023_c2c12_mito_triton15_Ca_*, 052123_c2c12_mito_Ca_triton_*, 052123_c2c12_mito_Ca_ADP_triton_*, 052923_*_triton_15_*); Table S1 has no c2c12 Ca/Ca-ADP comparison row, so the concentrations are not stated.",
+      "locators": {
+        "pride-files": "run names *_c2c12_mito_[tritonNN_]Ca[_ADP]_triton_NN_*"
+      }
+    },
+    {
+      "location": "characteristics[treatment], the 21 control rows",
+      "value": "control",
+      "source_ids": [
+        "pride-files",
+        "tableS1"
+      ],
+      "evidence": "Run names carry 'ctrl' (052123_c2c12_mito_ctrl_triton_*) or the calcium-free condition '00' (110223_kidney_Ca_95_1_00_1_5); Table S1 gives the matching reference conditions (ctrl) for the kidney calcium series.",
+      "locators": {
+        "pride-files": "run names 052123_c2c12_mito_ctrl_triton_*, 110223_kidney_Ca_95_1_00_1_5.raw",
+        "tableS1": "rows 2182-2188 ref_condition 'ctrl'"
+      }
+    },
+    {
+      "location": "characteristics[treatment], the 12 c2c12_mito_Dox rows",
+      "value": "doxycycline",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "Run names carry 'Dox' (080423_c2c12_mito_Dox_*, 080523_c2c12_mito_Dox_*_rep2); no deposited table states the dose or the treatment duration.",
+      "locators": {
+        "pride-files": "run names 080423_/080523_c2c12_mito_Dox_*"
+      }
+    },
+    {
+      "location": "characteristics[treatment], the 18 kidney calcium / cyclosporin A rows",
+      "value": "calcium 100 uM / calcium 300 uM / calcium 600 uM / calcium 600 uM and cyclosporin A 2 uM",
+      "source_ids": [
+        "tableS1"
+      ],
+      "evidence": "Table S1 rows 2182-2188: '95_1_old_kidney_mito_treated_with_100uM_Ca', '..._300uM_Ca', '..._600uM_Ca' and '..._600uM_Ca_and_CsA'; the run-name condition token (100/300/600/CsA) selects between them.",
+      "locators": {
+        "tableS1": "rows 2182-2188 descriptions"
+      }
+    },
+    {
+      "location": "characteristics[treatment], the 29 ss31 rows",
+      "value": "SS-31",
+      "source_ids": [
+        "tableS1"
+      ],
+      "evidence": "Table S1 rows 1581-1584 ('old_17_4_sk', 'old_17_1_sk', 'young_29_1_sk' vs 'ctrl', description 'acute_ss31') and rows 1563-1565 ('old_17_1_sk_ss31', 'old_17_4_sk_ss31', 'young_29_1_sk_ss31' vs 'ctrl', description 'acute_ss31').",
+      "locators": {
+        "tableS1": "rows 1563-1565, 1581-1584 (description acute_ss31)"
+      }
+    },
+    {
+      "location": "characteristics[treatment], the 92 AB_mito/ELAM rows",
+      "value": "none",
+      "source_ids": [
+        "tableS1"
+      ],
+      "evidence": "These comparisons vary age (old_young, sk_mito_OY, old_young_heart) and donor sex, not a compound: Table S1 names no drug for them and no run name carries a treatment token, so no compound was administered (the SDRF records the age/sex contrast in characteristics[age group] and characteristics[sex]).",
+      "locators": {
+        "tableS1": "rows 1426-1432 (old_young), 1730-1750 (old_young_heart), 1829-1833 (sk_mito_OY)"
+      }
+    },
+    {
+      "location": "characteristics[permeabilization], the 57 c2c12_mito rows whose run name carries a triton token",
+      "value": "0.05% / 0.1% / 0.15% / 0.2% Triton X-100",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "Run names carry 'triton_05', 'triton_10', 'triton_15', 'triton_20' (or 'triton15'/'triton20'): the number is the digit form of the percentage. The run names never spell out the detergent; 'Triton X-100' and '%' are read into the token (see uncertainties).",
+      "locators": {
+        "pride-files": "run names 052123_c2c12_mito_*_triton_{05,10,15,20}_*, 052023_*_triton{15,20}_Ca_*"
+      }
+    },
+    {
+      "location": "characteristics[age group], the 48 old/young rows (kidney, ss31)",
+      "value": "old / young",
+      "source_ids": [
+        "tableS1"
+      ],
+      "evidence": "Table S1: '95_1_old_kidney_mito_treated_with_...' (the '95_1' animal is 'old'), '17_1'/'17_4' are the old mice and '29_1' the young one of the SS-31 comparison ('old_17_1_sk_ss31', 'young_29_1_sk_ss31').",
+      "locators": {
+        "tableS1": "rows 2182-2188 ('95_1_old_kidney_mito'); rows 1563-1565, 1581-1584"
+      }
+    },
+    {
+      "location": "characteristics[age group], the 40 AB_mito rows",
+      "value": "old and young pair",
+      "source_ids": [
+        "tableS1"
+      ],
+      "evidence": "Table S1 rows 1829-1833: 'sk_mito_OY' compares old_1..old_4 with young_1..young_4; one run holds one isobaric channel per age group, so the per-row value names the pair.",
+      "locators": {
+        "tableS1": "rows 1829-1833 (sk_mito_OY, old_1..old_4 vs young_*)"
+      }
+    },
+    {
+      "location": "comment[instrument], all 249 rows",
+      "value": "NT=Q Exactive Plus;AC=MS:1002634",
+      "source_ids": [
+        "raw-qc",
+        "pride",
+        "ols"
+      ],
+      "evidence": "The instrument model read from all 249 RAW headers is Q Exactive Plus (249/249), Q Exactive Plus resolves to MS:1002634; the PRIDE record's 'Q Exactive HF' is the depositor's dropdown entry and is outranked by the raw header.",
+      "locators": {
+        "raw-qc": "sheet row 'instrument | Q Exactive Plus | 249/249 | observed'",
+        "pride": "instruments = ['Q Exactive HF']",
+        "ols": "sdrf-tools ols --exact 'Q Exactive Plus' -> MS:1002634"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw-qc",
+            "locator": "RAW file headers of all 249 runs",
+            "value": "Q Exactive Plus"
+          },
+          {
+            "source_id": "pride",
+            "locator": "instruments[]",
+            "value": "Q Exactive HF"
+          }
+        ],
+        "chosen": "NT=Q Exactive Plus;AC=MS:1002634",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Q Exactive HF"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "acquisition precedence: raw-file header > paper Methods > archive protocols > archive structured fields; the RAW headers were read for every run"
+      }
+    },
+    {
+      "location": "comment[dissociation method], all 249 rows",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw-qc",
+        "pepxml"
+      ],
+      "evidence": "The RAW headers report beam-type collision-induced dissociation for 249/249 runs; the deposited Comet parameters leave activation_method = 'ALL' (the search accepts any activation), which is consistent and adds nothing.",
+      "locators": {
+        "raw-qc": "sheet row 'dissociation | beam-type collision-induced dissociation (MS:1000422) | 249/249 | observed'",
+        "pepxml": "parameter name='activation_method' value='ALL'"
+      }
+    },
+    {
+      "location": "comment[collision energy], all 249 rows",
+      "value": "30 eV",
+      "source_ids": [
+        "raw-qc"
+      ],
+      "evidence": "The RAW headers give 30 eV for 237 of 249 runs; the remaining 12 read 27 eV. The per-file values were not kept, so the majority value is written for every run and the 12 deviating runs are listed under uncertainties.",
+      "locators": {
+        "raw-qc": "sheet row 'collision energy | 30 eV | 237/249 | observed | 27 eV (12)'"
+      }
+    },
+    {
+      "location": "comment[proteomics data acquisition method], all 249 rows",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "raw-qc",
+        "pepxml"
+      ],
+      "evidence": "The scan pattern of the RAW headers is data-dependent (a fixed inclusion list would show as a narrow precursor pattern); the acquired runs were searched with Mango/Comet as DDA spectra. This basis is inferred, not stated in a source.",
+      "locators": {
+        "raw-qc": "sheet row 'acquisition method | Data-dependent acquisition | inferred'",
+        "pepxml": "parameter name='mango_search' value='1'"
+      },
+      "id": "acquisition-method-dda",
+      "scope": {
+        "column": "comment[proteomics data acquisition method]",
+        "all_rows": true,
+        "expected_rows": 249,
+        "basis": "inferred"
+      }
+    },
+    {
+      "location": "comment[cleavage agent details], all 249 rows",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pepxml"
+      ],
+      "evidence": "Every deposited pepXML header declares '<sample_enzyme name=\"Trypsin\"><specificity cut=\"KR\" no_cut=\"P\" sense=\"C\"/></sample_enzyme>' and '<enzymatic_search_constraint enzyme=\"Trypsin\" max_num_internal_cleavages=\"2\" min_number_termini=\"2\"/>'. The PRIDE record does not describe the digest (the reconcile check asked for the search output as the citation).",
+      "locators": {
+        "pepxml": "052123_c2c12_mito_Ca_ADP_triton_10_11_14_rep2.pep.xml lines 4-6 and 9"
+      }
+    },
+    {
+      "location": "comment[precursor mass tolerance], all 249 rows",
+      "value": "20 ppm",
+      "source_ids": [
+        "pepxml"
+      ],
+      "evidence": "The deposited Comet/Mango parameters set 'peptide_mass_tolerance = 20.000000' with 'peptide_mass_units = 2' (ppm). The 19.8 ppm suggested from the measured mass error is instrument precision, not the search tolerance, and was not used.",
+      "locators": {
+        "pepxml": "parameters peptide_mass_tolerance=20.000000 and peptide_mass_units=2"
+      }
+    },
+    {
+      "location": "comment[fragment mass tolerance], all 249 rows",
+      "value": "0.02 Da",
+      "source_ids": [
+        "pepxml"
+      ],
+      "evidence": "The deposited Comet/Mango parameters set 'fragment_bin_tol = 0.020000' with monoisotopic fragment masses (high-resolution MS2 on the Q Exactive Plus), i.e. 0.02 Da.",
+      "locators": {
+        "pepxml": "parameter fragment_bin_tol=0.020000"
+      }
+    },
+    {
+      "location": "comment[modification parameters] (column 1), all 249 rows",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=fixed",
+      "source_ids": [
+        "pepxml"
+      ],
+      "evidence": "The pepXML header lists '<aminoacid_modification aminoacid=\"C\" massdiff=\"57.021464\" variable=\"N\"/>' (static, i.e. fixed) plus 'add_C_cysteine = 57.021464': carbamidomethyl cysteine, UNIMOD:4.",
+      "locators": {
+        "pepxml": "aminoacid_modification aminoacid=C massdiff=57.021464 variable=N; add_C_cysteine=57.021464"
+      }
+    },
+    {
+      "location": "comment[modification parameters] (column 2), all 249 rows",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=variable",
+      "source_ids": [
+        "pepxml"
+      ],
+      "evidence": "The pepXML header lists '<aminoacid_modification aminoacid=\"M\" massdiff=\"15.994900\" variable=\"Y\"/>' and 'variable_mod01 = \" 15.9949 M 0 3 -1 0 0 0.0\"': oxidation of methionine, UNIMOD:35.",
+      "locators": {
+        "pepxml": "aminoacid_modification aminoacid=M massdiff=15.994900 variable=Y; variable_mod01"
+      }
+    },
+    {
+      "location": "comment[cross-linker], all 249 rows",
+      "value": "NT=PIR;AC=XLMOD:02237",
+      "source_ids": [
+        "paper",
+        "xlmod",
+        "pepxml"
+      ],
+      "evidence": "The paper's Methods say the cross-links used in this deposit 'were quantified with iqPIR' and that samples were 'cross-link[ed] with alternative isobaric iqPIR cross-linkers'; the pepXML header carries the iqPIR dead-end/stump as a variable modification of lysine ('aminoacid_modification aminoacid=\"K\" massdiff=\"197.032422\"' / 'variable_mod02 = \" 197.032422 K 0 1 -2 0 1 -2.00671\"'). The deposited search output therefore uses a PIR reagent; XLMOD:02237 is the PIR term.",
+      "locators": {
+        "paper": "Methods, 1st paragraph ('quantified with iqPIR27', 'alternative isobaric iqPIR cross-linkers')",
+        "xlmod": "XLMOD:02237 name = PIR (1919 terms scanned; no term named iqPIR)",
+        "pepxml": "aminoacid_modification aminoacid=K massdiff=197.032422; variable_mod02"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "Methods, 1st paragraph",
+            "value": "iqPIR"
+          },
+          {
+            "source_id": "xlmod",
+            "locator": "xlmod.obo, all 1107 lines with an id",
+            "value": "PIR (XLMOD:02237); no iqPIR term exists"
+          }
+        ],
+        "chosen": "NT=PIR;AC=XLMOD:02237",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "iqPIR"
+          }
+        ],
+        "rule": "specification",
+        "status": "resolved",
+        "note": "comment[cross-linker] takes XLMOD key-value format and XLMOD has no iqPIR term; the sdrf-annotate name mapping sends run/sample names containing iQPIR to PIR (XLMOD:02237). The paper's name iqPIR is recorded here."
+      }
+    },
+    {
+      "location": "comment[chemical cross-linking coupled with ms], all 249 rows",
+      "value": "cross-linking mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "TERMS.tsv fixes the only value of this column to 'cross-linking mass spectrometry' (PRIDE:0000430); the deposit is a chemical cross-linking MS experiment.",
+      "locators": {
+        "spec": "TERMS.tsv: comment[chemical cross-linking coupled with ms] fixed value"
+      }
+    },
+    {
+      "location": "comment[data file], all 249 rows",
+      "value": "the 249 deposited .raw file names",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "Every value is a file name in the PRIDE file list of this project (none of the runs is packed in an archive); the .pep.xml search results carry the same base names.",
+      "locators": {
+        "pride-files": "files/ list: 249 entries ending in .raw, 249 in .pep.xml"
+      }
+    },
+    {
+      "location": "comment[label], all 249 rows",
+      "value": "label free sample",
+      "source_ids": [
+        "spec",
+        "paper"
+      ],
+      "evidence": "No SILAC/TMT/iTRAQ label is recorded: the reagent is carried by the cross-linker (two isobaric iqPIR channels are mixed per run), and the search output declares no channel modification. ms-proteomics reserves 'label free sample' for exactly that case.",
+      "locators": {
+        "spec": "ms-proteomics.yaml reserved value 'label free sample'",
+        "paper": "Methods, 1st paragraph ('alternative isobaric iqPIR cross-linkers were combined')"
+      }
+    },
+    {
+      "location": "comment[fraction identifier], all 249 rows",
+      "value": "6, 8, 9, 10, 11, 1, 7 as named by the run-name fraction pools",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "The run names end in a pooled fraction token ('fr_6_7', 'fr_8', 'fr_9', 'fr_10', 'fr_11_14', 'fr_1_5'); the identifier is the first fraction of the pool, except for source c2c12_mito_ctrl_triton_05 whose names (6_7..6_11) repeat the first number and where the last number is used instead. Nothing in the deposit states how the pools were separated.",
+      "locators": {
+        "pride-files": "run names *_fr_{1_5,6_7,8,9,10,11_14}.raw"
+      }
+    },
+    {
+      "location": "comment[technical replicate], all 249 rows",
+      "value": "1, 2 or 3",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "Taken from the '_rep2'/'_rep3'/'_r2' suffix of the run names; runs without a suffix are replicate 1.",
+      "locators": {
+        "pride-files": "run names *_rep2(_*).raw, *_rep3.raw, *_r2.raw"
+      }
+    },
+    {
+      "location": "technology type, all 249 rows",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Fixed by the ms-proteomics template (PRIDE:0000663); build writes it.",
+      "locators": {
+        "spec": "ms-proteomics.yaml technology_type"
+      }
+    },
+    {
+      "location": "assay name, all 249 rows",
+      "value": "the .raw file stem",
+      "source_ids": [
+        "spec",
+        "pride-files"
+      ],
+      "evidence": "One assay per data file, named after the file stem as the template's default.",
+      "locators": {
+        "spec": "SDRF spec: assay name defaults to the file name"
+      }
+    },
+    {
+      "location": "comment[sdrf version], all 249 rows",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "spec/sdrf-proteomics/README.adoc declares :spec-version: 2.0.0; every new SDRF declares it.",
+      "locators": {
+        "spec": "README.adoc :spec-version:"
+      }
+    },
+    {
+      "location": "comment[sdrf template], all 249 rows (three columns)",
+      "value": "NT=ms-proteomics;VV=v2.0.0 / NT=crosslinking;VV=v1.0.0 / NT=vertebrates;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The dataset is a mouse (vertebrates) cross-linking experiment acquired as MS proteomics; the released versions are ms-proteomics 2.0.0, crosslinking 1.0.0 and vertebrates 1.1.0, which extend each other.",
+      "locators": {
+        "spec": "CORE_TEMPLATES / crosslinking.yaml requires ms-proteomics>=2.0.0,<3.0.0"
+      }
+    },
+    {
+      "location": "comment[sdrf annotation tool], all 249 rows",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Written by sdrf-tools (pyproject version 0.1.0) from samples.tsv/technical.tsv.",
+      "locators": {
+        "spec": "pyproject.toml version = \"0.1.0\""
+      }
+    },
+    {
+      "location": "factor value[treatment], all 249 rows",
+      "value": "same values as characteristics[treatment]",
+      "source_ids": [
+        "tableS1"
+      ],
+      "evidence": "The compared variable of each comparison in the authors' Table S1 (exp_condition vs ref_condition) is the compound or perturbation recorded in characteristics[treatment]; the factor column mirrors it row for row, including 'not available'.",
+      "locators": {
+        "tableS1": "columns exp_condition / ref_condition of all mouse rows"
+      }
+    },
+    {
+      "location": "factor value[permeabilization], the 57 rows with a Triton X-100 concentration",
+      "value": "same values as characteristics[permeabilization]",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "The Triton X-100 concentration is the variable that separates the c2c12_mito control / calcium / calcium-and-ADP series (run-name tokens triton_05..triton_20); it mirrors characteristics[permeabilization].",
+      "locators": {
+        "pride-files": "run names 052123_c2c12_mito_{ctrl,Ca,Ca_ADP}_triton_{05,10,15,20}_*"
+      }
+    },
+    {
+      "location": "factor value[age group], all 249 rows",
+      "value": "same values as characteristics[age group]",
+      "source_ids": [
+        "tableS1"
+      ],
+      "evidence": "Age is the compared variable of the old/young comparisons (sk_mito_OY, old_young_heart, 95_1_old_kidney, old_17_*/young_29_1 SS-31); it mirrors characteristics[age group].",
+      "locators": {
+        "tableS1": "rows 1426-1432, 1563-1565, 1581-1584, 1730-1750, 1829-1833, 2182-2188"
+      }
+    }
+  ],
+  "limitations": [
+    "No source states the separation method of the pooled fractions (run-name tokens fr_1_5, fr_6_7, fr_8, fr_9, fr_10, fr_11_14), so comment[fractionation method] and comment[crosslink enrichment method] are 'not available'.",
+    "The iqPIR dead-end/stump on lysine (+197.032422, pepXML aminoacid_modification K / variable_mod02) has no UNIMOD or XLMOD term: XLMOD:01018 (BDP-NHP-stump) has the same mass 197.032422395 but is a different reagent. Only carbamidomethyl and oxidation are declared in comment[modification parameters]; the reagent is declared in comment[cross-linker].",
+    "Two isobaric iqPIR channels are mixed in every run but the SDRF has one row per run (the search output has one .pep.xml per run and no per-channel label), so the compared pair cannot be expressed as a per-row label; comment[label] is 'label free sample'.",
+    "The deposit does not state which injections are biological replicates: '_rep2'/'_rep3'/'_r2' are read as technical replicates and every source is biological replicate 1.",
+    "PRIDE does not describe the sample preparation beyond the iqPIR labelling, and the paper's supplementary table only names comparisons: doses for carboxyatractyloside, calcium, ADP and doxycycline, the reduction/alkylation reagents and the amount of cross-linker are not available in any source and are therefore not annotated.",
+    "reconcile reports two BLOCKERs on characteristics[organism part] that the SDRF cannot fix without becoming wrong: run_names_name_a_cell_line (the 109 C2C12 runs carry a cell-line name; the check looks for characteristics[cell line], which structure refuses as soon as it is 'not available' on the 140 tissue rows and convert-openms refuses as an empty cell, so the line is declared through characteristics[material type] = cell line) and run_names_name_another_organ (the check compares every run name against one project-level organism part - the first non-empty value in the file - while this dataset has three: skeletal muscle, heart and kidney, each annotated on its own rows).",
+    "characteristics[crosslink distance], comment[crosslinking reaction time], comment[crosslinker concentration] and comment[crosslinker to protein ratio] are not annotated: no deposited source states the cross-linking chemistry details of the iqPIR experiments.",
+    "reconcile's MINOR cleavage_agent_unsupported is answered by the deposited pepXML headers (sample_enzyme Trypsin), which the check's message asks for."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[collision energy]",
+      "reason": "12 of the 249 RAW headers read 27 eV instead of 30 eV; the per-file values were not kept, so the majority value is written on every row.",
+      "candidate_sources": [
+        "raw-qc (re-read the MS2 params of the 249 .raw files i.e. sdrf-tools qc / a header dump per file)"
+      ]
+    },
+    {
+      "column": "characteristics[permeabilization]",
+      "reason": "derived from run-name tokens triton_05..triton_20; the detergent name (Triton X-100) and the unit (%) are not spelled out in any deposited source.",
+      "candidate_sources": [
+        "paper Methods (not deposited with a protocol)",
+        "pride-files"
+      ]
+    },
+    {
+      "column": "comment[fraction identifier]",
+      "reason": "pooled fraction tokens are read as 'first fraction of the pool' (fr_6_7 -> 6); source c2c12_mito_ctrl_triton_05 numbers its names 6_7..6_11, so the last number is used there to keep the identifiers distinct.",
+      "candidate_sources": [
+        "pride-files (run names)",
+        "the fractionation protocol, not deposited"
+      ]
+    },
+    {
+      "column": "characteristics[organism part]",
+      "reason": "for the 40 AB_mito_old_young runs Table S1 offers two candidate descriptions of the same four samples (sk_mito_OY rows 1829-1833 and old_young rows 1426-1432); skeletal muscle was taken because sk_mito_OY names the same old_1..old_4 / young_1..young_4 sources.",
+      "candidate_sources": [
+        "tableS1",
+        "pride-files (run-name token 'AB_mito_old_young')"
+      ]
+    }
+  ]
+}

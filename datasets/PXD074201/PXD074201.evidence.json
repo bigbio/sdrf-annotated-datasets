@@ -1,0 +1,688 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD074201.sdrf.tsv",
+ "dataset": "PXD074201",
+ "sources": [
+  {
+   "id": "pride-record",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD074201 (local copy: evidence/pride.json)"
+  },
+  {
+   "id": "pride-files",
+   "kind": "repository",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/03/PXD074201/ (deposited file list: evidence/files.json)"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "https://europepmc.org/articles/PMC13382398 ; DOI 10.1016/j.dib.2026.113045 ; PMID 42519486 (full text: evidence/manuscript.txt)"
+  },
+  {
+   "id": "supp-mmc1",
+   "kind": "supplementary",
+   "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13382398/supplementaryFiles -> mmc1.docx (local copy: evidence/supplementary_mmc1.docx)"
+  },
+  {
+   "id": "diann-report",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/03/PXD074201/L4vsN4.tsv and https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/03/PXD074201/LH4vsL4.tsv (DIA-NN 1.9.2 report tables, read by HTTP range requests: header line and ~2 MB of rows)"
+  },
+  {
+   "id": "raw-headers",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/03/PXD074201/<run>.raw - Thermo RAW header fields exported by prideQC for 72/72 deposited runs (instrument model, dissociation, collision energy, inferred acquisition method); no raw file was downloaded"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4 (looked up with `sdrf-tools ols` and `sdrf-tools verify`: NCBITaxon, UBERON, DOID, PATO, EFO, CHEBI, PRIDE, MS, UNIMOD)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "https://github.com/bigbio/sdrf-proteomics spec 2.0.0 (templates base/sample-metadata/ms-proteomics 2.0.0, vertebrates 1.1.0, dia-acquisition 1.1.0; spec/sdrf-proteomics/TERMS.tsv)"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-72 (all 72 runs)",
+   "value": "one identifier per retina and technical replicate: '<group>_<animal>' (N4_1 ... N8_6), 36 retinas x 2 technical replicates = 72 rows",
+   "source_ids": [
+    "pride-files",
+    "paper"
+   ],
+   "evidence": "The deposited run names carry the group and animal index (e.g. L4_3_T1_Tms2.raw); the paper states 2 technical repetitions per retina and n = 6 animals per group. source name keeps one biological sample per retina (technical replicates are separate rows with comment[technical replicate] 1/2).",
+   "locators": {
+    "pride-files": "evidence/files.json: 72 run names matching (N4|L4|LH4|L8|LH8|N8)_<1-6>_T<1|2>_Tms2",
+    "paper": "Data Description: 'Two technical repetitions were conducted for each retina in the LC-MS analysis'; 'retinal samples from 30 eyes of 18 guinea pigs ... five experimental groups (N4, L4, LH4, L8, LH8)'"
+   }
+  },
+  {
+   "location": "characteristics[sample type] rows 1-72 (all 72 runs)",
+   "value": "study sample",
+   "source_ids": [
+    "spec",
+    "paper"
+   ],
+   "evidence": "Every run is an experimental retina; no source names a control/QC/blank/reference role for any run, so the default child of PRIDE:0000895 applies.",
+   "locators": {
+    "spec": "TERMS.tsv: sample type <- PRIDE:0000895 children, 'study sample' is the default child"
+   }
+  },
+  {
+   "location": "characteristics[organism] rows 1-72 (all 72 runs)",
+   "value": "Cavia porcellus",
+   "source_ids": [
+    "paper",
+    "diann-report",
+    "pride-record",
+    "ols"
+   ],
+   "evidence": "PRIDE dropdown gives only the genus Cavia (NEWT:10140). The paper states the samples are guinea pigs ('male pigmented guinea pigs', 'guinea pig lens-induced myopia model'), and the search identified proteins against the Cavia porcellus proteome UP000005447 (protein IDs suffixed _CAVPO in the deposited DIA-NN report). Guinea pig = Cavia porcellus, NCBITaxon:10141, so the species-level value is taken and the less specific dropdown value is recorded in the conflict.",
+   "locators": {
+    "paper": "Methods: 'Three-week-old male pigmented guinea pigs'; Data Description: 'retinal samples from 30 eyes of 18 guinea pigs'",
+    "diann-report": "L4vsN4.tsv row 2: 'First.Protein.Description' column of protein A0A286XUF7_CAVPO; pride.json dataProcessingProtocol: 'UniProt database (UP000005447)'",
+    "pride-record": "evidence/pride.json organisms: Cavia (NEWT:10140)",
+    "ols": "NCBITaxon:10141 Cavia porcellus; NCBITaxon:10140 Cavia"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride-record",
+      "value": "Cavia",
+      "locator": "pride.json organisms[0]"
+     },
+     {
+      "source_id": "paper",
+      "value": "guinea pigs",
+      "locator": "Methods, first paragraph"
+     }
+    ],
+    "chosen": "Cavia porcellus",
+    "rejected": [
+     {
+      "source_id": "pride-record",
+      "value": "Cavia"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "Sample-level sources (paper, run names, the searched proteome) outrank the PRIDE submitter dropdown. Cavia is the genus of the guinea pig, so it is not contradicted, only less specific."
+   },
+   "id": "organism"
+  },
+  {
+   "location": "characteristics[organism part] rows 1-72 (all 72 runs)",
+   "value": "retina",
+   "source_ids": [
+    "paper",
+    "pride-record",
+    "ols"
+   ],
+   "evidence": "Both the record (organismParts: Retina, BTO:0001175) and the paper state retinal tissue: 'the retinal tissues were collected, quickly frozen in liquid nitrogen'; the antibody-free proteome is 'a comprehensive retinal proteome database for guinea pig myopia'.",
+   "locators": {
+    "paper": "Methods: 'Immediately after, the retinal tissues were collected'; Abstract: 'proteomic data of the retinas'",
+    "pride-record": "evidence/pride.json organismParts: Retina (BTO:0001175)",
+    "ols": "UBERON:0000966 retina (verified)"
+   },
+   "id": "organism-part"
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-72 (all 72 runs)",
+   "value": "1-6 within each group (the animal index in the deposited run name)",
+   "source_ids": [
+    "pride-files",
+    "paper"
+   ],
+   "evidence": "The deposited run names number the animals 1-6 within each group (L4_1 ... L4_6). The paper states 6 guinea pigs per group (n = 6 per group). In the L4/LH4 and L8/LH8 cohorts both eyes of the same animal were used, so L4_<i> and LH4_<i> (resp. L8_<i>/LH8_<i>) carry the same animal index.",
+   "locators": {
+    "pride-files": "evidence/files.json run names",
+    "paper": "Data Description: 'n = 6 per group'; 'both eyes fitted with -5D lenses ... one randomly selected eye receiving ... LY294002 (LH4, n = 6) and the fellow eye receiving equal volume of sterile saline (L4, n = 6)'"
+   },
+   "id": "biological-replicate"
+  },
+  {
+   "location": "characteristics[disease] rows 13-60",
+   "value": "myopia",
+   "source_ids": [
+    "paper",
+    "supp-mmc1",
+    "pride-record"
+   ],
+   "evidence": "The L4, LH4, L8 and LH8 eyes are the lens-induced myopia (LIM) eyes: both eyes were fitted with -5D lenses from baseline and the retinal proteome is the myopic retina. The comparison L4/N4 is 'LIM at 4 days versus normal growth at 4 days'.",
+   "locators": {
+    "paper": "Data Description: 'both eyes fitted with -5D lenses for lens-induced myopia (LIM)'; 'Proteomic profiling of retinal tissues from guinea pigs subjected to various treatment regimens ... lens-induced myopia (LIM) at day 4 (L4)'",
+    "supp-mmc1": "mmc1.docx: 'Compared to normal controls (N4), LIM animals (L4) exhibited a significant myopic shift in SER'",
+    "pride-record": "pride.json diseases: Myopia (DOID:11830)"
+   },
+   "id": "disease-myopia"
+  },
+  {
+   "location": "characteristics[disease] rows 1-12",
+   "value": "normal",
+   "source_ids": [
+    "paper",
+    "supp-mmc1",
+    "ols"
+   ],
+   "evidence": "The N4 group is the normal control group: 'The normal control group (N4) was reared normally for 4 days'. 'normal' is the PATO healthy/control value the specification prescribes for a control sample.",
+   "locators": {
+    "paper": "Methods: 'The normal control group (N4) was reared normally for 4 days'; Fig. 1 legend: 'normal growth eyes at day 4 (N4)'",
+    "supp-mmc1": "mmc1.docx: 'normal control (N4)'",
+    "ols": "PATO:0000461 normal (TERMS.tsv: 'use normal from PATO for healthy samples')"
+   },
+   "id": "disease-normal-n4"
+  },
+  {
+   "location": "characteristics[disease] rows 61-72",
+   "value": "normal",
+   "source_ids": [
+    "pride-files",
+    "paper"
+   ],
+   "evidence": "The N8 runs are named with the same N prefix as the normal control group N4 (normal growth, no lens); the paper does not describe an N8 group, so the assignment rests on the deposited run names and is listed under uncertainties.",
+   "locators": {
+    "pride-files": "evidence/files.json: N8_1_T1_Tms2.raw ... N8_6_T2_Tms2.raw, 12 files",
+    "paper": "Methods: 'The normal control group (N4) was reared normally for 4 days' (the only normal group described)"
+   },
+   "id": "disease-normal-n8"
+  },
+  {
+   "location": "characteristics[material type] rows 1-72 (all 72 runs)",
+   "value": "tissue",
+   "source_ids": [
+    "paper",
+    "spec"
+   ],
+   "evidence": "The samples are retinal tissue pieces, not cells, a cell line or a whole organism; 'tissue' is one of the fixed values of PRIDE:0000837.",
+   "locators": {
+    "paper": "Methods: 'the retinal tissues were collected, quickly frozen in liquid nitrogen'",
+    "spec": "TERMS.tsv: material type fixed values include tissue"
+   }
+  },
+  {
+   "location": "characteristics[treatment] rows 25-36, rows 49-60",
+   "value": "LY294002",
+   "source_ids": [
+    "paper",
+    "supp-mmc1",
+    "ols"
+   ],
+   "evidence": "The LH4 and LH8 eyes received intravitreal LY294002 (3.9 mM) at baseline and day 2 (LH8 with drug withdrawal until day 8).",
+   "locators": {
+    "paper": "Methods: 'receive either intravitreal LY294002 (3.9 mM) at baseline and day 2 (LH4 eye)'; 'followed by drug withdrawal until day 8 (LH8 eye)'",
+    "supp-mmc1": "mmc1.docx: 'high-dose intravitreal LY294002 in a guinea pig lens-induced myopia (LIM) model'",
+    "ols": "CHEBI:65329 LY294002"
+   },
+   "id": "treatment-ly294002"
+  },
+  {
+   "location": "characteristics[treatment] rows 13-24, rows 37-48",
+   "value": "saline",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "The fellow (L4 / L8) eyes received an equal volume of sterile saline as the vehicle control.",
+   "locators": {
+    "paper": "Methods: 'an equal volume of sterile saline (L4 eye)'; Data Description: 'the fellow eye receiving equal volume of sterile saline (L4, n = 6)'"
+   },
+   "id": "treatment-saline"
+  },
+  {
+   "location": "characteristics[developmental stage] rows 1-72 (all 72 runs)",
+   "value": "postnatal",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "The animals were three weeks old at the start of the experiment ('Three-week-old male pigmented guinea pigs'). EFO has no three-week stage term for the guinea pig (its age bands are mouse/larval stages), so the valid, non-contradicting term EFO:0002948 'postnatal' is used.",
+   "locators": {
+    "paper": "Methods: 'Three-week-old male pigmented guinea pigs'; Data Description: 'retinal samples from 30 eyes of 18 guinea pigs (3 weeks old)'",
+    "ols": "EFO:0002948 postnatal (candidate juvenile day bands EFO:0001301/EFO:0001308 do not match 3 weeks)"
+   },
+   "id": "developmental-stage"
+  },
+  {
+   "location": "characteristics[sample group] rows 1-12",
+   "value": "N4",
+   "source_ids": [
+    "paper",
+    "pride-files"
+   ],
+   "evidence": "The deposited run names begin with the group label N4 (e.g. N4_1_T1_Tms2.raw); the publication describes this group as: normal control group, reared normally for 4 days.",
+   "locators": {
+    "pride-files": "evidence/files.json: N4_1_T1_Tms2.raw ... N4_6_T2_Tms2.raw",
+    "paper": "Data Description: 'five experimental groups (N4, L4, LH4, L8, LH8)' and the group definitions in Methods"
+   },
+   "id": "sample-group-N4"
+  },
+  {
+   "location": "characteristics[sample group] rows 13-24",
+   "value": "L4",
+   "source_ids": [
+    "paper",
+    "pride-files"
+   ],
+   "evidence": "The deposited run names begin with the group label L4 (e.g. L4_1_T1_Tms2.raw); the publication describes this group as: LIM eyes (both eyes -5D lenses), sterile saline fellow eye, harvested at day 4.",
+   "locators": {
+    "pride-files": "evidence/files.json: L4_1_T1_Tms2.raw ... L4_6_T2_Tms2.raw",
+    "paper": "Data Description: 'five experimental groups (N4, L4, LH4, L8, LH8)' and the group definitions in Methods"
+   },
+   "id": "sample-group-L4"
+  },
+  {
+   "location": "characteristics[sample group] rows 25-36",
+   "value": "LH4",
+   "source_ids": [
+    "paper",
+    "pride-files"
+   ],
+   "evidence": "The deposited run names begin with the group label LH4 (e.g. LH4_1_T1_Tms2.raw); the publication describes this group as: LIM eyes, intravitreal LY294002 at baseline and day 2, harvested at day 4.",
+   "locators": {
+    "pride-files": "evidence/files.json: LH4_1_T1_Tms2.raw ... LH4_6_T2_Tms2.raw",
+    "paper": "Data Description: 'five experimental groups (N4, L4, LH4, L8, LH8)' and the group definitions in Methods"
+   },
+   "id": "sample-group-LH4"
+  },
+  {
+   "location": "characteristics[sample group] rows 37-48",
+   "value": "L8",
+   "source_ids": [
+    "paper",
+    "pride-files"
+   ],
+   "evidence": "The deposited run names begin with the group label L8 (e.g. L8_1_T1_Tms2.raw); the publication describes this group as: LIM eyes, sterile saline fellow eye, harvested at day 8.",
+   "locators": {
+    "pride-files": "evidence/files.json: L8_1_T1_Tms2.raw ... L8_6_T2_Tms2.raw",
+    "paper": "Data Description: 'five experimental groups (N4, L4, LH4, L8, LH8)' and the group definitions in Methods"
+   },
+   "id": "sample-group-L8"
+  },
+  {
+   "location": "characteristics[sample group] rows 49-60",
+   "value": "LH8",
+   "source_ids": [
+    "paper",
+    "pride-files"
+   ],
+   "evidence": "The deposited run names begin with the group label LH8 (e.g. LH8_1_T1_Tms2.raw); the publication describes this group as: LIM eyes, LY294002 at baseline and day 2 then drug withdrawal, harvested at day 8.",
+   "locators": {
+    "pride-files": "evidence/files.json: LH8_1_T1_Tms2.raw ... LH8_6_T2_Tms2.raw",
+    "paper": "Data Description: 'five experimental groups (N4, L4, LH4, L8, LH8)' and the group definitions in Methods"
+   },
+   "id": "sample-group-LH8"
+  },
+  {
+   "location": "characteristics[sample group] rows 61-72",
+   "value": "N8",
+   "source_ids": [
+    "pride-files",
+    "paper"
+   ],
+   "evidence": "The deposit contains 12 runs named N8_<1-6>_T<1|2>_Tms2.raw, i.e. six samples with two technical replicates, labelled N8 like the normal control group N4. The publication lists only 'five experimental groups (N4, L4, LH4, L8, LH8)' and the supplementary file the same four LIM/normal groups, so the N8 group is not described anywhere; it is kept as its own sample group from the deposited run names (see uncertainties).",
+   "locators": {
+    "pride-files": "evidence/files.json: N8_1_T1_Tms2.raw ... N8_6_T2_Tms2.raw",
+    "paper": "Data Description: 'five experimental groups (N4, L4, LH4, L8, LH8)' and the group definitions in Methods"
+   },
+   "id": "sample-group-N8"
+  },
+  {
+   "location": "factor value[sample group] rows 1-72 (all 72 runs)",
+   "value": "N4, L4, LH4, L8, LH8, N8 - the compared group variable",
+   "source_ids": [
+    "paper",
+    "pride-files"
+   ],
+   "evidence": "The study compares L4/N4 (myopic versus normal growth at day 4), LH4/L4 (LY294002 versus saline at day 4) and LH8/L8 (LY294002 after withdrawal versus saline at day 8). The group label therefore is the compared variable and is carried as a factor value on every row.",
+   "locators": {
+    "paper": "Data Description: 'followed by pairwise comparative analyses (L4 / N4, LH4 / L4, and LH8 / L8)'; Fig. 1-4 legends",
+    "pride-files": "group prefixes of the deposited run names"
+   },
+   "id": "factor-sample-group"
+  },
+  {
+   "location": "assay name rows 1-72 (all 72 runs)",
+   "value": "the run file stem (one assay per data file)",
+   "source_ids": [
+    "pride-files",
+    "spec"
+   ],
+   "evidence": "assay name is the deposited file stem without .raw, one per data file; two technical replicates of one retina are two assays of one source name.",
+   "locators": {
+    "pride-files": "evidence/files.json run names",
+    "spec": "SDRF column contract: assay name defaults to the file stem"
+   }
+  },
+  {
+   "location": "technology type rows 1-72 (all 72 runs)",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Filled by the ms-proteomics template; the runs are bottom-up LC-MS/MS DIA acquisitions of retinal peptides.",
+   "locators": {
+    "spec": "ms-proteomics 2.0.0 template fills technology type"
+   }
+  },
+  {
+   "location": "comment[technical replicate] rows 1-72 (all 72 runs)",
+   "value": "1 and 2 (T1/T2 of the same retina)",
+   "source_ids": [
+    "paper",
+    "pride-files"
+   ],
+   "evidence": "The paper states that two technical repetitions were conducted for each retina in the LC-MS analysis; the deposited names encode them as _T1_ and _T2_. They are separate injections, so each file is its own row with the same source name.",
+   "locators": {
+    "paper": "Data Description: 'Two technical repetitions were conducted for each retina in the LC-MS analysis'",
+    "pride-files": "run names ..._T1_Tms2.raw / ..._T2_Tms2.raw"
+   },
+   "id": "technical-replicate"
+  },
+  {
+   "location": "comment[data file] rows 1-72 (all 72 runs)",
+   "value": "the 72 deposited run names, e.g. L4_1_T1_Tms2_20240801182811.raw, L4_1_T2_Tms2.raw ... N8_6_T2_Tms2.raw",
+   "source_ids": [
+    "pride-files"
+   ],
+   "evidence": "Every data file is a name from the deposit's run_files list (files.json); all 72 raw files are claimed by exactly one row. The deposit exposes no zip archive, so the names are taken verbatim.",
+   "locators": {
+    "pride-files": "evidence/files.json files[] (72 entries, each with an ftp.pride.ebi.ac.uk URL)"
+   },
+   "id": "data-file"
+  },
+  {
+   "location": "comment[sdrf version] rows 1-72 (all 72 runs)",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "New annotation, so the released specification version 2.0.0 is declared (:spec-version: 2.0.0 in spec/sdrf-proteomics/README.adoc).",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/README.adoc :spec-version: 2.0.0"
+   }
+  },
+  {
+   "location": "comment[sdrf template] rows 1-72 (all 72 runs)",
+   "value": "base v2.0.0 | sample-metadata v2.0.0 | ms-proteomics v2.0.0 | vertebrates v1.1.0 | dia-acquisition v1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Core templates (base, sample-metadata, ms-proteomics) at their latest 2.0.0; vertebrates (non-human vertebrate, guinea pig) and dia-acquisition (DIA) at their released versions from templates.yaml.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml: base/sample-metadata/ms-proteomics latest 2.0.0, vertebrates latest 1.1.0, dia-acquisition latest 1.1.0"
+   }
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-72 (all 72 runs)",
+   "value": "NT=sdrf-tools;VV=v0.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The SDRF was produced with `sdrf-tools build` (sdrf-tools 0.1.0) from samples.tsv/technical.tsv under the sdrf-annotate workflow.",
+   "locators": {
+    "spec": "sdrf-tools 0.1.0 (tools.__version__)"
+   }
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-72 (all 72 runs)",
+   "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+   "source_ids": [
+    "paper",
+    "raw-headers",
+    "pride-record"
+   ],
+   "evidence": "Confirmed (the sheet marked this a pattern match): the paper describes a DIA experiment with a fixed-window scheme ('19 fixed isolation windows of 45.7 m/z each'), the raw headers mark all 72 runs as data-independent acquisition, and the record gives experimentTypes PRIDE:0000450.",
+   "locators": {
+    "paper": "LC-MS/MS settings: 'DIA window scheme: The m/z range 350-1200 was covered by 19 fixed isolation windows of 45.7 m/z each'; Data analysis: 'raw DIA data were processed using DIA-NN'",
+    "raw-headers": "prideQC export: acquisition method Data-independent acquisition for 72/72 runs (inferred)",
+    "pride-record": "pride.json experimentTypes: Data-independent acquisition (PRIDE:0000450)"
+   },
+   "id": "acquisition-method"
+  },
+  {
+   "location": "comment[instrument] rows 1-72 (all 72 runs)",
+   "value": "NT=Orbitrap Exploris 480;AC=MS:1003028",
+   "source_ids": [
+    "raw-headers",
+    "paper",
+    "pride-record"
+   ],
+   "evidence": "All three sources agree, checked because the PRIDE dropdown is the lowest-ranked source: the RAW headers name the Orbitrap Exploris 480 for 72/72 runs, the Methods say '1.5 mug of peptide samples were introduced into an Orbitrap Exploris 480 mass spectrometer', and the record lists MS:1003028. No disagreement to record.",
+   "locators": {
+    "raw-headers": "prideQC export: instrument model Orbitrap Exploris 480, 72/72 runs (observed)",
+    "paper": "LC-MS/MS settings: 'introduced into an Orbitrap Exploris 480 mass spectrometer'",
+    "pride-record": "pride.json instruments: MS:1003028"
+   },
+   "id": "instrument"
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-72 (all 72 runs)",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "paper",
+    "pride-record"
+   ],
+   "evidence": "Confirmed: the single documented digest is trypsin, on-column with an enzyme-to-protein ratio of 1:25 (S-Trap), and the search used in-silico tryptic digestion. No second enzyme is described, so one cleavage agent column.",
+   "locators": {
+    "paper": "Sample preparation: '20 mul of trypsin (with an enzyme-to-protein ratio of 1:25) was added'; Data analysis: 'identified by in-silico tryptic digestion'",
+    "pride-record": "pride.json sampleProcessingProtocol: 'On-column digestion was performed with 20 mul trypsin'"
+   },
+   "id": "cleavage-agent"
+  },
+  {
+   "location": "comment[label] rows 1-72 (all 72 runs)",
+   "value": "label free sample",
+   "source_ids": [
+    "paper",
+    "pride-record"
+   ],
+   "evidence": "The study is label-free: the paper states 'Label-free Data-Independent Acquisition (DIA) data', the record gives quantificationMethods PRIDE:0000312, and no reagent (TMT, iTRAQ, SILAC) is named anywhere.",
+   "locators": {
+    "paper": "Data Description: 'Label-free Data-Independent Acquisition (DIA) data were acquired'",
+    "pride-record": "pride.json quantificationMethods: Label free (PRIDE:0000312)"
+   },
+   "id": "label"
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-72 (all 72 runs)",
+   "value": "1",
+   "source_ids": [
+    "paper",
+    "pride-files"
+   ],
+   "evidence": "Neither the paper nor the deposit describes peptide prefractionation; each run is a single injection of one retina digest, so every file is fraction 1.",
+   "locators": {
+    "paper": "Sample preparation / LC-MS/MS settings describe a single trap-and-separate injection per sample; no fractionation section",
+    "pride-files": "one data file per injection (72 files = 36 retinas x 2 technical replicates)"
+   }
+  },
+  {
+   "location": "comment[dissociation method] rows 1-72 (all 72 runs)",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "raw-headers",
+    "paper"
+   ],
+   "evidence": "The prefilled dissociation field was empty; the value comes from the instrument method embedded in the deposited RAW files (beam-type CID, i.e. HCD, for 72/72 runs) and the Methods state 'a 30% normalized HCD collision energy'.",
+   "locators": {
+    "raw-headers": "prideQC export: dissociation beam-type collision-induced dissociation (MS:1000422), 72/72 runs (observed)",
+    "paper": "LC-MS/MS settings: 'MS2 fragmentation was conducted along with a 30% normalized HCD collision energy'"
+   },
+   "id": "dissociation-method"
+  },
+  {
+   "location": "comment[collision energy] rows 1-72 (all 72 runs)",
+   "value": "30% NCE",
+   "source_ids": [
+    "paper",
+    "raw-headers"
+   ],
+   "evidence": "The Methods give 'a 30% normalized HCD collision energy'; the raw headers report 30 eV (30% NCE) for all 72 runs. Written with the unit the specification pattern allows (NCE).",
+   "locators": {
+    "paper": "LC-MS/MS settings: '30% normalized HCD collision energy'",
+    "raw-headers": "prideQC export: collision energy 30 eV, 72/72 runs (observed)"
+   },
+   "id": "collision-energy"
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-72 (all 72 runs)",
+   "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+   "source_ids": [
+    "paper",
+    "pride-record"
+   ],
+   "evidence": "Reduction with 200 mM DTT at 95 C for 10 min is stated in both the paper and the deposit's sample processing protocol.",
+   "locators": {
+    "paper": "Sample preparation: 'reduction with 200 mM DTT at 95 C for 10 min'",
+    "pride-record": "pride.json sampleProcessingProtocol: 'reduced with 200 mM DTT at 95 C for 10 min'"
+   },
+   "id": "reduction-reagent"
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-72 (all 72 runs)",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "paper",
+    "pride-record",
+    "ols"
+   ],
+   "evidence": "Alkylation with 400 mM IAA in the dark for 10 min is stated in the paper and the record; PRIDE:0000599 is the matching PRIDE ontology child.",
+   "locators": {
+    "paper": "Sample preparation: 'alkylation was performed with 400 mM IAA in the dark for 10 min'",
+    "pride-record": "pride.json sampleProcessingProtocol: 'alkylation with 400 mM IAA in the dark for 10 min'",
+    "ols": "PRIDE:0000599 Iodoacetamide (IAA)"
+   },
+   "id": "alkylation-reagent"
+  },
+  {
+   "location": "comment[modification parameters] rows 1-72 (all 72 runs) (first column)",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+   "source_ids": [
+    "paper",
+    "diann-report",
+    "ols"
+   ],
+   "evidence": "Iodoacetamide alkylation makes carbamidomethylation of cysteine a fixed modification; the deposited DIA-NN report shows C(UniMod:4) on cysteine-containing precursors, so it was fixed in the search.",
+   "locators": {
+    "paper": "Sample preparation: 'alkylation was performed with 400 mM IAA'",
+    "diann-report": "L4vsN4.tsv, Modified.Sequence '(UniMod:1)AAAAAAAAAAAQC(UniMod:4)RSPR'",
+    "ols": "UNIMOD:4 Carbamidomethyl (verified)"
+   },
+   "id": "mod-carbamidomethyl"
+  },
+  {
+   "location": "comment[modification parameters] rows 1-72 (all 72 runs) (second column)",
+   "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+   "source_ids": [
+    "diann-report",
+    "paper",
+    "ols"
+   ],
+   "evidence": "The deposited DIA-NN report carries N-terminal acetylation (UniMod:1) on protein N-termini, so it was a variable modification of the search; the paper states only DIA-NN 1.9.2 library-free 'robust LC (high precision)' default settings.",
+   "locators": {
+    "diann-report": "L4vsN4.tsv, Modified.Sequence and Precursor.Id start with '(UniMod:1)' on tryptic N-termini",
+    "paper": "Data analysis: 'processed using DIA-NN (version 1.9.2) in library-free mode with default robust LC (high precision) settings'",
+    "ols": "UNIMOD:1 Acetyl (verified)"
+   },
+   "id": "mod-acetyl-nterm"
+  },
+  {
+   "location": "comment[ms2 mass analyzer] rows 1-72 (all 72 runs)",
+   "value": "NT=orbitrap;AC=MS:1000484",
+   "source_ids": [
+    "paper",
+    "raw-headers",
+    "ols"
+   ],
+   "evidence": "MS2 spectra were acquired at a resolution of 30,000, i.e. in the orbitrap of the Exploris 480; the raw-header QC marks the MS2 resolution of all 72 runs as high-resolution.",
+   "locators": {
+    "paper": "LC-MS/MS settings: 'MS2 fragmentation was conducted ... a resolution of 30,000'",
+    "raw-headers": "prideQC export: MS2 resolution high-resolution, 72/72 runs",
+    "ols": "MS:1000484 orbitrap (verified)"
+   },
+   "id": "ms2-analyzer"
+  },
+  {
+   "location": "comment[ms1 scan range] rows 1-72 (all 72 runs)",
+   "value": "350m/z-1200m/z",
+   "source_ids": [
+    "paper",
+    "raw-headers"
+   ],
+   "evidence": "The Methods give an MS1 full scan 'at a resolution of 120,000 across the m/z range of 350-1200'; the same 350-1200 m/z range was covered by the DIA windows.",
+   "locators": {
+    "paper": "LC-MS/MS settings: 'an MS1 full scan was obtained. It had a resolution of 120,000 across the m/z range of 350-1200'",
+    "raw-headers": "prideQC export: 72/72 runs, MS2 spectra acquired in high resolution after one MS1 scan per cycle"
+   },
+   "id": "ms1-scan-range"
+  },
+  {
+   "location": "comment[scan window lower limit] rows 1-72 (all 72 runs)",
+   "value": "350",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "From the DIA window scheme: the m/z range 350-1200 was covered by 19 fixed isolation windows, so the lowest window starts at 350.",
+   "locators": {
+    "paper": "LC-MS/MS settings: 'The m/z range 350-1200 was covered by 19 fixed isolation windows of 45.7 m/z each'"
+   }
+  },
+  {
+   "location": "comment[scan window upper limit] rows 1-72 (all 72 runs)",
+   "value": "1200",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "From the DIA window scheme: the covered m/z range ends at 1200.",
+   "locators": {
+    "paper": "LC-MS/MS settings: 'The m/z range 350-1200 was covered by 19 fixed isolation windows of 45.7 m/z each'"
+   }
+  },
+  {
+   "location": "comment[isolation window width] rows 1-72 (all 72 runs)",
+   "value": "45.7",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "From the DIA window scheme: 19 fixed isolation windows of 45.7 m/z each, with 1 Da overlap between adjacent windows.",
+   "locators": {
+    "paper": "LC-MS/MS settings: '19 fixed isolation windows of 45.7 m/z each, with 1 Da overlap between adjacent windows'"
+   }
+  }
+ ],
+ "limitations": [
+  "comment[precursor mass tolerance] and comment[fragment mass tolerance] are 'not available': neither the paper, the PRIDE protocols nor the deposited DIA-NN result tables state search tolerances, and DIA-NN 1.9.2 in library-free mode calibrates and sets the mass accuracy itself. Consequently `parse_sdrf convert-openms` cannot convert this file (it stops on the sentinel); no tolerance was invented.",
+  "The publication describes five groups (N4, L4, LH4, L8, LH8; 30 eyes of 18 guinea pigs) plus 2 technical replicates per retina, but the deposit contains 12 additional N8 runs (6 samples x 2 technical replicates). Nothing in the paper, the supplementary mmc1.docx or the record describes an N8 group.",
+  "characteristics[strain or breed] is 'not available': the paper only says 'pigmented guinea pigs' and names no strain or breed.",
+  "No raw file was downloaded, so comment[acquisition date], comment[number of MS1/MS2 spectra] and per-run instrument settings are not annotated; the run-level values that were used come from the RAW header export (prideQC) supplied with the annotation sheet.",
+  "The deposit lists only DIA-NN report tables (L4vsN4.tsv, LH4vsL4.tsv, LH8vsL8.tsv) as result files; no DIA-NN log or parameter file is deposited, so the search settings had to be taken from the Methods and from the modifications visible in those result tables.",
+  "comment[sdrf annotation tool] records the tool that built the file (sdrf-tools v0.1.0); the values were chosen by an LLM-assisted sdrf-annotate run from the sources cited above."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[sample group]",
+   "reason": "The deposit contains 12 N8 runs (N8_1 ... N8_6, two technical replicates each) that the publication, its supplementary file and the record never describe; they are annotated as a normal-control group at day 8 by analogy with the N4 naming, and the disease value 'normal' for those rows rests on the same analogy.",
+   "candidate_sources": [
+    "paper",
+    "supp-mmc1",
+    "pride-record"
+   ]
+  },
+  {
+   "column": "characteristics[biological replicate]",
+   "reason": "The animal index is read from the deposited run names; that L4_<i> and LH4_<i> (resp. L8_<i>/LH8_<i>) are the two eyes of one animal is inferred from the shared index and the paired design, not stated per animal in the deposit.",
+   "candidate_sources": [
+    "paper",
+    "supp-mmc1"
+   ]
+  },
+  {
+   "column": "comment[modification parameters]",
+   "reason": "Only the modifications visible in the deposited DIA-NN report tables were written (carbamidomethyl C fixed, acetyl protein N-term variable). A variable oxidation of methionine, a usual DIA-NN default, does not appear in the ~2 MB of report rows that were sampled; if it was configured, one more column is needed. No DIA-NN parameter file is deposited to settle it.",
+   "candidate_sources": [
+    "diann-report"
+   ]
+  }
+ ]
+}

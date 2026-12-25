@@ -1,0 +1,727 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD056258.sdrf.tsv",
+  "artifact_sha256": "d74ad70c76981bf9ce8099d6275c5476d8c5d866a7b61b8ac80e62a3228417b3",
+  "dataset": "PXD056258",
+  "sources": [
+    {
+      "id": "pride-record",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD056258 (local copy evidence/pride.json)"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "Park C et al., Sci Rep 2025;15:21871, doi 10.1038/s41598-025-06430-x (PubMed 40596376, PMC12215025; local text evidence/manuscript.txt)"
+    },
+    {
+      "id": "supp-tables",
+      "kind": "supplementary",
+      "location": "Europe PMC supplementaryFiles for PMC12215025 -> 41598_2025_6430_MOESM2_ESM.xlsx (local evidence/supp/): 'Table S3' (EV proteins, sheet4) and 'Table S16' (plasma proteins, sheet17), header row 3, sample columns P-AC and AD-AP"
+    },
+    {
+      "id": "raw-qc",
+      "kind": "raw-file",
+      "location": "PRIDE QC / prideQC read-out of the 96 deposited .raw files, tables 'Raw-file QC (prideQC)' and 'Isobaric reporter ions' in PXD056258.sheet.md"
+    },
+    {
+      "id": "file-list",
+      "kind": "data-repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/07/PXD056258/ (local copy evidence/files.json; 96 .raw + 4 Proteome Discoverer .msf/.pdResult)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml + base/2.0.0, sample-metadata/2.0.0, ms-proteomics/2.0.0, human/1.1.0"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "OLS4 lookups via 'sdrf-tools ols' / 'sdrf-tools verify' (PRIDE, MS, BTO, MONDO, EFO, PATO)"
+    },
+    {
+      "id": "supp-clinical",
+      "kind": "supplementary",
+      "location": "same workbook as supp-tables: evidence/supp/41598_2025_6430_MOESM2_ESM.xlsx, sheet 'Table S9' (clinical lab data, header row 5, column B 'No.', column C 'Diagnosis', column AO '28-day mortality (2:Mortality)') and sheet 'TableS10' (row 2-3 column groups 'Relative abundance for sepsis survivors' / '... sepsis non-survivors')"
+    }
+  ],
+  "claims": [
+    {
+      "id": "organism",
+      "location": "characteristics[organism], rows 1-1296",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride-record",
+        "manuscript"
+      ],
+      "evidence": "PRIDE lists NEWT:9606 Homo sapiens (human); the paper's cohort is 15 septic patients and 10 healthy control volunteers. Written as the bare value per the format rules (NCBITaxon:9606).",
+      "locators": {
+        "pride-record": "organisms[0] NEWT:9606 'Homo sapiens (human)'",
+        "manuscript": "Methods > Patients: '15 septic patients ... 10 age/sex-matched healthy control patients'"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part], rows 1-1296",
+      "value": "blood plasma",
+      "source_ids": [
+        "pride-record",
+        "manuscript"
+      ],
+      "evidence": "BTO:0000131 blood plasma. The record names both 'Blood plasma' (BTO:0000131) and 'Extracellular vesicle' (GO:1903561); the paper's starting material is EDTA plasma, and GO:1903561 is not an anatomical organism part, so the EV-versus-plasma distinction is carried by characteristics[sample material] + factor value[sample material] instead.",
+      "locators": {
+        "pride-record": "organismParts[1] BTO:0000131 'Blood plasma'",
+        "manuscript": "Methods > Patients and > Plasma EV isolation: 'Blood was collected in ethylenediaminetetraacetic acid (EDTA)-coated tubes ... immediately processed for plasma preparation'"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride-record",
+            "locator": "organismParts[1] BTO:0000131",
+            "value": "Blood plasma"
+          },
+          {
+            "source_id": "pride-record",
+            "locator": "organismParts[0] GO:1903561",
+            "value": "Extracellular vesicle"
+          }
+        ],
+        "chosen": "blood plasma",
+        "rejected": [
+          {
+            "source_id": "pride-record",
+            "value": "Extracellular vesicle"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "GO:1903561 (extracellular vesicle) is a cellular component, not an anatomical organism part, and cannot be written in characteristics[organism part]; both record values describe the same plasma starting material, so the tissue-level value is used and the EV enrichment is recorded as a sample-material factor."
+      }
+    },
+    {
+      "id": "disease-sepsis",
+      "location": "characteristics[disease] and factor value[disease], rows of the 15 septic samples (all four batches)",
+      "value": "sepsis",
+      "source_ids": [
+        "manuscript",
+        "pride-record",
+        "spec"
+      ],
+      "evidence": "The paper enrols septic ICU patients by Sepsis-3 criteria (infection + SOFA >= 2; enrolled patients SOFA >= 4) and compares them with healthy controls. The bare value 'sepsis' is written: a characteristics[...] cell carries the value alone (no NT=/AC= wrap), and TERMS.tsv allows only MONDO, EFO, DOID and PATO for this column. The record's disease term is 'Septic shock' (SYMP:0000451), which is narrower than the cohort definition, so the paper's term is used.",
+      "locators": {
+        "manuscript": "Methods > Patients: 'According to Sepsis-3 guidelines, the clinical criterion for sepsis is defined as infection plus a Sequential Organ Failure Assessment (SOFA) score >= 2'",
+        "pride-record": "diseases[0] SYMP:0000451 'Septic shock'",
+        "spec": "spec/sdrf-proteomics/TERMS.tsv, term 'disease': value form 'bare value', allowed ontologies MONDO, EFO, DOID, PATO"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "manuscript",
+            "locator": "Methods > Patients (Sepsis-3 definition)",
+            "value": "sepsis"
+          },
+          {
+            "source_id": "pride-record",
+            "locator": "diseases[0] SYMP:0000451",
+            "value": "Septic shock"
+          }
+        ],
+        "chosen": "sepsis",
+        "rejected": [
+          {
+            "source_id": "pride-record",
+            "value": "Septic shock"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The paper defines and names the condition (sepsis); 'septic shock' is the submitter's narrower deposit label and is not stated as the cohort definition anywhere in the manuscript."
+      }
+    },
+    {
+      "id": "disease-control",
+      "location": "characteristics[disease] and factor value[disease], rows of the 10 Control_* samples (all four batches)",
+      "value": "normal",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "The 10 comparison subjects are healthy volunteers ('< 2 systemic conditions without functional impairment'); no disease, written as the reserved-free ontology value 'normal' (PATO:0000461).",
+      "locators": {
+        "manuscript": "Methods > Patients: 'Age and sex-matched healthy (< 2 systemic conditions without functional impairment) control patients were recruited from the surrounding campus'",
+        "ols": "sdrf-tools verify PATO:0000461 -> Label: normal"
+      }
+    },
+    {
+      "id": "disease-master-pool",
+      "location": "characteristics[disease] and factor value[disease], rows 313-336, 625-648, 961-984, 1273-1296 (the two master-pool channels of each arm)",
+      "value": "not applicable",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "A master pool mixes equal volumes of all 25 samples (15 septic + 10 control), so it belongs to neither disease group; the reserved word is used rather than assigning it a group.",
+      "locators": {
+        "manuscript": "Methods > Preparation of TMT-labeled EV peptides: 'The MP was prepared by mixing equal volumes from all 25 EV samples'"
+      }
+    },
+    {
+      "id": "disease-outcome",
+      "location": "characteristics[disease outcome] and factor value[disease outcome], rows of the 15 septic samples in both specimen arms (all four batches)",
+      "value": "28-day non-survivor | 28-day survivor",
+      "source_ids": [
+        "supp-clinical",
+        "manuscript"
+      ],
+      "evidence": "Per-subject 28-day mortality is published. Supplementary Table S9 column AO ('28-day mortality (2:Mortality)') codes Septic No. 1, 2, 3 and 8 as 2 (died within 28 days) and No. 4-7 and 9-15 as 1 (survived). Supplementary Table S10 sorts the same 15 septic subjects independently into 'Relative abundance for sepsis survivors' (Septic_13, 10, 9, 7, 5, 15, 6, 14, 4, 12, 11) and 'Relative abundance for sepsis non-survivors' (Septic_1, 8, 2, 3), so both tables agree on the assignment (11 survivors, 4 non-survivors). The paper analyses this contrast (28-day mortality 26.7%; M8 module vs 28-day mortality in Fig. 4; Supplementary Fig. S9-S10; Table S10), so each septic row carries its subject's outcome as a characteristic and the same value as the compared group in factor value. The column name is a documented custom characteristic: TERMS.tsv defines no survival/outcome variable for these templates.",
+      "locators": {
+        "supp-clinical": "sheet 'Table S9' row 5 column AO '28-day mortality (2:Mortality)'; rows 6-20 = Septic No. 1-15 (column B), AO = 2,2,2,1,1,1,1,2,1,1,1,1,1,1,1; sheet 'TableS10' row 2 groups: A2-L2-K3 'Relative abundance for sepsis survivors' = Septic_13, Septic_10, Septic_9, Septic_7, Septic_5, Septic_15, Septic_6, Septic_14, Septic_4, Septic_12, Septic_11 and L2-O3 'Relative abundance for sepsis non-survivors' = Septic_1, Septic_8, Septic_2, Septic_3",
+        "manuscript": "Methods > Patients: 'the 28-day mortality rate was 26.7%'; Results: 'sepsis non-survivors (n = 4) and healthy controls (n = 10)' vs 'survivors (n = 11)'; 'the M8 module showed a high correlation with 28-day mortality'"
+      }
+    },
+    {
+      "id": "disease-outcome-not-applicable",
+      "location": "characteristics[disease outcome] and factor value[disease outcome], rows of the 10 Control_* samples and of the two master pools (all four batches)",
+      "value": "not applicable",
+      "source_ids": [
+        "supp-clinical",
+        "manuscript"
+      ],
+      "evidence": "28-day mortality is a sepsis outcome: Supplementary Table S9 column AO is 'N/A' for all ten healthy controls, and the master pool mixes the 15 septic and 10 control samples, so it belongs to neither outcome group. The reserved word is written instead of assigning a group.",
+      "locators": {
+        "supp-clinical": "sheet 'Table S9' column AO of Control No. 1-10 (rows 24-33) = 'N/A'",
+        "manuscript": "Methods > Preparation of TMT-labeled EV peptides: 'The MP was prepared by mixing equal volumes from all 25 EV samples'"
+      }
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent], rows 1-1296",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "The Methods state 10 mM TCEP as the reducing agent before digestion. Written with PRIDE:0000609 'Tris(2-carboxyethyl)phosphine (TCEP)', the PRIDE child of 'Reduction reagent' (PRIDE:0000607) that names the reagent; resolved in OLS because the column takes an NT=/AC= pair.",
+      "locators": {
+        "manuscript": "Methods > EV protein extraction and digestion: 'the samples were added with 10 mM Tris (2-carboxyethyl) phosphine hydrochloride (TCEP) and 40 mM chloroacetamide (CAA)'",
+        "ols": "sdrf-tools ols 'TCEP' --ontology pride -> PRIDE:0000609 Tris(2-carboxyethyl)phosphine (TCEP); sdrf-tools verify PRIDE:0000609 -> Label matches"
+      }
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent], rows 1-1296",
+      "value": "NT=Chloroacetamide (ClAA);AC=PRIDE:0000600",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "The Methods state 40 mM chloroacetamide (CAA) as the alkylating agent; the search's fixed carbamidomethyl on cysteine (UNIMOD:4) is the product of that alkylation, so the two agree. Written with PRIDE:0000600 'Chloroacetamide (ClAA)', the PRIDE child of 'Alkylation reagent' (PRIDE:0000598) that names the reagent.",
+      "locators": {
+        "manuscript": "Methods > EV protein extraction and digestion: '40 mM chloroacetamide (CAA)'; Data analysis: carbamidomethyl cysteine as a fixed modification",
+        "ols": "sdrf-tools ols 'chloroacetamide' --ontology pride -> PRIDE:0000600 Chloroacetamide (ClAA)"
+      }
+    },
+    {
+      "id": "sample-type-study",
+      "location": "characteristics[sample type], rows of the 50 study-sample channels (all rows except the four master-pool channel groups)",
+      "value": "study sample",
+      "source_ids": [
+        "manuscript",
+        "spec"
+      ],
+      "evidence": "Every plasma/EV channel is one enrolled subject's sample; 'study sample' is the default child of PRIDE:0000895 and no source calls these samples anything else (no reference, carrier, control or QC channel among them).",
+      "locators": {
+        "manuscript": "Methods > Experimental design: 'The total number of plasma-derived EV samples used in this study was 25, composed of 15 septic patients and 10 healthy controls'",
+        "spec": "TERMS.tsv sample type: children of PRIDE:0000895"
+      }
+    },
+    {
+      "id": "sample-type-reference",
+      "location": "characteristics[sample type], rows 313-336, 625-648, 961-984, 1273-1296",
+      "value": "reference",
+      "source_ids": [
+        "manuscript",
+        "spec"
+      ],
+      "evidence": "The master-pool channel is the normalization reference of each TMT batch ('we included the master pool (MP) in the last channel of each batch'); reporter intensities are divided by the MP value per protein, i.e. it is a reference sample, written with the child term 'reference' (PRIDE:0000899) of PRIDE:0000895.",
+      "locators": {
+        "manuscript": "Methods > Preparation of TMT-labeled EV peptides and > Experimental design: 'the reporter ion intensity values were divided by the MP values of each protein'",
+        "spec": "TERMS.tsv sample type: 'reference' is a child of PRIDE:0000895"
+      }
+    },
+    {
+      "id": "pooled-sample",
+      "location": "characteristics[pooled sample], rows 1-1296",
+      "value": "not pooled | pooled",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "The 25 subject samples are individual plasma/EV preparations ('not pooled'); the master-pool channel is a pool of all 25 ('pooled').",
+      "locators": {
+        "manuscript": "Methods > Preparation of TMT-labeled EV peptides: 'The MP was prepared by mixing equal volumes from all 25 EV samples and was divided into each batch after completing the TMT labeling'"
+      }
+    },
+    {
+      "id": "age-anonymized",
+      "location": "characteristics[age], rows 1-1296",
+      "value": "anonymized",
+      "source_ids": [
+        "manuscript",
+        "spec"
+      ],
+      "evidence": "Per-subject ages are not in any source: the manuscript states that indirect identifiers including 'specific age' were removed, and neither Supplementary Table S3/S16 nor the deposited files carry a per-sample age (Table S1/S9 give only the group summaries and de-identified subject numbers). 'anonymized' is the human-template reserved word for a de-identified age.",
+      "locators": {
+        "manuscript": "Methods > Patients: 'Some indirect identifiers, such as patient IDs known to hospital staff or patients themselves, specific age, location, ethnicity, family and past medical history, have been removed from the study'",
+        "spec": "human 1.1.0: characteristics[age] allows 'anonymized'"
+      }
+    },
+    {
+      "id": "sex-unavailable",
+      "location": "characteristics[sex], rows 1-1296",
+      "value": "not available",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "Only cohort-level sex statistics are published (53% male of the septic group, 5 male / 5 female controls); no per-subject sex is given for the 25 samples, so the reserved word is used.",
+      "locators": {
+        "manuscript": "Results/Table 1 caption: cohort demographics only, no per-subject sex"
+      }
+    },
+    {
+      "id": "individual",
+      "location": "characteristics[individual], rows 1-1296",
+      "value": "Control_1..Control_10 / Septic_1..Septic_15 / pooled",
+      "source_ids": [
+        "supp-tables"
+      ],
+      "evidence": "The only per-sample identifiers in any source are the sample column headers of Supplementary Table S3 (EV) and Table S16 (plasma): Control_1..Control_10, Septic_1..Septic_15 and the master pools MP1/MP2. These labels are carried as the individual value; the master-pool channel is written 'pooled' because it is not an individual.",
+      "locators": {
+        "supp-tables": "Table S3 sheet4 row 3 columns P-AP and Table S16 sheet17 row 3 columns P-AP (identical header lists)"
+      }
+    },
+    {
+      "id": "sample-material-ev",
+      "location": "characteristics[sample material] and factor value[sample material], rows 1-648 (EV arm)",
+      "value": "plasma extracellular vesicle",
+      "source_ids": [
+        "manuscript",
+        "pride-record"
+      ],
+      "evidence": "The EV arm profiles cargo proteins of EVs isolated from plasma by three rounds of ultracentrifugation; the record names 'Extracellular vesicle' (GO:1903561) as the deposited organism part. Free text because no UBERON/BTO term describes enriched plasma EVs as a material. The column name is a documented custom characteristic: TERMS.tsv and ms-proteomics 2.0.0 define no term for enriched plasma EVs, and characteristics[material type] cannot express the contrast (its fixed values are tissue/cell/cell line/organism part/whole organism/synthetic, none of which separates EVs from whole plasma), so the compared material is carried in characteristics[sample material] + factor value[sample material] alongside the anatomical characteristics[organism part] = blood plasma.",
+      "locators": {
+        "manuscript": "Methods > Plasma EV isolation: 'the EV pellets ... 3 rounds of ultracentrifugation'; Results: 'Alix (PDCD6IP) and CD9 were confirmed in the EV-enriched proteomes, but not in the corresponding plasma proteomes'",
+        "pride-record": "organismParts[0] GO:1903561 'Extracellular vesicle'"
+      }
+    },
+    {
+      "id": "sample-material-plasma",
+      "location": "characteristics[sample material] and factor value[sample material], rows 649-1296 (total-plasma arm)",
+      "value": "blood plasma",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "The second arm is the total plasma proteome of the same subjects ('Plasma samples were prepared in the same way ... with the exception of the ultracentrifugation steps, which was omitted'); it is compared with the EV arm in Fig. 7, so the two materials form the second factor. Same custom column; kept rather than flattened into characteristics[material type] so the EV-versus-plasma contrast of Fig. 7 stays a compared variable.",
+      "locators": {
+        "manuscript": "Methods > Preparation of TMT-labeled plasma peptides; Results > EV cargo proteome vs. plasma proteome"
+      }
+    },
+    {
+      "id": "source-name",
+      "location": "source name, rows 1-1296",
+      "value": "EV_<sample> / PLASMA_<sample> (+ EV_MP / PLASMA_MP)",
+      "source_ids": [
+        "supp-tables",
+        "manuscript"
+      ],
+      "evidence": "One source name per biological sample per arm: the sample label from Supplementary Tables S3/S16 (Control_n / Septic_n) with the arm prefix (EV / PLASMA), because the same subject's EV and total-plasma preparations are two different materials analysed in different runs. The master pool of each arm gets its own source name.",
+      "locators": {
+        "supp-tables": "Table S3 / Table S16 column headers",
+        "manuscript": "Methods > Preparation of TMT-labeled plasma peptides (same subjects, plasma arm)"
+      }
+    },
+    {
+      "id": "label-channel-map-batch1",
+      "location": "comment[label], rows 1-336 (EV batch 1) and 649-984 (plasma batch 1)",
+      "value": "TMT126=T1, TMT127N=T2 ... TMT133N=T14 of the batch-1 column order (MP = TMT133N)",
+      "source_ids": [
+        "supp-tables",
+        "raw-qc",
+        "manuscript"
+      ],
+      "evidence": "No source states the channel names. The sample order of each batch is the column order of the Proteome Discoverer export (Table S3 for EV, Table S16 for plasma, identical): batch 1 columns P..AC = Control_9, Septic_3, Control_1, Control_2, Control_10, Septic_9, Septic_7, Control_6, Septic_14, Septic_4, Control_3, Septic_12, Septic_11, MP1. The paper puts the MP in the last channel of each batch, and the reporter-ion QC finds signal in 126,127N,127C,128N,128C,129N,129C,130N,130C,131N,131C,132N,132C,133N,134N (133C silent) over the 96 runs - 15 channels, i.e. two overlapping 14-plex windows rather than one shared kit. Batch 1 is therefore read as the 126..133N window, so the 14 anchor columns map to TMT126..TMT133N in order. This is an inference (see uncertainties).",
+      "locators": {
+        "supp-tables": "Table S3 sheet4 row 3, columns P-AC",
+        "raw-qc": "Isobaric reporter ions, TMTpro16 row: channels with signal 126..134N, without signal 133C",
+        "manuscript": "Methods > Preparation of TMT-labeled EV peptides: 'we included the master pool (MP) in the last channel of each batch'"
+      }
+    },
+    {
+      "id": "label-channel-map-batch2",
+      "location": "comment[label], rows 337-648 (EV batch 2) and 985-1296 (plasma batch 2)",
+      "value": "TMT127N=T1, TMT127C=T2 ... TMT132C=T12, TMT134N=MP (TMT126 and TMT133N unused)",
+      "source_ids": [
+        "supp-tables",
+        "raw-qc",
+        "manuscript"
+      ],
+      "evidence": "Batch 2 columns AD..AP = Control_5, Control_4, Septic_5, Septic_15, Control_8, Septic_6, Septic_8, Septic_13, Control_7, Septic_1, Septic_10, Septic_2, MP2 - 12 subject samples plus the MP, one channel fewer than the 14-plex kit, and the only 14-channel window besides 126..133N that leaves the observed set (126..134N with 133C silent) is 127N..134N. Batch 2 is therefore read as that window, MP = TMT134N, with TMT126 and TMT133N unused (they get no row; the QC sees no 133C signal at all). Inference, see uncertainties.",
+      "locators": {
+        "supp-tables": "Table S16 sheet17 row 3, columns AD-AP (same list in Table S3 sheet4)",
+        "raw-qc": "Isobaric reporter ions, TMTpro16 row",
+        "manuscript": "Methods > Preparation of TMT-labeled EV peptides: MP in the last channel of each batch"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] and assay name, rows 1-1296",
+      "value": "the 96 deposited .raw files (file stem as assay name)",
+      "source_ids": [
+        "file-list"
+      ],
+      "evidence": "Every value is one of the 96 run_files of the deposit: 24 fractions x {EV batch 1 (_TMT_1set_F01..F24), EV batch 2 (_TMT_2set_F01..F24), plasma batch 1 (_TMT1_F01..F24), plasma batch 2 (_TMT_2set_F01..F24)}. assay name is the file stem generated by sdrf-tools build; the channels of one file share it.",
+      "locators": {
+        "file-list": "files.json:files (96 entries)"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier], rows 1-1296",
+      "value": "1..24 per channel",
+      "source_ids": [
+        "manuscript",
+        "file-list"
+      ],
+      "evidence": "96 bRPLC fractions were concatenated into 24 per TMT batch, and each batch contributes exactly 24 raw files whose names run F01..F24; the files are numbered 1..24 in that order.",
+      "locators": {
+        "manuscript": "Methods > Pre-fractionation: 'This led to the collection of 96 fractions, which were subsequently concatenated into 24 fractions'",
+        "file-list": "files.json:files, four groups of 24 F01..F24"
+      }
+    },
+    {
+      "id": "sample-preparation-batch",
+      "location": "comment[sample preparation batch], rows 1-1296",
+      "value": "1set | 2set",
+      "source_ids": [
+        "manuscript",
+        "file-list"
+      ],
+      "evidence": "Two independent TMTpro batches were labelled, and the deposited file names carry the batch token: 070224_sepsis_EV_plasma_chanhee_TK_TMT_1set_* and ..._total_plasma_chanhee_TK_TMT1_* are batch 1, ..._TMT_2set_* (both arms) are batch 2. comment[sample preparation batch] holds that token per run (runs.tsv) so the batch split - and the batch effect the paper discusses - is stated in a column and not only in the file names.",
+      "locators": {
+        "manuscript": "Methods > Preparation of TMT-labeled EV peptides: 'we labeled the prepared peptides with 2 batches of 14-plex TMTpro'; Results: 'we examined whether the batch effect affected this variation'",
+        "file-list": "file-name tokens _TMT_1set_ (EV batch 1) / _TMT1_ (plasma batch 1) vs _TMT_2set_ (both arms, batch 2)"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method], rows 1-1296",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "manuscript",
+        "raw-qc",
+        "ols"
+      ],
+      "evidence": "The manuscript states DDA ('data-dependent acquisition (DDA) mode ... Top Speed'); the QC infers the same on all 96 runs. PRIDE:0000627 is a child of PRIDE:0000659 (verified).",
+      "locators": {
+        "manuscript": "Methods > LC-MS/MS: 'For MS analysis, the data-dependent acquisition (DDA) mode was employed'",
+        "raw-qc": "Raw-file QC: acquisition method Data-dependent acquisition 96/96 (inferred)",
+        "ols": "sdrf-tools verify PRIDE:0000627 -> Data-dependent acquisition"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument], rows 1-1296",
+      "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+      "source_ids": [
+        "raw-qc",
+        "manuscript",
+        "pride-record",
+        "ols"
+      ],
+      "evidence": "Three independent sources agree: the raw-file QC reads Orbitrap Fusion Lumos from all 96 raw headers (observed), the manuscript names the instrument, and the PRIDE record deposits MS:1002732.",
+      "locators": {
+        "raw-qc": "Raw-file QC: instrument model Orbitrap Fusion Lumos, 96/96, observed",
+        "manuscript": "Methods > LC-MS/MS: 'an Orbitrap Fusion Lumos Tribrid Mass Spectrometer (Thermo Fisher Scientific) was employed'",
+        "pride-record": "instruments[0] MS:1002732",
+        "ols": "sdrf-tools verify MS:1002732 -> Orbitrap Fusion Lumos"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method], rows 1-1296",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw-qc",
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "The raw instrument method of every run records ActivationType = HCD (basis 'raw' in the prefill), which is beam-type CID, MS:1000422; the manuscript states HCD as well.",
+      "locators": {
+        "raw-qc": "Raw-file QC: dissociation beam-type collision-induced dissociation (MS:1000422), 96/96, observed",
+        "manuscript": "Methods > LC-MS/MS: 'fragmenting precursor ions using the higher-energy collisional dissociation (HCD) method'",
+        "ols": "sdrf-tools verify MS:1000422 -> beam-type collision-induced dissociation"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy], rows 1-1296",
+      "value": "35 eV",
+      "source_ids": [
+        "raw-qc",
+        "manuscript"
+      ],
+      "evidence": "The raw files are the acquisition source of record and every one of the 96 runs reports 35 (prideQC, observed); the manuscript states the same nominal setting as '35% of collision energy'. The observed value is written, as the source order for acquisition values requires.",
+      "locators": {
+        "raw-qc": "Raw-file QC: collision energy 35 eV, 96/96, observed",
+        "manuscript": "Methods > LC-MS/MS: 'set to 35% of collision energy'"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw-qc",
+            "locator": "Raw-file QC table, collision energy row",
+            "value": "35 eV"
+          },
+          {
+            "source_id": "manuscript",
+            "locator": "Methods > LC-MS/MS",
+            "value": "35% of collision energy"
+          }
+        ],
+        "chosen": "35 eV",
+        "rejected": [
+          {
+            "source_id": "manuscript",
+            "value": "35% of collision energy"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Observed raw value outranks the paper for acquisition settings; the numeric setting is identical (35) and only the unit differs, so the unit doubt is also recorded under uncertainties."
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance], rows 1-1296",
+      "value": "10 ppm",
+      "source_ids": [
+        "manuscript",
+        "raw-qc"
+      ],
+      "evidence": "The manuscript states the MSFragger search tolerance explicitly ('MS1 and MS2 tolerances were established at 10 ppm and 20 ppm, respectively'). The QC's 6.27 ppm is the measured precursor mass error (instrument precision), not a search tolerance and is not written.",
+      "locators": {
+        "manuscript": "Methods > Data analysis: 'MS1 and MS2 tolerances were established at 10 ppm and 20 ppm'",
+        "raw-qc": "Raw-file QC: precursor tolerance 6.27 ppm median (inferred)"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "manuscript",
+            "locator": "Methods > Data analysis",
+            "value": "10 ppm"
+          },
+          {
+            "source_id": "raw-qc",
+            "locator": "Raw-file QC, precursor tolerance row (measured mass error, inferred)",
+            "value": "6.27 ppm median (3.61-9.18)"
+          }
+        ],
+        "chosen": "10 ppm",
+        "rejected": [
+          {
+            "source_id": "raw-qc",
+            "value": "6.27 ppm median (3.61-9.18)"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "Only the paper states the search tolerance; the QC value is a measured mass error, which must not be written as a search parameter."
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance], rows 1-1296",
+      "value": "20 ppm",
+      "source_ids": [
+        "manuscript",
+        "raw-qc"
+      ],
+      "evidence": "Same search-parameter sentence as the precursor tolerance; the QC's 5.32 ppm is measured fragment mass error (inferred), not a search tolerance.",
+      "locators": {
+        "manuscript": "Methods > Data analysis: 'MS1 and MS2 tolerances were established at 10 ppm and 20 ppm'",
+        "raw-qc": "Raw-file QC: fragment tolerance 5.32 ppm median (inferred)"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "manuscript",
+            "locator": "Methods > Data analysis",
+            "value": "20 ppm"
+          },
+          {
+            "source_id": "raw-qc",
+            "locator": "Raw-file QC, fragment tolerance row (measured mass error, inferred)",
+            "value": "5.32 ppm median (4.67-5.88)"
+          }
+        ],
+        "chosen": "20 ppm",
+        "rejected": [
+          {
+            "source_id": "raw-qc",
+            "value": "5.32 ppm median (4.67-5.88)"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "Only the paper states the search tolerance."
+      }
+    },
+    {
+      "id": "cleavage-agents",
+      "location": "comment[cleavage agent details] (first column: Lys-C, second column: Trypsin), rows 1-1296",
+      "value": "NT=Lys-C;AC=MS:1001309 | NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "Co-digestion: LysC 1:100 for 3 h then trypsin 1:50 overnight; one column per enzyme as the format requires for a combined digest. The search itself used trypsin with up to two missed cleavages.",
+      "locators": {
+        "manuscript": "Methods > EV protein extraction and digestion: 'the protein digestion was initiated using LysC ... at a ratio of 1:100 for 3 h at 37 C. This was followed by additional digestion with trypsin ... at a ratio of 1:50 at 37 C overnight'; Data analysis: 'Trypsin was designated as the protease, allowing for a maximum of two missed cleavages'",
+        "ols": "sdrf-tools verify MS:1001309 -> Lys-C; MS:1001251 -> Trypsin"
+      }
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters], four columns, rows 1-1296",
+      "value": "Carbamidomethyl C (UNIMOD:4, fixed) | TMTpro K (UNIMOD:2016, fixed) | TMTpro any N-term (UNIMOD:2016, fixed) | Oxidation M (UNIMOD:35, variable)",
+      "source_ids": [
+        "manuscript",
+        "supp-tables",
+        "ols",
+        "pride-record"
+      ],
+      "evidence": "The search parameters list carbamidomethylation of cysteine (+57.02146 Da) and TMTpro (+304.20715 Da) on lysine and peptide N-termini as fixed, and methionine oxidation (+15.99492 Da) as variable; the PD export in the supplement writes the same set ('1xCarbamidomethyl [C3]; 1xTMTpro [K18]; 1xTMTpro [N-Term]'). The deposit's identifiedPTMStrings field ('No PTMs are included in the dataset', PRIDE:0000398) contradicts these sources and was not used.",
+      "locators": {
+        "manuscript": "Methods > Data analysis: 'Fixed modifications included carbamidomethylation of cysteine (+ 57.02146 Da) and TMT pro tags (+ 304.20715 Da) on lysine and peptide N termini. Methionine oxidation (+ 15.99492 Da) was considered as a variable modification'",
+        "supp-tables": "sharedStrings of 41598_2025_6430_MOESM2_ESM.xlsx: modification strings '1xCarbamidomethyl [C3]; 1xTMTpro [K18]; 1xTMTpro [N-Term]'",
+        "ols": "sdrf-tools verify UNIMOD:4 -> Carbamidomethyl; UNIMOD:2016 -> TMTpro; UNIMOD:35 -> Oxidation"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "manuscript",
+            "locator": "Methods > Data analysis",
+            "value": "fixed carbamidomethyl C, TMTpro K and N-term; variable oxidation M"
+          },
+          {
+            "source_id": "pride-record",
+            "locator": "identifiedPTMStrings[0] PRIDE:0000398",
+            "value": "No PTMs are included in the dataset"
+          }
+        ],
+        "chosen": "Carbamidomethyl C (UNIMOD:4, fixed) | TMTpro K (UNIMOD:2016, fixed) | TMTpro any N-term (UNIMOD:2016, fixed) | Oxidation M (UNIMOD:35, variable)",
+        "rejected": [
+          {
+            "source_id": "pride-record",
+            "value": "No PTMs are included in the dataset"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "The record's PTM field is a submitter default that contradicts both the search parameters and the deposited PD modification strings."
+      }
+    },
+    {
+      "id": "ms1-scan-range",
+      "location": "comment[ms1 scan range], rows 1-1296",
+      "value": "300m/z-1800m/z",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "Explicit full-scan range in the methods.",
+      "locators": {
+        "manuscript": "Methods > LC-MS/MS: 'encompassing a full scan range of mass-to-charge ratio (m/z) 300 to 1800'"
+      }
+    },
+    {
+      "id": "ms2-mass-analyzer",
+      "location": "comment[ms2 mass analyzer], rows 1-1296",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "manuscript",
+        "raw-qc",
+        "ols"
+      ],
+      "evidence": "MS2 spectra were detected at 50,000 resolution at m/z 200, i.e. in the Orbitrap; the QC independently reports high-resolution MS2 for all 96 runs.",
+      "locators": {
+        "manuscript": "Methods > LC-MS/MS: 'MS2 scans were carried out ... detected at a mass resolution of 50,000 at an m/z of 200'",
+        "raw-qc": "Experimental design hints: MS2 resolution high-resolution (96 runs)",
+        "ols": "sdrf-tools verify MS:1000484 -> orbitrap"
+      }
+    },
+    {
+      "id": "fractionation-method",
+      "location": "comment[fractionation method], rows 1-1296",
+      "value": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "Basic-pH reversed-phase HPLC on an Agilent 1260 with an Extend-C18 column; PRIDE:0000564 is the high-pH reversed-phase term (label used as OLS reports it).",
+      "locators": {
+        "manuscript": "Methods > Pre-fractionation: 'subjected to basic pH reversed-phase liquid chromatography (bRPLC) fractionation on an Agilent 1260 HPLC system'",
+        "ols": "sdrf-tools ols --ontology pride 'high-pH' -> PRIDE:0000564"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type, rows 1-1296",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Default technology type of the base/ms-proteomics 2.0.0 templates for LC-MS/MS shotgun proteomics; consistent with the manuscript's mass-spectrometry workflow.",
+      "locators": {
+        "spec": "base 2.0.0 technology type default"
+      }
+    },
+    {
+      "id": "sdrf-version-templates-tool",
+      "location": "comment[sdrf version], comment[sdrf template] (4 columns), comment[sdrf annotation tool], rows 1-1296",
+      "value": "v2.0.0 | NT=base;VV=v2.0.0 | NT=sample-metadata;VV=v2.0.0 | NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0 | NT=sdrf-skills-tools;VV=v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The core templates are declared at their latest release, 2.0.0 (SDRF 2.0.0); human stays at its released version 1.1.0 because it has no 2.0.0 release. comment[sdrf annotation tool] names the writer (sdrf-skills-tools 0.1.0) and is not a template declaration.",
+      "locators": {
+        "spec": "templates.yaml: base latest 2.0.0, sample-metadata 2.0.0, ms-proteomics 2.0.0, human latest 1.1.0"
+      }
+    }
+  ],
+  "limitations": [
+    "No source states which TMT channel label (TMT126 ... TMT134N) holds which sample. The sample-to-channel order comes from the column order of the Proteome Discoverer exports in Supplementary Tables S3/S16 and the paper's statement that the master pool sits in the last channel of each batch; the actual channel names are inferred (see uncertainties).",
+    "Per-subject age and sex are not published: the manuscript removes 'specific age' as an indirect identifier and reports only cohort-level demographics, so characteristics[age] is 'anonymized' and characteristics[sex] is 'not available'.",
+    "The 4 deposited Proteome Discoverer files (.msf/.pdResult, 24-29 GB each) exceed the download limit and were not read; the search parameters therefore come from the manuscript's Data analysis section and the modification strings inside the supplementary tables, not from the deposited search output.",
+    "comment[technical replicate] and characteristics[biological replicate] are absent: the 25 samples are different subjects (not replicates) and no sample was injected twice, so there is no replicate structure to record.",
+    "The 96 bRPLC fractions were concatenated into 24 pooled fractions per batch; which of the 96 collected fractions went into each of the 24 concatenated files is not stated, so comment[fraction identifier] numbers the 24 run files, not the original 96.",
+    "characteristics[sample material], factor value[sample material] and characteristics[disease outcome], factor value[disease outcome] are documented custom characteristics: TERMS.tsv has no term for enriched plasma EVs versus whole plasma and none for a survival outcome, so the two compared variables that the ms-proteomics/sample-metadata templates cannot name are carried in custom columns instead of being dropped.",
+    "comment[sample preparation batch] holds the deposited batch token ('1set'/'2set'); the plasma batch-1 files spell the same batch 'TMT1', which is recorded in the manifest claim rather than in the cell, so one batch keeps one value."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[label]",
+      "reason": "Channel names per sample are inferred, not stated: batch 1 is read as the TMT126..TMT133N window (MP = TMT133N) and batch 2 as TMT127N..TMT134N (MP = TMT134N, TMT126/TMT133N unused), from the Table S3/S16 column order plus the reporter-ion QC set (126..134N present, 133C silent) and the paper's 'MP in the last channel'. The QC channel set fits both batches as a union of two overlapping windows, but nothing in the deposit names the channels per sample.",
+      "candidate_sources": [
+        "the deposited .msf/.pdResult files (24-29 GB, not downloaded) which carry the reporter-channel-to-sample mapping",
+        "the submitter's TMT labelling sheet, not deposited",
+        "raw-qc per-run reporter channel intensities in the raw headers"
+      ]
+    },
+    {
+      "column": "comment[collision energy]",
+      "reason": "prideQC reports the observed HCD setting as '35 eV' on all 96 runs while the manuscript describes the same setting as '35% of collision energy'. The numeric setting agrees; the unit does not, and on an Orbitrap Fusion Lumos HCD energy is normally a percentage, so the eV unit may be the QC tool's rendering of the raw field. The observed value is written per the acquisition source order.",
+      "candidate_sources": [
+        "the instrument method embedded in a deposited .raw header (HCD energy field and its unit)",
+        "the .msf/.pdResult search parameters"
+      ]
+    }
+  ]
+}

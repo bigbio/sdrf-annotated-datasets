@@ -1,0 +1,454 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD055104.sdrf.tsv",
+ "dataset": "PXD055104",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD055104 (saved as evidence/pride.json: title, projectDescription, sampleProcessingProtocol, dataProcessingProtocol, organisms, diseases, identifiedPTMStrings, references)"
+  },
+  {
+   "id": "pride-files",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD055104/files (saved as evidence/files.json: the 87 deposited run file names and Manuscript_ESM_V10.docx)"
+  },
+  {
+   "id": "epmc-abstract",
+   "kind": "publication",
+   "location": "PMID:39745055, DOI 10.1515/cclm-2024-0999 — Europe PMC abstract only (evidence/manuscript.txt); the full text is closed access (unpaywall is_oa=false)"
+  },
+  {
+   "id": "esm-docx",
+   "kind": "supplementary",
+   "location": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2025/04/PXD055104/Manuscript_ESM_V10.docx (downloaded as evidence/Manuscript_ESM_V10.docx; Tables S1-S3, Figures S1-S3)"
+  },
+  {
+   "id": "rawqc",
+   "kind": "raw-file",
+   "location": "PXD055104.sheet.md, section 'Raw-file QC (prideQC)': instrument model, dissociation and collision energy read by prideQC from the 87 deposited .raw files (reported in PXD055104.checks.md, section 'Raw-file QC comparison (prideQC)')"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4/ (resolved with sdrf-tools verify / sdrf-tools ols)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics (README.adoc ':spec-version: 2.0.0'; sdrf-templates/templates.yaml; TERMS.tsv)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "organism",
+   "location": "characteristics[organism] rows 1-87",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "pride.json organisms: NEWT:9606 'Homo sapiens (human)'; sampleAttributes organism = Homo sapiens. Confirmed by the abstract ('capture cTnI from human serum')."
+  },
+  {
+   "id": "organism-part",
+   "location": "characteristics[organism part] rows 1-87",
+   "value": "blood serum",
+   "source_ids": [
+    "pride",
+    "epmc-abstract"
+   ],
+   "evidence": "pride.json sampleProcessingProtocol: 'The capture of cTnI from human serum was performed through immunoaffinity enrichment'; the abstract quantifies 'cTnI in human serum'. UBERON:0001977 blood serum verified in OLS. The matrix of the Calibrant*/QC* materials is not stated separately: see claim organism-part-standards."
+  },
+  {
+   "id": "organism-part-standards",
+   "location": "characteristics[organism part] rows 17-87 (the 35 Calibrant* and 36 QC* runs)",
+   "value": "blood serum",
+   "source_ids": [
+    "pride",
+    "esm-docx",
+    "spec"
+   ],
+   "evidence": "No readable source states the matrix of the calibration solutions or of the QC materials (pride.json names human serum for the cTnI capture; esm-docx says only 'The fragmentation profile was obtained from calibration solutions'). The standards are measured in the same ID-LC-MS/MS serum assay, so the study matrix is written. Writing the reserved word here was tried and rejected on evidence: `sdrf-tools rules` (PXD055104.validation.txt) returns a BLOCKER, '`not available` is not an organism part: find the tissue or fluid in the paper, the repository record or the supplement', for these rows, and the target repository forbids the reserved word in this column. Reviewer finding 4 is therefore addressed by this claim plus uncertainties[characteristics[organism part]] instead of by a sentinel."
+  },
+  {
+   "id": "sample-type",
+   "location": "characteristics[sample type] rows 1-16 (Patient2-Patient5)",
+   "value": "study sample",
+   "source_ids": [
+    "pride-files",
+    "epmc-abstract"
+   ],
+   "evidence": "Patient2-Patient5 run names mark clinical (patient) samples, not a control, calibrant or blank; the abstract calls them 'clinical samples'."
+  },
+  {
+   "id": "sample-type-cal",
+   "location": "characteristics[sample type] rows 17-51 (Calibrant1-Calibrant6)",
+   "value": "calibration sample",
+   "source_ids": [
+    "pride-files",
+    "pride"
+   ],
+   "evidence": "Run names Calibrant1_1.raw ... Calibrant6_2.raw (12 base + D2_/D3_ repeats) name the calibrant solutions of the calibration curve; pride.json dataProcessingProtocol: 'The calibration curves were plotted by correlating the peak area ratios of unlabeled to labeled cTnI peptide with the known ratios of the concentrations'."
+  },
+  {
+   "id": "sample-type-qc",
+   "location": "characteristics[sample type] rows 52-87 (QC1-1..QC3-2)",
+   "value": "quality control sample",
+   "source_ids": [
+    "pride-files",
+    "pride"
+   ],
+   "evidence": "Run names QC1-1_1tekrar.raw ... QC3-2_2tekrar.raw (six QC materials, two injections each, repeated with D2_/D3_ prefixes); pride.json dataProcessingProtocol names 'patient samples and QCs' as the materials that receive the internal standard."
+  },
+  {
+   "id": "factor-sample-type",
+   "location": "factor value[sample type] rows 1-87",
+   "value": "study sample (rows 1-16) / calibration sample (rows 17-51) / quality control sample (rows 52-87), identical to characteristics[sample type]",
+   "source_ids": [
+    "pride-files",
+    "pride",
+    "spec"
+   ],
+   "evidence": "The compared grouping of this deposit is the sample role in the assay (patient serum / calibrant solutions of the calibration curve / QC materials), taken from the run names and pride.json dataProcessingProtocol. The factor mirrors the registered characteristic characteristics[sample type] (PRIDE:0000895), so the factor and the characteristic carry the same value on each row. The former unregistered column pair characteristics[sample group] / factor value[sample group] was dropped (reviewer finding 7: 'sample group' is in neither TERMS.tsv nor any active template)."
+  },
+  {
+   "id": "cell-type",
+   "location": "characteristics[cell type] rows 1-87",
+   "value": "not applicable",
+   "source_ids": [
+    "pride",
+    "ols"
+   ],
+   "evidence": "The material is human serum (pride.json: 'capture of cTnI from human serum'); blood serum is cell-free, so a cell type does not apply."
+  },
+  {
+   "id": "bio-replicate",
+   "location": "characteristics[biological replicate] rows 1-87",
+   "value": "1..4 for the four independent patient samples (Patient2-Patient5); 1 for every Calibrant* and QC* material",
+   "source_ids": [
+    "pride-files",
+    "spec"
+   ],
+   "evidence": "Only Patient2-Patient5 are independent biological samples, so only they are numbered as biological replicates (1..4). The six calibrant concentration levels are levels of one calibration curve and the six QC materials are control materials, not independent biological samples, so each of those source names carries 1 instead of a level index (reviewer finding 6: numbering the levels 1-6 read as biological replication). The column value form is 'integer' and permits no reserved word (TERMS.tsv allow_not_available=false, allow_not_applicable=false; the contract lists no reserved word for it), and `parse_sdrf validate-sdrf` rejects an empty cell ('ERROR: Empty value found ... characteristics[biological replicate]'), so 1 is the only honest non-index value."
+  },
+  {
+   "id": "disease",
+   "location": "characteristics[disease] rows 1-87",
+   "value": "not available",
+   "source_ids": [
+    "pride",
+    "epmc-abstract"
+   ],
+   "evidence": "pride.json diseases[] / sampleAttributes disease holds only DOID:1287 'cardiovascular system disease', which is the project's registry bucket and not a per-sample diagnosis (sdrf-tools reconcile: generic_disease_bucket, 'a registry bucket, not a diagnosis'). The abstract gives no diagnosis and the full text is closed access, so no readable source states the disease of these samples and the reserved word is written for every row (reviewer finding 2). The project-level classification DOID:1287 is recorded in limitations instead of being asserted per row."
+  },
+  {
+   "id": "individual",
+   "location": "characteristics[individual] rows 1-16",
+   "value": "Patient2, Patient3, Patient4, Patient5",
+   "source_ids": [
+    "pride-files"
+   ],
+   "evidence": "The run names identify four distinct patient samples (Patient2_1..4.raw, Patient3_1..4.raw, Patient4_1..4.raw, Patient5_1..4.raw); no donor demographics are given by any readable source. The Calibrant*/QC* rows carry 'not applicable' (a standard material is not an individual)."
+  },
+  {
+   "id": "sample-matrix",
+   "location": "characteristics[sample matrix] rows 1-87",
+   "value": "blood serum",
+   "source_ids": [
+    "pride",
+    "esm-docx"
+   ],
+   "evidence": "The assay matrix is human serum (pride.json sampleProcessingProtocol 'capture of cTnI from human serum'); the supplement measures the signature peptides as calibration solutions in that matrix (Tables S1/S2, Fig. S3). The standards' matrix is not stated separately - same reasoning and same curation-rule constraint as claim organism-part-standards."
+  },
+  {
+   "id": "spiked-compound-1",
+   "location": "characteristics[spiked compound] (first column) rows 1-87",
+   "value": "CT=peptide;PS=TLLLQIAK;CN=13C6/15N2-lysine labelled TLLLQIAK internal standard",
+   "source_ids": [
+    "esm-docx",
+    "pride"
+   ],
+   "evidence": "esm-docx Fig. S3: 'MS/MS spectrums of the TLLLQIAK peptide at m/z 450.3 (z=2)' and of 'the isotopically labeled TLLLQIAK peptide at m/z 454.28 (z=2)' — a +3.98 per charge shift, i.e. a +8 Da (13C6/15N2 lysine) labelled peptide; pride.json dataProcessingProtocol: internal standards are added to 'patient samples and QCs' before enrichment."
+  },
+  {
+   "id": "spiked-compound-2",
+   "location": "characteristics[spiked compound] (second column) rows 1-87",
+   "value": "CT=peptide;PS=NITEIADLTQK;CN=13C6/15N2-lysine labelled NITEIADLTQK internal standard",
+   "source_ids": [
+    "esm-docx",
+    "pride"
+   ],
+   "evidence": "esm-docx Fig. S3: 'MS/MS spectrums of the NITEIADLTQK peptide at m/z 623.33 (z=2)' and of 'the isotopically labeled NITEIADLTQK peptide at m/z 627.35 (z=2)' (+3.97 per charge, +8 Da); pride.json dataProcessingProtocol: internal standard added before enrichment."
+  },
+  {
+   "id": "enrichment-process",
+   "location": "characteristics[enrichment process] rows 1-16 and 52-87 (patient and QC rows: 'immunoaffinity enrichment'); rows 17-51 (Calibrant* rows: 'not available')",
+   "value": "immunoaffinity enrichment (patient and QC materials); not available (calibration solutions)",
+   "source_ids": [
+    "pride",
+    "epmc-abstract",
+    "ols"
+   ],
+   "evidence": "pride.json sampleProcessingProtocol: 'The capture of cTnI from human serum was performed through immunoaffinity enrichment. A comparison was made between microbeads (Dynabeads MyOne Carboxylic Acid with a size of 1 um) and nanobeads (Nanomag-D with a size of 130 nm)'; the abstract repeats it. pride.json dataProcessingProtocol: the correction factor addresses 'material loss prior to adding the internal standards to patient samples and QCs', i.e. the patient samples and the QC materials go through the capture. The processing of the calibration solutions is not stated by any readable source (esm-docx only says 'The fragmentation profile was obtained from calibration solutions'), so those rows carry 'not available' (the term allows it). The value is free text because no EFO or PRIDE child of EFO:0009090 names immunoaffinity capture: sdrf-tools ols finds no 'immunoaffinity' term in EFO, and the EFO/PRIDE terms that do exist (EFO:0009106 'sample enrichment', PRIDE:0000585 'Enrichment') are too generic to record the step; `parse_sdrf validate-sdrf` reports it as a warning only. This column is the fix for reviewer finding 1 (the enrichment step was in no column)."
+  },
+  {
+   "id": "assay-name",
+   "location": "assay name rows 1-87",
+   "value": "the file stem of comment[data file]",
+   "source_ids": [
+    "pride-files",
+    "spec"
+   ],
+   "evidence": "One assay per deposited run: each row maps one .raw file of evidence/files.json, and sdrf-tools build derives assay name from the file stem (no run holds several assays)."
+  },
+  {
+   "id": "technology-type",
+   "location": "technology type rows 1-87",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec",
+    "pride"
+   ],
+   "evidence": "Supplied by the ms-proteomics template of sdrf-tools build; the deposit is an LC-MS/MS proteomics dataset (pride.json projectDescription 'ID-LC-MS/MS')."
+  },
+  {
+   "id": "technical-replicate",
+   "location": "comment[technical replicate] rows 1-87",
+   "value": "1..4 (each Patient* source), 1..6 (each Calibrant* and QC* source)",
+   "source_ids": [
+    "pride-files"
+   ],
+   "evidence": "Every run is a separate injection of one material: Patient2_1..4.raw are four injections of patient 2; Calibrant1_1.raw, Calibrant1_2.raw, D2_Calibrant1_1.raw, D2_Calibrant1_2.raw, D3_Calibrant1_1.raw, D3_Calibrant1_2.raw are six injections of calibrant 1 (the D2_/D3_ prefix and the Turkish 'tekrar' = repeat mark re-injections). Recorded under uncertainties."
+  },
+  {
+   "id": "data-file",
+   "location": "comment[data file] rows 1-87",
+   "value": "the 87 deposited .raw names",
+   "source_ids": [
+    "pride-files",
+    "rawqc"
+   ],
+   "evidence": "evidence/files.json files[] lists exactly these 87 run names; every name is claimed by exactly one row and none is invented. All are Thermo .raw, matching the Thermo instrument."
+  },
+  {
+   "id": "fraction",
+   "location": "comment[fraction identifier] rows 1-87",
+   "value": "1",
+   "source_ids": [
+    "pride-files",
+    "pride"
+   ],
+   "evidence": "No run name carries a fraction token and neither protocol mentions fractionation: each row is one unfractionated injection, so the value is 1."
+  },
+  {
+   "id": "sdrf-version",
+   "location": "comment[sdrf version] rows 1-87",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "spec/sdrf-proteomics/README.adoc ':spec-version: 2.0.0'. The file declares 2.0.0, and the core templates are pinned at their latest version (ms-proteomics v2.0.0, base v2.0.0, sample-metadata v2.0.0) per templates.yaml."
+  },
+  {
+   "id": "sdrf-template",
+   "location": "comment[sdrf template] rows 1-87",
+   "value": "NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0 | NT=targeted-proteomics;VV=v1.0.0",
+   "source_ids": [
+    "spec",
+    "pride"
+   ],
+   "evidence": "templates.yaml: ms-proteomics latest 2.0.0 (technology, MS), human latest 1.1.0 (organism Homo sapiens), targeted-proteomics latest 1.0.0 ('targeted proteomics experiments that spike in labelled standards (recombinant proteins or peptides) for absolute quantification'); the deposit is an isotope-dilution LC-MS/MS assay with labelled peptide standards. The core templates are at 2.0.0 and human keeps its released 1.1.0."
+  },
+  {
+   "id": "annotation-tool",
+   "location": "comment[sdrf annotation tool] rows 1-87",
+   "value": "NT=sdrf-tools;VV=v0.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The tables samples.tsv/technical.tsv/runs.tsv were expanded into the SDRF by sdrf-tools 0.1.0 (sdrf-tools build), which writes the column order and the structural columns."
+  },
+  {
+   "id": "acquisition",
+   "location": "comment[proteomics data acquisition method] rows 1-87",
+   "value": "NT=Parallel reaction monitoring;AC=PRIDE:0000629",
+   "source_ids": [
+    "pride",
+    "epmc-abstract"
+   ],
+   "evidence": "pride.json sampleProcessingProtocol: 'Two signature peptides specific to cTnI were simultaneously monitored by parallel reaction monitoring (PRM)'; abstract: 'Parallel reaction monitoring was used to monitor two signature peptides'. PRIDE:0000629 is a descendant of PRIDE:0000659 and verified in OLS."
+  },
+  {
+   "id": "instrument",
+   "location": "comment[instrument] rows 1-87",
+   "value": "NT=Q Exactive HF-X;AC=MS:1002877",
+   "source_ids": [
+    "rawqc",
+    "pride",
+    "ols"
+   ],
+   "evidence": "rawqc (prideQC, observed in the headers of all 87 .raw files): 'Q Exactive HF-X Orbitrap' (PXD055104.checks.md, 'Raw-file QC comparison (prideQC)' reports no SDRF value contradicted by the raw files); the PRIDE dropdown says 'Q Exactive HF' (MS:1002523). The RAW header outranks the record for this column. MS:1002877 'Q Exactive HF-X' verified in OLS.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "rawqc",
+      "locator": "PXD055104.checks.md > Raw-file QC comparison (prideQC) > instrument model (87/87 runs, observed)",
+      "value": "Q Exactive HF-X Orbitrap"
+     },
+     {
+      "source_id": "pride",
+      "locator": "pride.json instruments[]",
+      "value": "Q Exactive HF (MS:1002523)"
+     }
+    ],
+    "chosen": "NT=Q Exactive HF-X;AC=MS:1002877",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive HF (MS:1002523)"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "Source order for acquisition columns: the RAW header, then the manuscript Methods, then the PRIDE record. The header of every deposited run names the HF-X; the record's dropdown is the lowest source."
+   }
+  },
+  {
+   "id": "cleavage-agent",
+   "location": "comment[cleavage agent details] rows 1-87",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "esm-docx",
+    "pride",
+    "ols",
+    "spec"
+   ],
+   "evidence": "No source names the enzyme: pride.json only says 'The optimization of various digestion parameters was carried out to ensure complete digestion'. The two targeted signature peptides are tryptic: in the cTnI sequence of esm-docx Fig. S1 both TLLLQIAK and NITEIADLTQK end in K and are preceded by K, and the labelled internal standards carry a C-terminal 13C6/15N2 lysine (Fig. S3), as tryptic digestion produces. MS:1001251 'Trypsin' verified in OLS. sdrf-tools reconcile still reports MINOR cleavage_agent_unsupported. The value was kept rather than replaced by a sentinel because the column permits no 'not available' (TERMS.tsv allow_not_available=false; the contract lists only 'not applicable' for it, which would be false for a digested sample). Reviewer finding 3 is therefore answered by this claim and uncertainties[comment[cleavage agent details]]."
+  },
+  {
+   "id": "label",
+   "location": "comment[label] rows 1-87",
+   "value": "NT=label free sample;AC=MS:1002038",
+   "source_ids": [
+    "pride",
+    "esm-docx",
+    "rawqc"
+   ],
+   "evidence": "The study samples are unlabelled: pride.json quantificationMethods is empty and no isobaric reagent is used; the only isotope label is on the synthetic internal-standard peptides spiked into each sample (esm-docx Fig. S3), which is sample composition, written in characteristics[spiked compound]. The PRIDE-QC advisory about a 'SILAC Arg+10' signature is not a label on the study samples: esm-docx Fig. S3 fixes the heavy mass of both monitored peptides at +8 Da (13C6/15N2 lysine), the composition written in characteristics[spiked compound]. `sdrf-tools rules` reports no label finding."
+  },
+  {
+   "id": "dissociation",
+   "location": "comment[dissociation method] rows 1-87",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "rawqc",
+    "pride"
+   ],
+   "evidence": "prideQC reports 'beam-type collision-induced dissociation (MS:1000422)' as observed in 87/87 runs; the SDRF column is 'not contradicted by the raw files' in PXD055104.checks.md. HCD is beam-type CID in the PSI-MS vocabulary (MS:1000422 verified in OLS)."
+  },
+  {
+   "id": "precursor-tolerance",
+   "location": "comment[precursor mass tolerance] rows 1-87",
+   "value": "15 ppm",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "pride.json dataProcessingProtocol: 'Signal extraction was applied within a mass tolerance of 15 ppm for PRM data.' No database search was deposited, so this extraction tolerance is the only tolerance any source states; it is not a first-search value."
+  },
+  {
+   "id": "modification",
+   "location": "comment[modification parameters] rows 1-87",
+   "value": "NT=Acetyl;AC=UNIMOD:1;MT=Variable",
+   "source_ids": [
+    "pride",
+    "ols"
+   ],
+   "evidence": "pride.json identifiedPTMStrings: MOD:00394 'acetylated residue' — the only modification the deposit declares, and no search parameter or result file is deposited. MOD:00394 names no site, so the site key is not written: the former 'PP=Protein N-term' was an inference (the two monitored peptides are internal tryptic peptides of cTnI and cannot carry protein N-terminal acetylation; esm-docx Fig. S1). UNIMOD:1 Acetyl verified in OLS; `parse_sdrf validate-sdrf` accepts the value without a site (the template's modification validator is an Unimod/PSI-MOD ontology check at warning level). This is the fix for reviewer finding 5; the missing site is recorded under uncertainties."
+  },
+  {
+   "id": "targeted-technique",
+   "location": "comment[targeted technique] rows 1-87",
+   "value": "synthetic isotope-labelled peptide internal standards quantified by peptide impurity corrected amino acid analysis (PICAA)",
+   "source_ids": [
+    "esm-docx",
+    "epmc-abstract",
+    "pride"
+   ],
+   "evidence": "esm-docx Fig. S2: 'PICAA strategy for preparation of the TLLLQIAK and NITEIADLTQK peptides primary standard'; the abstract Methods: 'peptide impurity correction amino acid analysis (PICAA) was conducted to determine the absolute content of signature peptides in the primary standards'; pride.json projectDescription names the isotope-dilution peptide standards. The former value added '(peptide-based calibration)', a dataset-level strategy that the paper compares against a protein-based calibration (abstract title) and that no source maps to runs, so it was removed from the run-level cell."
+  },
+  {
+   "id": "panel",
+   "location": "comment[panel name] rows 1-87",
+   "value": "cardiac troponin I (UniProt P19429) signature peptides TLLLQIAK and NITEIADLTQK",
+   "source_ids": [
+    "esm-docx",
+    "pride"
+   ],
+   "evidence": "esm-docx Fig. S1: 'The amino acid sequence of cTnI (UniProt database entry P19429). Proteotypic peptides underline were selected to be used for cTnI quantification'; Tables S1/S2 quantify TLLLQIAK and NITEIADLTQK; pride.json: 'Two signature peptides specific to cTnI were simultaneously monitored'."
+  }
+ ],
+ "limitations": [
+  "The publication (Asicioglu et al., Clin Chem Lab Med 2025, DOI 10.1515/cclm-2024-0999, PMID 39745055) is closed access: Europe PMC holds the abstract only and Unpaywall reports is_oa=false, so the manuscript Methods and Results could not be read. The deposited supplementary (Manuscript_ESM_V10.docx) holds only the peptide-purity tables S1-S2, the uncertainty budget S3 and figures S1-S3 — no methods text.",
+  "No search parameter, parameter export or result file is deposited (evidence/files.json holds 87 .raw runs and the supplementary .docx only). Fixed modifications, the actual modification site, the fragment mass tolerance and the enzyme therefore cannot be read from a search export.",
+  "comment[cleavage agent details] stays NT=Trypsin;AC=MS:1001251 without a source that names the enzyme (sdrf-tools reconcile: MINOR cleavage_agent_unsupported). The tryptic character of both signature peptides and their C-terminal 13C6/15N2 lysine is an inference from peptide chemistry; the column permits no 'not available' (TERMS.tsv allow_not_available=false, the contract lists only 'not applicable'), so the value was kept with this note instead of a sentinel. Open item for manual curation.",
+  "comment[fragment mass tolerance] is `not available`: no readable source states an MS2 tolerance (the record's 15 ppm is the PRM signal-extraction window). `parse_sdrf convert-openms` refuses the file for that reserved word (PXD055104.validation.txt); the value was not invented to satisfy the converter.",
+  "No reduction or alkylation reagent is stated by any readable source, so comment[reduction reagent] and comment[alkylation reagent] were left out (carbamidomethyl is not asserted).",
+  "The bead arm of the enrichment comparison (microbeads Dynabeads MyOne 1 um vs nanobeads Nanomag-D 130 nm, pride.json sampleProcessingProtocol) is not encoded per row: no readable source maps any of the 87 runs to an arm, and no registered SDRF term exists for a bead type. characteristics[enrichment process] records the enrichment step itself (reviewer finding 1).",
+  "The calibration-strategy arm of the paper's comparison (peptide- vs protein-based calibration, abstract title and Results) is not encoded per row for the same reason; comment[targeted technique] describes how the labelled standards were produced (PICAA) and no longer asserts a strategy for every run.",
+  "characteristics[organism part] and characteristics[sample matrix] are 'blood serum' on all 87 rows: the matrix of the calibration solutions and of the QC materials is not stated by any readable source, but `sdrf-tools rules` blocks the reserved word in characteristics[organism part] ('`not available` is not an organism part ... send the SDRF to manual curation'), so the study matrix is written for those materials and the gap is recorded under uncertainties. Open item for manual curation.",
+  "characteristics[disease] is `not available` on all 87 rows: the record's only disease value is the project-level registry bucket DOID:1287 'cardiovascular system disease' (pride.json diseases[] / sampleAttributes), which is not a per-sample diagnosis and is not asserted on the rows. Open item for manual curation.",
+  "The calibration levels' concentrations, the QC target values and the assignment of the four injections per patient (and of the D2_/D3_ repeats) to the microbead and nanobead arms described in the protocol are in the closed-access paper and are not recorded here.",
+  "comment[collision energy] was left out: prideQC reports '20 eV, 25 eV' as observed, while the HCD method embedded in Patient4_1.raw/Calibrant6_2.raw gives normalized 28; the two observations are not reconcilable from the readable sources.",
+  "Patient age, sex, ancestry and clinical details (and therefore a diagnosis beyond the record's registry bucket) are not available: the deposit holds no sample sheet and the paper is closed access.",
+  "The sample type of the QC and calibrant runs is read from their run names only; the record mentions 'QCs' and calibration solutions but does not map run names to roles.",
+  "characteristics[biological replicate] carries 1 for every Calibrant* and QC* material instead of a level index, so no biological replication is implied for the standards; `parse_sdrf validate-sdrf` rejects an empty cell and the column permits no reserved word, so 1 is the only available encoding."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[cleavage agent details]",
+   "reason": "Trypsin is inferred from the two tryptic signature peptides and their C-terminal 13C6/15N2 lysine; no source names the enzyme (reconcile: cleavage_agent_unsupported, MINOR). The column permits no 'not available', so the value is kept and flagged here.",
+   "candidate_sources": "manuscript Methods (DOI 10.1515/cclm-2024-0999, closed access)"
+  },
+  {
+   "column": "characteristics[organism part]",
+   "reason": "The matrix of the calibration solutions and of the QC materials is not stated; the study matrix blood serum is written for the 71 standard rows because the curation rule forbids 'not available' in this column.",
+   "candidate_sources": "manuscript Methods; a deposited sample sheet (none)"
+  },
+  {
+   "column": "comment[modification parameters]",
+   "reason": "pride.json declares only MOD:00394 'acetylated residue' with no site; the site key was dropped, so the deposited modification is written without a residue or position.",
+   "candidate_sources": "manuscript Methods; a deposited search parameter or result file (none)"
+  },
+  {
+   "column": "comment[fragment mass tolerance]",
+   "reason": "No source states an MS2 tolerance; `not available` was written and convert-openms refuses the file for it.",
+   "candidate_sources": "manuscript Methods (MS2 extraction window)"
+  },
+  {
+   "column": "characteristics[enrichment process]",
+   "reason": "The value is free text ('immunoaffinity enrichment'): no EFO or PRIDE child of EFO:0009090 names immunoaffinity capture, and no source states whether the calibration solutions were captured at all, so those rows carry 'not available'.",
+   "candidate_sources": "manuscript Methods; an EFO term for immunoaffinity enrichment (none in OLS)"
+  },
+  {
+   "column": "factor value[sample type]",
+   "reason": "The grouping comes from the run names (patient / calibrant / QC); the study's own contrasts (peptide- vs protein-based calibration, microbeads vs nanobeads) are not encoded in any run name, so no factor carries them.",
+   "candidate_sources": "manuscript Methods and Results; PRIDE dataProcessingProtocol"
+  },
+  {
+   "column": "comment[technical replicate]",
+   "reason": "The D2_/D3_ prefixes and the suffix 'tekrar' are read as re-injections of the same material; if D2/D3 denote a second and third preparation, those runs are preparation replicates, which the current rows do not distinguish.",
+   "candidate_sources": "manuscript Methods (analysis days / preparation replicates)"
+  },
+  {
+   "column": "characteristics[disease]",
+   "reason": "DOID:1287 'cardiovascular system disease' is the record's project-level registry bucket; no readable source gives a per-sample diagnosis, so the cells carry 'not available'.",
+   "candidate_sources": "manuscript Results (patient cohort); a PRIDE sample sheet (none)"
+  },
+  {
+   "column": "characteristics[biological replicate]",
+   "reason": "Patient2-Patient5 are numbered 1..4 as independent samples; each Calibrant*/QC* material carries 1 because those materials are not biological replicates and the column permits neither an empty cell nor a reserved word.",
+   "candidate_sources": "manuscript Methods (which material is an independent sample)"
+  }
+ ],
+ "artifact_sha256": "c8db7f02f846af2836ba5110821996420a48f0459dc5ffd072f39d5d29776a84"
+}

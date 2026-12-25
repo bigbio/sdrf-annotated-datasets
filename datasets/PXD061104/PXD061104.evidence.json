@@ -1,0 +1,549 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD061104.sdrf.tsv",
+  "dataset": "PXD061104",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD061104 (local copy evidence/pride.json)"
+    },
+    {
+      "id": "pridelist",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/07/PXD061104/ (file list, local copy evidence/files.json)"
+    },
+    {
+      "id": "preprint",
+      "kind": "publication",
+      "location": "https://doi.org/10.1101/2025.03.20.644383 (full text, local copy evidence/manuscript.txt; Europe PMC preprint PPR992959)"
+    },
+    {
+      "id": "tmtchannel",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/07/PXD061104/TMTchannel.txt (local copy evidence/TMTchannel.txt)"
+    },
+    {
+      "id": "pepxml",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/07/PXD061104/MDK_Ins_F1.1.pepXML (first 150000 bytes: msms_pipeline_analysis search_summary of JUMP 2.01)"
+    },
+    {
+      "id": "prideqc",
+      "kind": "raw-file",
+      "location": "PXD061104.sheet.md, section 'Raw-file QC (prideQC)' - values read from the headers of the 40 deposited RAW files"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4 (accessed through sdrf-tools ols / sdrf-tools verify)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (SDRF-Proteomics v2.0.0, templates base/sample-metadata/ms-proteomics 2.0.0, vertebrates 1.1.0)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-560",
+      "value": "Mus musculus",
+      "source_ids": [
+        "pride",
+        "preprint"
+      ],
+      "evidence": "PRIDE sample attribute organism = NEWT:10090 'Mus musculus (Mouse)'; the preprint Methods describe mice throughout: 'All mice (C57BL/6J) were housed under a 12-h light: 12-h dark cycle'; NCBITaxon:10090 confirmed in OLS.",
+      "locators": {
+        "pride": "pride.json sampleAttributes/organisms",
+        "preprint": "Methods, first mouse paragraph; Results 'we analyzed the cortical brain proteome across four genotypes'"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-560",
+      "value": "cerebral cortex",
+      "source_ids": [
+        "pride",
+        "preprint",
+        "ols"
+      ],
+      "evidence": "The preprint states the tissue: 'Mouse cortices were lysed in a low-salt buffer (50 mM HEPES, pH 7.4 ...)' and the PRIDE title is 'Profiling of the detergent-insoluble proteome of the cortical brain tissues'; Fig. 6a speaks of 'the brain cortical region'. UBERON:0000956 cerebral cortex names it; the PRIDE dropdown's coarser BTO:0000142 'Brain' is kept as the rejected observation.",
+      "locators": {
+        "preprint": "Methods 'Preparation of Sarkosyl-soluble and -insoluble proteins from mouse brain'; title; Fig. 6a legend",
+        "pride": "pride.json title, organismParts",
+        "ols": "OLS UBERON:0000956 cerebral cortex"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "preprint",
+            "locator": "Methods, Sarkosyl-soluble/-insoluble preparation",
+            "value": "cortex ('Mouse cortices')"
+          },
+          {
+            "source_id": "pride",
+            "locator": "pride.json organismParts",
+            "value": "Brain (BTO:0000142)"
+          }
+        ],
+        "chosen": "cerebral cortex",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Brain (BTO:0000142)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "Per-sample source order: the paper's tissue statement outranks the submitter's archive dropdown; cortex is a child of brain, so the two agree in substance and the more specific term is used."
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-560",
+      "value": "study sample",
+      "source_ids": [
+        "tmtchannel",
+        "preprint"
+      ],
+      "evidence": "TMTchannel.txt names the fourteen mice ('sig 126=Ins_WT_F_1' ... 'sig 135N=Ins_FAD/KO_M_3'); none is described as a control, blank, reference or calibration sample, so every row is a study sample.",
+      "locators": {
+        "tmtchannel": "whole file",
+        "preprint": "Fig. 6f legend (four genotypes of the insoluble proteome)"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-560",
+      "value": "1-5 within wild type, 1-3 within each of Mdk knockout, 5xFAD and 5xFAD/Mdk knockout",
+      "source_ids": [
+        "tmtchannel"
+      ],
+      "evidence": "Each channel is one mouse (e.g. 'sig 126=Ins_WT_F_1', 'sig 131C=Ins_WT_M_3'); the mice are numbered per genotype in channel order, because the deposited individual numbers restart per sex (Ins_WT_F_1 and Ins_WT_M_1 both end in 1).",
+      "locators": {
+        "tmtchannel": "lines 'sig ...', 14 channels"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-560",
+      "value": "Alzheimer disease on the 5xFAD and 5xFAD/Mdk knockout rows, normal (PATO:0000461) on the wild type and Mdk knockout rows",
+      "source_ids": [
+        "tmtchannel",
+        "preprint",
+        "pride",
+        "ols"
+      ],
+      "evidence": "The preprint: 'In the 5xFAD amyloidosis mouse model (referred to as FAD for simplicity), which overexpresses mutant human APP and PSEN1 genes' - FAD and FAD/KO carry the AD transgenes, WT and KO do not (Fig. 5a: 'four genotypes for comparison'). MONDO:0004975 Alzheimer disease; PATO:0000461 normal for the non-transgenic mice.",
+      "locators": {
+        "preprint": "Results, 5xFAD paragraph; Fig. 5a/6a legends",
+        "tmtchannel": "channel names Ins_FAD_* and Ins_FAD/KO_*"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "preprint",
+            "locator": "Results, 5xFAD paragraph",
+            "value": "5xFAD mice are an Alzheimer's amyloidosis model; Mdk KO and WT mice are not"
+          },
+          {
+            "source_id": "pride",
+            "locator": "pride.json diseases",
+            "value": "disease (DOID:4)"
+          }
+        ],
+        "chosen": "Alzheimer disease on the 5xFAD and 5xFAD/Mdk knockout rows, normal (PATO:0000461) on the wild type and Mdk knockout rows",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "disease (DOID:4)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "DOID:4 'disease' is the submitter's placeholder and would assert a disease on the wild type and KO control rows; the per-sample source order puts the paper's genotype description first."
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-560",
+      "value": "tissue",
+      "source_ids": [
+        "preprint"
+      ],
+      "evidence": "'The final supernatant was collected as Sarkosyl-soluble fraction, and the pellet was collected and solubilized by a urea-containing buffer ... as Sarkosyl-insoluble fraction' - the input is cortical tissue from 12-month-old mice, not cells or a cell line.",
+      "locators": {
+        "preprint": "Methods, Sarkosyl-soluble/-insoluble preparation"
+      }
+    },
+    {
+      "id": "developmental-stage",
+      "location": "characteristics[developmental stage] rows 1-560",
+      "value": "adult",
+      "source_ids": [
+        "preprint",
+        "ols"
+      ],
+      "evidence": "Fig. 6f legend: 'Workflow for insoluble proteome profiling (12-month-old, WT n = 5, KO n = 3, FAD n = 7, FAD/KO n = 7)'; a 12-month-old mouse is an adult (EFO:0001272 adult).",
+      "locators": {
+        "preprint": "Fig. 6f legend",
+        "ols": "OLS EFO:0001272 adult"
+      }
+    },
+    {
+      "id": "age",
+      "location": "characteristics[age] rows 1-560",
+      "value": "12M",
+      "source_ids": [
+        "preprint"
+      ],
+      "evidence": "Fig. 6f legend: 'insoluble proteome profiling (12-month-old, WT n = 5, KO n = 3, FAD n = 7, FAD/KO n = 7)'.",
+      "locators": {
+        "preprint": "Fig. 6f legend"
+      }
+    },
+    {
+      "id": "strain",
+      "location": "characteristics[strain or breed] rows 1-560",
+      "value": "C57BL/6J",
+      "source_ids": [
+        "preprint"
+      ],
+      "evidence": "'All mice (C57BL/6J) were housed ...'; 'FAD mice (B6.Cg-Tg(APPSwFlLon,PSEN1*M146L*L286V)6799Vas/Mmjax) ... underwent backcrossing with C57BL/6J for at least 10 generations' - every mouse is on a C57BL/6J background.",
+      "locators": {
+        "preprint": "Methods, mouse generation paragraph"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-560",
+      "value": "female on the *_F_* channels, male on the *_M_* channels",
+      "source_ids": [
+        "tmtchannel",
+        "preprint"
+      ],
+      "evidence": "TMTchannel.txt: 'sig 126=Ins_WT_F_1', 'sig 127N=Ins_WT_M_1', ... 'sig 130C=Ins_FAD/KO_F_4', 'sig 135N=Ins_FAD/KO_M_3'; the preprint states 'In mouse experiments, similar numbers of male and female animals were utilized'.",
+      "locators": {
+        "tmtchannel": "channel names",
+        "preprint": "Methods, mouse generation paragraph"
+      }
+    },
+    {
+      "id": "genotype",
+      "location": "characteristics[genotype] and factor value[genotype] rows 1-560",
+      "value": "wild type, Mdk knockout, 5xFAD, 5xFAD/Mdk knockout",
+      "source_ids": [
+        "tmtchannel",
+        "preprint"
+      ],
+      "evidence": "TMTchannel.txt names the four groups (Ins_WT_*, Ins_KO_*, Ins_FAD_*, Ins_FAD/KO_*); the preprint defines them: 'we analyzed the cortical brain proteome across four genotypes: WT (n = 8), KO (n = 8), FAD (n = 15), and FAD/KO (n = 17)' and 'FAD/Mdk-/- (FAD/KO) mice were generated by crossing with FAD/Mdk+/- with Mdk+/- mice'. The genotype is the compared variable, so it is also the factor value.",
+      "locators": {
+        "tmtchannel": "channel names",
+        "preprint": "Methods, mouse generation paragraph; Results; Fig. 6f legend"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-560",
+      "value": "MDK_Ins_F1.raw ... MDK_Ins_F40.raw",
+      "source_ids": [
+        "pridelist"
+      ],
+      "evidence": "The deposit lists exactly these 40 raw files (MDK_Ins_F1.raw-MDK_Ins_F40.raw); each of the 14 channels of the single TMT experiment is measured in all 40 fractions, so every file name is used once per channel.",
+      "locators": {
+        "pridelist": "files.json files[]"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-560",
+      "value": "TMT126, TMT127N, TMT127C, TMT128N, TMT129N, TMT130C, TMT130N, TMT131C, TMT131N, TMT132C, TMT132N, TMT133C, TMT134N, TMT135N",
+      "source_ids": [
+        "tmtchannel",
+        "pride",
+        "pepxml",
+        "ols"
+      ],
+      "evidence": "TMTchannel.txt header 'mousemdkKO_tmt18_Ins:' with 'sig 126=...', 'sig 127N=...' up to 'sig 135N=...' - a TMTpro 18-plex experiment using 14 channels; PRIDE quantification method TMT (PRIDE:0000314); the deposited pepXML searches a 'mouse_ft_mc2_c57_TMTpro.fasta' database with a static 304.2071453 tag; channel names and PRIDE accessions from OLS (TMT126 PRIDE:0000516, TMT127N PRIDE:0000519, TMT127C PRIDE:0000518, TMT128N PRIDE:0000522, TMT129N PRIDE:0000525, TMT130N PRIDE:0000528, TMT130C PRIDE:0000527, TMT131N PRIDE:0000580, TMT131C PRIDE:0000581, TMT132N PRIDE:0000582, TMT132C PRIDE:0000583, TMT133C PRIDE:0000633, TMT134N PRIDE:0000643, TMT135N PRIDE:0000670). The RAW reporter check cannot separate the TMT kits because they share reporter masses and marks TMT6/TMT10/TMT11/TMTpro16/TMTpro18 alike; only channels up to 135N exist in the 18-plex.",
+      "locators": {
+        "tmtchannel": "all 'sig' lines",
+        "pride": "pride.json quantificationMethods",
+        "pepxml": "search_summary search_database mouse_ft_mc2_c57_TMTpro.fasta",
+        "ols": "PRIDE ontology TMT channel terms"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-560",
+      "value": "1-40, one per data file in name order",
+      "source_ids": [
+        "preprint",
+        "pridelist"
+      ],
+      "evidence": "'The pooled peptides were resolved by basic pH reverse phase LC on an XBridge C18 column ... 40-concatenated fractions collected. Each fraction was analyzed by acidic pH LC-MS/MS'; the deposit holds 40 raw files named MDK_Ins_F1.raw-MDK_Ins_F40.raw, so file Fn is fraction n of the single pooled TMT sample.",
+      "locators": {
+        "preprint": "Methods, TMT-LC/LC-MS/MS paragraph",
+        "pridelist": "files.json files[]"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-560",
+      "value": "NT=Q Exactive HF;AC=MS:1002523",
+      "source_ids": [
+        "prideqc",
+        "preprint",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Raw headers (40/40) report instrument model 'Q Exactive HF Orbitrap'; the preprint: 'The settings of Q Exactive HF Orbitrap MS (Thermo Fisher Scientific) included the MS1 scan (~410-1600 m/z, 60,000 resolution ...)'; PRIDE instrument Q Exactive HF (MS:1002523). All three agree.",
+      "locators": {
+        "prideqc": "Raw-file QC table, row 'instrument model'",
+        "preprint": "Methods, TMT-LC/LC-MS/MS paragraph",
+        "pride": "pride.json instruments",
+        "ols": "OLS MS:1002523 Q Exactive HF"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-560 (two columns)",
+      "value": "NT=Lys-C;AC=MS:1001309 and NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "preprint",
+        "pepxml"
+      ],
+      "evidence": "'Quantified protein samples (~0.1 mg per TMT channel) were digested with Lys-C (1:100 w/w, Wako, distributor, #121-05063) for 2 h at 21 C, followed by dilution to decrease urea to 2 M and trypsin digestion (1:50 w/w, Promega, #V5113) overnight at 21 C' - a two-enzyme digest, so one column per enzyme. The deposited pepXML records the search enzyme as tryptic ('specificity cut=\"KR\" no_cut=\"P\"'), which matches the trypsin step. The PRIDE record does not describe the digest (sdrf-tools reconcile MINOR cleavage_agent_unsupported).",
+      "locators": {
+        "preprint": "Methods, TMT-LC/LC-MS/MS paragraph",
+        "pepxml": "sample_enzyme name=\"tryptic\""
+      }
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] rows 1-560 (four columns)",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=TMTpro;AC=UNIMOD:2016;TA=K;MT=Fixed | NT=TMTpro;AC=UNIMOD:2016;PP=Any N-term;MT=Fixed",
+      "source_ids": [
+        "pepxml",
+        "preprint",
+        "ols"
+      ],
+      "evidence": "The deposited search (JUMP, MDK_Ins_F1.1.pepXML) lists aminoacid_modification M massdiff=15.99492 variable=Y, K massdiff=304.2071453 variable=N, C massdiff=57.02146 variable=N and terminal_modification n massdiff=304.2071453 variable=N. The preprint states the same chemistry: 'static mass shift (TMT tags of 229.16293 304.2071453 and Cys carbamidomethylation of 57.02146 on cysteine), dynamic mass shift (Met oxidation of 15.99492)'. UNIMOD:4 Carbamidomethyl, UNIMOD:35 Oxidation, UNIMOD:2016 TMTpro (its description covers the 18-plex mass tags). TMTpro labels lysine and every peptide N-terminus, hence two columns.",
+      "locators": {
+        "pepxml": "search_summary aminoacid_modification / terminal_modification",
+        "preprint": "Methods, search-parameters sentence",
+        "ols": "UNIMOD:2016, UNIMOD:4, UNIMOD:35"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pepxml",
+            "locator": "search_summary",
+            "value": "static 304.2071453 on K and on the N-terminus; 229.16293 not used"
+          },
+          {
+            "source_id": "preprint",
+            "locator": "Methods, search-parameters sentence",
+            "value": "static TMT tags of 229.16293 and 304.2071453"
+          }
+        ],
+        "chosen": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=TMTpro;AC=UNIMOD:2016;TA=K;MT=Fixed | NT=TMTpro;AC=UNIMOD:2016;PP=Any N-term;MT=Fixed",
+        "rejected": [
+          {
+            "source_id": "preprint",
+            "value": "static TMT tags of 229.16293 and 304.2071453"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "For the search settings the deposited parameter file outranks the paper Methods: the pepXML of these runs applies only the 304.2071453 (TMTpro) tag, and the deposited channel sheet says tmt18; the 229.16293 tag in the Methods sentence describes the platform protocol that also covered the TMT10-plex whole-proteome runs of the study."
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-560",
+      "value": "10 ppm",
+      "source_ids": [
+        "preprint"
+      ],
+      "evidence": "'Search parameters included precursor/product ion mass tolerance (+/- 10 ppm), full trypticity, ...' - the sentence states 10 ppm for both ion types.",
+      "locators": {
+        "preprint": "Methods, search-parameters sentence"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-560",
+      "value": "10 ppm",
+      "source_ids": [
+        "preprint"
+      ],
+      "evidence": "'Search parameters included precursor/product ion mass tolerance (+/- 10 ppm)' - the product-ion value of the same sentence. The RAW-file mass-error estimate in the sheet (5.75 ppm precursor, 3.33 ppm fragment) is instrument precision, not the search tolerance, so it is not written.",
+      "locators": {
+        "preprint": "Methods, search-parameters sentence"
+      }
+    },
+    {
+      "id": "dissociation",
+      "location": "comment[dissociation method] rows 1-560",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "prideqc",
+        "preprint",
+        "ols"
+      ],
+      "evidence": "The instrument method embedded in the 40 RAW files reports 'beam-type collision-induced dissociation (MS:1000422)' for 40/40 runs; the preprint says '20 data-dependent MS2 scans (... HCD, 32-35% normalized collision energy ...)'. MS:1000422 has the synonym HCD.",
+      "locators": {
+        "prideqc": "Raw-file QC table, row 'dissociation'",
+        "preprint": "Methods, TMT-LC/LC-MS/MS paragraph",
+        "ols": "OLS MS:1000422 beam-type collision-induced dissociation (synonym HCD)"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-560",
+      "value": "32 NCE;35 NCE",
+      "source_ids": [
+        "preprint",
+        "prideqc"
+      ],
+      "evidence": "The preprint: 'HCD, 32-35% normalized collision energy'; the RAW headers report 32 eV/normalized collision energy 32 for 40/40 runs, the lower end of that range.",
+      "locators": {
+        "preprint": "Methods, TMT-LC/LC-MS/MS paragraph",
+        "prideqc": "Raw-file QC table, row 'collision energy'"
+      }
+    },
+    {
+      "id": "fractionation",
+      "location": "comment[fractionation method] rows 1-560",
+      "value": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564",
+      "source_ids": [
+        "preprint",
+        "ols"
+      ],
+      "evidence": "'The pooled peptides were resolved by basic pH reverse phase LC on an XBridge C18 column (3.5 um beads, 4.6 mm x 25 cm, Waters; buffer A: 10 mM ammonium formate, pH 8.0; buffer B: 95% acetonitrile ... 40-concatenated fractions collected)' - high-pH reversed-phase chromatography (PRIDE:0000564).",
+      "locators": {
+        "preprint": "Methods, TMT-LC/LC-MS/MS paragraph",
+        "ols": "OLS PRIDE:0000564"
+      }
+    },
+    {
+      "id": "alkylation",
+      "location": "comment[alkylation reagent] rows 1-560",
+      "value": "NT=Iodoacetamide;AC=PRIDE:0000599",
+      "source_ids": [
+        "preprint",
+        "ols"
+      ],
+      "evidence": "'Cys residues were reduced and alkylated by iodoacetamide.' PRIDE:0000599 is labelled 'Iodoacetamide (IAA)' in OLS.",
+      "locators": {
+        "preprint": "Methods, TMT-LC/LC-MS/MS paragraph",
+        "ols": "OLS PRIDE:0000599"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-560",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "preprint",
+        "pride",
+        "prideqc"
+      ],
+      "evidence": "The preprint: '20 data-dependent MS2 scans (fixed first mass of 120 m/z, 60,000 resolution, ...)'; PRIDE experiment type Data-dependent acquisition (PRIDE:0000627); the RAW-file inference agrees ('Data-dependent acquisition', 40 runs).",
+      "locators": {
+        "preprint": "Methods, TMT-LC/LC-MS/MS paragraph",
+        "pride": "pride.json experimentTypes",
+        "prideqc": "Experimental design hints, acquisition method"
+      }
+    },
+    {
+      "id": "ms2-analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-560",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "preprint",
+        "ols"
+      ],
+      "evidence": "'20 data-dependent MS2 scans (fixed first mass of 120 m/z, 60,000 resolution, 1 x 105 AGC, ~110 ms maximal ion time, HCD ...)' - MS2 at 60,000 resolution is acquired in the Orbitrap; MS:1000484 orbitrap.",
+      "locators": {
+        "preprint": "Methods, TMT-LC/LC-MS/MS paragraph",
+        "ols": "OLS MS:1000484 orbitrap"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-560",
+      "value": "MDK_Ins_F1 ... MDK_Ins_F40 (file stem)",
+      "source_ids": [
+        "pridelist",
+        "spec"
+      ],
+      "evidence": "build derives assay name from the data-file stem; each of the 40 fractions is one assay shared by the 14 TMT channels.",
+      "locators": {
+        "pridelist": "files.json files[]",
+        "spec": "build.py assay name default"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-560",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "SDRF-Proteomics specification 2.0.0 (:spec-version: in spec/sdrf-proteomics/README.adoc); the core templates are pinned at their latest released version 2.0.0 (base, sample-metadata, ms-proteomics) and vertebrates at 1.1.0.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc, templates.yaml"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-560",
+      "value": "NT=base;VV=v2.0.0, NT=sample-metadata;VV=v2.0.0, NT=ms-proteomics;VV=v2.0.0, NT=vertebrates;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Technology MS-proteomics plus the mouse (vertebrates) organism template; base and sample-metadata are the core layers they extend. Versions as released in templates.yaml.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-560",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The SDRF was written by sdrf-tools build (sdrf-skills-tools 0.1.0) from samples.tsv and technical.tsv; values were curated by the annotating model from the cited sources.",
+      "locators": {
+        "spec": "/opt/sdrf-skills/pyproject.toml version 0.1.0"
+      }
+    }
+  ],
+  "limitations": [
+    "The preprint's supplementary files (Supplementary Data 1-7, bioRxiv 10.1101/2025.03.20.644383) were not retrieved; the design was settled from the deposited TMTchannel.txt and the Fig. 6f legend, so no value depends on them. A later pass may still read them.",
+    "PubMed ID 40166321 (PRIDE references) does not resolve in Europe PMC by EXT_ID; the record is found by DOI as preprint PPR992959 and no peer-reviewed version was located. Neither PMID nor journal citation is written into the SDRF.",
+    "PRIDE deposit PXD061104 holds one TMTpro 18-plex experiment whose channel sheet uses 14 channels (WT n=5, KO n=3, FAD n=3, FAD/KO n=3). The Fig. 6f design of the insoluble proteome is WT n=5, KO n=3, FAD n=7, FAD/KO n=7; the remaining FAD and FAD/KO mice are not in this deposit (the companion detergent-insoluble deposits are PXD045746 and PXD061103), so rows for them cannot exist here.",
+    "Reduction reagent: the Methods say only 'Cys residues were reduced and alkylated by iodoacetamide' and name no reducing agent; comment[reduction reagent] is therefore written as not available.",
+    "comment[technical replicate] is left out: the 40 runs are fractions of one injection of one pooled TMT sample, not repeat injections, and no per-sample reinjection is documented (single 1 in a column would be a placeholder).",
+    "A repair round fixed only the alkylation label: round 1 wrote the short name NT=Iodoacetamide and parse_sdrf warned that PRIDE:0000599 is not in its ontology list pride;ms, and an intermediate sdrf-tools check run compared against a short-name local label (expected 'Iodoacetamide', got 'Iodoacetamide (IAA)'). The accession was looked up rather than deleted - sdrf-tools ols PRIDE:0000599 returns 'Iodoacetamide (IAA)' - and the final file keeps NT=Iodoacetamide (IAA);AC=PRIDE:0000599, which both checkers accept: parse_sdrf then reports only two warnings (comment[technical replicate] absent, C57BL/6J not in ncbitaxon) and sdrf-tools check is CLEAN.",
+    "parse_sdrf validate-sdrf warns that C57BL/6J is 'not found in the given ontology list ncbitaxon'; strain or breed is free text in TERMS.tsv and C57BL/6J is the strain the preprint names, so the value is kept.",
+    "sdrf-tools reconcile raises one MINOR: the PRIDE record never describes the digest, so comment[cleavage agent details] rests on the preprint Methods and on the tryptic enzyme recorded in the deposited pepXML.",
+    "No deposited search-parameter file exists for this dataset (only pepXML result files); the search settings come from the preprint Methods sentence and from the search_summary header of MDK_Ins_F1.1.pepXML (read as a byte range, not downloaded whole).",
+    "sdrf-tools rules was run and reported no finding; it is available in this image."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[collision energy]",
+      "reason": "The Methods give a range ('HCD, 32-35% normalized collision energy') while the RAW headers report a single observed value (32); the written '32 NCE;35 NCE' is the range, not a per-run measurement.",
+      "candidate_sources": "prideqc (RAW headers of all 40 runs) or the instrument method in any of the 40 RAW files"
+    },
+    {
+      "column": "characteristics[organism part]",
+      "reason": "The paper says 'cortex' / 'cortical brain tissues' and the PRIDE dropdown says 'Brain'; the more specific UBERON:0000956 cerebral cortex is written, which assumes the cortical dissection reported in the Methods.",
+      "candidate_sources": "preprint Methods (Sarkosyl fractionation) and PRIDE title"
+    }
+  ]
+}

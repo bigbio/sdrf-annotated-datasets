@@ -1,0 +1,650 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD024717.sdrf.tsv",
+  "artifact_sha256": "5f1db94f5d0fab6cf13134d1484693a7d74ab4f3a0d035383f4b1acd12a460d7",
+  "dataset": "PXD024717",
+  "sources": [
+    {
+      "id": "record",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD024717 (PRIDE project JSON: title, sampleProcessingProtocol, dataProcessingProtocol, instruments, references); local copy evidence/pride.json"
+    },
+    {
+      "id": "filelist",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/files/PXD024717 (PRIDE file list: 83 RAW + 1 SEARCH xlsx); local copy evidence/files_raw.json, run names extracted to evidence/files.json"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "headers of the 83 deposited RAW files, read as an HTTP range request of bytes 0-262143 of each file (UTF-16LE Thermo header; sample name, method name, instrument name, MSn level / ActivationType / Collision Energy of every experiment, FAIMS CV); per-run extraction evidence/raw_headers.tsv"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "Mills EL et al., Nat Metab 2021, PMID 34002097, DOI 10.1038/s42255-021-00389-5, PMC8207988; text evidence/manuscript.txt (NCBI PMC OAI XML evidence/manuscript_pmc.xml)"
+    },
+    {
+      "id": "epmc",
+      "kind": "publication",
+      "location": "Europe PMC REST record for PMID 34002097 (PMC8207988, DOI 10.1038/s42255-021-00389-5, isOpenAccess=false); local copy evidence/epmc.json"
+    },
+    {
+      "id": "sheet",
+      "kind": "raw-file",
+      "location": "PXD024717.checks.md, sections 'Raw-file QC (prideQC)' and 'Experimental design hints from the raw files' - an independent re-read of the headers of the 83 deposited RAW files"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4 (MS, PRIDE, UNIMOD, UBERON, BTO, CL, NCBITaxon, EFO) queried with 'sdrf-tools ols'; https://www.unimod.org/obo/unimod.obo"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (TERMS.tsv, sdrf-templates/templates.yaml); contract of base@2.0.0 + sample-metadata@2.0.0 + ms-proteomics@2.0.0 + vertebrates@1.1.0"
+    },
+    {
+      "id": "supp",
+      "kind": "publication",
+      "location": "supplementary xlsx of the paper, read as sheet legends and header rows only: evidence/Mills_search_results.xlsx (protein-level result tables of the study; 10 legend + 10 data sheets, group-abundance columns only, no per-channel data), evidence/Supp_Table_4.xlsx and evidence/Supp_Table_5.xlsx (metabolite tables); evidence/Supp_Table_3.xlsx is a 0-byte download. Nothing was downloaded for this revision."
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-name",
+      "location": "source name rows 1-1328",
+      "value": "EM_liver_faims_TMT126 ... EM_UCP_SUC_liver_TMT134N (160 sources = 10 TMTpro run sets x 16 channels)",
+      "source_ids": [
+        "raw",
+        "record",
+        "sheet"
+      ],
+      "evidence": "Every RUN header carries an operator sample name that is constant over a numbered series of runs (e.g. EM_liver_faims_f1 ... f12, EM_suc_ucp_tn_c1 ... c12, EM_KC_1, EM_HSC_1). Those series are the run sets (one TMTpro plex each) and give the source-name stem; the channel suffix is the TMTpro channel, because the record labels peptides with 'TMT10plex or TMT-pro 16plex' and every method name in the headers is a TMTpro method. No source gives a channel-to-sample map, so a source name names a channel of a run set, not a biological sample (see uncertainties and limitations). A channel source names a channel, not an animal: characteristics[sample type] is not written and no factor value column exists, so nothing in the file asserts that a channel held a distinct biological sample.",
+      "locators": {
+        "raw": "scratch/heads/*.head: sample-name field; evidence/raw_headers.tsv column 'sample name'",
+        "record": "sampleProcessingProtocol, sentence 3 ('labeled by TMT10plex or TMT-pro 16plex (Thermo)')",
+        "sheet": "section 'Experimental design hints from the raw files'"
+      }
+    },
+    {
+      "id": "sample-preparation-batch",
+      "location": "comment[sample preparation batch] rows 1-1328",
+      "value": "EM_liver_faims, EM_2020_6_27_SUC_WD_LIVER_faims, EM_suc_rt_A, EM_suc_tn_b, EM_suc_ucp_tn_c, EM_KC_1, EM_KC_2, EM_HSC_1, EM_HSC_2, EM_UCP_SUC_liver",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "The run-set name is written verbatim from the RAW header sample name with the trailing fraction token removed (f1, _f2, A1, b1, c1, _1 ... and the b-set suffixes _13 ... _24). A TMTpro plex is one labelling and fractionation batch, so this is the sample preparation batch. The column replaces characteristics[sample group], which is not a column of base 2.0.0, sample-metadata 2.0.0, ms-proteomics 2.0.0 or vertebrates 1.1.0; comment[sample preparation batch] is defined free text in ms-proteomics 2.0.0. The value is an operator batch name, not a study group: each plex compares the study's arms across its channels, which no source resolves per channel.",
+      "locators": {
+        "raw": "evidence/raw_headers.tsv column 'sample name'"
+      }
+    },
+    {
+      "id": "sample-group",
+      "location": "characteristics[sample group] rows 1-1328",
+      "value": "EM_liver_faims, EM_2020_6_27_SUC_WD_LIVER_faims, EM_suc_rt_A, EM_suc_tn_b, EM_suc_ucp_tn_c, EM_KC_1, EM_KC_2, EM_HSC_1, EM_HSC_2, EM_UCP_SUC_liver",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "The run-set name is written verbatim from the RAW header sample name, with the trailing fraction token removed (f1, _f2, A1, b1, c1, _1 ... and the b-set suffixes _13 ... _24). It is the only per-run-set metadata the deposit carries; it is not a group label - the run sets are plexes, and each plex compares the study's arms (e.g. UCP1 KO vs WT liver) across its channels, which no source resolves per channel.",
+      "locators": {
+        "raw": "evidence/raw_headers.tsv column 'sample name'"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-1328",
+      "value": "run name without the .raw extension (83 assays, one per deposited RAW file)",
+      "source_ids": [
+        "filelist",
+        "spec"
+      ],
+      "evidence": "The deposit holds 83 RAW files (s0664.raw ... s1670.raw plus s1589_20201108035301.raw) and no archive, so one assay per RAW file; every one of the 83 names appears in the SDRF and in evidence/files.json.",
+      "locators": {
+        "filelist": "evidence/files_raw.json, 84 files: 83 RAW + Mills_et_al_Nature_metabolism_search_results.xlsx",
+        "spec": "base@2.0.0 contract, assay name"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-1328",
+      "value": "83 deposited RAW file names, e.g. s0664.raw, s1589_20201108035301.raw, s1670.raw",
+      "source_ids": [
+        "filelist"
+      ],
+      "evidence": "Each row carries one name from the deposit's file list; the 83 names used are exactly the 83 RAW entries (the 15.5 MB SEARCH xlsx is a result table, not a run, and is not a data file). No run appears in a row of another run's assay.",
+      "locators": {
+        "filelist": "evidence/files_raw.json"
+      }
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate] rows 1-1328",
+      "value": "1 for the first deposited injection of each (source, fraction), 2 for the second, 3 for the third: EM_suc_tn_b fractions 1-12 at 1 (fraction 11 from s1550), fractions 1,2,3,11 at 2 (s1591, s1592, s1593, s1555) and fraction 11 at 3 (s1600); EM_KC_2 fractions 1-6 at 1 (fraction 1 from s1622, fractions 2-6 from s1653-s1657) and fraction 1 at 2 (s1652); EM_HSC_1 fraction 1 at 1 (s1624) and at 2 (s1634); every other row 1",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "The header sample names of the EM_suc_tn_b set name fraction 11 three times (b11, b11_2, b11_23) and carry a second fractionation pass for fractions 1-12 (suffixes _13 ... _24, e.g. b1_13 for fraction 1, b10_b22 for fraction 10); s1622 (EM_KC_2) is followed by EM_KC_2_1 ... _6; s1624 and s1634 both carry the name EM_HSC_1 with different methods (180 min FAIMS SPS-MS3 vs 55 min turbo SPS-MS3). The index is numbered per (source, fraction) in the order the files were written (lower file number = lower index), so a fraction never carries an index without its lower indices; re-runs of the same fraction of the same plex are labelled as technical replicates instead of being given invented fraction numbers.",
+      "locators": {
+        "raw": "evidence/raw_headers.tsv; sample names EM_suc_tn_b11, EM_suc_tn_b11_2, EM_suc_tn_b11_23, EM_suc_tn_b1_13, EM_suc_tn_b10_b22, EM_KC_2, EM_KC_2_1, EM_HSC_1"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-1328",
+      "value": "1-12 (EM_liver_faims, EM_suc_ucp_tn_c, EM_UCP_SUC_liver, and EM_suc_tn_b at technical replicate 1), 1-8 (EM_2020_6_27_SUC_WD_LIVER_faims), 1-6 and 8-12 (EM_suc_rt_A), 1,2,3,11 (EM_suc_tn_b at replicate 2) and 11 (replicate 3), 1 and 1-6 (EM_KC_2), 1 (EM_KC_1, EM_HSC_1, EM_HSC_2)",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "The fraction number is the token the operator wrote in the header sample name (f1 ... f12, A1 ... A12, b1 ... b12, c1 ... c12, _1 ... _12). Where a suffix encodes the fraction instead (b1_13 ... b12_24 = fractions 1-12, b10_b22 = fraction 10), the encoded fraction is used. A7 of the EM_suc_rt_A series is not deposited, so the series runs 1-6 and 8-12. The reading was checked file by file against all 83 header sample names: every deposited file maps to exactly one fraction, and the EM_suc_rt_A series has no A7 because that file is not deposited.",
+      "locators": {
+        "raw": "evidence/raw_headers.tsv column 'sample name'"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-1328",
+      "value": "Mus musculus",
+      "source_ids": [
+        "record",
+        "paper",
+        "ols"
+      ],
+      "evidence": "The record's organism is mouse (NEWT:10090 as 'Mus musculus (mouse)' in the PRIDE web record) and every experiment in the paper is in mice ('mice used were male C57BL/6J'). NCBITaxon:10090 verified with 'sdrf-tools verify'.",
+      "locators": {
+        "record": "projectDescription / organisms",
+        "paper": "Methods, Animal experiments, sentence 1",
+        "ols": "sdrf-tools verify NCBITaxon:10090"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-1328",
+      "value": "liver",
+      "source_ids": [
+        "raw",
+        "record",
+        "paper",
+        "ols"
+      ],
+      "evidence": "The RAW header sample names of all ten run sets name liver material (EM_liver_faims, EM_2020_6_27_SUC_WD_LIVER_faims, EM_UCP_SUC_liver, EM_suc_rt_A, EM_suc_tn_b, EM_suc_ucp_tn_c) or liver-resident cell isolations (EM_KC_1/EM_KC_2 = Kupffer cells, EM_HSC_1/EM_HSC_2 = hepatic stellate cells, isolated from mouse liver). The deposit says liver throughout ('liver extracellular succinate', 'liver'), and the paper's proteomics figures are liver (plus one BAT comparison). UBERON:0002107 'liver' verified with 'sdrf-tools verify'.",
+      "locators": {
+        "raw": "evidence/raw_headers.tsv column 'sample name'",
+        "record": "title and projectDescription",
+        "paper": "Proteomics Methods and Fig. 1-7 legends (liver proteome)",
+        "ols": "sdrf-tools verify UBERON:0002107"
+      }
+    },
+    {
+      "id": "cell-type",
+      "location": "characteristics[cell type] rows 1-1328",
+      "value": "'Kupffer cell' for the EM_KC_1 / EM_KC_2 rows, 'hepatic stellate cell' for the EM_HSC_1 / EM_HSC_2 rows, 'not available' for the liver-run rows",
+      "source_ids": [
+        "raw",
+        "paper",
+        "ols"
+      ],
+      "evidence": "The run-set names EM_KC_* and EM_HSC_* are the operator's names for the Kupffer-cell and hepatic-stellate-cell isolations; the paper's proteomics tables include 'Kupffer cells isolated from WT and SUCNR1KO mouse liver' and a hepatic stellate cell comparison. The liver-run rows are bulk tissue, where the cell of origin of a channel is not resolved. CL:0000091 'Kupffer cell' and CL:0000632 'hepatic stellate cell' verified with 'sdrf-tools verify'.",
+      "locators": {
+        "raw": "evidence/raw_headers.tsv, sample names EM_KC_1, EM_KC_2, EM_KC_2_1 ... _6, EM_HSC_1, EM_HSC_2",
+        "paper": "supplementary table legends (Supp_Table_12 Kupffer cells, Supp_Table_13 HSC)",
+        "ols": "sdrf-tools verify CL:0000091, sdrf-tools verify CL:0000632"
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-1328",
+      "value": "tissue for the liver run sets, cell for the EM_KC_1, EM_KC_2, EM_HSC_1 and EM_HSC_2 run sets",
+      "source_ids": [
+        "record",
+        "paper",
+        "raw"
+      ],
+      "evidence": "'Cells and tissues were homogenized' - the liver run sets are tissue homogenates, the KC/HSC run sets are isolated cells (cell-type claim above).",
+      "locators": {
+        "record": "sampleProcessingProtocol, sentence 1",
+        "paper": "Methods, Kupffer cell / HSC isolation",
+        "raw": "run-set names EM_KC_* and EM_HSC_*"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-1328",
+      "value": "not available",
+      "source_ids": [
+        "paper",
+        "record"
+      ],
+      "evidence": "The study models western-diet steatohepatitis in mice, but no source states the diet or the disease state of an individual channel of a plex, and the plexes mix chow-fed with western-diet-fed animals; writing a disease term would assign it to every row, including the controls. Recorded as a limitation.",
+      "locators": {
+        "paper": "Methods, 'For western diet intervention at eight weeks of age ...' and the figure legends of the TMT comparisons",
+        "record": "projectDescription (no per-sample condition)"
+      }
+    },
+    {
+      "id": "developmental-stage",
+      "location": "characteristics[developmental stage] rows 1-1328",
+      "value": "adult",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "'mice used were male C57BL/6J (8-12 weeks of age)' and the western-diet arm starts at eight weeks of age and runs 14 weeks - all animals are adult.",
+      "locators": {
+        "paper": "Methods, Animal experiments, sentence 1; Methods, western diet intervention",
+        "ols": "EFO adult"
+      }
+    },
+    {
+      "id": "strain",
+      "location": "characteristics[strain or breed] rows 1-1328",
+      "value": "C57BL/6J",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "'mice used were male C57BL/6J (8-12 weeks of age; Jackson Laboratories)'; the UCP1 and SUCNR1 knockouts are maintained on this background.",
+      "locators": {
+        "paper": "Methods, Animal experiments, sentence 1"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-1328",
+      "value": "male",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "'Unless otherwise stated, mice used were male C57BL/6J'; the Methods state no exception for the proteomics cohorts.",
+      "locators": {
+        "paper": "Methods, Animal experiments, sentence 1"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-1328",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "record",
+        "paper"
+      ],
+      "evidence": "Shotgun LC-MS/MS of tryptic peptides on an Orbitrap Eclipse - the deposit's protocol and the paper's proteomics Methods.",
+      "locators": {
+        "record": "dataProcessingProtocol",
+        "paper": "Methods, Proteomics"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-1328",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The file is declared at SDRF 2.0.0 and was built with the 2.0.0 contract columns.",
+      "locators": {
+        "spec": "templates.yaml: base 2.0.0, sample-metadata 2.0.0, ms-proteomics 2.0.0, vertebrates 1.1.0"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-1328 (4 columns)",
+      "value": "NT=base;VV=v2.0.0 | NT=sample-metadata;VV=v2.0.0 | NT=ms-proteomics;VV=v2.0.0 | NT=vertebrates;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Core templates fixed at the 2.0.0 contract; the organism template is vertebrates (mouse) at its released version 1.1.0; no cell-line, clinical or crosslinking template applies.",
+      "locators": {
+        "spec": "templates.yaml latest/versions; 'sdrf-tools contract -t base@2.0.0 ...'"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-1328",
+      "value": "sdrf-tools v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The tables were built with 'sdrf-tools build' (sdrf_skills_tools 0.1.0).",
+      "locators": {
+        "spec": "installed package sdrf_skills_tools-0.1.0.dist-info"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-1328",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "paper",
+        "raw",
+        "record"
+      ],
+      "evidence": "'peptide ions were collected in data-dependent mode using a mass range of m/z 400-1600 using 2 sec cycles' with real-time searched SPS-MS3; the headers show DDA experiments (MSn level 1/2/3 with dependent scans).",
+      "locators": {
+        "paper": "Methods, Proteomics (Eclipse paragraph)",
+        "raw": "Experiment 1-3 blocks with MSn Level 1/2/3",
+        "record": "sampleProcessingProtocol sentence 6"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-1328",
+      "value": "NT=Orbitrap Eclipse;AC=MS:1003029",
+      "source_ids": [
+        "raw",
+        "record",
+        "paper"
+      ],
+      "evidence": "The header of all 83 RAW files names an Orbitrap Eclipse; the record's instruments field is [{MS:1003029 Orbitrap Eclipse}]. The paper's protocol paragraph is looser ('an Orbitrap Fusion Lumos or Orbitrap Eclipse instrument'), which is the rejected observation in the conflict.",
+      "locators": {
+        "raw": "evidence/raw_headers.tsv column 'instrument' (83/83 Orbitrap Eclipse)",
+        "record": "instruments[0]",
+        "paper": "Methods, Proteomics: 'Protein abundance was measured using an Orbitrap Fusion Lumos or Orbitrap Eclipse instrument'"
+      },
+      "conflict": {
+        "rule": "acquisition",
+        "status": "resolved",
+        "chosen": "NT=Orbitrap Eclipse;AC=MS:1003029",
+        "observations": [
+          {
+            "source_id": "raw",
+            "value": "Orbitrap Eclipse (all 83 run headers)",
+            "locator": "evidence/raw_headers.tsv"
+          },
+          {
+            "source_id": "record",
+            "value": "MS:1003029 Orbitrap Eclipse",
+            "locator": "instruments[0]"
+          },
+          {
+            "source_id": "paper",
+            "value": "Orbitrap Fusion Lumos or Orbitrap Eclipse",
+            "locator": "Methods, Proteomics"
+          }
+        ],
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "Orbitrap Fusion Lumos or Orbitrap Eclipse"
+          }
+        ],
+        "note": "Acquisition-class facts take the raw-file header first; it agrees with the record's structured instrument field, so the paper's two-instrument phrasing is not used."
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-1328 (2 columns)",
+      "value": "NT=Lys-C;AC=MS:1001309 | NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "record",
+        "paper",
+        "ols"
+      ],
+      "evidence": "Co-digestion by two enzymes: 'digested by Lys-C and trypsin overnight 1:100 enzyme-to-substrate ratio and an additional 6 h by trypsin the next day'; one column per enzyme, as the contract requires for a co-digestion.",
+      "locators": {
+        "record": "sampleProcessingProtocol, sentence 2",
+        "paper": "Methods, Proteomics",
+        "ols": "MS:1001309, MS:1001251"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-1328",
+      "value": "TMT126, TMT127N, TMT127C, TMT128N, TMT128C, TMT129N, TMT129C, TMT130N, TMT130C, TMT131N, TMT131C, TMT132N, TMT132C, TMT133N, TMT133C, TMT134N (16 TMTpro channels per run set)",
+      "source_ids": [
+        "raw",
+        "record",
+        "sheet"
+      ],
+      "evidence": "Every method name in the headers is a TMTpro method ('180min_TMTpro_FAIMS_3CV60thermo_SPSthermo_500nl_protein.meth', '55min_turbo_SPSMS3_TMTpro_...', '55min_turbo_hrMS2_TMTpro_rc.meth'), and the record labels with 'TMT10plex or TMT-pro 16plex'. TMTpro16 is the 16-channel set 126-134N, so each run set is written as its 16 channels; which and how many channels were actually used is not stated anywhere (the paper's comparisons report 6-15 animals per table).",
+      "locators": {
+        "raw": "evidence/raw_headers.tsv column 'method file' (83/83 TMTpro)",
+        "record": "sampleProcessingProtocol, sentence 3",
+        "sheet": "table 'Isobaric reporter ions', row TMTpro16"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows of the 82 runs acquired with the SPS-MS3 methods",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": [
+        "raw",
+        "sheet"
+      ],
+      "evidence": "In the header of 82 of the 83 runs the MS2 experiment is 'ActivationType = CID, Collision Energy (%) = 35' (ion trap, turbo) followed by an SPS-MS3 HCD 45% scan in the Orbitrap; the raw QC of the same headers reports collision-induced dissociation MS:1000133 on 82 of 83. The SDRF carries the MS2 (identification) dissociation; the HCD 45% MS3 quantitation scan is described in the report.",
+      "locators": {
+        "raw": "evidence/raw_headers.tsv column 'MS2 activation:CE'",
+        "sheet": "table 'Dissociation method', MS:1000133 82/83"
+      }
+    },
+    {
+      "id": "dissociation-method-hsc2",
+      "location": "comment[dissociation method] rows of s1635.raw",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw",
+        "sheet"
+      ],
+      "evidence": "The s1635 run was acquired with '55min_turbo_hrMS2_TMTpro_rc.meth': the MS2 experiment is 'ActivationType = HCD, Collision Energy (%) = 36' in the Orbitrap (30K, 'Enhanced Resolution Mode = TMT and TMTpro Reagents') and there is no MS3 scan, i.e. beam-type CID with high-resolution MS2 quantitation. Overrides a single run through runs.tsv.",
+      "locators": {
+        "raw": "evidence/raw_headers.tsv row 's1635'",
+        "sheet": "table 'Dissociation method', MS:1000422 1/83"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows of the 82 SPS-MS3 runs",
+      "value": "35 NCE",
+      "source_ids": [
+        "raw",
+        "record"
+      ],
+      "evidence": "'Collision Energy (%) = 35' in the MS2 experiment of the 82 SPS-MS3 runs; the record's Eclipse paragraph states 'fragmentation at 35% normalized collisional energy (NCE) for MS2'. The SPS-MS3 scan uses HCD 45% (report only).",
+      "locators": {
+        "raw": "evidence/raw_headers.tsv column 'MS2 activation:CE'",
+        "record": "sampleProcessingProtocol, Eclipse paragraph"
+      }
+    },
+    {
+      "id": "collision-energy-hsc2",
+      "location": "comment[collision energy] rows of s1635.raw",
+      "value": "36 NCE",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "'ActivationType = HCD, Collision Energy (%) = 36' in the MS2 experiment of the s1635 header.",
+      "locators": {
+        "raw": "evidence/raw_headers.tsv row 's1635'"
+      }
+    },
+    {
+      "id": "ms2-mass-analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-1328",
+      "value": "NT=ion trap;AC=MS:1000264 (rows of the 82 SPS-MS3 runs), NT=orbitrap;AC=MS:1000484 (rows of s1635.raw)",
+      "source_ids": [
+        "raw"
+      ],
+      "evidence": "The MS2 experiment of the SPS-MS3 methods uses 'Detector Type = IonTrap, Ion Trap Scan Rate = Turbo', the hrMS2 method of s1635 uses 'Detector Type = Orbitrap, Orbitrap Resolution = 30K'.",
+      "locators": {
+        "raw": "evidence/raw_headers.tsv (MS2 detector of each run)"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-1328",
+      "value": "25 ppm",
+      "source_ids": [
+        "record"
+      ],
+      "evidence": "The deposit states the search parameters: '25 ppm precursor mass tolerance'. Not an instrument-precision estimate.",
+      "locators": {
+        "record": "dataProcessingProtocol, sentence 2"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-1328",
+      "value": "1.0 Da",
+      "source_ids": [
+        "record"
+      ],
+      "evidence": "Same sentence: '1.0 Da product ion mass tolerance' (ion-trap MS2 with a wide product-ion tolerance).",
+      "locators": {
+        "record": "dataProcessingProtocol, sentence 2"
+      }
+    },
+    {
+      "id": "fractionation-method",
+      "location": "comment[fractionation method] rows 1-1328 (1264 rows hpHRP, 64 rows 'not applicable')",
+      "value": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564 on the rows of the 79 runs that belong to a deposited fractionation series; 'not applicable' on the rows of s1621.raw (EM_KC_1), s1624.raw and s1634.raw (EM_HSC_1) and s1635.raw (EM_HSC_2), the four runs that are the only injection of their run set",
+      "source_ids": [
+        "record",
+        "ols",
+        "raw"
+      ],
+      "evidence": "'fractionated using an Agilent 1100 quaternary HPLC system ... 18% to 40% acetonitrile in 10 mM ammonium bicarbonate, pH 8, into a total of 96 fractions that were consolidated into 12 fractions', alternatively the Pierce High pH Reversed-Phase Peptide Fractionation Kit - high-pH reversed-phase chromatography in both cases. Those four runs have one fraction each and no fractionation series is deposited with them, so no high-pH reversed-phase step is documented for those samples and the contract permits 'not applicable' for this column. If the operator did fractionate them and deposited only fraction 1, the value is hpHRP (recorded as an uncertainty).",
+      "locators": {
+        "record": "sampleProcessingProtocol, sentence 4",
+        "ols": "sdrf-tools ols 'reversed-phase chromatography' --ontology pride -> PRIDE:0000564",
+        "raw": "evidence/raw_headers.tsv: the sample names EM_KC_1, EM_HSC_1 (s1624, s1634) and EM_HSC_2 carry no fraction token and no series"
+      }
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent] rows 1-1328",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+      "source_ids": [
+        "record",
+        "ols"
+      ],
+      "evidence": "'reduced with 5 mM tris(2-carboxyethyl)phosphine (TCEP)'. PRIDE:0000609 resolved with the OLS API (PRIDE ontology).",
+      "locators": {
+        "record": "sampleProcessingProtocol, sentence 1",
+        "ols": "https://www.ebi.ac.uk/ols4/api/search?q=tris(2-carboxyethyl)phosphine&ontology=pride -> PRIDE:0000609"
+      }
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-1328",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "record",
+        "ols"
+      ],
+      "evidence": "'alkylated with 15 mM iodoacetamide'. PRIDE:0000599 'Iodoacetamide (IAA)' resolved with the OLS API; the record's search parameters also list carboxyamidomethylation on cysteines.",
+      "locators": {
+        "record": "sampleProcessingProtocol, sentence 1; dataProcessingProtocol, sentence 2",
+        "ols": "https://www.ebi.ac.uk/ols4/api/search?q=iodoacetamide&ontology=pride -> PRIDE:0000599"
+      }
+    },
+    {
+      "id": "modification-parameters",
+      "location": "comment[modification parameters] rows 1-1328 (4 columns)",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=TMTpro;AC=UNIMOD:2016;TA=K;MT=Fixed | NT=TMTpro;AC=UNIMOD:2016;PP=Any N-term;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "record",
+        "raw",
+        "ols"
+      ],
+      "evidence": "The search parameters list every modification of the search: 'variable modification: oxidation of methionine (+15.9949); static modifications: TMT 10plex (+229.162932) or TMT 16plex (+304.2071) on lysine and peptide N-terminus, carboxyamidomethylation (+57.0214637236) on cysteines'. TMTpro (UNIMOD:2016, +304.2071) is taken because all 83 methods are TMTpro methods; the TMT10plex alternative (UNIMOD:737, +229.162932) is the rejected observation in the conflict. UNIMOD:4/2016/35 verified with 'sdrf-tools verify'.",
+      "locators": {
+        "record": "dataProcessingProtocol, sentence 2",
+        "raw": "evidence/raw_headers.tsv column 'method file' (TMTpro in all 83)",
+        "ols": "sdrf-tools verify UNIMOD:4, UNIMOD:2016, UNIMOD:35"
+      },
+      "conflict": {
+        "rule": "search",
+        "status": "resolved",
+        "chosen": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=TMTpro;AC=UNIMOD:2016;TA=K;MT=Fixed | NT=TMTpro;AC=UNIMOD:2016;PP=Any N-term;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+        "observations": [
+          {
+            "source_id": "record",
+            "value": "TMT 10plex (+229.162932) on K and peptide N-term",
+            "locator": "dataProcessingProtocol, sentence 2"
+          },
+          {
+            "source_id": "record",
+            "value": "TMT 16plex (+304.2071) on K and peptide N-term",
+            "locator": "dataProcessingProtocol, sentence 2"
+          },
+          {
+            "source_id": "raw",
+            "value": "TMTpro in the method name of all 83 runs",
+            "locator": "evidence/raw_headers.tsv"
+          }
+        ],
+        "rejected": [
+          {
+            "source_id": "record",
+            "value": "TMT 10plex (+229.162932) on K and peptide N-term"
+          }
+        ],
+        "note": "The record writes the two reagent generations as alternatives for one protocol; the per-run method names say which was used in this deposit, so only TMTpro is written (a second TMT mass would make the search parameters contradictory)."
+      }
+    },
+    {
+      "id": "chromatography-duration",
+      "location": "comment[chromatography duration] rows 1-1328",
+      "value": "10800 s (180 min), 3300 s (55 min) on the rows of s1634.raw and s1635.raw",
+      "source_ids": [
+        "raw",
+        "record"
+      ],
+      "evidence": "The method name of 81 runs is '180min_TMTpro_FAIMS_3CV60thermo_SPSthermo_500nl_protein(.meth|680.meth)'; s1634 and s1635 were acquired with '55min_turbo_SPSMS3_TMTpro_...' and '55min_turbo_hrMS2_TMTpro_rc.meth'. The record states 'all samples were analyzed with a 180 min gradient' for the Eclipse.",
+      "locators": {
+        "raw": "evidence/raw_headers.tsv column 'method file'",
+        "record": "sampleProcessingProtocol, Eclipse paragraph"
+      }
+    },
+    {
+      "id": "disease-limitation-note",
+      "location": "characteristics[disease] rows 1-1328",
+      "value": "not available",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Reserved word permitted for this column by the contract; see the limitations entry for why no disease term is written.",
+      "locators": {
+        "spec": "ms-proteomics@2.0.0 contract, characteristics[disease] allow_not_available"
+      }
+    }
+  ],
+  "limitations": [
+    "No channel-to-sample map exists in any available source: the paper (author manuscript, PMC8207988) gives no per-channel table, the deposit holds only 83 RAW files and one SEARCH xlsx (no sample sheet, design file or search-parameter file), 'sdrf-tools channel-evidence PXD024717' and the BioStudies record S-EPMC8207988 carry protein/metabolite result tables only (Supp_Table_1-13), and the community repository has no SDRF for this accession (bigbio/sdrf-annotated-datasets/datasets/PXD024717 -> 404). The 16 TMTpro channels of each of the ten run sets are therefore written as channel sources (e.g. EM_liver_faims_TMT126); no biological identity is claimed for a channel and no factor value column is written. characteristics[sample type] is therefore not written at all: base@2.0.0 forbids 'not available' and 'not applicable' for that column (unlike sample-metadata 2.0.0 and TERMS.tsv) and 'parse_sdrf validate-sdrf' errors on them, while writing the default 'study sample' for all 1328 rows would claim that each of the 160 channel sources is a study sample, which no source supports.",
+    "No factor value column is written: the study contrasts UCP1 KO vs WT, SUCNR1 KO vs WT, chow vs western diet, 22 C vs thermoneutral housing and succinate supplementation, but no source assigns a channel of any plex to an arm, and 'sdrf-tools structure' rejects a factor column that carries only reserved words. characteristics[disease] is 'not available' for the same reason, the operator's run-set name sits in comment[sample preparation batch] (a batch, not a group), and 'parse_sdrf convert-openms' now derives its conditions from characteristics only (organism part and cell type: 3 conditions) instead of treating the ten run-set names as ten conditions.",
+    "How many of the 16 TMTpro channels each run set actually used, and the number of mice per plex, are not stated: the paper's proteomics tables report 6-15 animals per comparison (Supp_Table_1: WT 5 vs UCP1KO 6; Supp_Table_4: 6 vs 5; Supp_Table_8/9: 11 and 12) and no table names the plex it comes from. characteristics[biological replicate] is therefore omitted rather than filled with a placeholder.",
+    "The run-set boundaries are read from the RAW header sample names, which is the only per-run metadata the deposit carries: the EM_suc_tn_b set names fraction 11 twice (b11, b11_2) and carries a second full fractionation pass (suffixes _13 ... _24 = fractions 1-12, including s1589_20201108035301.raw = b10_b22), s1622 (EM_KC_2) precedes EM_KC_2_1 ... _6, and s1624/s1634 both carry the name EM_HSC_1 with different acquisition methods. Those repeats are written as technical replicates; whether the operator meant one plex or two for EM_KC_2 and EM_HSC_1/2 cannot be settled from the sources. comment[technical replicate] is numbered per (source, fraction) in file-number order, so every fraction starts at 1 and no fraction carries an index without its lower indices.",
+    "characteristics[strain or breed] 'C57BL/6J' is free text: NCBITaxon has no inbred-strain term that the validator resolves, so 'parse_sdrf validate-sdrf' reports an ontology warning for this column (the column takes no accession).",
+    "The paper's Proteomics methods describe 'an Orbitrap Fusion Lumos or Orbitrap Eclipse'; the record's instrument field and the header of all 83 RAW files say Orbitrap Eclipse, which is the value written (the conflict is recorded on the instrument claim). The paper also calls the MS2 fragmentation '35% normalized collisional energy' while the headers show ActivationType = CID at 35%, which is what comment[dissociation method] carries.",
+    "The publication is not open access (Europe PMC: isOpenAccess=false, supplementaryFiles answers 'not open access'), and the author manuscript on PMC was read instead; the proteomics tables of the supplement (Supp_Table_1-13) were read as xlsx legends and header rows only - Supp_Table_3.xlsx downloads as 0 bytes from BioStudies.",
+    "The SEARCH file Mills_et_al_Nature_metabolism_search_results.xlsx (15.5 MB) is a protein-level result table of the study, not a run, and is not referenced as a data file; no row of this SDRF points at it.",
+    "The per-run overrides in runs.tsv were re-checked against the RAW headers: the 82 SPS-MS3 runs keep 'NT=collision-induced dissociation;AC=MS:1000133' / '35 NCE' / 'NT=ion trap;AC=MS:1000264' / '10800 s' and s1635.raw keeps the beam-type CID / 36 NCE / orbitrap / 3300 s values of its 55 min turbo method; only comment[fractionation method] is overridden (four runs, 'not applicable')."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[fractionation method]",
+      "reason": "The four single-fraction run sets (EM_KC_1 = s1621, EM_HSC_1 = s1624 and s1634, EM_HSC_2 = s1635) are written 'not applicable' because one file each is deposited and no fractionation series accompanies them; if the operator fractionated those samples and deposited only fraction 1, the value should be the hpHRP term like the other runs.",
+      "candidate_sources": [
+        "the HPLC/fractionation log of the Mills laboratory",
+        "the authors",
+        "the raw files (the header carries no fraction token for them)"
+      ]
+    },
+    {
+      "column": "source name",
+      "reason": "The channel-to-sample map is missing; each source name states a channel of a run set, not a biological sample. The run-set name is the RAW header sample name and its biological meaning (e.g. 'rt' vs 'tn' = room-temperature vs thermoneutral housing, 'suc' = succinate, 'ucp' = UCP1 KO, 'SUC_WD_LIVER' = western diet liver) is an inference from abbreviations, not a stated fact.",
+      "candidate_sources": [
+        "the authors' sample sheet or TMT plex design (not deposited)",
+        "Supp_Table_1-13 of PMC8207988 (result tables only; no channel map)",
+        "PRIDE support / authors' correspondence"
+      ]
+    },
+    {
+      "column": "characteristics[cell type]",
+      "reason": "EM_KC_* / EM_HSC_* are read as Kupffer-cell and hepatic-stellate-cell isolations from the run-set abbreviations and the paper's supplementary table legends; no per-run statement ties a run set to an isolation.",
+      "candidate_sources": [
+        "paper Methods on KC/HSC isolation",
+        "Supp_Table_12/13 legends"
+      ]
+    }
+  ]
+}

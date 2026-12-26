@@ -1,0 +1,586 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD061208.sdrf.tsv",
+  "artifact_sha256": "f6bfe982b6fd1f21e6516ec3c29f3a9205721953e55fc4f48acbc658aed34e9a",
+  "dataset": "PXD061208",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD061208 (saved as evidence/pride.json)",
+      "sha256": "50017bbdbb47cb3d0a55da036664b163e6e55209905f15c57746ca57e6bd8518"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD061208/files/all (saved as evidence/files.json)",
+      "sha256": "2c5177c899e4783bf35151bf347cc7580391f1b1862c8908e6a31d3ed38012e0"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "Wu et al., Adv Sci 2026:e79005, doi 10.1002/advs.79005, PMID 43098945, PMCID PMC13811986 (saved as evidence/manuscript.txt)",
+      "sha256": "5f64d9cbc2500100886b72910576510c795524fb811a32c1f08f83907246ff52"
+    },
+    {
+      "id": "pdparams",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD061208/Exploris04301-SKY-WXP-20231008-FGFR-1.pdResult, read with `sdrf-tools search-params` (saved as evidence/PXD061208.search-params.txt)",
+      "sha256": "4d0da30bba006f02193f15ae9b131d69ec252701e769c8fd8be114d6a5d3907f"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD061208/Exploris04301-SKY-WXP-20231008-FGFR-1.raw, first 8 MiB of the header and method block (saved as evidence/raw_header_Exploris04301-SKY-WXP-20231008-FGFR-1.txt)",
+      "sha256": "dfc546d6b6870f160e3b90102d37682b6b55e8ce9528de246263874a15b1a7fb"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "Cellosaurus CVCL_0023 (A-549), read with `sdrf-tools cellline lookup A549`"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "sdrf-proteomics specification at $SDRF_SKILLS_ROOT/spec/sdrf-proteomics: base, sample-metadata and ms-proteomics v2.0.0, human and cell-lines v1.1.0, TERMS.tsv"
+    }
+  ],
+  "claims": [
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-11",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "cellosaurus"
+      ],
+      "evidence": "PRIDE organisms lists NEWT:9606 Homo sapiens (human); the paper works with the human cell line A549 and searched a human UniProt database (75,004 entries, Methods line 124); Cellosaurus gives the species of A549 as Homo sapiens."
+    },
+    {
+      "id": "organism_part",
+      "location": "characteristics[organism part] rows 1-11",
+      "value": "lung",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus records the tissue of origin of A549 as Lung (UBERON:0002048); the paper calls A549 'the A549 lung cancer cell line' (line 131) and every run comes from A549. The record's organismParts field gives 'Epithelial cell' (CL:0000066) and 'Cell culture' (BTO:0000214): a cell type and a culture condition, not a tissue.",
+      "locators": {
+        "manuscript": "Results line 131: 'the A549 lung cancer cell line'",
+        "pride": "organismParts[0] CL:0000066 Epithelial cell; organismParts[1] BTO:0000214 Cell culture",
+        "cellosaurus": "CVCL_0023, Tissue: Lung"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "organismParts[0]",
+            "value": "Epithelial cell"
+          },
+          {
+            "source_id": "pride",
+            "locator": "organismParts[1]",
+            "value": "Cell culture"
+          },
+          {
+            "source_id": "cellosaurus",
+            "locator": "CVCL_0023, Tissue",
+            "value": "Lung"
+          },
+          {
+            "source_id": "manuscript",
+            "locator": "Results line 131",
+            "value": "lung (A549 lung cancer cell line)"
+          }
+        ],
+        "chosen": "lung",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Epithelial cell"
+          },
+          {
+            "source_id": "pride",
+            "value": "Cell culture"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "For a sample property the paper outranks the archive structured field; the paper places A549 in the lung, and Cellosaurus' curated tissue of origin agrees. The rejected values are PRIDE dropdown options that name a cell shape and a culture condition, not a tissue, so they cannot be written as an organism part."
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-11",
+      "value": "lung adenocarcinoma",
+      "source_ids": [
+        "cellosaurus",
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "Cellosaurus records the disease of A549 as lung adenocarcinoma (MONDO:0005061); the paper describes A549 as a lung cancer cell line (line 131) and the fusion variants as recurrent in primary lung adenocarcinoma (line 129). The record's structured field gives the coarser parent group non-small cell lung carcinoma (DOID:3908), of which adenocarcinoma is a subtype, so the finer value is written without contradicting the field.",
+      "locators": {
+        "cellosaurus": "CVCL_0023, Disease: Lung adenocarcinoma",
+        "manuscript": "Results lines 129 and 131",
+        "pride": "diseases[0] DOID:3908 Non-small cell lung carcinoma"
+      }
+    },
+    {
+      "id": "age",
+      "location": "characteristics[age] rows 1-11",
+      "value": "58Y",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus gives the donor age of A549 as 58Y; the age belongs to the donor of the cell line, which is the individual behind every run.",
+      "locators": {
+        "cellosaurus": "CVCL_0023, Age: 58Y"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-11",
+      "value": "male",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus gives the donor sex of A549 as Male.",
+      "locators": {
+        "cellosaurus": "CVCL_0023, Sex: Male"
+      }
+    },
+    {
+      "id": "cell_line",
+      "location": "characteristics[cell line] rows 1-11",
+      "value": "A549",
+      "source_ids": [
+        "manuscript",
+        "cellosaurus"
+      ],
+      "evidence": "Methods line 122: 'the cells A549 transduced with the lentivirus expressing Flag-FGFR3, Flag-FTS or Flag-FTL'; Cellosaurus CVCL_0023 is A-549 (synonym A549). The template writes the cell line as CLO:0001601 A549 cell.",
+      "locators": {
+        "manuscript": "Methods, line 122",
+        "cellosaurus": "CVCL_0023, Name: A-549, synonym A549"
+      }
+    },
+    {
+      "id": "cellosaurus_accession",
+      "location": "characteristics[cellosaurus accession] rows 1-11",
+      "value": "CVCL_0023",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "`sdrf-tools cellline lookup A549` resolves A549 to Cellosaurus CVCL_0023.",
+      "locators": {
+        "cellosaurus": "CVCL_0023"
+      }
+    },
+    {
+      "id": "cellosaurus_name",
+      "location": "characteristics[cellosaurus name] rows 1-11",
+      "value": "A-549",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "The Cellosaurus accession CVCL_0023 carries the name A-549; 'A549' is its synonym, so the preferred name is written in the cellosaurus name column.",
+      "locators": {
+        "cellosaurus": "CVCL_0023, Name: A-549"
+      }
+    },
+    {
+      "id": "culture_medium",
+      "location": "characteristics[culture medium] rows 1-11",
+      "value": "Roswell Park Memorial Institute 1640 Medium",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "Methods, cell culture (line 76): 'LTEP-a-2 and A549 cells were cultured in 1640 and supplemented with 1x penicillin/streptomycin (Gibco), 10% FBS (HyClone), and 6 mmol/L L-glutamine'. The base medium is written with the NCIT term for RPMI 1640 (NCIT:C178973) that the template expects; the supplements are not part of the term and are not written.",
+      "locators": {
+        "manuscript": "Materials and Methods, Cell culture, line 76"
+      }
+    },
+    {
+      "id": "material_type",
+      "location": "characteristics[material type] rows 1-11",
+      "value": "cell line",
+      "source_ids": [
+        "cellosaurus",
+        "manuscript"
+      ],
+      "evidence": "A549 is an established immortalised human cell line (Cellosaurus CVCL_0023) grown in culture (Methods line 76) and all 11 runs come from it, so the material type is 'cell line'."
+    },
+    {
+      "id": "enrichment_process",
+      "location": "characteristics[enrichment process] rows 1-11",
+      "value": "immunoprecipitation",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "Methods line 122: 'Immunocomplexes captured on M2-FLAG beads (sigma) were washed with lysis buffer'; the record's sampleProcessingProtocol says the same. Every run is therefore an anti-Flag immunoprecipitation.",
+      "locators": {
+        "manuscript": "Methods, line 122",
+        "pride": "sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "sample_type",
+      "location": "characteristics[sample type] rows 1-11",
+      "value": "study sample",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "The deposit describes 11 anti-Flag IP-MS runs of A549 cells expressing Flag-FGFR3, Flag-FTS or Flag-FTL (Methods line 122); no source describes a control, blank, reference channel or single-cell sample, so the default 'study sample' holds for every row."
+    },
+    {
+      "id": "biological_replicate",
+      "location": "characteristics[biological replicate] rows 1-11",
+      "value": "1-4 within each construct (Flag-FGFR3 1-4, Flag-FTS 1-3, Flag-FTL 1-4)",
+      "source_ids": [
+        "manuscript",
+        "pride-files"
+      ],
+      "evidence": "Methods line 122: 'performed on three or four replicates for each condition'; Figure 5A caption: 'IP-MS in A549 cells expressing Flag-FT (n = 3 and 4 for FTS and FTL, respectively) or Flag-FGFR3 (n = 4)'. The deposit holds 4 FGFR, 3 FTS and 4 FTL raw files, matching those counts; the replicate number of each row is the suffix of its data file (-1 ... -4).",
+      "locators": {
+        "manuscript": "Methods line 122 and Figure 5A caption (line 151)",
+        "pride-files": "evidence/files.json: four *-FGFR-*.raw, three *-FTS-*.raw, four *-FTL-*.raw"
+      }
+    },
+    {
+      "id": "expressed_construct",
+      "location": "characteristics[expressed construct] rows 1-11",
+      "value": "Flag-FGFR3 (rows 1-4), Flag-FTS (rows 5-7), Flag-FTL (rows 8-11)",
+      "source_ids": [
+        "manuscript",
+        "pride-files"
+      ],
+      "evidence": "Methods line 122 names the three lentiviral constructs 'Flag-FGFR3, Flag-FTS or Flag-FTL'; Figure 5A gives their replicate counts (4/3/4), which match the FGFR/FTS/FTL tokens and per-token file counts of the deposited raw files.",
+      "locators": {
+        "manuscript": "Methods line 122; Figure 5A caption (line 151)",
+        "pride-files": "evidence/files.json file names"
+      }
+    },
+    {
+      "id": "factor_expressed_construct",
+      "location": "factor value[expressed construct] rows 1-11",
+      "value": "Flag-FGFR3 (rows 1-4), Flag-FTS (rows 5-7), Flag-FTL (rows 8-11)",
+      "source_ids": [
+        "manuscript",
+        "pride-files"
+      ],
+      "evidence": "The comparison of the experiment is between cells expressing the three Flag-tagged constructs: Figure 5A plots 'IPs from Flag-FT and Flag-FGFR3 expressing cells' and Methods line 122 lists the three constructs as the only condition variable; the file names carry the same three tokens.",
+      "locators": {
+        "manuscript": "Results line 150, Figure 5A caption (line 151), Methods line 122",
+        "pride-files": "evidence/files.json file names"
+      }
+    },
+    {
+      "id": "data_file",
+      "location": "comment[data file] rows 1-11",
+      "value": "the 11 deposited .raw names, used verbatim",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "The 11 data file values are exactly the .raw entries of the deposit's file list, one row per run in deposit order.",
+      "locators": {
+        "pride-files": "evidence/files.json: raw file names"
+      }
+    },
+    {
+      "id": "assay_name",
+      "location": "assay name rows 1-11",
+      "value": "file stem of comment[data file], one assay per run",
+      "source_ids": [
+        "pride-files",
+        "spec"
+      ],
+      "evidence": "Each run is a separate label-free acquisition of one sample, so the file stem identifies the assay; `sdrf-tools build` derived each assay name from its comment[data file] value, keeping (source name, assay name, comment[label]) unique."
+    },
+    {
+      "id": "technology_type",
+      "location": "technology type rows 1-11",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec",
+        "manuscript"
+      ],
+      "evidence": "The ms-proteomics template fixes this value; the samples were analysed by LC-MS/MS (Methods, LC-MS analysis, line 123).",
+      "locators": {
+        "manuscript": "Methods, line 123"
+      }
+    },
+    {
+      "id": "sdrf_version",
+      "location": "comment[sdrf version] rows 1-11",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The table is written to the SDRF 2.0.0 specification, so comment[sdrf version] declares v2.0.0."
+    },
+    {
+      "id": "sdrf_template",
+      "location": "comment[sdrf template] columns 1-5, rows 1-11",
+      "value": "NT=base;VV=v2.0.0, NT=sample-metadata;VV=v2.0.0, NT=ms-proteomics;VV=v2.0.0, NT=human;VV=v1.1.0, NT=cell-lines;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "base, sample-metadata and ms-proteomics are declared at their current release v2.0.0; the human and cell-lines templates are declared at their latest released version v1.1.0."
+    },
+    {
+      "id": "annotation_tool",
+      "location": "comment[sdrf annotation tool] rows 1-11",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The specification asks for the tool that produced the table in the NT=name;VV=vX.Y.Z pattern; this table was built and checked with sdrf-tools v0.1.0 (`build`, then `structure`, `check`, `reconcile`, `rules`)."
+    },
+    {
+      "id": "acquisition_method",
+      "location": "comment[proteomics data acquisition method] rows 1-11",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "raw",
+        "manuscript"
+      ],
+      "evidence": "The raw method block holds ddMSn scan events ('Scan MasterScan', 'Scan ddMSnScan') with FAIMS compensation voltages -40 V and -60 V, i.e. precursor-triggered MS2; Methods line 123 adds the DDA parameters (charge states 2-7, 45 s dynamic exclusion, 1 s cycle time).",
+      "locators": {
+        "raw": "method block: Scan MasterScan / Scan ddMSnScan, FAIMS CV = -40, FAIMS CV = -60",
+        "manuscript": "Methods, line 123"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-11",
+      "value": "NT=Orbitrap Exploris 480;AC=MS:1003028",
+      "source_ids": [
+        "raw",
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "All three sources agree: the raw header contains 'Orbitrap Exploris 480' and 'Orbitrap Exploris 480 Method Summary'; Methods line 123 names an 'Orbitrap Exploris480 mass spectrometer'; the record's instruments field lists MS:1003028 Orbitrap Exploris 480.",
+      "locators": {
+        "raw": "instrument header strings",
+        "manuscript": "Methods, line 123",
+        "pride": "instruments[0] MS:1003028"
+      }
+    },
+    {
+      "id": "cleavage_agent",
+      "location": "comment[cleavage agent details] rows 1-11",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "pdparams"
+      ],
+      "evidence": "Methods line 122: 'the digestion was carried out with trypsin (enzyme/protein as 1:50) at 37 C for 12 h'; the record's sampleProcessingProtocol says the same. The deposited Protein Discoverer 2.4 / Mascot 2.7.0 workflow used the search rule Trypsin/P (MS:1001313), i.e. trypsin with the proline rule; per the Preparation class the digest enzyme is written in the column and the search rule is recorded here rather than as a second enzyme.",
+      "locators": {
+        "manuscript": "Methods, line 122",
+        "pride": "sampleProcessingProtocol",
+        "pdparams": "Mascot node: 'Enzyme: Trypsin/P'; comment[cleavage agent details] NT=Trypsin/P;AC=MS:1001313"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-11",
+      "value": "label free sample",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "Methods line 122: 'Label-free quantitative (LFQ) mass-spectrometric analysis'; Results line 150: 'immunoprecipitation followed by label-free quantitative mass spectrometry (IP-MS)'; the record's quantificationMethods gives Protein Abundance Index (PRIDE:0000437), a label-free spectral-count measure, so it names the quantification method and not a labelling reagent, and no isotope reagent is described anywhere.",
+      "locators": {
+        "manuscript": "Methods line 122; Results line 150",
+        "pride": "quantificationMethods[0] PRIDE:0000437"
+      }
+    },
+    {
+      "id": "fraction_identifier",
+      "location": "comment[fraction identifier] rows 1-11",
+      "value": "1",
+      "source_ids": [
+        "manuscript",
+        "pride-files"
+      ],
+      "evidence": "Methods line 123 describes a one-column nanoflow system with a single 65-min gradient per sample and no fractionation or gel slicing; the deposit holds one .raw per biological replicate and no fraction numbering, so every run is fraction 1.",
+      "locators": {
+        "manuscript": "Methods, LC-MS analysis, line 123",
+        "pride-files": "evidence/files.json: one .raw per replicate"
+      }
+    },
+    {
+      "id": "dissociation_method",
+      "location": "comment[dissociation method] rows 1-11",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "manuscript",
+        "raw"
+      ],
+      "evidence": "Methods line 123: 'MS2 scans were performed in the Orbitrap with HCD fragmentation (isolation window 1.6, 15,000 resolution; NCE 30%, max injection time 30 ms)'. HCD is beam-type collision-induced dissociation (MS:1000422); the raw method block confirms the MS2 scan event at 15,000 Orbitrap resolution.",
+      "locators": {
+        "manuscript": "Methods, line 123",
+        "raw": "method block: Scan ddMSnScan, Orbitrap Resolution = 15000"
+      }
+    },
+    {
+      "id": "collision_energy",
+      "location": "comment[collision energy] rows 1-11",
+      "value": "30% NCE",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "Methods line 123 states the HCD normalized collision energy as 'NCE 30%'.",
+      "locators": {
+        "manuscript": "Methods, line 123"
+      }
+    },
+    {
+      "id": "precursor_mass_tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-11",
+      "value": "10 ppm",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "pdparams"
+      ],
+      "evidence": "Methods line 124: 'The mass tolerances were 10 ppm for precursor'; the record's dataProcessingProtocol repeats it; the deposited PD/Mascot workflow carries the same value (sdrf-tools search-params).",
+      "locators": {
+        "manuscript": "Methods, line 124",
+        "pride": "dataProcessingProtocol",
+        "pdparams": "comment[precursor mass tolerance] 10 ppm"
+      }
+    },
+    {
+      "id": "fragment_mass_tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-11",
+      "value": "0.05 Da",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "pdparams"
+      ],
+      "evidence": "Methods line 124: 'fragment Mass Tolerance 0.05 Da'; the record's dataProcessingProtocol repeats it; the deposited workflow carries the same value.",
+      "locators": {
+        "manuscript": "Methods, line 124",
+        "pride": "dataProcessingProtocol",
+        "pdparams": "comment[fragment mass tolerance] 0.05 Da"
+      }
+    },
+    {
+      "id": "reduction_reagent",
+      "location": "comment[reduction reagent] rows 1-11",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "pdparams"
+      ],
+      "evidence": "Methods line 122: 'proteins were reduced by 10 mM DTT at 37 C for 30 min'; the record's sampleProcessingProtocol repeats it. The search space contains no reduced-cysteine remnant, consistent with reduction before alkylation.",
+      "locators": {
+        "manuscript": "Methods, line 122",
+        "pride": "sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "alkylation_reagent",
+      "location": "comment[alkylation reagent] rows 1-11",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "pdparams"
+      ],
+      "evidence": "Methods line 122: 'alkylation with 30 mM iodoacetamide at 25 C for 45 min in dark'; the record's sampleProcessingProtocol repeats it; the deposited search carries Carbamidomethyl on cysteine as a fixed modification, which iodoacetamide produces.",
+      "locators": {
+        "manuscript": "Methods, line 122",
+        "pride": "sampleProcessingProtocol",
+        "pdparams": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed"
+      }
+    },
+    {
+      "id": "modification_parameters",
+      "location": "comment[modification parameters] columns 1-4, rows 1-11",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable | NT=Gln->pyro-Glu;AC=UNIMOD:28;PP=Any N-term;TA=Q;MT=Variable",
+      "source_ids": [
+        "pdparams",
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "`sdrf-tools search-params` on the deposited Protein Discoverer result reads the Mascot search node: Carbamidomethyl on C fixed, Oxidation on M variable, Acetyl on the protein N-terminus variable, Gln->pyro-Glu on any N-terminal Q variable. The workflow lists Gln->pyro-Glu twice (with and without TA=Q); it is one modification and is written once. Carbamidomethyl is corroborated by the iodoacetamide alkylation of the preparation (Methods line 122). The record's identifiedPTMStrings field says 'No PTMs are included in the dataset', a known placeholder that the primary source overrides.",
+      "locators": {
+        "pdparams": "evidence/PXD061208.search-params.txt",
+        "pride": "identifiedPTMStrings[0] MS:1002864",
+        "manuscript": "Methods, line 122 (iodoacetamide alkylation)"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pdparams",
+            "locator": "search-params output",
+            "value": "Carbamidomethyl C fixed; Oxidation M variable; Acetyl protein N-term variable; Gln->pyro-Glu any N-term variable"
+          },
+          {
+            "source_id": "pride",
+            "locator": "identifiedPTMStrings[0]",
+            "value": "No PTMs are included in the dataset"
+          }
+        ],
+        "chosen": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable | NT=Gln->pyro-Glu;AC=UNIMOD:28;PP=Any N-term;TA=Q;MT=Variable",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "No PTMs are included in the dataset"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "Modifications are a search setting, so the deposited parameter file outranks the archive structured field; the record's 'no PTMs' value is the submitted placeholder and is contradicted by the workflow it deposited."
+      }
+    },
+    {
+      "id": "ms2_mass_analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-11",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "manuscript",
+        "raw"
+      ],
+      "evidence": "Methods line 123: 'MS2 scans were performed in the Orbitrap'; the raw method block sets the ddMSn scan event on an Orbitrap at 15,000 resolution (method file name '..._60K_15K_...').",
+      "locators": {
+        "manuscript": "Methods, line 123",
+        "raw": "method block: Scan ddMSnScan, Orbitrap Resolution = 15000"
+      }
+    }
+  ],
+  "limitations": [
+    "The paper's supporting information advs79005-sup-0001-SuppMat.docx could not be retrieved: the Europe PMC supplementary endpoint returned an error page and the article XML references the file only as local-data. Its content is the legends of Figures S1-S8, which are not mass-spectrometry experiments, so no SDRF value depends on it.",
+    "PRIDE's community curation endpoint failed with HTTP 403 (rate limit); evidence/curated.txt records the error. No curated annotation was available, and no value rests on one.",
+    "The manuscript states 'Up to two missed cleavages were allowed' (Methods line 124) and the deposited workflow agrees, but the ms-proteomics 2.0.0 template has no missed-cleavage column, so this search setting could not be written into the SDRF.",
+    "The raw header was read from the first 8 MiB of one run (Exploris04301-SKY-WXP-20231008-FGFR-1.raw) only; the acquisition settings of the other ten runs are assumed to follow the same method file, as the paper states for all runs.",
+    "Passage number and cell-line authentication of A549 are not reported by the paper or the record, so those characteristics[passage number] / STR values are not available and the columns were left out.",
+    "comment[technical replicate] is not written: the deposit holds exactly one .raw per biological replicate (11 files for 11 samples, no repeated injections), so every run is technical replicate 1, and SDRF 2.0.0 forbids writing a 1 as a placeholder. parse_sdrf therefore emits its advisory warning about the missing column."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[organism part]",
+      "reason": "The record's organismParts field gives PRIDE dropdown values ('Epithelial cell', 'Cell culture') instead of a tissue; the value comes from the paper's wording and the Cellosaurus tissue of origin of A549, and a per-sample author table stating tissue explicitly would settle it.",
+      "candidate_sources": [
+        "manuscript",
+        "cellosaurus"
+      ]
+    },
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "The replicate number of each row is the suffix of its raw file name; the deposit has no sample sheet, so the mapping of individual runs to culture batches rests on the file names plus the matching counts of Figure 5A.",
+      "candidate_sources": [
+        "pride-files",
+        "manuscript"
+      ]
+    }
+  ]
+}

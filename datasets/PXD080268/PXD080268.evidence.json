@@ -11,12 +11,12 @@
   {
    "id": "files",
    "kind": "repository",
-   "location": "evidence/files.json"
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD080268/files/all (file listing)"
   },
   {
    "id": "paper",
    "kind": "publication",
-   "location": "PMC13644768 doi:10.1126/sciadv.aee3306 (evidence/manuscript.txt)"
+   "location": "https://europepmc.org/article/PMC/PMC13644768"
   },
   {
    "id": "raw",
@@ -31,12 +31,17 @@
   {
    "id": "cellosaurus",
    "kind": "ontology",
-   "location": "sdrf-tools cellline lookup HCT116: Cellosaurus CVCL_0291"
+   "location": "sdrf-skills (https://github.com/bigbio/sdrf-skills): sdrf-tools cellline lookup HCT116: Cellosaurus CVCL_0291"
   },
   {
    "id": "spec",
    "kind": "specification",
-   "location": "spec/sdrf-proteomics templates and TERMS.tsv"
+   "location": "sdrf-skills (https://github.com/bigbio/sdrf-skills): spec/sdrf-proteomics templates and TERMS.tsv"
+  },
+  {
+   "id": "supp",
+   "kind": "publication",
+   "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13644768/supplementaryFiles (sciadv.aee3306_sm.pdf, fig. S28, p. 34)"
   }
  ],
  "claims": [
@@ -135,12 +140,15 @@
   },
   {
    "id": "c11",
-   "location": "characteristics[biological replicate] rows 1-9",
-   "value": "1 | 2 | 3",
+   "location": "source name rows 1-9",
+   "value": "HCT116_2D_run1 | HCT116_2D_run2 | HCT116_2D_run3 | HCT116_ULA_run1 | HCT116_ULA_run4 | HCT116_ULA_run5 | HCT116_BFC_run1 | HCT116_BFC_run2 | HCT116_BFC_run3",
    "source_ids": [
-    "files"
+    "files",
+    "pride",
+    "paper",
+    "supp"
    ],
-   "evidence": "three runs per condition; ULA files are numbered 1,4,5 and mapped to replicates 1-3"
+   "evidence": "One source name per deposited run, built from the culture condition and the run number in the file name (ULA runs are numbered 1, 4, 5). No source states whether the three runs of a condition are independent cultures or repeated preparations/injections of one, so characteristics[biological replicate] is left out. Fig. S28b labels the samples 2D_1-3, BFC_1-3 and ULA_1-3 without saying whether they are biological or technical replicates, and does not map the ULA labels to files 1, 4 and 5. The main text (Statistical analysis) says: 'Unless otherwise specified, n represents technical replicates, including individual spheroids, droplets, wells, droplet-pair transfer assays, image fields, or spheroid assemblies analyzed under the same experimental condition'; it is a general statement that does not name the proteomics runs."
   },
   {
    "id": "c12",
@@ -280,7 +288,7 @@
    "source_ids": [
     "sne"
    ],
-   "evidence": "library precursors end in K (2590) or R (2310) of 4916 sampled: tryptic; protocol only says enzymatic digestion"
+   "evidence": ".sne DirectDIA settings: DigestRule Trypsin/P (cleaves after K or R, including before P); library precursors end in K or R"
   },
   {
    "id": "c24",
@@ -303,11 +311,11 @@
   {
    "id": "c26",
    "location": "comment[dissociation method] rows 1-9",
-   "value": "NT=HCD;AC=PRIDE:0000590",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
    "source_ids": [
     "raw"
    ],
-   "evidence": "HCD"
+   "evidence": "HCD; encoded as PSI-MS MS:1000422 (beam-type CID, i.e. HCD), since the specification says not to use PRIDE:0000590"
   },
   {
    "id": "c27",
@@ -323,9 +331,32 @@
    "location": "comment[modification parameters] rows 1-9",
    "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
    "source_ids": [
-    "sne"
+    "sne",
+    "pride"
    ],
-   "evidence": "peptide library annotations: Carbamidomethyl (C), Oxidation (M), Acetyl (Protein N-term); cysteine treated as fixed (Spectronaut default)"
+   "evidence": ".sne DirectDIA settings: Fixed Modifications Carbamidomethyl (C); Variable Modifications Acetyl (Protein N-term), Oxidation (M)",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "sne",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable"
+     },
+     {
+      "source_id": "pride",
+      "value": "No PTMs are included in the dataset (MS:1002864)"
+     }
+    ],
+    "chosen": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "No PTMs are included in the dataset (MS:1002864)"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "the search settings stored in the deposited .sne state the modifications that were searched"
+   }
   },
   {
    "id": "c29",
@@ -385,24 +416,19 @@
  "limitations": [
   "PRIDE lists Q Exactive HF-X but raw headers show Orbitrap Astral; the raw header is used.",
   "Mass tolerances omitted (Spectronaut settings not found as numbers in the .sne).",
-  "Variable/fixed status of modifications is inferred from Spectronaut library annotations and defaults.",
-  "Paper supplement (fig. S28) not read: Europe PMC returned HTTP 429.",
-  "Culture day at harvest is not stated."
+  "Culture day at harvest is not stated.",
+  "characteristics[biological replicate] is omitted: no source says whether the three runs per condition are biological or technical replicates. The SDRF specification reads distinct source names as distinct samples when the column is absent; do not take that as confirmed independence, and confirm with the authors before differential statistics.",
+  "The 2D runs were acquired on 2024-09-18 and all ULA and BFC runs on 2024-09-14 (RAW header times), so acquisition day is confounded with 2D versus the two spheroid conditions."
  ],
  "uncertainties": [
   {
-   "column": "characteristics[biological replicate]",
-   "reason": "replicate index taken from run numbering; biological vs technical not stated",
+   "column": "source name",
+   "reason": "independence of the three runs per condition is not stated (PRIDE record, article text and fig. S28; the article's general statement that n means technical replicates unless otherwise specified does not name the proteomics runs); distinct source names identify runs and do not establish biological replication",
    "candidate_sources": [
-    "paper"
+    "authors"
    ]
   }
  ],
- "unavailable": [
-  {
-   "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13644768/supplementaryFiles",
-   "reason": "rate-limited",
-   "http_status": 429
-  }
- ]
+ "unavailable": [],
+ "artifact_sha256": "3a36a4be04904814fa5a1e6ad5675626d8c8e78b17430bbcc87a88038068c547"
 }

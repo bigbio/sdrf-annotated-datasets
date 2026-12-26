@@ -1,0 +1,647 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD014978.sdrf.tsv",
+ "dataset": "PXD014978",
+ "sources": [
+  {
+   "id": "record",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD014978 (local copy: evidence/pride.json; protocols, organisms, instruments, organismParts, identifiedPTMStrings, keywords)"
+  },
+  {
+   "id": "raw-qc",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/02/PXD014978/<run>.raw - the 60 deposited raw files, as read by prideQC (basis 'raw' in PXD014978.prefill.json; QC table in PXD014978.sheet.md section 'Raw-file QC')"
+  },
+  {
+   "id": "maxquant",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/02/PXD014978/MaxQuant_txt.zip (local copy: evidence/MaxQuant_txt.zip - parameters.txt, experimentalDesignTemplate.txt; proteinGroups.txt read header-only)"
+  },
+  {
+   "id": "unimod",
+   "kind": "ontology",
+   "location": "https://www.unimod.org/obo/unimod.obo (local copy: evidence/unimod.obo)"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4/api/search and sdrf-tools verify/ols (UBERON, CL, MS and PRIDE lookups)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics (templates ms-proteomics 2.0.0, human 1.1.0) and /opt/sdrf-skills/tools/build.py (column order, reserved words, assay-name convention)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "source-name",
+   "location": "source name rows 1-60",
+   "value": "PXD014978-Rep1 (rows 1-20), PXD014978-Rep2 (rows 21-40), PXD014978-Rep3 (rows 41-60)",
+   "source_ids": [
+    "maxquant",
+    "record"
+   ],
+   "evidence": "experimentalDesignTemplate.txt gives every run one of six Experiment values, Rep1A, Rep1B, Rep2A, Rep2B, Rep3A, Rep3B, with Fraction 1-10 each; the record says 'The light and heavy labels were swapped between the two technical replicates', so A and B are the two technical replicates of one three-sample mix per replicate and the replicate itself is the source name. The run names date the three replicates (151113, 160129, 160304_MR_TP_rep3). A source is a labelled 1:1:1 mix of the three sorted cell populations, not one cell population: see characteristics[sample composition].",
+   "locators": {
+    "maxquant": "experimentalDesignTemplate.txt, columns Name/Fraction/Experiment, 60 rows",
+    "record": "record's sampleProcessingProtocol: 'Technical replicate a labelling - Skin MC Heavy, Fat MC Light, PBMC Medium. Technical replicate b labelling - Fat MC Light, Skin MC Heavy, PBMC Medium'"
+   }
+  },
+  {
+   "id": "assay-name",
+   "location": "assay name rows 1-60",
+   "value": "the data file stem of the row (e.g. 151113_MR_TP_1_fr1)",
+   "source_ids": [
+    "spec",
+    "maxquant"
+   ],
+   "evidence": "One assay per data file: assay name is the file stem without '.raw', the convention build.py expand() applies, so the ten fractions of one replicate get ten distinct assay names and every file has exactly one assay.",
+   "locators": {
+    "spec": "/opt/sdrf-skills/tools/build.py, expand(): 'assay name': s.assay or _stem(f)",
+    "maxquant": "experimentalDesignTemplate.txt, Name column (run names without extension)"
+   }
+  },
+  {
+   "id": "sample-type",
+   "location": "characteristics[sample type] rows 1-60",
+   "value": "study sample",
+   "source_ids": [
+    "spec",
+    "record"
+   ],
+   "evidence": "The primary study samples are annotated; nothing in the deposit designates a standard, QC, reference, carrier or spike-in role for any of the 60 runs - all of them are the study's own three-sample mixes.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics: characteristics[sample type] uses the children of PRIDE:0000895; PRIDE:0001013 = 'study sample'",
+    "record": "whole record: no standard/QC/reference sample is described"
+   }
+  },
+  {
+   "id": "organism",
+   "location": "characteristics[organism] rows 1-60",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "record",
+    "ols"
+   ],
+   "evidence": "The record lists Homo sapiens (NCBITaxon:9606) as the only organism; every sample is human skin, fat or blood.",
+   "locators": {
+    "record": "organisms: [{accession: NCBITaxon:9606, name: Homo sapiens}]",
+    "ols": "NCBITaxon:9606 = Homo sapiens"
+   }
+  },
+  {
+   "id": "organism-part",
+   "location": "characteristics[organism part] columns 1-3, rows 1-60",
+   "value": "skin of body | adipose tissue | blood (one column per part, all three on every row)",
+   "source_ids": [
+    "record",
+    "ols"
+   ],
+   "evidence": "The protocol names the three sorted populations and their tissues: 'sorted fat and skin mast cells as well as peripheral blood mononuclear cells (PBMC) were centrifuged and frozen in liquid nitrogen'; the record's keywords are 'Human', 'Fat mast cell', 'Skin mast cell'. The record's structured organismParts are cell-type/quality terms (CL:0000484 'Connective tissue type mast cell', BTO:0001413 'Primary cell'), not tissues. Each run is the 1:1:1 mix of all three, so all three parts are on every row.",
+   "locators": {
+    "record": "record's sampleProcessingProtocol: 'sorted fat and skin mast cells as well as peripheral blood mononuclear cells (PBMC)'; keywords: Fat mast cell, Skin mast cell",
+    "ols": "UBERON:0002097 skin of body, UBERON:0001013 adipose tissue, UBERON:0000178 blood"
+   }
+  },
+  {
+   "id": "cell-type",
+   "location": "characteristics[cell type] columns 1-2, rows 1-60",
+   "value": "mast cell | peripheral blood mononuclear cell",
+   "source_ids": [
+    "record",
+    "ols"
+   ],
+   "evidence": "The sorted populations are mast cells from fat and skin and peripheral blood mononuclear cells: 'sorted fat and skin mast cells as well as peripheral blood mononuclear cells (PBMC)'; the record title is 'Human connective tissue mast cell proteome'.",
+   "locators": {
+    "record": "record's sampleProcessingProtocol: 'sorted fat and skin mast cells as well as peripheral blood mononuclear cells (PBMC)'",
+    "ols": "CL:0000097 mast cell, CL:2000001 peripheral blood mononuclear cell"
+   }
+  },
+  {
+   "id": "material-type",
+   "location": "characteristics[material type] rows 1-60",
+   "value": "cell",
+   "source_ids": [
+    "record"
+   ],
+   "evidence": "The protocol starts from sorted cells and counts them: 'For analysis of human cells, sorted fat and skin mast cells as well as peripheral blood mononuclear cells (PBMC) were centrifuged and frozen in liquid nitrogen' and '50.000 cells per sample'.",
+   "locators": {
+    "record": "record's sampleProcessingProtocol: 'For analysis of human cells, ... 50.000 cells per sample'"
+   }
+  },
+  {
+   "id": "pooled-sample",
+   "location": "characteristics[pooled sample] rows 1-60",
+   "value": "pooled",
+   "source_ids": [
+    "record"
+   ],
+   "evidence": "Every run is the 1:1:1 mixture of the three labelled samples: 'Labelled peptides were mixed 1:1:1 (i. e. equally from the three samples) according to cell number (50.000 cells per sample)'. The three constituents and their dimethyl channel are given per row in characteristics[sample composition].",
+   "locators": {
+    "record": "record's sampleProcessingProtocol: 'Labelled peptides were mixed 1:1:1 (i. e. equally from the three samples) according to cell number (50.000 cells per sample)'"
+   }
+  },
+  {
+   "id": "biological-replicate",
+   "location": "characteristics[biological replicate] rows 1-60",
+   "value": "1 (rows 1-20), 2 (rows 21-40), 3 (rows 41-60)",
+   "source_ids": [
+    "maxquant"
+   ],
+   "evidence": "The submitted design file numbers three independent labelling experiments: Experiment Rep1A/Rep1B for 151113_MR_TP_1/_2, Rep2A/Rep2B for 160129_MR_TP_1/_2 and Rep3A/Rep3B for 160304_MR_TP_rep3_1/_2. Each replicate is one cell preparation split into the three populations (no per-donor information is deposited, so the replicate, not a donor, is the unit).",
+   "locators": {
+    "maxquant": "experimentalDesignTemplate.txt, Experiment column: Rep1A 151113_MR_TP_1_fr1-10, Rep1B 151113_MR_TP_2_fr1-10, Rep2A 160129_MR_TP_1_fr1-10, Rep2B 160129_MR_TP_2_fr1-10, Rep3A 160304_MR_TP_rep3_1_fr1-10, Rep3B 160304_MR_TP_rep3_2_fr1-10"
+   }
+  },
+  {
+   "id": "technical-replicate",
+   "location": "comment[technical replicate] rows 1-60",
+   "value": "1 (rows 1-10, 21-30, 41-50), 2 (rows 11-20, 31-40, 51-60)",
+   "source_ids": [
+    "record",
+    "maxquant"
+   ],
+   "evidence": "The two labelling variants of each replicate are technical replicates: the record says 'The light and heavy labels were swapped between the two technical replicates', and the design file names the two sets of ten fractions A and B. A (run stem *_TP_1 / *_TP_rep3_1) is technical replicate 1, B (*_TP_2 / *_TP_rep3_2) technical replicate 2.",
+   "locators": {
+    "record": "record's sampleProcessingProtocol: 'The light and heavy labels were swapped between the two technical replicates'",
+    "maxquant": "experimentalDesignTemplate.txt, Experiment column (…A / …B)"
+   }
+  },
+  {
+   "id": "data-file",
+   "location": "comment[data file] rows 1-60",
+   "value": "the 60 deposited .raw names (10 fractions x 2 technical replicates x 3 replicates)",
+   "source_ids": [
+    "maxquant",
+    "record"
+   ],
+   "evidence": "experimentalDesignTemplate.txt lists exactly the 60 run names in 'Name' (151113_MR_TP_{1,2}_fr1-10, 160129_MR_TP_{1,2}_fr1-10, 160304_MR_TP_rep3_{1,2}_fr1-10) and the PRIDE file list holds the same 60 .raw files; no other run file is deposited (plus MaxQuant_txt.zip, a result archive, which is not a run).",
+   "locators": {
+    "maxquant": "experimentalDesignTemplate.txt, Name column (60 rows)",
+    "record": "evidence/files.json: 60 .raw files + MaxQuant_txt.zip"
+   }
+  },
+  {
+   "id": "fraction-identifier",
+   "location": "comment[fraction identifier] rows 1-60",
+   "value": "1-10 (ten fractions per technical replicate)",
+   "source_ids": [
+    "record",
+    "maxquant"
+   ],
+   "evidence": "'Thirty-two fractions were collected and subsequently pooled into 10 fractions'; each replicate contributes 10 run files named *_fr1 ... *_fr10, and the design file numbers them Fraction 1-10.",
+   "locators": {
+    "record": "record's sampleProcessingProtocol: 'Thirty-two fractions were collected and subsequently pooled into 10 fractions'",
+    "maxquant": "experimentalDesignTemplate.txt, Fraction column (1-10 per Experiment)"
+   }
+  },
+  {
+   "id": "sdrf-version",
+   "location": "comment[sdrf version] rows 1-60",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The file is written to SDRF specification 2.0.0 and validated against the 2.0.0 templates.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics: comment[sdrf version] value v2.0.0; templates ms-proteomics 2.0.0, human 1.1.0"
+   }
+  },
+  {
+   "id": "sdrf-template",
+   "location": "comment[sdrf template] columns 1-2, rows 1-60",
+   "value": "NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The core proteomics template at the declared spec version plus the released human overlay; parse_sdrf validate-sdrf -t ms-proteomics -t human passes on this union.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/templates (ms-proteomics 2.0.0, human 1.1.0)"
+   }
+  },
+  {
+   "id": "annotation-tool",
+   "location": "comment[sdrf annotation tool] rows 1-60",
+   "value": "NT=sdrf-tools;VV=v0.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The annotations were produced with sdrf-tools from SDRF_SKILLS_ROOT=/opt/sdrf-skills (pyproject name sdrf-skills-tools, version 0.1.0); 'sdrf-tools build' wrote the file from samples.tsv and technical.tsv.",
+   "locators": {
+    "spec": "/opt/sdrf-skills/pyproject.toml: name sdrf-skills-tools, version 0.1.0"
+   }
+  },
+  {
+   "id": "technology-type",
+   "location": "technology type rows 1-60",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Template default of the ms-proteomics 2.0.0 template for a shotgun LC-MS/MS study with raw files.",
+   "locators": {
+    "spec": "/opt/sdrf-skills/tools/contract.py: technology_type default of the ms-proteomics template"
+   }
+  },
+  {
+   "id": "acquisition-method",
+   "location": "comment[proteomics data acquisition method] rows 1-60",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "record",
+    "raw-qc"
+   ],
+   "evidence": "'From each full-scan spectrum, the 15 ions with the highest intensity were selected for fragmentation in the ion trap' - a top-15 data-dependent method; prideQC infers Data-dependent acquisition for all 60 runs.",
+   "locators": {
+    "record": "record's sampleProcessingProtocol: 'From each full-scan spectrum, the 15 ions with the highest intensity were selected for fragmentation in the ion trap'",
+    "raw-qc": "PXD014978.sheet.md 'Raw-file QC': acquisition method Data-dependent acquisition, 60/60 (inferred)"
+   }
+  },
+  {
+   "id": "instrument",
+   "location": "comment[instrument] rows 1-60",
+   "value": "NT=Orbitrap Velos Pro;AC=MS:1003096",
+   "source_ids": [
+    "raw-qc",
+    "record",
+    "ols"
+   ],
+   "evidence": "The raw files are Orbitrap Velos Pro runs (prideQC instrument model 'Orbitrap Velos Pro', 60/60 observed) and the deposit's own methods text says 'analyzed by electrospray ionization-tandem mass spectrometry (ESI-MS/MS) on a linear trap quadrupole Orbitrap Velos Pro (Thermo Fisher Scientific, Waltham, USA)'. MS:1003096 is the MS term 'Orbitrap Velos Pro' (MS:1003495 'Velos Pro' names only the ion trap and was rejected).",
+   "locators": {
+    "raw-qc": "PXD014978.sheet.md 'Raw-file QC': instrument model Orbitrap Velos Pro, 60/60, observed",
+    "record": "record's sampleProcessingProtocol: 'on a linear trap quadrupole Orbitrap Velos Pro (Thermo Fisher Scientific, Waltham, USA)'",
+    "ols": "MS:1003096 Orbitrap Velos Pro; MS:1003495 Velos Pro (ion trap part only)"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw-qc",
+      "value": "Orbitrap Velos Pro",
+      "locator": "prideQC instrument model, 60/60 observed"
+     },
+     {
+      "source_id": "record",
+      "value": "LTQ Orbitrap Velos (MS:1001742)",
+      "locator": "instruments[] of the record: MS:1001742 'LTQ Orbitrap Velos'"
+     }
+    ],
+    "chosen": "NT=Orbitrap Velos Pro;AC=MS:1003096",
+    "rejected": [
+     {
+      "source_id": "record",
+      "value": "LTQ Orbitrap Velos (MS:1001742)"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The acquisition order is raw-file header > paper Methods > archive protocols > archive structured fields: the raw files and the record's own methods sentence both give Velos Pro, only the structured instruments[] field gives the coarser parent term MS:1001742."
+   }
+  },
+  {
+   "id": "cleavage-agent",
+   "location": "comment[cleavage agent details] rows 1-60",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "record",
+    "ols"
+   ],
+   "evidence": "'Proteins were digested overnight with sequencing-grade modified trypsin (Promega, Madison, USA)'; the data-processing protocol adds 'Enzyme specificity was selected as trypsin with a maximum of 2 missed cleavages'. One enzyme, one column.",
+   "locators": {
+    "record": "record's sampleProcessingProtocol: 'Proteins were digested overnight with sequencing-grade modified trypsin'; record's dataProcessingProtocol: 'Enzyme specificity was selected as trypsin'",
+    "ols": "MS:1001251 Trypsin"
+   }
+  },
+  {
+   "id": "label",
+   "location": "comment[label] rows 1-60",
+   "value": "NT=Dimethyl Labeling;AC=PRIDE:0000513",
+   "source_ids": [
+    "record",
+    "ols"
+   ],
+   "evidence": "'Peptides were differentially labelled with stable isotope-coded dimethyl labels on a column as described previously. The light and heavy labels were swapped between the two technical replicates' - dimethyl labelling is the quantification chemistry, and the three channels are named light/medium/heavy in the same protocol. PRIDE:0000513 is the PRIDE term 'Dimethyl Labeling'. The per-channel reagent mass shifts are not stated by any accessible source (see uncertainties).",
+   "locators": {
+    "record": "record's sampleProcessingProtocol: 'Peptides were differentially labelled with stable isotope-coded dimethyl labels on a column as described previously'",
+    "ols": "PRIDE:0000513 Dimethyl Labeling (OLS search, exact; also `sdrf-tools verify PRIDE:0000513`)"
+   }
+  },
+  {
+   "id": "dissociation-method",
+   "location": "comment[dissociation method] rows 1-60",
+   "value": "NT=collision-induced dissociation;AC=MS:1000133",
+   "source_ids": [
+    "raw-qc"
+   ],
+   "evidence": "The instrument method embedded in the raw files (read from 160129_MR_TP_2_fr6.raw and 151113_MR_TP_1_fr4.raw) records collision-induced dissociation, basis 'raw', confidence high, no ambiguity; prideQC reports CID for 60/60 runs.",
+   "locators": {
+    "raw-qc": "PXD014978.prefill.json dissociation_method: source 'instrument method embedded in 160129_MR_TP_2_fr6.raw, 151113_MR_TP_1_fr4.raw', basis raw, confidence high, ambiguous false; sheet 'Raw-file QC': CID 60/60 observed"
+   }
+  },
+  {
+   "id": "fractionation-method",
+   "location": "comment[fractionation method] rows 1-60",
+   "value": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564",
+   "source_ids": [
+    "record",
+    "ols"
+   ],
+   "evidence": "'separated by offline high pH reverse phase fractionation over a 90-minute gradient on a C18 column (Phenomenex, Aschaffenburg, Germany) with an Agilent 1200 Infinity high-performance liquid chromatography (HPLC) system. Thirty-two fractions were collected and subsequently pooled into 10 fractions' - high-pH reversed-phase (hpHRP) fractionation of peptides before LC-MS.",
+   "locators": {
+    "record": "record's sampleProcessingProtocol: 'separated by offline high pH reverse phase fractionation over a 90-minute gradient on a C18 column'",
+    "ols": "PRIDE:0000564 High-pH reversed-phase chromatography (hpHRP)"
+   }
+  },
+  {
+   "id": "collision-energy",
+   "location": "comment[collision energy] rows 1-60",
+   "value": "40 eV",
+   "source_ids": [
+    "raw-qc"
+   ],
+   "evidence": "prideQC reads 40 eV collision energy from the instrument method of the raw files, 60/60 observed, one value for the whole set.",
+   "locators": {
+    "raw-qc": "PXD014978.sheet.md 'Raw-file QC': collision energy 40 eV, 60/60, observed"
+   }
+  },
+  {
+   "id": "precursor-mass-tolerance",
+   "location": "comment[precursor mass tolerance] rows 1-60",
+   "value": "7 ppm",
+   "source_ids": [
+    "record",
+    "raw-qc"
+   ],
+   "evidence": "'Peptide identification was performed with an allowed initial precursor mass deviation of up to 7 ppm' - the first search's precursor tolerance; prideQC's measured precursor error (median 6.26 ppm, range 5-8.08) is consistent with it.",
+   "locators": {
+    "record": "record's dataProcessingProtocol: 'an allowed initial precursor mass deviation of up to 7 ppm'",
+    "raw-qc": "PXD014978.sheet.md 'Raw-file QC': precursor tolerance 6.26 ppm median (inferred; not used as the value)"
+   }
+  },
+  {
+   "id": "fragment-mass-tolerance",
+   "location": "comment[fragment mass tolerance] rows 1-60",
+   "value": "0.5 Da",
+   "source_ids": [
+    "maxquant",
+    "record",
+    "raw-qc"
+   ],
+   "evidence": "The deposited MaxQuant parameters set 'MS/MS tol. (ITMS) 0.5 Da' and the MS2 spectra of this study were acquired in the ion trap ('the 15 ions with the highest intensity were selected for fragmentation in the ion trap', comment[ms2 mass analyzer] = MS:1000264); prideQC's measured fragment error (median 0.366 Da, 0.343-0.41) matches a 0.5 Da ion-trap tolerance, not a 20 ppm one. parameters.txt also carries 'MS/MS tol. (FTMS) 20 ppm', the branch for Orbitrap MS2 that did not apply here.",
+   "locators": {
+    "maxquant": "parameters.txt: 'MS/MS tol. (ITMS) 0.5 Da'; 'MS/MS tol. (FTMS) 20 ppm'",
+    "record": "record's dataProcessingProtocol: 'an allowed fragment mass deviation of 20 ppm'",
+    "raw-qc": "PXD014978.sheet.md 'Raw-file QC': fragment tolerance 0.366 Da median (inferred)"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "maxquant",
+      "value": "0.5 Da",
+      "locator": "parameters.txt, 'MS/MS tol. (ITMS) 0.5 Da'"
+     },
+     {
+      "source_id": "record",
+      "value": "20 ppm",
+      "locator": "dataProcessingProtocol: 'an allowed fragment mass deviation of 20 ppm'"
+     }
+    ],
+    "chosen": "0.5 Da",
+    "rejected": [
+     {
+      "source_id": "record",
+      "value": "20 ppm"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "The search order is deposited parameter file > paper Methods > archive data-processing protocol. The record's sentence is the paper's prose and contradicts the deposited parameters for the analyzer that acquired MS2; the ITMS row is the one MaxQuant applied, so 0.5 Da is written and the disagreement is kept here."
+   }
+  },
+  {
+   "id": "reduction-reagent",
+   "location": "comment[reduction reagent] rows 1-60",
+   "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+   "source_ids": [
+    "record",
+    "ols"
+   ],
+   "evidence": "'extracted proteins were reduced and alkylated with 5 mM DTT and 10 mM iodoacetamide' - DTT is the reducing agent.",
+   "locators": {
+    "record": "record's sampleProcessingProtocol: 'reduced and alkylated with 5 mM DTT and 10 mM iodoacetamide'",
+    "ols": "PRIDE:0000608 Dithiothreitol (DTT)"
+   }
+  },
+  {
+   "id": "alkylation-reagent",
+   "location": "comment[alkylation reagent] rows 1-60",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "record",
+    "ols"
+   ],
+   "evidence": "'extracted proteins were reduced and alkylated with 5 mM DTT and 10 mM iodoacetamide' - IAA is the alkylating agent.",
+   "locators": {
+    "record": "record's sampleProcessingProtocol: 'reduced and alkylated with 5 mM DTT and 10 mM iodoacetamide'",
+    "ols": "PRIDE:0000599 Iodoacetamide (IAA)"
+   }
+  },
+  {
+   "id": "modification-carbamidomethyl-ta-c;mt-fixed",
+   "location": "comment[modification parameters] column 1, rows 1-60",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+   "source_ids": [
+    "record",
+    "unimod"
+   ],
+   "evidence": "The proteins were alkylated with 10 mM iodoacetamide before digestion, so cysteine carbamidomethylation is a fixed modification of the search (MaxQuant's default for IAA); UNIMOD:4 is carbamidomethyl on C.",
+   "locators": {
+    "record": "record's sampleProcessingProtocol: 'reduced and alkylated with 5 mM DTT and 10 mM iodoacetamide'",
+    "unimod": "unimod.obo: UNIMOD:4 Carbamidomethyl, delta 57.021464, target C"
+   }
+  },
+  {
+   "id": "modification-dimethyl-ta-k;mt-fixed",
+   "location": "comment[modification parameters] column 2, rows 1-60",
+   "value": "NT=Dimethyl;AC=UNIMOD:36;TA=K;MT=Fixed",
+   "source_ids": [
+    "record",
+    "unimod"
+   ],
+   "evidence": "'Peptides were differentially labelled with stable isotope-coded dimethyl labels on a column' - the light dimethyl label (+28.0313) is a fixed modification of lysine side chains; UNIMOD:36 is the unsubstituted dimethyl (light) modification.",
+   "locators": {
+    "record": "record's sampleProcessingProtocol: 'differentially labelled with stable isotope-coded dimethyl labels on a column as described previously'",
+    "unimod": "unimod.obo: UNIMOD:36 Dimethyl, delta 28.031300, target K"
+   }
+  },
+  {
+   "id": "modification-dimethyl-pp-any n-term;mt-fixed",
+   "location": "comment[modification parameters] column 3, rows 1-60",
+   "value": "NT=Dimethyl;AC=UNIMOD:36;PP=Any N-term;MT=Fixed",
+   "source_ids": [
+    "record",
+    "unimod"
+   ],
+   "evidence": "The same dimethyl reagent labels every peptide alpha-amino group after digestion, so the light dimethyl modification is also written on the peptide N-terminus (PP=Any N-term), not on the protein N-terminus.",
+   "locators": {
+    "record": "record's sampleProcessingProtocol: 'differentially labelled with stable isotope-coded dimethyl labels on a column'",
+    "unimod": "unimod.obo: UNIMOD:36 Dimethyl - the reagent reacts with N-terminal amino groups and lysines"
+   }
+  },
+  {
+   "id": "modification-oxidation-ta-m;mt-variable",
+   "location": "comment[modification parameters] column 4, rows 1-60",
+   "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "record",
+    "maxquant",
+    "unimod"
+   ],
+   "evidence": "'N-terminal acetylation, and methionine oxidation were set as variable modifications' and parameters.txt lists 'Oxidation (M)' among the modifications used in quantification.",
+   "locators": {
+    "record": "record's dataProcessingProtocol: 'N-terminal acetylation, and methionine oxidation were set as variable modifications'",
+    "maxquant": "parameters.txt: 'Modifications included in protein quantification: Oxidation (M);Acetyl (Protein N-term);Deamidation (NQ)'",
+    "unimod": "unimod.obo: UNIMOD:35 Oxidation, delta 15.994915, target M"
+   }
+  },
+  {
+   "id": "modification-acetyl-pp-protein n-term;mt-variable",
+   "location": "comment[modification parameters] column 5, rows 1-60",
+   "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+   "source_ids": [
+    "record",
+    "maxquant",
+    "unimod"
+   ],
+   "evidence": "'N-terminal acetylation ... were set as variable modifications'; parameters.txt names it as 'Acetyl (Protein N-term)', i.e. the protein N-terminus, so it is written with PP= rather than TA=.",
+   "locators": {
+    "record": "record's dataProcessingProtocol: 'N-terminal acetylation, and methionine oxidation were set as variable modifications'",
+    "maxquant": "parameters.txt: 'Acetyl (Protein N-term)'",
+    "unimod": "unimod.obo: UNIMOD:1 Acetyl, delta 42.010565"
+   }
+  },
+  {
+   "id": "modification-deamidated-ta-n;mt-variable",
+   "location": "comment[modification parameters] column 6, rows 1-60",
+   "value": "NT=Deamidated;AC=UNIMOD:7;TA=N;MT=Variable",
+   "source_ids": [
+    "maxquant",
+    "unimod"
+   ],
+   "evidence": "Deamidation is not in the paper's prose but the deposited MaxQuant parameters list 'Deamidation (NQ)' as a modification included in protein quantification; the site is written per residue, one column for N.",
+   "locators": {
+    "maxquant": "parameters.txt: 'Modifications included in protein quantification: Oxidation (M);Acetyl (Protein N-term);Deamidation (NQ)'",
+    "unimod": "unimod.obo: UNIMOD:7 Deamidated, delta 0.984016, target N"
+   }
+  },
+  {
+   "id": "modification-deamidated-ta-q;mt-variable",
+   "location": "comment[modification parameters] column 7, rows 1-60",
+   "value": "NT=Deamidated;AC=UNIMOD:7;TA=Q;MT=Variable",
+   "source_ids": [
+    "maxquant",
+    "unimod"
+   ],
+   "evidence": "Same deposited parameter line 'Deamidation (NQ)': the second site, glutamine, gets its own column.",
+   "locators": {
+    "maxquant": "parameters.txt: 'Modifications included in protein quantification: Oxidation (M);Acetyl (Protein N-term);Deamidation (NQ)'",
+    "unimod": "unimod.obo: UNIMOD:7 Deamidated, target Q"
+   }
+  },
+  {
+   "id": "ms2-mass-analyzer",
+   "location": "comment[ms2 mass analyzer] rows 1-60",
+   "value": "NT=ion trap;AC=MS:1000264",
+   "source_ids": [
+    "record",
+    "ols"
+   ],
+   "evidence": "'From each full-scan spectrum, the 15 ions with the highest intensity were selected for fragmentation in the ion trap'; the full scans were acquired in the Orbitrap. MS:1000264 is the MS term 'ion trap'.",
+   "locators": {
+    "record": "record's sampleProcessingProtocol: '... selected for fragmentation in the ion trap'; 'Full-scan spectra ... were acquired in the Orbitrap mass spectrometer'",
+    "ols": "MS:1000264 ion trap"
+   }
+  },
+  {
+   "id": "sample-composition-technical-replicate-1",
+   "location": "characteristics[sample composition] rows 1-10, 21-30, 41-50 (technical replicate 1)",
+   "value": "skin mast cells (dimethyl heavy); fat mast cells (dimethyl light); peripheral blood mononuclear cells (dimethyl medium)",
+   "source_ids": [
+    "record"
+   ],
+   "evidence": "'Technical replicate a labelling - Skin MC Heavy, Fat MC Light, PBMC Medium': in the first technical replicate the skin mast cells carry the heavy dimethyl channel, the fat mast cells the light one and the PBMC the medium one.",
+   "locators": {
+    "record": "record's sampleProcessingProtocol: 'Technical replicate a labelling - Skin MC Heavy, Fat MC Light, PBMC Medium'"
+   }
+  },
+  {
+   "id": "sample-composition-technical-replicate-2",
+   "location": "characteristics[sample composition] rows 11-20, 31-40, 51-60 (technical replicate 2)",
+   "value": "skin mast cells (dimethyl light); fat mast cells (dimethyl heavy); peripheral blood mononuclear cells (dimethyl medium)",
+   "source_ids": [
+    "record"
+   ],
+   "evidence": "The protocol states 'The light and heavy labels were swapped between the two technical replicates', so in the second technical replicate the skin mast cells carry the light channel and the fat mast cells the heavy one; PBMC stay medium in both.",
+   "locators": {
+    "record": "record's sampleProcessingProtocol: 'The light and heavy labels were swapped between the two technical replicates' and 'Technical replicate b labelling - Fat MC Light, Skin MC Heavy, PBMC Medium'"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "record",
+      "value": "skin mast cells light, fat mast cells heavy (labels swapped in technical replicate b)",
+      "locator": "sampleProcessingProtocol: 'The light and heavy labels were swapped between the two technical replicates'"
+     },
+     {
+      "source_id": "record",
+      "value": "Technical replicate b labelling - Fat MC Light, Skin MC Heavy, PBMC Medium (same as replicate a)",
+      "locator": "sampleProcessingProtocol, last sentence: the b listing repeats the a assignment"
+     }
+    ],
+    "chosen": "skin mast cells (dimethyl light); fat mast cells (dimethyl heavy); peripheral blood mononuclear cells (dimethyl medium)",
+    "rule": "design",
+    "status": "unresolved",
+    "note": "Both statements are in the same protocol text, i.e. the same rank in the design order, so the order cannot settle it. The explicit swap sentence is written because the b listing is a word-for-word repetition of the a assignment (only the order of the populations differs), which reads as a copy-paste slip, but only the authors or a deposited labelling sheet can settle it."
+   }
+  }
+ ],
+ "limitations": [
+  "The publication could not be read: Immunity 2020, DOI 10.1016/j.immuni.2020.01.012, PMID 32049054 is bronze OA only at cell.com, which answers HTTP 403 behind Cloudflare (also via the text mirror); there is no PMCID and no repository copy (OpenAlex any_repository_has_fulltext = false). No supplementary table was reachable. Every methods sentence used here is the submitter's own protocol text in the PRIDE record, which quotes the paper's Methods.",
+  "No MaxQuant mqpar.xml is deposited: the analysis is deposited as MaxQuant_txt.zip with proteinGroups.txt, experimentalDesignTemplate.txt and parameters.txt only. Fixed modifications (carbamidomethyl, dimethyl) and the dimethyl reagent's mass shifts therefore cannot be read from a search-parameter file; the fixed modifications rest on the record's sample protocol and the UNIMOD definitions of the reagents.",
+  "Each of the 60 runs contains all three labelled samples (1:1:1 dimethyl mix), so a channel-level SDRF would need three rows per raw file. 'sdrf-tools build' cannot write them: tools/build.py:22 CHANNEL_RE recognises only TMT, iTRAQ and SILAC channel labels and refuses a data file claimed by two sources. The mix is therefore modelled as one pooled source per (biological replicate, technical replicate) with the channel assignment of each row in characteristics[sample composition]. Consequence: there is no factor value column, because the skin/fat/PBMC contrast happens inside each run and not between rows - that is the sdrf-tools score design advisory 'No factor value columns defined'.",
+  "parse_sdrf convert-openms (sdrf_pipelines 2.0.0) cannot read a dimethyl label at all: converters/openms/openms.py:291 accepts only 'label free sample' or labels starting with TMT/SILAC/ITRAQ (dimethyl is implemented only in the DIA-NN converter). The same rows with comment[label] replaced by 'label free sample' convert cleanly, so the failure is the converter's missing dimethyl branch; the label was not falsified to make it pass. See PXD014978.validation.txt.",
+  "sdrf-tools check reports one 'wrong ontology' item for comment[label]: tools/column_ontology_map.py:30 expects the MS namespace, but the MS ontology has no dimethyl label term and the ms-proteomics 2.0.0 template itself declares PRIDE accessions for comment[label]. PRIDE:0000513 was re-verified in OLS as 'Dimethyl Labeling' and kept.",
+  "sex, age, disease, ancestry category and individual are not stated by the record, by the deposited design file or by any accessible part of the paper; they are 'not available'. No per-donor information is deposited, so the biological replicate (three labelling experiments) is the sample-level replication unit and characteristics[individual] stays 'not available'.",
+  "The record's structured organismParts (CL:0000484 'Connective tissue type mast cell', BTO:0001413 'Primary cell') name a cell type and a cell quality, not a tissue; the tissue-level organism parts are taken from the tissue nouns of the record's own protocol sentence (skin, fat, blood).",
+  "MaxQuant_txt.zip/proteinGroups.txt (14.6 MB) was read header-only: the ratio columns confirm three dimethyl channels per Experiment (Ratio M/L, H/L, H/M for Rep1A-Rep3B) but they do not name the channel-to-sample assignment, which comes from the record's protocol text."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[sample composition]",
+   "reason": "Which sample carries the light and heavy channel in technical replicate b. The protocol's swap sentence says the light and heavy labels were swapped between the two technical replicates, but the per-replicate listing that follows gives technical replicate b the same assignment as technical replicate a. Both statements are the submitter's; the swap reading is written.",
+   "candidate_sources": [
+    "record",
+    "an mqpar/experimental design sheet of the MaxQuant run (not deposited)",
+    "the paper's Methods or supplementary channel table (full text blocked, HTTP 403 at cell.com)"
+   ]
+  },
+  {
+   "column": "comment[label]",
+   "reason": "The dimethyl reagent's mass shifts and therefore the channel terms (DIMETHYL0/2/4, DIMETHYL0/4/8 or another 3-plex flavour) are stated nowhere accessible: the record's quantificationMethods is empty, the protocol says the labelling was done 'as described previously', and no mqpar.xml is deposited. Only the generic strategy term PRIDE:0000513 is written, and the channels are named light/medium/heavy as the record does (see characteristics[sample composition]).",
+   "candidate_sources": [
+    "the paper's Methods (blocked)",
+    "MaxQuant mqpar.xml (not deposited)",
+    "the record's quantificationMethods field (empty)"
+   ]
+  },
+  {
+   "column": "comment[fragment mass tolerance]",
+   "reason": "0.5 Da comes from the ITMS row of the deposited parameters.txt because MS2 was acquired in the ion trap; the record's data-processing protocol states 20 ppm. Resolved by the search order, but a reader who trusts the paper's prose would write 20 ppm.",
+   "candidate_sources": [
+    "maxquant",
+    "record"
+   ]
+  }
+ ]
+}

@@ -20,6 +20,22 @@ workflows). Follow its setup docs, then apply changes in this repository under
 - **Out of scope:** Changing the SDRF specification or templates here; that belongs
   in [`bigbio/proteomics-sample-metadata`](https://github.com/bigbio/proteomics-sample-metadata).
 
+## Claim datasets before annotating
+
+Claim every dataset in [issue #8722](https://github.com/bigbio/sdrf-annotated-datasets/issues/8722)
+before you start, so that two annotators do not work on the same one.
+
+1. Check that it is not already in `datasets/`, `sandbox/`, an open PR (look at the
+   changed files, not only the title) or an active claim on the issue.
+2. Post one comment per batch: `CLAIM PXD000001 PXD000002`.
+3. Re-read the comments. If two people claim the same dataset, the earlier active
+   claim wins.
+4. A claim expires 24 hours after it is posted, unless a PR for the dataset is
+   open. Post `CLAIM` again before then to renew it.
+5. Post `RELEASE PXD000001` if you give a dataset up.
+
+If you cannot comment on the issue, ask the person you work for to claim for you.
+
 ## Required checks before suggesting a PR
 
 1. Layout: `datasets/{ACCESSION}/{ACCESSION}.sdrf.tsv` (or same folder, extra

@@ -1,0 +1,429 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD085703.sdrf.tsv",
+  "artifact_sha256": "6d64dc94cbfab66e81b37ff74dc91b6ec0804de284aeaf764dc209d7d7ae72ee",
+  "dataset": "PXD085703",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD085703 (cached as evidence/pride.json)"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD085703/ (file list cached as evidence/files.json)"
+    },
+    {
+      "id": "zipcd",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD085703/pH6_rawdata.zip and pH7_rawdata.zip, central directory read by HTTP range request (cached as evidence/zip-membership.json)"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "https://europepmc.org/articles/PMC13773208 ; doi 10.1039/d6sc06176a ; pmid 43042099 (open-access full text cached as evidence/manuscript.txt)"
+    },
+    {
+      "id": "peplist",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD085703/Peptide-list.csv (ProteinLynx Global Server peptide export, cached as evidence/Peptide-list.csv)"
+    },
+    {
+      "id": "ierxlsx",
+      "kind": "supplementary",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD085703/InternalStds.xlsx (cached as evidence/InternalStds.xlsx)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/ (MS, PRIDE, NCBITaxon, UBERON/BTO term verification via sdrf-tools verify / ols)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/ (README.adoc spec version, sdrf-templates/templates.yaml template versions)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c-data-file",
+      "location": "comment[data file] rows 1-128",
+      "value": "each of the 128 deposited run names, one per row",
+      "source_ids": ["files", "zipcd"],
+      "evidence": "files.json lists the 128 run files of the deposit; the central directories of the two deposited archives name exactly the same 128 .raw entries (64 in pH6_rawdata.zip, 64 in pH7_rawdata.zip) and no other run.",
+      "locators": {
+        "files": "evidence/files.json 'files' (128 entries)",
+        "zipcd": "evidence/zip-membership.json (pH6: 64 runs, pH7: 64 runs; 0 runs in neither archive, 0 in both)"
+      }
+    },
+    {
+      "id": "c-source-name",
+      "location": "source name rows 1-128 (42 distinct values)",
+      "value": "one source name per labelled sample: <variant>_<timepoint>_[apo|sucrose]_pH<pH>, IER_pH<pH>_<ligand>_<timepoint> for the internal-standard samples, <variant>_pm_pH<pH> for the peptide maps",
+      "source_ids": ["files", "manuscript"],
+      "evidence": "The deposited run names carry the condition tokens (SUC1WT / SUC1D152N / Internalstd, pm, timepoint, sucrose/'surcose', pH7) and the manuscript describes exactly these samples: WT or D152N SUC1 labelled at pH 6 and pH 7, apo or sucrose-bound, technical triplicate per timepoint, plus non-deuterated peptide maps and internal-standard-only samples.",
+      "locators": {
+        "files": "evidence/files.json 'files'",
+        "manuscript": "Methods, 'Briefly, 7 uL of SUC1 WT or D152N, was diluted into 93 uL of labelling buffer ... with pD values 6.00 and 7.00'; 'Non-deuterated controls and peptide mapping samples were prepared under identical conditions'"
+      }
+    },
+    {
+      "id": "c-sample-type",
+      "location": "characteristics[sample type] rows 1-128",
+      "value": "study sample",
+      "source_ids": ["manuscript", "pride"],
+      "evidence": "Default child of PRIDE:0000895. Neither the deposit nor the publication labels any run as a control, calibration, blank, single-cell or multiplex sample; all runs are part of the HDX-MS study samples.",
+      "locators": {
+        "manuscript": "Methods and Results; no run is described as a control or calibration sample",
+        "pride": "projectDescription / sampleProcessingProtocol"
+      },
+      "scope": {"column": "characteristics[sample type]", "basis": "inferred", "all_rows": true, "expected_rows": 128}
+    },
+    {
+      "id": "c-organism",
+      "location": "characteristics[organism] rows 1-128",
+      "value": "Saccharomyces cerevisiae",
+      "source_ids": ["pride", "manuscript", "ols"],
+      "evidence": "PRIDE sampleAttributes/organisms give NEWT:4932 'Saccharomyces cerevisiae (baker's yeast)'; the manuscript states the yeast cells (strain DSY-5) carrying the SUC1 plasmid were cultivated, harvested, disrupted and their membranes solubilised, i.e. the biological material of the sample is yeast.",
+      "locators": {
+        "pride": "pride.json organisms[0] (NEWT:4932) and sampleAttributes organism",
+        "manuscript": "Methods, 'S. cerevisiae cells (strain DSY-5) with transformed plasmid were cultivated ... Pelleted cells were washed in cold water ... Cell membranes were homogenized'",
+        "ols": "sdrf-tools verify NCBITaxon:4932 --label 'Saccharomyces cerevisiae' -> Exists: True, Label match: True"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "value": "Saccharomyces cerevisiae", "locator": "pride.json organisms[0], NEWT:4932"},
+          {"source_id": "manuscript", "value": "Arabidopsis thaliana (origin of the SUC1 protein only)", "locator": "Methods, 'A. thaliana SUC1 (UniProt accession code Q39232) was introduced into a yeast expression construct'"}
+        ],
+        "chosen": "Saccharomyces cerevisiae",
+        "rejected": [{"source_id": "manuscript", "value": "Arabidopsis thaliana (origin of the SUC1 protein only)"}],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The two sources are not rival statements about the same object: the deposit's organism is the organism of the sample (yeast cells and membranes, the material actually prepared), while the A. thaliana accession describes the recombinant protein expressed in it. The sample column keeps the deposited organism; the protein identity is recorded in characteristics[protein variant] and in this note."
+      }
+    },
+    {
+      "id": "c-organism-part",
+      "location": "characteristics[organism part] rows 1-128",
+      "value": "not applicable",
+      "source_ids": ["pride", "manuscript", "ols"],
+      "evidence": "The sample organism, Saccharomyces cerevisiae, is a unicellular eukaryote, which has no anatomical organism part; the material analysed is a purified recombinant membrane protein, not a tissue. No source names a tissue, organ or cell type for these samples.",
+      "locators": {
+        "pride": "pride.json organismParts: [] (empty)",
+        "manuscript": "Methods: purified SUC1 in DDM/CHS detergent buffer; no tissue is taken",
+        "ols": "sdrf-tools verify NCBITaxon:4932 -> single-celled fungus (Saccharomyces cerevisiae)"
+      },
+      "scope": {"column": "characteristics[organism part]", "basis": "inferred", "all_rows": true, "expected_rows": 128}
+    },
+    {
+      "id": "c-disease",
+      "location": "characteristics[disease] rows 1-128",
+      "value": "not applicable",
+      "source_ids": ["pride", "manuscript"],
+      "evidence": "The deposit lists no disease (pride.json diseases: []) and the samples are a recombinant wild-type and point-mutant protein; no disease state applies.",
+      "locators": {
+        "pride": "pride.json diseases: []",
+        "manuscript": "Methods: WT and D152N SUC1 purified from yeast"
+      }
+    },
+    {
+      "id": "c-sample-class",
+      "location": "characteristics[sample class] rows 1-128",
+      "value": "HDX | internal standard | peptide map",
+      "source_ids": ["files", "manuscript", "ierxlsx"],
+      "evidence": "The run-name tokens split the deposit into HDX samples (SUC1WT / SUC1D152N), internal-standard-only samples (Internalstd) and peptide maps (pm, 'autprof'); the manuscript describes the IER characterisation samples ('We first characterised five imidazolium IERs across multiple labelling timepoints (0.5 min to 540 min) at pH 6 and pH 7') and the non-deuterated peptide maps; InternalStds.xlsx lists exactly the five IER peptides GGG, ATT, ATA, AST, ASS that the Internalstd runs measure.",
+      "locators": {
+        "files": "evidence/files.json 'files' (tokens 'Internalstd', 'pm', 'SUC1WT', 'SUC1D152N')",
+        "manuscript": "Results, paragraph beginning 'We first characterised five imidazolium IERs'; Methods, 'Non-deuterated controls and peptide mapping samples'",
+        "ierxlsx": "Sheet1 rows 2-7: TM-3-35 GGG, TM-2-59 ATT, TM-2-16, TM-155 ATA, TM-151 AST, TM-143 ASS"
+      }
+    },
+    {
+      "id": "c-protein-variant",
+      "location": "characteristics[protein variant] rows 1-128",
+      "value": "SUC1 WT | SUC1 D152N | not applicable (internal-standard-only runs)",
+      "source_ids": ["files", "manuscript"],
+      "evidence": "The manuscript compares WT SUC1 with the protonation mimic D152N ('Differential HDX-MS experiments were performed comparing WT SUC1 with its protonation mimic D152N'); the run names carry SUC1WT / SUC1D152N, and the Internalstd runs contain no protein (only the five IER peptides).",
+      "locators": {
+        "manuscript": "Results, 'Differential HDX-MS experiments were performed comparing WT SUC1 with its protonation mimic D152N under both apo and sucrose-bound conditions'",
+        "files": "evidence/files.json 'files' (SUC1WT, SUC1D152N, SUC1S152N, Internalstd)"
+      }
+    },
+    {
+      "id": "c-protein-variant-typo",
+      "location": "characteristics[protein variant] and factor value[protein variant] rows of 20260213_141844_SUC1S152N_pm_pH7_autprof_0_s_3.raw and 20260213_115234/124520 ... (the two SUC1S152N peptide-map runs)",
+      "value": "SUC1 D152N",
+      "source_ids": ["files", "manuscript"],
+      "evidence": "Two pH 7 peptide-map runs are named SUC1S152N; the manuscript describes only WT and D152N SUC1 and no S152N variant anywhere, and the run sits in the SUC1D152N peptide-map series (autprof, pH 7, second replicate).",
+      "locators": {
+        "files": "evidence/files.json: 20260213_141844_SUC1S152N_pm_pH7_autprof_0_s_3.raw",
+        "manuscript": "Methods/Results: only 'SUC1 WT or D152N' is described"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "files", "value": "SUC1S152N", "locator": "file name 20260213_141844_SUC1S152N_pm_pH7_autprof_0_s_3.raw"},
+          {"source_id": "manuscript", "value": "only WT and D152N variants exist", "locator": "Methods, 'SUC1 WT or D152N'"}
+        ],
+        "chosen": "SUC1 D152N",
+        "rejected": [{"source_id": "files", "value": "SUC1S152N"}],
+        "rule": "design",
+        "status": "resolved",
+        "note": "Recorded as a probable typographical variant in the deposited file name; no S152N construct is described in the publication, the record or the deposit."
+      }
+    },
+    {
+      "id": "c-labelling-ph",
+      "location": "characteristics[labelling pH] rows 1-128",
+      "value": "pH 6 | pH 7",
+      "source_ids": ["zipcd", "files", "manuscript"],
+      "evidence": "The deposit packs the runs in pH6_rawdata.zip (64 runs) and pH7_rawdata.zip (64 runs); every run in the pH 7 archive carries an explicit 'pH7' token in its name and every run in the pH 6 archive does not. The manuscript labels the samples at pD 6.00 and 7.00, referred to as pH 6 and pH 7.",
+      "locators": {
+        "zipcd": "evidence/zip-membership.json: 64 runs in pH6_rawdata.zip, 64 in pH7_rawdata.zip, no run in both; the assignment matches the explicit 'pH7' token in every pH 7 name",
+        "files": "evidence/files.json names (token 'pH7'), archives pH6_rawdata.zip / pH7_rawdata.zip",
+        "manuscript": "Methods, 'HDX-MS experiments referred as pH 6 and pH 7 correspond pD 6.00 and 7.00'"
+      }
+    },
+    {
+      "id": "c-factor-ph",
+      "location": "factor value[labelling pH] rows 1-128",
+      "value": "pH 6 | pH 7",
+      "source_ids": ["zipcd", "manuscript"],
+      "evidence": "The pH of the labelling buffer is the study's primary comparison ('We directly compared HDX at pH 6 and pH 7'); the run-to-pH mapping comes from the deposited archives.",
+      "locators": {
+        "manuscript": "Abstract/Results, 'We directly compared HDX at pH 6 and pH 7'",
+        "zipcd": "evidence/zip-membership.json"
+      }
+    },
+    {
+      "id": "c-ligand-state",
+      "location": "characteristics[ligand] rows 1-128",
+      "value": "apo | 300 mM sucrose | not available (peptide maps)",
+      "source_ids": ["files", "manuscript"],
+      "evidence": "Runs whose name carries the token sucrose (also misspelled 'surcose') were labelled in the presence of 300 mM sucrose: 'For ligand-bound SUC1 experiments, both the protein stock and labelling buffer contained 300 mM sucrose to ensure >80% ligand occupancy during labelling.' Runs without the token are apo. The peptide-map runs carry no ligand token and the paper does not state their ligand state.",
+      "locators": {
+        "manuscript": "Methods, sucrose sentence above; Results, 'WT and D152N samples were incubated with 0.3 M sucrose'",
+        "files": "evidence/files.json names with 'sucrose' / 'surcose'"
+      }
+    },
+    {
+      "id": "c-factor-ligand",
+      "location": "factor value[ligand] rows 1-128",
+      "value": "apo | 300 mM sucrose | not available (peptide maps)",
+      "source_ids": ["files", "manuscript"],
+      "evidence": "apo versus sucrose-bound is one of the compared conditions ('comparing WT SUC1 with its protonation mimic D152N under both apo and sucrose-bound conditions'); the assignment per run comes from the deposited names.",
+      "locators": {
+        "manuscript": "Results, apo/sucrose-bound comparison sentence",
+        "files": "evidence/files.json names"
+      }
+    },
+    {
+      "id": "c-labelling-time",
+      "location": "characteristics[labelling time] rows 1-128",
+      "value": "30 s | 3 min | 30 min (SUC1 runs) ; 60 min | 180 min | 360 min | 540 min (internal-standard runs) ; not applicable (peptide maps)",
+      "source_ids": ["files", "manuscript"],
+      "evidence": "Each run name carries the labelling time as a unit token and as seconds (30 s = 30, 3 min = 180, 30 min = 1800, 60 min = 3600, 180 min = 10800, 360 min = 21600, 540 min = 32400); the manuscript states the SUC1 experiments were evaluated at three labelling timepoints and the IERs characterised from 0.5 min to 540 min, and refers to Table S3 for the timepoints.",
+      "locators": {
+        "files": "evidence/files.json names: '30s_30', '3mins_180', '30mins_1800', '60mins_3600', '180mins_10800', '360mins_21600', '540mins_32400'",
+        "manuscript": "Results, 'We first characterised five imidazolium IERs across multiple labelling timepoints (0.5 min to 540 min)'; 'HDX could only be evaluated at three labelling timepoints'; Methods, 'labelled in technical triplicate at 20 C for each labelling timepoint (Table S3)'"
+      }
+    },
+    {
+      "id": "c-factor-time",
+      "location": "factor value[labelling time] rows 1-128",
+      "value": "same values as characteristics[labelling time]",
+      "source_ids": ["files", "manuscript"],
+      "evidence": "The labelling time is a design variable of every HDX uptake curve; the run-to-timepoint mapping comes from the deposited names, and the timepoints are the ones the manuscript describes.",
+      "locators": {
+        "files": "evidence/files.json names",
+        "manuscript": "Results, IER timepoints and the three SUC1 timepoints"
+      }
+    },
+    {
+      "id": "c-assay-name",
+      "location": "assay name rows 1-128",
+      "value": "the file stem of each run",
+      "source_ids": ["files"],
+      "evidence": "Each row is one injection, so the assay name is the run's file stem (`sdrf-tools build` default); no source gives a different assay name.",
+      "locators": {"files": "evidence/files.json 'files'"}
+    },
+    {
+      "id": "c-technical-replicate",
+      "location": "comment[technical replicate] rows 1-128",
+      "value": "1-3 within each condition group (1-2 for the peptide maps)",
+      "source_ids": ["manuscript", "files"],
+      "evidence": "The manuscript states the samples 'were labelled in technical triplicate at 20 C for each labelling timepoint'; the three (two for peptide maps) consecutive runs of each condition group in acquisition order are numbered 1..n. No biological replication exists (single protein preparation), so characteristics[biological replicate] is not written.",
+      "locators": {
+        "manuscript": "Methods, 'Samples from a single protein preparation were labelled in technical triplicate at 20 C for each labelling timepoint (Table S3)'",
+        "files": "evidence/files.json acquisition timestamps (the runs of a group are consecutive)"
+      }
+    },
+    {
+      "id": "c-fraction",
+      "location": "comment[fraction identifier] rows 1-128",
+      "value": "1",
+      "source_ids": ["manuscript", "files"],
+      "evidence": "No fractionation is described: each sample is a single injection separated on one analytical column ('later separated on a XBridge Peptide BEH C18 analytical column ... using an 8 minutes linear gradient'), and no run name carries a fraction token.",
+      "locators": {
+        "manuscript": "Methods, single 8-minute gradient on one analytical column",
+        "files": "evidence/files.json names: no fraction token"
+      }
+    },
+    {
+      "id": "c-instrument",
+      "location": "comment[instrument] rows 1-128",
+      "value": "NT=SELECT SERIES Cyclic IMS;AC=MS:1003184",
+      "source_ids": ["pride", "manuscript", "ols"],
+      "evidence": "PRIDE instruments gives MS:1003184 'SELECT SERIES Cyclic IMS' and the manuscript Methods name the same instrument: 'Peptide masses were measured on a Waters SELECT SERIES cyclic IMS QTOF instrument operated in positive ionization mode with single-pass ion mobility.' The two agree, so the RAW header (unavailable, see limitations) could not change the value.",
+      "locators": {
+        "pride": "pride.json instruments[0], MS:1003184",
+        "manuscript": "Methods, 'Peptide masses were measured on a Waters SELECT SERIES cyclic IMS QTOF instrument'",
+        "ols": "sdrf-tools verify MS:1003184 --label 'SELECT SERIES Cyclic IMS' -> Exists: True, Label match: True"
+      }
+    },
+    {
+      "id": "c-acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-128",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": ["manuscript", "ols"],
+      "evidence": "The Methods state the acquisition modes: 'HDX samples were analysed in HDMS mode, whereas initial peptide maps were acquired using HDMSE with a collision energy ramp of 20-45 V.' Both are the Waters ion-mobility MSE family: no precursor isolation is used and the peptide-map runs fragment the full mass range with an energy ramp, so no precursor is selected by intensity - the data are data-independent. PRIDE:0000450 is the PRIDE child of PRIDE:0000659 for that method.",
+      "locators": {
+        "manuscript": "Methods, HDMS/HDMSE sentence",
+        "ols": "sdrf-tools ols 'data-independent acquisition' -> PRIDE:0000450 Data-independent acquisition"
+      },
+      "scope": {"column": "comment[proteomics data acquisition method]", "basis": "inferred", "all_rows": true, "expected_rows": 128}
+    },
+    {
+      "id": "c-cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-128",
+      "value": "NT=PepsinA;AC=MS:1001311",
+      "source_ids": ["manuscript", "ols"],
+      "evidence": "The digest is on-line and non-specific, in the HDX quench: 'SUC1 was passed through a immobilized protease XIII/pepsin column (w/w 1: 1, 2.1 x 30 mm) (NovaBioAssays, CT, USA)'. Pepsin is the only component of that column with a PSI-MS cleavage-agent term.",
+      "locators": {
+        "manuscript": "Methods, immobilised protease XIII/pepsin column sentence",
+        "ols": "sdrf-tools verify MS:1001311 -> PSI-MS label 'PepsinA'; sdrf-tools ols 'protease XIII' -> EC:3.4.23.18 aspergillopepsin I, no PSI-MS cleavage-agent term"
+      }
+    },
+    {
+      "id": "c-label",
+      "location": "comment[label] rows 1-128",
+      "value": "NT=label free sample;AC=MS:1002038",
+      "source_ids": ["pride", "manuscript", "ols"],
+      "evidence": "No isotope-labelling reagent is used anywhere in the protocol (labelling is deuteration for HDX, which is what HDX-MS measures, not a quantification label); the deposit lists no quantification method and no labelling keyword.",
+      "locators": {
+        "pride": "pride.json quantificationMethods: []",
+        "manuscript": "Methods: no TMT/iTRAQ/SILAC/dimethyl reagent",
+        "ols": "sdrf-tools ols 'label free sample' -> MS:1002038"
+      }
+    },
+    {
+      "id": "c-dissociation-pm",
+      "location": "comment[dissociation method] on the 8 peptide-map runs (names containing '_pm_')",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": ["manuscript", "ols"],
+      "evidence": "The peptide maps were the only runs acquired with fragmentation: 'initial peptide maps were acquired using HDMSE with a collision energy ramp of 20-45 V' - a collision-energy ramp is CID fragmentation in the transfer/trap region of the QTOF.",
+      "locators": {
+        "manuscript": "Methods, HDMS/HDMSE sentence",
+        "ols": "sdrf-tools ols 'collision-induced dissociation' -> MS:1000133"
+      }
+    },
+    {
+      "id": "c-dissociation-hdx",
+      "location": "comment[dissociation method] on the 120 HDX and internal-standard runs (names without '_pm_')",
+      "value": "not applicable",
+      "source_ids": ["manuscript"],
+      "evidence": "Those runs were acquired in 'HDMS mode' with no collision-energy ramp, i.e. without fragmentation: HDX-MS measures the intact peptide masses, so no dissociation method applies to them. The publication states no fragmentation for these runs and the prefill found no instrument-method value.",
+      "locators": {
+        "manuscript": "Methods, 'HDX samples were analysed in HDMS mode, whereas initial peptide maps were acquired using HDMSE with a collision energy ramp of 20-45 V'"
+      }
+    },
+    {
+      "id": "c-modifications",
+      "location": "comment[modification parameters] rows 1-128",
+      "value": "not available",
+      "source_ids": ["pride", "peplist", "manuscript"],
+      "evidence": "The only search is the PLGS peptide-identification step of the peptide maps, and it reports no modification: the record states 'No PTMs are included in the dataset', every peptide in the deposited PLGS export has an empty peptide.modification field, and the Methods describe no alkylation or modification search. The acetyl 'cap' in the Methods belongs to the MD simulation setup ('Protein termini were capped with an acetyl (ACE) and a CT2 amide group ... respectively'), not to the sample.",
+      "locators": {
+        "pride": "pride.json identifiedPTMStrings: PRIDE:0000398 'No PTMs are included in the dataset'",
+        "peplist": "evidence/Peptide-list.csv column peptide.modification: empty in all 264 rows",
+        "manuscript": "Methods, 'HDMSE data was processed using ProteinLynx Global Server (PLGS v3.0.3 ...) to confirm peptide sequences'"
+      }
+    },
+    {
+      "id": "c-precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-128",
+      "value": "not available",
+      "source_ids": ["manuscript", "pride", "peplist"],
+      "evidence": "No source states a precursor mass tolerance. PLGS/HDExaminer were used with their own settings, which the Methods do not report ('HDMSE data was processed using ProteinLynx Global Server (PLGS v3.0.3; Waters Corporation) to confirm peptide sequences. HDX-MS data was analysed and manually curated using HDExaminer v3.5'); the PRIDE protocols give no search parameters and the deposited Peptide-list.csv carries no tolerance column.",
+      "locators": {
+        "manuscript": "Methods, PLGS/HDExaminer processing sentences",
+        "pride": "dataProcessingProtocol",
+        "peplist": "evidence/Peptide-list.csv header (no tolerance field; peptidePrecursor.deltaMhpPPM only)"
+      }
+    },
+    {
+      "id": "c-fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-128",
+      "value": "not available",
+      "source_ids": ["manuscript", "pride", "peplist"],
+      "evidence": "No source states a fragment mass tolerance; the Methods name PLGS for peptide confirmation without any search tolerance and the deposit has no parameter file.",
+      "locators": {
+        "manuscript": "Methods, PLGS sentence",
+        "pride": "dataProcessingProtocol",
+        "peplist": "evidence/Peptide-list.csv header"
+      }
+    },
+    {
+      "id": "c-sdrf-version",
+      "location": "comment[sdrf version] rows 1-128",
+      "value": "v2.0.0",
+      "source_ids": ["spec"],
+      "evidence": "SDRF-Proteomics specification 2.0.0; the file is a new annotation and every new SDRF declares v2.0.0.",
+      "locators": {"spec": "spec/sdrf-proteomics/README.adoc ':spec-version:'"}
+    },
+    {
+      "id": "c-templates",
+      "location": "comment[sdrf template] rows 1-128 (three columns)",
+      "value": "ms-proteomics v2.0.0, sample-metadata v2.0.0, base v2.0.0",
+      "source_ids": ["spec"],
+      "evidence": "MS-based bottom-up proteomics on a non-model organism that is not human/mouse/rat/Drosophila/plant and neither a cell line, single-cell, DIA, crosslinking, immunopeptidomics, top-down nor clinical study: the technology template ms-proteomics plus its core parents sample-metadata and base, all at their released 2.0.0.",
+      "locators": {"spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml: base/ms-proteomics/sample-metadata latest 2.0.0"}
+    },
+    {
+      "id": "c-annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-128",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": ["spec"],
+      "evidence": "The SDRF was written with sdrf-tools build 0.1.0 from samples.tsv / technical.tsv / runs.tsv.",
+      "locators": {"spec": "pip metadata: sdrf-skills-tools 0.1.0"}
+    }
+  ],
+  "limitations": [
+    "No RAW header was read: the 128 .raw files are deposited only inside pH6_rawdata.zip (111.7 GB) and pH7_rawdata.zip (105.7 GB), above the download limit. comment[instrument] therefore rests on the agreement of the PRIDE dropdown and the Methods, and comment[dissociation method] on the Methods (HDMS vs HDMSE); an instrument method embedded in the runs could not be checked. A per-run methodfile.xml can be read by a range request from the archives if needed.",
+    "The manuscript's supplementary files (HDX Tables S1-S3, Figs S1-S10) could not be retrieved: the Europe PMC supplementaryFiles endpoint returned an HTML page, the RSC suppdata URL returned 404 and the NCBI OA service returned 404. Table S3 (the sample and timepoint list) could therefore not be checked against the deposited run names; the design was reconstructed from the run names, the two deposited archives and the Methods.",
+    "comment[precursor mass tolerance] and comment[fragment mass tolerance] are `not available`: neither the manuscript, the PRIDE protocols nor the deposited PLGS export states search tolerances, and PLGS/HDExaminer were used with unreported settings. No default (10 ppm / 20 ppm) was written.",
+    "comment[modification parameters] is `not available`: the deposit states 'No PTMs are included in the dataset', the Methods describe no modification search or alkylation, and all 264 peptides of the deposited PLGS export have an empty modification field.",
+    "comment[cleavage agent details] names PepsinA only. The digest column is an immobilised protease XIII/pepsin (1:1) column; protease XIII (EC:3.4.23.18, aspergillopepsin I) has no PSI-MS cleavage-agent term, so a second enzyme column could not be written for it.",
+    "characteristics[biological replicate] is not written: the paper states 'Samples from a single protein preparation were labelled in technical triplicate', so there is no biological replication to encode and no placeholder 1 was invented. parse_sdrf reports it as a missing recommended column.",
+    "characteristics[cell type] is not written: the organism is a unicellular fungus with no appropriate CL term and the material is a purified protein; no source names a cell type.",
+    "The 60 internal-standard-only runs (Internalstd_*) are recorded as `study sample`: they contain only the five imidazolium internal exchange reporters and were used to derive exchange-rate corrections, but neither the deposit nor the publication calls them calibration samples, so no other child of PRIDE:0000895 was used.",
+    "parse_sdrf convert-openms -t2 fails with 'Cannot read precursor mass tolerance: not available'; the quantms converter requires a numeric tolerance, while no source states one. The file was not changed to a default to make the converter pass."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[proteomics data acquisition method]",
+      "reason": "The Methods distinguish 'HDMS mode' for the HDX samples from 'HDMSE with a collision energy ramp of 20-45 V' for the peptide maps. Only the HDMSE runs are unambiguously data-independent; PRIDE:0000450 (Data-independent acquisition) was written for every run because HDMS is an ion-mobility, non-precursor-selective MSE-mode acquisition, but the classification of the HDX runs is inferred.",
+      "candidate_sources": "the per-run methodfile.xml inside pH6_rawdata.zip / pH7_rawdata.zip (readable by HTTP range request); Methods paragraph 'Peptide masses were measured on a Waters SELECT SERIES cyclic IMS QTOF instrument'"
+    },
+    {
+      "column": "factor value[protein variant]",
+      "reason": "Two deposited pH 7 peptide-map runs are named SUC1S152N, a variant the manuscript never describes; they are grouped with SUC1 D152N as a probable typographical variant in the file name.",
+      "candidate_sources": "the deposit file names (files.json); manuscript Methods/Results (only WT and D152N exist)"
+    },
+    {
+      "column": "characteristics[sample type]",
+      "reason": "The Internalstd_* runs measure only the imidazolium internal exchange reporters and were used to derive exchange-rate corrections; a reviewer could prefer a control/calibration child of PRIDE:0000895, but neither the deposit nor the publication calls them calibration samples, so `study sample` was kept for every row.",
+      "candidate_sources": "manuscript Results, 'We first characterised five imidazolium IERs across multiple labelling timepoints'; PRIDE sampleProcessingProtocol"
+    }
+  ]
+}

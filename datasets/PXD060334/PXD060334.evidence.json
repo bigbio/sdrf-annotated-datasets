@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD060334.sdrf.tsv",
+  "dataset": "PXD060334",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD060334 (local copy evidence/pride.json)"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/02/PXD060334/ file list (local copy evidence/files.json)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "PMC12008924 / doi:10.1016/j.celrep.2025.115371, Cell Rep 2025;44(3):115371, PMID 40022732 (local copy evidence/manuscript.txt)"
+    },
+    {
+      "id": "raw-tdf",
+      "kind": "raw-file",
+      "location": "analysis.tdf inside the nine deposited .d.zip archives, read remotely with `sdrf-tools bruker-dia` (outputs evidence/bruker_dia_*.json)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "https://api.cellosaurus.org/search/cell-line?q=Flp-In-293 (local copy evidence/cellosaurus_flpin.json)"
+    },
+    {
+      "id": "ontology",
+      "kind": "ontology",
+      "location": "sdrf-tools verify + OLS4 (https://www.ebi.ac.uk/ols4/api) + https://www.unimod.org/obo/unimod.obo (log: evidence/ols_lookups.txt)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (README.adoc spec-version line, sdrf-templates/templates.yaml)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-9",
+      "value": "Homo sapiens",
+      "source_ids": ["pride", "paper", "cellosaurus"],
+      "evidence": "The deposit lists Homo sapiens (NEWT:9606); every cell line used in the paper is human (\"HEK293T (female) and 293Flp-In (female) cells were grown in DMEM\"; 293Flp-In is the line used here); Cellosaurus CVCL_U421 species NCBI_TaxID 9606. All three agree.",
+      "locators": {
+        "pride": "organisms[0].accession = NEWT:9606",
+        "paper": "evidence/manuscript.txt line 94 (Cell culture)",
+        "cellosaurus": "cell-line-list[0].species-list -> 9606"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-9",
+      "value": "kidney",
+      "source_ids": ["cellosaurus", "pride", "paper"],
+      "evidence": "The runs are Flp-In-293 cells; Cellosaurus CVCL_U421 (Flp-In-293) is derived from HEK293 (CVCL_0045), whose tissue of origin is Kidney, so the organism part of the cell line is kidney (UBERON:0002113). The PRIDE sample attribute gives BTO:0000214 \"cell culture\", which is a culture description and not an organism part.",
+      "locators": {
+        "cellosaurus": "cell-line-list[0].derived-from -> CVCL_0045 HEK293; sdrf-tools cellline lookup HEK293 -> Tissue: Kidney",
+        "pride": "sampleAttributes organism part = BTO:0000214 cell culture",
+        "paper": "evidence/manuscript.txt line 94: 293Flp-In cell culture; no tissue stated"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "cellosaurus", "value": "kidney", "locator": "CVCL_U421 derived from CVCL_0045 (HEK293), tissue Kidney"},
+          {"source_id": "pride", "value": "cell culture", "locator": "sampleAttributes / organismParts BTO:0000214"}
+        ],
+        "chosen": "kidney",
+        "rejected": [{"source_id": "pride", "value": "cell culture"}],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "\"cell culture\" is a submitter dropdown placeholder, not an organism part; the sample-source rule takes the tissue of origin of the cell line (the paper names 293Flp-In, Cellosaurus gives kidney via HEK293)."
+      }
+    },
+    {
+      "id": "cell-line",
+      "location": "characteristics[cell line] rows 1-9",
+      "value": "Flp-In-293",
+      "source_ids": ["paper", "cellosaurus"],
+      "evidence": "The paper: \"HEK293T (female) and 293Flp-In (female) cells were grown in DMEM\" and \"our previously generated 293FlpIn-FRT-Flag-HA-RNF10wt inducible cell line\". Cellosaurus CVCL_U421 carries Flp-In-293 as primary name with 293 Flp-In, 293Flp-In as synonyms; the Cellosaurus primary name is written so the accession and the name agree.",
+      "locators": {
+        "paper": "evidence/manuscript.txt lines 94 and 110",
+        "cellosaurus": "accession-list primary CVCL_U421, name-list Flp-In-293; Flp-In 293; 293 Flp-In"
+      }
+    },
+    {
+      "id": "cellosaurus",
+      "location": "characteristics[cellosaurus accession] and characteristics[cellosaurus name] rows 1-9",
+      "value": "CVCL_U421 / Flp-In-293",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus API record for Flp-In-293: primary accession CVCL_U421, category Transformed cell line, derived from HEK293 (CVCL_0045), female, Homo sapiens.",
+      "locators": {"cellosaurus": "evidence/cellosaurus_flpin.json cell-line-list[0]"}
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-9",
+      "value": "female",
+      "source_ids": ["paper", "cellosaurus"],
+      "evidence": "\"HEK293T (female) and 293Flp-In (female) cells were grown in DMEM\" and Cellosaurus CVCL_U421 sex Female.",
+      "locators": {"paper": "evidence/manuscript.txt line 94", "cellosaurus": "cell-line-list[0].sex = Female"}
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-9",
+      "value": "not available",
+      "source_ids": ["cellosaurus", "paper"],
+      "evidence": "No disease is stated for these samples: the paper uses 293Flp-In cells as a cell-culture system with siRNA/doxycycline perturbations and describes no disease model, and the Cellosaurus entry for CVCL_U421 carries no disease annotation.",
+      "locators": {"paper": "evidence/manuscript.txt lines 94, 104, 110", "cellosaurus": "cell-line-list[0] has no disease field"}
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-9",
+      "value": "cell line",
+      "source_ids": ["paper", "cellosaurus"],
+      "evidence": "All samples are cultured 293Flp-In cells (\"cells were grown in DMEM ... supplemented with 10% fetal bovine serum\"); Cellosaurus classifies CVCL_U421 as \"Transformed cell line\".",
+      "locators": {"paper": "evidence/manuscript.txt line 94", "cellosaurus": "cell-line-list[0].category"}
+    },
+    {
+      "id": "culture-medium",
+      "location": "characteristics[culture medium] rows 1-9",
+      "value": "Dulbecco's modified Eagle medium supplemented with 10% fetal bovine serum and 1% penicillin/streptomycin",
+      "source_ids": ["paper"],
+      "evidence": "\"293Flp-In (female) cells were grown in DMEM (ThermoFisher: 11995065) supplemented with 10% fetal bovine serum (FBS) and 1% penicillin/streptomycin and maintained at 37°C in a 5% CO2 humidified incubator.\"",
+      "locators": {"paper": "evidence/manuscript.txt line 94"}
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-9",
+      "value": "study sample",
+      "source_ids": ["pride", "paper"],
+      "evidence": "The deposit is a primary study (PRIDE submissionType PARTIAL, the biological samples of Fig. 4D); neither the record nor the paper designates control, calibration, blank, single cell, multiplex or environmental samples, so the default child of sample type applies (basis inferred: the value comes from the absence of any other designation).",
+      "locators": {"pride": "title / projectDescription / submissionType", "paper": "evidence/manuscript.txt line 141 (Figure 4D legend)"}
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-9",
+      "value": "1, 2, 3 within each of the three conditions",
+      "source_ids": ["paper", "files"],
+      "evidence": "\"All mass spectrometry experiments were performed in triplicate (n=3) as biologically distinct samples\" and the Figure 4D legend states n = 3; the deposited file names carry the replicate number as the last token before the slot (…_1_, …_2_, …_3_).",
+      "locators": {
+        "paper": "evidence/manuscript.txt lines 122 and 141",
+        "files": "evidence/files.json files[]: 92_1/2/3 no-dox siControl, 92_4/5/6 OE siControl, 92_10/11/12 OE siEIF4A1"
+      }
+    },
+    {
+      "id": "expressed-construct",
+      "location": "characteristics[expressed construct] and factor value[expressed construct] rows 1-9",
+      "value": "Flag-HA-RNF10 WT not induced (rows 1-3) / Flag-HA-RNF10 WT induced with doxycycline (rows 4-9)",
+      "source_ids": ["paper", "files"],
+      "evidence": "\"The RNF10 overexpression experiment was performed using our previously generated 293FlpIn-FRT-Flag-HA-RNF10wt inducible cell line ... After 24 hours, expression of RNF10 was induced with doxycycline treatment at 2ug/mL.\" Figure 4D: \"Relative median intensity of 60S and 40S proteins, normalized to siCon as quantified by mass spectrometry in 293 Flp-In cells transfected with non-targeting siRNA (siCon) or EIF4A1-targeting siRNA and with or without induction of RNF10 overexpression\". The deposited names split the runs into \"No_dox\" (rows 1-3) and \"OE\" (rows 4-9).",
+      "locators": {
+        "paper": "evidence/manuscript.txt lines 110 and 141",
+        "files": "evidence/files.json files[]: token 4 of each name is No_dox or OE"
+      }
+    },
+    {
+      "id": "knockdown",
+      "location": "characteristics[knockdown] and factor value[knockdown] rows 1-9",
+      "value": "siControl (rows 1-6) / siEIF4A1 (rows 7-9)",
+      "source_ids": ["paper", "files"],
+      "evidence": "\"Knockdown of eIF4A1 in these cell lines was performed as described above\" (293FlpIn-FRT-Flag-HA-RNF10wt paragraph); Figure 4D compares non-targeting siRNA (siCon) with EIF4A1-targeting siRNA. The deposited names carry siControl (rows 1-6) and sieIF4A1 (rows 7-9).",
+      "locators": {
+        "paper": "evidence/manuscript.txt lines 110 and 141",
+        "files": "evidence/files.json files[]: token 6 is siControl or sieIF4A1"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] and assay name rows 1-9",
+      "value": "the nine .d run names of files.json",
+      "source_ids": ["files"],
+      "evidence": "Each deposited archive holds exactly one .d run (files.json archives[*].runs = 1); the run names inside the zips are the names used, one SDRF row per run.",
+      "locators": {"files": "evidence/files.json files[] and archives{}"}
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-9",
+      "value": "NT=timsTOF Pro 2;AC=MS:1003230",
+      "source_ids": ["raw-tdf", "paper", "pride"],
+      "evidence": "The instrument method in analysis.tdf of all nine deposited runs reports the instrument as \"timsTOF Pro 2\" (sdrf-tools bruker-dia, per-run outputs in evidence/bruker_dia_*.json); Methods: \"Samples were analyzed on the timsTOF Pro 2 mass spectrometer platform (Bruker) coupled with a nanoElute 2 for HPLC\"; the PRIDE dropdown agrees (MS:1003230). RAW header, Methods and record agree, so no conflict.",
+      "locators": {
+        "raw-tdf": "evidence/bruker_dia_<run>.json field instrument (9 files)",
+        "paper": "evidence/manuscript.txt line 104",
+        "pride": "instruments[0] = MS:1003230"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-9",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": ["raw-tdf", "paper", "pride"],
+      "evidence": "Every run's analysis.tdf contains 23 diaPASEF isolation windows in 10 window groups of uniform 40 Da width (acquisition \"DIA, uniform windows\"); Methods: \"Data was acquired in data independent analysis Parallel Accumulation Serial Fragmentation (diaPASEF) with an MS1 range of 100–1700 m/z\"; the record lists Data-independent acquisition (PRIDE:0000450).",
+      "locators": {
+        "raw-tdf": "evidence/bruker_dia_<run>.json isolation_window (9 files)",
+        "paper": "evidence/manuscript.txt line 104",
+        "pride": "experimentTypes PRIDE:0000450"
+      }
+    },
+    {
+      "id": "cleavage",
+      "location": "comment[cleavage agent details] (two columns) rows 1-9",
+      "value": "NT=Lys-C;AC=MS:1001309 and NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["pride", "paper"],
+      "evidence": "Two enzymes were used together, so each gets its own column: \"200ng of Lys-C (121-05063, FUJIFILM Wako Pure Chemical Corporation) and 500ng mass spectrometry grade Trypsin (V511, Promega) were added\" (PRIDE sampleProcessingProtocol, same text in the Methods). The DIA-NN library generation states \"Trypsin/P protease\". `sdrf-tools reconcile` reports this as a MINOR finding (cleavage_agent_unsupported) because the record's structured fields do not name the enzymes; the protocol prose and the Methods do.",
+      "locators": {
+        "pride": "sampleProcessingProtocol, sentence naming 200ng Lys-C and 500ng Trypsin",
+        "paper": "evidence/manuscript.txt line 104"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-9",
+      "value": "label free sample",
+      "source_ids": ["pride", "paper"],
+      "evidence": "No labelling reagent is named anywhere: the record's quantificationMethods is empty, the Methods describe lysis, TCEP/IAA, Lys-C/trypsin digestion and diaPASEF acquisition without any TMT/iTRAQ/SILAC step, and quantification is by DIA-NN label-free (maxLFQ normalisation). PSI-MS MS:1002038 is the ontology term for label free sample.",
+      "locators": {
+        "pride": "quantificationMethods = [] ; sampleProcessingProtocol",
+        "paper": "evidence/manuscript.txt lines 104 and 122"
+      }
+    },
+    {
+      "id": "dissociation",
+      "location": "comment[dissociation method] rows 1-9",
+      "value": "not available",
+      "source_ids": ["paper", "pride", "raw-tdf"],
+      "evidence": "No source states the fragmentation method: the Methods describe diaPASEF acquisition (75 ms scans, 50 windows, 25 PASEF cycles) but name no activation type, the record does not state one, and the properties table of analysis.tdf that sdrf-tools bruker-dia reads carries no fragmentation field. The deposited files are >5.9 GB each, so no other part of the raw header was read.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 104",
+        "pride": "sampleProcessingProtocol / dataProcessingProtocol",
+        "raw-tdf": "evidence/bruker_dia_<run>.json (no properties reported)"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-9",
+      "value": "not available",
+      "source_ids": ["pride", "paper"],
+      "evidence": "The record states DIA-NN settings \"mass accuracy 10.0, MS1 accuracy 10.0\"; those are the DIA-NN library-free defaults (the search engine sets its own tolerances) and no deposited search-parameter file states a tolerance, so no value is asserted.",
+      "locators": {
+        "pride": "dataProcessingProtocol, 'Search settings:' sentence",
+        "paper": "evidence/manuscript.txt line 104"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-9",
+      "value": "not available",
+      "source_ids": ["pride", "paper"],
+      "evidence": "Same sentence (\"mass accuracy 10.0, MS1 accuracy 10.0\") is DIA-NN's own default for the library-free search; no source states a fragment tolerance for these runs and no search-parameter file is deposited, so no value is asserted.",
+      "locators": {
+        "pride": "dataProcessingProtocol, 'Search settings:' sentence",
+        "paper": "evidence/manuscript.txt line 104"
+      }
+    },
+    {
+      "id": "reduction",
+      "location": "comment[reduction reagent] rows 1-9",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+      "source_ids": ["pride", "paper"],
+      "evidence": "\"Samples were reduced with 10mM TCEP for 30min\" (record) / same sentence in the Methods; PRIDE:0000609 verified in OLS as Tris(2-carboxyethyl)phosphine (TCEP).",
+      "locators": {"pride": "sampleProcessingProtocol", "paper": "evidence/manuscript.txt line 104"}
+    },
+    {
+      "id": "alkylation",
+      "location": "comment[alkylation reagent] rows 1-9",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": ["pride", "paper"],
+      "evidence": "\"alkylated with 15mM IAA for 45min in the dark\" (record) / same sentence in the Methods; the lysis buffer also contains 100mM IAA. PRIDE:0000599 verified in OLS as Iodoacetamide (IAA).",
+      "locators": {"pride": "sampleProcessingProtocol", "paper": "evidence/manuscript.txt line 104"}
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] (1st column) rows 1-9",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": ["paper", "pride"],
+      "evidence": "DIA-NN library generation: \"C carbamidomethylation selected\" (fixed), matching the IAA alkylation of cysteines; UNIMOD:4 Carbamidomethyl = Iodoacetamide derivative.",
+      "locators": {"paper": "evidence/manuscript.txt line 104", "pride": "dataProcessingProtocol"}
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] (2nd column) rows 1-9",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": ["paper", "pride"],
+      "evidence": "DIA-NN library generation: \"M oxidation\" among the variable modifications.",
+      "locators": {"paper": "evidence/manuscript.txt line 104", "pride": "dataProcessingProtocol"}
+    },
+    {
+      "id": "mod-acetyl",
+      "location": "comment[modification parameters] (3rd column) rows 1-9",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": ["paper", "pride"],
+      "evidence": "DIA-NN library generation: \"N-term acetylation\" among the variable modifications (protein N-terminal acetylation).",
+      "locators": {"paper": "evidence/manuscript.txt line 104", "pride": "dataProcessingProtocol"}
+    },
+    {
+      "id": "mod-gg",
+      "location": "comment[modification parameters] (4th column) rows 1-9",
+      "value": "NT=GG;AC=UNIMOD:121;TA=K;MT=Variable",
+      "source_ids": ["paper", "pride"],
+      "evidence": "\"Data were also searched using the same settings for diglycine remnant-containing peptide library provided by the Eric Fischer (Dana-Farber Cancer Institute)\": the additional search of the same runs uses a library of diglycine (GG) remnant peptides, which requires GG as a variable lysine modification. UNIMOD:121 GG = two glycine residues on a ubiquitylated lysine.",
+      "locators": {"paper": "evidence/manuscript.txt line 104", "pride": "dataProcessingProtocol"}
+    },
+    {
+      "id": "ms1-range",
+      "location": "comment[ms1 scan range] rows 1-9",
+      "value": "100m/z-1700m/z",
+      "source_ids": ["paper", "pride"],
+      "evidence": "\"Data was acquired in data independent analysis Parallel Accumulation Serial Fragmentation (diaPASEF) with an MS1 range of 100–1700 m/z\".",
+      "locators": {"paper": "evidence/manuscript.txt line 104", "pride": "sampleProcessingProtocol"}
+    },
+    {
+      "id": "scan-window",
+      "location": "comment[scan window lower limit], comment[scan window upper limit], comment[isolation window width] rows 1-9",
+      "value": "323.6 / 1221.6 / 40",
+      "source_ids": ["raw-tdf", "paper"],
+      "evidence": "The isolation windows of every run's analysis.tdf span m/z 323.57-1221.57 with a single uniform width of 40.0 Da; the Methods state the same scheme: \"ranging from 323.6 to 1221.6 m/z and 0.7 to 1.34 V s/cm2 in 1/k0. Each 75 ms diaPASEF scan spanned a 40 Da mass width with a 1 Da mass overlap\".",
+      "locators": {
+        "raw-tdf": "evidence/bruker_dia_<run>.json isolation_window.mz_range = [323.57, 1221.57], widths = [40.0] (9 files)",
+        "paper": "evidence/manuscript.txt line 104"
+      }
+    },
+    {
+      "id": "fraction",
+      "location": "comment[fraction identifier] rows 1-9",
+      "value": "1",
+      "source_ids": ["files", "paper"],
+      "evidence": "Each sample was injected once: one .d run per deposited archive, no fractionation step in the Methods (single 50 min gradient per sample), so every run is fraction 1.",
+      "locators": {
+        "files": "evidence/files.json archives[*].runs = 1",
+        "paper": "evidence/manuscript.txt line 104 (1uL injected, 50 minute gradient)"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-9",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["spec", "paper"],
+      "evidence": "The value is fixed by the ms-proteomics template that `sdrf-tools build` fills in for an LC-MS/MS proteomics experiment; the experiment is bottom-up LC-MS/MS on a timsTOF Pro 2.",
+      "locators": {"spec": "spec/sdrf-proteomics/sdrf-templates/ms-proteomics@2.0.0", "paper": "evidence/manuscript.txt line 104"}
+    },
+    {
+      "id": "sdrf-metadata",
+      "location": "comment[sdrf version], comment[sdrf template] (4 columns), comment[sdrf annotation tool] rows 1-9",
+      "value": "v2.0.0; NT=human;VV=v1.1.0, NT=ms-proteomics;VV=v2.0.0, NT=dia-acquisition;VV=v1.1.0, NT=cell-lines;VV=v1.1.0; NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": ["spec"],
+      "evidence": "The SDRF declares specification version v2.0.0 (spec/sdrf-proteomics/README.adoc :spec-version:) with the core templates base/sample-metadata/ms-proteomics at their latest release 2.0.0 and the released add-ons human v1.1.0, dia-acquisition v1.1.0 and cell-lines v1.1.0 (templates.yaml); the file was generated by sdrf-tools build (bundle version 0.1.0).",
+      "locators": {"spec": "spec/sdrf-proteomics/README.adoc, spec/sdrf-proteomics/sdrf-templates/templates.yaml"}
+    }
+  ],
+  "limitations": [
+    "comment[dissociation method]: no source states the activation type for these diaPASEF runs - not the PRIDE record, not the Methods, and not the analysis.tdf properties table that `sdrf-tools bruker-dia` can read remotely; each .d.zip is 5.9-7.1 GB (over the 500 MB cap), so the rest of the raw header was not inspected. The column carries `not available`.",
+    "Mass tolerances: the only statement is DIA-NN's default setting sentence (\"mass accuracy 10.0, MS1 accuracy 10.0\"); no search-parameter file or DIA-NN log is deposited, so comment[precursor mass tolerance] and comment[fragment mass tolerance] are `not available` and `parse_sdrf convert-openms` therefore fails (it requires numeric tolerances).",
+    "The deposited result file 92_extracted_pr_matrix.xlsx (20 MB, DIA-NN protein matrix) was downloaded to evidence/ but could not be parsed: the environment has no xlsx reader (openpyxl/python-calamine absent, pip unavailable). It is a result table, and the run-to-condition map is fully determined by the file names and the Figure 4D legend, so no SDRF value depends on it.",
+    "The Europe PMC supplementaryFiles bundle for PMC12008924 contains only figure images (nihms-*-f0001..f0008); the article's supplementary figure legends are in the full text. No supplementary table exists that would change a value.",
+    "The paper's Figure 4D describes four conditions (siCon +/- RNF10 overexpression, siEIF4A1 +/- RNF10 overexpression); the deposit contains three (no-dox siControl, OE siControl, OE siEIF4A1, n=3 each). The SDRF describes the nine deposited runs only.",
+    "PRIDE's structured sample attribute gives organism part \"cell culture\" (BTO:0000214); it is not an organism part and was replaced by the tissue of origin of the cell line (kidney)."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[dissociation method]",
+      "reason": "no source names the activation type; diaPASEF on a timsTOF nominally uses CID, but that is instrument knowledge, not a statement about these runs",
+      "candidate_sources": "the instrument method inside each .d.zip (analysis.tdf beyond the properties table, or the .d method file), which is >500 MB per archive"
+    },
+    {
+      "column": "comment[precursor mass tolerance]",
+      "reason": "the record's \"MS1 accuracy 10.0\" and \"mass accuracy 10.0\" are DIA-NN's library-free defaults; whether the authors changed them is unknown",
+      "candidate_sources": "a deposited DIA-NN log/report (not in the deposit), or the authors' DIA-NN parameters"
+    },
+    {
+      "column": "comment[fragment mass tolerance]",
+      "reason": "the record's \"mass accuracy 10.0\" is DIA-NN's default MS2 accuracy; no explicit fragment tolerance is stated for these runs",
+      "candidate_sources": "a deposited DIA-NN log/report (not in the deposit)"
+    },
+    {
+      "column": "characteristics[expressed construct]",
+      "reason": "the condition of each run (no dox / doxycycline-induced RNF10 overexpression) is read from the deposited file-name tokens No_dox and OE and matched to the Figure 4D legend; the deposit has no sample sheet naming the doxycycline state per run",
+      "candidate_sources": "PRIDE sample metadata (only organism/organism part are given) or the authors' sample sheet"
+    },
+    {
+      "column": "characteristics[knockdown]",
+      "reason": "siControl vs siEIF4A1 is read from the file-name token siControl / sieIF4A1 and the Figure 4D legend; no deposited sample sheet confirms it",
+      "candidate_sources": "the authors' sample sheet; the siRNA list in the key resources table"
+    }
+  ]
+}

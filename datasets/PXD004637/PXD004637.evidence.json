@@ -1,0 +1,738 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD004637.sdrf.tsv",
+  "artifact_sha256": "bb2dd1253b23f22d81ccb237afa2945772fd906fb011cfd9a73375f24004df6e",
+  "dataset": "PXD004637",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD004637",
+      "sha256": "c787d1f1771f8a43c7608e5b0099bd14559ca71cfc3c53081c43871008f07664"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD004637/files",
+      "sha256": "a96b4c30f152a345d06badd130cb590725f588302852a2bb6df246cf4d7bad93"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "doi:10.1016/j.celrep.2017.04.014 (PMID 28467900); local copy evidence/manuscript.txt is the abstract only"
+    },
+    {
+      "id": "mq-parameters",
+      "kind": "search-output",
+      "location": "evidence/PXD004637_txtCD8Tcellsubsets/parameters.txt - MaxQuant 1.5.2.8 parameter export inside the deposited archive txtCD8Tcellsubsets.zip",
+      "sha256": "3d49849e201195be6db639c194a5ab1568d59aec8e86e90394965e8937017d77"
+    },
+    {
+      "id": "mq-design",
+      "kind": "search-output",
+      "location": "evidence/PXD004637_txtCD8Tcellsubsets/experimentalDesignTemplate.txt - MaxQuant experimental design inside the deposited archive txtCD8Tcellsubsets.zip",
+      "sha256": "3e6a48f9164fb0fe7244c9d0c38a86f2b7448e4b6e5b164f2cbffd9b7922db63"
+    },
+    {
+      "id": "mq-summary",
+      "kind": "search-output",
+      "location": "evidence/PXD004637_txtCD8Tcellsubsets/summary.txt - MaxQuant summary table inside the deposited archive txtCD8Tcellsubsets.zip",
+      "sha256": "f5dd8b2bfa2c08a267844a6cb66416abc99afc4a9dc2cf0002549de8f9e07c72"
+    },
+    {
+      "id": "raw-qc",
+      "kind": "raw-file",
+      "location": "PXD004637.sheet.md, section 'Raw-file QC (prideQC)': values read from the headers of the 84 deposited .raw files",
+      "sha256": "ccd6845f86d50a806af4c20aa346fe6c34918342fbd49934f0cab74ec7058a4b"
+    },
+    {
+      "id": "sdrf-spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (TERMS.tsv, sdrf-templates/templates.yaml)"
+    },
+    {
+      "id": "sdrf-tools",
+      "kind": "code-repository",
+      "location": "/opt/venv/bin/sdrf-tools, package sdrf-skills-tools 0.1.0"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-84",
+      "value": "study sample",
+      "source_ids": [
+        "pride",
+        "pride-files"
+      ],
+      "evidence": "Only the sorted samples of the study are deposited: the PRIDE protocol describes 7 FACS-sorted CD8+ T cell subsets from healthy donors, and the file list holds 84 raw files with no control, reference or QC file.",
+      "locators": {
+        "pride": "sampleProcessingProtocol: 'From the CD3+CD8+lymphocyte gate the following subsets were sorted on a 6-way influx sorter (BD)'",
+        "pride-files": "files.json: 84 .raw files"
+      },
+      "scope": {
+        "column": "characteristics[sample type]",
+        "all_rows": true,
+        "expected_rows": 84,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-84",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "pride-files"
+      ],
+      "evidence": "PRIDE organisms = NEWT:9606 'Homo sapiens (human)'; the protocol starts from human buffy coats and the search database is 'HUMAN.fasta'.",
+      "locators": {
+        "pride": "organisms[0] = NEWT:9606; sampleProcessingProtocol: 'Buffycoats from 8 different healthy asymptomatic adults'",
+        "pride-files": "submitted species Homo sapiens"
+      },
+      "scope": {
+        "column": "characteristics[organism]",
+        "all_rows": true,
+        "expected_rows": 84,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-84",
+      "value": "blood",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PRIDE organism part lists blood (BTO:0000089) and T cell (CL:0000084); the protocol says buffy coats were obtained and PBMCs isolated with lymphoprep, so the anatomical part is blood. T cell is a CL cell type and is written to characteristics[cell type] instead.",
+      "locators": {
+        "pride": "organismParts = [BTO:0000089 Blood, CL:0000084 T cell]; sampleProcessingProtocol: 'Buffycoats from 8 different healthy asymptomatic adults were obtained from the local bloodbank. PBMCs were separated using lymphoprep.'"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "organismParts[0]",
+            "value": "blood"
+          },
+          {
+            "source_id": "pride",
+            "locator": "organismParts[1]",
+            "value": "T cell"
+          }
+        ],
+        "chosen": "blood",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "T cell"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "'T cell' is a CL cell type, not an anatomical part; characteristics[organism part] resolves against UBERON/BTO, so blood (BTO:0000089) is the part and the cell type goes to characteristics[cell type]."
+      },
+      "scope": {
+        "column": "characteristics[organism part]",
+        "all_rows": true,
+        "expected_rows": 84,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cell-type",
+      "location": "characteristics[cell type] rows 1-84",
+      "value": "CD8-positive, alpha-beta T cell",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "The protocol enriches and sorts CD8 T cells: 'CD8 T cells were enriched using the MagniSort Human CD8 T cell Enrichment Kit' and 'CD3 BV510 ... CD8 APC ... From the CD3+CD8+lymphocyte gate the following subsets were sorted'. The record's generic 'T cell' (CL:0000084) is made specific by the CD8 gate: CL:0000625 CD8-positive, alpha-beta T cell, a child of CL:0000084.",
+      "locators": {
+        "pride": "sampleProcessingProtocol, antibody panel and 'CD3+CD8+lymphocyte gate'; organismParts[1] = CL:0000084"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "organismParts[1] / title 'CD8+ T cell subset proteomes'",
+            "value": "T cell"
+          },
+          {
+            "source_id": "pride",
+            "locator": "sampleProcessingProtocol: 'From the CD3+CD8+lymphocyte gate the following subsets were sorted'",
+            "value": "CD8-positive, alpha-beta T cell"
+          }
+        ],
+        "chosen": "CD8-positive, alpha-beta T cell",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "T cell"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "Both values come from the deposit; the specific one is chosen because the sort gate is CD3+CD8+ and CD8 APC is in the panel. CL:0000625 is a child of CL:0000084, so the generic value is not contradicted."
+      },
+      "scope": {
+        "column": "characteristics[cell type]",
+        "all_rows": true,
+        "expected_rows": 84,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "individual",
+      "location": "characteristics[individual] rows 1-84 (P4, P7, P8, P10, P11, P13, P14)",
+      "value": "P4; P7; P8; P10; P11; P13; P14",
+      "source_ids": [
+        "mq-design",
+        "pride-files"
+      ],
+      "evidence": "Every raw file is named <donor>_<sample><A|B|C> or <donor>_<A|B|C> (P4_1A.raw ... P14_2C.raw) and the MaxQuant design repeats those names, so the leading P-number is the donor. Seven donors appear in the deposit; the protocol mentions buffy coats from 8 adults.",
+      "locators": {
+        "mq-design": "column Name, data rows",
+        "pride-files": "84 .raw file names"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-84",
+      "value": "1..7 (index of the donor inside its sample group)",
+      "source_ids": [
+        "pride",
+        "mq-design"
+      ],
+      "evidence": "Donors are the biological replicates: 'TN isolates were obtained from 5 different donors; TCM isolates were obtained from 6 different donors; ...'. Numbered 1..n per sample group in the order the donors appear in the design file.",
+      "locators": {
+        "pride": "sampleProcessingProtocol: 'Some subsets could not be obtained from all donors ...'",
+        "mq-design": "column Name"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-84",
+      "value": "normal",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "'Buffycoats from 8 different healthy asymptomatic adults were obtained from the local bloodbank' - healthy donors, so PATO:0000461 normal.",
+      "locators": {
+        "pride": "sampleProcessingProtocol sentence 1"
+      },
+      "scope": {
+        "column": "characteristics[disease]",
+        "all_rows": true,
+        "expected_rows": 84,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-84",
+      "value": "cell",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "FACS-sorted cells rather than tissue: 'Cell pellets (1-2 x 10^6) were lysed in 30 ul 4% SDS ...'.",
+      "locators": {
+        "pride": "sampleProcessingProtocol, 'Sample preparation for mass spectrometry analysis'"
+      },
+      "scope": {
+        "column": "characteristics[material type]",
+        "all_rows": true,
+        "expected_rows": 84,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "pooled-sample",
+      "location": "characteristics[pooled sample] rows 1-84",
+      "value": "not available",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "The protocol says several effector-memory isolates were pooled from multiple donors before protein isolation ('TEM1 isolates were obtained from 4 different donors, 2 of which were pooled together ...'), but neither the deposit nor its design file says which deposited sample is a pool, so no row can be marked 'pooled' and none can be marked 'not pooled'.",
+      "locators": {
+        "pride": "sampleProcessingProtocol, donor/pooling sentences"
+      }
+    },
+    {
+      "id": "age",
+      "location": "characteristics[age] rows 1-84",
+      "value": "not available",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "No age is deposited for the blood-bank donors ('8 different healthy asymptomatic adults'); sampleAttributes carry only organism and organism part.",
+      "locators": {
+        "pride": "sampleProcessingProtocol sentence 1; sampleAttributes"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-84",
+      "value": "not available",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "No donor sex is stated anywhere in the deposit.",
+      "locators": {
+        "pride": "projectDescription, sampleProcessingProtocol, sampleAttributes"
+      }
+    },
+    {
+      "id": "ancestry",
+      "location": "characteristics[ancestry category] rows 1-84",
+      "value": "not available",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "No donor ancestry is stated anywhere in the deposit.",
+      "locators": {
+        "pride": "sampleAttributes"
+      }
+    },
+    {
+      "id": "sample-group",
+      "location": "characteristics[sample group] rows 1-84",
+      "value": "CD8+ T cell subset 1, ... CD8+ T cell subset 6, CD8+ T cell subset (unnumbered)",
+      "source_ids": [
+        "mq-design",
+        "pride-files",
+        "pride"
+      ],
+      "evidence": "Each deposited sample carries the donor plus a number (P4_1, P7_5, ...) or no number (P4, P7, P8, P10). The protocol says the subsets were sorted from the CD3+CD8+ gate and that some subsets were absent in some donors, so the number after the donor designates the sorted subset. Which number is TN/TCM/TEM1-TEM4/TEMRA is not stated anywhere in the deposit, so the group names stay anonymous.",
+      "locators": {
+        "mq-design": "column Name",
+        "pride-files": "84 .raw file names",
+        "pride": "sampleProcessingProtocol: 'the following subsets were sorted on a 6-way influx sorter (BD)'"
+      }
+    },
+    {
+      "id": "factor-sample-group",
+      "location": "factor value[sample group] rows 1-84",
+      "value": "same seven groups, mirroring characteristics[sample group] row by row",
+      "source_ids": [
+        "mq-design",
+        "pride"
+      ],
+      "evidence": "The compared variable is the sorted CD8+ T cell subset (7 groups); the factor mirrors characteristics[sample group] so that every group of the deposit is a group of the comparison.",
+      "locators": {
+        "mq-design": "column Name",
+        "pride": "sampleProcessingProtocol: 'the following subsets were sorted on a 6-way influx sorter (BD)'"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-84",
+      "value": "raw-file stem (P4_1A ... P14_2C)",
+      "source_ids": [
+        "pride-files",
+        "mq-design"
+      ],
+      "evidence": "One assay per injection; assay name is the deposited raw-file stem, so the 84 files are 84 assays (28 samples x 3 technical replicates).",
+      "locators": {
+        "pride-files": "84 .raw file names",
+        "mq-design": "column Name"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-84",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "sdrf-spec",
+        "pride"
+      ],
+      "evidence": "The ms-proteomics template fixes technology type for MS experiments; the dataset is a label-free LC-MS/MS proteomics experiment searched with MaxQuant.",
+      "locators": {
+        "sdrf-spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml: ms-proteomics (technology layer)",
+        "pride": "softwares = MaxQuant; instruments = Orbitrap Fusion"
+      }
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate] rows 1-84",
+      "value": "1, 2, 3 (file-name suffix A, B, C)",
+      "source_ids": [
+        "pride",
+        "mq-design",
+        "mq-summary"
+      ],
+      "evidence": "'For each sample, 3 technical replicates were analyzed by injecting 3 ul of the sample', so the three injections per sample (A, B, C) are technical replicates 1-3; the numbering follows the suffix order, which the deposit does not label explicitly.",
+      "locators": {
+        "pride": "sampleProcessingProtocol, end of 'Sample preparation for mass spectrometry analysis'",
+        "mq-design": "each sample appears as <name>A, <name>B, <name>C",
+        "mq-summary": "experiment list P41A ... P142C"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-84",
+      "value": "the 84 deposited .raw names (P10_1A.raw ... P8_C.raw)",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "comment[data file] carries exactly the raw file names PRIDE deposits (files.json run_files); no peak list, no archive-internal path.",
+      "locators": {
+        "pride-files": "files.json run_files (84 .raw entries)"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-84",
+      "value": "v2.0.0",
+      "source_ids": [
+        "sdrf-spec"
+      ],
+      "evidence": "Written against SDRF 2.0.0: base, sample-metadata and ms-proteomics at v2.0.0.",
+      "locators": {
+        "sdrf-spec": "skills/sdrf-annotate/references/templates.md, section 'SDRF 2.0.0'"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] (4 columns) rows 1-84",
+      "value": "NT=base;VV=v2.0.0, NT=sample-metadata;VV=v2.0.0, NT=ms-proteomics;VV=v2.0.0, NT=human;VV=v1.1.0",
+      "source_ids": [
+        "sdrf-spec"
+      ],
+      "evidence": "Template set: ms-proteomics v2.0.0 (technology) with base and sample-metadata v2.0.0, plus the human organism template v1.1.0. No cell-lines template (primary sorted cells, not cultured lines), no clinical-metadata (healthy blood-bank donors), no dia/single-cell/top-down (DDA label-free bottom-up).",
+      "locators": {
+        "sdrf-spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml (latest versions)"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-84",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "sdrf-tools"
+      ],
+      "evidence": "The file was produced by `sdrf-tools build` from samples.tsv and technical.tsv (package sdrf-skills-tools 0.1.0).",
+      "locators": {
+        "sdrf-tools": "/opt/venv/lib/python3.12/site-packages/sdrf_skills_tools-0.1.0.dist-info"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-84",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "pride",
+        "raw-qc"
+      ],
+      "evidence": "The deposited acquisition protocol describes data-dependent precursor selection: 'Only those precursors with charge state 2-7 were sampled for MS2. The dynamic exclusion duration was set to 60 s ... The instrument was run in top speed mode with 3 s cycles.' prideQC reads the acquisition as data-dependent for 84/84 files.",
+      "locators": {
+        "pride": "sampleProcessingProtocol, 'Mass spectrometry data acquisition' paragraph 2",
+        "raw-qc": "Raw-file QC table: acquisition method Data-dependent acquisition, 84/84 (inferred)"
+      },
+      "scope": {
+        "column": "comment[proteomics data acquisition method]",
+        "all_rows": true,
+        "expected_rows": 84,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-84",
+      "value": "NT=Orbitrap Fusion;AC=MS:1002416",
+      "source_ids": [
+        "raw-qc",
+        "pride"
+      ],
+      "evidence": "The raw headers report instrument model 'Orbitrap Fusion' for 84/84 files (observed) and the deposited protocol says 'Orbitrap Fusion Tribrid mass spectrometer (Thermo Scientific)'. The structured PRIDE record instead carries MS:1002417 'Orbitrap Fusion ETD', and no ETD acquisition is described - fragmentation is HCD only.",
+      "locators": {
+        "raw-qc": "Raw-file QC table: instrument model Orbitrap Fusion, 84/84, observed",
+        "pride": "instruments = [MS:1002417 Orbitrap Fusion ETD]; sampleProcessingProtocol: 'Orbitrap Fusion Tribrid mass spectrometer'"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "instruments[0]",
+            "value": "Orbitrap Fusion ETD (MS:1002417)"
+          },
+          {
+            "source_id": "raw-qc",
+            "locator": "Raw-file QC table, instrument model",
+            "value": "Orbitrap Fusion"
+          },
+          {
+            "source_id": "pride",
+            "locator": "sampleProcessingProtocol, 'Mass spectrometry data acquisition'",
+            "value": "Orbitrap Fusion Tribrid"
+          }
+        ],
+        "chosen": "NT=Orbitrap Fusion;AC=MS:1002416",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Orbitrap Fusion ETD (MS:1002417)"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Acquisition values rank raw header > paper Methods > archive protocols > archive structured fields. The observed raw-header model (Orbitrap Fusion, MS:1002416) agrees with the protocol text 'Orbitrap Fusion Tribrid'; the ETD variant in the structured record is the outlier and the described method uses HCD, not ETD."
+      },
+      "scope": {
+        "column": "comment[instrument]",
+        "all_rows": true,
+        "expected_rows": 84,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-84",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pride",
+        "mq-parameters"
+      ],
+      "evidence": "'... processed into tryptic peptides using the Filter Aided Sample Preparation method (Wisniewski et al. 2009)'. The MaxQuant export is consistent: Special AAs KR and no second enzyme, so there is a single cleavage agent and no co-digestion.",
+      "locators": {
+        "pride": "sampleProcessingProtocol, 'Sample preparation for mass spectrometry analysis'",
+        "mq-parameters": "line 'Special AAs | KR'; no second enzyme row"
+      },
+      "scope": {
+        "column": "comment[cleavage agent details]",
+        "all_rows": true,
+        "expected_rows": 84,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-84",
+      "value": "label free sample",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PRIDE quantification method = PRIDE:0000312 'Label free'; the title and the data-processing protocol describe label-free LFQ; no reagent is used, so every row carries 'label free sample'.",
+      "locators": {
+        "pride": "quantificationMethods = [PRIDE:0000312 Label free]; dataProcessingProtocol: 'Label Free Quantification (LFQ)'"
+      }
+    },
+    {
+      "id": "fraction",
+      "location": "comment[fraction identifier] rows 1-84",
+      "value": "1",
+      "source_ids": [
+        "pride",
+        "mq-design"
+      ],
+      "evidence": "No peptide-level fractionation: samples were desalted on StageTips, taken to 12 ul and injected three times (3 ul each), so every injection is one fraction, and the MaxQuant design puts each raw file in its own experiment (one file = one run).",
+      "locators": {
+        "pride": "sampleProcessingProtocol: StageTips, 12 ul final volume, '3 technical replicates ... injecting 3 ul'",
+        "mq-design": "column Experiment: one raw file per experiment"
+      },
+      "scope": {
+        "column": "comment[fraction identifier]",
+        "all_rows": true,
+        "expected_rows": 84,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "dissociation",
+      "location": "comment[dissociation method] rows 1-84",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "pride",
+        "raw-qc"
+      ],
+      "evidence": "'Tandem mass spectrometry was performed by isolation with the quadrupole with isolation window 1.6, HCD fragmentation with normalized collision energy of 30'. prideQC reads ActivationType HCD (beam-type CID, MS:1000422) from the headers of 84/84 files, matching the prefill's raw-header evidence (ActivationType = HCD in P8_1C.raw and P10_A.raw). Not ambiguous: neither the deposit nor the raw headers show a CID or ETD run.",
+      "locators": {
+        "pride": "sampleProcessingProtocol, 'Mass spectrometry data acquisition' paragraph 2",
+        "raw-qc": "Raw-file QC table: dissociation beam-type collision-induced dissociation (MS:1000422), 84/84, observed"
+      },
+      "scope": {
+        "column": "comment[dissociation method]",
+        "all_rows": true,
+        "expected_rows": 84,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-84",
+      "value": "30 NCE",
+      "source_ids": [
+        "pride",
+        "raw-qc"
+      ],
+      "evidence": "'HCD fragmentation with normalized collision energy of 30' - HCD energies are normalized collision energies; the raw headers report a collision energy of 30 for 84/84 files, and no stepped energy is described.",
+      "locators": {
+        "pride": "sampleProcessingProtocol, 'Mass spectrometry data acquisition' paragraph 2",
+        "raw-qc": "Raw-file QC table: collision energy 30 eV, 84/84, observed"
+      },
+      "scope": {
+        "column": "comment[collision energy]",
+        "all_rows": true,
+        "expected_rows": 84,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "ms2-analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-84",
+      "value": "NT=ion trap;AC=MS:1000264",
+      "source_ids": [
+        "pride",
+        "mq-parameters"
+      ],
+      "evidence": "'... and rapid scan mass spectrometry analysis in the ion trap', while the survey scan was 'performed at 120K resolution (at 200 m/z)' - MS2 was acquired in the ion trap.",
+      "locators": {
+        "pride": "sampleProcessingProtocol, 'Mass spectrometry data acquisition' paragraph 2",
+        "mq-parameters": "line 'MS/MS tol. (ITMS) | 0.5 Da'"
+      },
+      "scope": {
+        "column": "comment[ms2 mass analyzer]",
+        "all_rows": true,
+        "expected_rows": 84,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-84",
+      "value": "not available",
+      "source_ids": [
+        "mq-parameters",
+        "pride"
+      ],
+      "evidence": "The deposited MaxQuant 1.5.2.8 parameter export lists only MS/MS tolerances (FTMS 20 ppm, ITMS 0.5 Da, TOF 40 ppm, Unknown 0.5 Da) and no main-search precursor tolerance; no mqpar.xml is deposited. The protocol's only ppm figure, 'dynamic exclusion duration was set to 60 s with a 10 ppm tolerance around the selected precursor', is a dynamic-exclusion window, not a search tolerance. The paper's Methods are not reachable (abstract only).",
+      "locators": {
+        "mq-parameters": "all rows; no 'Main search'/precursor tolerance row",
+        "pride": "sampleProcessingProtocol, 'Mass spectrometry data acquisition' paragraph 2"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-84",
+      "value": "0.5 Da",
+      "source_ids": [
+        "mq-parameters",
+        "pride",
+        "raw-qc"
+      ],
+      "evidence": "MaxQuant export: 'MS/MS tol. (ITMS) | 0.5 Da'. The ITMS row applies because the HCD fragments were analysed in the ion trap. prideQC's measured fragment mass error (median 0.271 Da, range 0.249-0.334) is consistent with that unit; prideQC's 'suggested' value was not written, since it is instrument precision, not a search setting.",
+      "locators": {
+        "mq-parameters": "line 'MS/MS tol. (ITMS) | 0.5 Da'",
+        "pride": "sampleProcessingProtocol: 'rapid scan mass spectrometry analysis in the ion trap'",
+        "raw-qc": "Raw-file QC table: fragment tolerance 0.271 Da median (inferred)"
+      },
+      "scope": {
+        "column": "comment[fragment mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 84,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "modification-1",
+      "location": "comment[modification parameters] (column 1 of 3) rows 1-84",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "mq-parameters",
+        "pride"
+      ],
+      "evidence": "The MaxQuant export gives 'Fixed modifications | Carbamidomethyl (C)', the fixed cysteine modification of the search; the record's PTM 'iodoacetamide derivatized residue' (MOD:00397) is the same alkylation.",
+      "locators": {
+        "mq-parameters": "line 'Fixed modifications | Carbamidomethyl (C)'",
+        "pride": "identifiedPTMStrings: MOD:00397 iodoacetamide derivatized residue"
+      },
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 84,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "modification-2",
+      "location": "comment[modification parameters] (column 2 of 3) rows 1-84",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "mq-parameters",
+        "pride"
+      ],
+      "evidence": "Variable methionine oxidation: the export reports 'Modifications included in protein quantification | Acetyl (Protein N-term);Oxidation (M)' and a site table 'Oxidation (M)Sites.txt'; the record's 'monohydroxylated residue' (MOD:00425) is oxidation.",
+      "locators": {
+        "mq-parameters": "lines 'Modifications included in protein quantification | Acetyl (Protein N-term);Oxidation (M)' and 'Site tables | Oxidation (M)Sites.txt'",
+        "pride": "identifiedPTMStrings: MOD:00425 monohydroxylated residue"
+      },
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 84,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "modification-3",
+      "location": "comment[modification parameters] (column 3 of 3) rows 1-84",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "mq-parameters",
+        "pride"
+      ],
+      "evidence": "Variable protein N-terminal acetylation: 'Acetyl (Protein N-term)' in the export's modification line, and the record's 'acetylated residue' (MOD:00394). Written with PP (protein N-term position), not TA.",
+      "locators": {
+        "mq-parameters": "line 'Modifications included in protein quantification | Acetyl (Protein N-term);Oxidation (M)'",
+        "pride": "identifiedPTMStrings: MOD:00394 acetylated residue"
+      },
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 84,
+        "basis": "direct"
+      }
+    }
+  ],
+  "limitations": [
+    "The publication's full text and supplement could not be read: the DOI resolves to cell.com, which answered with a Cloudflare challenge for the article and the PDF; NCBI PMC has no record (esearch count 0), Europe PMC has no full text or supplementary files, Unpaywall/OpenAlex/Semantic Scholar only point at the blocked cell.com PDF, and the Wayback Machine was unreachable. evidence/manuscript.txt holds the abstract only. The Methods were therefore taken from the deposited PRIDE sample and data processing protocols, which carry the same text (Orbitrap Fusion Tribrid, HCD 30 NCE, ion-trap MS2, FASP trypsin, 3 technical replicates).",
+    "Which CD8+ T cell subset (TN, TCM, TEM1-TEM4, TEMRA) each file-name number denotes is not stated in the deposit, its MaxQuant design or its protocols, so the subset names are not written; characteristics[sample group] carries the deposit's own numbering (see uncertainties).",
+    "The protocol says the TEM1-TEM4 isolates were pooled from several donors (and one TEMRA isolate was analysed in duplicate), but not which deposited sample is a pool, so characteristics[pooled sample] is 'not available' for every row.",
+    "Age, sex and ancestry of the donors are not deposited (anonymised blood-bank buffy coats from healthy adults), so those columns are 'not available'.",
+    "The deposited MaxQuant parameter export records no precursor (main-search) mass tolerance and no mqpar.xml is deposited, so comment[precursor mass tolerance] is 'not available' and parse_sdrf convert-openms stops on it (a converter needs a numeric value). No value was defaulted.",
+    "PRIDE's experiment type is 'Top-down proteomics' (PRIDE:0000427), which contradicts the deposited FASP tryptic-digest workflow; no SDRF column records the PRIDE experiment type, so it is not written.",
+    "The protocol mentions buffy coats from 8 adults but the deposit covers 7 donors (P4, P7, P8, P10, P11, P13, P14); the eighth donor cannot be identified.",
+    "The deposited result tables are inside txtCD8Tcellsubsets.zip (5.46 GB, above the 524 MB download limit). Only its central directory and the small parameter, design and summary members were read, through HTTP range requests; no whole result table and no raw file was downloaded."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[sample group]",
+      "reason": "The group is the token after the donor in each file name (P4_1, P7_5, plain P4). The deposit says 7 subsets were sorted but never maps a number to TN/TCM/TEM1-TEM4/TEMRA, and the published donor counts per subset (5, 6, 4, 6, 6, 6, 5, several pooled) do not partition the deposited samples (7, 7, 4, 2, 2, 2, 4), so a count-based mapping was rejected. A protein-level check (within-donor-centred LFQ profiles of 1530 proteins) shows same-token samples correlating better across donors than different-token ones (mean r 0.061 vs -0.009), which supports 'token = subset' without naming the subsets.",
+      "candidate_sources": [
+        "Cell Rep 2017;19(5):1068-1079, Fig. 1 and Table S1 (doi:10.1016/j.celrep.2017.04.014) - full text behind a Cloudflare challenge at the time of annotation",
+        "the authors' sample sheet, not deposited"
+      ]
+    },
+    {
+      "column": "factor value[sample group]",
+      "reason": "Mirrors characteristics[sample group] and inherits the unresolved token-to-subset mapping; the comparison itself (7 sorted CD8+ T cell subsets) is stated in the deposit.",
+      "candidate_sources": [
+        "Cell Rep 2017;19(5):1068-1079 Fig. 1 / Table S1",
+        "the deposited MaxQuant design file, which uses the same anonymous tokens"
+      ]
+    },
+    {
+      "column": "characteristics[individual]",
+      "reason": "Donor IDs were reconstructed from the raw-file name prefixes (P4, P7, ...); no per-sample donor table is deposited, so the prefix-to-donor mapping rests on file names alone.",
+      "candidate_sources": [
+        "Cell Rep 2017;19(5):1068-1079 methods and Table S1"
+      ]
+    },
+    {
+      "column": "comment[technical replicate]",
+      "reason": "The deposit states 3 technical replicates per sample and the A/B/C suffix order was mapped to 1/2/3; no file states which injection was which.",
+      "candidate_sources": [
+        "the authors' injection log, not deposited"
+      ]
+    }
+  ]
+}

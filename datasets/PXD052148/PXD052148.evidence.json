@@ -1,0 +1,602 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD052148.sdrf.tsv",
+ "artifact_sha256": "f0e5f1b9c59f55ec84a82f8edd7ab94d841a2586ee71551b261a3fb196d3ff88",
+ "dataset": "PXD052148",
+ "sources": [
+  {
+   "id": "record",
+   "kind": "repository",
+   "location": "evidence/pride.json (PRIDE API https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD052148)",
+   "sha256": "2d13be2025bf9a4a0680fad2f6e7531833b971ee9f7b84bd757d105834cb6fa7"
+  },
+  {
+   "id": "manuscript",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt (PMC11788927, DOI 10.1093/nar/gkaf060, PMID 39898550)",
+   "sha256": "dfd4ff2ea7cf8f2b439cba0a24c88de492c268bd280ddd8b36e90946920b149b"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json (file list of https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/08/PXD052148/)",
+   "sha256": "74e64f2379039fd2c64ff44e0a61ee49c87b4ea59d869fedcc36e1e231d90778"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/08/PXD052148/N3_293FT_BirA_PABN1_siNTb_Slot1-11_1_11861.d.zip (Bruker .d header entries, extracted to evidence/deposit/N3_293FT_BirA_PABN1_siNTb_Slot1-11_1_11861.d__*)",
+   "sha256": "8adb54b3a9ee1c24b9ebd789cab1c6568edbbf9716706b8dfc2f58383178a0e5"
+  },
+  {
+   "id": "maxquant",
+   "kind": "search-output",
+   "location": "MaxQuant txt/parameters.txt and txt/summary.txt inside the deposited N1_combined_first_sample.zip, N2_combined.zip, N3_combined.zip, N4_combined.zip, N5_combined.zip and siZC3H14_combined.zip, extracted to evidence/deposit/*_parameters.txt and evidence/deposit/*_summary.txt",
+   "sha256": "a5d9d8a019f65688bfcf270a0fe6b3734a8a0ea75df07ceb01a1d83ce7765651"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "ontology",
+   "location": "Cellosaurus CVCL_0063 via `sdrf-tools cellline lookup` (https://api.cellosaurus.org/cell-line/CVCL_0063)"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "OLS4 https://www.ebi.ac.uk/ols4 via `sdrf-tools verify` (MS, PRIDE, UBERON, UNIMOD accessions)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics/TERMS.tsv and /opt/sdrf-skills/sdrf-templates/templates.yaml (ms-proteomics 2.0.0, human 1.1.0, cell-lines 1.1.0)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "sample_type",
+   "location": "characteristics[sample type] rows 1-29",
+   "value": "study sample",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "one sample per deposited run, bulk cultured HEK293T-derived cells; nothing in the deposit or the paper describes sorted single cells, environmental or synthetic samples, so the template default 'study sample' (a child of PRIDE:0000895) applies",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/TERMS.tsv: sample type (PRIDE:0000895 children; study sample = PRIDE:0001013)"
+   }
+  },
+  {
+   "id": "organism",
+   "location": "characteristics[organism] rows 1-29",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "record",
+    "cellosaurus"
+   ],
+   "evidence": "PRIDE record organism 'Homo sapiens' (NCBITaxon:9606); Cellosaurus HEK293T (CVCL_0063) organism 'Homo sapiens'",
+   "locators": {
+    "record": "pride.json organism",
+    "cellosaurus": "sdrf-tools cellline lookup HEK293T -> Organism: Homo sapiens"
+   }
+  },
+  {
+   "id": "organism_part",
+   "location": "characteristics[organism part] rows 1-29",
+   "value": "kidney",
+   "source_ids": [
+    "cellosaurus",
+    "record"
+   ],
+   "evidence": "the samples are the HEK293T cell line, so the part is the line's tissue of origin: Cellosaurus CVCL_0063 'Tissue: Kidney' (UBERON:0002113), inferred rather than stated for these samples. The deposit's own organismPart is BTO:0000214 'Cell culture', which the curation rule for a cell line rejects (never 'cell culture', 'cell line', 'primary cell' or the line's own name); it is kept in the conflict as the observed-but-rejected value so a later reader can see the disagreement was checked.",
+   "locators": {
+    "cellosaurus": "sdrf-tools cellline lookup HEK293T -> Tissue: Kidney",
+    "record": "evidence/pride.json organismParts[0] = BTO:0000214 'Cell culture' (also sampleAttributes key EFO:0000635 'organism part')"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "record",
+      "locator": "pride.json organismParts[0] / sampleAttributes EFO:0000635 'organism part'",
+      "value": "Cell culture (BTO:0000214)"
+     },
+     {
+      "source_id": "cellosaurus",
+      "locator": "cell-line CVCL_0063, 'Tissue' field",
+      "value": "Kidney"
+     }
+    ],
+    "chosen": "kidney",
+    "rejected": [
+     {
+      "source_id": "record",
+      "value": "Cell culture (BTO:0000214)"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "for a cell line the curation rule (sdrf-tools rules, bigbio/sdrf-annotated-datasets) replaces the cultured-material value with the line's tissue of origin, so the archive's BTO:0000214 is rejected in favour of Cellosaurus CVCL_0063 'Tissue: Kidney'; sdrf-tools rules reports 'No finding: organism part and label follow the curation rules.'"
+   }
+  },
+  {
+   "id": "material_type",
+   "location": "characteristics[material type] rows 1-29",
+   "value": "cell line",
+   "source_ids": [
+    "record",
+    "manuscript"
+   ],
+   "evidence": "record sampleProcessingProtocol and Methods: HEK 293-FT cells grown in DMEM, Flp-In T-REx stable lines induced with doxycycline; the material is a cultured cell line",
+   "locators": {
+    "record": "pride.json sampleProcessingProtocol",
+    "manuscript": "Materials and methods > Cell cultures (DMEM + 10% FBS)"
+   }
+  },
+  {
+   "id": "cell_line",
+   "location": "characteristics[cell line] rows 1-29 (and characteristics[cellosaurus name])",
+   "value": "HEK293T",
+   "source_ids": [
+    "manuscript",
+    "cellosaurus",
+    "files"
+   ],
+   "evidence": "Results/Methods describe the Flp-In T-REx HEK 293-FT lines expressing BirA-tagged ZC3H14/PABPN1 as HEK293T cells; the deposited file names use 293FT (N2-N5 runs) and HEK293 (N1 runs); Cellosaurus maps 293FT and 293-FT to HEK293T (CVCL_0063, fuzzy 0.89) and 'HEK 293-FT' to HEK293 (CVCL_0045)",
+   "locators": {
+    "manuscript": "Results: 'HEK293T cells'; Materials and methods > Cell cultures: 'HEK 293-FT'",
+    "cellosaurus": "sdrf-tools cellline lookup 293FT / 293-FT / HEK293T -> HEK293T (CVCL_0063)",
+    "files": "evidence/files.json: file names containing 293FT, HEK293"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "manuscript",
+      "locator": "Materials and methods > Cell cultures",
+      "value": "HEK 293-FT (Results call the same cells HEK293T)"
+     },
+     {
+      "source_id": "files",
+      "locator": "comment[data file] names, e.g. N2_DDA_sample_293FT_BirA_ZC3H14_TRAP, N1_BirA_siPABN1_HEK293",
+      "value": "293FT / HEK293"
+     }
+    ],
+    "chosen": "HEK293T",
+    "rejected": [
+     {
+      "source_id": "files",
+      "value": "293FT / HEK293"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "paper text outranks the deposited file names for sample metadata; the two paper names are the parental line (HEK 293-FT) and the Flp-In derivative used (HEK293T), and Cellosaurus resolves both 293FT and 293-FT to CVCL_0063"
+   }
+  },
+  {
+   "id": "cellosaurus_accession",
+   "location": "characteristics[cellosaurus accession] rows 1-29",
+   "value": "CVCL_0063",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus entry for HEK293T is CVCL_0063",
+   "locators": {
+    "cellosaurus": "sdrf-tools cellline lookup HEK293T -> Cellosaurus: HEK293T (CVCL_0063)"
+   }
+  },
+  {
+   "id": "cellosaurus_name",
+   "location": "characteristics[cellosaurus name] rows 1-29",
+   "value": "HEK293T",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus preferred name for CVCL_0063",
+   "locators": {
+    "cellosaurus": "sdrf-tools cellline lookup HEK293T -> Cellosaurus: HEK293T"
+   }
+  },
+  {
+   "id": "sex",
+   "location": "characteristics[sex] rows 1-29",
+   "value": "female",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus record for CVCL_0063 gives Sex: Female; the paper gives no per-sample sex (a cell line, so no donor table)",
+   "locators": {
+    "cellosaurus": "sdrf-tools cellline lookup HEK293T -> Age: not available, Sex: Female"
+   }
+  },
+  {
+   "id": "culture_medium",
+   "location": "characteristics[culture medium] rows 1-29",
+   "value": "Dulbecco's Modified Eagle Medium",
+   "source_ids": [
+    "manuscript"
+   ],
+   "evidence": "Methods: cells 'were cultured in Dulbecco's Modified Eagle's Medium (DMEM) supplemented with 10% fetal bovine serum (FBS)'; NCIT label used for the free-text value (NCIT:C185409)",
+   "locators": {
+    "manuscript": "Materials and methods > Cell cultures, first sentence"
+   }
+  },
+  {
+   "id": "biological_replicate",
+   "location": "characteristics[biological replicate] rows 1-29",
+   "value": "unique within each condition group (characteristics[bait] + factor value[treatment]): the mock group and the BirA-PABPN1+siNT group hold 1-5 for the 2022 N1-N5 series and 6-9 for the 2023 series; every other group is numbered 1-5 (or 1-4 for BirA-PABPN1+siZC3H14)",
+   "source_ids": [
+    "files",
+    "maxquant"
+   ],
+   "evidence": "the deposited names prefix each N-series run with its session (N1..N5) and the 2023 runs are named n1..n4 in the MaxQuant summary.txt 'Experiment' column (e.g. 'Melodie 293FT BirA PABPN1 siNT n1'), so the deposited value is the session/number position. The session numbers repeat across the two series, and the mock condition (9 runs) and the BirA-PABPN1+siNT condition (7 runs) each span both series, so a session number was not unique inside its own condition. The 2023 rows of those two groups were therefore renumbered 6-9, keeping the deposited n1-n4 order, and the series is named in comment[sample preparation batch]; the deposited n# stays visible in source name.",
+   "locators": {
+    "files": "evidence/files.json: names starting N1_..N5_ versus DDA_293FT_*/DDA_*_2023_*",
+    "maxquant": "evidence/deposit/siZC3H14_combined_summary.txt Experiment column (mock n1-n4, BirA PABPN1 siNT n1-n4, BirA PABPN1 siZC3H14 n1-n4)"
+   }
+  },
+  {
+   "id": "sample_preparation_batch",
+   "location": "comment[sample preparation batch] rows 1-29",
+   "value": "BioID_N1-N5 (17 runs) and PABPN1_siZC3H14_2023 (12 runs)",
+   "source_ids": [
+    "files",
+    "maxquant",
+    "raw",
+    "manuscript"
+   ],
+   "evidence": "the deposit keeps two series apart in separate archives and separate MaxQuant searches: the 2022 N1-N5 BioID series (17 runs inside N1/N2/N3 .d.zip, N4.zip, N5.zip with other_files N1_combined_first_sample.zip and N2-N5_combined.zip) and the 2023 PABPN1 pulldown series (12 runs inside siZC3H14.zip with siZC3H14_combined.zip, names DDA_293FT_* and DDA_*_2023_*, MaxQuant Experiment 'n1'-'n4'). The N3 run header dates that series to 2022-04-02 and the 2023 runs carry 04_08_2023 or later slot numbers, and the paper reports the ZC3H14 BioID panel and the PABPN1 BioID in ZC3H14-depleted cells as two experiments (Figures 1 and 2). The column gives every row the series it belongs to, so a run's group is recoverable from the table alone.",
+   "locators": {
+    "files": "evidence/files.json: other_files N1_combined_first_sample.zip, N2_combined.zip..N5_combined.zip versus siZC3H14_combined.zip; archives N1/N2/N3 .d.zip + N4.zip + N5.zip (17 runs) versus siZC3H14.zip (12 runs)",
+    "maxquant": "evidence/deposit/*_summary.txt per series; siZC3H14_combined_summary.txt Experiment column n1-n4",
+    "raw": "evidence/deposit/N3_293FT_BirA_PABN1_siNTb_Slot1-11_1_11861.d__2022-04-02_18-28-40_Two-column-separation__execution-log.txt",
+    "manuscript": "Figure 1 legend (BirA-ZC3H14 n = 5, BirA-PABPN1 n = 3) and Figure 2D (PABPN1-proximal proteins in ZC3H14-depleted cells, N = 3)"
+   }
+  },
+  {
+   "id": "treatment",
+   "location": "characteristics[treatment, factor value[treatment]] rows 1-29",
+   "value": "siNT, siPABN1, siZC3H14; 'not available' where the deposited name gives no siRNA",
+   "source_ids": [
+    "files",
+    "manuscript"
+   ],
+   "evidence": "the deposited run names carry the siRNA (siNT, siPABN1, siZC3H14); Methods: siRNAs transfected at 25 nM for 72 h with a non-targeting control (siNT). Runs whose name gives no siRNA (N2 TRAP runs, all Mock runs) are 'not available'",
+   "locators": {
+    "files": "evidence/files.json: e.g. N1_BirA_ZC3H14_siNT_HEK293, DDA_293FT_BirA_PABPN1_siZC3H14_Slot1-16_1_18899",
+    "manuscript": "Materials and methods > Cell cultures: siRNA transfection, 25 nM, 72 h"
+   }
+  },
+  {
+   "id": "bait",
+   "location": "characteristics[bait, factor value[bait]] rows 1-29",
+   "value": "BirA-ZC3H14, BirA-PABPN1, BirA, mock",
+   "source_ids": [
+    "files",
+    "manuscript"
+   ],
+   "evidence": "the deposited run names carry the bait (BirA_ZC3H14, BirA_PABN1/PABPN1, Mock); Methods describe BirA-tagged ZC3H14 and PABPN1 expressed by Flp-In recombination and pulled down on streptavidin beads. N1_BirA_siPABN1_HEK293 names no fusion partner, so it keeps the literal 'BirA'",
+   "locators": {
+    "files": "evidence/files.json: BirA_ZC3H14 / BirA_PABN1 / Mock in the run names",
+    "manuscript": "Materials and methods > Cell cultures and > Proximity-dependent biotinylation"
+   }
+  },
+  {
+   "id": "data_file",
+   "location": "comment[data file] rows 1-29 and assay name rows 1-29",
+   "value": "the 29 .d run names below",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "every comment[data file] is a run name taken from the deposit file list (the Bruker .d directories inside the deposited .d.zip/N4.zip/N5.zip/siZC3H14.zip archives, e.g. N3_293FT_BirA_PABN1_siNTb_Slot1-11_1_11861.d inside N3_293FT_BirA_PABN1_siNTb_Slot1-11_1_11861.d.zip); assay name is the same name without the .d suffix",
+   "locators": {
+    "files": "evidence/files.json files[] (29 entries)"
+   }
+  },
+  {
+   "id": "sdrf_version",
+   "location": "comment[sdrf version] rows 1-29 and comment[sdrf template] rows 1-29",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "core templates declared at 2.0.0; ms-proteomics v2.0.0 and human v1.1.0, cell-lines v1.1.0 are the released versions in templates.yaml",
+   "locators": {
+    "spec": "/opt/sdrf-skills/sdrf-templates/templates.yaml: base/sample-metadata/ms-proteomics 2.0.0, human 1.1.0, cell-lines 1.1.0"
+   }
+  },
+  {
+   "id": "annotation_tool",
+   "location": "comment[sdrf annotation tool] rows 1-29",
+   "value": "NT=sdrf-tools;VV=v0.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "the table was built with sdrf-tools (sdrf_skills_tools 0.1.0) from samples.tsv and technical.tsv",
+   "locators": {
+    "spec": "pip metadata: sdrf_skills_tools 0.1.0"
+   }
+  },
+  {
+   "id": "acquisition_method",
+   "location": "comment[proteomics data acquisition method] rows 1-29",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "raw",
+    "maxquant"
+   ],
+   "evidence": "the method of the deposited N3 run is 'DDA PASEF-standard_1.1sec_cycletimeB.m' on a timsTOF Pro (method path and appname='timsTOF engine'), and every MaxQuant summary.txt row reports LC-MS run type 'TIMS-DDA' (N1-N5 and the siZC3H14 set)",
+   "locators": {
+    "raw": "N3_..._11861.m__submethods.xml method path; N3_..._11861.m__microTOFQImpacTemAcquisition.method appname='timsTOF engine'",
+    "maxquant": "evidence/deposit/*_summary.txt column 'LC-MS run type'"
+   }
+  },
+  {
+   "id": "instrument",
+   "location": "comment[instrument] rows 1-29",
+   "value": "NT=timsTOF Pro;AC=MS:1003005",
+   "source_ids": [
+    "raw",
+    "manuscript",
+    "record"
+   ],
+   "evidence": "the deposited .d header names a Bruker timsTOF Pro (InstrumentSetup.isset 'Bruker Daltonik', method D:\\Methods\\Default Application Methods\\OTOF\\timsTOF Pro\\Proteomics TIMS on\\DDA PASEF-standard_1.1sec_cycletimeB.m, appname='timsTOF engine', configuration _timsTOF_Pro); the Methods describe an OrbiTrap QExactive and the PRIDE field 'Q Exactive HF'. The raw header outranks both for acquisition settings",
+   "locators": {
+    "raw": "N3_293FT_BirA_PABN1_siNTb_Slot1-11_1_11861.d__11861.m__submethods.xml and ...__microTOFQImpacTemAcquisition.method",
+    "manuscript": "Materials and methods > Mass spectrometry: 'OrbiTrap QExactive mass spectrometer (Thermo Fisher Scientific Inc)'",
+    "record": "pride.json instruments: 'Q Exactive HF'"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "locator": "N3_293FT_BirA_PABN1_siNTb_Slot1-11_1_11861.d method entries",
+      "value": "Bruker timsTOF Pro (DDA PASEF)"
+     },
+     {
+      "source_id": "manuscript",
+      "locator": "Materials and methods > Mass spectrometry",
+      "value": "OrbiTrap QExactive"
+     },
+     {
+      "source_id": "record",
+      "locator": "pride.json instruments",
+      "value": "Q Exactive HF"
+     }
+    ],
+    "chosen": "NT=timsTOF Pro;AC=MS:1003005",
+    "rejected": [
+     {
+      "source_id": "manuscript",
+      "value": "OrbiTrap QExactive"
+     },
+     {
+      "source_id": "record",
+      "value": "Q Exactive HF"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "raw-file header outranks paper Methods and the archive structured field; the .d is a Bruker timsTOF Pro data directory and all six deposited MaxQuant summaries report LC-MS run type TIMS-DDA, so the Orbitrap sentence describes an earlier experiment of the paper"
+   }
+  },
+  {
+   "id": "cleavage_agent",
+   "location": "comment[cleavage agent details] rows 1-29",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "manuscript",
+    "record",
+    "maxquant"
+   ],
+   "evidence": "Methods: 'Around 50 ng of trypsin was added to the beads at 37°C for an overnight digestion'; the PRIDE digest field names Trypsin; MaxQuant parameters.txt and summary.txt report the search specificity Trypsin/P (cleavage N-terminal to proline allowed), which is the same enzyme with a different search rule, so the column keeps the enzyme name",
+   "locators": {
+    "manuscript": "Materials and methods > Proximity-dependent biotinylation (on-bead digestion)",
+    "record": "pride.json sampleProcessingProtocol",
+    "maxquant": "evidence/deposit/*_parameters.txt 'Enzyme: Trypsin/P'"
+   }
+  },
+  {
+   "id": "label",
+   "location": "comment[label] rows 1-29",
+   "value": "label free sample",
+   "source_ids": [
+    "maxquant",
+    "record"
+   ],
+   "evidence": "MaxQuant summary.txt of all six sets reports Multiplicity 1 and no Labels, and parameters.txt declares no label reagent; the record names no labelling protocol, so the runs are label free (MS:1002038)",
+   "locators": {
+    "maxquant": "evidence/deposit/*_summary.txt Multiplicity=1, Labels0 empty",
+    "record": "pride.json sampleProcessingProtocol (no labelling step)"
+   }
+  },
+  {
+   "id": "fraction",
+   "location": "comment[fraction identifier] rows 1-29",
+   "value": "1",
+   "source_ids": [
+    "files",
+    "maxquant"
+   ],
+   "evidence": "each sample is a single deposited run (one .d per sample) and neither the paper nor the MaxQuant parameters describe peptide fractionation, so every run is fraction 1",
+   "locators": {
+    "files": "evidence/files.json: one run per sample",
+    "maxquant": "evidence/deposit/*_parameters.txt (no fraction settings)"
+   }
+  },
+  {
+   "id": "dissociation_method",
+   "location": "comment[dissociation method] rows 1-29",
+   "value": "NT=collision-induced dissociation;AC=MS:1000133",
+   "source_ids": [
+    "manuscript",
+    "raw"
+   ],
+   "evidence": "the Methods state 'collision-induced dissociation (normalized collision energy 35%)' and the deposited timsTOF method acquires DDA PASEF with fragmentation in the collision cell, which is CID; inferred for the deposited runs because the CID sentence describes the QExactive of an earlier experiment and no deposited file names the activation type",
+   "locators": {
+    "manuscript": "Materials and methods > Mass spectrometry: 'collision-induced dissociation (normalized collision energy 35%)'",
+    "raw": "N3_293FT_BirA_PABN1_siNTb_Slot1-11_1_11861.d__11861.m__microTOFQImpacTemAcquisition.method: collision-cell (Collision_GasSupply_Set) parameters of the DDA PASEF method"
+   }
+  },
+  {
+   "id": "fragment_mass_tolerance",
+   "location": "comment[fragment mass tolerance] rows 1-29",
+   "value": "40 ppm",
+   "source_ids": [
+    "maxquant"
+   ],
+   "evidence": "MaxQuant parameters.txt of the N3 session lists 'MS/MS tol. (FTMS) 20 ppm', '(ITMS) 0.5 Da', '(TOF) 40 ppm' and '(Unknown) 20 ppm'; the deposited runs are TOF data (timsTOF), so the TOF row applies",
+   "locators": {
+    "maxquant": "evidence/deposit/N3_combined_parameters.txt: 'MS/MS tol. (TOF)\t40 ppm'"
+   }
+  },
+  {
+   "id": "modification_parameters",
+   "location": "comment[modification parameters] rows 1-29 (all three search-modification columns)",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed|NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable|NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+   "source_ids": [
+    "maxquant",
+    "record"
+   ],
+   "evidence": "MaxQuant parameters.txt and summary.txt of all six sets: Fixed modifications 'Carbamidomethyl (C)'; Variable modifications 'Oxidation (M);Acetyl (Protein N-term)'. The PRIDE record additionally lists the identified PTM 'biotinylated residue' (MOD:01885), which is the in-vivo biotinylation of the BioID substrate and appears in no search parameter of the deposit",
+   "locators": {
+    "maxquant": "evidence/deposit/N1_combined_first_sample_parameters.txt: 'Fixed modifications: Carbamidomethyl (C)', 'Variable modifications: Oxidation (M);Acetyl (Protein N-term)'",
+    "record": "pride.json identifiedPTMStrings: 'biotinylated residue'"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "maxquant",
+      "locator": "parameters.txt / summary.txt of N1-N5 and siZC3H14",
+      "value": "Carbamidomethyl (C) fixed; Oxidation (M) and Acetyl (Protein N-term) variable"
+     },
+     {
+      "source_id": "record",
+      "locator": "pride.json identifiedPTMStrings",
+      "value": "biotinylated residue (MOD:01885)"
+     }
+    ],
+    "chosen": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed|NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable|NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+    "rejected": [
+     {
+      "source_id": "record",
+      "value": "biotinylated residue (MOD:01885)"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "the deposited parameter file outranks the archive structured field for search modifications; biotinylation is the biological labelling of the BirA substrate, not a modification the search applied, and no MaxQuant parameter lists it"
+   }
+  },
+  {
+   "id": "technology_type",
+   "location": "technology type rows 1-29",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "the ms-proteomics template fixes the technology type of a bottom-up LC-MS/MS run",
+   "locators": {
+    "spec": "/opt/sdrf-skills/sdrf-templates/templates.yaml: ms-proteomics 2.0.0 technology type"
+   }
+  },
+  {
+   "id": "source_name",
+   "location": "source name rows 1-29",
+   "value": "one source name per deposited run",
+   "source_ids": [
+    "files",
+    "maxquant"
+   ],
+   "evidence": "source names are built from the deposited run names (session, bait, siRNA; n# for the 2023 series) so that each source name maps to exactly one deposited .d file; no two runs are technical replicates of one sample in the deposit",
+   "locators": {
+    "files": "evidence/files.json files[]",
+    "maxquant": "evidence/deposit/*_summary.txt Raw file column"
+   }
+  }
+ ],
+ "limitations": [
+  "comment[precursor mass tolerance] is 'not available': no deposited source states the precursor tolerance (the deposit holds no mqpar.xml, and MaxQuant's parameters.txt lists only MS/MS tolerances), and the search engine's defaults are not evidence for what was used. As a consequence `parse_sdrf convert-openms` stops with 'Cannot read precursor mass tolerance: not available'.",
+  "No mqpar.xml is deposited. Search settings (enzyme and specificity, modifications, MS/MS tolerances, MaxQuant version) come from the txt/parameters.txt and txt/summary.txt inside the six deposited *.zip archives (MaxQuant 2.0.3.0 for N1-N3, 2.1.0.0 for N4-N5, 1.6.x/2.x for the siZC3H14 set); per-run .d files were not opened for search settings.",
+  "The Methods' LC-MS/MS paragraph describes an OrbiTrap QExactive with CID (NCE 35%), m/z 350-1600, a 240 min gradient and a Dionex Ultimate 3000, while the deposited runs are Bruker timsTOF Pro on a nanoElute with a DDA PASEF method. Because no deposited source states the collision energy or the scan range of the timsTOF runs, comment[collision energy] and comment[ms1 scan range] were left out of the table.",
+  "The paper reports five (ZC3H14 BioID), three (PABPN1 BioID) and three (siZC3H14) experiments, while the deposit holds five, three and four runs (and four for ZC3H14+siPABN1); one run per sample is annotated and no per-run value was invented for the missing replicates.",
+  "The paper's supplementary material is not part of the PMC record ('Supplementary data is available at NAR online'), so no supplementary table was available to confirm the per-run design.",
+  "The paper's data availability statement cites 'PXD0052148' (an extra digit); the deposit annotated here is PXD052148, which holds the BioID LC-MS/MS runs described in the Methods.",
+  "N1_BirA_siPABN1_HEK293_DDA 400nl flow_Slot1-7_1_11379.d names only the BirA tag and siPABN1, not the fusion partner; characteristics[bait] keeps the literal 'BirA' and the value is listed under uncertainties.",
+  "Raw .d files of the N4, N5 and 2023 series were not downloaded (1.2-3.6 GB per run); their timsTOF/TIMS-DDA assignment rests on the MaxQuant summary.txt of those sets and on the N3 .d header."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[treatment]",
+   "reason": "siRNA assignment comes from the deposited run names only (the deposit has no design file); all Mock runs and the two N2 TRAP runs name no siRNA and are 'not available'",
+   "candidate_sources": [
+    "files",
+    "manuscript",
+    "a design/sample sheet from the authors"
+   ]
+  },
+  {
+   "column": "factor value[treatment]",
+   "reason": "same as characteristics[treatment]",
+   "candidate_sources": [
+    "files",
+    "manuscript"
+   ]
+  },
+  {
+   "column": "characteristics[bait]",
+   "reason": "bait assignment comes from the deposited run names; N1_BirA_siPABN1_HEK293 names only the tag and may be the BirA-ZC3H14 line of the same session (the paper's design has no BirA-only condition)",
+   "candidate_sources": [
+    "files",
+    "manuscript",
+    "evidence/deposit/N1_combined_first_sample_summary.txt"
+   ]
+  },
+  {
+   "column": "factor value[bait]",
+   "reason": "same as characteristics[bait]; 'mock' is the literal name of the control runs",
+   "candidate_sources": [
+    "files",
+    "manuscript"
+   ]
+  },
+  {
+   "column": "characteristics[biological replicate]",
+   "reason": "replicate numbers are reconstructed from the N1-N5 prefixes of the deposited names and the MaxQuant Experiment 'n1-n4' of the 2023 set; the 2023 rows of the two mixed condition groups (mock, BirA-PABPN1+siNT) were renumbered 6-9 so that a replicate id names one biological sample inside its condition. The deposited n# remains in source name",
+   "candidate_sources": [
+    "files",
+    "maxquant",
+    "a design/sample sheet from the authors"
+   ]
+  },
+  {
+   "column": "characteristics[cell line]",
+   "reason": "the deposit names 293FT/HEK293, the Methods HEK 293-FT and the Results HEK293T; Cellosaurus resolves 293FT and 293-FT to HEK293T (CVCL_0063, fuzzy 0.89) but 'HEK 293-FT' to HEK293 (CVCL_0045), so a 293FT-specific accession would be more exact",
+   "candidate_sources": [
+    "cellosaurus",
+    "manuscript",
+    "a cell-line statement from the authors"
+   ]
+  },
+  {
+   "column": "comment[dissociation method]",
+   "reason": "CID is stated in the Methods for an OrbiTrap QExactive, while the deposited runs are timsTOF PASEF data whose collision cell performs CID; no deposited file names the activation type",
+   "candidate_sources": [
+    "manuscript",
+    "raw"
+   ]
+  },
+  {
+   "column": "comment[fragment mass tolerance]",
+   "reason": "parameters.txt lists one MS/MS tolerance per analyzer type (FTMS 20 ppm, ITMS 0.5 Da, TOF 40 ppm, Unknown 20 ppm); the TOF row was taken because the deposited runs are timsTOF, but which row MaxQuant applied is not recorded in the deposit",
+   "candidate_sources": [
+    "maxquant"
+   ]
+  },
+  {
+   "column": "comment[sample preparation batch]",
+   "reason": "the split into the 2022 N1-N5 BioID series and the 2023 PABPN1 siZC3H14 series is taken from the deposited archive and MaxQuant-search grouping, the run naming and the acquisition date of the N3 header; no deposited design sheet states the two series in words",
+   "candidate_sources": [
+    "files",
+    "maxquant",
+    "a design/sample sheet from the authors"
+   ]
+  }
+ ]
+}

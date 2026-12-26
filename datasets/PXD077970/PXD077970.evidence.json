@@ -1,0 +1,690 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD077970.sdrf.tsv",
+ "dataset": "PXD077970",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json (PRIDE project record PXD077970, https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD077970)",
+   "sha256": "116800c875da1aeb3a79d566408d0e664e72c1cb88f6eaf7a1683544a388bd2e"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json (deposited file list of PXD077970 incl. sizes and ftp URLs)",
+   "sha256": "a0cf0b824d0abfe287522a0bf725abe15336d3e3127fa35b949b7177fac9c90f"
+  },
+  {
+   "id": "sp_setup",
+   "kind": "search-output",
+   "location": "evidence/SEARCH_20251206_8E8g1Iqi3f_L2_HEK_complete.setup.txt (Spectronaut setup export, member SEARCH/20251206_8E8g1Iqi3f_L2_HEK_complete.setup.txt of SEARCH_8E8g1lqi3f.zip, read by HTTP range request)",
+   "sha256": "846d996d4376179445547c865f65f103d3ec5e769068a397d14e9587390a0a5e"
+  },
+  {
+   "id": "sp_log",
+   "kind": "search-output",
+   "location": "evidence/SEARCH_20251206_8E8g1Iqi3f_L2_HEK_complete.log.txt (Spectronaut analysis log, member of SEARCH_8E8g1lqi3f.zip)",
+   "sha256": "23a09d54a1c62218b5192f736dfd08a6c6bcbc433c5c8ff7a142a1f518ba13d5"
+  },
+  {
+   "id": "sp_params",
+   "kind": "search-output",
+   "location": "evidence/SEARCH_20251206_8E8g1Iqi3f_L2_HEK_complete.params (Spectronaut protein-group export summary, member of SEARCH_8E8g1lqi3f.zip)",
+   "sha256": "01d97bc94634e7410b7b35e86b3b6c2795e07d4b5aaede92fa3773a6489d09dd"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "ontology",
+   "location": "Cellosaurus CVCL_0045, via `sdrf-tools cellline lookup HEK` (https://www.ebi.ac.uk/cellosaurus/CVCL_0045)"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "EBI OLS4 (https://www.ebi.ac.uk/ols4) via `sdrf-tools ols`, and spec/sdrf-proteomics/TERMS.tsv"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "spec/sdrf-proteomics (SDRF-Proteomics v2.0.0 templates: ms-proteomics@2.0.0, human@1.1.0, cell-lines@1.1.0, dia-acquisition@1.1.0)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "organism",
+   "location": "characteristics[organism] rows 1-40",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "sp_setup"
+   ],
+   "evidence": "The PRIDE record lists NEWT:9606 'Homo sapiens (human)'; the deposited Spectronaut setup names the search database 'Homo_sapiens_UP000005640_9606_release_2022_08_03'.",
+   "locators": {
+    "pride": "organisms[0]: name 'Homo sapiens (human)', accession NEWT:9606",
+    "sp_setup": "lines 233-236: Protein Databases Used / Original File: Homo_sapiens_UP000005640_9606_release_2022_08_03.fasta"
+   }
+  },
+  {
+   "id": "organism-part-kidney",
+   "location": "characteristics[organism part] rows 1-40",
+   "value": "kidney",
+   "source_ids": [
+    "cellosaurus",
+    "pride"
+   ],
+   "evidence": "The samples are HEK293 cells; the Cellosaurus record of CVCL_0045 gives 'Tissue: Kidney' as the tissue of origin, and kidney is UBERON:0002113. The PRIDE organism-part dropdown says 'Cell culture' (BTO:0000214), which is not an organism part.",
+   "locators": {
+    "cellosaurus": "Cellosaurus CVCL_0045 field 'Tissue: Kidney'",
+    "pride": "organismParts[0] and sampleAttributes[key organism part] = BTO:0000214 'Cell culture'"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "organismParts[0] / projectDescription dropdown",
+      "value": "cell culture (BTO:0000214)"
+     },
+     {
+      "source_id": "cellosaurus",
+      "locator": "Cellosaurus CVCL_0045 'Tissue'",
+      "value": "kidney"
+     }
+    ],
+    "chosen": "kidney",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "cell culture (BTO:0000214)"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The sample-source order puts the cell line's documented tissue of origin above the submitter's organism-part dropdown; 'cell culture' is a growth mode, not an organism part, so it cannot be used."
+   }
+  },
+  {
+   "id": "cell-line",
+   "location": "characteristics[cell line], characteristics[cellosaurus accession], characteristics[cellosaurus name], rows 1-40",
+   "value": "HEK293 (CVCL_0045)",
+   "source_ids": [
+    "pride",
+    "cellosaurus"
+   ],
+   "evidence": "The record title says the constructs were expressed 'in HEK cells'; `sdrf-tools cellline lookup HEK` returns Cellosaurus HEK293 (CVCL_0045) as an exact match on the synonym 'HEK', organism Homo sapiens, tissue kidney.",
+   "locators": {
+    "pride": "title: 'Expression of His tagged AFG3L2 WT, AFG3L2 E408Q, SPG7 WT or SPG7 E409Q in HEK cells'",
+    "cellosaurus": "Cellosaurus CVCL_0045: HEK293, synonyms 'HEK293; HEK/293; HEK; HEK 293 ...'"
+   }
+  },
+  {
+   "id": "cell-line-sex",
+   "location": "characteristics[sex] rows 1-40",
+   "value": "female",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus CVCL_0045 records the donor sex as Female; the SDRF value is the lowercase label.",
+   "locators": {
+    "cellosaurus": "Cellosaurus CVCL_0045 field 'Sex: Female'"
+   }
+  },
+  {
+   "id": "material-type",
+   "location": "characteristics[material type] rows 1-40",
+   "value": "cell line",
+   "source_ids": [
+    "cellosaurus",
+    "pride"
+   ],
+   "evidence": "The samples are cultured HEK293 cells, i.e. a cell line, which is one of the fixed values of characteristics[material type].",
+   "locators": {
+    "cellosaurus": "Cellosaurus CVCL_0045 (cell line)",
+    "pride": "title '... in HEK cells'"
+   }
+  },
+  {
+   "id": "sample-type",
+   "location": "characteristics[sample type] rows 1-40",
+   "value": "study sample",
+   "source_ids": [
+    "spec",
+    "pride"
+   ],
+   "evidence": "The default child of sample type (PRIDE:0000895) is 'study sample'; neither the record nor the deposited files call any run a control, calibration, blank, single-cell, multiplex or environmental sample.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/TERMS.tsv row 'sample type'",
+    "pride": "projectDescription / title describe one experimental comparison only"
+   }
+  },
+  {
+   "id": "technology-type",
+   "location": "technology type rows 1-40",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride",
+    "sp_setup"
+   ],
+   "evidence": "The record's experiment type is mass-spectrometry based (instruments MS:1003028, experimentTypes PRIDE:0000450) and the deposited search is a Spectronaut LC-MS/MS analysis.",
+   "locators": {
+    "pride": "instruments[0], experimentTypes[0]",
+    "sp_setup": "line 8: Analysis Type: directDIA"
+   }
+  },
+  {
+   "id": "data-file",
+   "location": "comment[data file] rows 1-40",
+   "value": "the 40 deposited .raw run files",
+   "source_ids": [
+    "files",
+    "sp_setup"
+   ],
+   "evidence": "Each row names one file from the deposit's own file list; the deposited Spectronaut setup lists the same 40 run names ('Run: <name>.raw').",
+   "locators": {
+    "files": "files[] (40 .raw entries)",
+    "sp_setup": "Run: <data file>.raw, lines 224, 275, ... 2213 (40 blocks)"
+   }
+  },
+  {
+   "id": "assay-name",
+   "location": "assay name rows 1-40",
+   "value": "file stem of each run",
+   "source_ids": [
+    "files",
+    "spec"
+   ],
+   "evidence": "No assay names are deposited; sdrf-tools build uses the data-file stem as the assay name, which is unique per run.",
+   "locators": {
+    "files": "files[]",
+    "spec": "sdrf-tools build rule (assay name from the file stem)"
+   }
+  },
+  {
+   "id": "sdrf-version",
+   "location": "comment[sdrf version] rows 1-40",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The SDRF-Proteomics specification version declared for every new SDRF is v2.0.0; the file carries the 2.0.0 core templates.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/README.adoc :spec-version: v2.0.0"
+   }
+  },
+  {
+   "id": "sdrf-template",
+   "location": "comment[sdrf template] rows 1-40",
+   "value": "ms-proteomics v2.0.0, human v1.1.0, cell-lines v1.1.0, dia-acquisition v1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Technology template ms-proteomics, organism template human, experiment template cell-lines (HEK293 cells) and dia-acquisition (the record's experiment type is data-independent acquisition) at their released versions.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml: ms-proteomics latest 2.0.0, human latest 1.1.0, cell-lines latest 1.1.0, dia-acquisition latest 1.1.0"
+   }
+  },
+  {
+   "id": "annotation-tool",
+   "location": "comment[sdrf annotation tool] rows 1-40",
+   "value": "sdrf-tools v0.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The table was assembled with the sdrf-tools helpers (contract, build) version 0.1.0; values come from the record and the deposited files.",
+   "locators": {
+    "spec": "sdrf-skills sdrf-tools 0.1.0 (package sdrf-skills-tools 0.1.0)"
+   }
+  },
+  {
+   "id": "acquisition-method",
+   "location": "comment[proteomics data acquisition method] rows 1-40",
+   "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+   "source_ids": [
+    "pride",
+    "sp_setup"
+   ],
+   "evidence": "The record's experiment type is PRIDE:0000450 'Data-independent acquisition'; the deposited Spectronaut analysis is 'Analysis Type: directDIA' with 34-35 stepped DIA isolation windows per run.",
+   "locators": {
+    "pride": "experimentTypes[0] = PRIDE:0000450 Data-independent acquisition",
+    "sp_setup": "line 8: Analysis Type: directDIA; MS2 Method window list"
+   }
+  },
+  {
+   "id": "instrument",
+   "location": "comment[instrument] rows 1-40",
+   "value": "NT=Orbitrap Exploris 480;AC=MS:1003028",
+   "source_ids": [
+    "pride",
+    "sp_setup"
+   ],
+   "evidence": "The submitter's LC-MS/MS protocol states 'an Easy-LC 1200 ... coupled ... to an Exploris 480 mass spectrometer'; the PRIDE instrument dropdown agrees (MS:1003028) and the deposited setup shows Vendor: Thermo. The RAW headers were not read (files > 500 MB), so the record prose is the highest source available.",
+   "locators": {
+    "pride": "sampleProcessingProtocol: 'Liquid Chromatography and Mass Spectrometry ... an Exploris 480 mass spectrometer'; instruments[0] MS:1003028",
+    "sp_setup": "line 225: Vendor: Thermo"
+   }
+  },
+  {
+   "id": "cleavage-agents",
+   "location": "comment[cleavage agent details] (two columns), rows 1-40",
+   "value": "NT=Trypsin;AC=MS:1001251 | NT=Lys-C;AC=MS:1001309",
+   "source_ids": [
+    "pride",
+    "sp_setup"
+   ],
+   "evidence": "The sample protocol digests with a mixture of 0.5 ug Trypsin and 0.5 ug LysC, so both enzymes are annotated (one column each). The Spectronaut search itself used the Trypsin/P cleavage rule (MS:1001313) with a specific digest and 2 missed cleavages.",
+   "locators": {
+    "pride": "sampleProcessingProtocol: '5 uL digestion solution (... 0.5ug Trypsin (Sigma) and 0.5ug LysC (Wako)) was added to each sample'",
+    "sp_setup": "lines 159-160: Enzymes / Cleavage Rules: Trypsin/P; Digest Type: Specific; line 164: Missed Cleavages: 2"
+   }
+  },
+  {
+   "id": "label-free",
+   "location": "comment[label] rows 1-40",
+   "value": "label free sample (MS:1002038)",
+   "source_ids": [
+    "sp_setup",
+    "pride"
+   ],
+   "evidence": "The Spectronaut setup lists a 5-channel labeling block with Channel 1-5 all False, and the record names no labelling reagent; each row is one run with no channel.",
+   "locators": {
+    "sp_setup": "lines 146-152: Pulsar Search\\Labeling, Channel 1-5: False",
+    "pride": "no TMT/iTRAQ/SILAC reagent in sampleProcessingProtocol or identifiedPTMStrings"
+   }
+  },
+  {
+   "id": "fraction-identifier",
+   "location": "comment[fraction identifier] rows 1-40",
+   "value": "1",
+   "source_ids": [
+    "files",
+    "pride"
+   ],
+   "evidence": "Every sample is one un-fractionated injection: the deposit lists exactly one .raw per sample and no fractionation step in the protocol.",
+   "locators": {
+    "files": "files[] (40 .raw, one per sample)",
+    "pride": "sampleProcessingProtocol: single SP3 digest, no fractionation"
+   }
+  },
+  {
+   "id": "dissociation-method",
+   "location": "comment[dissociation method] rows 1-40",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Inferred: the LC-MS/MS protocol fragments the DIA precursors with 'stepped normalized collision energies (NCE) of 24, 28, and 30', i.e. beam-type CID (HCD) in the Orbitrap at 30,000 resolution; no source names the activation type explicitly and no RAW header was read.",
+   "locators": {
+    "pride": "sampleProcessingProtocol: '... stepped normalized collision energies (NCE) of 24, 28, and 30 ... MS2 spectra were acquired in centroid mode'"
+   }
+  },
+  {
+   "id": "collision-energy",
+   "location": "comment[collision energy] rows 1-40",
+   "value": "24 NCE;28 NCE;30 NCE",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "The submitter's protocol states the stepped normalized collision energies used for the DIA fragmentation.",
+   "locators": {
+    "pride": "sampleProcessingProtocol: 'stepped normalized collision energies (NCE) of 24, 28, and 30'"
+   }
+  },
+  {
+   "id": "reduction-reagent",
+   "location": "comment[reduction reagent] rows 1-40",
+   "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+   "source_ids": [
+    "pride",
+    "ols"
+   ],
+   "evidence": "The sample protocol reduces with 10 mM TCEP; PRIDE:0000609 is the PRIDE term 'Tris(2-carboxyethyl)phosphine (TCEP)'.",
+   "locators": {
+    "pride": "sampleProcessingProtocol: 'Proteins were reduced (10 mM TCEP)'",
+    "ols": "OLS PRIDE:0000609 Tris(2-carboxyethyl)phosphine (TCEP)"
+   }
+  },
+  {
+   "id": "alkylation-reagent",
+   "location": "comment[alkylation reagent] rows 1-40",
+   "value": "NT=Chloroacetamide (ClAA);AC=PRIDE:0000600",
+   "source_ids": [
+    "pride",
+    "ols"
+   ],
+   "evidence": "The sample protocol alkylates with 20 mM CAA (chloroacetamide) in the dark for 45 min at 45 C; PRIDE:0000600 is 'Chloroacetamide (ClAA)'.",
+   "locators": {
+    "pride": "sampleProcessingProtocol: 'alkylated (20 mM CAA) in the dark for 45 min at 45 C'",
+    "ols": "OLS PRIDE:0000600 Chloroacetamide (ClAA)"
+   }
+  },
+  {
+   "id": "modifications",
+   "location": "comment[modification parameters] (three columns), rows 1-40",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+   "source_ids": [
+    "sp_setup",
+    "pride"
+   ],
+   "evidence": "The deposited Spectronaut search settings list 'Fixed Modifications:: Carbamidomethyl (C)' and 'Variable Modifications:: Acetyl (Protein N-term), Oxidation (M)' in a closed search (max 5 variable modifications). The record's PTM summary field says 'No PTMs are included in the dataset', which the search's own parameter file contradicts; the CAA alkylation in the sample protocol is the source of the fixed carbamidomethyl.",
+   "locators": {
+    "sp_setup": "lines 153-157: Pulsar Search\\Modifications: Closed Search, Max Variable Modifications 5, Fixed Modifications: Carbamidomethyl (C), Variable Modifications: Acetyl (Protein N-term), Oxidation (M)",
+    "pride": "identifiedPTMStrings[0] MS:1002864 'No PTMs are included in the dataset'; sampleProcessingProtocol 'alkylated (20 mM CAA)'"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "sp_setup",
+      "locator": "Pulsar Search\\Modifications",
+      "value": "Fixed: Carbamidomethyl (C); Variable: Acetyl (Protein N-term), Oxidation (M)"
+     },
+     {
+      "source_id": "pride",
+      "locator": "identifiedPTMStrings[0]",
+      "value": "No PTMs are included in the dataset"
+     }
+    ],
+    "chosen": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "No PTMs are included in the dataset"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "For search settings the deposited search parameter export outranks the record's free-text PTM summary, and the sample protocol's CAA alkylation independently requires the fixed carbamidomethyl on C."
+   }
+  },
+  {
+   "id": "ms2-mass-analyzer",
+   "location": "comment[ms2 mass analyzer] rows 1-40",
+   "value": "NT=orbitrap;AC=MS:1000484",
+   "source_ids": [
+    "pride",
+    "ols"
+   ],
+   "evidence": "The protocol acquires fragmentation spectra 'at a resolution of 30,000 at 200 m/z' on an Exploris 480, i.e. in the Orbitrap (MS:1000484).",
+   "locators": {
+    "pride": "sampleProcessingProtocol: 'Fragmentation spectra were acquired at a resolution of 30,000 at 200 m/z'",
+    "ols": "OLS MS:1000484 orbitrap"
+   }
+  },
+  {
+   "id": "scan-window",
+   "location": "comment[scan window lower limit] and comment[scan window upper limit], rows 1-40",
+   "value": "499.5 and 745.5",
+   "source_ids": [
+    "sp_setup",
+    "pride"
+   ],
+   "evidence": "Every run's MS2 Method in the deposited Spectronaut setup lists 35 isolation windows from [499.5 - 507.5] to [737.5 - 745.5] (7 Th step, 1 Th overlap, CV -45), so the scan range covered is 499.5-745.5 m/z. The protocol instead says '34 equally spaced windows ... isolation center range covered a mass range of 500-740 m/z'.",
+   "locators": {
+    "sp_setup": "MS2 Method of each run, e.g. lines 238-273 for run 01: '[499.5 - 507.5] - CV: -45' ... '[737.5 - 745.5] - CV: -45'",
+    "pride": "sampleProcessingProtocol: '34 equally spaced windows were acquired at an isolation m/z range of 7 Th ... The isolation center range covered a mass range of 500-740 m/z'"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "sp_setup",
+      "locator": "MS2 Method (per run)",
+      "value": "35 windows, 499.5-745.5 m/z"
+     },
+     {
+      "source_id": "pride",
+      "locator": "sampleProcessingProtocol",
+      "value": "34 windows, isolation center range 500-740 m/z"
+     }
+    ],
+    "chosen": "499.5 and 745.5",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "34 windows, isolation center range 500-740 m/z"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The instrument method recorded in the deposited search file is one rank above the submitter's protocol prose for acquisition settings; its window boundaries are the actual scan range."
+   }
+  },
+  {
+   "id": "isolation-window-width",
+   "location": "comment[isolation window width] rows 1-40",
+   "value": "8",
+   "source_ids": [
+    "sp_setup",
+    "pride"
+   ],
+   "evidence": "The deposited MS2 method windows are 8 Th wide ([499.5-507.5], [506.5-514.5], ...: 7 Th step with 1 Th overlap), so the transmitted isolation window width is 8 m/z. The protocol describes the same scheme as 'an isolation m/z range of 7 Th ... overlapped by 1 Th'.",
+   "locators": {
+    "sp_setup": "MS2 Method of each run: [499.5 - 507.5], [506.5 - 514.5], ... (8 Th wide, 7 Th step)",
+    "pride": "sampleProcessingProtocol: '34 equally spaced windows ... isolation m/z range of 7 Th, and the isolation windows overlapped by 1 Th'"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "sp_setup",
+      "locator": "MS2 Method (per run)",
+      "value": "8 Th window width (7 Th step + 1 Th overlap)"
+     },
+     {
+      "source_id": "pride",
+      "locator": "sampleProcessingProtocol",
+      "value": "isolation m/z range of 7 Th"
+     }
+    ],
+    "chosen": "8",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "isolation m/z range of 7 Th"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "8 m/z is the width the instrument method transmits; the protocol's '7 Th' is the step between window centres."
+   }
+  },
+  {
+   "id": "genotype-afg3l2-wt",
+   "location": "characteristics[genotype] and factor value[genotype], rows 1-5 and 21-25",
+   "value": "AFG3L2 WT",
+   "source_ids": [
+    "pride",
+    "files"
+   ],
+   "evidence": "The record title states that His-tagged AFG3L2 WT was expressed; the run files of these rows carry the token 'AFG3L2_C' (control = wild type) with no mutation token, matching the title's AFG3L2 WT group.",
+   "locators": {
+    "pride": "title: 'Expression of His tagged AFG3L2 WT, ...'",
+    "files": "e.g. 20251128_8E8g1lqi3f_DoDi_01_AFG3L2_C_HIS_dmso_eu9E.raw"
+   }
+  },
+  {
+   "id": "genotype-afg3l2-mutant",
+   "location": "characteristics[genotype] and factor value[genotype], rows 6-10 and 26-30",
+   "value": "AFG3L2 E408Q",
+   "source_ids": [
+    "pride",
+    "files"
+   ],
+   "evidence": "The record title and project description name the dominant-negative AFG3L2 mutant 'AFG3L2 E408Q'; the run files of these rows say 'AFG3L2_E408W_C_HIS'. The two differ in the substituted residue letter.",
+   "locators": {
+    "pride": "title '... AFG3L2 E408Q ...'; projectDescription 'the dominant negative mutants of AFG3L2 and SPG7 (AFG3L2 E408Q and SPG7 E409Q, respectively)'",
+    "files": "e.g. 20251128_8E8g1lqi3f_DoDi_06_AFG3L2_E408W_C_HIS_dmso_2iU3.raw"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "title and projectDescription",
+      "value": "AFG3L2 E408Q"
+     },
+     {
+      "source_id": "files",
+      "locator": "run file names",
+      "value": "AFG3L2 E408W"
+     }
+    ],
+    "chosen": "AFG3L2 E408Q",
+    "rejected": [
+     {
+      "source_id": "files",
+      "value": "AFG3L2 E408W"
+     }
+    ],
+    "rule": "sample",
+    "status": "unresolved",
+    "note": "Two prose statements in the record (title and description) name E408Q, while the run names of the same deposit say E408W; a clone/plasmid record would settle it, and the ambiguity is listed under uncertainties."
+   }
+  },
+  {
+   "id": "genotype-spg7-wt",
+   "location": "characteristics[genotype] and factor value[genotype], rows 11-15 and 31-35",
+   "value": "SPG7 WT",
+   "source_ids": [
+    "pride",
+    "files"
+   ],
+   "evidence": "The record title states that His-tagged SPG7 WT was expressed; the run files of these rows carry the token 'SPG7_C' (control = wild type) with no mutation token.",
+   "locators": {
+    "pride": "title: '... SPG7 WT or SPG7 E409Q ...'",
+    "files": "e.g. 20251128_8E8g1lqi3f_DoDi_11_SPG7_C_HIS_dmso_7j7z.raw"
+   }
+  },
+  {
+   "id": "genotype-spg7-mutant",
+   "location": "characteristics[genotype] and factor value[genotype], rows 16-20 and 36-40",
+   "value": "SPG7 E409Q",
+   "source_ids": [
+    "pride",
+    "files"
+   ],
+   "evidence": "The record title and project description name the dominant-negative SPG7 mutant 'SPG7 E409Q'; the run files of these rows say 'SPG7_E409W_C_HIS'. The two differ in the substituted residue letter.",
+   "locators": {
+    "pride": "title '... SPG7 E409Q'; projectDescription '(AFG3L2 E408Q and SPG7 E409Q, respectively)'",
+    "files": "e.g. 20251128_8E8g1lqi3f_DoDi_16_SPG7_E409W_C_HIS_dmso_4sxc_20251204204129.raw"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "title and projectDescription",
+      "value": "SPG7 E409Q"
+     },
+     {
+      "source_id": "files",
+      "locator": "run file names",
+      "value": "SPG7 E409W"
+     }
+    ],
+    "chosen": "SPG7 E409Q",
+    "rejected": [
+     {
+      "source_id": "files",
+      "value": "SPG7 E409W"
+     }
+    ],
+    "rule": "sample",
+    "status": "unresolved",
+    "note": "Two prose statements in the record name E409Q while the run names say E409W; listed under uncertainties."
+   }
+  },
+  {
+   "id": "treatment-dmso",
+   "location": "characteristics[treatment] and factor value[treatment], rows 1-20",
+   "value": "dimethyl sulfoxide",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "The run files of these rows carry the treatment token 'dmso' (the vehicle arm of the doxycycline/dmso pair); dimethyl sulfoxide is NCIT:C437. No prose in the deposit describes the treatment.",
+   "locators": {
+    "files": "e.g. 20251128_8E8g1lqi3f_DoDi_01_AFG3L2_C_HIS_dmso_eu9E.raw ... DoDi_20_SPG7_E409W_C_HIS_dmso_GcaX.raw"
+   }
+  },
+  {
+   "id": "treatment-doxycycline",
+   "location": "characteristics[treatment] and factor value[treatment], rows 21-40",
+   "value": "doxycycline",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "The run files of these rows carry the treatment token 'doxycycline' (doxycycline is NCIT:C457); the record's aim is to test whether expression of the dominant-negative mutants causes substrate accumulation, and these are the induced arm. No prose in the deposit states dose or duration.",
+   "locators": {
+    "files": "e.g. 20251128_8E8g1lqi3f_DoDi_21_AFG3L2_C_HIS_doxycycline_vRWk_20251204151944.raw ... DoDi_40_SPG7_E409W_C_HIS_doxycycline_42li.raw"
+   }
+  },
+  {
+   "id": "biological-replicate",
+   "location": "characteristics[biological replicate] rows 1-40",
+   "value": "1-5 within each genotype/treatment group",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Each of the eight genotype x treatment groups has exactly five run files; the replicate index follows the run-number order of the deposit (01-05, 06-10, ... 36-40).",
+   "locators": {
+    "files": "files[]: run numbers DoDi_01 ... DoDi_40, five per group"
+   }
+  }
+ ],
+ "limitations": [
+  "No publication is linked to PXD077970: evidence/pride.json has an empty references list and no DOI, so there is no manuscript Methods or supplement; the record's protocols and the deposited Spectronaut files are the only method sources.",
+  "Mass tolerances: the deposited Spectronaut settings use 'MS1/MS2 Mass Tolerance Strategy: Dynamic' (system default) and the record says 'The mass tolerances were used with default settings (Dynamic,1)'; no numeric ppm/Da value is stated anywhere, so comment[precursor mass tolerance] and comment[fragment mass tolerance] stay 'not available'.",
+  "RAW headers were not read (each deposited .raw is about 1.2 GB, above the 500 MB limit): the instrument is confirmed only by the submitter's LC-MS/MS protocol prose and the PRIDE dropdown, not by a raw header.",
+  "SEARCH_8E8g1lqi3f.zip is 10.6 GB and was not downloaded; its central directory was read by HTTP range request and only the small deposited Spectronaut parameter, setup and log members were fetched.",
+  "comment[acquisition date] is not annotated: the run names carry the date prefix 20251128 but three files (04, 16, 21) carry a 20251204 timestamp, and no acquisition report gives the per-run dates.",
+  "characteristics[organism part]: the PRIDE dropdown says 'Cell culture' (BTO:0000214), which is not an organism part; with no publication available, 'kidney' comes from the Cellosaurus tissue of origin of HEK293 (CVCL_0045).",
+  "The community annotation of this accession was not audited before re-annotating (GitHub API rate limit); the request states 'reannotate'.",
+  "parse_sdrf convert-openms -t2 refuses the SDRF because both mass-tolerance columns are 'not available' (the converter requires a number); the values stay reserved words because no source states them.",
+  "The genotype mutation letters disagree between the record prose (AFG3L2 E408Q / SPG7 E409Q, title and projectDescription) and the run file names (E408W / E409W); the prose was followed."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[genotype]",
+   "reason": "The record title and project description name AFG3L2 E408Q and SPG7 E409Q, while every mutant run file name says E408W / E409W; the SDRF follows the prose.",
+   "candidate_sources": [
+    "files.json (run names)",
+    "clone or plasmid records of the submitting lab"
+   ]
+  },
+  {
+   "column": "characteristics[cell line]",
+   "reason": "The deposit only says 'HEK cells'; Cellosaurus HEK293 (CVCL_0045) is the exact match for the synonym 'HEK', but HEK293T/HEK293FT are not excluded by any source.",
+   "candidate_sources": [
+    "cellosaurus",
+    "publication (none linked)",
+    "submitter"
+   ]
+  },
+  {
+   "column": "comment[dissociation method]",
+   "reason": "HCD (beam-type CID) is inferred from 'stepped normalized collision energies (NCE) of 24, 28, and 30'; no source names the activation type and no RAW header was read.",
+   "candidate_sources": [
+    "RAW header / instrument method of any deposited .raw",
+    "SEARCH/20251206_221321_8E8g1Iqi3f_L2_HEK.sne"
+   ]
+  },
+  {
+   "column": "comment[isolation window width]",
+   "reason": "The deposited MS2 method windows are 8 Th wide with a 7 Th step and 1 Th overlap, while the protocol calls it 'an isolation m/z range of 7 Th'; 8 was written.",
+   "candidate_sources": [
+    "SEARCH/20251206_8E8g1Iqi3f_L2_HEK_complete.setup.txt",
+    "pride.json sampleProcessingProtocol"
+   ]
+  },
+  {
+   "column": "characteristics[treatment]",
+   "reason": "Only the run file names state 'dmso' versus 'doxycycline'; no source gives the dose, the duration, or confirms that doxycycline induces transgene expression and DMSO is the vehicle.",
+   "candidate_sources": [
+    "publication (none linked)",
+    "submitter"
+   ]
+  },
+  {
+   "column": "factor value[genotype]",
+   "reason": "Mirrors characteristics[genotype]: the record prose names E408Q/E409Q, the run file names say E408W/E409W, so the compared genotype labels are only as firm as that conflict.",
+   "candidate_sources": [
+    "files.json (run names)",
+    "clone or plasmid records of the submitting lab"
+   ]
+  }
+ ]
+}

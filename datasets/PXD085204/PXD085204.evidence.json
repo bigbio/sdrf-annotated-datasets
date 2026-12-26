@@ -1,0 +1,567 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD085204.sdrf.tsv",
+  "artifact_sha256": "162e03fc8e5c91c13b900f784b36215a9d888f794c0a4d379478724e718373ab",
+  "dataset": "PXD085204",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json (PRIDE API v3 project record PXD085204)"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json (PRIDE file list of PXD085204, 152 URLs)"
+    },
+    {
+      "id": "mqpar",
+      "kind": "search-output",
+      "location": "evidence/mqpar.xml (MaxQuant 1.6.2.10 parameter file deposited in PXD085204)"
+    },
+    {
+      "id": "parameters",
+      "kind": "search-output",
+      "location": "evidence/parameters.txt (MaxQuant parameters.txt deposited in PXD085204)"
+    },
+    {
+      "id": "summary",
+      "kind": "search-output",
+      "location": "evidence/summary.txt (MaxQuant summary.txt, 360 runs, deposited in PXD085204)"
+    },
+    {
+      "id": "samplemap",
+      "kind": "supplementary",
+      "location": "evidence/sample_set_mapping.csv (deposited Sample -> 2021/2022 set mapping)"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "doi:10.1016/j.jhepr.2026.102135 (PMID 43216766); abstract only, evidence/manuscript.txt"
+    },
+    {
+      "id": "rawmethod",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD085204/ALF_109.raw and ALF_129.raw (embedded instrument method, read by range HTTP GET)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4 (term lookups via sdrf-tools ols / verify)"
+    },
+    {
+      "id": "unimod",
+      "kind": "ontology",
+      "location": "https://www.unimod.org/obo/unimod.obo"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (README.adoc :spec-version: 2.0.0, TERMS.tsv, sdrf-templates/templates.yaml)"
+    }
+  ],
+  "analyses": [],
+  "claims": [
+    {
+      "location": "source name, all data rows (1-127)",
+      "value": "ALF_<n> (102 runs), ALF_c<n> (20 runs) and ALF_c_pool_<n> (5 runs) - one source per deposited sample",
+      "source_ids": [
+        "files",
+        "mqpar"
+      ],
+      "evidence": "Every source name is the sample name carried by the deposited run itself: the 127 file names in files.json are ALF_<n>.raw, ALF_c<n>.raw and ALF_c_pool_<n>[_<timestamp>].raw, and mqpar.xml <experiments>/<filePaths> list the same 130 ALF_<n> and 30 ALF_c<n> names. Dated re-exports (ALF_107_20210330100406.raw) and dated pool re-injections collapse onto their undated sample name, as the spec requires for technical replicates.",
+      "locators": {
+        "files": "files: 'files'[].fileName, 127 names",
+        "mqpar": "<experiments> entries 201-360 (ALF_109, ALF_c1, ...)"
+      }
+    },
+    {
+      "location": "assay name, all data rows (1-127)",
+      "value": "one assay per deposited injection, named after the run (e.g. ALF_1, ALF_c_pool_2)",
+      "source_ids": [
+        "files",
+        "pride"
+      ],
+      "evidence": "Assay name is free text; each of the 127 deposited raw files is a single label-free injection of one sample (one fraction, one label), so one assay per run named after the sample is unambiguous.",
+      "locators": {
+        "files": "files: 127 raw file names"
+      }
+    },
+    {
+      "location": "technology type, all data rows (1-127)",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "pride",
+        "summary"
+      ],
+      "evidence": "The record describes LC-MS/MS proteomics (experimentTypes PRIDE:0000627 DDA) and summary.txt lists every run as an LC-MS run of the MaxQuant experiment.",
+      "locators": {
+        "pride": "experimentTypes",
+        "summary": "column 'LC-MS run type'"
+      }
+    },
+    {
+      "location": "characteristics[sample type], rows of the 122 patient and control runs (ALF_<n>, ALF_c<n>)",
+      "value": "study sample",
+      "source_ids": [
+        "pride",
+        "spec"
+      ],
+      "evidence": "'study sample' is the spec's default for the study's own samples (PRIDE:0000895 child). These 122 runs are the serum samples the deposit exists for: 102 ALF_<n> patient runs and 20 ALF_c<n> control runs, all processed by the deposit's MaxQuant search.",
+      "locators": {
+        "pride": "description: discovery cohort of sAH patients + liver-healthy controls",
+        "spec": "TERMS.tsv characteristic[sample type] values: study sample (default)"
+      }
+    },
+    {
+      "location": "characteristics[sample type], rows of ALF_c_pool_2/3/4 (5 runs)",
+      "value": "quality control sample",
+      "source_ids": [
+        "files",
+        "summary"
+      ],
+      "evidence": "The five ALF_c_pool_* runs are the only deposited runs that do not appear in the MaxQuant experiment list (summary.txt: 360 runs = 200 undeposited N_A* + 130 ALF_<n> + 30 ALF_c<n>), i.e. the deposit measured them outside the analysed sample set; their file-name token 'pool' names a pooled aliquot used for QC. Pooled QC injections are annotated as such rather than as patient samples.",
+      "locators": {
+        "files": "ALF_c_pool_2.raw, ALF_c_pool_2_20210325003513.raw, ALF_c_pool_3.raw, ALF_c_pool_3_20210328142126.raw, ALF_c_pool_4_20210401095823.raw",
+        "summary": "360 rows, no 'pool' run"
+      }
+    },
+    {
+      "location": "characteristics[organism], all data rows (1-127)",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "mqpar"
+      ],
+      "evidence": "The record's organisms field and title name human serum samples, and the search database is 20220304_uniprot_homo sapiens_Refset_SR.fasta.",
+      "locators": {
+        "pride": "organisms",
+        "mqpar": "<fastaFilePath>"
+      }
+    },
+    {
+      "location": "characteristics[organism part], all data rows (1-127)",
+      "value": "serum (BTO:0001239)",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "The record's organismParts is Serum, the title is 'Proteomic analysis of serum samples', and the sampleProcessingProtocol opens 'Serum Samples were diluted 1:10 in lysis buffer'.",
+      "locators": {
+        "pride": "organismParts: Serum; sampleProcessingProtocol sentence 1",
+        "manuscript": "title/abstract: serum samples"
+      }
+    },
+    {
+      "location": "characteristics[disease], rows of the 102 ALF_<n> patient runs",
+      "value": "alcoholic hepatitis (MONDO:0001505)",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "The record describes 'patients with severe alcohol-associated hepatitis (sAH)' and the publication title/abstract say the cohort is severe alcohol-associated hepatitis; MONDO:0001505 'alcoholic hepatitis' is the matching disease-ontology term (OLS lookup). The ALF_<n> runs are the patient arm: the record states 130 patient samples were measured and none of the 130 ALF_<n> run names carries a control marker, while the separate ALF_c* arm does.",
+      "locators": {
+        "pride": "description: 'sAH patients from the STOPAH trial'; title",
+        "manuscript": "abstract",
+        "ols": "MONDO:0001505 alcoholic hepatitis"
+      }
+    },
+    {
+      "location": "characteristics[disease], rows of the 20 ALF_c<n> control runs",
+      "value": "normal (PATO:0000461)",
+      "source_ids": [
+        "pride",
+        "files",
+        "ols"
+      ],
+      "evidence": "The record's description contrasts the sAH cohort with 'liver-healthy controls', 30 of which were measured; 20 are deposited and every one of them carries the ALF_c ('c' = control) run-name prefix, in a naming scheme disjoint from the ALF_<n> patient runs. A liver-healthy control serum has no disease, so 'normal' (PATO:0000461) is annotated rather than the sAH diagnosis.",
+      "locators": {
+        "pride": "description: '30 liver-healthy controls'",
+        "files": "ALF_c1.raw ... ALF_c30.raw (20 files)",
+        "ols": "PATO:0000461 normal"
+      }
+    },
+    {
+      "location": "characteristics[disease], rows of ALF_c_pool_2/3/4 (5 runs)",
+      "value": "not applicable",
+      "source_ids": [
+        "files",
+        "summary"
+      ],
+      "evidence": "The pools are in-vitro aliquots of several sera used as QC injections, not a patient: no single donor diagnosis applies. 'not applicable' is allowed for characteristics[disease].",
+      "locators": {
+        "files": "ALF_c_pool_* names",
+        "summary": "these runs are not in the analysed experiment"
+      }
+    },
+    {
+      "location": "factor value[disease], all data rows (1-127)",
+      "value": "alcoholic hepatitis (102 rows) / normal (20 rows) / not applicable (5 rows) - mirrors characteristics[disease]",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "The one contrast the deposit exists for is severe alcohol-associated hepatitis versus liver-healthy controls (record description and publication abstract, 90-day mortality biomarker discovery), so disease is the factor and its per-row value is the sample's own arm.",
+      "locators": {
+        "pride": "description",
+        "manuscript": "abstract: aim = 90-day mortality biomarkers"
+      }
+    },
+    {
+      "location": "comment[data file], all data rows (1-127)",
+      "value": "the 127 deposited raw file names, verbatim",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Each row's comment[data file] is copied character for character from the deposit file list; all 127 deposited .raw files are used exactly once and no other name is written.",
+      "locators": {
+        "files": "files[].fileName"
+      }
+    },
+    {
+      "location": "comment[technical replicate], all data rows (1-127)",
+      "value": "1, except 2 for the second injection of ALF_c_pool_2 and ALF_c_pool_3",
+      "source_ids": [
+        "files",
+        "mqpar"
+      ],
+      "evidence": "One raw file per patient/control sample in files.json, so technical replicate 1. Pool 2 and pool 3 each have a dated duplicate (…_20210325003513.raw, …_20210328142126.raw) that shares the pool name; with one sample, one label and one fraction the second file is a repeat injection of the same material, i.e. technical replicate 2. Because the column is written it is written on every row.",
+      "locators": {
+        "files": "dated duplicates of ALF_c_pool_2 / ALF_c_pool_3",
+        "mqpar": "no dated pool names in <filePaths>"
+      }
+    },
+    {
+      "location": "comment[sdrf version], all data rows (1-127)",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The annotation was written against SDRF-proteomics 2.0.0 (spec README :spec-version: 2.0.0) and declares v2.0.0 as required for that spec version, with the core templates at their 2.0.0 'latest' release.",
+      "locators": {
+        "spec": "README.adoc line 12 ':spec-version: 2.0.0'"
+      }
+    },
+    {
+      "location": "comment[sdrf template] (1st occurrence), all data rows (1-127)",
+      "value": "NT=ms-proteomics;VV=v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The file declares the ms-proteomics core template at its latest release, 2.0.0 (templates.yaml ms-proteomics.latest: 2.0.0).",
+      "locators": {
+        "spec": "sdrf-templates/templates.yaml: ms-proteomics: latest: 2.0.0"
+      }
+    },
+    {
+      "location": "comment[sdrf template] (2nd occurrence), all data rows (1-127)",
+      "value": "NT=human;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The human template is the released 1.1.0 (templates.yaml human.latest: v1.1.0); it is used for the human donor age/sex columns and is declared at its released version, not at 'latest'.",
+      "locators": {
+        "spec": "sdrf-templates/templates.yaml: human: latest: 1.1.0"
+      }
+    },
+    {
+      "location": "comment[sdrf annotation tool], all data rows (1-127)",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The table was generated with sdrf-tools (sdrf-skills-tools 0.1.0) build over samples.tsv/technical.tsv and checked with parse_sdrf 2.0.0; the tool name and version are recorded in comment[sdrf annotation tool], not in a tool-metadata column."
+    },
+    {
+      "location": "comment[proteomics data acquisition method], all data rows (1-127)",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "pride",
+        "summary",
+        "manuscript"
+      ],
+      "evidence": "The record's experimentTypes is PRIDE:0000627 (data-dependent acquisition), summary.txt marks all 360 runs as 'Standard' MaxQuant LC-MS runs, and the publication abstract describes untargeted label-free DDA serum proteomics.",
+      "locators": {
+        "pride": "experimentTypes: Data-dependent acquisition",
+        "summary": "LC-MS run type = Standard"
+      },
+      "scope": {
+        "column": "comment[proteomics data acquisition method]",
+        "all_rows": true,
+        "expected_rows": 127,
+        "basis": "direct"
+      },
+      "id": "comment-proteomics-data-acquisition-method"
+    },
+    {
+      "location": "comment[instrument], all data rows (1-127)",
+      "value": "NT=Q Exactive HF;AC=MS:1002523",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "The record's instruments field is 'Q Exactive HF' and the deposit's sampleProcessingProtocol states the Q Exactive HF mass spectrometer coupled to a Dionex UltiMate 3000 RSLCnano; there is no contradicting source. The RAW header could not be used: ALF_109.raw is ~845 MB and only HTTP range reads were allowed, and its first 20 MB hold the embedded Chromeleon LC instrument method (Server proteo151, Instrument PROTEO151_Ultimate) but no MS model string - see limitations.",
+      "locators": {
+        "pride": "instruments: Q Exactive HF; sampleProcessingProtocol",
+        "manuscript": "Methods term match: q exactive hf"
+      },
+      "scope": {
+        "column": "comment[instrument]",
+        "all_rows": true,
+        "expected_rows": 127,
+        "basis": "direct"
+      },
+      "id": "comment-instrument"
+    },
+    {
+      "location": "comment[cleavage agent details], all data rows (1-127)",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pride",
+        "mqpar"
+      ],
+      "evidence": "The sampleProcessingProtocol states the proteins were digested with trypsin (1:50, 16 h, 37 C); the MaxQuant search used the Trypsin/P specificity of the same protease, so the cleavage agent is trypsin and not a co-digestion.",
+      "locators": {
+        "pride": "sampleProcessingProtocol: 'digested with trypsin'",
+        "mqpar": "<enzymes><string>Trypsin/P</string>"
+      },
+      "scope": {
+        "column": "comment[cleavage agent details]",
+        "all_rows": true,
+        "expected_rows": 127,
+        "basis": "direct"
+      },
+      "id": "comment-cleavage-agent-details"
+    },
+    {
+      "location": "comment[label], all data rows (1-127)",
+      "value": "label free sample (MS:1002038)",
+      "source_ids": [
+        "pride",
+        "mqpar"
+      ],
+      "evidence": "The deposit is label-free: mqpar.xml has multiplicity 1, no isobaric-label reporter configuration and lfqMode 1 (MaxLFQ), and the record describes label-free quantification; no labelling step appears in the sampleProcessingProtocol.",
+      "locators": {
+        "mqpar": "<parameterGroup><labelMods>, multiplicity=1, lfqMode=1",
+        "pride": "description: label-free"
+      }
+    },
+    {
+      "location": "comment[fraction identifier], all data rows (1-127)",
+      "value": "1",
+      "source_ids": [
+        "pride",
+        "mqpar"
+      ],
+      "evidence": "The sampleProcessingProtocol describes a single-fraction preparation ('Single-run LC-MS/MS ... resulting in one fraction') and every mqpar.xml fraction entry is 32767 (the MaxQuant 'no fractionation' sentinel, i.e. one fraction per run).",
+      "locators": {
+        "pride": "sampleProcessingProtocol: one fraction",
+        "mqpar": "<fractions> 32767 for all 360 runs"
+      },
+      "scope": {
+        "column": "comment[fraction identifier]",
+        "all_rows": true,
+        "expected_rows": 127,
+        "basis": "direct"
+      },
+      "id": "comment-fraction-identifier"
+    },
+    {
+      "location": "comment[dissociation method], all data rows (1-127)",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "rawmethod",
+        "pride"
+      ],
+      "evidence": "The RAW headers of ALF_109.raw and ALF_129.raw carry <Fragmentation_HCD EnergyType=\"normalized\">28</Fragmentation_HCD> with no other activation element, i.e. HCD, whose PSI-MS accession is MS:1000422 (beam-type collision-induced dissociation); the deposit's sampleProcessingProtocol independently says higher-energy collisional dissociation. The header is the authoritative source for dissociation and does not conflict with the record.",
+      "locators": {
+        "rawmethod": "ALF_109.raw / ALF_129.raw instrument method: Fragmentation_HCD, EnergyType=normalized, 28",
+        "pride": "sampleProcessingProtocol: higher-energy collisional dissociation"
+      },
+      "scope": {
+        "column": "comment[dissociation method]",
+        "all_rows": true,
+        "expected_rows": 127,
+        "basis": "direct"
+      },
+      "id": "comment-dissociation-method"
+    },
+    {
+      "location": "comment[precursor mass tolerance], all data rows (1-127)",
+      "value": "4.5 ppm",
+      "source_ids": [
+        "mqpar",
+        "parameters"
+      ],
+      "evidence": "mqpar.xml firstSearchTol is 20 ppm but mainSearchTol is 4.5 ppm, and the deposited parameters.txt ('Main search max. combinations'/'Main search') confirms the 4.5 ppm main search; the reported peptide identifications come from the main search, so 4.5 ppm is annotated rather than the 20 ppm first search.",
+      "locators": {
+        "mqpar": "<firstSearchTol>20</firstSearchTol>, <mainSearchTol>4.5</mainSearchTol>",
+        "parameters": "Main search section"
+      },
+      "scope": {
+        "column": "comment[precursor mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 127,
+        "basis": "direct"
+      },
+      "id": "comment-precursor-mass-tolerance"
+    },
+    {
+      "location": "comment[fragment mass tolerance], all data rows (1-127)",
+      "value": "20 ppm",
+      "source_ids": [
+        "mqpar",
+        "parameters"
+      ],
+      "evidence": "The FTMS MS/MS match tolerance in mqpar.xml is 20 ppm and parameters.txt states 'MS/MS tol. (FTMS) 20 ppm'.",
+      "locators": {
+        "mqpar": "<msmsParamsArray> FTMS <MatchTolerance>20</MatchTolerance> (ppm)",
+        "parameters": "MS/MS tol. (FTMS)\t20 ppm"
+      },
+      "scope": {
+        "column": "comment[fragment mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 127,
+        "basis": "direct"
+      },
+      "id": "comment-fragment-mass-tolerance"
+    },
+    {
+      "location": "comment[reduction reagent], all data rows (1-127)",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": [
+        "pride",
+        "mqpar"
+      ],
+      "evidence": "The sampleProcessingProtocol reduces with 10 mM DTT in the 8 M urea lysis buffer (a TCEP step later supports the SP3 chemistry); DTT is the reducing agent of the digest itself and the column is single-valued, so DTT is annotated. mqpar.xml does not model reduction.",
+      "locators": {
+        "pride": "sampleProcessingProtocol: 'Serum Samples were diluted 1:10 in lysis buffer (8M Urea, 10mM DTT)'"
+      },
+      "scope": {
+        "column": "comment[reduction reagent]",
+        "all_rows": true,
+        "expected_rows": 127,
+        "basis": "direct"
+      },
+      "id": "comment-reduction-reagent"
+    },
+    {
+      "location": "comment[alkylation reagent], all data rows (1-127)",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "pride",
+        "mqpar"
+      ],
+      "evidence": "The sampleProcessingProtocol alkylates with iodoacetamide, and the fixed modification Carbamidomethyl (C) in mqpar.xml/parameters.txt corroborates an iodoacetamide alkylation of cysteine.",
+      "locators": {
+        "pride": "sampleProcessingProtocol: iodoacetamide alkylation",
+        "mqpar": "<fixedModifications> Carbamidomethyl (C)"
+      },
+      "scope": {
+        "column": "comment[alkylation reagent]",
+        "all_rows": true,
+        "expected_rows": 127,
+        "basis": "direct"
+      },
+      "id": "comment-alkylation-reagent"
+    },
+    {
+      "location": "comment[modification parameters] (Carbamidomethyl), all data rows (1-127)",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "mqpar",
+        "parameters",
+        "unimod"
+      ],
+      "evidence": "mqpar.xml lists Carbamidomethyl (C) under fixedModifications and parameters.txt repeats it; UNIMOD:4 is Carbamidomethyl, target amino acid C.",
+      "locators": {
+        "mqpar": "<fixedModifications><string>Carbamidomethyl (C)</string>",
+        "parameters": "Fixed modifications\tCarbamidomethyl (C)",
+        "unimod": "UNIMOD:4 Carbamidomethyl"
+      }
+    },
+    {
+      "location": "comment[modification parameters] (Oxidation), all data rows (1-127)",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "mqpar",
+        "parameters",
+        "unimod"
+      ],
+      "evidence": "mqpar.xml lists Oxidation (M) under variableModifications and parameters.txt lists it both as a variable modification and among the modifications included in protein quantification; UNIMOD:35 is Oxidation, target M.",
+      "locators": {
+        "mqpar": "<variableModifications><string>Oxidation (M)</string>",
+        "parameters": "Variable modifications\tOxidation (M)",
+        "unimod": "UNIMOD:35 Oxidation"
+      }
+    },
+    {
+      "location": "comment[modification parameters] (Acetyl), all data rows (1-127)",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "mqpar",
+        "parameters",
+        "unimod"
+      ],
+      "evidence": "mqpar.xml lists Acetyl (Protein N-term) as a variable modification and parameters.txt repeats it; a protein N-terminal modification is written with PP=Protein N-term (not TA=), and UNIMOD:1 is Acetyl.",
+      "locators": {
+        "mqpar": "<variableModifications><string>Acetyl (Protein N-term)</string>",
+        "parameters": "Variable modifications\tAcetyl (Protein N-term)",
+        "unimod": "UNIMOD:1 Acetyl"
+      }
+    }
+  ],
+  "limitations": [
+    "Per-donor clinical metadata is not in the deposit: the PRIDE record carries no sample annotations, files.json no sample sheet, and the publication full text (DOI 10.1016/j.jhepr.2026.102135, PMID 43216766) is not open access (not in PMC/Europe PMC; the ScienceDirect PDF returns HTTP 403), so characteristics[age] and characteristics[sex] are 'not available' for all 127 rows.",
+    "The MS instrument model could not be confirmed from a RAW header: whole .raw files are ~845 MB (above the 500 MB download budget) and HTTP range reads of the first 20 MB of ALF_109.raw contain only the embedded Chromeleon LC instrument method (Server proteo151, Instrument PROTEO151_Ultimate) with no MS model or analyzer string. comment[instrument] therefore rests on the PRIDE record plus the deposit's sampleProcessingProtocol text, which agree (Q Exactive HF, MS:1002523).",
+    "comment[dissociation method] is verified against the instrument method embedded in 2 of the 127 runs (ALF_109.raw, ALF_129.raw: <Fragmentation_HCD EnergyType=\"normalized\">28</Fragmentation_HCD>); the other 125 .raw files were not header-read because a whole file is ~845 MB, above the download budget, and no deposited method file (the .sld in PXD085204 is a Chromeleon LC gradient) documents the MS activation. The deposit's sampleProcessingProtocol names higher-energy collisional dissociation for the dataset.",
+    "The cohort in the record (185 sAH patients, 30 liver-healthy controls) is only partly deposited: 102 ALF_<n> patient runs and 20 ALF_c<n> control runs are present; the remaining patients and 10 controls are not in files.json.",
+    "The five ALF_c_pool_* QC injections are absent from the MaxQuant experiment list (summary.txt: 360 runs = 200 undeposited 2022-set N_A* files + 130 ALF_<n> + 30 ALF_c<n>), so no search output documents their acquisition; their search settings are assumed identical to the rest of the deposit.",
+    "The MaxQuant search covers a set the deposit does not mirror: 200 N_Axxxxxx runs of the 2022 sample set (sample_set_mapping.csv Set=2022) were searched but are not deposited, while the 5 pool runs are deposited but not searched.",
+    "sdrf-tools reconcile reports disease_with_control_arm_in_record (MAJOR). It reads only the first non-empty characteristics[disease] cell (row 1, ALF_1 = 'alcoholic hepatitis'); the file does carry the control arm, 20 rows annotated 'normal' (ALF_c<n>), so the finding does not apply. The value was not changed to make the check pass.",
+    "Full text of the publication was unavailable, so the Methods statements quoted here come from the deposit's sampleProcessingProtocol (a submitter-written sentence set in the record) and the abstract; anything only the print Methods document (e.g. per-sample clinical variables, cohort tables) could settle is left unresolved."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[sample type]",
+      "reason": "'quality control sample' for the 5 ALF_c_pool_* rows is inferred from the file-name token 'pool' and from their absence from the MaxQuant experiment list; the deposit does not label these runs.",
+      "candidate_sources": [
+        "samplemap",
+        "mqpar",
+        "manuscript"
+      ]
+    },
+    {
+      "column": "characteristics[disease]",
+      "reason": "Arm membership (ALF_<n> = severe alcohol-associated hepatitis, ALF_c<n> = liver-healthy control) is inferred from the run-name prefixes and from the record's stated cohort of 185 sAH patients plus 30 liver-healthy controls; the deposit carries no per-sample diagnosis field.",
+      "candidate_sources": [
+        "manuscript",
+        "samplemap"
+      ]
+    },
+    {
+      "column": "comment[technical replicate]",
+      "reason": "The dated duplicate pool files (ALF_c_pool_2_20210325003513.raw, ALF_c_pool_3_20210328142126.raw) are read as repeat injections of the same pool (replicate 2); the timestamps could instead mark re-exports of one injection.",
+      "candidate_sources": [
+        "mqpar",
+        "rawmethod"
+      ]
+    },
+    {
+      "column": "comment[instrument]",
+      "reason": "Not verified against a RAW header (see limitations); taken from the PRIDE record and the deposit's sampleProcessingProtocol, which agree.",
+      "candidate_sources": [
+        "rawmethod"
+      ]
+    },
+    {
+      "column": "characteristics[organism part]",
+      "reason": "'serum' is used as the deposit names it; the spec prefers an UBERON term (UBERON:0001977 blood serum) while the record and the cell value come from BTO:0001239.",
+      "candidate_sources": [
+        "ols",
+        "pride"
+      ]
+    }
+  ]
+}

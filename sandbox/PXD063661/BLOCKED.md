@@ -11,3 +11,10 @@ doi:10.1016/j.celrep.2025.116180); supplement mmc1.pdf, mmc2.xlsx (cell-line scr
 A 1-3 / 4-6 split or a split inferred from protein abundances would not be evidence.
 
 Unblock: a sample sheet from the submitters.
+
+## Files
+
+- `sandbox/PXD063661/BLOCKED.md` — this note
+- `sandbox/PXD063661/PXD063661.sdrf.tsv` — local draft artifact, preserved for reference only
+- `sandbox/PXD063661/PXD063661.evidence.json` — local draft artifact, preserved for reference only
+- `sandbox/PXD063661/PXD063661.provenance.json` — local draft artifact, preserved for reference only

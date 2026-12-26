@@ -15,3 +15,8 @@ Sources read for a channel map (none has one)
 Matching the S1 Data statistics back to channel abundances would be reconstruction, not evidence, and was not attempted.
 
 What would unblock it: the authors' channel-to-sample table for all four TMT sets (or the Proteome Discoverer study definition / .pdResult with sample groups).
+
+## Files
+
+- `sandbox/PXD064632/BLOCKED.md` — this note
+- No SDRF was built (see reason above).

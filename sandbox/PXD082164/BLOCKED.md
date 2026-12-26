@@ -17,3 +17,10 @@ SDRF: 63 rows (21 samples x 3 injections), label free, templates ms-proteomics 2
 - Modifications searched: Carbamidomethyl C (fixed); Oxidation M and protein N-term Acetyl (variable). Taken from the paper/PRIDE text; no mqpar.xml is deposited. Search enzyme Trypsin/P; digestion Lys-C + trypsin.
 - IFN-treated samples appear in proteinGroups.txt but their raw files are not deposited.
 - Embedded method read for 3 of 63 files (Exploris 480, DDA, HCD 28, MS2 orbitrap); acquisition dates read for all 63.
+
+## Files
+
+- `sandbox/PXD082164/BLOCKED.md` — this note
+- `sandbox/PXD082164/PXD082164.sdrf.tsv` — local draft artifact, preserved for reference only
+- `sandbox/PXD082164/PXD082164.evidence.json` — local draft artifact, preserved for reference only
+- `sandbox/PXD082164/PXD082164.provenance.json` — local draft artifact, preserved for reference only

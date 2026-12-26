@@ -1,0 +1,807 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD077923.sdrf.tsv",
+  "artifact_sha256": "7a3440a3a7c0f34dff41ccc9122a568636a5a70aca396fc7acdf0e5981cc3926",
+  "dataset": "PXD077923",
+  "sources": [
+    {
+      "id": "pride_record",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD077923",
+      "sha256": "68ac0953201ef5c98723d45082e75771785259eda3b69ce5f58504812fa04f80"
+    },
+    {
+      "id": "deposit_files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/07/PXD077923/PXD077923/files.json",
+      "sha256": "cf36ee2270eab53df3558b42b4223807be3acd3d3eeffd4f7bc28cc5b36a4947"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "10.1038/s41467-026-77686-8 (PMID 42749737), text at evidence/manuscript.txt",
+      "sha256": "afb2cd812a5aa81d869f48eee6620e6c54dcc6e9576c602149aa3d46cf6f5bee"
+    },
+    {
+      "id": "diann_input_log",
+      "kind": "search-output",
+      "location": "evidence/01_14_2026_14_56_51_LOG_OtUBD_input.txt",
+      "sha256": "7ba0483cfbd2cfa763446658539c3fa680010a299c8693e043b6497b19161770"
+    },
+    {
+      "id": "diann_pulldown_log",
+      "kind": "search-output",
+      "location": "evidence/OtUBD_pulldown_bortezomib.log.txt",
+      "sha256": "f605a205cfc2ab28e56eff0e5ff65be9325a7143d225dc2b9b1a60ba5bb359ec"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "https://api.cellosaurus.org/cell-line/CVCL_0347?format=txt"
+    },
+    {
+      "id": "sdrf_spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc and /opt/sdrf-skills/spec/templates"
+    }
+  ],
+  "claims": [
+    {
+      "location": "characteristics[sample type] rows 1-32",
+      "value": "study sample",
+      "source_ids": [
+        "pride_record",
+        "deposit_files"
+      ],
+      "evidence": "The deposit contains only the 32 OtUBD/input runs of one comparative experiment (projectDescription: \"alterations on the ubiquitin-modified proteome, in control and Bortezomib-treated conditions\"); no QC, blank, reference or pooled channel is deposited, so every run is a study sample (skill Step 6 default).",
+      "locators": {
+        "pride_record": "projectDescription",
+        "deposit_files": "files[].fileName - 32 raw files, all named ..._OtUBD_{input|pulldown}[_Bortezomib]_{Proliferative|Senescent}_R{1-4}"
+      }
+    },
+    {
+      "location": "characteristics[organism] rows 1-32",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride_record",
+        "manuscript",
+        "cellosaurus"
+      ],
+      "evidence": "Record lists NEWT:9606 Homo sapiens (human); the paper states the cells are \"Human embryonic lung fibroblasts (IMR90-83 cells) ... obtained from the Coriell Institute\"; Cellosaurus CVCL_0347 species is Homo sapiens.",
+      "locators": {
+        "pride_record": "organisms[0]: NEWT:9606 \"Homo sapiens (human)\"",
+        "manuscript": "line 114, Methods > IMR90 cell culture",
+        "cellosaurus": "SX / species line: Homo sapiens"
+      }
+    },
+    {
+      "location": "characteristics[organism part] rows 1-32",
+      "value": "lung",
+      "source_ids": [
+        "manuscript",
+        "pride_record",
+        "cellosaurus"
+      ],
+      "evidence": "The paper names the tissue of origin (\"Human embryonic lung fibroblasts (IMR90-83 cells)\", Coriell fetal lung); IMR-90 is a lung fibroblast line, so the organ part is lung (UBERON:0002048). The record's organismParts value CL:0002553 \"Fibroblast of lung\" is a cell type, not an organ part, and is written in characteristics[cell type] instead.",
+      "locators": {
+        "manuscript": "line 114, Methods > IMR90 cell culture",
+        "pride_record": "organismParts[0]: CL:0002553 \"Fibroblast of lung\"",
+        "cellosaurus": "CVCL_0347, derived from lung tissue of a 16-week female fetus"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride_record",
+            "locator": "organismParts[0]",
+            "value": "Fibroblast of lung (CL:0002553)"
+          },
+          {
+            "source_id": "manuscript",
+            "locator": "line 114, Methods > IMR90 cell culture",
+            "value": "Human embryonic lung fibroblasts"
+          }
+        ],
+        "chosen": "lung",
+        "rejected": [
+          {
+            "source_id": "pride_record",
+            "value": "Fibroblast of lung (CL:0002553)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "organism part needs an anatomical term (TERMS.tsv: UBERON/NCIT/BTO); CL:0002553 is a cell-type term and fills characteristics[cell type], so the paper's tissue statement supplies lung (UBERON:0002048)."
+      }
+    },
+    {
+      "location": "characteristics[cell type] rows 1-32",
+      "value": "fibroblast",
+      "source_ids": [
+        "manuscript",
+        "pride_record",
+        "cellosaurus"
+      ],
+      "evidence": "The paper calls the model \"Human embryonic lung fibroblasts (IMR90-83 cells)\" and refers to \"IMR90 fibroblasts\"; the record names CL:0002553 Fibroblast of lung; Cellosaurus CVCL_0347 cell type is fibroblast. Written as CL:0000057 fibroblast (the more general label of the same lineage).",
+      "locators": {
+        "manuscript": "line 114, Methods > IMR90 cell culture",
+        "pride_record": "organismParts[0]: CL:0002553",
+        "cellosaurus": "cell type: fibroblast"
+      }
+    },
+    {
+      "location": "characteristics[cell line] rows 1-32",
+      "value": "IMR-90",
+      "source_ids": [
+        "cellosaurus",
+        "manuscript"
+      ],
+      "evidence": "Cellosaurus CVCL_0347 canonical name is IMR-90 (synonyms IMR 90, IMR90, I90; ATCC CCL-186; Coriell I90-*). The paper writes \"IMR90-83 cells\" (the Coriell distribution name of the same line), so the canonical Cellosaurus label is written.",
+      "locators": {
+        "cellosaurus": "ID CVCL_0347; SYNONYMS IMR 90, IMR90, I90, AG 16FW",
+        "manuscript": "line 114, Methods > IMR90 cell culture"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "manuscript",
+            "locator": "line 114",
+            "value": "IMR90-83"
+          },
+          {
+            "source_id": "cellosaurus",
+            "locator": "ID/name fields",
+            "value": "IMR-90"
+          }
+        ],
+        "chosen": "IMR-90",
+        "rejected": [
+          {
+            "source_id": "manuscript",
+            "value": "IMR90-83"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "\"IMR90-83\" is Coriell's catalogue name for the IMR-90 line; Cellosaurus gives the canonical label, which the cell-lines template expects in characteristics[cell line]."
+      }
+    },
+    {
+      "location": "characteristics[cellosaurus accession] rows 1-32",
+      "value": "CVCL_0347",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus entry for IMR-90 is CVCL_0347 (fuzzy cell-line lookup by name matched the wrong entry IMR-5, so the accession was taken from the Cellosaurus API record itself).",
+      "locators": {
+        "cellosaurus": "ID CVCL_0347"
+      }
+    },
+    {
+      "location": "characteristics[cellosaurus name] rows 1-32",
+      "value": "IMR-90",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus ID CVCL_0347 carries the name IMR-90.",
+      "locators": {
+        "cellosaurus": "ID CVCL_0347; name: IMR-90"
+      }
+    },
+    {
+      "location": "characteristics[individual] rows 1-32",
+      "value": "IMR-90",
+      "source_ids": [
+        "cellosaurus",
+        "manuscript"
+      ],
+      "evidence": "All runs come from one immortalised line and therefore one donor; the paper describes a single IMR90 culture series (IMR90-83 at PD 15.2) expanded into growth curves.",
+      "locators": {
+        "cellosaurus": "CVCL_0347: female, 16 FW, Caucasian",
+        "manuscript": "line 115, Methods > IMR90 cell culture"
+      }
+    },
+    {
+      "location": "characteristics[sex] rows 1-32",
+      "value": "female",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus CVCL_0347 donor sex is female.",
+      "locators": {
+        "cellosaurus": "SX Female"
+      }
+    },
+    {
+      "location": "characteristics[age] rows 1-32",
+      "value": "16W",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus CVCL_0347 donor age is given as AG 16FW (16 weeks of gestation); the paper does not state a donor age. Written as 16W.",
+      "locators": {
+        "cellosaurus": "AG 16FW"
+      }
+    },
+    {
+      "location": "characteristics[ancestry category] rows 1-32",
+      "value": "European ancestry",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus CVCL_0347 records \"Population: Caucasian\"; mapped to the HANCESTRO:0005 label \"European ancestry\".",
+      "locators": {
+        "cellosaurus": "Population: Caucasian"
+      }
+    },
+    {
+      "location": "characteristics[disease] rows 1-32",
+      "value": "normal",
+      "source_ids": [
+        "cellosaurus",
+        "manuscript",
+        "pride_record"
+      ],
+      "evidence": "The cells are a non-diseased fetal lung fibroblast line (Cellosaurus CVCL_0347, no disease annotation) used as a model of replicative ageing; the record lists no disease (diseases: []). Written as PATO:0000461 normal.",
+      "locators": {
+        "cellosaurus": "no disease annotation for CVCL_0347",
+        "pride_record": "diseases: []"
+      }
+    },
+    {
+      "location": "characteristics[material type] rows 1-32",
+      "value": "cell line",
+      "source_ids": [
+        "manuscript",
+        "cellosaurus"
+      ],
+      "evidence": "The samples are lysates of the cultured IMR-90 cell line, not tissue.",
+      "locators": {
+        "manuscript": "line 114, Methods > IMR90 cell culture",
+        "cellosaurus": "Cellosaurus CVCL_0347"
+      }
+    },
+    {
+      "location": "characteristics[culture medium] rows 1-32",
+      "value": "Dulbecco's Modified Eagle Medium",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "The paper states the cells were \"maintained in Dulbecco's modified Eagle's medium (Invitrogen) supplemented with 10% fetal bovine serum (v/v), 1 mM sodium pyruvate, 1x MEM non-essential amino acids and 1x antibiotic-antimycotic mixture\".",
+      "locators": {
+        "manuscript": "line 114, Methods > IMR90 cell culture"
+      }
+    },
+    {
+      "location": "characteristics[passage number] rows 1-32",
+      "value": "not available",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "The paper reports cumulative population doublings (<32 PD for proliferative, >60 PD for senescent), never passage numbers, so no passage count can be written.",
+      "locators": {
+        "manuscript": "line 115, Methods > IMR90 cell culture"
+      }
+    },
+    {
+      "location": "characteristics[senescence state] rows 1-32",
+      "value": "proliferative (rows 1-4, 9-12, 17-20, 25-28); senescent (rows 5-8, 13-16, 21-24, 29-32)",
+      "source_ids": [
+        "manuscript",
+        "deposit_files"
+      ],
+      "evidence": "The paper defines the two states (\"early-passage IMR90 cells (proliferative, age 1) ... <32 cumulative population doublings, and late-passage cells (senescent, age 4) ... >60 cumulative population doublings\") and every raw file name carries Proliferative or Senescent.",
+      "locators": {
+        "manuscript": "line 115, Methods > IMR90 cell culture",
+        "deposit_files": "fileName tokens _Proliferative_ / _Senescent_"
+      }
+    },
+    {
+      "location": "characteristics[treatment] rows 1-32",
+      "value": "Bortezomib (rows 1-8, 17-24); not applicable (rows 9-16, 25-32)",
+      "source_ids": [
+        "pride_record",
+        "manuscript",
+        "deposit_files"
+      ],
+      "evidence": "The record states this accession covers \"control and Bortezomib-treated conditions\"; the paper used \"8 uM Bortezomib for 4 h\" (degradative ubiquitylation experiment); the file names carry the _Bortezomib marker on exactly the treated runs. Untreated control runs received no compound, so characteristics[treatment] is not applicable there.",
+      "locators": {
+        "pride_record": "projectDescription: \"in control and Bortezomib-treated conditions\"",
+        "manuscript": "line 197, Results: \"Treatment of cells with 10 uM MG132 or 8 uM Bortezomib for 4 h\"",
+        "deposit_files": "fileName token _Bortezomib"
+      }
+    },
+    {
+      "location": "characteristics[enrichment process] rows 1-32",
+      "value": "ubiquitin affinity purification (rows 17-32); not applicable (rows 1-16)",
+      "source_ids": [
+        "pride_record",
+        "manuscript",
+        "deposit_files"
+      ],
+      "evidence": "The pulldown runs were enriched with the OtUBD probe coupled to SulfoLink resin (\"Pulldown of proteins modified by ubiquitin was carried out using the OtUBD probe ... used for pulldown of ubiquitylated proteins in denaturing conditions\"); the input runs are total lysate with no enrichment step. The paper never uses the word \"input\", so input vs pulldown is a deposit-side fact visible in the two DIA-NN matrices and in the file names.",
+      "locators": {
+        "pride_record": "sampleProcessingProtocol, first sentence",
+        "manuscript": "line 130, Methods: OtUBD pulldown",
+        "deposit_files": "fileName tokens _input_ / _pulldown_"
+      }
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-32",
+      "value": "R number of the data file: 1-4 within each of the 8 conditions",
+      "source_ids": [
+        "deposit_files",
+        "manuscript"
+      ],
+      "evidence": "Every condition is deposited as four raw files with the suffix R1-R4, and the paper defines the unit: \"one aliquot per growth curve was thawed and immediately split into four cultures, referred here as age replicates. These were processed independently for analysis\" and the ubiquitylation figure is described as \"(GC4, n= four age replicates)\".",
+      "locators": {
+        "deposit_files": "fileName suffix _R1 ... _R4",
+        "manuscript": "line 115 and line 196 (Fig. 5 caption)"
+      }
+    },
+    {
+      "location": "assay name rows 1-32",
+      "value": "raw-file stem of each run",
+      "source_ids": [
+        "deposit_files",
+        "sdrf_spec"
+      ],
+      "evidence": "One assay per deposited raw file; SDRF 2.0.0 names an assay after the run it describes, and each raw file is a single sample injection with no multiplexing.",
+      "locators": {
+        "deposit_files": "files[].fileName",
+        "sdrf_spec": "sdrf-proteomics/README.adoc, assay name"
+      }
+    },
+    {
+      "location": "technology type rows 1-32",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "sdrf_spec"
+      ],
+      "evidence": "Template default for a bottom-up MS proteomics SDRF (ms-proteomics 2.0.0); the record also lists PRIDE:0000428 Bottom-up proteomics.",
+      "locators": {
+        "sdrf_spec": "templates/ms-proteomics 2.0.0, technology type"
+      }
+    },
+    {
+      "location": "comment[data file] rows 1-32",
+      "value": "the 32 deposited raw file names",
+      "source_ids": [
+        "deposit_files"
+      ],
+      "evidence": "Every value is a fileName from the deposit listing; the deposit holds exactly these 32 raw files and no other runs.",
+      "locators": {
+        "deposit_files": "files[] with fileCategory \"RAW\""
+      }
+    },
+    {
+      "location": "comment[sdrf version] rows 1-32",
+      "value": "v2.0.0",
+      "source_ids": [
+        "sdrf_spec"
+      ],
+      "evidence": "The SDRF is written against SDRF 2.0.0 (skill Step 8: core templates at latest/2.0.0).",
+      "locators": {
+        "sdrf_spec": "sdrf-proteomics/README.adoc, comment[sdrf version]"
+      }
+    },
+    {
+      "location": "comment[sdrf template] rows 1-32",
+      "value": "NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0 | NT=cell-lines;VV=v1.1.0 | NT=dia-acquisition;VV=v1.1.0",
+      "source_ids": [
+        "sdrf_spec"
+      ],
+      "evidence": "Declared templates per the skill: core ms-proteomics at 2.0.0 (usable alone), human and cell-lines for the sample metadata, dia-acquisition because the runs are DIA; contract diamond satisfied (dia-acquisition 1.1.0 requires ms-proteomics >=2.0.0,<3.0.0).",
+      "locators": {
+        "sdrf_spec": "templates/ index: ms-proteomics 2.0.0, human 1.1.0, cell-lines 1.1.0, dia-acquisition 1.1.0"
+      }
+    },
+    {
+      "location": "comment[sdrf annotation tool] rows 1-32",
+      "value": "sdrf-skills-tools v0.1.0",
+      "source_ids": [
+        "sdrf_spec"
+      ],
+      "evidence": "Name and version of the tool that wrote the table (sdrf-skills-tools 0.1.0, the sdrf-tools CLI in /opt/sdrf-skills).",
+      "locators": {
+        "sdrf_spec": "sdrf-proteomics/README.adoc, comment[sdrf annotation tool]"
+      }
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-32",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": [
+        "pride_record",
+        "manuscript"
+      ],
+      "evidence": "Record experimentTypes include PRIDE:0000450 Data-independent acquisition, and the methods state \"For all remaining datasets, the data-independent acquisition (DIA) mode was used\" for the OtUBD pulldown files.",
+      "locators": {
+        "pride_record": "experimentTypes[0]: PRIDE:0000450",
+        "manuscript": "line 136, Methods > DIA acquisition parameters"
+      }
+    },
+    {
+      "location": "comment[instrument] rows 1-32",
+      "value": "NT=Orbitrap Astral;AC=MS:1003378",
+      "source_ids": [
+        "pride_record",
+        "manuscript"
+      ],
+      "evidence": "Record instruments: MS:1003378 Orbitrap Astral. The DIA methods paragraph for these files states \"analyzed using a Thermo Orbitrap Astral mass spectrometer\". The other acquisition paragraph in the paper (\"quadrupole Orbitrap mass spectrometer\", Exploris 480) belongs to the 16plex TMTpro DDA proteome dataset, which is deposited elsewhere. The deposited raw files are 17-21 GB each and were not downloaded, so no RAW header was read.",
+      "locators": {
+        "pride_record": "instruments[0]: MS:1003378 Orbitrap Astral",
+        "manuscript": "line 136, Methods > DIA acquisition parameters"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride_record",
+            "locator": "instruments[0]",
+            "value": "Orbitrap Astral (MS:1003378)"
+          },
+          {
+            "source_id": "manuscript",
+            "locator": "line 136 (DIA paragraph)",
+            "value": "Thermo Orbitrap Astral"
+          },
+          {
+            "source_id": "manuscript",
+            "locator": "line 134 (TMTpro DDA paragraph)",
+            "value": "quadrupole Orbitrap (Exploris 480)"
+          }
+        ],
+        "chosen": "NT=Orbitrap Astral;AC=MS:1003378",
+        "rejected": [
+          {
+            "source_id": "manuscript",
+            "value": "quadrupole Orbitrap (Exploris 480)"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The Exploris 480 sentence covers the TMTpro DDA proteome experiment; this accession is the DIA OtUBD/input set, for which the record and the DIA methods paragraph both give the Orbitrap Astral."
+      }
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-32",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "manuscript",
+        "pride_record",
+        "diann_pulldown_log"
+      ],
+      "evidence": "The in-gel digestion used \"trypsin solution (T6567, Sigma; 12.5 ug/mL in 50 mM ammonium bicarbonate) ... overnight at 37 C\"; the record protocol repeats trypsin; the DIA-NN command line sets no --cut option, i.e. DIA-NN 2.0.2 default trypsin with cleavage after K/R.",
+      "locators": {
+        "manuscript": "line 124, Methods > in-gel digestion",
+        "pride_record": "sampleProcessingProtocol",
+        "diann_pulldown_log": "line 8, diann.exe command line (no --cut)"
+      }
+    },
+    {
+      "location": "comment[label] rows 1-32",
+      "value": "label free sample",
+      "source_ids": [
+        "diann_input_log",
+        "diann_pulldown_log",
+        "manuscript"
+      ],
+      "evidence": "Both DIA-NN logs show only label-free settings (fixed UniMod:4, variable UniMod:35 / UniMod:121, no isobaric reporter or TMT modification), and each raw file is one sample. The paper's TMTpro 16plex labelling (line 126, \"16plex TMTproTM isobaric labeling\") belongs to the separate DDA proteome experiment, not to these runs.",
+      "locators": {
+        "diann_input_log": "lines 15-21, modification settings",
+        "diann_pulldown_log": "lines 16-23, modification settings",
+        "manuscript": "line 134, Methods > TMTpro acquisition (other dataset)"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "manuscript",
+            "locator": "line 126, Methods > 16plex TMTpro isobaric labeling",
+            "value": "TMTpro 16plex isobaric labelling"
+          },
+          {
+            "source_id": "diann_input_log",
+            "locator": "lines 15-21",
+            "value": "label-free DIA-NN search settings, no isobaric modification"
+          }
+        ],
+        "chosen": "label free sample",
+        "rejected": [
+          {
+            "source_id": "manuscript",
+            "value": "TMTpro 16plex isobaric labelling"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The TMT labelling is described for the proteome DDA datasets; the files in this accession were searched label-free in DIA-NN with one raw file per sample."
+      }
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-32",
+      "value": "1",
+      "source_ids": [
+        "manuscript",
+        "deposit_files"
+      ],
+      "evidence": "No pre-fractionation is described for the DIA runs (a single 40-min gradient per sample) and the deposit has exactly one raw file per sample; each run is fraction 1.",
+      "locators": {
+        "manuscript": "line 136, Methods > DIA acquisition parameters",
+        "deposit_files": "32 raw files for 32 samples"
+      }
+    },
+    {
+      "location": "comment[dissociation method] rows 1-32",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "The DIA methods state fragments were \"recorded in centroid mode in the Astral analyzer via higher energy collision dissociation (HCD ...)\"; MS:1000422 is the term sdrf-proteomics names for HCD.",
+      "locators": {
+        "manuscript": "line 136, Methods > DIA acquisition parameters"
+      }
+    },
+    {
+      "location": "comment[collision energy] rows 1-32",
+      "value": "26 NCE",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "The same sentence gives \"HCD: normalized collision energy: 26%\", i.e. 26 NCE for the DIA runs.",
+      "locators": {
+        "manuscript": "line 136, Methods > DIA acquisition parameters"
+      }
+    },
+    {
+      "location": "comment[precursor mass tolerance] rows 1-32",
+      "value": "not available",
+      "source_ids": [
+        "manuscript",
+        "diann_input_log"
+      ],
+      "evidence": "The methods state \"Mass tolerance was automatically inferred by DIA-NN\" and the log confirms \"DIA-NN will automatically optimise the mass accuracy for the first run of the experiment\"; the logged \"Optimised mass accuracy: 10 ppm\" is a run-time recalibration figure, not a search setting, so no tolerance can be written.",
+      "locators": {
+        "manuscript": "line 143, Methods > DIA-NN search",
+        "diann_input_log": "lines 19-21 and 42"
+      }
+    },
+    {
+      "location": "comment[fragment mass tolerance] rows 1-32",
+      "value": "not available",
+      "source_ids": [
+        "manuscript",
+        "diann_input_log"
+      ],
+      "evidence": "Same sentence: \"Mass tolerance was automatically inferred by DIA-NN\"; no fragment tolerance is stated anywhere in the record, the methods or the DIA-NN logs.",
+      "locators": {
+        "manuscript": "line 143, Methods > DIA-NN search",
+        "diann_input_log": "line 19"
+      }
+    },
+    {
+      "location": "comment[reduction reagent] rows 1-32",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": [
+        "manuscript",
+        "pride_record"
+      ],
+      "evidence": "The in-gel protocol reduces with \"1x NuPAGE LDS Sample Buffer (Life Technologies) with 1 mM DTT and heated at 70 C for 10 min\".",
+      "locators": {
+        "manuscript": "line 124, Methods > in-gel digestion",
+        "pride_record": "sampleProcessingProtocol: 1 mM DTT in LDS buffer"
+      }
+    },
+    {
+      "location": "comment[alkylation reagent] rows 1-32",
+      "value": "NT=Chloroacetamide (ClAA);AC=PRIDE:0000600",
+      "source_ids": [
+        "manuscript",
+        "pride_record",
+        "diann_input_log"
+      ],
+      "evidence": "The in-gel protocol alkylates with \"5.5 mM chloroacetamide ... 30 min in the dark at RT\"; the record protocol repeats chloroacetamide. The search however used carbamidomethyl on cysteine (DIA-NN --unimod4), which is written as the modification parameter, not as the reagent: chloroacetamide and iodoacetamide both give the same carbamidomethyl mass, and the wet-lab reagent is what the reagent column records.",
+      "locators": {
+        "manuscript": "line 124, Methods > in-gel digestion",
+        "pride_record": "sampleProcessingProtocol: 5.5 mM chloroacetamide",
+        "diann_input_log": "line 8 command line --unimod4 (fixed Carbamidomethyl C)"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "manuscript",
+            "locator": "line 124",
+            "value": "5.5 mM chloroacetamide"
+          },
+          {
+            "source_id": "diann_input_log",
+            "locator": "line 8, --unimod4",
+            "value": "fixed Carbamidomethyl on C (UNIMOD:4)"
+          }
+        ],
+        "chosen": "NT=Chloroacetamide (ClAA);AC=PRIDE:0000600",
+        "rejected": [
+          {
+            "source_id": "diann_input_log",
+            "value": "fixed Carbamidomethyl on C (UNIMOD:4)"
+          }
+        ],
+        "rule": "preparation",
+        "status": "resolved",
+        "note": "The reagent column records the reagent used at the bench (chloroacetamide); the search modification column records the mass used by the search engine (carbamidomethyl, UNIMOD:4). Both are kept because they describe different steps."
+      }
+    },
+    {
+      "location": "comment[modification parameters] rows 1-16, column 1-2",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "diann_input_log",
+        "manuscript"
+      ],
+      "evidence": "The input DIA-NN log confirms \"--unimod4\" (fixed Carbamidomethyl on C) and \"Modification UniMod:35 with mass delta 15.9949 at M will be considered as variable\"; the paper says \"allowing for N-terminal M excision, C carbamidomethylation on cysteine ... Oxidation was enabled as a variable modification\".",
+      "locators": {
+        "diann_input_log": "lines 8, 15, 21",
+        "manuscript": "line 143, Methods > DIA-NN search"
+      }
+    },
+    {
+      "location": "comment[modification parameters] rows 17-32, column 3",
+      "value": "NT=GG;AC=UNIMOD:121;TA=K;MT=Variable",
+      "source_ids": [
+        "diann_pulldown_log",
+        "manuscript",
+        "diann_input_log"
+      ],
+      "evidence": "Only the pulldown search adds GG: the pulldown log shows \"Modification UniMod:121 with mass delta 114.043 at K will be considered as variable\" and \"The following variable modifications will be localised: UniMod:35 UniMod:121\", while the input log lists UniMod:35 only. The paper states \"For the OtUBD pulldown raw files, ubiquitylation was allowed as a variable modification in both the library and the search\". UNIMOD:121 is the GlyGly remnant of ubiquitylated lysine.",
+      "locators": {
+        "diann_pulldown_log": "lines 16-23",
+        "manuscript": "line 143, Methods > DIA-NN search",
+        "diann_input_log": "line 21"
+      }
+    },
+    {
+      "location": "comment[modification parameters] rows 1-16, column 3",
+      "value": "not applicable",
+      "source_ids": [
+        "diann_input_log",
+        "manuscript"
+      ],
+      "evidence": "The input runs carry no third modification (input log: only UniMod:4 fixed and UniMod:35 variable); the cell is filled with the reserved word so that the repeated column stays rectangular.",
+      "locators": {
+        "diann_input_log": "lines 15-21",
+        "manuscript": "line 143, Methods > DIA-NN search"
+      }
+    },
+    {
+      "location": "comment[ms2 mass analyzer] rows 1-32",
+      "value": "NT=asymmetric track lossless time-of-flight analyzer;AC=MS:1003379",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "The DIA methods record fragment ions \"in centroid mode in the Astral analyzer\"; MS:1003379 is the PSI-MS term for the Astral analyzer.",
+      "locators": {
+        "manuscript": "line 136, Methods > DIA acquisition parameters"
+      }
+    },
+    {
+      "location": "comment[scan window lower limit] / comment[scan window upper limit] rows 1-32",
+      "value": "350 / 1050",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "The DIA methods give \"scan range: 350 to 1,050 m/z\" for the full MS and \"A precursor range of 350-1050 m/z\" for the search.",
+      "locators": {
+        "manuscript": "lines 136 and 143"
+      }
+    },
+    {
+      "location": "comment[isolation window width] rows 1-32",
+      "value": "4",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "The DIA methods state \"Precursor ions were isolated for fragmentation at a window width of 4 Th over the range of 350 to 1,050 m/z\".",
+      "locators": {
+        "manuscript": "line 136, Methods > DIA acquisition parameters"
+      }
+    },
+    {
+      "location": "factor value[senescence state] rows 1-32",
+      "value": "proliferative (rows 1-4, 9-12, 17-20, 25-28); senescent (rows 5-8, 13-16, 21-24, 29-32)",
+      "source_ids": [
+        "manuscript",
+        "deposit_files"
+      ],
+      "evidence": "Factor mirrors the annotated characteristic: the comparison is proliferative (<32 PD) versus senescent (>60 PD) IMR90 cells, and the state is in every file name.",
+      "locators": {
+        "manuscript": "line 115, Methods > IMR90 cell culture",
+        "deposit_files": "fileName tokens _Proliferative_ / _Senescent_"
+      }
+    },
+    {
+      "location": "factor value[treatment] rows 1-32",
+      "value": "Bortezomib (rows 1-8, 17-24); not applicable (rows 9-16, 25-32)",
+      "source_ids": [
+        "pride_record",
+        "manuscript",
+        "deposit_files"
+      ],
+      "evidence": "Factor mirrors the annotated characteristic: the record says the accession compares \"control and Bortezomib-treated conditions\" and the file names mark the treated runs with _Bortezomib.",
+      "locators": {
+        "pride_record": "projectDescription",
+        "manuscript": "line 197",
+        "deposit_files": "fileName token _Bortezomib"
+      }
+    },
+    {
+      "location": "factor value[enrichment process] rows 1-32",
+      "value": "ubiquitin affinity purification (rows 17-32); not applicable (rows 1-16)",
+      "source_ids": [
+        "pride_record",
+        "manuscript",
+        "deposit_files"
+      ],
+      "evidence": "Factor mirrors the annotated characteristic: OtUBD pulldown of ubiquitylated proteins versus unenriched total lysate (input) runs.",
+      "locators": {
+        "pride_record": "sampleProcessingProtocol",
+        "manuscript": "line 130, Methods: OtUBD pulldown",
+        "deposit_files": "fileName tokens _input_ / _pulldown_"
+      }
+    }
+  ],
+  "limitations": [
+    "Instrument and dissociation method were not verified from a RAW header: the deposited raw files are 17-21 GB each and were not downloaded. Both the record (MS:1003378) and the DIA methods paragraph of the paper (Orbitrap Astral, HCD 26%) agree, and the paper's other instrument (Exploris 480) belongs to the TMTpro DDA proteome experiment.",
+    "The published DIA-NN search is not reproducible from the deposit for missed cleavages: the methods say \"2 missed cleavages\" while neither deposited DIA-NN command line sets --missed-cleavages or --cut, so DIA-NN 2.0.2 defaults applied. SDRF has no missed-cleavage column, so this is recorded here only.",
+    "Precursor and fragment mass tolerance are not available: DIA-NN inferred them (\"Mass tolerance was automatically inferred by DIA-NN\"); the \"Optimised mass accuracy: 10 ppm\" line in the input log is a first-run recalibration value and was deliberately not used as a tolerance.",
+    "characteristics[enrichment process] carries the free-text value \"ubiquitin affinity purification\": the validator accepts only PRIDE/EFO terms there and OLS has no child of EFO:0009090 that names ubiquitin affinity enrichment (searched \"ubiquitin*\" and \"enrichment of*\" in EFO and PRIDE). validate-sdrf therefore warns about this value; the more general EFO:0009106 \"sample enrichment\" was rejected as it would not say what was enriched.",
+    "No passage numbers are reported for these cells; the paper tracks cumulative population doublings instead, so characteristics[passage number] is not available.",
+    "comment[technical replicate] is not written: the deposit holds exactly one injection per biological sample, so no technical replicate exists (validate-sdrf recommends the column; adding it with the placeholder value 1 is not allowed).",
+    "parse_sdrf convert-openms rejects this SDRF (\"Cannot read precursor mass tolerance: not available\") because the honest tolerance values are reserved words. The file validates cleanly; only the OpenMS export path needs a number.",
+    "An aliquot per growth curve was split into four cultures (\"age replicates\"); the paper names the ubiquitylation dataset GC4 in its figure caption although its methods number the growth curves one to three. Replicates R1-R4 are annotated as biological replicates as the paper describes them, not as technical replicates.",
+    "The paper never uses the word \"input\"; input versus OtUBD pulldown is inferred from the file names and from the two separate DIA-NN search logs/matrices, which search the same 16-run design with and without UniMod:121."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[enrichment process]",
+      "reason": "Free-text value: no PRIDE/EFO child of EFO:0009090 names ubiquitin affinity enrichment, so the value does not resolve in the ontology that validate-sdrf checks this column against.",
+      "candidate_sources": [
+        "EFO:0009090 descendants",
+        "PRIDE ontology sample-preparation terms"
+      ]
+    },
+    {
+      "column": "characteristics[age]",
+      "reason": "16W is taken from the Cellosaurus record (AG 16FW, 16 weeks of gestation); the paper does not state a donor age, so the value rests on the cell-line reference alone.",
+      "candidate_sources": [
+        "cellosaurus"
+      ]
+    },
+    {
+      "column": "characteristics[ancestry category]",
+      "reason": "Cellosaurus gives \"Population: Caucasian\"; the HANCESTRO:0005 label \"European ancestry\" is a best match for that wording, not a statement by the authors.",
+      "candidate_sources": [
+        "cellosaurus"
+      ]
+    },
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "R1-R4 are read from the file names; the paper only says \"four age replicates\" without giving their identifiers.",
+      "candidate_sources": [
+        "deposit_files",
+        "manuscript"
+      ]
+    },
+    {
+      "column": "factor value[treatment]",
+      "reason": "The untreated arm is written as not applicable: the record only names \"control and Bortezomib-treated conditions\" and the paper does not say whether a vehicle control was used.",
+      "candidate_sources": [
+        "manuscript"
+      ]
+    },
+    {
+      "column": "characteristics[individual]",
+      "reason": "One donor is implied by the single cell line; the paper does not describe the donor beyond the Coriell catalogue entry.",
+      "candidate_sources": [
+        "cellosaurus",
+        "manuscript"
+      ]
+    }
+  ]
+}

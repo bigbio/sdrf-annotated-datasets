@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD054898.sdrf.tsv",
+  "dataset": "PXD054898",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD054898 (local copy evidence/pride.json)"
+    },
+    {
+      "id": "deposit-files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/03/PXD054898/ file list (local copy evidence/files.json)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://europepmc.org/articles/PMC11909414 (doi 10.26508/lsa.202403080; PMID 40081988; local copy evidence/manuscript.txt)"
+    },
+    {
+      "id": "raw-header",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/03/PXD054898/KO_1_Slot2-22_1_423.d.zip analysis.tdf read with sdrf-tools bruker-dia; same output for WT_1_Slot2-23_1_424.d.zip and WT_4_Slot2-28_1_417.d.zip (copies evidence/raw-header/*.bruker-dia.txt)"
+    },
+    {
+      "id": "diann-log",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/03/PXD054898/output.zip -> output/hiSPECS pMG WT vs iR2KO.log.txt (local copy evidence/search-output/hiSPECS pMG WT vs iR2KO.log.txt)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4 and https://www.unimod.org/obo/unimod.obo (sdrf-tools verify / sdrf-tools ols)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (TERMS.tsv, sdrf-templates/templates.yaml)"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name rows 1-12",
+      "value": "WT_1..WT_6, KO_1..KO_6 (one source per deposited run)",
+      "source_ids": ["deposit-files", "paper"],
+      "evidence": "The deposit holds exactly 12 raw files named WT_1..WT_6 and KO_1..KO_6; the paper states that primary microglia were isolated from single pups (6 WT, 6 iRhom2 KO), so each run is one biological sample and needs its own source name.",
+      "locators": {
+        "deposit-files": "files.json: files[] = 12 .d names",
+        "paper": "Methods, hiSPECS: 'heterozygous WT/iR2KO animals at 3 mo old were bred ... The offspring were derived from three separate mating pairs ... Microglia were harvested at postnatal day 9 (p9) ... yielding a minimum of one million cells per brain.'"
+      }
+    },
+    {
+      "location": "assay name rows 1-12",
+      "value": "file stem (e.g. WT_1_Slot2-23_1_424)",
+      "source_ids": ["deposit-files", "spec"],
+      "evidence": "sdrf-tools build derives assay name from the deposited file stem; no author assay label exists, and one file is one assay.",
+      "locators": {"deposit-files": "files.json: files[]"}
+    },
+    {
+      "location": "technology type rows 1-12",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["spec"],
+      "evidence": "Fixed by the ms-proteomics template that build applies.",
+      "locators": {"spec": "sdrf-templates/ms-proteomics"}
+    },
+    {
+      "location": "characteristics[sample type] rows 1-12",
+      "value": "study sample",
+      "source_ids": ["paper", "spec"],
+      "evidence": "Default child of sample type (PRIDE:0000895). The deposit describes cultured primary microglia from WT and iRhom2 KO mice analysed as the study samples; nothing in the record or the paper calls any run a control sample, blank, calibration, single cell, multiplexed or environmental sample.",
+      "locators": {"paper": "Methods, hiSPECS; Abstract"}
+    },
+    {
+      "location": "characteristics[organism] rows 1-12",
+      "value": "Mus musculus (NCBITaxon:10090)",
+      "source_ids": ["pride", "paper", "ols"],
+      "evidence": "PRIDE organisms NEWT:10090 'Mus musculus (mouse)'; the paper works with mouse primary microglia; NCBITaxon:10090 verified as 'Mus musculus'.",
+      "locators": {
+        "pride": "pride.json: organisms[0] = NEWT:10090",
+        "paper": "Methods: 'For isolation of Rhbdf2+/+ and Rhbdf2-/- microglia, heterozygous Rhbdf2+/- mice were mated'",
+        "ols": "sdrf-tools verify NCBITaxon:10090 -> Mus musculus"
+      }
+    },
+    {
+      "location": "characteristics[organism part] rows 1-12",
+      "value": "brain",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "Written as the bare value 'brain' (UBERON:0000955, verified in OLS). The paper dissects the brain, removes cerebellum/olfactory bulb/brainstem and dissociates the remaining cerebrum to isolate CD11b+ microglia: the anatomical source is brain. The PRIDE dropdown gives 'Microglia' (BTO:0000078) and 'Microglial cell' (CL:0000129), which are cell types, not organism parts; the cell type is carried in characteristics[cell type] instead.",
+      "locators": {
+        "paper": "Methods, microglia isolation: 'after dissecting the brain, the cerebellum, olfactory bulb, and brainstem were removed. The remaining cerebrum was enzymatically dissociated, and microglia were isolated by magnetic selection of CD11b+ cells'",
+        "pride": "pride.json: organismParts = BTO:0000078 Microglia, CL:0000129 Microglial cell",
+        "ols": "sdrf-tools verify UBERON:0000955 -> brain"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "paper", "locator": "Methods, microglia isolation", "value": "brain / cerebrum"},
+          {"source_id": "pride", "locator": "pride.json: organismParts", "value": "Microglia (BTO:0000078); Microglial cell (CL:0000129)"}
+        ],
+        "chosen": "brain",
+        "rejected": [{"source_id": "pride", "value": "Microglia (BTO:0000078); Microglial cell (CL:0000129)"}],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "Sample metadata: paper text outranks the archive's structured fields. The PRIDE values name a cell type, which is not an organism part, so they are carried in characteristics[cell type]."
+      }
+    },
+    {
+      "location": "characteristics[cell type] rows 1-12",
+      "value": "microglial cell (CL:0000129)",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "All runs are primary microglia isolated by CD11b+ MACS from mouse brain; PRIDE names the same cell type (CL:0000129) in its organism-part dropdown; CL:0000129 verified as 'microglial cell'.",
+      "locators": {
+        "paper": "Methods, hiSPECS: '1 x 10^6 CD11b+ microglia were placed in a six-well plate and cultured for 3 d'",
+        "pride": "pride.json: organismParts CL:0000129",
+        "ols": "sdrf-tools verify CL:0000129 -> microglial cell"
+      }
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-12",
+      "value": "1-6 per genotype",
+      "source_ids": ["deposit-files", "paper"],
+      "evidence": "Six WT and six iRhom2 KO cultures from six different pups (PRIDE sample processing: n=6 per genotype); the file names carry the replicate number (WT_1..WT_6, KO_1..KO_6).",
+      "locators": {
+        "deposit-files": "files.json: files[]",
+        "paper": "Sample processing statement / Methods hiSPECS: offspring of three mating pairs, one pup of each genotype; 6 WT and 6 KO microglia cultures"
+      }
+    },
+    {
+      "location": "characteristics[material type] rows 1-12",
+      "value": "cell",
+      "source_ids": ["paper"],
+      "evidence": "The measured material is cultured primary microglia (cells), not tissue: the secretome of 1x10^6 CD11b+ microglia cultured three days in ManNAz-containing medium.",
+      "locators": {"paper": "Methods, hiSPECS: '1 x 10^6 CD11b+ microglia were placed in a six-well plate and cultured for 3 d. After this period, the culture medium was replaced with DMEM/F12 ... containing 50 uM ManNAz. The media was collected after 72 h'"}
+    },
+    {
+      "location": "characteristics[developmental stage] rows 1-12",
+      "value": "postnatal (EFO:0002948)",
+      "source_ids": ["paper", "ols"],
+      "evidence": "Microglia were harvested from postnatal day 9 (p9) pups; EFO:0002948 'postnatal' is the developmental-stage term returned by OLS for 'postnatal'.",
+      "locators": {
+        "paper": "Methods, hiSPECS: 'Microglia were harvested at postnatal day 9 (p9) as described above'",
+        "ols": "sdrf-tools ols postnatal -> EFO:0002948 postnatal"
+      }
+    },
+    {
+      "location": "characteristics[strain or breed] rows 1-12",
+      "value": "B6.129",
+      "source_ids": ["paper"],
+      "evidence": "The Rhbdf2-/- line is 'B6.129-iRhom2tm1Mak'; WT and KO microglia come from the same heterozygous breeding colony, so both genotypes are on the same B6.129 background. Free-text column (GENO:0000112); parse_sdrf warns that B6.129 is not an NCBITaxon term, which is expected for a strain designation.",
+      "locators": {"paper": "Methods: 'The Rhbdf2-/- mice were obtained from Dr. Tak W. Mak at UHN (international designation: B6.129-iRhom2tm1Mak)'"}
+    },
+    {
+      "location": "characteristics[genotype] rows 1-12",
+      "value": "Rhbdf2+/+ (WT rows) and Rhbdf2-/- (KO rows)",
+      "source_ids": ["paper", "deposit-files"],
+      "evidence": "WT microglia are Rhbdf2+/+ littermates and KO microglia are Rhbdf2-/- (iRhom2 KO); the deposited file names split the runs into WT and KO.",
+      "locators": {
+        "paper": "Methods: 'For isolation of Rhbdf2+/+ and Rhbdf2-/- microglia, heterozygous Rhbdf2+/- mice were mated to compare Rhbdf2-/- with Rhbdf2+/+ littermate controls'",
+        "deposit-files": "files.json: KO_* and WT_* run names"
+      }
+    },
+    {
+      "location": "factor value[genotype] rows 1-12",
+      "value": "Rhbdf2+/+ (WT rows) and Rhbdf2-/- (KO rows)",
+      "source_ids": ["paper", "deposit-files"],
+      "evidence": "The compared variable is Rhbdf2/iRhom2 genotype: Fig. 3A compares the hiSPECS secretome of primary microglia from WT with iRhom2-/- pups; no other condition (treatment, time point, enrichment arm) differs between the 12 runs.",
+      "locators": {
+        "paper": "Results: 'hiSPECS analysis of primary WT and iRhom2-/- microglia revealed similar iRhom2-dependent secretome changes'; Fig. 3A legend: 'comparing the secretome of primary microglia isolated from WT or iRhom2-/- (iR2 KO) pups'",
+        "deposit-files": "files.json: KO_* vs WT_* run names"
+      }
+    },
+    {
+      "location": "comment[data file] rows 1-12",
+      "value": "the 12 .d run names of files.json",
+      "source_ids": ["deposit-files"],
+      "evidence": "Every value is a run listed in the deposit's file list; the deposit packs each .d directory as its own zip and the names inside are exactly these.",
+      "locators": {"deposit-files": "files.json: files[]; archives[*].runs = 1"}
+    },
+    {
+      "location": "comment[sdrf version] rows 1-12",
+      "value": "v2.0.0",
+      "source_ids": ["spec"],
+      "evidence": "SDRF specification version declared for a new annotation (spec README :spec-version:).",
+      "locators": {"spec": "spec/sdrf-proteomics/README.adoc"}
+    },
+    {
+      "location": "comment[sdrf template] rows 1-12",
+      "value": "base v2.0.0, sample-metadata v2.0.0, ms-proteomics v2.0.0, vertebrates v1.1.0, dia-acquisition v1.1.0",
+      "source_ids": ["spec"],
+      "evidence": "Pinned to the 'latest' version of each template in templates.yaml: core templates (base, sample-metadata, ms-proteomics) at 2.0.0, vertebrates and dia-acquisition at their released 1.1.0.",
+      "locators": {"spec": "sdrf-templates/templates.yaml: latest for base/sample-metadata/ms-proteomics = 2.0.0, vertebrates = 1.1.0, dia-acquisition = 1.1.0"}
+    },
+    {
+      "location": "comment[sdrf annotation tool] rows 1-12",
+      "value": "sdrf-tools v0.1.0",
+      "source_ids": ["spec"],
+      "evidence": "The file was written by sdrf-tools build (version 0.1.0), not by hand.",
+      "locators": {"spec": "/opt/sdrf-skills/tools/__init__.py __version__ = '0.1.0'"}
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-12",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": ["paper", "pride", "raw-header", "ols"],
+      "evidence": "Paper: 'Samples were analyzed using Data-Independent Acquisition (DIA) parallel accumulation serial fragmentation'; PRIDE experimentTypes PRIDE:0000450; the RAW header of each checked run reports DIA with uniform diaPASEF windows. PRIDE:0000450 verified in OLS.",
+      "locators": {
+        "paper": "Methods: 'Samples were analyzed using Data-Independent Acquisition (DIA) parallel accumulation serial fragmentation'",
+        "pride": "pride.json: experimentTypes[0] = PRIDE:0000450",
+        "raw-header": "bruker-dia: 'acquisition: DIA, uniform windows'"
+      }
+    },
+    {
+      "location": "comment[instrument] rows 1-12",
+      "value": "NT=timsTOF Pro;AC=MS:1003005",
+      "source_ids": ["raw-header", "paper", "pride", "ols"],
+      "evidence": "All three sources agree: the tdf GlobalMetadata names 'timsTOF Pro', the Methods say 'a timsTOF Pro mass spectrometer (Bruker, Germany)', and the PRIDE dropdown gives MS:1003005 timsTOF Pro. No disagreement to record.",
+      "locators": {
+        "raw-header": "bruker-dia: 'instrument: timsTOF Pro'",
+        "paper": "Methods: 'a nanoElute nanoHPLC system connected to a timsTOF Pro mass spectrometer (Bruker, Germany)'",
+        "pride": "pride.json: instruments[0] = MS:1003005",
+        "ols": "sdrf-tools verify MS:1003005 -> timsTOF Pro"
+      }
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-12 (two columns)",
+      "value": "NT=Trypsin;AC=MS:1001251 and NT=Lys-C;AC=MS:1001309",
+      "source_ids": ["paper", "diann-log", "pride", "ols"],
+      "evidence": "Sample preparation (paper and PRIDE sampleProcessingProtocol): 'The glycoproteins were then eluted, enzymatically digested with trypsin and LysC' - a co-digestion, so one column per enzyme. The DIA-NN search used trypsin specificity (--cut K*,R*), which Lys-C shares; the search rule is recorded here, not written into a second specificity.",
+      "locators": {
+        "paper": "Methods, hiSPECS: 'enzymatically digested with trypsin and LysC'",
+        "pride": "pride.json: sampleProcessingProtocol",
+        "diann-log": "diann.exe command line: '--cut K*,R*'",
+        "ols": "sdrf-tools verify MS:1001251 -> Trypsin; MS:1001309 -> Lys-C"
+      }
+    },
+    {
+      "location": "comment[label] rows 1-12",
+      "value": "label free sample",
+      "source_ids": ["pride", "paper", "diann-log"],
+      "evidence": "PRIDE quantificationMethods = Label free (PRIDE:0000312) with DIA; the paper uses metabolic ManNAz click-sugar labelling of glycoproteins (an enrichment handle, not a stable-isotope quantification label) and the DIA-NN search carries no label channel; no TMT/iTRAQ/SILAC reagent is mentioned anywhere. label free sample is written with the tool's bare value form.",
+      "locators": {
+        "pride": "pride.json: quantificationMethods[0] = PRIDE:0000312 Label free",
+        "paper": "Methods, hiSPECS: metabolic labelling with 50 uM ManNAz for 72 h (click-sugar enrichment)",
+        "diann-log": "no --tmt/--silac/--labelled option in the diann.exe command line"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "paper", "locator": "Methods, hiSPECS", "value": "metabolic labelling of glycoproteins with ManNAz (azide sugar)"},
+          {"source_id": "pride", "locator": "pride.json: quantificationMethods", "value": "Label free"}
+        ],
+        "chosen": "label free sample",
+        "rejected": [{"source_id": "paper", "value": "metabolic labelling of glycoproteins with ManNAz (azide sugar)"}],
+        "rule": "search",
+        "status": "resolved",
+        "note": "The ManNAz azide sugar is an enrichment chemistry (click-sugar capture of the secretome), not a quantification label: it adds no mass channel, the search is label-free and PRIDE classifies the dataset as label free. A stable-isotope SILAC label would have shown up in the search parameters."
+      }
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-12",
+      "value": "1",
+      "source_ids": ["deposit-files"],
+      "evidence": "One single-shot injection per sample: the deposit holds one .d per sample and neither the record nor the paper describes prefractionation.",
+      "locators": {"deposit-files": "files.json: 12 run files for 12 samples, no fraction token in the names"}
+    },
+    {
+      "location": "comment[dissociation method] rows 1-12",
+      "value": "not available",
+      "source_ids": ["raw-header", "paper"],
+      "evidence": "No source names the fragmentation method: the Methods describe only the DIA window scheme, and sdrf-tools bruker-dia reports windows, coverage and collision-energy ramp but no activation type for the tdf. The reserved word is used rather than an inferred 'CID'.",
+      "locators": {
+        "raw-header": "bruker-dia output has no dissociation field",
+        "paper": "Methods, LC-MS section: window scheme and ramp time only"
+      }
+    },
+    {
+      "location": "comment[collision energy] rows 1-12",
+      "value": "not available",
+      "source_ids": ["raw-header", "paper"],
+      "evidence": "The RAW header gives a continuous diaPASEF ramp of 21.9095-55.0503 eV, and the manuscript gives none; the column's value form ({value} {unit}, stepped values separated by ';') cannot express a ramp, so the reserved word is used and the measured ramp is kept in the report.",
+      "locators": {"raw-header": "bruker-dia: 'collision energy: 21.9095 - 55.0503 eV', CE column from 21.9 to 55.0 eV across the 96 windows"}
+    },
+    {
+      "location": "comment[precursor mass tolerance] rows 1-12",
+      "value": "not available",
+      "source_ids": ["diann-log", "pride", "paper"],
+      "evidence": "The search engine sets the tolerance itself: the DIA-NN 1.8 log states 'DIA-NN will optimise the mass accuracy automatically using the first run in the experiment' and reports the optimised value (14.0212 ppm) only as a run-specific estimate; the PRIDE data-processing protocol says 'The software automatically adjusted mass tolerances for peptide and fragment ions, as well as ion mobility tolerances'. No source states a precursor tolerance the search was run with.",
+      "locators": {
+        "diann-log": "lines 31-32 and 'Optimised mass accuracy: 14.0212 ppm'",
+        "pride": "pride.json: dataProcessingProtocol"
+      }
+    },
+    {
+      "location": "comment[fragment mass tolerance] rows 1-12",
+      "value": "not available",
+      "source_ids": ["diann-log", "pride", "paper"],
+      "evidence": "Same as the precursor tolerance: DIA-NN optimises MS1 and MS2 mass accuracy automatically (log), and the PRIDE data-processing protocol states the software adjusted the peptide and fragment ion tolerances; no stated fragment tolerance exists.",
+      "locators": {
+        "diann-log": "lines 31-32 ('DIA-NN will optimise the mass accuracy automatically')",
+        "pride": "pride.json: dataProcessingProtocol"
+      }
+    },
+    {
+      "location": "comment[modification parameters] rows 1-12 (three columns)",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": ["diann-log", "pride", "paper", "ols"],
+      "evidence": "DIA-NN command line: '--unimod4' (cysteine carbamidomethylation, fixed; log: 'Cysteine carbamidomethylation enabled as a fixed modification'), '--var-mod UniMod:35,15.994915,M' and '--var-mod UniMod:1,42.010565,*n' (variable); the PRIDE data-processing protocol and the paper state the same three: 'Variable modifications included acetylation at protein N-termini and oxidation of methionines, while carbamidomethylation of cysteines was set as a fixed modification'. PRIDE identifiedPTMStrings additionally list MOD:00425/00394/00397, which are the same three modifications. UNIMOD:1 = Acetyl, UNIMOD:4 = Carbamidomethyl, UNIMOD:35 = Oxidation (verified).",
+      "locators": {
+        "diann-log": "diann.exe command line and 'Cysteine carbamidomethylation enabled as a fixed modification' / 'Modification UniMod:35 ... at M ... variable' / 'Modification UniMod:1 ... at *n ... variable'",
+        "pride": "pride.json: dataProcessingProtocol, identifiedPTMStrings",
+        "paper": "Data analysis: 'Variable modifications included acetylation at protein N-termini and oxidation of methionines, while carbamidomethylation of cysteines was set as a fixed modification'",
+        "ols": "sdrf-tools verify UNIMOD:1/4/35"
+      }
+    },
+    {
+      "location": "comment[ms2 mass analyzer] rows 1-12",
+      "value": "NT=time-of-flight;AC=MS:1000084",
+      "source_ids": ["raw-header", "paper", "ols"],
+      "evidence": "A timsTOF Pro acquires MS2 spectra in a time-of-flight analyzer (the Bruker timsTOF is a QTOF with a trapped ion mobility stage); the RAW header confirms the instrument and diaPASEF MS2 frames.",
+      "locators": {
+        "raw-header": "bruker-dia: 'instrument: timsTOF Pro', 'windows: 96 in 16 group(s)' (MS2 diaPASEF frames)",
+        "paper": "Methods: 'a timsTOF Pro mass spectrometer (Bruker, Germany)'",
+        "ols": "sdrf-tools verify MS:1000084 -> time-of-flight"
+      }
+    },
+    {
+      "location": "comment[scan window lower limit] rows 1-12",
+      "value": "300",
+      "source_ids": ["raw-header", "paper"],
+      "evidence": "The RAW header of the checked runs measures an m/z coverage starting at 300.00; the Methods state the DIA windows cover 300-1,200 m/z for the microglial hiSPECS analysis. The two agree on the lower limit.",
+      "locators": {
+        "raw-header": "bruker-dia: 'm/z coverage: 300.00 - 1214.00'",
+        "paper": "Methods: 'two rows of 48 sequential DIA windows, each with a 20-m/z width and a 1-m/z overlap, covering a scan range of 300-1,200 m/z'"
+      }
+    },
+    {
+      "location": "comment[scan window upper limit] rows 1-12",
+      "value": "1214",
+      "source_ids": ["raw-header", "paper"],
+      "evidence": "The RAW header measures the last window ending at 1214.00 m/z; the Methods round the range to 300-1,200 m/z (with the 1-m/z overlap the last window extends beyond 1,200). The RAW header is the higher source for acquisition values.",
+      "locators": {
+        "raw-header": "bruker-dia: 'm/z coverage: 300.00 - 1214.00'",
+        "paper": "Methods: 'covering a scan range of 300-1,200 m/z'"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "raw-header", "locator": "bruker-dia m/z coverage", "value": "300.00 - 1214.00"},
+          {"source_id": "paper", "locator": "Methods, DIA window scheme", "value": "300-1,200 m/z"}
+        ],
+        "chosen": "1214",
+        "rejected": [{"source_id": "paper", "value": "300-1,200 m/z"}],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Acquisition class: the raw-file header outranks the paper. The paper states the nominal scan range, the header the measured last window edge; the 14 m/z difference is the 1-m/z window overlap plus rounding."
+      }
+    },
+    {
+      "location": "comment[isolation window width] rows 1-12",
+      "value": "21",
+      "source_ids": ["raw-header", "paper"],
+      "evidence": "The RAW header lists 96 diaPASEF windows in 16 groups, all with IsolWidth 21.00 m/z (one distinct width, so the scalar column can carry it; sdrf-tools bruker-dia prints 21 as the value to write); the Methods say 20-m/z windows with 1-m/z overlap, i.e. a 21 m/z stored span. Widths are uniform here, so no variable-width caveat applies.",
+      "locators": {
+        "raw-header": "bruker-dia: 'widths (1 distinct): 21', 'comment[isolation window width] -> 21'",
+        "paper": "Methods: 'each with a 20-m/z width and a 1-m/z overlap'"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "raw-header", "locator": "bruker-dia DiaFrameMsMsWindows IsolWidth", "value": "21"},
+          {"source_id": "paper", "locator": "Methods, DIA window scheme", "value": "20-m/z width with 1-m/z overlap"}
+        ],
+        "chosen": "21",
+        "rejected": [{"source_id": "paper", "value": "20-m/z width with 1-m/z overlap"}],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Acquisition class: the raw header outranks the paper. The stored window width includes the 1-m/z overlap the authors describe, so the two statements describe the same windows."
+      }
+    }
+  ],
+  "limitations": [
+    "The RAW headers of only 3 of the 12 .d archives were read (KO_1, WT_1, WT_4; each 3.5-6.5 GB, so analysis.tdf was range-read with sdrf-tools bruker-dia). All three report the identical method (timsTOF Pro, DIA with 96 uniform 21 m/z windows, coverage 300-1214, CE ramp 21.9-55.05 eV); the other nine runs are assumed to share it and their headers were not read.",
+    "comment[dissociation method] is not available: neither the paper, the PRIDE record, the DIA-NN log nor the tdf fields read by sdrf-tools bruker-dia name the activation type (a timsTOF Pro diaPASEF method normally uses CID, but no source here states it).",
+    "comment[collision energy] is not available: the raw method uses a continuous 21.9-55.05 eV ramp, which the column's value form ('{value} {unit}', stepped values with ';') cannot express; the ramp is recorded in PXD054898.report.md instead.",
+    "comment[precursor mass tolerance] and comment[fragment mass tolerance] are not available because DIA-NN 1.8 library-free set them itself (log: 'DIA-NN will optimise the mass accuracy automatically'; PRIDE protocol: 'The software automatically adjusted mass tolerances for peptide and fragment ions, as well as ion mobility tolerances'). Consequence: parse_sdrf convert-openms -t2 refuses the file ('Cannot read precursor mass tolerance: not available'); no numeric tolerance was invented to satisfy it.",
+    "characteristics[sex] is not available: neither the paper nor the PRIDE record states the sex of the pups used for the microglia cultures.",
+    "The manuscript's supplement could not be downloaded (Europe PMC supplementaryFiles returned HTTP 429, then 500; the Europe PMC record lists only 'Reviewer comments' as supplementary material). Table S1 of the paper is the protein-level result table, which the deposited output.zip already contains (DIA-NN report and matrices, read through its log and stats files).",
+    "characteristics[strain or breed] 'B6.129' is a free-text strain designation taken from the paper's international designation of the Rhbdf2-/- line; parse_sdrf warns that it is not an NCBITaxon term (expected for a strain name, the column's value form is free text).",
+    "sdrf-tools curated could not be run by the pipeline ('HTTP Error 403: rate limit exceeded'); the record, paper, deposited search log and raw headers were used instead."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[dissociation method]",
+      "reason": "No source names the fragmentation method; the tdf tables read by sdrf-tools bruker-dia (DiaFrameMsMsWindows, GlobalMetadata) do not carry it, and the manuscript describes only the window scheme.",
+      "candidate_sources": ["raw-header", "the Bruker .d method file (analysis.tdf Metadata/Property table) for one run", "the manuscript's supplementary method description at rupress.org"]
+    },
+    {
+      "column": "comment[collision energy]",
+      "reason": "A continuous 21.9-55.05 eV ramp was measured from the raw header; the column cannot express a ramp, so it is not available. A curator could decide whether to write the ramp endpoints as a stepped value.",
+      "candidate_sources": ["raw-header"]
+    },
+    {
+      "column": "characteristics[strain or breed]",
+      "reason": "B6.129 is the paper's designation of the Rhbdf2-/- line (B6.129-iRhom2tm1Mak); the exact background of the WT littermates from the heterozygous colony is not stated, so one background value covers both genotypes.",
+      "candidate_sources": ["paper", "the original iRhom2tm1Mak line description cited in the Methods"]
+    }
+  ]
+}

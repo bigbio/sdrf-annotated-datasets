@@ -1,0 +1,2954 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD076539.sdrf.tsv",
+ "artifact_sha256": "75b25469f329512351753d62801e44a356adc31a4990651f90cc6b82234567f1",
+ "dataset": "PXD076539",
+ "sources": [
+  {
+   "id": "pride-record",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD076539 (local copy: evidence/pride.json)"
+  },
+  {
+   "id": "pride-files",
+   "kind": "repository",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD076539/ (PRIDE file listing; local copy: evidence/files.json)"
+  },
+  {
+   "id": "raw-header",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD076539/<run file>.d.zip (Bruker .d archive read by HTTP range requests: analysis.tdf GlobalMetadata, *.m acquisition method XML, diaSettings.diasqlite)"
+  },
+  {
+   "id": "publication",
+   "kind": "publication",
+   "location": "https://doi.org/10.1021/acs.analchem.6c03247 (Anal. Chem., PMID 43010550; full text paywalled)"
+  },
+  {
+   "id": "pmc-abstract",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt (Europe PMC abstract of PMID 43010550)"
+  },
+  {
+   "id": "dia-nn-report",
+   "kind": "search-output",
+   "location": "evidence/reports/*.parquet (nine DIA-NN 2.5 report tables deposited in PXD076539)"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "biosample",
+   "location": "sdrf-tools cellline lookup HeLa (Cellosaurus record CVCL_0030)"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4/api/ontologies/{pride,ms,xao,uberon,mondo,pato,clo,ncbitaxon}"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics (TERMS.tsv, sdrf-templates/*); tools sdrf-tools 0.1.0 + sdrf-pipelines 2.0.0"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-9",
+   "value": "Xenopus laevis animal-cap blastomere BR1/BR2/BR3 (diaPASEF and Eco-diaPASEF), one source per isolated cell",
+   "source_ids": [
+    "pmc-abstract",
+    "pride-record",
+    "pride-files"
+   ],
+   "evidence": "Abstract: \"Applied to single animal-cap cells from stage-9 Xenopus laevis embryos, Eco-diaPASEF cumulatively quantified 1108 PGs across 3 cells\". Protocol: \"Single Xenopus laevis blastomeres were isolated from stage 9 embryos following removal of the vitelline membrane and dissection of the animal-cap region.\" File names carry the cell tag BS0x_cell_BR1..BR3, so one source per cell; the three BR values are the three biological replicates.",
+   "id": "design-xenopus",
+   "locators": {
+    "pmc-abstract": "ABSTRACT, sentence 8",
+    "pride-record": "evidence/pride.json sampleProcessingProtocol",
+    "pride-files": "evidence/files.json files[0..8]"
+   }
+  },
+  {
+   "location": "source name rows 10-31",
+   "value": "HeLa proteome digest standard 500 pg (rows 10-19) and HeLa proteome digest standard 200 pg (rows 20-31)",
+   "source_ids": [
+    "pride-record",
+    "pmc-abstract",
+    "pride-files"
+   ],
+   "evidence": "Protocol: \"For method development and benchmarking, HeLa proteome digest standard (Thermo Fisher Scientific) was used. HeLa proteome digest samples, corresponding to injected amounts of 200 or 500 pg ...\". Abstract: \"cumulatively identifying up to 1163 PGs across 4 technical replicates from 200 pg of digest\". One digest standard, so one source per injected amount: the 22 HeLa runs are re-injections of the same standard and are numbered as technical replicates, not minted as separate sources.",
+   "id": "design-hela",
+   "locators": {
+    "pride-record": "evidence/pride.json sampleProcessingProtocol",
+    "pmc-abstract": "ABSTRACT, sentence 7",
+    "pride-files": "evidence/files.json files[9..30]"
+   }
+  },
+  {
+   "location": "comment[technical replicate] rows 1-31",
+   "value": "1..n within each source, in acquisition-date order",
+   "source_ids": [
+    "pride-files",
+    "raw-header",
+    "pmc-abstract"
+   ],
+   "evidence": "Re-injections of one sample share a source name and are numbered as technical replicates. HeLa 200 pg: 4 conventional runs (2_1_BS01..BS04) then 4 Eco replicates (2_2_BS02, 2_2_BS03, 2_3_BS02, 2_6_BS03) - the abstract calls these \"4 technical replicates\". HeLa 500 pg: 4 conventional then 3 Eco replicates. Xenopus: one cell per source, technical replicate 1 (two fractions for the Eco cells).",
+   "id": "technical-replicates",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata AcquisitionDateTime (ordering)",
+    "pride-files": "evidence/files.json files[]"
+   }
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-31 (value 2 only on the twelve *_part2 runs)",
+   "value": "1, and 2 for the second complementary Eco-diaPASEF segment",
+   "source_ids": [
+    "pride-files",
+    "raw-header",
+    "pmc-abstract",
+    "dia-nn-report"
+   ],
+   "evidence": "Eco-diaPASEF acquires \"complementary acquisition segments\" per run (abstract): the *_part1/*_part2 pairs use non-overlapping diaPASEF windows in the m/z - 1/K0 plane (e.g. Xenopus BR1: part1 392.49-1012.49 m/z at 1/K0 0.61-1.19, part2 508.99-1148.99 m/z at 1/K0 0.70-1.31), each searched separately (ecoDIA_*_P1/P2 reports). They are segments of one sample, so part1 = fraction 1 and part2 = fraction 2 of the same technical replicate.",
+   "id": "fraction-identifier",
+   "locators": {
+    "pmc-abstract": "ABSTRACT, sentence 4",
+    "raw-header": "analysis.tdf + diaSettings.diasqlite of each *_part1/*_part2 archive",
+    "dia-nn-report": "ecoDIA_SCP_Xenopus_P1_report.parquet vs ecoDIA_SCP_Xenopus_P2_report.parquet Run column"
+   }
+  },
+  {
+   "location": "comment[data file] rows 1-31",
+   "value": "the 31 deposited .d run files, verbatim",
+   "source_ids": [
+    "pride-files"
+   ],
+   "evidence": "Every value is one of the 31 processed files listed by the record (evidence/files.json files[]); the deposit also holds the corresponding .d.zip archives.",
+   "id": "data-file",
+   "locators": {
+    "pride-files": "evidence/files.json files[]"
+   }
+  },
+  {
+   "location": "characteristics[sample type] rows 1-9 (single cell) and rows 10-31 (study sample)",
+   "value": "single cell / study sample",
+   "source_ids": [
+    "pride-record",
+    "ols"
+   ],
+   "evidence": "Protocol: \"Single Xenopus laevis blastomeres were isolated ... Individual cells were lysed for 15 min in 500 nL\". HeLa rows are a bulk digest standard measured per run, i.e. study sample (PRIDE:0000897 single cell, PRIDE:0001013 study sample).",
+   "id": "sample-type",
+   "locators": {
+    "pride-record": "evidence/pride.json sampleProcessingProtocol",
+    "ols": "PRIDE:0000897 = single cell; PRIDE:0001013 = study sample"
+   }
+  },
+  {
+   "location": "characteristics[organism] rows 1-9",
+   "value": "Xenopus laevis",
+   "source_ids": [
+    "pride-record",
+    "pride-files",
+    "ols"
+   ],
+   "evidence": "Record organisms = Xenopus laevis (NCBITaxon:8355); the Xenopus file names carry the cell tags and the matching Xenopus_uniprot.fasta / ecoDIA_SCP_Xenopus report.",
+   "id": "organism-xenopus",
+   "locators": {
+    "pride-record": "evidence/pride.json organisms[]",
+    "ols": "NCBITaxon:8355 = Xenopus laevis"
+   }
+  },
+  {
+   "location": "characteristics[organism] rows 10-31",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride-record",
+    "cellosaurus",
+    "pmc-abstract",
+    "dia-nn-report",
+    "ols"
+   ],
+   "evidence": "The 22 HeLa runs are the Thermo HeLa proteome digest standard (\"HeLa proteome digest standard (Thermo Fisher Scientific) was used\"); HeLa is a human cell line (Cellosaurus CVCL_0030, Homo sapiens), searched against UP000005640 and reported in the HeLa DIA-NN reports. The record lists only Xenopus laevis in organisms[].",
+   "id": "organism-hela",
+   "locators": {
+    "pride-record": "evidence/pride.json sampleProcessingProtocol + organisms[]",
+    "cellosaurus": "CVCL_0030 species Homo sapiens",
+    "dia-nn-report": "diaPASEF_Hela_200pg_report.parquet (human protein groups)"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride-record",
+      "locator": "evidence/pride.json organisms[]",
+      "value": "Xenopus laevis"
+     },
+     {
+      "source_id": "cellosaurus",
+      "locator": "Cellosaurus CVCL_0030",
+      "value": "Homo sapiens"
+     }
+    ],
+    "chosen": "Homo sapiens",
+    "rejected": [
+     {
+      "source_id": "pride-record",
+      "value": "Xenopus laevis"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The record organism field describes the single-cell Xenopus part of the study only; the HeLa benchmark runs are a human cell line, stated in the sample processing protocol and confirmed by the HeLa search database (UP000005640) and the HeLa DIA-NN reports. Sample rule: the deposit text and the sample itself outrank the record field."
+   }
+  },
+  {
+   "location": "characteristics[organism part] rows 1-9",
+   "value": "embryo",
+   "source_ids": [
+    "pride-record",
+    "pmc-abstract",
+    "ols"
+   ],
+   "evidence": "Record organismParts = Embryo (BTO:0000379); protocol: blastomeres isolated \"from stage 9 embryos ... dissection of the animal-cap region\" - the sample is a cell of a stage-9 embryo. UBERON:0000922 = embryo (never a placeholder).",
+   "id": "organism-part-xenopus",
+   "locators": {
+    "pride-record": "evidence/pride.json organismParts[]",
+    "pmc-abstract": "ABSTRACT, sentence 8",
+    "ols": "UBERON:0000922 = embryo"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride-record",
+      "locator": "organismParts[]",
+      "value": "Embryo"
+     },
+     {
+      "source_id": "pmc-abstract",
+      "locator": "ABSTRACT, sentence 8",
+      "value": "animal-cap cells from stage-9 Xenopus laevis embryos"
+     }
+    ],
+    "chosen": "embryo",
+    "rejected": [
+     {
+      "source_id": "pmc-abstract",
+      "value": "animal-cap cells from stage-9 Xenopus laevis embryos"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The paper names the animal-cap region; that region has no separate value used here, and the record term (embryo) is the tissue of origin of the isolated cells. The finer region is not a tissue ontology term in the allowed list, so the correct coarse value is kept."
+   }
+  },
+  {
+   "location": "characteristics[organism part] rows 10-31",
+   "value": "uterine cervix",
+   "source_ids": [
+    "cellosaurus",
+    "ols",
+    "pride-record"
+   ],
+   "evidence": "Cellosaurus CVCL_0030 (HeLa) tissue of origin = Cervix; UBERON:0000002 = uterine cervix. The record organism part (Embryo) describes the Xenopus samples only.",
+   "id": "organism-part-hela",
+   "locators": {
+    "cellosaurus": "CVCL_0030 \"Tissue: Cervix\"",
+    "ols": "UBERON:0000002 = uterine cervix"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride-record",
+      "locator": "organismParts[]",
+      "value": "Embryo"
+     },
+     {
+      "source_id": "cellosaurus",
+      "locator": "CVCL_0030",
+      "value": "Cervix"
+     }
+    ],
+    "chosen": "uterine cervix",
+    "rejected": [
+     {
+      "source_id": "pride-record",
+      "value": "Embryo"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The record organism part is the Xenopus embryo; the HeLa runs are a cervix-derived cell line, so the tissue of origin of the cell line (Cellosaurus) applies."
+   }
+  },
+  {
+   "location": "characteristics[cell type] rows 1-9 (not available) and rows 10-31 (HeLa cell)",
+   "value": "not available / HeLa cell",
+   "source_ids": [
+    "cellosaurus",
+    "ols",
+    "spec"
+   ],
+   "evidence": "No CL/CLO term describes an isolated Xenopus laevis animal-cap blastomere, so the single-cell rows keep the reserved word. CLO:0003684 = HeLa cell (Cellosaurus CVCL_0030, epithelial) names the cell line of the HeLa rows; the cell-lines template cannot be declared next to vertebrates (its required characteristics[cell line] has no reserved word for the Xenopus rows), so the cell line is named here.",
+   "id": "cell-type",
+   "locators": {
+    "cellosaurus": "CVCL_0030 = HeLa",
+    "ols": "CLO:0003684 = HeLa cell",
+    "spec": "TERMS.tsv cell type usage includes cell-lines/vertebrates"
+   }
+  },
+  {
+   "location": "characteristics[material type] rows 1-9 (cell) and rows 10-31 (cell line)",
+   "value": "cell / cell line",
+   "source_ids": [
+    "pride-record",
+    "cellosaurus",
+    "spec"
+   ],
+   "evidence": "The Xenopus samples are single dissociated cells; the HeLa runs use a cultured cell line digest standard. Fixed list of characteristics[material type]: tissue, cell, cell line, organism part, whole organism, synthetic.",
+   "id": "material-type",
+   "locators": {
+    "pride-record": "evidence/pride.json sampleProcessingProtocol",
+    "spec": "TERMS.tsv material type"
+   }
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-9 = 1,2,3",
+   "value": "1, 2, 3",
+   "source_ids": [
+    "pride-files",
+    "pmc-abstract"
+   ],
+   "evidence": "The cell tags carry BR1/BR2/BR3 and the abstract counts \"3 cells\" as the biological replicates; the Eco measurements of BR1/BR2/BR3 are the same three animals measured a second way.",
+   "id": "biological-replicate-xenopus",
+   "locators": {
+    "pride-files": "evidence/files.json: names contain BS0x_cell_BR{1,2,3}",
+    "pmc-abstract": "ABSTRACT, sentence 8"
+   }
+  },
+  {
+   "location": "characteristics[biological replicate] rows 10-31 = 1",
+   "value": "1",
+   "source_ids": [
+    "pride-record"
+   ],
+   "evidence": "One commercial HeLa digest standard; the replicate runs are re-injections, so every HeLa row has biological replicate 1.",
+   "id": "biological-replicate-hela",
+   "locators": {
+    "pride-record": "evidence/pride.json sampleProcessingProtocol"
+   }
+  },
+  {
+   "location": "characteristics[disease] rows 1-9 (normal) and rows 10-31 (cervical adenocarcinoma)",
+   "value": "normal / cervical adenocarcinoma",
+   "source_ids": [
+    "cellosaurus",
+    "ols",
+    "pride-record"
+   ],
+   "evidence": "HeLa derives from a \"Human papillomavirus-related cervical adenocarcinoma\" (Cellosaurus CVCL_0030); MONDO:0005153 = cervical adenocarcinoma. The stage-9 Xenopus embryos are unperturbed wild-type material with no disease stated, so PATO:0000461 normal.",
+   "id": "disease",
+   "locators": {
+    "cellosaurus": "CVCL_0030 disease annotation",
+    "ols": "MONDO:0005153; PATO:0000461"
+   }
+  },
+  {
+   "location": "characteristics[developmental stage] rows 1-9 (NF stage 9) and rows 10-31 (not applicable)",
+   "value": "NF stage 9 / not applicable",
+   "source_ids": [
+    "pride-record",
+    "ols"
+   ],
+   "evidence": "Protocol: blastomeres \"isolated from stage 9 embryos\"; in Xenopus, stage numbering is Nieuwkoop-Faber, XAO:1000019 = NF stage 9. A cell-line culture has no developmental stage, so the HeLa rows say not applicable.",
+   "id": "developmental-stage",
+   "locators": {
+    "pride-record": "evidence/pride.json sampleProcessingProtocol",
+    "ols": "XAO:1000019 = NF stage 9"
+   }
+  },
+  {
+   "location": "characteristics[sex] rows 1-9 (not available) and rows 10-31 (female)",
+   "value": "not available / female",
+   "source_ids": [
+    "cellosaurus",
+    "spec"
+   ],
+   "evidence": "Cellosaurus CVCL_0030 sex = Female; the sex of the Xenopus embryos/cells is not stated in any source, so not available.",
+   "id": "sex",
+   "locators": {
+    "cellosaurus": "CVCL_0030 Sex: Female",
+    "spec": "TERMS.tsv sex fixed list"
+   }
+  },
+  {
+   "location": "characteristics[single cell isolation protocol] rows 1-9 (manual picking) and rows 10-31 (not applicable)",
+   "value": "manual picking / not applicable",
+   "source_ids": [
+    "pride-record",
+    "spec"
+   ],
+   "evidence": "Protocol: blastomeres were isolated by dissection of the animal-cap region and manual handling (\"Individual cells were lysed for 15 min in 500 nL\") - no FACS, microfluidics or cellenONE is mentioned, so manual picking (fixed list). Bulk HeLa runs: not applicable.",
+   "id": "isolation-protocol",
+   "locators": {
+    "pride-record": "evidence/pride.json sampleProcessingProtocol",
+    "spec": "TERMS.tsv single cell isolation protocol fixed list"
+   }
+  },
+  {
+   "location": "characteristics[cell identifier] rows 1-9",
+   "value": "BS0x_BR#, e.g. BS02_BR1_20230725 (HeLa rows: not applicable)",
+   "source_ids": [
+    "pride-files"
+   ],
+   "evidence": "Each isolated cell keeps the tag of its file name (BS0x_cell_BR#_<date>), which is unique per cell and shared by the two complementary segments of one cell; the HeLa rows are a bulk standard, so not applicable.",
+   "id": "cell-identifier",
+   "locators": {
+    "pride-files": "evidence/files.json files[0..8]"
+   }
+  },
+  {
+   "location": "characteristics[acquisition scheme] rows 1-31",
+   "value": "diaPASEF (conventional) / Eco-diaPASEF",
+   "source_ids": [
+    "pride-files",
+    "raw-header",
+    "pmc-abstract"
+   ],
+   "evidence": "File names mark the conventional runs \"diaPASEF_100ms_control\" and the Eco runs \"Eco_diaPASEF_100ms_part1/2\"; the RAW method names agree (\"...window control 335-1215,20...\", \"2023_7_25_Eco-diaPASEF part 1/2.m\"). Abstract introduces Eco-diaPASEF as the CE-informed variant of diaPASEF.",
+   "id": "acquisition-scheme",
+   "locators": {
+    "pride-files": "evidence/files.json files[]",
+    "raw-header": "analysis.tdf GlobalMetadata MethodName, *.m directory name",
+    "pmc-abstract": "ABSTRACT, sentence 4"
+   }
+  },
+  {
+   "location": "characteristics[injected amount] rows 1-31",
+   "value": "200 pg (rows 1-9, 20-31) / 500 pg (rows 10-19)",
+   "source_ids": [
+    "pride-record",
+    "pmc-abstract",
+    "pride-files"
+   ],
+   "evidence": "Protocol: \"injected amounts of 200 or 500 pg\"; abstract: single cells received \"~200 pg of injected digest per cell\" and the 200 pg HeLa experiment was \"200 pg of digest measured per run\". File names agree (200pg/500pg tokens).",
+   "id": "injected-amount",
+   "locators": {
+    "pride-record": "evidence/pride.json sampleProcessingProtocol",
+    "pmc-abstract": "ABSTRACT, sentences 7-8",
+    "pride-files": "evidence/files.json files[]"
+   }
+  },
+  {
+   "location": "comment[instrument] rows 1-31",
+   "value": "timsTOF Pro (MS:1003005)",
+   "source_ids": [
+    "raw-header",
+    "pride-record",
+    "pmc-abstract",
+    "ols"
+   ],
+   "evidence": "Priority order: RAW header first - every analysis.tdf GlobalMetadata InstrumentName = \" timsTOF Pro\" (31/31 files, serial 1854399.00038, timsTOF control software 3.0.20/3.0.21); the record instruments[] = MS:1003005 timsTOF Pro and the abstract says \"on a timsTOF Pro mass spectrometer\". All three agree.",
+   "id": "instrument",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata InstrumentName",
+    "pride-record": "evidence/pride.json instruments[]",
+    "pmc-abstract": "ABSTRACT, sentence 7",
+    "ols": "MS:1003005 = timsTOF Pro"
+   }
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-31",
+   "value": "trypsin (MS:1001251)",
+   "source_ids": [
+    "pride-record",
+    "ols"
+   ],
+   "evidence": "Protocol digests with trypsin only: \"addition of 500 nL of 0.1 ug/uL trypsin in 50 mM ammonium bicarbonate\"; the data processing protocol sets \"up to 2 missed cleavages\". One enzyme, so one cleavage-agent column.",
+   "id": "cleavage-agent",
+   "locators": {
+    "pride-record": "evidence/pride.json sampleProcessingProtocol + dataProcessingProtocol",
+    "ols": "MS:1001251 = trypsin"
+   }
+  },
+  {
+   "location": "comment[label] rows 1-31",
+   "value": "label free sample (MS:1002038)",
+   "source_ids": [
+    "pride-record",
+    "pride-files",
+    "ols"
+   ],
+   "evidence": "No labelling step in either protocol (no TMT/iTRAQ/SILAC, no plex reagents among the deposited files), DIA-NN label-free searches, one sample per run: label free sample.",
+   "id": "label",
+   "locators": {
+    "pride-record": "evidence/pride.json sampleProcessingProtocol",
+    "pride-files": "evidence/files.json other_files[]",
+    "ols": "MS:1002038 = label free sample"
+   }
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-31",
+   "value": "diaPASEF (PRIDE:0000650)",
+   "source_ids": [
+    "raw-header",
+    "pride-record",
+    "pride-files",
+    "ols"
+   ],
+   "evidence": "Every diaSettings.diasqlite has DiaGlobalMethodInfo SchemaType = DIA and a DiaWindowsSpecification (10-25 m/z isolation windows); the method names are diaPASEF/Eco-diaPASEF; the record and the abstract describe DIA/diaPASEF. PRIDE:0000650 (diaPASEF) is a child of PRIDE:0000659.",
+   "id": "acquisition-method",
+   "locators": {
+    "raw-header": "diaSettings.diasqlite DiaGlobalMethodInfo SchemaType=DIA",
+    "pride-record": "evidence/pride.json title",
+    "ols": "PRIDE:0000650 = diaPASEF"
+   }
+  },
+  {
+   "location": "comment[dissociation method] rows 1-31",
+   "value": "collision-induced dissociation (MS:1000133)",
+   "source_ids": [
+    "raw-header",
+    "ols"
+   ],
+   "evidence": "The acquisition method XML of the deposited methods sets the MS/MS fragmentation mode parameter to 0 (CID), switches in-source CID off (MSMS_ISCIDSwitchActive = 0, MSMS_BBCIDSwitchActive = 0) and activates collision-energy ramping in the collision cell (Energy_Ramping_Collision_Energy_StartEnd 20 -> 59 eV, 22 -> 64.9 eV for the two ramp steps); no HCD is configured and the ETD parameters present in the file are inactive. MS:1000133 = collision-induced dissociation.",
+   "id": "dissociation-method",
+   "locators": {
+    "raw-header": "<method>.m XML: MSMSManual_ListFragmentationMode, MSMS_ISCIDSwitchActive, Energy_Ramping_*",
+    "ols": "MS:1000133 = collision-induced dissociation"
+   }
+  },
+  {
+   "location": "comment[modification parameters] rows 10-31",
+   "value": "Carbamidomethyl UNIMOD:4 (fixed, C) + Oxidation UNIMOD:35 (variable, M)",
+   "source_ids": [
+    "dia-nn-report",
+    "pride-record",
+    "ols"
+   ],
+   "evidence": "The deposited HeLa DIA-NN reports contain carbamidomethyl-carrying sequences: UniMod:4 in 3293/17594 Modified.Sequence values of diaPASEF_Hela_200pg_report.parquet, 5096/31359 (diaPASEF_Hela_500pg), 3154/23419 (ecoDIA_Hela_200pg_P1), 1309/5155 (ecoDIA_Hela_200pg_P2), 4209/26501 (ecoDIA_Hela_500pg_P1), 493/1645 (ecoDIA_Hela_500pg_P2); UniMod:35 (oxidation) is present in every HeLa report as well. The record reported PTMs include \"iodoacetamide derivatized residue\" (MOD:00397 = carbamidomethyl).",
+   "id": "modifications-hela",
+   "locators": {
+    "dia-nn-report": "Modified.Sequence column, diaPASEF_Hela_200pg_report.parquet / diaPASEF_Hela_500pg_report.parquet / ecoDIA_Hela_*.parquet",
+    "pride-record": "evidence/pride.json identifiedPTMStrings",
+    "ols": "UNIMOD:4 = Carbamidomethyl; UNIMOD:35 = Oxidation"
+   }
+  },
+  {
+   "location": "comment[modification parameters] rows 1-9",
+   "value": "Oxidation UNIMOD:35 (variable, M) only; second modification column not available",
+   "source_ids": [
+    "pride-record",
+    "dia-nn-report",
+    "pride-record",
+    "ols"
+   ],
+   "evidence": "Protocol: \"Reduction and alkylation were omitted during preparation of the single-cell samples.\" In the Xenopus DIA-NN reports UniMod:4 occurs 0 times (diaPASEF_SCP_Xenopus: 0/8437 Modified.Sequence values, ecoDIA_SCP_Xenopus_P1: 0/3659, P2: 0/11904) while UniMod:35 occurs 375, 127 and 539 times, so no carbamidomethyl is searched for these runs. The record-wide PTM list (which includes the iodoacetamide adduct) describes the project, not these runs.",
+   "id": "modifications-single-cell",
+   "locators": {
+    "pride-record": "evidence/pride.json sampleProcessingProtocol",
+    "dia-nn-report": "Modified.Sequence column, diaPASEF_SCP_Xenopus_report.parquet and ecoDIA_SCP_Xenopus_P{1,2}_report.parquet",
+    "ols": "UNIMOD:35 = Oxidation"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride-record",
+      "locator": "identifiedPTMStrings[]",
+      "value": "monohydroxylated residue; iodoacetamide derivatized residue"
+     },
+     {
+      "source_id": "dia-nn-report",
+      "locator": "Xenopus reports Modified.Sequence",
+      "value": "UniMod:35 only, no UniMod:4"
+     }
+    ],
+    "chosen": "Oxidation UNIMOD:35 (variable, M) only; second modification column not available",
+    "rejected": [
+     {
+      "source_id": "pride-record",
+      "value": "monohydroxylated residue; iodoacetamide derivatized residue"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "Search rule: the search output actually deposited for these runs shows which modifications were searched. The record PTM list is a project-level union and the protocol states reduction/alkylation were omitted for the single-cell samples."
+   }
+  },
+  {
+   "location": "comment[reduction reagent] and comment[alkylation reagent] rows 1-31",
+   "value": "HeLa: reduction not available, alkylation Iodoacetamide (IAA) PRIDE:0000599; single cells: not applicable / not applicable",
+   "source_ids": [
+    "pride-record",
+    "dia-nn-report",
+    "ols"
+   ],
+   "evidence": "Single cells: \"Reduction and alkylation were omitted during preparation of the single-cell samples\" -> not applicable. HeLa: the record reports the iodoacetamide-derived modification (MOD:00397) and carbamidomethyl peptides appear in the HeLa DIA-NN reports, so iodoacetamide (PRIDE:0000599) is the alkylating reagent; the reducing agent is not named anywhere in the deposit, so it stays not available.",
+   "id": "reduction-alkylation",
+   "locators": {
+    "pride-record": "evidence/pride.json sampleProcessingProtocol + identifiedPTMStrings",
+    "dia-nn-report": "UniMod:4 in HeLa Modified.Sequence",
+    "ols": "PRIDE:0000599 = Iodoacetamide (IAA)"
+   }
+  },
+  {
+   "location": "comment[precursor mass tolerance] and comment[fragment mass tolerance] rows 1-31",
+   "value": "not available",
+   "source_ids": [
+    "pride-record",
+    "pride-files"
+   ],
+   "evidence": "The deposit records no search parameters: the data processing protocol names only DIA-NN 2.5 in library-free mode, and among the deposited files there is no parameters/mqpar/andromeda file (other_files = fasta, two predicted libraries, 9 report tables). No tolerance value is stated anywhere, so the reserved word is used rather than a default.",
+   "id": "mass-tolerances",
+   "locators": {
+    "pride-record": "evidence/pride.json dataProcessingProtocol",
+    "pride-files": "evidence/files.json other_files[]"
+   }
+  },
+  {
+   "location": "comment[carrier channel] and comment[reference channel] rows 1-31",
+   "value": "not applicable",
+   "source_ids": [
+    "pride-record"
+   ],
+   "evidence": "Label-free single-cell analysis without TMT: there is no carrier or reference channel and the single-cell template allows the reserved word here.",
+   "id": "carrier-reference",
+   "locators": {
+    "pride-record": "evidence/pride.json sampleProcessingProtocol"
+   }
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf template] (6 columns) and comment[sdrf annotation tool] rows 1-31",
+   "value": "v2.0.0; base/sample-metadata/ms-proteomics 2.0.0, vertebrates 1.1.0, single-cell 1.0.0, dia-acquisition 1.1.0; NT=sdrf-tools;VV=v0.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "SDRF 2.0.0 is declared (comment[sdrf version] = v2.0.0); the three core templates are declared at their 2.0.0 versions and the add-ons at their released versions. human and vertebrates are mutually exclusive and the record organism is Xenopus, so vertebrates is declared; cell-lines is excluded because its required characteristics[cell line] allows no reserved word for the Xenopus rows.",
+   "id": "sdrf-declaration",
+   "locators": {
+    "spec": "sdrf-templates/{base,sample-metadata,ms-proteomics}/2.0.0, vertebrates/1.1.0, single-cell/1.0.0, dia-acquisition/1.1.0"
+   }
+  },
+  {
+   "location": "factor value[acquisition scheme] and factor value[injected amount] rows 1-31",
+   "value": "mirror of characteristics[acquisition scheme] and characteristics[injected amount]",
+   "source_ids": [
+    "pride-files",
+    "pmc-abstract"
+   ],
+   "evidence": "The two design variables of the paper: conventional diaPASEF vs Eco-diaPASEF, and 200 pg vs 500 pg of injected digest. Both are mirrored from the characteristics columns row by row and are the last columns of the file.",
+   "id": "factor-values",
+   "locators": {
+    "pmc-abstract": "ABSTRACT, sentences 7-8",
+    "pride-files": "evidence/files.json files[]"
+   }
+  },
+  {
+   "location": "comment[acquisition date], rows of the 1 data file(s) listed in scope.runs",
+   "value": "2023-01-18",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata AcquisitionDateTime of each run file in scope reads 2023-01-18 (date); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-1",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata AcquisitionDateTime"
+   },
+   "scope": {
+    "column": "comment[acquisition date]",
+    "runs": [
+     {
+      "data_file": "2023_1_18_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[acquisition date], rows of the 2 data file(s) listed in scope.runs",
+   "value": "2023-01-19",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata AcquisitionDateTime of each run file in scope reads 2023-01-19 (date); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-2",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata AcquisitionDateTime"
+   },
+   "scope": {
+    "column": "comment[acquisition date]",
+    "runs": [
+     {
+      "data_file": "2023_1_19_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS04_500pg HeLa_diaPASEF_100ms_control.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[acquisition date], rows of the 7 data file(s) listed in scope.runs",
+   "value": "2023-01-23",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata AcquisitionDateTime of each run file in scope reads 2023-01-23 (date); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-3",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata AcquisitionDateTime"
+   },
+   "scope": {
+    "column": "comment[acquisition date]",
+    "runs": [
+     {
+      "data_file": "2023_1_23_BS01_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[acquisition date], rows of the 4 data file(s) listed in scope.runs",
+   "value": "2023-02-01",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata AcquisitionDateTime of each run file in scope reads 2023-02-01 (date); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-4",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata AcquisitionDateTime"
+   },
+   "scope": {
+    "column": "comment[acquisition date]",
+    "runs": [
+     {
+      "data_file": "2023_2_1_BS01_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS02_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS03_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS04_200pg_HeLa_diaPASEF_100ms_control.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[acquisition date], rows of the 4 data file(s) listed in scope.runs",
+   "value": "2023-02-02",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata AcquisitionDateTime of each run file in scope reads 2023-02-02 (date); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-5",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata AcquisitionDateTime"
+   },
+   "scope": {
+    "column": "comment[acquisition date]",
+    "runs": [
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[acquisition date], rows of the 2 data file(s) listed in scope.runs",
+   "value": "2023-02-03",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata AcquisitionDateTime of each run file in scope reads 2023-02-03 (date); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-6",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata AcquisitionDateTime"
+   },
+   "scope": {
+    "column": "comment[acquisition date]",
+    "runs": [
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[acquisition date], rows of the 2 data file(s) listed in scope.runs",
+   "value": "2023-02-06",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata AcquisitionDateTime of each run file in scope reads 2023-02-06 (date); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-7",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata AcquisitionDateTime"
+   },
+   "scope": {
+    "column": "comment[acquisition date]",
+    "runs": [
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[acquisition date], rows of the 1 data file(s) listed in scope.runs",
+   "value": "2023-07-25",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata AcquisitionDateTime of each run file in scope reads 2023-07-25 (date); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-8",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata AcquisitionDateTime"
+   },
+   "scope": {
+    "column": "comment[acquisition date]",
+    "runs": [
+     {
+      "data_file": "2023_07_25_BS02_cell_BR1_diaPASEF.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[acquisition date], rows of the 6 data file(s) listed in scope.runs",
+   "value": "2023-07-26",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata AcquisitionDateTime of each run file in scope reads 2023-07-26 (date); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-9",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata AcquisitionDateTime"
+   },
+   "scope": {
+    "column": "comment[acquisition date]",
+    "runs": [
+     {
+      "data_file": "2023_07_26_BS01_cell_BR2_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS02_cell_BR3_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[acquisition date], rows of the 2 data file(s) listed in scope.runs",
+   "value": "2023-07-27",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata AcquisitionDateTime of each run file in scope reads 2023-07-27 (date); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-10",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata AcquisitionDateTime"
+   },
+   "scope": {
+    "column": "comment[acquisition date]",
+    "runs": [
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[scan window lower limit], rows of the 4 data file(s) listed in scope.runs",
+   "value": "321.92",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "diaSettings.diasqlite DiaWindowsSpecification, lowest window start of each run file in scope reads 321.92 (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-11",
+   "locators": {
+    "raw-header": "diaSettings.diasqlite DiaWindowsSpecification, lowest window start"
+   },
+   "scope": {
+    "column": "comment[scan window lower limit]",
+    "runs": [
+     {
+      "data_file": "2023_2_1_BS01_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS02_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS03_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS04_200pg_HeLa_diaPASEF_100ms_control.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[scan window lower limit], rows of the 4 data file(s) listed in scope.runs",
+   "value": "335.38",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "diaSettings.diasqlite DiaWindowsSpecification, lowest window start of each run file in scope reads 335.38 (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-12",
+   "locators": {
+    "raw-header": "diaSettings.diasqlite DiaWindowsSpecification, lowest window start"
+   },
+   "scope": {
+    "column": "comment[scan window lower limit]",
+    "runs": [
+     {
+      "data_file": "2023_1_18_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS04_500pg HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_23_BS01_500pg_HeLa_diaPASEF_100ms_control.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[scan window lower limit], rows of the 4 data file(s) listed in scope.runs",
+   "value": "347.50",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "diaSettings.diasqlite DiaWindowsSpecification, lowest window start of each run file in scope reads 347.50 (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-13",
+   "locators": {
+    "raw-header": "diaSettings.diasqlite DiaWindowsSpecification, lowest window start"
+   },
+   "scope": {
+    "column": "comment[scan window lower limit]",
+    "runs": [
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[scan window lower limit], rows of the 5 data file(s) listed in scope.runs",
+   "value": "392.49",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "diaSettings.diasqlite DiaWindowsSpecification, lowest window start of each run file in scope reads 392.49 (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-14",
+   "locators": {
+    "raw-header": "diaSettings.diasqlite DiaWindowsSpecification, lowest window start"
+   },
+   "scope": {
+    "column": "comment[scan window lower limit]",
+    "runs": [
+     {
+      "data_file": "2023_07_25_BS02_cell_BR1_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS01_cell_BR2_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS02_cell_BR3_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part1.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[scan window lower limit], rows of the 3 data file(s) listed in scope.runs",
+   "value": "408.07",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "diaSettings.diasqlite DiaWindowsSpecification, lowest window start of each run file in scope reads 408.07 (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-15",
+   "locators": {
+    "raw-header": "diaSettings.diasqlite DiaWindowsSpecification, lowest window start"
+   },
+   "scope": {
+    "column": "comment[scan window lower limit]",
+    "runs": [
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[scan window lower limit], rows of the 4 data file(s) listed in scope.runs",
+   "value": "508.99",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "diaSettings.diasqlite DiaWindowsSpecification, lowest window start of each run file in scope reads 508.99 (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-16",
+   "locators": {
+    "raw-header": "diaSettings.diasqlite DiaWindowsSpecification, lowest window start"
+   },
+   "scope": {
+    "column": "comment[scan window lower limit]",
+    "runs": [
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[scan window lower limit], rows of the 4 data file(s) listed in scope.runs",
+   "value": "733.79",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "diaSettings.diasqlite DiaWindowsSpecification, lowest window start of each run file in scope reads 733.79 (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-17",
+   "locators": {
+    "raw-header": "diaSettings.diasqlite DiaWindowsSpecification, lowest window start"
+   },
+   "scope": {
+    "column": "comment[scan window lower limit]",
+    "runs": [
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[scan window lower limit], rows of the 3 data file(s) listed in scope.runs",
+   "value": "875.12",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "diaSettings.diasqlite DiaWindowsSpecification, lowest window start of each run file in scope reads 875.12 (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-18",
+   "locators": {
+    "raw-header": "diaSettings.diasqlite DiaWindowsSpecification, lowest window start"
+   },
+   "scope": {
+    "column": "comment[scan window lower limit]",
+    "runs": [
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[scan window upper limit], rows of the 2 data file(s) listed in scope.runs",
+   "value": "1012.49",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "diaSettings.diasqlite DiaWindowsSpecification, highest window end of each run file in scope reads 1012.49 (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-19",
+   "locators": {
+    "raw-header": "diaSettings.diasqlite DiaWindowsSpecification, highest window end"
+   },
+   "scope": {
+    "column": "comment[scan window upper limit]",
+    "runs": [
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part1.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[scan window upper limit], rows of the 4 data file(s) listed in scope.runs",
+   "value": "1148.99",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "diaSettings.diasqlite DiaWindowsSpecification, highest window end of each run file in scope reads 1148.99 (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-20",
+   "locators": {
+    "raw-header": "diaSettings.diasqlite DiaWindowsSpecification, highest window end"
+   },
+   "scope": {
+    "column": "comment[scan window upper limit]",
+    "runs": [
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[scan window upper limit], rows of the 3 data file(s) listed in scope.runs",
+   "value": "1192.49",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "diaSettings.diasqlite DiaWindowsSpecification, highest window end of each run file in scope reads 1192.49 (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-21",
+   "locators": {
+    "raw-header": "diaSettings.diasqlite DiaWindowsSpecification, highest window end"
+   },
+   "scope": {
+    "column": "comment[scan window upper limit]",
+    "runs": [
+     {
+      "data_file": "2023_07_25_BS02_cell_BR1_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS01_cell_BR2_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS02_cell_BR3_diaPASEF.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[scan window upper limit], rows of the 3 data file(s) listed in scope.runs",
+   "value": "1205.12",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "diaSettings.diasqlite DiaWindowsSpecification, highest window end of each run file in scope reads 1205.12 (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-22",
+   "locators": {
+    "raw-header": "diaSettings.diasqlite DiaWindowsSpecification, highest window end"
+   },
+   "scope": {
+    "column": "comment[scan window upper limit]",
+    "runs": [
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[scan window upper limit], rows of the 4 data file(s) listed in scope.runs",
+   "value": "1213.79",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "diaSettings.diasqlite DiaWindowsSpecification, highest window end of each run file in scope reads 1213.79 (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-23",
+   "locators": {
+    "raw-header": "diaSettings.diasqlite DiaWindowsSpecification, highest window end"
+   },
+   "scope": {
+    "column": "comment[scan window upper limit]",
+    "runs": [
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[scan window upper limit], rows of the 4 data file(s) listed in scope.runs",
+   "value": "1215.38",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "diaSettings.diasqlite DiaWindowsSpecification, highest window end of each run file in scope reads 1215.38 (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-24",
+   "locators": {
+    "raw-header": "diaSettings.diasqlite DiaWindowsSpecification, highest window end"
+   },
+   "scope": {
+    "column": "comment[scan window upper limit]",
+    "runs": [
+     {
+      "data_file": "2023_1_18_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS04_500pg HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_23_BS01_500pg_HeLa_diaPASEF_100ms_control.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[scan window upper limit], rows of the 4 data file(s) listed in scope.runs",
+   "value": "1221.92",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "diaSettings.diasqlite DiaWindowsSpecification, highest window end of each run file in scope reads 1221.92 (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-25",
+   "locators": {
+    "raw-header": "diaSettings.diasqlite DiaWindowsSpecification, highest window end"
+   },
+   "scope": {
+    "column": "comment[scan window upper limit]",
+    "runs": [
+     {
+      "data_file": "2023_2_1_BS01_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS02_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS03_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS04_200pg_HeLa_diaPASEF_100ms_control.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[scan window upper limit], rows of the 4 data file(s) listed in scope.runs",
+   "value": "797.50",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "diaSettings.diasqlite DiaWindowsSpecification, highest window end of each run file in scope reads 797.50 (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-26",
+   "locators": {
+    "raw-header": "diaSettings.diasqlite DiaWindowsSpecification, highest window end"
+   },
+   "scope": {
+    "column": "comment[scan window upper limit]",
+    "runs": [
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[scan window upper limit], rows of the 3 data file(s) listed in scope.runs",
+   "value": "873.07",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "diaSettings.diasqlite DiaWindowsSpecification, highest window end of each run file in scope reads 873.07 (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-27",
+   "locators": {
+    "raw-header": "diaSettings.diasqlite DiaWindowsSpecification, highest window end"
+   },
+   "scope": {
+    "column": "comment[scan window upper limit]",
+    "runs": [
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[isolation window width], rows of the 4 data file(s) listed in scope.runs",
+   "value": "10",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "diaSettings.diasqlite DiaParametersSpecification IsolationWidth of each run file in scope reads 10 (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-28",
+   "locators": {
+    "raw-header": "diaSettings.diasqlite DiaParametersSpecification IsolationWidth"
+   },
+   "scope": {
+    "column": "comment[isolation window width]",
+    "runs": [
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[isolation window width], rows of the 10 data file(s) listed in scope.runs",
+   "value": "15",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "diaSettings.diasqlite DiaParametersSpecification IsolationWidth of each run file in scope reads 15 (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-29",
+   "locators": {
+    "raw-header": "diaSettings.diasqlite DiaParametersSpecification IsolationWidth"
+   },
+   "scope": {
+    "column": "comment[isolation window width]",
+    "runs": [
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[isolation window width], rows of the 10 data file(s) listed in scope.runs",
+   "value": "20",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "diaSettings.diasqlite DiaParametersSpecification IsolationWidth of each run file in scope reads 20 (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-30",
+   "locators": {
+    "raw-header": "diaSettings.diasqlite DiaParametersSpecification IsolationWidth"
+   },
+   "scope": {
+    "column": "comment[isolation window width]",
+    "runs": [
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_1_18_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS04_500pg HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_23_BS01_500pg_HeLa_diaPASEF_100ms_control.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[isolation window width], rows of the 7 data file(s) listed in scope.runs",
+   "value": "25",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "diaSettings.diasqlite DiaParametersSpecification IsolationWidth of each run file in scope reads 25 (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-31",
+   "locators": {
+    "raw-header": "diaSettings.diasqlite DiaParametersSpecification IsolationWidth"
+   },
+   "scope": {
+    "column": "comment[isolation window width]",
+    "runs": [
+     {
+      "data_file": "2023_07_25_BS02_cell_BR1_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS01_cell_BR2_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS02_cell_BR3_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_2_1_BS01_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS02_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS03_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS04_200pg_HeLa_diaPASEF_100ms_control.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[ms min mz], rows of the 27 data file(s) listed in scope.runs",
+   "value": "100 m/z",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata MzAcqRangeLower of each run file in scope reads 100 m/z (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-32",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata MzAcqRangeLower"
+   },
+   "scope": {
+    "column": "comment[ms min mz]",
+    "runs": [
+     {
+      "data_file": "2023_07_25_BS02_cell_BR1_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS01_cell_BR2_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS02_cell_BR3_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_1_18_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS04_500pg HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_23_BS01_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[ms min mz], rows of the 4 data file(s) listed in scope.runs",
+   "value": "300 m/z",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata MzAcqRangeLower of each run file in scope reads 300 m/z (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-33",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata MzAcqRangeLower"
+   },
+   "scope": {
+    "column": "comment[ms min mz]",
+    "runs": [
+     {
+      "data_file": "2023_2_1_BS01_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS02_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS03_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS04_200pg_HeLa_diaPASEF_100ms_control.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[ms max mz], rows of the 4 data file(s) listed in scope.runs",
+   "value": "1300 m/z",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata MzAcqRangeUpper of each run file in scope reads 1300 m/z (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-34",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata MzAcqRangeUpper"
+   },
+   "scope": {
+    "column": "comment[ms max mz]",
+    "runs": [
+     {
+      "data_file": "2023_2_1_BS01_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS02_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS03_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS04_200pg_HeLa_diaPASEF_100ms_control.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[ms max mz], rows of the 27 data file(s) listed in scope.runs",
+   "value": "1700 m/z",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata MzAcqRangeUpper of each run file in scope reads 1700 m/z (m/z); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-35",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata MzAcqRangeUpper"
+   },
+   "scope": {
+    "column": "comment[ms max mz]",
+    "runs": [
+     {
+      "data_file": "2023_07_25_BS02_cell_BR1_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS01_cell_BR2_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS02_cell_BR3_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_1_18_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS04_500pg HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_23_BS01_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[ms min im], rows of the 13 data file(s) listed in scope.runs",
+   "value": "0.6",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata OneOverK0AcqRangeLower of each run file in scope reads 0.6 (1/K0); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-36",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata OneOverK0AcqRangeLower"
+   },
+   "scope": {
+    "column": "comment[ms min im]",
+    "runs": [
+     {
+      "data_file": "2023_07_25_BS02_cell_BR1_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS01_cell_BR2_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS02_cell_BR3_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_1_18_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS04_500pg HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_23_BS01_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS01_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS02_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS03_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS04_200pg_HeLa_diaPASEF_100ms_control.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[ms min im], rows of the 7 data file(s) listed in scope.runs",
+   "value": "0.63",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata OneOverK0AcqRangeLower of each run file in scope reads 0.63 (1/K0); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-37",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata OneOverK0AcqRangeLower"
+   },
+   "scope": {
+    "column": "comment[ms min im]",
+    "runs": [
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[ms min im], rows of the 4 data file(s) listed in scope.runs",
+   "value": "0.68",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata OneOverK0AcqRangeLower of each run file in scope reads 0.68 (1/K0); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-38",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata OneOverK0AcqRangeLower"
+   },
+   "scope": {
+    "column": "comment[ms min im]",
+    "runs": [
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[ms min im], rows of the 4 data file(s) listed in scope.runs",
+   "value": "0.81",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata OneOverK0AcqRangeLower of each run file in scope reads 0.81 (1/K0); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-39",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata OneOverK0AcqRangeLower"
+   },
+   "scope": {
+    "column": "comment[ms min im]",
+    "runs": [
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[ms min im], rows of the 3 data file(s) listed in scope.runs",
+   "value": "0.87",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata OneOverK0AcqRangeLower of each run file in scope reads 0.87 (1/K0); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-40",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata OneOverK0AcqRangeLower"
+   },
+   "scope": {
+    "column": "comment[ms min im]",
+    "runs": [
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[ms max im], rows of the 4 data file(s) listed in scope.runs",
+   "value": "1.07",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata OneOverK0AcqRangeUpper of each run file in scope reads 1.07 (1/K0); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-41",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata OneOverK0AcqRangeUpper"
+   },
+   "scope": {
+    "column": "comment[ms max im]",
+    "runs": [
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[ms max im], rows of the 3 data file(s) listed in scope.runs",
+   "value": "1.1",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata OneOverK0AcqRangeUpper of each run file in scope reads 1.1 (1/K0); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-42",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata OneOverK0AcqRangeUpper"
+   },
+   "scope": {
+    "column": "comment[ms max im]",
+    "runs": [
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[ms max im], rows of the 2 data file(s) listed in scope.runs",
+   "value": "1.2",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata OneOverK0AcqRangeUpper of each run file in scope reads 1.2 (1/K0); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-43",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata OneOverK0AcqRangeUpper"
+   },
+   "scope": {
+    "column": "comment[ms max im]",
+    "runs": [
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part1.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[ms max im], rows of the 4 data file(s) listed in scope.runs",
+   "value": "1.23",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata OneOverK0AcqRangeUpper of each run file in scope reads 1.23 (1/K0); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-44",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata OneOverK0AcqRangeUpper"
+   },
+   "scope": {
+    "column": "comment[ms max im]",
+    "runs": [
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[ms max im], rows of the 3 data file(s) listed in scope.runs",
+   "value": "1.25",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata OneOverK0AcqRangeUpper of each run file in scope reads 1.25 (1/K0); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-45",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata OneOverK0AcqRangeUpper"
+   },
+   "scope": {
+    "column": "comment[ms max im]",
+    "runs": [
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[ms max im], rows of the 4 data file(s) listed in scope.runs",
+   "value": "1.3",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata OneOverK0AcqRangeUpper of each run file in scope reads 1.3 (1/K0); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-46",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata OneOverK0AcqRangeUpper"
+   },
+   "scope": {
+    "column": "comment[ms max im]",
+    "runs": [
+     {
+      "data_file": "2023_2_1_BS01_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS02_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS03_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS04_200pg_HeLa_diaPASEF_100ms_control.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[ms max im], rows of the 4 data file(s) listed in scope.runs",
+   "value": "1.32",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata OneOverK0AcqRangeUpper of each run file in scope reads 1.32 (1/K0); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-47",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata OneOverK0AcqRangeUpper"
+   },
+   "scope": {
+    "column": "comment[ms max im]",
+    "runs": [
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[ms max im], rows of the 4 data file(s) listed in scope.runs",
+   "value": "1.35",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata OneOverK0AcqRangeUpper of each run file in scope reads 1.35 (1/K0); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-48",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata OneOverK0AcqRangeUpper"
+   },
+   "scope": {
+    "column": "comment[ms max im]",
+    "runs": [
+     {
+      "data_file": "2023_1_18_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS04_500pg HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_23_BS01_500pg_HeLa_diaPASEF_100ms_control.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[ms max im], rows of the 3 data file(s) listed in scope.runs",
+   "value": "1.6",
+   "source_ids": [
+    "raw-header"
+   ],
+   "evidence": "analysis.tdf GlobalMetadata OneOverK0AcqRangeUpper of each run file in scope reads 1.6 (1/K0); read from the deposited .d.zip by HTTP range request (analysis.tdf GlobalMetadata / diaSettings.diasqlite), not from a default.",
+   "id": "run-49",
+   "locators": {
+    "raw-header": "analysis.tdf GlobalMetadata OneOverK0AcqRangeUpper"
+   },
+   "scope": {
+    "column": "comment[ms max im]",
+    "runs": [
+     {
+      "data_file": "2023_07_25_BS02_cell_BR1_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS01_cell_BR2_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS02_cell_BR3_diaPASEF.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[modification parameters], rows of the 22 data file(s) listed in scope.runs",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+   "source_ids": [
+    "dia-nn-report",
+    "pride-record",
+    "ols"
+   ],
+   "evidence": "Single-cell runs: reduction/alkylation omitted and only oxidation searched (protocol sentence + only UniMod:35 in the Xenopus DIA-NN reports). HeLa runs: carbamidomethyl fixed plus oxidation variable, alkylated with iodoacetamide (UniMod:4 present in the HeLa reports; record reports the iodoacetamide-derived residue).",
+   "id": "run-50",
+   "locators": {
+    "dia-nn-report": "Modified.Sequence column of the report named after the run group"
+   },
+   "scope": {
+    "column": "comment[modification parameters]",
+    "runs": [
+     {
+      "data_file": "2023_1_18_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS04_500pg HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_23_BS01_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_1_BS01_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS02_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS03_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS04_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[modification parameters], rows of the 22 data file(s) listed in scope.runs",
+   "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "dia-nn-report",
+    "pride-record",
+    "ols"
+   ],
+   "evidence": "Single-cell runs: reduction/alkylation omitted and only oxidation searched (protocol sentence + only UniMod:35 in the Xenopus DIA-NN reports). HeLa runs: carbamidomethyl fixed plus oxidation variable, alkylated with iodoacetamide (UniMod:4 present in the HeLa reports; record reports the iodoacetamide-derived residue).",
+   "id": "run-51",
+   "locators": {
+    "dia-nn-report": "Modified.Sequence column of the report named after the run group"
+   },
+   "scope": {
+    "column": "comment[modification parameters]",
+    "runs": [
+     {
+      "data_file": "2023_1_18_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS04_500pg HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_23_BS01_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_1_BS01_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS02_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS03_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS04_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[modification parameters], rows of the 9 data file(s) listed in scope.runs",
+   "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "dia-nn-report",
+    "pride-record",
+    "ols"
+   ],
+   "evidence": "Single-cell runs: reduction/alkylation omitted and only oxidation searched (protocol sentence + only UniMod:35 in the Xenopus DIA-NN reports). HeLa runs: carbamidomethyl fixed plus oxidation variable, alkylated with iodoacetamide (UniMod:4 present in the HeLa reports; record reports the iodoacetamide-derived residue).",
+   "id": "run-52",
+   "locators": {
+    "dia-nn-report": "Modified.Sequence column of the report named after the run group"
+   },
+   "scope": {
+    "column": "comment[modification parameters]",
+    "runs": [
+     {
+      "data_file": "2023_07_25_BS02_cell_BR1_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS01_cell_BR2_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS02_cell_BR3_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[reduction reagent], rows of the 9 data file(s) listed in scope.runs",
+   "value": "not applicable",
+   "source_ids": [
+    "pride-record",
+    "dia-nn-report",
+    "ols"
+   ],
+   "evidence": "Single-cell runs: reduction/alkylation omitted and only oxidation searched (protocol sentence + only UniMod:35 in the Xenopus DIA-NN reports). HeLa runs: carbamidomethyl fixed plus oxidation variable, alkylated with iodoacetamide (UniMod:4 present in the HeLa reports; record reports the iodoacetamide-derived residue).",
+   "id": "run-53",
+   "locators": {
+    "dia-nn-report": "Modified.Sequence column of the report named after the run group"
+   },
+   "scope": {
+    "column": "comment[reduction reagent]",
+    "runs": [
+     {
+      "data_file": "2023_07_25_BS02_cell_BR1_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS01_cell_BR2_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS02_cell_BR3_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[reduction reagent], rows of the 22 data file(s) listed in scope.runs",
+   "value": "not available",
+   "source_ids": [
+    "pride-record",
+    "dia-nn-report",
+    "ols"
+   ],
+   "evidence": "Single-cell runs: reduction/alkylation omitted and only oxidation searched (protocol sentence + only UniMod:35 in the Xenopus DIA-NN reports). HeLa runs: carbamidomethyl fixed plus oxidation variable, alkylated with iodoacetamide (UniMod:4 present in the HeLa reports; record reports the iodoacetamide-derived residue).",
+   "id": "run-54",
+   "locators": {
+    "dia-nn-report": "Modified.Sequence column of the report named after the run group"
+   },
+   "scope": {
+    "column": "comment[reduction reagent]",
+    "runs": [
+     {
+      "data_file": "2023_1_18_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS04_500pg HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_23_BS01_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_1_BS01_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS02_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS03_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS04_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[alkylation reagent], rows of the 22 data file(s) listed in scope.runs",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "pride-record",
+    "dia-nn-report",
+    "ols"
+   ],
+   "evidence": "Single-cell runs: reduction/alkylation omitted and only oxidation searched (protocol sentence + only UniMod:35 in the Xenopus DIA-NN reports). HeLa runs: carbamidomethyl fixed plus oxidation variable, alkylated with iodoacetamide (UniMod:4 present in the HeLa reports; record reports the iodoacetamide-derived residue).",
+   "id": "run-55",
+   "locators": {
+    "dia-nn-report": "Modified.Sequence column of the report named after the run group"
+   },
+   "scope": {
+    "column": "comment[alkylation reagent]",
+    "runs": [
+     {
+      "data_file": "2023_1_18_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS04_500pg HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_23_BS01_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_1_BS01_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS02_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS03_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS04_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[alkylation reagent], rows of the 9 data file(s) listed in scope.runs",
+   "value": "not applicable",
+   "source_ids": [
+    "pride-record",
+    "dia-nn-report",
+    "ols"
+   ],
+   "evidence": "Single-cell runs: reduction/alkylation omitted and only oxidation searched (protocol sentence + only UniMod:35 in the Xenopus DIA-NN reports). HeLa runs: carbamidomethyl fixed plus oxidation variable, alkylated with iodoacetamide (UniMod:4 present in the HeLa reports; record reports the iodoacetamide-derived residue).",
+   "id": "run-56",
+   "locators": {
+    "dia-nn-report": "Modified.Sequence column of the report named after the run group"
+   },
+   "scope": {
+    "column": "comment[alkylation reagent]",
+    "runs": [
+     {
+      "data_file": "2023_07_25_BS02_cell_BR1_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS01_cell_BR2_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS02_cell_BR3_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[fraction identifier], rows of the 21 data file(s) listed in scope.runs",
+   "value": "1",
+   "source_ids": [
+    "pride-files",
+    "raw-header"
+   ],
+   "evidence": "Value 1 for single-segment runs and the first complementary Eco-diaPASEF segment; value 2 for the *_part2 file, whose method (\"Eco-diaPASEF part 2.m\"/\"part 2.m\") covers the complementary m/z - 1/K0 windows of the same sample.",
+   "id": "run-frac-1",
+   "locators": {
+    "pride-files": "evidence/files.json file name tokens part1/part2",
+    "raw-header": "analysis.tdf GlobalMetadata MethodName"
+   },
+   "scope": {
+    "column": "comment[fraction identifier]",
+    "runs": [
+     {
+      "data_file": "2023_07_25_BS02_cell_BR1_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS01_cell_BR2_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS02_cell_BR3_diaPASEF.d"
+     },
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part1.d"
+     },
+     {
+      "data_file": "2023_1_18_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS03_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_19_BS04_500pg HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_23_BS01_500pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_1_BS01_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS02_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS03_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_1_BS04_200pg_HeLa_diaPASEF_100ms_control.d"
+     },
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part1.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "location": "comment[fraction identifier], rows of the 10 data file(s) listed in scope.runs",
+   "value": "2",
+   "source_ids": [
+    "pride-files",
+    "raw-header"
+   ],
+   "evidence": "Value 1 for single-segment runs and the first complementary Eco-diaPASEF segment; value 2 for the *_part2 file, whose method (\"Eco-diaPASEF part 2.m\"/\"part 2.m\") covers the complementary m/z - 1/K0 windows of the same sample.",
+   "id": "run-frac-2",
+   "locators": {
+    "pride-files": "evidence/files.json file name tokens part1/part2",
+    "raw-header": "analysis.tdf GlobalMetadata MethodName"
+   },
+   "scope": {
+    "column": "comment[fraction identifier]",
+    "runs": [
+     {
+      "data_file": "2023_07_26_BS03_cell_BR1_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_07_27_BS02_cell_BR3_Eco_diaPASEF_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS02_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS03_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_1_23_BS04_500pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_2_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_2_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_3_BS02_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     },
+     {
+      "data_file": "2023_2_6_BS03_200pg_HeLa_EcodiaPASEF_100ms_part2.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  }
+ ],
+ "limitations": [
+  "The publication Methods are not readable: Anal. Chem. DOI 10.1021/acs.analchem.6c03247 (PMID 43010550) is paywalled (ACS full text and SI return HTTP 403), no preprint or author repository exists, so only the Europe PMC abstract and the PRIDE protocols were available. Instrument, acquisition scheme, isolation protocol and dissociation method therefore rest on the RAW method files and the PRIDE texts.",
+  "No search-parameter file is deposited (DIA-NN 2.5 in library-free mode is all the data processing protocol says), so comment[precursor mass tolerance] and comment[fragment mass tolerance] stay not available. parse_sdrf convert-openms stops on that sentinel, so the SDRF cannot be converted to OpenMS/quantms input as is (recorded in PXD076539.validation.txt).",
+  "The meaning of the BSxx tokens in the file names is not documented anywhere; they are treated as injection/well labels of one digest standard (HeLa) or cell tags (Xenopus), and the biological/technical replicate numbering is derived from them. The abstract calls the four 200 pg Eco runs \"4 technical replicates\", which is what the table encodes.",
+  "One Eco archive disagrees with its own name: 2023_07_26_BS04_cell_BR2_Eco_diaPASEF_part1.d was acquired with the method saved as \"2023_7_25_Eco-diaPASEF part 2.m\" (its analysis.tdf and diaSettings therefore hold part-2 settings). The per-run comment values come from that RAW header, not from the \"part1\" token, so this row carries part-2 scan windows; it is still searched in the P1 report group.",
+  "characteristics[developmental stage] = \"NF stage 9\" is the Xenopus (Nieuwkoop-Faber) stage numbering; XAO:1000019 names it, but the column ontology map expects UBERON/HsapDv, so parse_sdrf keeps warning. The bare label is required by the structure rule for characteristics, so the accession could not be kept in the file.",
+  "The cell-lines template cannot be declared beside vertebrates (its required characteristics[cell line] allows no reserved word, and the Xenopus rows cannot name a cell line); the HeLa identity is therefore carried by characteristics[cell type] = \"HeLa cell\" (CLO:0003684, Cellosaurus CVCL_0030) and the source names.",
+  "Thirty of the 31 raw archives exceed the 500 MB download limit (the largest is 4.3 GB) and none was downloaded whole: the zip central directory, analysis.tdf GlobalMetadata, the acquisition method XML and diaSettings.diasqlite of each run were read with HTTP range requests (see scratchpad/PXD076539/scan.py, meta.py).",
+  "No provenance record was written: the independent review is handed to the external sdrf-adversarial-review runner (status REVIEW_PENDING_EXTERNAL), which owns the review/gate entries."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[single cell isolation protocol]",
+   "reason": "manual picking is inferred from manual dissection of the animal-cap region and manual handling of 500 nL aliquots; the deposit names no isolation instrument (no FACS, cellenONE or microfluidics).",
+   "candidate_sources": [
+    "publication Methods and SI (paywalled)",
+    "pride-record"
+   ]
+  },
+  {
+   "column": "characteristics[disease]",
+   "reason": "normal is asserted for the stage-9 Xenopus embryos because no treatment or disease is stated; no source says it explicitly.",
+   "candidate_sources": [
+    "publication Methods",
+    "pride-record"
+   ]
+  },
+  {
+   "column": "comment[dissociation method]",
+   "reason": "collision-induced dissociation is taken from the Bruker method XML (fragmentation mode 0, collision-energy ramping, in-source CID off); no source states whether the beam-type qualifier (MS:1000422) applies, and the collision-cell CID of a timsTOF is often annotated as beam-type CID.",
+   "candidate_sources": [
+    "publication Methods",
+    "Bruker timsTOF Pro manual for MSMSManual_ListFragmentationMode"
+   ]
+  },
+  {
+   "column": "comment[fraction identifier]",
+   "reason": "part1/part2 of an Eco run are two consecutive acquisitions (acquisition timestamps ~30 min apart) of the same sample that cover complementary m/z - 1/K0 segments and are searched separately; they are encoded as two fractions rather than two technical replicates.",
+   "candidate_sources": [
+    "publication Methods",
+    "dia-nn-report"
+   ]
+  },
+  {
+   "column": "characteristics[cell identifier]",
+   "reason": "identifiers are derived from the file-name tokens (BS0x_cell_BR#_<date>); the deposit does not document a cell-ID scheme.",
+   "candidate_sources": [
+    "publication Methods",
+    "pride-files"
+   ]
+  },
+  {
+   "column": "comment[ms min im]",
+   "reason": "OneOverK0AcqRange of the method (0.60-1.60 for the conventional Xenopus runs) is the instrument-wide acquisition range and is wider than the diaPASEF window range (0.61-1.35); both are in the RAW header, only the former is a method setting.",
+   "candidate_sources": [
+    "raw-header"
+   ]
+  },
+  {
+   "column": "characteristics[organism]",
+   "reason": "the record enumerates only Xenopus laevis although 22 of 31 runs are a human HeLa digest standard; kept as annotated because the protocol and the search databases state HeLa, but a curator may prefer to keep the record field authoritative.",
+   "candidate_sources": [
+    "pride-record",
+    "publication"
+   ]
+  }
+ ]
+}

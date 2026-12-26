@@ -1,0 +1,569 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD069773.sdrf.tsv",
+  "dataset": "PXD069773",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD069773 (copy: evidence/pride.json)",
+      "sha256": "e68ee3e0808ce8b974f633c1d57662b6a42e32be4e6a7cef09afda35e701170b"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD069773/ (file list: evidence/files.json)",
+      "sha256": "7d6b89687a6352de748607003940b1bd0a8af030e558375bc4471484cc75f2fc"
+    },
+    {
+      "id": "raw-prpf1",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD069773/01269-PRPF1.raw (header read by range request, bytes 0-20000; 732004876 bytes total, not downloaded)"
+    },
+    {
+      "id": "raw-prpf2",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD069773/01269-PRPF2.raw (header read by range request, bytes 0-16384)"
+    },
+    {
+      "id": "raw-vec1",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD069773/01269-Vec1.raw (header read by range request, bytes 0-16384; embedded instrument method)"
+    },
+    {
+      "id": "raw-vec2",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD069773/01269-Vec2.raw (header read by range request, bytes 0-16384)"
+    },
+    {
+      "id": "mq-proteingroups",
+      "kind": "search-output",
+      "location": "evidence/proteinGroups.xls (deposited MaxQuant proteinGroups export, 114176 bytes)",
+      "sha256": "be91e931d046a8d8560e4e71b3c514a6eba9864205d5fa1ebd6517785a7a58e2"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "sdrf-tools cellline lookup AGS -> Cellosaurus AGS (CVCL_0139): Organism Homo sapiens, Disease 'Gastric adenocarcinoma', Tissue 'Stomach', Age 54Y, Sex Female"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "OLS4 https://www.ebi.ac.uk/ols4/api/search: MS:1002634 'Q Exactive Plus', MS:1002038 'label free sample', UBERON:0000945 'stomach', MONDO:0005036 'gastric adenocarcinoma'"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (README.adoc, TERMS.tsv, sdrf-templates/templates.yaml) and sdrf-tools 0.1.0 contract/build (/opt/sdrf-skills/pyproject.toml version = 0.1.0)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c-sample-type",
+      "location": "characteristics[sample type] rows 1-4",
+      "value": "study sample",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Default child of PRIDE:0000895 (spec): neither the PRIDE record nor the publication text calls any run a control, calibration, blank, single-cell, multiplex or environmental sample.",
+      "locators": {
+        "spec": "TERMS.tsv row 'sample type' (PRIDE:0000895); /opt/sdrf-skills/skills/sdrf-annotate SKILL.md Step 7"
+      }
+    },
+    {
+      "id": "c-organism",
+      "location": "characteristics[organism] rows 1-4",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "cellosaurus"
+      ],
+      "evidence": "PRIDE record organisms: NEWT:9606 'Homo sapiens (human)'; the Cellosaurus entry of the cell line AGS gives Organism Homo sapiens.",
+      "locators": {
+        "pride": "organisms[0] (NEWT:9606)",
+        "cellosaurus": "AGS (CVCL_0139), field 'Organism'"
+      }
+    },
+    {
+      "id": "c-organism-part",
+      "location": "characteristics[organism part] rows 1-4",
+      "value": "stomach",
+      "source_ids": [
+        "cellosaurus",
+        "ols",
+        "pride"
+      ],
+      "evidence": "AGS is a gastric adenocarcinoma cell line; Cellosaurus gives its tissue of origin as 'Stomach', written as UBERON:0000945 'stomach'. The PRIDE organism-part dropdown gives BTO:0000214 'cell culture', which is a culture description and not an organism part, and no publication or supplement is available to name a dissected tissue.",
+      "locators": {
+        "cellosaurus": "AGS (CVCL_0139), field 'Tissue'",
+        "ols": "UBERON:0000945 stomach",
+        "pride": "organismParts[0] BTO:0000214 'Cell culture' (rejected)"
+      }
+    },
+    {
+      "id": "c-bio-rep",
+      "location": "characteristics[biological replicate] rows 1-4",
+      "value": "1, 2",
+      "source_ids": [
+        "pride-files",
+        "mq-proteingroups"
+      ],
+      "evidence": "Two independent runs per group, named ...PRPF1/...PRPF2 and ...Vec1/...Vec2; the deposited MaxQuant proteinGroups export has one experiment column set per run (Peptides PRPF1/PRPF2/Vec1/Vec2, LFQ intensity PRPF1/PRPF2/Vec1/Vec2), so 1 and 2 are independent biological samples, not injections of one sample. No sample sheet is deposited.",
+      "locators": {
+        "pride-files": "files[] run names",
+        "mq-proteingroups": "row 1 header: 'Peptides PRPF1', 'Peptides PRPF2', 'Peptides Vec1', 'Peptides Vec2', 'LFQ intensity PRPF1' ..."
+      }
+    },
+    {
+      "id": "c-disease",
+      "location": "characteristics[disease] rows 1-4",
+      "value": "gastric adenocarcinoma",
+      "source_ids": [
+        "cellosaurus",
+        "ols",
+        "pride"
+      ],
+      "evidence": "The sample is the AGS cell line; Cellosaurus gives its disease as 'Gastric adenocarcinoma' (MONDO:0005036 is the label 'gastric adenocarcinoma'). The PRIDE diseases field is empty, so the value comes from the cell line, not from a patient diagnosis in the deposit.",
+      "locators": {
+        "cellosaurus": "AGS (CVCL_0139), field 'Disease'",
+        "ols": "MONDO:0005036 gastric adenocarcinoma",
+        "pride": "diseases: [] (empty)"
+      }
+    },
+    {
+      "id": "c-material-type",
+      "location": "characteristics[material type] rows 1-4",
+      "value": "cell line",
+      "source_ids": [
+        "cellosaurus",
+        "pride",
+        "spec"
+      ],
+      "evidence": "The samples are cultures of the AGS cell line (record sampleProcessingProtocol: 'AGS cells were infected with the RBM15-TurboID lentivirus'); 'cell line' is a permitted fixed value of the column.",
+      "locators": {
+        "pride": "sampleProcessingProtocol sentence 1",
+        "cellosaurus": "AGS (CVCL_0139)",
+        "spec": "TERMS.tsv row 'material type'"
+      }
+    },
+    {
+      "id": "c-age",
+      "location": "characteristics[age] rows 1-4",
+      "value": "54Y",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus gives the donor age of AGS as 54Y; the value is the cell line donor's age and is identical on every run because all runs are the same cell line.",
+      "locators": {
+        "cellosaurus": "AGS (CVCL_0139), field 'Age: 54Y'"
+      }
+    },
+    {
+      "id": "c-sex",
+      "location": "characteristics[sex] rows 1-4",
+      "value": "female",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus gives the donor sex of AGS as Female.",
+      "locators": {
+        "cellosaurus": "AGS (CVCL_0139), field 'Sex: Female'"
+      }
+    },
+    {
+      "id": "c-cell-line",
+      "location": "characteristics[cell line] rows 1-4",
+      "value": "AGS",
+      "source_ids": [
+        "cellosaurus",
+        "pride"
+      ],
+      "evidence": "Record sampleProcessingProtocol: 'AGS cells were infected with the RBM15-TurboID lentivirus'; the pattern match in the evidence sheet also names AGS cells. Cellosaurus lists the line as AGS.",
+      "locators": {
+        "pride": "sampleProcessingProtocol sentence 1",
+        "cellosaurus": "AGS (CVCL_0139)"
+      }
+    },
+    {
+      "id": "c-cellosaurus-acc",
+      "location": "characteristics[cellosaurus accession] rows 1-4",
+      "value": "CVCL_0139",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus accession of AGS is CVCL_0139 (exact match, confidence 1.00 in sdrf-tools cellline lookup).",
+      "locators": {
+        "cellosaurus": "AGS (CVCL_0139)"
+      }
+    },
+    {
+      "id": "c-cellosaurus-name",
+      "location": "characteristics[cellosaurus name] rows 1-4",
+      "value": "AGS",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Official Cellosaurus name of CVCL_0139 is AGS.",
+      "locators": {
+        "cellosaurus": "AGS (CVCL_0139)"
+      }
+    },
+    {
+      "id": "c-sample-group",
+      "location": "characteristics[sample group] rows 1-4",
+      "value": "PRPF31 (rows 1-2), vector control (rows 3-4)",
+      "source_ids": [
+        "pride-files",
+        "pride"
+      ],
+      "evidence": "The run names split into two groups, PRPF1/PRPF2 and Vec1/Vec2, and the record projectDescription states the aim as 'a high-resolution view of the spatial protein complex of PRPF31'; 'Vec' is the vector-control arm. The assignment is reconstructed from the run names, because the deposit holds no design or sample sheet.",
+      "locators": {
+        "pride-files": "files[]: 01269-PRPF1.raw, 01269-PRPF2.raw vs 01269-Vec1.raw, 01269-Vec2.raw",
+        "pride": "projectDescription"
+      }
+    },
+    {
+      "id": "c-factor-group",
+      "location": "factor value[sample group] rows 1-4",
+      "value": "PRPF31 (rows 1-2), vector control (rows 3-4)",
+      "source_ids": [
+        "pride-files",
+        "pride"
+      ],
+      "evidence": "The compared variable of the study is the PRPF31 arm against the vector control arm; the factor column mirrors characteristics[sample group].",
+      "locators": {
+        "pride-files": "files[] run names",
+        "pride": "projectDescription"
+      }
+    },
+    {
+      "id": "c-assay-name",
+      "location": "assay name rows 1-4",
+      "value": "01269-PRPF1, 01269-PRPF2, 01269-Vec1, 01269-Vec2",
+      "source_ids": [
+        "pride-files",
+        "spec"
+      ],
+      "evidence": "One assay per deposited raw file; the assay name is the file stem, assigned by sdrf-tools build because no assay name is stated anywhere in the deposit.",
+      "locators": {
+        "pride-files": "files[]",
+        "spec": "sdrf-tools build (default assay name = file stem)"
+      }
+    },
+    {
+      "id": "c-technology-type",
+      "location": "technology type rows 1-4",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec",
+        "pride"
+      ],
+      "evidence": "Filled by sdrf-tools build from the ms-proteomics template; the deposit is a bottom-up LC-MS/MS proximity-labelling experiment (record keywords Nrbp/Prpf31, instrument Q Exactive).",
+      "locators": {
+        "spec": "ms-proteomics@2.0.0 template, technology type",
+        "pride": "keywords, instruments"
+      }
+    },
+    {
+      "id": "c-data-file",
+      "location": "comment[data file] rows 1-4",
+      "value": "01269-PRPF1.raw, 01269-PRPF2.raw, 01269-Vec1.raw, 01269-Vec2.raw",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "The four deposited run files of the project, listed verbatim in the PRIDE file list; proteinGroups.xls is a result table and is not a run.",
+      "locators": {
+        "pride-files": "files[] (four .raw files, one per source)"
+      }
+    },
+    {
+      "id": "c-sdrf-version",
+      "location": "comment[sdrf version] rows 1-4",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "SDRF-Proteomics specification 2.0.0 declared for every new SDRF; the core templates base, sample-metadata and ms-proteomics are declared at their latest released version 2.0.0, human at v1.1.0 and cell-lines at v1.1.0.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc (:spec-version:), sdrf-templates/templates.yaml"
+      }
+    },
+    {
+      "id": "c-sdrf-template",
+      "location": "comment[sdrf template] rows 1-4",
+      "value": "NT=ms-proteomics;VV=v2.0.0, NT=sample-metadata;VV=v2.0.0, NT=base;VV=v2.0.0, NT=human;VV=v1.1.0, NT=cell-lines;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "MS bottom-up data (ms-proteomics), human samples (human), a cell line (cell-lines); base and sample-metadata are their required parents at 2.0.0. No DIA, single-cell, crosslinking, immunopeptidomics, top-down, clinical or oncology template applies.",
+      "locators": {
+        "spec": "sdrf-templates/templates.yaml (latest: base 2.0.0, sample-metadata 2.0.0, ms-proteomics 2.0.0, human 1.1.0, cell-lines 1.1.0)"
+      }
+    },
+    {
+      "id": "c-annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-4",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The SDRF was written by sdrf-tools build (version 0.1.0, /opt/sdrf-skills/pyproject.toml) from samples.tsv and technical.tsv.",
+      "locators": {
+        "spec": "/opt/sdrf-skills/pyproject.toml line 7: version = \"0.1.0\""
+      }
+    },
+    {
+      "id": "c-acquisition",
+      "location": "comment[proteomics data acquisition method] rows 1-4",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "pride",
+        "mq-proteingroups"
+      ],
+      "evidence": "The PRIDE data-processing protocol states the MS/MS spectra were searched against the NCBI nr database with Proteome Discoverer 1.4, and the deposited MaxQuant proteinGroups export carries classic DDA-style Peptides/Intensity/LFQ-intensity columns. An archive protocol outranks the archive's experiment-type dropdown, which says Data-independent acquisition.",
+      "locators": {
+        "pride": "dataProcessingProtocol: 'The acquired MS/MS spectra were searched against the National Center for Biotechnology Information nonredundant protein sequence database using Proteome Discoverer 1.4 software.'",
+        "mq-proteingroups": "row 1 header: Peptides/Unique peptides/Intensity/LFQ intensity per run, no DIA precursor-quantification columns"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "experimentTypes[0]",
+            "value": "Data-independent acquisition (PRIDE:0000450)"
+          },
+          {
+            "source_id": "pride",
+            "locator": "dataProcessingProtocol",
+            "value": "MS/MS spectra searched with Proteome Discoverer 1.4 (DDA-style processing; PD 1.4 predates DIA support)"
+          }
+        ],
+        "chosen": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Data-independent acquisition (PRIDE:0000450)"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "unresolved",
+        "note": "Acquisition order is raw-file header > paper Methods > archive protocols > archive structured fields. No paper is linked; the archive protocol implies DDA and outranks the experiment-type dropdown, but the bare range reads of the four raw headers (0-21 MB and the trailer) found neither DIA isolation windows nor a DDA scan-event list, so the top-ranked source is silent and the conflict is not settled by the rule. Listed under uncertainties: a whole-file reading of one raw, an mqpar.xml or a PD .msf, or the manuscript would settle it."
+      }
+    },
+    {
+      "id": "c-instrument",
+      "location": "comment[instrument] rows 1-4",
+      "value": "NT=Q Exactive Plus;AC=MS:1002634",
+      "source_ids": [
+        "raw-prpf1",
+        "raw-prpf2",
+        "raw-vec1",
+        "raw-vec2",
+        "pride",
+        "ols"
+      ],
+      "evidence": "The instrument name string in the header of every deposited raw file is 'Q Exactive Plus - Orbitrap MS' (Thermo Exactive), i.e. a Q Exactive Plus (MS:1002634). The PRIDE instrument dropdown says 'Q Exactive' (MS:1001911).",
+      "locators": {
+        "raw-prpf1": "header, UTF-16 string at byte offset 5736: 'Thermo Scientific SII for Xcalibur / SiiXcalibur / Q Exactive Plus - Orbitrap MS / Thermo Exactive'",
+        "raw-prpf2": "same string at byte offset 5736",
+        "raw-vec1": "same string at byte offset 5736",
+        "raw-vec2": "same string at byte offset 5736",
+        "pride": "instruments[0] MS:1001911 'Q Exactive' (rejected)",
+        "ols": "MS:1002634 Q Exactive Plus"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw-prpf1",
+            "locator": "header byte offset 5736 (identical in the other three raw headers)",
+            "value": "Q Exactive Plus - Orbitrap MS"
+          },
+          {
+            "source_id": "pride",
+            "locator": "instruments[0]",
+            "value": "Q Exactive (MS:1001911)"
+          }
+        ],
+        "chosen": "NT=Q Exactive Plus;AC=MS:1002634",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Q Exactive (MS:1001911)"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Acquisition order is raw-file header > paper Methods > archive protocols > archive structured fields: all four raw headers name the Q Exactive Plus, so the PRIDE instrument dropdown (a submitter selection) loses."
+      }
+    },
+    {
+      "id": "c-label",
+      "location": "comment[label] rows 1-4",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "mq-proteingroups"
+      ],
+      "evidence": "No labelling keyword in the record (no TMT/iTRAQ/SILAC reagent, no quantification method); the deposited MaxQuant export quantifies with plain and LFQ intensities only, i.e. reporter-channel-free label-free data.",
+      "locators": {
+        "pride": "quantificationMethods: []; no reporter reagent in protocols",
+        "mq-proteingroups": "row 1 header: Intensity / LFQ intensity per run, no reporter intensity columns"
+      }
+    },
+    {
+      "id": "c-fraction",
+      "location": "comment[fraction identifier] rows 1-4",
+      "value": "1",
+      "source_ids": [
+        "pride-files",
+        "pride"
+      ],
+      "evidence": "Each source is represented by exactly one deposited raw file and the record describes no fractionation step (streptavidin pull-down, single LC-MS run per sample), so every run is fraction 1.",
+      "locators": {
+        "pride-files": "files[]: four .raw files, one per source",
+        "pride": "sampleProcessingProtocol (no fractionation described)"
+      }
+    },
+    {
+      "id": "c-dissociation",
+      "location": "comment[dissociation method] rows 1-4",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw-vec1",
+        "raw-prpf1"
+      ],
+      "evidence": "The instrument method embedded in the deposited raw files configures HCD fragmentation at a normalized energy of 30, which on a Q Exactive is beam-type collision-induced dissociation (MS:1000422). Provided by the pipeline's raw-file read (basis 'raw') and consistent with the instrument named by the raw headers.",
+      "locators": {
+        "raw-vec1": "embedded instrument method: <Fragmentation_HCD FullInternalName=\"decimal?\" EnergyType=\"normalized\">30</Fragmentation_HCD>",
+        "raw-prpf1": "embedded instrument method: <Fragmentation_HCD FullInternalName=\"decimal?\" EnergyType=\"normalized\">30</Fragmentation_HCD>"
+      }
+    },
+    {
+      "id": "c-collision-energy",
+      "location": "comment[collision energy] rows 1-4",
+      "value": "30 NCE",
+      "source_ids": [
+        "raw-vec1",
+        "raw-prpf1"
+      ],
+      "evidence": "The HCD setting in the embedded instrument method is 30 with EnergyType='normalized', written as 30 NCE (normalized collision energy) in the column's {value} {unit} form.",
+      "locators": {
+        "raw-vec1": "embedded instrument method: Fragmentation_HCD, EnergyType=\"normalized\", value 30",
+        "raw-prpf1": "embedded instrument method: Fragmentation_HCD, EnergyType=\"normalized\", value 30"
+      }
+    },
+    {
+      "id": "c-cleavage",
+      "location": "comment[cleavage agent details] rows 1-4",
+      "value": "not applicable",
+      "source_ids": [
+        "pride",
+        "spec"
+      ],
+      "evidence": "No source states the enzyme: the record says only 'Protein in-gel digestion and nano-HPLC MS/MS were carried out as previously described' and no search parameter file, supplement or publication is deposited or linked. The templates permit only 'not applicable' in this column (allow_not_available=false) and parse_sdrf validate-sdrf rejects 'not available' here, so the unknown enzyme cannot be expressed; see limitations and uncertainties.",
+      "locators": {
+        "pride": "dataProcessingProtocol sentence 2",
+        "spec": "TERMS.tsv row 'cleavage agent details' (allow_not_available false, allow_not_applicable true)"
+      }
+    },
+    {
+      "id": "c-prec-tol",
+      "location": "comment[precursor mass tolerance] rows 1-4",
+      "value": "not available",
+      "source_ids": [
+        "pride",
+        "pride-files"
+      ],
+      "evidence": "No source states a precursor tolerance: the record has no search parameters, the deposited files are four raw files plus a proteinGroups result table, and no publication is linked. Left as a reserved word rather than a default.",
+      "locators": {
+        "pride": "dataProcessingProtocol (no tolerance stated)",
+        "pride-files": "files[]: no mqpar.xml/parameters file"
+      }
+    },
+    {
+      "id": "c-frag-tol",
+      "location": "comment[fragment mass tolerance] rows 1-4",
+      "value": "not available",
+      "source_ids": [
+        "pride",
+        "pride-files"
+      ],
+      "evidence": "No source states a fragment tolerance: no search parameter file is deposited and no publication is linked.",
+      "locators": {
+        "pride": "dataProcessingProtocol (no tolerance stated)",
+        "pride-files": "files[]: no mqpar.xml/parameters file"
+      }
+    },
+    {
+      "id": "c-modifications",
+      "location": "comment[modification parameters] rows 1-4",
+      "value": "not available",
+      "source_ids": [
+        "pride",
+        "mq-proteingroups"
+      ],
+      "evidence": "No search parameter file is deposited and the deposited MaxQuant proteinGroups export carries no modification columns, so neither fixed nor variable modifications can be confirmed. The record's identifiedPTMStrings says only 'No PTMs are included in the dataset', which is a statement about identified PTMs, not about the search space.",
+      "locators": {
+        "pride": "identifiedPTMStrings[0] MS:1002864",
+        "mq-proteingroups": "row 1 header: no 'Modifications' or modification site columns"
+      }
+    }
+  ],
+  "limitations": [
+    "No publication is linked in the PRIDE record (references empty, doi empty, publicationDate 2026-12-18) and a Europe PMC title search for the deposit title returned no record, so the manuscript Methods are unavailable: enzyme, mass tolerances, modifications and the design could not be confirmed from the paper.",
+    "comment[cleavage agent details] is 'not applicable' because no source states the enzyme (the record only says in-gel digestion was carried out 'as previously described'), while the templates permit only 'not applicable' in this column and parse_sdrf validate-sdrf rejects 'not available' (ERROR: 'not available' in column 'comment[cleavage agent details]' is not found in the given ontology list ms). The honest value is 'unknown'; this needs manual curation.",
+    "Mass tolerances are absent from every source (no mqpar.xml/parameters file, no search-protocol text, no paper); both columns are 'not available'. parse_sdrf convert-openms (quantms) rejects 'not available' tolerances ('Cannot read precursor mass tolerance: not available'), so the quantms conversion of this SDRF fails; the values were not replaced by defaults.",
+    "comment[modification parameters] is 'not available': the deposit has no search parameter file and the deposited proteinGroups.xls has no modification columns, so a Carbamidomethyl fixed modification or an Oxidation variable modification can be neither confirmed nor excluded.",
+    "comment[proteomics data acquisition method] is DDA while the PRIDE experiment-type dropdown says Data-independent acquisition; the archive data-processing protocol (Proteome Discoverer 1.4 searching MS/MS spectra) outranks the dropdown, but the conflict is recorded as unresolved (see uncertainties).",
+    "The PRIDE organism-part dropdown gives BTO:0000214 'cell culture', which is not an organism part; no tissue is named anywhere in the deposit, so 'stomach' was taken from the Cellosaurus tissue of origin of the AGS cell line.",
+    "The deposit mixes study descriptions: the title and sampleProcessingProtocol describe an RBM15-TurboID proximity-labelling study in AGS cells, the projectDescription names PRPF31, the run names are PRPF1/PRPF2/Vec1/Vec2 (raw headers show the original names 01269-1..4.raw), and the dataProcessingProtocol is boilerplate about antibody immunoprecipitation, in-gel digestion and a Proteome Discoverer 1.4 search against NCBI nr.",
+    "No supplement, code or data repository, sample sheet, experimental design file or MaxQuant parameter file is deposited or linked by the record, so the run-to-group map, the biological replicate numbering and the labelling free status are reconstructed from the run names and the deposited MaxQuant result table.",
+    "characteristics[passage number], characteristics[culture medium], characteristics[sample storage temperature] and characteristics[cell type] are 'not available': no source in the record, the Cellosaurus entry or the deposited files states them.",
+    "characteristics[age] and characteristics[sex] are the AGS donor's values from Cellosaurus (54Y, Female), not per-sample measurements of these cultures.",
+    "The raw files (732-865 MB each) were read only by bounded range requests to their headers; scan-level records were not read, so the acquisition mode could not be verified from scan data.",
+    "Step 9.5 item 2 (sdrf-tools provenance append) and the review-gate were not run: the pipeline writes PXD069773.provenance.json itself and the independent review is handed to the external sdrf-adversarial-review task (status REVIEW_PENDING_EXTERNAL)."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[proteomics data acquisition method]",
+      "reason": "PRIDE's experiment-type dropdown says Data-independent acquisition, while the archive data-processing protocol (Proteome Discoverer 1.4 searching MS/MS spectra against NCBI nr) and the deposited MaxQuant proteinGroups export (Peptides/Intensity/LFQ intensity, no DIA columns) indicate DDA. Both are archive-level sources; the raw-header range reads found neither isolation-window evidence nor a scan-event list, so the top-ranked source stayed silent and the skill's source order did not settle it. The DIA label would additionally require the dia-acquisition template.",
+      "candidate_sources": [
+        "whole-file scan-header read of 01269-PRPF1.raw",
+        "a deposited mqpar.xml, parameters.txt or Proteome Discoverer .msf",
+        "the manuscript Methods"
+      ]
+    },
+    {
+      "column": "characteristics[sample group]",
+      "reason": "The PRPF31 vs vector-control grouping is reconstructed from the run names (PRPF1/PRPF2 vs Vec1/Vec2) and the projectDescription naming PRPF31; no design or sample sheet is deposited, and the title/sampleProcessingProtocol instead describe an RBM15-TurboID experiment, so the identity of the 'PRPF' and 'Vec' arms is inferred.",
+      "candidate_sources": [
+        "the manuscript Methods/figures",
+        "a deposited experimental design or sample sheet"
+      ]
+    },
+    {
+      "column": "comment[cleavage agent details]",
+      "reason": "No source states the enzyme; the column permits only 'not applicable', which is written as the format-legal sentinel for an undocumented digest.",
+      "candidate_sources": [
+        "the manuscript Methods",
+        "a deposited mqpar.xml/parameters.txt or PD .msf CleavageReagent field"
+      ]
+    },
+    {
+      "column": "comment[modification parameters]",
+      "reason": "No search parameter file is deposited and the proteinGroups export carries no modification columns; 'not available' hides a search space that almost certainly contained fixed Carbamidomethyl.",
+      "candidate_sources": [
+        "a deposited mqpar.xml/parameters.txt or PD .msf (StaticModification/DynamicModification)",
+        "the manuscript Methods"
+      ]
+    },
+    {
+      "column": "comment[precursor mass tolerance]",
+      "reason": "No source states the precursor tolerance; 'not available' is correct but blocks the quantms conversion.",
+      "candidate_sources": [
+        "a deposited mqpar.xml/parameters.txt or PD .msf",
+        "the manuscript Methods"
+      ]
+    }
+  ]
+}

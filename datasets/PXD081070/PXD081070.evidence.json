@@ -1,0 +1,526 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD081070.sdrf.tsv",
+ "dataset": "PXD081070",
+ "sources": [
+  {
+   "id": "pride-record",
+   "kind": "repository",
+   "location": "evidence/pride.json \u2014 PRIDE project record PXD081070 (https://www.ebi.ac.uk/pride/archive/projects/PXD081070)"
+  },
+  {
+   "id": "pride-files",
+   "kind": "repository",
+   "location": "evidence/files.json \u2014 deposited file list of PXD081070 (24 Bruker .d archives + 2 FASTA + 2 FragPipe result archives, https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD081070/)"
+  },
+  {
+   "id": "publication-abstract",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt \u2014 Pavlovic A, Rotreklova M, Chamrad I, Lenobel R, J Exp Bot, doi 10.1093/jxb/erag560, PMID 42973213; abstract only (no open full text in Europe PMC; the publisher PDF is behind a Cloudflare challenge)"
+  },
+  {
+   "id": "fragpipe-brome",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD081070/DDASemiTR_Brome.zip \u2014 fragger_dda_plus.params, fragpipe.workflow, experiment_annotation.tsv, fragpipe-files.fp-manifest, log_2026-03-05_10-53-09.txt"
+  },
+  {
+   "id": "fragpipe-brome-swissprot",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD081070/DDAsemiTR_Brome-SwissP.zip \u2014 fragger_dda_plus.params, fragpipe.workflow, experiment_annotation.tsv, log_2026-04-22_17-05-54.txt"
+  },
+  {
+   "id": "sdrf-spec",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc (:spec-version: 2.0.0) and sdrf-templates/templates.yaml (ms-proteomics 2.0.0, plants 1.1.0)"
+  },
+  {
+   "id": "ols-bto",
+   "kind": "ontology",
+   "location": "OLS4 https://www.ebi.ac.uk/ols4/ontologies/bto/terms?iri=http://purl.obolibrary.org/obo/BTO_0000346 \u2014 BTO:0000346 'digestive juice', synonym 'digestive fluid'"
+  }
+ ],
+ "claims": [
+  {
+   "id": "source-name",
+   "location": "source name rows 1-24",
+   "value": "Brocchinia_reducta_tank_fluid_<condition>",
+   "source_ids": [
+    "pride-record",
+    "fragpipe-brome"
+   ],
+   "evidence": "One source name per deposited condition code; the PRIDE project description says the study analysed 'the protein composition of B. reducta tank fluid'. FragPipe's experiment_annotation.tsv treats each of the 6 TIM numbers (one per condition code) as one sample ('condition' column, 'replicate' = 1 for all four files).",
+   "locators": {
+    "pride-record": "projectDescription",
+    "fragpipe-brome": "experiment_annotation.tsv columns file, condition, replicate"
+   }
+  },
+  {
+   "id": "sample-type",
+   "location": "characteristics[sample type] rows 1-24",
+   "value": "study sample",
+   "source_ids": [
+    "sdrf-spec",
+    "pride-record"
+   ],
+   "evidence": "Default child of sample type (PRIDE:0000895) for the samples of a study; neither the deposit nor the abstract calls any run a control, calibration, blank, single-cell, multiplex or environmental sample.",
+   "locators": {
+    "sdrf-spec": "TERMS.tsv row 'sample type'",
+    "pride-record": "title, projectDescription, sampleProcessingProtocol"
+   }
+  },
+  {
+   "id": "organism",
+   "location": "characteristics[organism] rows 1-24",
+   "value": "Brocchinia reducta",
+   "source_ids": [
+    "pride-record",
+    "publication-abstract",
+    "ols-bto"
+   ],
+   "evidence": "PRIDE organisms NEWT:230702 'Brocchinia reducta' (NCBI taxonomy 230702, verified in OLS); the title and abstract name the same species ('Carnivorous bromeliad Brocchinia reducta').",
+   "locators": {
+    "pride-record": "organisms / sampleAttributes organism",
+    "publication-abstract": "title and abstract"
+   }
+  },
+  {
+   "id": "organism-part",
+   "location": "characteristics[organism part] rows 1-24",
+   "value": "digestive juice",
+   "source_ids": [
+    "pride-record",
+    "publication-abstract",
+    "ols-bto"
+   ],
+   "evidence": "The submitter lists organism part BTO:0000346 'digestive juice' (synonym 'digestive fluid'), which is the fluid the plant secretes into its tank; the abstract describes the tank fluid's 'digestive capacity with secreted hydrolytic enzymes'. The record's second organism-part value, CL:0000610 'plant cell', is a cell type (it belongs in characteristics[cell type]), not an anatomical part of the plant, so it was not used for organism part.",
+   "locators": {
+    "pride-record": "organismParts and sampleAttributes EFO:0000635",
+    "publication-abstract": "abstract, 'digestive capacity with secreted hydrolytic enzymes'",
+    "ols-bto": "BTO:0000346"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride-record",
+      "locator": "organismParts",
+      "value": "digestive juice (BTO:0000346); plant cell (CL:0000610)"
+     },
+     {
+      "source_id": "publication-abstract",
+      "locator": "abstract",
+      "value": "digestive capacity with secreted hydrolytic enzymes; tank fluid"
+     }
+    ],
+    "chosen": "digestive juice",
+    "rejected": [
+     {
+      "source_id": "pride-record",
+      "value": "digestive juice (BTO:0000346); plant cell (CL:0000610)"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "Both values come from the same record field; CL:0000610 'plant cell' is a cell type and cannot be an organism part, so BTO:0000346 is taken. The publication ('tank fluid', secreted enzymes) agrees with it."
+   }
+  },
+  {
+   "id": "biological-replicate",
+   "location": "characteristics[biological replicate] rows 1-24",
+   "value": "1",
+   "source_ids": [
+    "fragpipe-brome",
+    "pride-files"
+   ],
+   "evidence": "One biological sample per condition: the six conditions are six sample codes, and the four runs of a condition are four injections of that sample (FragPipe experiment_annotation.tsv: replicate = 1 for all four files of a condition).",
+   "locators": {
+    "fragpipe-brome": "experiment_annotation.tsv column replicate",
+    "pride-files": "archives{} one run per .d archive"
+   }
+  },
+  {
+   "id": "sample-group",
+   "location": "characteristics[sample group] rows 1-24",
+   "value": "B0, B0F, B7, B7F, B14, B14F",
+   "source_ids": [
+    "pride-files",
+    "fragpipe-brome",
+    "pride-record"
+   ],
+   "evidence": "The condition token of every deposited run name (TIM021xx_AP_<code>_DDA100_...); FragPipe's experiment_annotation.tsv carries the same six codes as its 'condition' column, and the condition token is the only metadata the deposit gives per sample. The PRIDE project description says the analysis followed 'feeding on fruit flies for 14 days', so 0/7/14 are time points and F marks the fed arm, but the deposit never spells the codes out, so the deposited codes themselves are used as the factor values.",
+   "locators": {
+    "pride-files": "files[] run names",
+    "fragpipe-brome": "experiment_annotation.tsv column condition",
+    "pride-record": "projectDescription"
+   }
+  },
+  {
+   "id": "factor-sample-group",
+   "location": "factor value[sample group] rows 1-24",
+   "value": "B0, B0F, B7, B7F, B14, B14F",
+   "source_ids": [
+    "pride-files",
+    "fragpipe-brome",
+    "pride-record"
+   ],
+   "evidence": "The study compares tank-fluid protein composition across the six deposited conditions (feeding/time); the compared variable is therefore the deposited condition code, identical to characteristics[sample group].",
+   "locators": {
+    "pride-files": "files[] run names",
+    "fragpipe-brome": "experiment_annotation.tsv",
+    "pride-record": "projectDescription 'in response to feeding on fruit flies for 14 days'"
+   }
+  },
+  {
+   "id": "data-file",
+   "location": "comment[data file] rows 1-24",
+   "value": "24 deposited Bruker .d run names",
+   "source_ids": [
+    "pride-files"
+   ],
+   "evidence": "Each comment[data file] is one of the 24 run names listed in files.json (the .d directories packed in the deposited per-run .d.zip archives); every file is claimed by exactly one row.",
+   "locators": {
+    "pride-files": "files[]"
+   }
+  },
+  {
+   "id": "technical-replicate",
+   "location": "comment[technical replicate] rows 1-24",
+   "value": "1-4",
+   "source_ids": [
+    "fragpipe-brome",
+    "pride-files"
+   ],
+   "evidence": "The four injections of one condition are technical replicates of the same biological sample, numbered 1-4 in ascending run-number order of the file name (e.g. TIM02154: 10384, 10414, 10430, 10446). FragPipe also searched each .d as its own experiment/group.",
+   "locators": {
+    "fragpipe-brome": "log_2026-03-05_10-53-09.txt 'LCMS files: Experiment/Group: ...'",
+    "pride-files": "files[]"
+   }
+  },
+  {
+   "id": "fraction-identifier",
+   "location": "comment[fraction identifier] rows 1-24",
+   "value": "1",
+   "source_ids": [
+    "pride-files",
+    "fragpipe-brome"
+   ],
+   "evidence": "No fractionation is described anywhere in the deposit and each run is one .d acquisition, so every run is fraction 1 (build's default for a single file); no comment[fractionation method] is warranted.",
+   "locators": {
+    "pride-files": "archives{} entries per .d.zip",
+    "fragpipe-brome": "experiment_annotation.tsv (one file per row)"
+   }
+  },
+  {
+   "id": "sdrf-version",
+   "location": "comment[sdrf version] rows 1-24",
+   "value": "v2.0.0",
+   "source_ids": [
+    "sdrf-spec"
+   ],
+   "evidence": "The SDRF-Proteomics specification version this file is written against: ':spec-version: 2.0.0' in the bundle's spec README.",
+   "locators": {
+    "sdrf-spec": "spec/sdrf-proteomics/README.adoc line 12"
+   }
+  },
+  {
+   "id": "sdrf-templates",
+   "location": "comment[sdrf template] rows 1-24",
+   "value": "ms-proteomics v2.0.0; plants v1.1.0",
+   "source_ids": [
+    "sdrf-spec"
+   ],
+   "evidence": "ms-proteomics (core, latest 2.0.0) for an LC-MS/MS bottom-up experiment plus plants (1.1.0, its released version) for a monocot plant sample; the two are compatible and plants is not mutually exclusive with the technology layer.",
+   "locators": {
+    "sdrf-spec": "sdrf-templates/templates.yaml entries ms-proteomics, plants"
+   }
+  },
+  {
+   "id": "annotation-tool",
+   "location": "comment[sdrf annotation tool] rows 1-24",
+   "value": "NT=sdrf-tools;VV=v0.1.0",
+   "source_ids": [
+    "sdrf-spec"
+   ],
+   "evidence": "The SDRF was produced with the sdrf-tools builder (sdrf-skills-tools 0.1.0, /opt/sdrf-skills/pyproject.toml version = \"0.1.0\"); the value names the tool and its version.",
+   "locators": {
+    "sdrf-spec": "/opt/sdrf-skills/pyproject.toml"
+   }
+  },
+  {
+   "id": "instrument",
+   "location": "comment[instrument] rows 1-24",
+   "value": "NT=timsTOF Pro 2;AC=MS:1003230",
+   "source_ids": [
+    "pride-record",
+    "fragpipe-brome",
+    "fragpipe-brome-swissprot",
+    "publication-abstract"
+   ],
+   "evidence": "PRIDE instruments timsTOF Pro 2 (MS:1003230) and the deposit's protocol states 'analysed on a timsTOF Pro 2 mass spectrometer coupled to an RSLCnano LC system'; the deposited FragPipe runs of the same 24 .d files are consistent with a Bruker timsTOF acquisition (DDA+ with ion mobility, DDA100). The abstract mentions only 'LC-ESI-MS/MS'. No source disagrees; the RAW headers were not opened (each .d zip is ~300-400 MB) because the record and the protocol agree.",
+   "locators": {
+    "pride-record": "instruments; sampleProcessingProtocol",
+    "publication-abstract": "abstract",
+    "fragpipe-brome": "fragger_dda_plus.params data_type = 3 (DDA+)"
+   }
+  },
+  {
+   "id": "acquisition-method",
+   "location": "comment[proteomics data acquisition method] rows 1-24",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "pride-record",
+    "fragpipe-brome",
+    "fragpipe-brome-swissprot",
+    "pride-files"
+   ],
+   "evidence": "PRIDE experimentTypes include PRIDE:0000627 'Data-dependent acquisition'; all 24 run names carry 'DDA100', the FragPipe manifest marks every file 'DDA+' and the MSFragger parameters use data_type = 3 (DDA+).",
+   "locators": {
+    "pride-record": "experimentTypes",
+    "fragpipe-brome": "fragger_dda_plus.params data_type; fragpipe-files.fp-manifest column 4",
+    "pride-files": "files[]"
+   }
+  },
+  {
+   "id": "cleavage-agent",
+   "location": "comment[cleavage agent details] rows 1-24",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "pride-record",
+    "fragpipe-brome",
+    "fragpipe-brome-swissprot",
+    "publication-abstract"
+   ],
+   "evidence": "The PRIDE sample-processing protocol states proteins were 'trypsin-digested in solution' and that 'semi-trypsin activity' was one of only two modifications of the workflow; the deposited MSFragger parameters use search_enzyme_name_1 = trypsin, cut after K/R, not before P, with num_enzyme_termini = 1 (semi-enzymatic). One enzyme only - no second enzyme, so one column.",
+   "locators": {
+    "pride-record": "sampleProcessingProtocol",
+    "fragpipe-brome": "fragger_dda_plus.params search_enzyme_name_1, search_enzyme_cut_1, num_enzyme_termini",
+    "fragpipe-brome-swissprot": "fragger_dda_plus.params same enzyme, num_enzyme_termini = 1"
+   }
+  },
+  {
+   "id": "label",
+   "location": "comment[label] rows 1-24",
+   "value": "label free sample",
+   "source_ids": [
+    "pride-record",
+    "fragpipe-brome",
+    "fragpipe-brome-swissprot"
+   ],
+   "evidence": "No labelling reagent is named in the deposit or the abstract, the search has no isobaric or SILAC modification or channel, and the quantification step is IonQuant label-free MaxLFQ (ionquant.heavy/medium/light empty, ionquant.maxlfq = 1).",
+   "locators": {
+    "pride-record": "quantificationMethods (empty), protocols",
+    "fragpipe-brome": "fragpipe.workflow ionquant.*",
+    "fragpipe-brome-swissprot": "fragpipe.workflow ionquant.*"
+   }
+  },
+  {
+   "id": "alkylation",
+   "location": "comment[alkylation reagent] rows 1-24",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "fragpipe-brome",
+    "fragpipe-brome-swissprot",
+    "pride-record"
+   ],
+   "evidence": "The search applies a fixed +57.02146 on cysteine (fragger params add_C_cysteine = 57.02146, workflow fix-mods '57.02146, C (cysteine)'), which is carbamidomethylation from iodoacetamide; the PRIDE record independently lists the PTM 'iodoacetamide derivatized residue' (MOD:00397).",
+   "locators": {
+    "fragpipe-brome": "fragger_dda_plus.params add_C_cysteine; fragpipe.workflow msfragger.table.fix-mods",
+    "pride-record": "identifiedPTMStrings"
+   }
+  },
+  {
+   "id": "mod-carbamidomethyl",
+   "location": "comment[modification parameters] (Carbamidomethyl) rows 1-24",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+   "source_ids": [
+    "fragpipe-brome",
+    "fragpipe-brome-swissprot",
+    "pride-record"
+   ],
+   "evidence": "Fixed modification of the search: add_C_cysteine = 57.02146 and fix-mods '57.02146, C (cysteine), true'; UNIMOD:4 Carbamidomethyl = 57.02146 Da.",
+   "locators": {
+    "fragpipe-brome": "fragger_dda_plus.params add_C_cysteine; log fix-mods line",
+    "fragpipe-brome-swissprot": "fragger_dda_plus.params add_C_cysteine",
+    "pride-record": "identifiedPTMStrings MOD:00397"
+   }
+  },
+  {
+   "id": "mod-oxidation",
+   "location": "comment[modification parameters] (Oxidation) rows 1-24",
+   "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "fragpipe-brome",
+    "fragpipe-brome-swissprot",
+    "pride-record"
+   ],
+   "evidence": "Variable modification 1 of the search: workflow msfragger.table.var-mods '15.9949,M,true,1' (enabled); peptides in combined_modified_peptide.tsv carry M(15.9949). The record's 'monohydroxylated residue' (MOD:00425) is the same modification. UNIMOD:35 Oxidation = 15.9949 Da.",
+   "locators": {
+    "fragpipe-brome": "fragger_dda_plus.params variable_mod_01 = 15.9949 M 1; combined_modified_peptide.tsv",
+    "fragpipe-brome-swissprot": "fragger_dda_plus.params variable_mod_01",
+    "pride-record": "identifiedPTMStrings MOD:00425"
+   }
+  },
+  {
+   "id": "mod-acetyl-nterm",
+   "location": "comment[modification parameters] (Acetyl) rows 1-24",
+   "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+   "source_ids": [
+    "fragpipe-brome",
+    "fragpipe-brome-swissprot",
+    "pride-record"
+   ],
+   "evidence": "Variable modification 2 of the search: workflow msfragger.table.var-mods '42.0106,[^,true,1' (enabled, protein N-terminus); the results contain N-term(42.0106) and the record lists 'acetylated residue' (MOD:00394). Written as a position (PP=Protein N-term) with no TA, per the specification's rule for protein N-terminal acetylation.",
+   "locators": {
+    "fragpipe-brome": "fragger_dda_plus.params variable_mod_02 = 42.0106 [^ 1; combined_modified_peptide.tsv",
+    "fragpipe-brome-swissprot": "fragger_dda_plus.params variable_mod_02",
+    "pride-record": "identifiedPTMStrings MOD:00394"
+   }
+  },
+  {
+   "id": "mod-no-deamidation",
+   "location": "comment[modification parameters] (no deamidation parameter) rows 1-24",
+   "value": "no deamidated-residue parameter in the search",
+   "source_ids": [
+    "fragpipe-brome",
+    "fragpipe-brome-swissprot",
+    "pride-record"
+   ],
+   "evidence": "The record's identifiedPTMStrings also lists 'deaminated residue' (MOD:01160), but neither deposited search enables deamidation: the only enabled variable modifications are 15.9949 M and 42.0106 [^ (the phospho, -17.0265 and -18.0106 entries of the FragPipe template are all disabled), so no deamidation entry is written.",
+   "locators": {
+    "fragpipe-brome": "fragpipe.workflow msfragger.table.var-mods (79.96633/STY, -17.0265/nQnC, -18.0106/nE all false)",
+    "fragpipe-brome-swissprot": "fragpipe.workflow msfragger.table.var-mods",
+    "pride-record": "identifiedPTMStrings MOD:01160"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride-record",
+      "locator": "identifiedPTMStrings",
+      "value": "deaminated residue (MOD:01160)"
+     },
+     {
+      "source_id": "fragpipe-brome",
+      "locator": "fragger_dda_plus.params / fragpipe.workflow var-mods",
+      "value": "no deamidation among the enabled variable modifications"
+     }
+    ],
+    "chosen": "no deamidated-residue parameter in the search",
+    "rejected": [
+     {
+      "source_id": "pride-record",
+      "value": "deaminated residue (MOD:01160)"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "Search settings rank a deposited parameter file above the archive's structured fields; possibly deamidation was reported by the earlier Pavlovic et al. workflow that this protocol follows, but it is not part of these searches."
+   }
+  },
+  {
+   "id": "precursor-tolerance",
+   "location": "comment[precursor mass tolerance] rows 1-24",
+   "value": "20 ppm",
+   "source_ids": [
+    "fragpipe-brome",
+    "fragpipe-brome-swissprot"
+   ],
+   "evidence": "MSFragger precursor window of the primary Bromeliaceae identification search: precursor_mass_lower = -20, precursor_mass_upper = 20, precursor_mass_units = 1 (ppm), precursor_true_tolerance = 20 ppm, calibrate_mass = 2. The second deposited analysis of the same 24 runs (Bromeliaceae + SwissProt DB, for contaminant/origin evaluation) used +/-15 ppm.",
+   "locators": {
+    "fragpipe-brome": "fragger_dda_plus.params precursor_mass_lower/upper/units, precursor_true_tolerance",
+    "fragpipe-brome-swissprot": "fragger_dda_plus.params precursor_mass_lower = -15, precursor_mass_upper = 15"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "fragpipe-brome",
+      "locator": "fragger_dda_plus.params",
+      "value": "+/-20 ppm"
+     },
+     {
+      "source_id": "fragpipe-brome-swissprot",
+      "locator": "fragger_dda_plus.params",
+      "value": "+/-15 ppm"
+     }
+    ],
+    "chosen": "20 ppm",
+    "rule": "search",
+    "status": "unresolved",
+    "note": "Both are deposited parameter files of the same rank, so the source order cannot settle it. 20 ppm is the value of the primary Bromeliaceae search that the PRIDE data-processing protocol names first; the SDRF can hold one value per column and the paper's Methods (subscription only) would decide."
+   }
+  },
+  {
+   "id": "fragment-tolerance",
+   "location": "comment[fragment mass tolerance] rows 1-24",
+   "value": "35 ppm",
+   "source_ids": [
+    "fragpipe-brome",
+    "fragpipe-brome-swissprot"
+   ],
+   "evidence": "MSFragger fragment_mass_tolerance = 35 with fragment_mass_units = 1 (ppm) in the primary Bromeliaceae identification search; the combined Bromeliaceae-SwissProt analysis of the same runs used 25 ppm.",
+   "locators": {
+    "fragpipe-brome": "fragger_dda_plus.params fragment_mass_tolerance, fragment_mass_units",
+    "fragpipe-brome-swissprot": "fragger_dda_plus.params fragment_mass_tolerance = 25"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "fragpipe-brome",
+      "locator": "fragger_dda_plus.params",
+      "value": "35 ppm"
+     },
+     {
+      "source_id": "fragpipe-brome-swissprot",
+      "locator": "fragger_dda_plus.params",
+      "value": "25 ppm"
+     }
+    ],
+    "chosen": "35 ppm",
+    "rule": "search",
+    "status": "unresolved",
+    "note": "Same rank (two deposited parameter files); 35 ppm is the primary Bromeliaceae search. The manuscript Methods would decide; it is not openly available."
+   }
+  }
+ ],
+ "limitations": [
+  "Manuscript full text unavailable: Europe PMC holds the abstract only (PMID 42973213, no PMC copy) and the publisher PDF (doi 10.1093/jxb/erag560, OA per Unpaywall) is behind a Cloudflare challenge, so Methods, figure legends and any supplement were not read. All values therefore rest on the PRIDE record, the abstract and the deposited FragPipe outputs.",
+  "comment[dissociation method]: no available source states the fragmentation. The manuscript is not readable, the PRIDE record names none, the FragPipe parameters set activation_types = all (and the only activation entries in the log, opair.activation1/2 = HCD/ETD, belong to the unused O-Pair crosslinking module). The Bruker .d archives (300-400 MB each) were not downloaded. The column is written 'not available'.",
+  "comment[precursor mass tolerance] and comment[fragment mass tolerance]: the two deposited analyses of the same runs disagree (20/35 ppm for the Bromeliaceae search vs 15/25 ppm for the Bromeliaceae+SwissProt search). The primary Bromeliaceae values are written; the conflict is recorded on both claims and both columns are listed under uncertainties.",
+  "The meaning of the six condition codes B0, B0F, B7, B7F, B14, B14F (time point and fed/unfed arm) is not stated by the deposit; the project description ('feeding on fruit flies for 14 days') suggests time points and a feeding arm, so the deposited codes are used as factor values rather than an interpretation.",
+  "Biological replication: each condition has one biological sample injected four times, so the experiment has no biological replicates and characteristics[biological replicate] = 1 on all rows. Whether the tank fluid of several plants was pooled per condition is not stated.",
+  "characteristics[disease] and characteristics[developmental stage] are 'not available': the deposit, the abstract and the file names say nothing about plant disease or developmental stage.",
+  "No supplementary file, code or data repository is linked by the record or the abstract (PRIDE references: doi only, pubmedID 0; Europe PMC hasSuppl = N)."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[precursor mass tolerance]",
+   "reason": "Two deposited MSFragger parameter files of the same runs give +/-20 ppm (Bromeliaceae search) and +/-15 ppm (Bromeliaceae+SwissProt search); 20 ppm is written for the primary search.",
+   "candidate_sources": [
+    "manuscript Methods (doi 10.1093/jxb/erag560, subscription only)",
+    "DDAsemiTR_Brome-SwissP.zip:fragger_dda_plus.params"
+   ]
+  },
+  {
+   "column": "comment[fragment mass tolerance]",
+   "reason": "Same two deposited parameter files give 35 ppm and 25 ppm; 35 ppm is written for the primary search.",
+   "candidate_sources": [
+    "manuscript Methods (doi 10.1093/jxb/erag560, subscription only)",
+    "DDAsemiTR_Brome-SwissP.zip:fragger_dda_plus.params"
+   ]
+  },
+  {
+   "column": "factor value[sample group]",
+   "reason": "The factor value is the deposited condition code (B0, B0F, B7, B7F, B14, B14F); what the code stands for (sampling day and fed vs unfed arm) is not stated by the deposit and could not be read from the paywalled manuscript.",
+   "candidate_sources": [
+    "manuscript Methods/Results (doi 10.1093/jxb/erag560)",
+    "supplementary tables of the paper (not deposited in PRIDE, hasSuppl = N)"
+   ]
+  },
+  {
+   "column": "comment[dissociation method]",
+   "reason": "No source states the fragmentation method; the column is 'not available'.",
+   "candidate_sources": [
+    "Bruker .d method block in the deposited TIM0215x_*.d.zip archives",
+    "manuscript Methods (doi 10.1093/jxb/erag560)"
+   ]
+  }
+ ]
+}

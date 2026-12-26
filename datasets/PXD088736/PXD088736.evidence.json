@@ -1,0 +1,573 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD088736.sdrf.tsv",
+  "artifact_sha256": "3e1cb2ca96317e77fead3639ca49e9799b170ee142c3bfa3717c02dba27c6c21",
+  "dataset": "PXD088736",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json (PRIDE API record for PXD088736, https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD088736)"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json (PRIDE file list of PXD088736, https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD088736/)"
+    },
+    {
+      "id": "sample-sheet",
+      "kind": "supplementary",
+      "location": "evidence/LKB1_sample_info.xlsx (deposited sample/design sheet of PXD088736, one row per raw file: Replicates, Conditions, Treatment, LKB1 allele, AMPK-alpha1 allele, Type, Method)"
+    },
+    {
+      "id": "cellosaurus-a549",
+      "kind": "ontology",
+      "location": "Cellosaurus CVCL_0023 via `sdrf-tools cellline lookup A549` (Cellosaurus: A-549, CVCL_0023; Organism Homo sapiens; Disease Lung adenocarcinoma; Tissue Lung; Cell type not available; Age 58Y, Sex Male)"
+    },
+    {
+      "id": "raw-header",
+      "kind": "raw-file",
+      "location": "instrument method embedded in the deposited raw files BenTurk_phos_2_rep.raw and BenTurk_total_2.raw (recorded as basis 'raw' in PXD088736.prefill.json, evidence 'ActivationType = HCD' for each file)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "SDRF-Proteomics specification v2.0.0 and sdrf-templates/templates.yaml in $SDRF_SKILLS_ROOT/spec/sdrf-proteomics/"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "EBI OLS4 through `sdrf-tools ols` / `sdrf-tools verify` (UBERON:0002048 lung; MONDO:0005061 lung adenocarcinoma; EFO:0010806 enrichment of phosphorylated protein; EFO:0001086 A549; CLO:0001601 A549 cell; NCIT:C81700 Phenformin; NCIT:C927 Drug Vehicle; PRIDE:0000608 Dithiothreitol (DTT); MS:1000484 orbitrap; MS:1000422 beam-type collision-induced dissociation; MS:1001251 Trypsin; MS:1002732 Orbitrap Fusion Lumos; PRIDE:0000450 Data-independent acquisition; UNIMOD:4, UNIMOD:35, UNIMOD:1, UNIMOD:21 verified)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "design-source-names",
+      "location": "source name, rows 1-72",
+      "value": "<LKB1 allele>_<AMPK-alpha1 allele>_<Veh|Phen>_r<replicate>_<phos|total>, e.g. EV_EV_Veh_r1_phos",
+      "source_ids": [
+        "sample-sheet"
+      ],
+      "evidence": "LKB1_sample_info.xlsx gives, for every deposited raw file, the condition string (e.g. 'EV EV Veh_rep1', 'LKB1 WT a1WT Phen_rep2'), the replicate, the LKB1 allele, the AMPK-alpha1 allele and the type (Phosphoproteome / Proteome). Each line names one biological sample x one preparation; the phosphoproteome and the total-proteome run of the same culture are the same biological sample measured after two preparations of the same lysate, so they share the condition/replicate part of the name and differ only in the _phos/_total suffix.",
+      "locators": {
+        "sample-sheet": "sheet1, columns A (Raw file), B (Replicates), C (Conditions), E (LKB1 allele), F (AMPK-alpha1 allele), G (Type), rows 2-73"
+      }
+    },
+    {
+      "location": "characteristics[sample type], rows 1-72",
+      "value": "study sample",
+      "source_ids": [
+        "spec",
+        "sample-sheet"
+      ],
+      "evidence": "The template default for a study sample is 'study sample'. The deposit and the sample sheet name no control, calibration, blank, single-cell, multiplex or environmental material: every run is a phenformin- or vehicle-treated A549 culture that is part of the compared groups."
+    },
+    {
+      "location": "characteristics[organism], rows 1-72",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "sample-sheet"
+      ],
+      "evidence": "PRIDE organisms: Homo sapiens (NCBITaxon:9606). The sample sheet and the sample-processing protocol describe human A549 cells and re-expressed human LKB1/AMPK-alpha1 alleles.",
+      "locators": {
+        "pride": "pride.json:organisms[0]"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part], rows 1-72",
+      "value": "lung",
+      "source_ids": [
+        "cellosaurus-a549",
+        "pride",
+        "ols"
+      ],
+      "evidence": "A549 is a human lung adenocarcinoma cell line; Cellosaurus CVCL_0023 records its tissue of origin as Lung (UBERON:0002048 'lung' verified with `sdrf-tools ols --ontology uberon --exact`). The PRIDE structured field organismParts carries the cell type 'Epithelial cell of lung' (CL:0000082), which is not an organism part - it is used in characteristics[cell type] instead.",
+      "locators": {
+        "cellosaurus-a549": "Cellosaurus CVCL_0023 field 'Tissue: Lung'"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "cellosaurus-a549",
+            "locator": "CVCL_0023 field 'Tissue'",
+            "value": "Lung"
+          },
+          {
+            "source_id": "pride",
+            "locator": "pride.json:organismParts[0] / sampleAttributes 'organism part'",
+            "value": "Epithelial cell of lung (CL:0000082)"
+          }
+        ],
+        "chosen": "lung",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Epithelial cell of lung (CL:0000082)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "CL:0000082 is a cell type, not an anatomical organism part; the archive dropdown is the lowest source and the cell line's tissue of origin is the lung."
+      }
+    },
+    {
+      "location": "characteristics[cell type], rows 1-72",
+      "value": "epithelial cell of lung",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "PRIDE organismParts / sampleAttributes 'organism part' gives CL:0000082 'epithelial cell of lung' for this project. A549 is an epithelial cell line derived from lung, so the record's cell type is kept as the cell type (CL:0000082 label verified with `sdrf-tools ols --ontology cl --exact`) while the anatomical organism part is taken from Cellosaurus.",
+      "locators": {
+        "pride": "pride.json:organismParts[0] = CL:0000082; sampleAttributes EFO:0000635 organism part = CL:0000082"
+      }
+    },
+    {
+      "location": "characteristics[biological replicate], rows 1-72",
+      "value": "1, 2 or 3",
+      "source_ids": [
+        "sample-sheet"
+      ],
+      "evidence": "Sample sheet column B (Replicates) gives _rep1/_rep2/_rep3 and the condition strings end in _rep1.._rep3; each of the 12 conditions per measurement type was prepared in three independent replicates.",
+      "locators": {
+        "sample-sheet": "sheet1 column B, rows 2-73"
+      }
+    },
+    {
+      "location": "characteristics[disease], rows 1-72",
+      "value": "lung adenocarcinoma",
+      "source_ids": [
+        "cellosaurus-a549",
+        "ols"
+      ],
+      "evidence": "Cellosaurus CVCL_0023 (A549) records the disease of the donor as Lung adenocarcinoma; MONDO:0005061 'lung adenocarcinoma' verified with `sdrf-tools ols --ontology mondo --exact`.",
+      "locators": {
+        "cellosaurus-a549": "CVCL_0023 field 'Disease: Lung adenocarcinoma'"
+      }
+    },
+    {
+      "location": "characteristics[material type], rows 1-72",
+      "value": "cell line",
+      "source_ids": [
+        "cellosaurus-a549",
+        "sample-sheet"
+      ],
+      "evidence": "The analysed material is the A549 cell line (Cellosaurus CVCL_0023) grown on plates; the protocol contains no tissue or whole-organism sample."
+    },
+    {
+      "id": "treatment",
+      "location": "characteristics[treatment], rows 1-72",
+      "value": "Drug Vehicle or Phenformin",
+      "source_ids": [
+        "pride",
+        "sample-sheet",
+        "ols"
+      ],
+      "evidence": "Sample-processing protocol: 'cells were treated with either 2 mM phenformin (2 mM for 4 h) or the corresponding vehicle'. The sample sheet column D gives Vehicle/Phenformin per raw file. NCIT:C927 'Drug Vehicle' and NCIT:C81700 'Phenformin' are the ontology labels.",
+      "locators": {
+        "sample-sheet": "sheet1 column D, rows 2-73",
+        "pride": "pride.json:sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "treatment-typo-row-30",
+      "location": "characteristics[treatment], row of 20251024_Turk_Phospho_29.raw (source name WT_WT_Phen_r3_phos)",
+      "value": "Phenformin",
+      "source_ids": [
+        "sample-sheet"
+      ],
+      "evidence": "The design-sheet condition string of that row ('LKB1 WT a1WT Phen_rep3') and its matched total run make this run a phenformin-treated sample; the Treatment cell of the same row says 'Vehicle'.",
+      "locators": {
+        "sample-sheet": "sheet1 row for 20251024_Turk_Phospho_29_rep3: column C condition, column D Treatment"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "sample-sheet",
+            "locator": "that row, column D (Treatment)",
+            "value": "Vehicle"
+          },
+          {
+            "source_id": "sample-sheet",
+            "locator": "that row, column C (Conditions); the matched total run BenTurk_total_29.raw; and the rep1/rep2 runs of the same condition (20251024_Turk_Phospho_10.raw, Phospho_21)",
+            "value": "Phenformin"
+          }
+        ],
+        "chosen": "Phenformin",
+        "rejected": [
+          {
+            "source_id": "sample-sheet",
+            "value": "Vehicle"
+          }
+        ],
+        "rule": "design",
+        "status": "resolved",
+        "note": "The Treatment cell of that one row is a typo: the condition string says Phen, and with 'Vehicle' the replicate would have five Phenformin conditions instead of six, whereas the same condition is Phenformin in rep1, rep2 and in the matched total run."
+      }
+    },
+    {
+      "location": "characteristics[enrichment process], rows 1-36 (phosphoproteome runs)",
+      "value": "enrichment of phosphorylated protein",
+      "source_ids": [
+        "pride",
+        "ols",
+        "sample-sheet"
+      ],
+      "evidence": "Protocol: 'The phosphopeptide enrichment was performed using High-Select Fe-NTA kit (Thermo Scientific, #A32992)'. Sample sheet column G marks these runs 'Phosphoproteome'. EFO:0010806 'enrichment of phosphorylated protein' is a child of EFO:0009090 and was returned by `sdrf-tools ols --ontology efo --exact`.",
+      "locators": {
+        "pride": "pride.json:sampleProcessingProtocol"
+      }
+    },
+    {
+      "location": "characteristics[age] and characteristics[sex], rows 1-72",
+      "value": "58Y, male",
+      "source_ids": [
+        "cellosaurus-a549"
+      ],
+      "evidence": "Cellosaurus CVCL_0023: 'Age: 58Y, Sex: Male' for the donor of A549.",
+      "locators": {
+        "cellosaurus-a549": "CVCL_0023 fields Age / Sex"
+      }
+    },
+    {
+      "location": "characteristics[cell line], characteristics[cellosaurus accession], characteristics[cellosaurus name], rows 1-72",
+      "value": "A549, CVCL_0023, A-549",
+      "source_ids": [
+        "cellosaurus-a549",
+        "pride",
+        "ols"
+      ],
+      "evidence": "`sdrf-tools cellline lookup A549` -> exact match Cellosaurus 'A-549' (CVCL_0023); EFO:0001086 'A549' and CLO:0001601 'A549 cell' exist as well. The protocol and sample-processing description name A549 cells.",
+      "locators": {
+        "cellosaurus-a549": "Cellosaurus CVCL_0023"
+      }
+    },
+    {
+      "location": "characteristics[culture medium], rows 1-72",
+      "value": "Ham's F-12K (Kaighn's) medium",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Protocol: 'seeded on 15 cm plates in Ham's F-12K (Kaighn's) Media supplemented with 10% FBS and penicillin-streptomycin'. No NCIT term exists for F-12K (searched with `sdrf-tools ols`), so the medium is written as free text; validation reports it as a warning, not an error.",
+      "locators": {
+        "pride": "pride.json:sampleProcessingProtocol"
+      }
+    },
+    {
+      "location": "characteristics[sample storage temperature], rows 1-72",
+      "value": "-80 °C",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Protocol: 'Tubes were vortexed for 30 s, snap-frozen in liquid nitrogen, and stored at -80 °C until further sample processing.'",
+      "locators": {
+        "pride": "pride.json:sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "allele-characteristics",
+      "location": "characteristics[LKB1 allele] and characteristics[AMPK-alpha1 allele], rows 1-72",
+      "value": "LKB1: Empty vector | WT | V197F; AMPK-alpha1: Empty vector | WT | E179W/T183S",
+      "source_ids": [
+        "sample-sheet",
+        "pride"
+      ],
+      "evidence": "Sample sheet columns E (LKB1 allele) and F (AMPK-alpha1 allele) give the re-expressed allele of every run; the protocol describes 'AMPK-alpha1/alpha2 double knockout A549 cells re-expressing the indicated human LKB1 and/or AMPK-alpha1 alleles'. Neither characteristic exists in the human/cell-lines/ms-proteomics/dia-acquisition templates, so they are added as extra characteristics (an allowed custom column) and mirrored in the factor values.",
+      "locators": {
+        "sample-sheet": "sheet1 columns E and F, rows 2-73"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name, rows 1-72",
+      "value": "file stem of each run (e.g. BenTurk_phos_1_rep, BenTurk_total_2)",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "One assay per data file: the assay name is the deposited raw-file stem, unique per run and shared by no other row.",
+      "locators": {
+        "files": "files.json:files"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file], rows 1-72",
+      "value": "the 72 deposited raw-file names of files.json",
+      "source_ids": [
+        "files",
+        "sample-sheet"
+      ],
+      "evidence": "Every row names one of the 72 .raw files the deposit lists (31 x 20251024_Turk_Phospho_6..36.raw, 5 x BenTurk_phos_1..5_rep.raw, 36 x BenTurk_total_1..36.raw); each file is claimed by exactly one row.",
+      "locators": {
+        "files": "files.json:files",
+        "sample-sheet": "sheet1 column A"
+      }
+    },
+    {
+      "id": "data-file-five-phospho-runs",
+      "location": "comment[data file], rows 1-5 (the five BenTurk_phos_*_rep.raw runs)",
+      "value": "BenTurk_phos_1_rep.raw ... BenTurk_phos_5_rep.raw",
+      "source_ids": [
+        "files",
+        "sample-sheet"
+      ],
+      "evidence": "These five deposited file names replace the sample sheet names 20251024_Turk_Phospho_1_rep.raw ... 20251024_Turk_Phospho_5_rep.raw; they carry the rep1 conditions (EV EV Veh, EV a1WT Veh, LKB1 WT EV Veh, LKB1 WT a1WT Veh, V197F EV Veh) in sheet row order.",
+      "locators": {
+        "files": "files.json:files",
+        "sample-sheet": "sheet1 column A"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "sample-sheet",
+            "locator": "rows 2-6 column A",
+            "value": "20251024_Turk_Phospho_1_rep.raw ... 20251024_Turk_Phospho_5_rep.raw"
+          },
+          {
+            "source_id": "files",
+            "locator": "files.json:files",
+            "value": "BenTurk_phos_1_rep.raw ... BenTurk_phos_5_rep.raw"
+          }
+        ],
+        "chosen": "BenTurk_phos_1_rep.raw ... BenTurk_phos_5_rep.raw",
+        "rejected": [
+          {
+            "source_id": "sample-sheet",
+            "value": "20251024_Turk_Phospho_1_rep.raw ... 20251024_Turk_Phospho_5_rep.raw"
+          }
+        ],
+        "rule": "design",
+        "status": "resolved",
+        "note": "The deposit's own names win. The five phosphoproteome runs 1-5 are the only runs with a '_rep' suffix in the sheet and the only deposited files whose names differ; the mapping is by row order (rep1 conditions 1-5: EV EV Veh, EV a1WT Veh, LKB1 WT EV Veh, LKB1 WT a1WT Veh, V197F EV Veh) and by that shared '_rep' suffix. The remaining 31 phosphoproteome and 36 total runs match by name."
+      }
+    },
+    {
+      "location": "comment[sdrf version], rows 1-72",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "A new SDRF declares the specification version v2.0.0; the core templates base, sample-metadata and ms-proteomics are declared at their released 2.0.0, human, cell-lines and dia-acquisition at their released 1.1.0."
+    },
+    {
+      "location": "comment[sdrf template], rows 1-72",
+      "value": "NT=base;VV=v2.0.0 | NT=sample-metadata;VV=v2.0.0 | NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0 | NT=cell-lines;VV=v1.1.0 | NT=dia-acquisition;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Templates chosen: ms-proteomics (MS technology), human (Homo sapiens), cell-lines (A549), dia-acquisition (DIA on an Orbitrap Fusion Lumos); base and sample-metadata are their core parents. Versions are the `latest` in templates.yaml."
+    },
+    {
+      "location": "comment[sdrf annotation tool], rows 1-72",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The file was built programmatically with sdrf-tools 0.1.0 (`sdrf-tools build`), which is the annotating tool."
+    },
+    {
+      "location": "comment[proteomics data acquisition method], rows 1-72",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": [
+        "pride",
+        "sample-sheet"
+      ],
+      "evidence": "Protocol: 'The DIA-MS method consisted of a MS1 survey scan and 33 MS2 scans of variable windows'; PRIDE experimentTypes and quantificationMethods both give Data-independent acquisition (PRIDE:0000450); sample sheet column H (Method) is DIA for all 72 runs.",
+      "locators": {
+        "pride": "pride.json:experimentTypes[0]",
+        "sample-sheet": "sheet1 column H"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument], rows 1-72",
+      "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "Protocol: 'The Orbitrap Fusion Lumos Tribrid mass spectrometer (Thermo Scientific) was coupled with a NanoFlex ion source'. PRIDE instruments: Orbitrap Fusion Lumos (MS:1002732, label verified with `sdrf-tools verify`). The record and the protocol agree, so the raw-file header was not needed to settle the instrument.",
+      "locators": {
+        "pride": "pride.json:instruments[0]; projectDescription/sampleProcessingProtocol"
+      }
+    },
+    {
+      "location": "comment[cleavage agent details], rows 1-72",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Protocol: 'Proteins were digested overnight at 37 °C using sequencing-grade porcine trypsin (Promega, V5111) at an enzyme-to-substrate ratio of 1:20 (w/w).' One enzyme only, so one cleavage-agent column.",
+      "locators": {
+        "pride": "pride.json:sampleProcessingProtocol"
+      }
+    },
+    {
+      "location": "comment[label], rows 1-72",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "sample-sheet"
+      ],
+      "evidence": "No labelling reagent is named anywhere: the protocol describes label-free DIA quantification ('quantification was performed at the MS2 level using peak areas'), PRIDE quantificationMethods lists data-independent acquisition and not a reagent, and the sample sheet describes single runs per sample.",
+      "locators": {
+        "pride": "pride.json:quantificationMethods, dataProcessingProtocol"
+      }
+    },
+    {
+      "location": "comment[fraction identifier], rows 1-72",
+      "value": "1",
+      "source_ids": [
+        "sample-sheet",
+        "pride"
+      ],
+      "evidence": "Every run is one unfractionated injection: the protocol injects '1 µg of peptide and phosphopeptide mixture' per LC-MS analysis with no offline fractionation, and the sample sheet has exactly one raw file per sample and preparation.",
+      "locators": {
+        "sample-sheet": "sheet1 column A (one file per sample)"
+      }
+    },
+    {
+      "id": "dissociation",
+      "location": "comment[dissociation method], rows 1-72",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw-header",
+        "pride",
+        "ols"
+      ],
+      "evidence": "The instrument method embedded in the deposited raw files BenTurk_phos_2_rep.raw and BenTurk_total_2.raw states 'ActivationType = HCD' for every MS2 scan, and the protocol states 'normalized HCD collision energy was 28%'. HCD in an Orbitrap tribrid is beam-type CID (MS:1000422, label verified).",
+      "locators": {
+        "raw-header": "ActivationType = HCD (BenTurk_phos_2_rep.raw, BenTurk_total_2.raw)",
+        "pride": "pride.json:sampleProcessingProtocol"
+      }
+    },
+    {
+      "location": "comment[collision energy], rows 1-72",
+      "value": "28 NCE",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Protocol: 'The MS2 resolution was set to 30,000 at m/z 200, and normalized HCD collision energy was 28%.' One energy for all runs.",
+      "locators": {
+        "pride": "pride.json:sampleProcessingProtocol"
+      }
+    },
+    {
+      "location": "comment[reduction reagent], rows 1-72",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "Protocol: 'protein samples (600 µg protein per sample) were reduced with 10 mM DTT for 1 hour at 56 °C'. PRIDE:0000608 'Dithiothreitol (DTT)' is the ontology label (`sdrf-tools ols --ontology pride`). The alkylation reagent iodoacetamide has no PRIDE or MS ontology term, so that optional column is left out and IAA alkylation is represented by the fixed Carbamidomethyl modification.",
+      "locators": {
+        "pride": "pride.json:sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "mods-phospho",
+      "location": "comment[modification parameters] (4 columns), rows of the 36 phosphoproteome runs",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable | NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "Data-processing protocol: 'Phosphorylation at serine/threonine/tyrosine (S/T/Y) (for phosphoproteomic data only), oxidation of methionine, and N-terminal acetylation were set as variable modifications, and cysteine carbamidomethylation was set as a fixed modification.' All four UNIMOD accessions verified with `sdrf-tools verify --label`; protein N-terminal acetylation is written with PP=Protein N-term and no TA.",
+      "locators": {
+        "pride": "pride.json:dataProcessingProtocol; identifiedPTMStrings"
+      }
+    },
+    {
+      "id": "mods-total",
+      "location": "comment[modification parameters] (3 columns plus 'not applicable'), rows of the 36 total-proteome runs",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable | not applicable",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "The same sentence restricts phosphorylation to the phosphoproteomic data ('for phosphoproteomic data only'), so the total-proteome search carries the fixed Carbamidomethyl and the variable Oxidation and N-terminal Acetyl only; the fourth position is 'not applicable' rather than an empty cell.",
+      "locators": {
+        "pride": "pride.json:dataProcessingProtocol"
+      }
+    },
+    {
+      "location": "comment[ms2 mass analyzer], rows 1-72",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "Protocol: 'The MS2 resolution was set to 30,000 at m/z 200' - a resolution figure at m/z 200 is only given by an Orbitrap analyzer; MS:1000484 'orbitrap' verified.",
+      "locators": {
+        "pride": "pride.json:sampleProcessingProtocol"
+      }
+    },
+    {
+      "location": "comment[ms1 scan range], rows 1-72",
+      "value": "350m/z-1650m/z",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Protocol: 'The MS1 scan range is 350-1650 m/z and the MS1 resolution was 120,000 at m/z 200.'",
+      "locators": {
+        "pride": "pride.json:sampleProcessingProtocol"
+      }
+    },
+    {
+      "location": "factor value[treatment], rows 1-72",
+      "value": "Drug Vehicle or Phenformin",
+      "source_ids": [
+        "sample-sheet",
+        "pride"
+      ],
+      "evidence": "The phenformin-vs-vehicle comparison is one of the three variables the design crosses; the values are copied from characteristics[treatment] (sample sheet column D, resolved against the condition strings).",
+      "locators": {
+        "sample-sheet": "sheet1 column D and the condition strings in column C"
+      }
+    },
+    {
+      "location": "factor value[LKB1 allele] and factor value[AMPK-alpha1 allele], rows 1-72",
+      "value": "LKB1: Empty vector | WT | V197F; AMPK-alpha1: Empty vector | WT | E179W/T183S",
+      "source_ids": [
+        "sample-sheet",
+        "pride"
+      ],
+      "evidence": "The two re-expressed alleles are the other two crossed variables of the EKOS design (empty vector, wild type and the engineered allele of each kinase); values are copied from the matching characteristics columns of the sample sheet.",
+      "locators": {
+        "sample-sheet": "sheet1 columns E and F",
+        "pride": "pride.json:projectDescription"
+      }
+    }
+  ],
+  "limitations": [
+    "No publication: PRIDE references[] is empty, so there is no manuscript DOI or PubMed ID, and a Europe PMC search for the project title ('Defining the function of single phosphorylation events by engineering orthogonal protein kinase-substrate pairs') and for 'engineered kinase-substrates for orthogonal signaling' returned 0 hits. All methods text used here is the deposited PRIDE protocol (sampleProcessingProtocol, dataProcessingProtocol) plus the deposited design sheet LKB1_sample_info.xlsx; there is no supplement.",
+    "Mass tolerances: no source states precursor or fragment mass tolerance. Spectronaut v19 directDIA+ (library-free) was used and sets them itself; the data-processing protocol gives only FDR (1%), the PTM score threshold (>0.75) and Spectronaut's other defaults. Both columns are therefore 'not available', and `parse_sdrf convert-openms` consequently fails with 'Cannot read precursor mass tolerance: not available'. No default (10 ppm / 20 ppm) was invented.",
+    "characteristics[ancestry category] is 'not available': Cellosaurus gives the A549 donor's age and sex only.",
+    "characteristics[culture medium] 'Ham's F-12K (Kaighn's) medium' has no NCIT term (F-12K was searched in OLS); the value is the protocol's own wording and validation reports it as a warning.",
+    "comment[technical replicate] is omitted: no re-injection or repeated acquisition of the same preparation is documented, and SDRF 2.0.0 forbids a placeholder 1. parse_sdrf reports its absence as a warning.",
+    "comment[scan window lower limit], comment[scan window upper limit] and comment[isolation window width] are 'not available': the DIA method used 33 variable isolation windows and neither the window scheme nor a window width is deposited or stated.",
+    "The 51 MB Spectronaut result table 20260209_101615_Ben_Turk_36phos_rerun5_SN20_PTM075_mutated_20260209_Report.tsv was not read: no open question needed it (search engine, modifications and FDR are stated in the deposited protocol). submission.px is not downloadable (HTTP 404) and was not used.",
+    "The deposited raw files are 2.5-9 GB each and were not downloaded; the dissociation method comes from the instrument-method evidence already extracted from BenTurk_phos_2_rep.raw and BenTurk_total_2.raw (basis 'raw' in PXD088736.prefill.json) and the instrument from the PRIDE record and the methods, which agree.",
+    "The phosphoproteome and total-proteome preparations of one culture are two source names (suffix _phos / _total) rather than one, because a single source name cannot carry both runs without reusing the same (biological replicate, technical replicate, fraction) coordinate; characteristics[biological replicate] keeps the three biological replicates of each condition together.",
+    "characteristics[sample storage temperature] '-80 °C' refers to the snap-frozen cell pellet in lysis buffer before digestion, which is the only storage temperature the protocol states.",
+    "characteristics[passage number] and characteristics[individual] are omitted: the protocol and the design sheet give neither the passage number of the A549 cultures nor a donor identifier. The three biological replicates are three independent cultures of the one A549 cell line, not three individuals."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[data file]",
+      "reason": "Five phosphoproteome runs are named BenTurk_phos_1_rep.raw ... BenTurk_phos_5_rep.raw in the deposit but 20251024_Turk_Phospho_1_rep.raw ... 20251024_Turk_Phospho_5_rep.raw in the deposited sample sheet; the mapping to the rep1 conditions is by row order and the shared '_rep' suffix, not by an explicit statement.",
+      "candidate_sources": [
+        "the acquisition date/time and sample name in the header of BenTurk_phos_1_rep.raw ... BenTurk_phos_5_rep.raw",
+        "the run/file column of the Spectronaut report 20260209_101615_Ben_Turk_36phos_rerun5_SN20_PTM075_mutated_20260209_Report.tsv"
+      ]
+    },
+    {
+      "column": "characteristics[LKB1 allele]",
+      "reason": "The two re-expressed alleles are annotated in custom characteristics[LKB1 allele] / characteristics[AMPK-alpha1 allele] columns because no template in the declared union defines a genotype or allele characteristic for cell lines.",
+      "candidate_sources": [
+        "a cell-lines or human template version that adds characteristics[genotype]"
+      ]
+    }
+  ]
+}

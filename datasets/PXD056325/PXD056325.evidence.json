@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD056325.sdrf.tsv",
+  "artifact_sha256": "da4d5aabec0988299fd7fc189c7aab7f27df04893f2426860bda2abb8595bd31",
+  "dataset": "PXD056325",
+  "sources": [
+    {
+      "id": "pride-record",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD056325 (local copy evidence/pride.json)",
+      "sha256": "0ce2994efcb5298ff857e24a484dbf1196c3a77a52513e945b30f6bc707957d6"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "PRIDE file list for PXD056325, https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/02/PXD056325/ (local copy evidence/files.json)",
+      "sha256": "bed671e48bf870a8d7756981ecff68be2d5c4f8f0111efea64afd087a026ebe1"
+    },
+    {
+      "id": "publication-abstract",
+      "kind": "publication",
+      "location": "DOI 10.1016/j.pestbp.2025.106318, PMID 40015910 (Europe PMC record; text in evidence/manuscript.txt)",
+      "sha256": "8fbd299a6d7a97a94805d54b93bb48ee5ec65c35b57d24d311f2cf6ababfa0a0"
+    },
+    {
+      "id": "design-file",
+      "kind": "supplementary",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/02/PXD056325/experimentalDesignTemplate.txt (MaxQuant experimental design deposited with the dataset; local copy evidence/experimentalDesignTemplate.txt)",
+      "sha256": "dc0c4414c3ea0b3e1a1b1cced7a77c8937b8f51d4331b5f4deb81d63a90f8187"
+    },
+    {
+      "id": "maxquant-proteinGroups",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/02/PXD056325/proteinGroups.txt (header read only; local copy evidence/proteinGroups.txt)",
+      "sha256": "348238a118bcd3605bb53013ff3578eed87bb68641aa043fdede21bf3d3fa9f1"
+    },
+    {
+      "id": "sdrf-spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc (spec-version 2.0.0) and sdrf-templates/templates.yaml"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "OLS4 / PRIDE / Unimod lookups through sdrf-tools ols, sdrf-tools verify and sdrf-tools check (UBERON:0000468, UBERON:0000069, NCBITaxon:37862, MS:1003005, MS:1001251, MS:1002038, PRIDE:0000627, PRIDE:0000608, PRIDE:0000599, UNIMOD:1, UNIMOD:4, UNIMOD:7, UNIMOD:35)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type], all 75 rows",
+      "value": "study sample",
+      "source_ids": ["design-file", "pride-record"],
+      "evidence": "Every one of the 75 deposited runs is an ESP sample of the activation experiment: the design file's Experiment column assigns all 75 runs to activation groups (H3_1_1 ... PBS_6_3) and neither the record nor the design file names a control, calibration, blank, single-cell, multiplex or environmental sample.",
+      "locators": {"design-file": "Experiment column, 75 data rows", "pride-record": "sampleProcessingProtocol"}
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism], all 75 rows",
+      "value": "Heterorhabditis bacteriophora",
+      "source_ids": ["pride-record", "publication-abstract"],
+      "evidence": "pride.json organisms: NEWT:37862 Heterorhabditis bacteriophora. Protocol: 'One million 14-day-old IJs of Heterorhabditis bacteriophora, strain Az 148, reared on larvae of Galleria mellonella were activated for each tested material (H1, H2, H3, filtered H2O, PBS).' The abstract names the same organism.",
+      "locators": {"pride-record": "organisms; sampleProcessingProtocol", "publication-abstract": "ABSTRACT, first sentence"}
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part], all 75 rows",
+      "value": "multicellular organism",
+      "source_ids": ["pride-record", "publication-abstract", "ols"],
+      "evidence": "The analysed material is the excreted/secreted product of intact infective juveniles - the protocol washes whole IJs, activates them in a Petri dish and filters the ESPs; no tissue, organ or cell line is taken. For a whole organism the organism part is 'multicellular organism' (UBERON:0000468).",
+      "conflict": {
+        "observations": [
+          {"source_id": "pride-record", "locator": "organismParts / sampleAttributes", "value": "Saliva (BTO:0001202); Whole body (BTO:0001489)"},
+          {"source_id": "pride-record", "locator": "sampleProcessingProtocol", "value": "whole 14-day-old infective juveniles were washed and activated; ESPs collected; no dissection described"}
+        ],
+        "chosen": "multicellular organism",
+        "rejected": [
+          {"source_id": "pride-record", "value": "Saliva (BTO:0001202); Whole body (BTO:0001489)"}
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "organismParts is a submitter dropdown and the lowest-ranked source for a sample property; 'saliva' is not a secretion or anatomical part of a nematode and 'whole body' is the record's loose wording for a whole animal. The protocol (submitter prose) shows that whole organisms were used, so the organism part is the whole multicellular organism."
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate], all 75 rows",
+      "value": "1, 2, 3 (PBS: 1-3 in the 5133_TIMS2 batch, 4-6 in the 5530_TIMS1 batch)",
+      "source_ids": ["design-file", "pride-record"],
+      "evidence": "The design file labels every run '<material>_<replicate>_<technical replicate>' (e.g. H3_1_1 ... H3_3_3, PBS_4_1 ... PBS_6_3); the middle index is the biological replicate. Protocol: 'Three independent biological replicates were performed, with two million IJs activated for each replicate.' PBS replicate numbering continues across the two LC batches (PBS_1..PBS_3 in 5133_TIMS2, PBS_4..PBS_6 in 5530_TIMS1).",
+      "locators": {"design-file": "Experiment column", "pride-record": "sampleProcessingProtocol"}
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type], all 75 rows",
+      "value": "whole organism",
+      "source_ids": ["pride-record"],
+      "evidence": "The sample is the excreted/secreted product collected from intact, non-dissected infective juveniles ('The washed IJs were then transferred to a 10 cm Petri dish ... The IJs were then filtered ... to obtain ESPs'); the material handled is therefore the whole organism, not a tissue or a cell line.",
+      "locators": {"pride-record": "sampleProcessingProtocol"}
+    },
+    {
+      "id": "developmental-stage",
+      "location": "characteristics[developmental stage], all 75 rows",
+      "value": "larval stage",
+      "source_ids": ["pride-record", "ols"],
+      "evidence": "Protocol: 'One million 14-day-old IJs of Heterorhabditis bacteriophora ... were activated' and the abstract speaks of 'infective juveniles (IJs)'. The infective juvenile is the third larval stage of the nematode; 'larval stage' (UBERON:0000069) is the resolvable term used, since no ontology term exists for 'infective juvenile'.",
+      "locators": {"pride-record": "sampleProcessingProtocol", "ols": "UBERON:0000069 larval stage"}
+    },
+    {
+      "id": "strain",
+      "location": "characteristics[strain or breed], all 75 rows",
+      "value": "Az 148",
+      "source_ids": ["pride-record"],
+      "evidence": "Protocol: 'One million 14-day-old IJs of Heterorhabditis bacteriophora, strain Az 148, reared on larvae of Galleria mellonella'. The strain name is free text; NCBITaxon holds no entry for it (parse_sdrf reports this as a warning, kept deliberately).",
+      "locators": {"pride-record": "sampleProcessingProtocol"}
+    },
+    {
+      "id": "activation-material",
+      "location": "characteristics[activation material] and factor value[activation material], all 75 rows",
+      "value": "PBS, H2O, H1, H1GA, H2, H2GA, H3, H3GA, H3GM (the deposited Experiment token of each run)",
+      "source_ids": ["design-file", "pride-record", "publication-abstract"],
+      "evidence": "The design file's Experiment column gives the activation token of each run (H3_1_1 -> H3, PBS_4_1 -> PBS, H2O_1_1 -> H2O, H3GA_1_1 -> H3GA, H1GA_1_1 -> H1GA, H2GA_1_1 -> H2GA, H3GM_1_1 -> H3GM). Protocol: H1 = homogenate from live G. mellonella larvae, H2 = homogenate from frozen larvae, H3 = heat-inactivated homogenate from frozen larvae, plus filtered H2O and PBS. Abstract: 'Three materials from Galleria mellonella larvae-bioactive homogenates from live and frozen larvae, and heat-inactivated homogenate-were tested, along with non-host stimuli including filtered water and phosphate-buffered saline (PBS).' The GA/GM suffix of the 5530_TIMS1 batch is defined in no available source, so the deposited token is kept verbatim rather than mapped onto H1/H2/H3.",
+      "locators": {"design-file": "Experiment column", "pride-record": "sampleProcessingProtocol", "publication-abstract": "ABSTRACT"}
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type, all 75 rows",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["pride-record", "publication-abstract"],
+      "evidence": "pride.json experimentTypes: PRIDE:0000428 Bottom-up proteomics and PRIDE:0000627 Data-dependent acquisition; protocol: 'The resulting peptides were analyzed by LC-MS/MS' and 'MaxQuant software (v2.0.3.0) with an inbuilt Andromeda search engine'.",
+      "locators": {"pride-record": "experimentTypes; sampleProcessingProtocol; dataProcessingProtocol"}
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument], all 75 rows",
+      "value": "NT=timsTOF Pro;AC=MS:1003005",
+      "source_ids": ["pride-record", "publication-abstract"],
+      "evidence": "pride.json instruments: MS:1003005 timsTOF Pro. Protocol: 'LC-MS/MS analyses of all peptides were done using the UltiMate 3000 RSLCnano system (Thermo Fisher Scientific, Waltham, Massachusetts, USA) connected to timsTOF Pro spectrometer (Bruker, Massachusetts, USA).' The PRIDE dropdown and the submitted Methods agree, so the instrument name is not contradicted.",
+      "locators": {"pride-record": "instruments; sampleProcessingProtocol"}
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method], all 75 rows",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": ["pride-record"],
+      "evidence": "Protocol: 'MS data were acquired in the m/z range of 100-1700 and 1/k0 range of 0.6-1.6 V×s×cm-2 using the DDA-PASEF method acquiring 10 PASEF scans with a scheduled target intensity of 20,000 and intensity threshold of 2,500.' pride.json experimentTypes: PRIDE:0000627 Data-dependent acquisition.",
+      "locators": {"pride-record": "dataProcessingProtocol; experimentTypes"}
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details], all 75 rows",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["pride-record"],
+      "evidence": "Protocol: 'For digestion, 0.5 μg of trypsin (sequencing grade; Promega) was used.' and 'Enzyme specificity was tryptic with two permissible miscleavages.' Trypsin is the only protease named, so there is a single cleavage-agent column (no co-digestion).",
+      "locators": {"pride-record": "sampleProcessingProtocol; dataProcessingProtocol"}
+    },
+    {
+      "id": "label",
+      "location": "comment[label], all 75 rows",
+      "value": "label free sample",
+      "source_ids": ["pride-record", "maxquant-proteinGroups"],
+      "evidence": "No labelling reagent (TMT, iTRAQ, SILAC, dimethyl) is named in the sample-processing protocol, the data-processing protocol or the abstract, and quantification was label-free: 'Relative protein abundance was assessed using protein intensities calculated by the MaxQuant LFQ algorithm.' proteinGroups.txt contains LFQ intensity / iBAQ columns and one MaxQuant experiment per run, no reporter-channel columns.",
+      "locators": {"pride-record": "dataProcessingProtocol", "maxquant-proteinGroups": "header line 1 (LFQ intensity, iBAQ, Intensity columns)"}
+    },
+    {
+      "id": "modification-carbamidomethyl",
+      "location": "comment[modification parameters] (first modification column), all 75 rows",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": ["pride-record", "ols"],
+      "evidence": "Protocol: 'Peptide modifications for database search were set as follows: oxidation (M), deamidation (N, Q) and acetylation (Protein N-term) as variable modifications, with carbamidomethylation (C) as a fixed modification.' prides identifiedPTMStrings also lists MOD:00397 iodoacetamide derivatized residue. UNIMOD:4 Carbamidomethyl.",
+      "locators": {"pride-record": "dataProcessingProtocol; identifiedPTMStrings", "ols": "UNIMOD:4 Carbamidomethyl"}
+    },
+    {
+      "id": "modification-oxidation",
+      "location": "comment[modification parameters] (second modification column), all 75 rows",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": ["pride-record", "ols"],
+      "evidence": "Protocol: 'oxidation (M) ... as variable modifications'. UNIMOD:35 Oxidation (not UNIMOD:34 Methyl).",
+      "locators": {"pride-record": "dataProcessingProtocol", "ols": "UNIMOD:35 Oxidation"}
+    },
+    {
+      "id": "modification-deamidation",
+      "location": "comment[modification parameters] (third modification column), all 75 rows",
+      "value": "NT=Deamidated;AC=UNIMOD:7;TA=N,Q;MT=Variable",
+      "source_ids": ["pride-record", "ols"],
+      "evidence": "Protocol: 'deamidation (N, Q) ... as variable modifications'. UNIMOD:7 Deamidated.",
+      "locators": {"pride-record": "dataProcessingProtocol", "ols": "UNIMOD:7 Deamidated"}
+    },
+    {
+      "id": "modification-acetyl-nterm",
+      "location": "comment[modification parameters] (fourth modification column), all 75 rows",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": ["pride-record", "ols"],
+      "evidence": "Protocol: 'acetylation (Protein N-term) ... as variable modifications'. Protein N-terminal acetylation is written with PP=Protein N-term (UNIMOD:1 Acetyl, not UNIMOD:21 Phospho).",
+      "locators": {"pride-record": "dataProcessingProtocol", "ols": "UNIMOD:1 Acetyl"}
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent], all 75 rows",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": ["pride-record", "ols"],
+      "evidence": "Protocol: 'Heterorhabditis bacteriophora ESPs (~10 μg of protein mixture) were directly used for filter-aided sample preparation (FASP) with extra reduction (0.1M DTT in urea buffer).' PRIDE:0000608 Dithiothreitol (DTT).",
+      "locators": {"pride-record": "sampleProcessingProtocol", "ols": "PRIDE:0000608 Dithiothreitol (DTT)"}
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent], all 75 rows",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": ["pride-record", "ols"],
+      "evidence": "The search fixes carbamidomethylation (C) and prides identifiedPTMStrings lists 'iodoacetamide derivatized residue' (MOD:00397), i.e. cysteine alkylation with iodoacetamide; PRIDE:0000599 Iodoacetamide (IAA). The alkylation reagent itself is not spelled out in the protocol prose, so this value is inferred from the reported carbamidomethyl modification.",
+      "locators": {"pride-record": "identifiedPTMStrings; dataProcessingProtocol", "ols": "PRIDE:0000599 Iodoacetamide (IAA)"}
+    },
+    {
+      "id": "ms-mz-range",
+      "location": "comment[ms min mz] and comment[ms max mz], all 75 rows",
+      "value": "100m/z and 1700m/z",
+      "source_ids": ["pride-record"],
+      "evidence": "Protocol: 'MS data were acquired in the m/z range of 100-1700 and 1/k0 range of 0.6-1.6 V×s×cm-2 using the DDA-PASEF method'.",
+      "locators": {"pride-record": "dataProcessingProtocol"}
+    },
+    {
+      "id": "ion-mobility-range",
+      "location": "comment[ms min im] and comment[ms max im], all 75 rows",
+      "value": "0.6 and 1.6",
+      "source_ids": ["pride-record"],
+      "evidence": "Protocol: 'and 1/k0 range of 0.6-1.6 V×s×cm-2 using the DDA-PASEF method'.",
+      "locators": {"pride-record": "dataProcessingProtocol"}
+    },
+    {
+      "id": "elution-conditions",
+      "location": "comment[elution conditions], all 75 rows",
+      "value": "60 min linear gradient from 3% to 37% of mobile phase B (0.1% FA in 80% acetonitrile) at 300 nL/min; analytical column Aurora C18 (75 um ID, 250 mm, 1.6 um) at 40 C",
+      "source_ids": ["pride-record"],
+      "evidence": "Protocol: 'the peptides were eluted (flow rate - 300 nl/min) from the trapping column onto an analytical column (Aurora C18, 75μm ID, 250 mm long, 1.6 μm particles, Ion Opticks, Fitzroy, Australia) by 60 min linear gradient program (3-37% of mobile phase B; mobile phase A: 0.1% FA in water; mobile phase B: 0.1% FA in 80% ACN). ... The analytical column was placed inside the Column Toaster (Bruker, Massachusetts, USA) heated to 40°C'.",
+      "locators": {"pride-record": "sampleProcessingProtocol"}
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate], all 75 rows",
+      "value": "1-3 (the design label's third index); 4-6 for runs 5530_TIMS1_RSLC-74m_DDA_7A-C_*",
+      "source_ids": ["design-file"],
+      "evidence": "The design file labels each run '<material>_<replicate>_<technical replicate>' and every triple of one experiment shares the acquisition triple (e.g. H3_1_1, H3_1_2, H3_1_3). Runs 5530_TIMS1_RSLC-74m_DDA_7A-C_* and 5530_TIMS1_RSLC-74m_DDA_13A-C_* both carry H3GA_1_1..H3GA_1_3 (two technical triplicates of one MaxQuant experiment); the 13A-C triple is numbered 4-6 so that (source name, biological replicate, technical replicate) stays unique.",
+      "locators": {"design-file": "Experiment column, rows 5133_TIMS2_RSLC-74m_DDA_01_A_1_BA1_1_9669 ... 5530_TIMS1_RSLC-74m_DDA_13C_1_GE7_1_18811"}
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier], all 75 rows",
+      "value": "1",
+      "source_ids": ["design-file", "pride-files"],
+      "evidence": "The design file's Fraction column is empty for all 75 entries and each entry corresponds to exactly one deposited .d archive, i.e. one unfractionated injection per row.",
+      "locators": {"design-file": "Fraction column, 75 data rows", "pride-files": "files/archives: one .d.zip per run"}
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file], all 75 rows",
+      "value": "the 75 Bruker .d run names listed in run_files",
+      "source_ids": ["pride-files", "design-file"],
+      "evidence": "Each of the 75 runs is deposited as its own '<run>.d.zip' archive (one run per archive, 2.7-5.8 GB each); the SDRF uses the .d run name inside the archive, and the design file's Name column matches those names one to one.",
+      "locators": {"pride-files": "archives / deposited_files", "design-file": "Name column"}
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name, all 75 rows",
+      "value": "the run name without the .d extension (sdrf-tools build default)",
+      "source_ids": ["pride-files"],
+      "evidence": "One assay per deposited run; the assay name is the file stem of comment[data file].",
+      "locators": {"pride-files": "files"}
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] and comment[sdrf template], all 75 rows",
+      "value": "v2.0.0; NT=ms-proteomics;VV=v2.0.0 and NT=invertebrates;VV=v1.1.0",
+      "source_ids": ["sdrf-spec"],
+      "evidence": "The specification declares ':spec-version: 2.0.0' and templates.yaml gives base/sample-metadata/ms-proteomics latest 2.0.0 and invertebrates latest 1.1.0. Invertebrates is the organism layer: the sample is a nematode (an invertebrate), so ms-proteomics@2.0.0 + invertebrates@1.1.0 apply.",
+      "locators": {"sdrf-spec": "spec/sdrf-proteomics/README.adoc line 12; sdrf-templates/templates.yaml"}
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool], all 75 rows",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": ["sdrf-spec"],
+      "evidence": "The file was produced by `sdrf-tools build` from samples.tsv/technical.tsv (sdrf-tools __version__ 0.1.0) and declares the specification version in comment[sdrf version], not in this column.",
+      "locators": {"sdrf-spec": "comment[sdrf annotation tool] value form"}
+    }
+  ],
+  "limitations": [
+    "No open full text for the publication: Europe PMC returns 'ABSTRACT ONLY: Europe PMC holds no open full text for this article' (no PMCID, hasSuppl = N) and the ScienceDirect PDF that Unpaywall reports as the OA copy is blocked by Cloudflare. The manuscript Methods and the supplementary files of the paper could therefore not be read; the methods text used is the submitter's PRIDE sample-processing and data-processing protocol.",
+    "No search-parameter file is deposited (no mqpar.xml or MaxQuant parameter export; only proteinGroups.txt and experimentalDesignTemplate.txt). No source states the precursor or the fragment mass tolerance, so both are `not available`; `parse_sdrf convert-openms` refuses a file whose precursor tolerance is `not available` (see PXD056325.validation.txt).",
+    "`comment[dissociation method]` is `not available`: neither the record, the protocol prose nor the abstract names the fragmentation. A range read of the head of one deposited archive (5133_TIMS2_RSLC-74m_DDA_06_C_1_BC2_1_9476.d.zip) returned only the DataAnalysis.Method and hystar.method (LC) files, which carry no fragmentation setting.",
+    "The deposited raw files are 2.7-5.8 GB '<run>.d.zip' archives, above the 524288000-byte download limit, so the instrument could not be confirmed from the RAW header; the PRIDE dropdown (MS:1003005 timsTOF Pro) and the submitter's Methods, which agree, are the basis.",
+    "The suffix of the 5530_TIMS1 experiment labels (H1GA, H2GA, H3GA, H3GM) is defined in no available source; the SDRF keeps the deposited token as the activation material instead of guessing its relation to H1/H2/H3.",
+    "The relative protein abundance of the study comes from MaxQuant LFQ, but the deposited proteinGroups.txt holds only 45 MaxQuant experiments (H1_1_1 ... PBS_3_3 and H2O_1_1 ... H2O_3_3); the PBS_4-6 and GA/GM runs of the 5530_TIMS1 batch are not in it, so it could not be used to confirm those runs.",
+    "characteristics[cell type] is `not applicable`: the analysed sample is the secreted product of whole infective juveniles and no cell type is described anywhere.",
+    "The RNA-seq-derived H. bacteriophora protein database (NCBI bioproject PRJNA912149) used for the search is not deposited with the record, so the search cannot be reproduced from the deposit alone."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[activation material]",
+      "reason": "The 5530_TIMS1 batch labels its runs with suffixed tokens (H1GA, H2GA, H3GA, H3GM) that no available source defines; whether H1GA is the same material as H1, or a different homogenate batch, is unknown. The deposited token is therefore kept as the characteristic and factor value rather than mapped onto H1/H2/H3.",
+      "candidate_sources": "full text of 10.1016/j.pestbp.2025.106318 (blocked), the authors' KNIME workflow (https://github.com/OmicsWorkflows/KNIME_docker_vnc, cited in the data-processing protocol)"
+    },
+    {
+      "column": "comment[technical replicate]",
+      "reason": "Runs 5530_TIMS1_RSLC-74m_DDA_7A-C_* and 5530_TIMS1_RSLC-74m_DDA_13A-C_* both carry the design labels H3GA_1_1..H3GA_1_3, i.e. two technical triplicates of the same MaxQuant experiment (or one mislabelled fourth replicate). The second triple is numbered 4-6 so the row coordinate stays unique.",
+      "candidate_sources": "experimentalDesignTemplate.txt Experiment column; acquisition dates in the raw file headers"
+    },
+    {
+      "column": "characteristics[developmental stage]",
+      "reason": "The deposit states '14-day-old IJs' (infective juveniles). No ontology term exists for 'infective juvenile', so the nearest resolvable term 'larval stage' (UBERON:0000069) is used; a more specific stage label would need the paper.",
+      "candidate_sources": "full text of 10.1016/j.pestbp.2025.106318"
+    },
+    {
+      "column": "comment[dissociation method]",
+      "reason": "No source states the fragmentation; a DDA-PASEF method implies collision-induced fragmentation but no file in the deposit says so.",
+      "candidate_sources": "Bruker acquisition method files inside the deposited .d.zip archives (not opened: > 524 MB)"
+    }
+  ]
+}

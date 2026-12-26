@@ -1,0 +1,571 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD078277.sdrf.tsv",
+  "artifact_sha256": "6b7367e7ce300c9bf6e52886c340c68cea68601779118ebac75be748496931a2",
+  "dataset": "PXD078277",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD078277 (saved as evidence/pride.json)",
+      "sha256": "3158b1f9620296d8497e0c20b9da4bd0045ef49941e4870b6bb9ce08c76eb5f7"
+    },
+    {
+      "id": "files_json",
+      "kind": "repository",
+      "location": "PRIDE file list of PXD078277 (saved as evidence/files.json)",
+      "sha256": "42f69eaeae6b6f6ade91bd63323df62cc98358afbbb03b47fd922c942b4e5d00"
+    },
+    {
+      "id": "preprint",
+      "kind": "publication",
+      "location": "PPR1209455, bioRxiv doi:10.64898/2026.05.14.724903 (full text XML saved as evidence/preprint_PPR1209455.xml, flattened to evidence/preprint_PPR1209455.txt)",
+      "sha256": "0e664e880b587e735fc8fcccd5e3fe1b1a5a650fa31bc70704765898dce73638"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "Mol Cell Proteomics 2026:101725, doi:10.1016/j.mcpro.2026.101725, PMID 43186769 (subscription only; only the abstract is in evidence/manuscript.txt)",
+      "sha256": "d59e471aa583a65271288c54f76a9dc88250091ccc2f37522eedfd5c2008a1ee"
+    },
+    {
+      "id": "suppl_tables",
+      "kind": "supplementary",
+      "location": "PPR1209455 supplementary, evidence/suppl/EMS218790-supplement-Supplementary_Table_1.xlsx (neurons) and _Table_6.xlsx (astrocytes), sheet 'All proteomics data'; extraction in evidence/channel-map.txt",
+      "sha256": "f299007b174ad51a215b8489ff152d4603c9efb9d06ba834e830b7a0969c0fb6"
+    },
+    {
+      "id": "raw_header",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD078277/300523_Fraction_2.raw and 140224_n1_Fraction_2.raw, first 3000000 bytes (Thermo RAW header) read by HTTP range request"
+    },
+    {
+      "id": "pride_ontology",
+      "kind": "ontology",
+      "location": "OLS4 PRIDE ontology, https://www.ebi.ac.uk/ols4/ontologies/pride (labels/accessions for TMT126-TMT131, DDA, hpHRP, TCEP, IAA)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "OLS4 PSI-MS, UBERON, CL, EFO, NCBITaxon, PATO + UNIMOD (https://www.unimod.org/obo/unimod.obo)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (SDRF proteomics 2.0.0 templates and TERMS.tsv)"
+    },
+    {
+      "id": "sdrf-tools",
+      "kind": "code-repository",
+      "location": "sdrf-tools 0.1.0 (/opt/sdrf-skills/tools): this annotation run"
+    }
+  ],
+  "claims": [
+    {
+      "id": "data-files",
+      "location": "comment[data file] rows 1-150",
+      "value": "the 30 deposited .raw files: 6 runs x _Fraction_1..5",
+      "source_ids": ["files_json", "pride"],
+      "evidence": "files.json lists exactly 30 raw files (100723_n2, 140224_n1, 170723_n3, 260224_n2, 280224_n3, 300523, each with _Fraction_1 to _Fraction_5). Its 'other_files' are six Proteome Discoverer .msf search outputs (Kirsty_McMillan_<date>_5Plex_TMT_*.msf), which are search results, not acquisitions, and are therefore not rows.",
+      "locators": {"files_json": "files[0..29]", "pride": "project file list"}
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-150",
+      "value": "1, 2, 3, 4, 5 (position of the file in its run's _Fraction_1..5 list)",
+      "source_ids": ["files_json", "preprint"],
+      "evidence": "Every run is deposited as five fraction files; the paper states the high-pH RP fractions were 'concatenated into 5 in total' before the LC-MS analysis.",
+      "locators": {"preprint": "Methods, 'TMT Labelling and High pH reversed-phase chromatography'"}
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-150",
+      "value": "the file stem of comment[data file], so every channel of one fraction file shares one assay",
+      "source_ids": ["sdrf-tools"],
+      "evidence": "samples.tsv gives no assay name; sdrf-tools build assigns the data-file stem. One assay per acquired file: the five TMT channels of that file are the same injection.",
+      "locators": {"sdrf-tools": "tools/build.py expand(): assay name = s.assay or _stem(f)"}
+    },
+    {
+      "id": "channel-map-astrocytes-rep1",
+      "location": "source name and comment[label] rows 1-25 (140224_n1_Fraction_1..5)",
+      "value": "TMT126 Control 1, TMT127 VPS35, TMT128 SNX3/SNX12, TMT129 Control 2, TMT130 SNX27 (TMT131 unused)",
+      "source_ids": ["suppl_tables", "preprint"],
+      "evidence": "In Supplementary Table 6 the 'Found in Sample' summary row pairs condition names with channels: Control 1 | SglScr | SglScr | Control 2 | DblScr | DblScr | SNX27 ... and names the channels F2-126 | F6-126 | F8-126 | F2-129 | F6-129 | F8-130 | F2-130 ... | F2-127 | F6-127 | F8-127, i.e. window F2 (= replicate 1) uses 126/127/128/129/130. This run is the first astrocyte run (14 February 2024) and holds fractions 1-5; TMT131 has no sample in this window.",
+      "locators": {
+        "suppl_tables": "EMS218790-supplement-Supplementary_Table_6.xlsx, sheet 'All proteomics data', rows 2-3 of the 'Found in Sample' block; see evidence/channel-map.txt",
+        "preprint": "Results: astrocyte surface proteomics 'across three independent biological repeats'"
+      }
+    },
+    {
+      "id": "channel-map-astrocytes-rep2",
+      "location": "source name and comment[label] rows 26-50 (260224_n2_Fraction_1..5)",
+      "value": "TMT126 Control 1, TMT127 VPS35, TMT128 SNX3/SNX12, TMT129 Control 2, TMT130 SNX27 (TMT131 unused)",
+      "source_ids": ["suppl_tables", "preprint"],
+      "evidence": "Supplementary Table 6 'F6-*' columns repeat the F2 pattern: F6-126 Control 1, F6-127 VPS35, F6-128 SNX3.12, F6-129 Control 2, F6-130 SNX27.",
+      "locators": {"suppl_tables": "Supplementary_Table_6.xlsx, 'Found in Sample' block; evidence/channel-map.txt"}
+    },
+    {
+      "id": "channel-map-astrocytes-rep3",
+      "location": "source name and comment[label] rows 51-75 (280224_n3_Fraction_1..5)",
+      "value": "TMT126 Control 1, TMT127 VPS35, TMT129 SNX3/SNX12, TMT130 Control 2, TMT131 SNX27 (TMT128 unused)",
+      "source_ids": ["suppl_tables"],
+      "evidence": "Supplementary Table 6 'F8-*' columns: F8-126 Control 1, F8-127 VPS35, F8-129 SNX3.12, F8-130 Control 2, F8-131 SNX27.",
+      "locators": {"suppl_tables": "Supplementary_Table_6.xlsx, 'Found in Sample' block; evidence/channel-map.txt"}
+    },
+    {
+      "id": "channel-map-neurons-rep1",
+      "location": "source name and comment[label] rows 76-100 (300523_Fraction_1..5)",
+      "value": "TMT126 Control 1, TMT127 SNX27, TMT128 Control 2, TMT129 SNX3/SNX12, TMT130 VPS35 (TMT131 unused)",
+      "source_ids": ["suppl_tables", "preprint"],
+      "evidence": "Supplementary Table 1 'Found in Sample' rows read Control 1 | SCR | SCR | Control 2 | SCR.EJ | SCR.EJ | SNX27 | SNX27 | SNX27 | SNX3 12 | SNX3.12 | SNX3.12 | VPS35 | VPS35 | VPS35 and F1 126 | F2 126 | F3 126 | F1 128 | F2 128 | F3 129 | F1 127 | F2 127 | F3 127 | F1 129 | F2 130 | F3 130 | F1 130 | F2 131 | F3 131, so window F1 (replicate 1) uses 126-130 with 127 = SNX27 and 128 = Control 2.",
+      "locators": {
+        "suppl_tables": "EMS218790-supplement-Supplementary_Table_1.xlsx, sheet 'All proteomics data', rows 2-3 of the 'Found in Sample' block; evidence/channel-map.txt",
+        "preprint": "Results: neuronal cultures transduced with 'lentiviruses co-expressing GFP and shRNAs targeting Vps35 ..., Snx27 or Snx3, or a control non-targeting shRNA (Control 1)'"
+      }
+    },
+    {
+      "id": "channel-map-neurons-rep2",
+      "location": "source name and comment[label] rows 101-125 (100723_n2_Fraction_1..5)",
+      "value": "TMT126 Control 1, TMT127 SNX27, TMT128 Control 2, TMT130 SNX3/SNX12, TMT131 VPS35 (TMT129 unused)",
+      "source_ids": ["suppl_tables"],
+      "evidence": "Supplementary Table 1 'F2 *' columns: F2 126 Control 1, F2 127 SNX27, F2 128 Control 2, F2 130 SNX3.12, F2 131 VPS35.",
+      "locators": {"suppl_tables": "Supplementary_Table_1.xlsx, 'Found in Sample' block; evidence/channel-map.txt"}
+    },
+    {
+      "id": "channel-map-neurons-rep3",
+      "location": "source name and comment[label] rows 126-150 (170723_n3_Fraction_1..5)",
+      "value": "TMT126 Control 1, TMT127 SNX27, TMT129 Control 2, TMT130 SNX3/SNX12, TMT131 VPS35 (TMT128 unused)",
+      "source_ids": ["suppl_tables"],
+      "evidence": "Supplementary Table 1 'F3 *' columns: F3 126 Control 1, F3 127 SNX27, F3 129 Control 2 (SCR.EJ), F3 130 SNX3.12, F3 131 VPS35.",
+      "locators": {"suppl_tables": "Supplementary_Table_1.xlsx, 'Found in Sample' block; evidence/channel-map.txt"}
+    },
+    {
+      "id": "label-tmt-sixplex",
+      "location": "comment[label] rows 1-150",
+      "value": "TMT126, TMT127, TMT128, TMT129, TMT130, TMT131 (one channel per row, five channels used per run)",
+      "source_ids": ["pride_ontology", "preprint"],
+      "evidence": "PRIDE ontology labels and accessions: TMT126 = PRIDE:0000516, TMT127 = PRIDE:0000517, TMT128 = PRIDE:0000520, TMT129 = PRIDE:0000523, TMT130 = PRIDE:0000526, TMT131 = PRIDE:0000529 (OLS4 search 'TMT' in the pride ontology). The study used six-plex reagents: 'The resulting peptides were labelled with Tandem Mass Tag (TMT) six plex reagents'. The bare channel label is what build writes; parse_sdrf resolves each to its PRIDE term.",
+      "locators": {
+        "preprint": "Methods, 'TMT Labelling and High pH reversed-phase chromatography'",
+        "pride_ontology": "ols4/api/search?q=TMT&ontology=pride"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-150",
+      "value": "study sample",
+      "source_ids": ["preprint"],
+      "evidence": "The five channels of each run are the five shRNA-treated primary cultures of one biological repeat; there is no cell line, reference, standard or QC channel in the deposit, and no channel is a pooled sample.",
+      "scope": {"column": "characteristics[sample type]", "all_rows": true, "expected_rows": 150, "basis": "direct"}
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-150",
+      "value": "Rattus norvegicus",
+      "source_ids": ["pride", "preprint"],
+      "evidence": "Record: organisms NEWT:10116 'Rattus norvegicus (rat)'. Paper: 'Primary cultures were prepared from embryonic day E18 Wistar rat brains'. UBERON/NCBITaxon label for the species is used verbatim.",
+      "locators": {"pride": "organisms[0]", "preprint": "Methods, cell culture"},
+      "scope": {"column": "characteristics[organism]", "all_rows": true, "expected_rows": 150, "basis": "direct"}
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-150",
+      "value": "brain",
+      "source_ids": ["preprint", "pride", "ols"],
+      "evidence": "Paper: 'Primary cultures were prepared from embryonic day E18 Wistar rat brains as previously described ... for neuronal cultures dissociated cortical cells were grown ...'. The record's organismPart field lists Brain (BTO:0000142) but also two cell types and 'Primary cell'. 'brain' is UBERON:0000955 (OLS lookup), the same anatomical entity as the record's BTO brain term.",
+      "locators": {"preprint": "Methods, cell culture", "pride": "organismParts[0..3]", "ols": "OLS4 UBERON:0000955 brain"},
+      "conflict": {
+        "observations": [
+          {"source_id": "preprint", "locator": "Methods, cell culture", "value": "brain (E18 Wistar rat brains, dissociated cortical cells)"},
+          {"source_id": "pride", "locator": "organismParts", "value": "Cerebral cortex neuron (CL:0010012), Brain (BTO:0000142), Primary cell (BTO:0001413), Astrocyte (CL:0000127)"}
+        ],
+        "chosen": "brain",
+        "rejected": [
+          {"source_id": "pride", "value": "Cerebral cortex neuron (CL:0010012), Brain (BTO:0000142), Primary cell (BTO:0001413), Astrocyte (CL:0000127)"}
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The record mixes organism parts with cell types in one dropdown. The two cell-type entries are recorded in characteristics[cell type], 'primary cell' is not an organism part, and BTO:0000142 Brain is the same anatomy as UBERON:0000955 brain; the paper states the tissue."
+      },
+      "scope": {"column": "characteristics[organism part]", "all_rows": true, "expected_rows": 150, "basis": "direct"}
+    },
+    {
+      "id": "cell-type-astrocytes",
+      "location": "characteristics[cell type] rows 1-75",
+      "value": "astrocyte",
+      "source_ids": ["pride", "preprint", "ols"],
+      "evidence": "Record organismPart includes Astrocyte (CL:0000127). Paper: astrocyte-enriched cortical cultures ('astrocyte enriched cultures with over 80% of cells GFAP positive', SLC1A3/GLAST and S100β positive) used for the second surface proteome. These three runs (Feb 2024) are the astrocyte experiment: the record's dataProcessingProtocol ties the astrocyte search to the UniProt release downloaded February 2024.",
+      "locators": {"pride": "dataProcessingProtocol", "preprint": "Results, astrocyte section", "ols": "OLS4 CL:0000127 astrocyte"},
+      "scope": {
+        "column": "characteristics[cell type]",
+        "runs": [
+          {"data_file": "140224_n1_Fraction_1.raw", "all_labels": true},
+          {"data_file": "140224_n1_Fraction_2.raw", "all_labels": true},
+          {"data_file": "140224_n1_Fraction_3.raw", "all_labels": true},
+          {"data_file": "140224_n1_Fraction_4.raw", "all_labels": true},
+          {"data_file": "140224_n1_Fraction_5.raw", "all_labels": true},
+          {"data_file": "260224_n2_Fraction_1.raw", "all_labels": true},
+          {"data_file": "260224_n2_Fraction_2.raw", "all_labels": true},
+          {"data_file": "260224_n2_Fraction_3.raw", "all_labels": true},
+          {"data_file": "260224_n2_Fraction_4.raw", "all_labels": true},
+          {"data_file": "260224_n2_Fraction_5.raw", "all_labels": true},
+          {"data_file": "280224_n3_Fraction_1.raw", "all_labels": true},
+          {"data_file": "280224_n3_Fraction_2.raw", "all_labels": true},
+          {"data_file": "280224_n3_Fraction_3.raw", "all_labels": true},
+          {"data_file": "280224_n3_Fraction_4.raw", "all_labels": true},
+          {"data_file": "280224_n3_Fraction_5.raw", "all_labels": true}
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "cell-type-neurons",
+      "location": "characteristics[cell type] rows 76-150",
+      "value": "cerebral cortex neuron",
+      "source_ids": ["pride", "preprint", "ols"],
+      "evidence": "Record organismPart includes Cerebral cortex neuron (CL:0010012). Paper: 'DIV12 rat cortical neuronal cultures', three independent neuronal cortical cultures. These three runs (May-October 2023) are the neuronal experiment: the record ties the neuronal search to the UniProt release downloaded February 2023.",
+      "locators": {"pride": "dataProcessingProtocol", "preprint": "Results, neuronal section", "ols": "OLS4 CL:0010012 cerebral cortex neuron"},
+      "scope": {
+        "column": "characteristics[cell type]",
+        "runs": [
+          {"data_file": "300523_Fraction_1.raw", "all_labels": true},
+          {"data_file": "300523_Fraction_2.raw", "all_labels": true},
+          {"data_file": "300523_Fraction_3.raw", "all_labels": true},
+          {"data_file": "300523_Fraction_4.raw", "all_labels": true},
+          {"data_file": "300523_Fraction_5.raw", "all_labels": true},
+          {"data_file": "100723_n2_Fraction_1.raw", "all_labels": true},
+          {"data_file": "100723_n2_Fraction_2.raw", "all_labels": true},
+          {"data_file": "100723_n2_Fraction_3.raw", "all_labels": true},
+          {"data_file": "100723_n2_Fraction_4.raw", "all_labels": true},
+          {"data_file": "100723_n2_Fraction_5.raw", "all_labels": true},
+          {"data_file": "170723_n3_Fraction_1.raw", "all_labels": true},
+          {"data_file": "170723_n3_Fraction_2.raw", "all_labels": true},
+          {"data_file": "170723_n3_Fraction_3.raw", "all_labels": true},
+          {"data_file": "170723_n3_Fraction_4.raw", "all_labels": true},
+          {"data_file": "170723_n3_Fraction_5.raw", "all_labels": true}
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "biological-replicate-1",
+      "location": "characteristics[biological replicate] rows 1-25 and 76-100",
+      "value": "1",
+      "source_ids": ["files_json", "suppl_tables", "pride", "preprint"],
+      "evidence": "Astrocytes: the run names carry the replicate, 140224_n1 / 260224_n2 / 280224_n3, so 140224_n1 is replicate 1. Neurons: only _n2 (100723) and _n3 (170723) are suffixed, so the remaining neuron run, 300523 (May 2023, the earliest), is replicate 1. Ordering by acquisition date agrees with the replicate windows of the supplementary tables (F1/F2/F3 for neurons, F2/F6/F8 for astrocytes, increasing with date). The paper states three independent neuronal and three independent astrocyte cultures.",
+      "locators": {"files_json": "files[]", "suppl_tables": "Supplementary_Table_1 and _Table_6 'Found in Sample' rows", "pride": "dataProcessingProtocol", "preprint": "Results"},
+      "scope": {
+        "column": "characteristics[biological replicate]",
+        "runs": [
+          {"data_file": "140224_n1_Fraction_1.raw", "all_labels": true},
+          {"data_file": "140224_n1_Fraction_2.raw", "all_labels": true},
+          {"data_file": "140224_n1_Fraction_3.raw", "all_labels": true},
+          {"data_file": "140224_n1_Fraction_4.raw", "all_labels": true},
+          {"data_file": "140224_n1_Fraction_5.raw", "all_labels": true},
+          {"data_file": "300523_Fraction_1.raw", "all_labels": true},
+          {"data_file": "300523_Fraction_2.raw", "all_labels": true},
+          {"data_file": "300523_Fraction_3.raw", "all_labels": true},
+          {"data_file": "300523_Fraction_4.raw", "all_labels": true},
+          {"data_file": "300523_Fraction_5.raw", "all_labels": true}
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "biological-replicate-2",
+      "location": "characteristics[biological replicate] rows 26-50 and 101-125",
+      "value": "2",
+      "source_ids": ["files_json", "suppl_tables", "pride", "preprint"],
+      "evidence": "The _n2 suffix in 260224_n2 and 100723_n2 is the replicate number; both are the second run of their series by acquisition date.",
+      "locators": {"files_json": "files[]", "pride": "dataProcessingProtocol", "preprint": "Results"},
+      "scope": {
+        "column": "characteristics[biological replicate]",
+        "runs": [
+          {"data_file": "260224_n2_Fraction_1.raw", "all_labels": true},
+          {"data_file": "260224_n2_Fraction_2.raw", "all_labels": true},
+          {"data_file": "260224_n2_Fraction_3.raw", "all_labels": true},
+          {"data_file": "260224_n2_Fraction_4.raw", "all_labels": true},
+          {"data_file": "260224_n2_Fraction_5.raw", "all_labels": true},
+          {"data_file": "100723_n2_Fraction_1.raw", "all_labels": true},
+          {"data_file": "100723_n2_Fraction_2.raw", "all_labels": true},
+          {"data_file": "100723_n2_Fraction_3.raw", "all_labels": true},
+          {"data_file": "100723_n2_Fraction_4.raw", "all_labels": true},
+          {"data_file": "100723_n2_Fraction_5.raw", "all_labels": true}
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "biological-replicate-3",
+      "location": "characteristics[biological replicate] rows 51-75 and 126-150",
+      "value": "3",
+      "source_ids": ["files_json", "suppl_tables", "pride", "preprint"],
+      "evidence": "The _n3 suffix in 280224_n3 and 170723_n3 is the replicate number; both are the third run of their series by acquisition date.",
+      "locators": {"files_json": "files[]", "pride": "dataProcessingProtocol", "preprint": "Results"},
+      "scope": {
+        "column": "characteristics[biological replicate]",
+        "runs": [
+          {"data_file": "280224_n3_Fraction_1.raw", "all_labels": true},
+          {"data_file": "280224_n3_Fraction_2.raw", "all_labels": true},
+          {"data_file": "280224_n3_Fraction_3.raw", "all_labels": true},
+          {"data_file": "280224_n3_Fraction_4.raw", "all_labels": true},
+          {"data_file": "280224_n3_Fraction_5.raw", "all_labels": true},
+          {"data_file": "170723_n3_Fraction_1.raw", "all_labels": true},
+          {"data_file": "170723_n3_Fraction_2.raw", "all_labels": true},
+          {"data_file": "170723_n3_Fraction_3.raw", "all_labels": true},
+          {"data_file": "170723_n3_Fraction_4.raw", "all_labels": true},
+          {"data_file": "170723_n3_Fraction_5.raw", "all_labels": true}
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-150",
+      "value": "normal",
+      "source_ids": ["preprint"],
+      "evidence": "The samples are primary cortical cultures from healthy E18 Wistar rat brains; no disease model, patient material, lesion or drug treatment is described. PATO:0000461 'normal' is the template's value for a healthy sample, which parse_sdrf validated without a warning.",
+      "locators": {"preprint": "Methods, cell culture"},
+      "scope": {"column": "characteristics[disease]", "all_rows": true, "expected_rows": 150, "basis": "inferred"}
+    },
+    {
+      "id": "developmental-stage",
+      "location": "characteristics[developmental stage] rows 1-150",
+      "value": "embryo",
+      "source_ids": ["preprint"],
+      "evidence": "Paper: 'Primary cultures were prepared from embryonic day E18 Wistar rat brains'. 'embryo' is EFO's developmental-stage value (template example; resolves to UBERON:0000922 embryo in the EFO/UBERON merge used by the validator).",
+      "locators": {"preprint": "Methods, cell culture"},
+      "scope": {"column": "characteristics[developmental stage]", "all_rows": true, "expected_rows": 150, "basis": "direct"}
+    },
+    {
+      "id": "strain-or-breed",
+      "location": "characteristics[strain or breed] rows 1-150",
+      "value": "Wistar",
+      "source_ids": ["preprint", "ols"],
+      "evidence": "Paper: 'embryonic day E18 Wistar rat brains'. OLS4 has EFO:0001342 'Wistar' but no Wistar rat strain term in NCBITaxon (the ontology the column validates against), so the free-text strain name is kept; parse_sdrf reports it as not found in ncbitaxon, which is a gap of that ontology, not a wrong value.",
+      "locators": {"preprint": "Methods, cell culture", "ols": "OLS4 search 'Wistar' in ncbitaxon (no rat strain) and efo (EFO:0001342)"},
+      "scope": {"column": "characteristics[strain or breed]", "all_rows": true, "expected_rows": 150, "basis": "direct"}
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-150",
+      "value": "not available",
+      "source_ids": ["preprint", "pride"],
+      "evidence": "Neither the preprint Methods, the PRIDE record nor the supplementary tables state the sex of the E18 rat embryos the cultures were prepared from; the column allows the reserved word.",
+      "locators": {"preprint": "Methods, cell culture", "pride": "sampleProcessingProtocol"},
+      "scope": {"column": "characteristics[sex]", "all_rows": true, "expected_rows": 150, "basis": "direct"}
+    },
+    {
+      "id": "treatment-control-1",
+      "location": "characteristics[treatment] and factor value[treatment], rows of the Control 1 channels (25 rows)",
+      "value": "non-targeting control shRNA 1",
+      "source_ids": ["preprint", "suppl_tables"],
+      "evidence": "Paper: 'we transduced DIV12 rat cortical neuronal cultures with lentiviruses co-expressing GFP and shRNAs targeting Vps35 ..., Snx27 or Snx3, or a control non-targeting shRNA (Control 1)'. Supplementary tables label the same channel group 'Control 1' / 'SglScr' (single scrambled).",
+      "locators": {"preprint": "Results, first paragraph", "suppl_tables": "Table 1 and Table 6, 'Found in Sample' label row"}
+    },
+    {
+      "id": "treatment-control-2",
+      "location": "characteristics[treatment] and factor value[treatment], rows of the Control 2 channels (25 rows)",
+      "value": "non-targeting control shRNA 2",
+      "source_ids": ["preprint", "suppl_tables"],
+      "evidence": "Paper: the Snx12 shRNA 'was transduced alongside the Snx3 shRNA and compared to an equivalent control condition using two non-targeting shRNAs co-expressed with either GFP or mCherry (Control 2)'. Supplementary tables label the group 'Control 2' / 'DblScr' / 'SCR.EJ'.",
+      "locators": {"preprint": "Results, first paragraph", "suppl_tables": "Table 1 and Table 6, 'Found in Sample' label row"}
+    },
+    {
+      "id": "treatment-vps35",
+      "location": "characteristics[treatment] and factor value[treatment], rows of the VPS35 channels (25 rows)",
+      "value": "VPS35 shRNA",
+      "source_ids": ["preprint", "suppl_tables"],
+      "evidence": "Paper: lentiviruses co-expressing GFP and 'shRNAs targeting Vps35 (core component of Retromer)'; suppression of VPS35 (>90%) confirmed across the three biological repeats. Supplementary tables label the group 'VPS35'.",
+      "locators": {"preprint": "Results, first paragraph and Supplementary Figure 4A-B text", "suppl_tables": "Table 1 and Table 6, 'Found in Sample' label row"}
+    },
+    {
+      "id": "treatment-snx27",
+      "location": "characteristics[treatment] and factor value[treatment], rows of the SNX27 channels (25 rows)",
+      "value": "SNX27 shRNA",
+      "source_ids": ["preprint", "suppl_tables"],
+      "evidence": "Paper: shRNAs targeting 'Snx27' delivered in the same lentiviral format, suppression >90%. Supplementary tables label the group 'SNX27'.",
+      "locators": {"preprint": "Results, first paragraph", "suppl_tables": "Table 1 and Table 6, 'Found in Sample' label row"}
+    },
+    {
+      "id": "treatment-snx3-snx12",
+      "location": "characteristics[treatment] and factor value[treatment], rows of the SNX3/SNX12 channels (25 rows)",
+      "value": "SNX3/SNX12 double shRNA",
+      "source_ids": ["preprint", "suppl_tables"],
+      "evidence": "Paper: 'we also generated a lentivirus co-expressing mCherry and either a shRNA targeting Snx12 or the control non-targeting shRNA. The Snx12 shRNA was transduced alongside the Snx3 shRNA', compared with Control 2. Supplementary tables label the group 'SNX3 12' / 'SNX3.12'.",
+      "locators": {"preprint": "Results, first paragraph", "suppl_tables": "Table 1 and Table 6, 'Found in Sample' label row"}
+    },
+    {
+      "id": "factor-values",
+      "location": "factor value[cell type] and factor value[treatment] rows 1-150",
+      "value": "cell type and treatment (knockdown) are the two compared variables",
+      "source_ids": ["preprint", "suppl_tables"],
+      "evidence": "Each knockdown is compared with its matched non-targeting control channel within a run (VPS35 vs Control 1; SNX27 vs Control 1; SNX3/SNX12 vs Control 2), and the two cell types are compared with each other ('When comparing our proteomic data across the neuronal and astrocyte cultures'). Both variables are therefore mirrored from characteristics[...] into factor value[...].",
+      "locators": {"preprint": "Results, figures 1E-1H, 4D-4E and 5B", "suppl_tables": "Table 6 header 'shVPS35 significant hits' etc."}
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-150",
+      "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+      "source_ids": ["raw_header", "preprint", "pride"],
+      "evidence": "RAW header of 300523_Fraction_2.raw and 140224_n1_Fraction_2.raw names the device 'MININT-P45T1QD\\Orbitrap Lumos' and an instrument method called 'SawToothA_Lumos'; the paper states 'an Orbitrap Fusion Lumos mass spectrometer (Thermo Fisher Scientific)'. PRIDE's instrument dropdown lists the older 'Orbitrap Fusion' (MS:1002416) plus two software packages (Xcalibur, Proteome Discoverer).",
+      "locators": {
+        "raw_header": "bytes 0-3000000, 'Orbitrap Lumos' device name, InjectionInstrumentMethod 'SawToothA_Lumos'",
+        "preprint": "Methods, Nano-LC Mass Spectrometry",
+        "pride": "instruments[0..2]"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "raw_header", "locator": "device name in the RAW header", "value": "Orbitrap Lumos"},
+          {"source_id": "preprint", "locator": "Methods, Nano-LC Mass Spectrometry", "value": "Orbitrap Fusion Lumos"},
+          {"source_id": "pride", "locator": "instruments", "value": "Orbitrap Fusion (MS:1002416)"}
+        ],
+        "chosen": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+        "rejected": [{"source_id": "pride", "value": "Orbitrap Fusion (MS:1002416)"}],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The RAW header outranks the archive dropdown, and the paper names the same model. 'Orbitrap Lumos' in the raw file is Thermo's own short device name for the Fusion Lumos."
+      },
+      "scope": {"column": "comment[instrument]", "all_rows": true, "expected_rows": 150, "basis": "direct"}
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-150",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": ["preprint", "pride"],
+      "evidence": "Paper: the instrument was 'operated in data-dependent acquisition mode using an SPS-MS3 workflow'. Record experimentTypes include PRIDE:0000627 Data-dependent acquisition.",
+      "locators": {"preprint": "Methods, Nano-LC Mass Spectrometry", "pride": "experimentTypes[1]"},
+      "scope": {"column": "comment[proteomics data acquisition method]", "all_rows": true, "expected_rows": 150, "basis": "direct"}
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-150",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["preprint", "pride"],
+      "evidence": "Paper: peptides were 'digested from the beads with trypsin (1.25 μg trypsin; 37°C, overnight)'; the record adds 'Searches were performed with full tryptic digestion and a maximum of 2 missed cleavages'. No second protease (no Lys-C) is used, so one cleavage-agent column is correct.",
+      "locators": {"preprint": "Methods, TMT Labelling and High pH reversed-phase chromatography", "pride": "dataProcessingProtocol"},
+      "scope": {"column": "comment[cleavage agent details]", "all_rows": true, "expected_rows": 150, "basis": "direct"}
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] (7 columns) rows 1-150",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Fixed | NT=TMT6plex;AC=UNIMOD:737;PP=Any N-term;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable | NT=Met-loss;AC=UNIMOD:765;PP=Protein N-term;MT=Variable | NT=Met-loss+Acetyl;AC=UNIMOD:766;PP=Protein N-term;MT=Variable",
+      "source_ids": ["pride", "preprint", "ols"],
+      "evidence": "Record dataProcessingProtocol (repeated verbatim in the preprint): 'Search criteria included oxidation of methionine (+15.995Da), acetylation of the protein N-terminus (+42.011Da), methionine loss from the protein N-terminus (-131.04Da) and methionine loss plus acetylation of the protein N-terminus (-89.03Da) as variable modifications and carbamidomethylation of cysteine (+57.0214) and the addition of the TMT mass tag (+229.163Da) to peptide N-termini and lysine as fixed modifications.' The TMT tag takes two columns (lysine residue, any peptide N-terminus) because a modification at a residue and at a terminus is two values; UNIMOD accessions checked in unimod.obo (1 Acetyl, 4 Carbamidomethyl, 35 Oxidation, 737 TMT6plex, 765 Met-loss, 766 Met-loss+Acetyl).",
+      "locators": {
+        "pride": "dataProcessingProtocol, 'Search criteria included ...'",
+        "preprint": "Methods, Proteomic analysis",
+        "ols": "UNIMOD:1/4/35/737/765/766 in https://www.unimod.org/obo/unimod.obo"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-150",
+      "value": "10 ppm",
+      "source_ids": ["pride", "preprint"],
+      "evidence": "Record and paper: 'Peptide precursor mass tolerance was set at 10ppm'. This is the deposited search setting, not a default.",
+      "locators": {"pride": "dataProcessingProtocol", "preprint": "Methods, Proteomic analysis"},
+      "scope": {"column": "comment[precursor mass tolerance]", "all_rows": true, "expected_rows": 150, "basis": "direct"}
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-150",
+      "value": "0.6 Da",
+      "source_ids": ["pride", "preprint"],
+      "evidence": "Record and paper: 'MS/MS tolerance was set at 0.6Da', consistent with the ion-trap MS2 spectra.",
+      "locators": {"pride": "dataProcessingProtocol", "preprint": "Methods, Proteomic analysis"},
+      "scope": {"column": "comment[fragment mass tolerance]", "all_rows": true, "expected_rows": 150, "basis": "direct"}
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-150",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": ["preprint"],
+      "evidence": "Paper: 'ITMS2 spectra were collected with an AGC target of 10 000, max injection time of 70ms and CID collision energy of 35%' for the MS2 scans that drive identification; the SPS-MS3 scans used HCD (see uncertainties). The column is single-valued and describes the MS/MS dissociation, so the CID of the identifying scans is recorded.",
+      "locators": {"preprint": "Methods, Nano-LC Mass Spectrometry"},
+      "scope": {"column": "comment[dissociation method]", "all_rows": true, "expected_rows": 150, "basis": "direct"}
+    },
+    {
+      "id": "ms2-mass-analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-150",
+      "value": "NT=ion trap;AC=MS:1000264",
+      "source_ids": ["preprint"],
+      "evidence": "Paper: 'FTMS1 spectra were collected at a resolution of 120 000 ... ITMS2 spectra were collected with an AGC target of 10 000' - the MS2 analyser is the linear ion trap; MS3 was acquired in the Orbitrap (FTMS3).",
+      "locators": {"preprint": "Methods, Nano-LC Mass Spectrometry"},
+      "scope": {"column": "comment[ms2 mass analyzer]", "all_rows": true, "expected_rows": 150, "basis": "direct"}
+    },
+    {
+      "id": "fractionation-method",
+      "location": "comment[fractionation method] rows 1-150",
+      "value": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564",
+      "source_ids": ["preprint", "pride_ontology"],
+      "evidence": "Paper: peptides were fractionated by high pH reversed-phase chromatography ('buffer B (20 mM Ammonium Hydroxide in acetonitrile, pH 10) from 0-95% over 60 minutes. The resulting fractions (concatenated into 5 in total)'). PRIDE:0000564 = High-pH reversed-phase chromatography (hpHRP).",
+      "locators": {"preprint": "Methods, TMT Labelling and High pH reversed-phase chromatography", "pride_ontology": "OLS4 PRIDE:0000564"},
+      "scope": {"column": "comment[fractionation method]", "all_rows": true, "expected_rows": 150, "basis": "direct"}
+    },
+    {
+      "id": "reduction-alkylation",
+      "location": "comment[reduction reagent] and comment[alkylation reagent] rows 1-150",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609 | NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": ["preprint", "pride_ontology"],
+      "evidence": "Paper: 'Streptavidin-isolated samples were reduced (10mM TCEP, 55°C for 1h), alkylated (18.75mM iodoacetamide, room temperature for 30min)'. PRIDE:0000609 = Tris(2-carboxyethyl)phosphine (TCEP), PRIDE:0000599 = Iodoacetamide (IAA).",
+      "locators": {"preprint": "Methods, TMT Labelling and High pH reversed-phase chromatography", "pride_ontology": "OLS4 PRIDE:0000609, PRIDE:0000599"}
+    },
+    {
+      "id": "chromatography-duration",
+      "location": "comment[chromatography duration] rows 1-150",
+      "value": "9000 s",
+      "source_ids": ["preprint"],
+      "evidence": "Paper: peptides were 'resolved ... over a 150 min organic gradient, using 7 gradient segments'; 150 min = 9000 s.",
+      "locators": {"preprint": "Methods, Nano-LC Mass Spectrometry"},
+      "scope": {"column": "comment[chromatography duration]", "all_rows": true, "expected_rows": 150, "basis": "inferred"}
+    },
+    {
+      "id": "sdrf-version-and-templates",
+      "location": "comment[sdrf version] and the four comment[sdrf template] columns, rows 1-150",
+      "value": "v2.0.0 with NT=base;VV=v2.0.0, NT=sample-metadata;VV=v2.0.0, NT=ms-proteomics;VV=v2.0.0, NT=vertebrates;VV=v1.1.0",
+      "source_ids": ["spec", "sdrf-tools"],
+      "evidence": "Base, sample-metadata and ms-proteomics are the three core templates and are declared at their latest version, 2.0.0; the organism template for a rat is vertebrates, which keeps its released version 1.1.0 (templates.yaml). sdrf-tools build wrote the declaration.",
+      "locators": {"spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml", "sdrf-tools": "sdrf-tools build -t base@2.0.0 -t sample-metadata@2.0.0 -t ms-proteomics@2.0.0 -t vertebrates@1.1.0"}
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-150",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": ["sdrf-tools"],
+      "evidence": "The table was generated by sdrf-tools 0.1.0 (build from samples.tsv + technical.tsv against the declared templates) and then validated with parse_sdrf validate-sdrf; the tool is declared here and not in comment[tool metadata].",
+      "locators": {"sdrf-tools": "/opt/sdrf-skills/tools/build.py"}
+    }
+  ],
+  "limitations": [
+    "The Mol Cell Proteomics version (doi:10.1016/j.mcpro.2026.101725, PMID 43186769) is subscription-only and only its abstract was readable; every Methods statement quoted here comes from the open preprint PPR1209455, whose search-parameter paragraph the PRIDE dataProcessingProtocol reproduces verbatim.",
+    "Sex of the E18 rat embryos is not stated anywhere (preprint, PRIDE record, supplementary tables), so characteristics[sex] = 'not available'.",
+    "comment[technical replicate] is not written: SDRF 2.0.0 forbids a placeholder 1 and the deposit shows one injection per fraction (no re-injection evidence).",
+    "comment[collision energy] is not written: the study uses two energies in one run (CID 35% on MS2, HCD NCE 60% on SPS-MS3) and the column is single-valued; both are recorded in the report and in the comment[dissociation method] claim.",
+    "The six Proteome Discoverer .msf files (~2.3 GB each) exceed the download limit and were not read; the search parameters therefore rest on the record's dataProcessingProtocol plus the preprint Methods, which agree on every value written.",
+    "No Wistar rat strain exists in NCBITaxon, the ontology characteristics[strain or breed] is validated against; the correct free-text strain name is kept and parse_sdrf reports it as an ontology miss (EFO:0001342 'Wistar' is the only ontology term for it).",
+    "characteristics[treatment] values are free text: NCIT/EFO have no term for a knockdown of one specific gene, so parse_sdrf reports them as not found in ncit;efo (warning, not an error)."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[cell type]",
+      "reason": "No source names the cell type of an individual RAW file. The assignment is inferred from the UniProt release each search used (record: 'neuronal proteomics: downloaded February 2023 ... astrocyte proteomics: downloaded February 2024') together with the acquisition dates: the three 2023 runs (300523, 100723_n2, 170723_n3) are the neuronal cultures and the three 2024 runs (140224_n1, 260224_n2, 280224_n3) the astrocyte cultures. A file-level statement would settle it.",
+      "candidate_sources": ["pride", "suppl_tables", "raw_header"]
+    },
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "The astrocyte runs carry explicit _n1/_n2/_n3 suffixes; the neuron runs carry only _n2 and _n3, so 300523 was placed at replicate 1 as the remaining and earliest run. Acquisition date order agrees with the replicate windows of the supplementary tables (F1/F2/F3 neurons, F2/F6/F8 astrocytes), but no source states that F1 = replicate 1.",
+      "candidate_sources": ["suppl_tables", "files_json", "raw_header"]
+    },
+    {
+      "column": "comment[dissociation method]",
+      "reason": "The workflow fragments twice per cycle: CID at 35% in the ion trap for MS2 identification and HCD at NCE 60% for the SPS-MS3 reporter ions. The column is single-valued, so the MS2 activation is written; a curator who prefers the quantification activation would write NT=beam-type collision-induced dissociation;AC=MS:1000422 (HCD).",
+      "candidate_sources": ["preprint"]
+    },
+    {
+      "column": "characteristics[disease]",
+      "reason": "'normal' is the template's value for a healthy sample rather than a statement in the paper; the cultures are primary embryonic rat cells with no disease model, so no disease term applies.",
+      "candidate_sources": ["preprint"]
+    }
+  ]
+}

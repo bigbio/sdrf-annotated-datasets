@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD066610.sdrf.tsv",
+  "dataset": "PXD066610",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD066610 (local copy evidence/pride.json)"
+    },
+    {
+      "id": "filelist",
+      "kind": "repository",
+      "location": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/07/PXD066610/ (deposited file list, local copy evidence/files.json)"
+    },
+    {
+      "id": "europepmc",
+      "kind": "publication",
+      "location": "https://europepmc.org/article/MED/42403683 ; DOI 10.1007/s43188-025-00335-7 ; PMID 42403683 (local copies evidence/manuscript.txt, evidence/europepmc_42403683.json)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "https://api.cellosaurus.org/cell-line/CVCL_4396 (local copy evidence/cellosaurus_CVCL_4396.json)"
+    },
+    {
+      "id": "diann-report",
+      "kind": "search-output",
+      "location": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/07/PXD066610/report.pr_matrix.tsv (24,336,589 bytes, read in full; summary evidence/diann_report_pr_matrix_summary.txt)"
+    },
+    {
+      "id": "templates",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc (:spec-version: 2.0.0)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-names",
+      "location": "source name rows 1-17",
+      "value": "16 source names derived from the deposited run names (Cont_24hr_250ng_n1..n4, iE-DAP100ug_24hr_250ng_n1..n4, iE-DAP100ugandCDX10mM_24hr_250ng_n1..n4, iE-DAP100ugandGlySar10mM_24hr_250ng_n1..n4)",
+      "source_ids": ["filelist"],
+      "evidence": "The 17 deposited run files are named <condition>_24hr_250ng_n<replicate>.wiff; each distinct <condition>_n<replicate> combination is one biological sample, so its name is reused as the source name. Cont_24hr_250ng_n1.wiff and Cont_24hr_250ng_n1_1.wiff share the replicate token n1 and therefore share the source name Cont_24hr_250ng_n1 (two rows, comment[technical replicate] 1 and 2).",
+      "locators": {"filelist": "evidence/files.json, key \"files\" (17 entries)"}
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-17",
+      "value": "study sample",
+      "source_ids": ["pride", "filelist"],
+      "evidence": "Nothing in the deposit or the publication marks a run as a control, calibration, blank, single-cell, multiplexed or environmental sample: the project is one comparative cell-culture experiment with four treatment arms, so the default child of PRIDE:0000895 applies.",
+      "locators": {"pride": "projectDescription; sampleProcessingProtocol", "filelist": "file names"}
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-17",
+      "value": "Rattus norvegicus",
+      "source_ids": ["pride", "cellosaurus"],
+      "evidence": "PRIDE organisms: NEWT:10116 \"Rattus norvegicus (rat)\"; Cellosaurus CVCL_4396 species Rattus norvegicus (NCBI_TaxID 10116); the article title speaks of rat-derived macrophages.",
+      "locators": {"pride": "organisms", "cellosaurus": "species-list"}
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-17",
+      "value": "lung",
+      "source_ids": ["pride", "europepmc", "cellosaurus"],
+      "evidence": "The samples are the alveolar macrophage cell line NR8383, whose tissue of origin is lung: PRIDE organismParts BTO:0000763 \"Lung\"; abstract \"NR8383 cells, a rat alveolar macrophage-derived cell line\"; Cellosaurus CVCL_4396 cell-type CL_0000583 \"alveolar macrophage\". 'cell line' and 'cell culture' were rejected as organism parts; lung (UBERON:0002048) is the tissue of origin.",
+      "locators": {"pride": "organismParts / sampleAttributes EFO:0000635", "europepmc": "abstract, sentence 3", "cellosaurus": "cell-type"}
+    },
+    {
+      "id": "cell-type",
+      "location": "characteristics[cell type] rows 1-17",
+      "value": "alveolar macrophage",
+      "source_ids": ["cellosaurus", "europepmc", "pride"],
+      "evidence": "Cellosaurus CVCL_4396 cell-type: \"Alveolar macrophage\" (CL_0000583); abstract: \"Inflammatory reprogramming of alveolar macrophages by the bacterial peptide iE-DAP via PEPT2 transport\". PRIDE's dropdown gives the parent term CL:0000235 macrophage; the more specific Cellosaurus cell type was written.",
+      "locators": {"cellosaurus": "cell-type", "europepmc": "title and abstract", "pride": "organismParts (CL:0000235)"}
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-17",
+      "value": "1-4 (four independent culture replicates per treatment arm)",
+      "source_ids": ["filelist", "diann-report"],
+      "evidence": "Every deposited run name ends in n1..n4; the DIA-NN report analyses one run per arm and replicate. The n1..n4 token is the only replicate identifier the deposit gives, so it is written as the integer biological replicate.",
+      "locators": {"filelist": "file names", "diann-report": "16 run columns, n1..n4 per arm"}
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-17",
+      "value": "normal",
+      "source_ids": ["cellosaurus", "pride", "europepmc"],
+      "evidence": "Cellosaurus CVCL_4396 is a spontaneously immortalized, non-disease-derived cell line from a normal rat lung; the cell-lines template says to use \"normal\" for non-disease-derived cell lines. The article studies inflammation induced by treatment, not a disease of the donor animal.",
+      "locators": {"cellosaurus": "category: Spontaneously immortalized cell line", "pride": "sampleAttributes EFO:0000408 disease", "europepmc": "abstract"},
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "locator": "diseases / sampleAttributes EFO:0000408", "value": "Wounds and Injuries (DOID:10429)"},
+          {"source_id": "cellosaurus", "locator": "category", "value": "Spontaneously immortalized cell line (no disease of the donor)"}
+        ],
+        "chosen": "normal",
+        "rejected": [{"source_id": "pride", "value": "Wounds and Injuries (DOID:10429)"}],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The PRIDE disease field is a submitter dropdown that does not describe these samples: the study uses the rat alveolar macrophage cell line NR8383 (PRIDE projectDescription) and compares treatment arms, not wounded animals. The curated cell-line record (normal donor) outranks the dropdown for a sample fact."
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-17",
+      "value": "cell line",
+      "source_ids": ["pride", "europepmc", "cellosaurus"],
+      "evidence": "PRIDE projectDescription: \"a comprehensive proteomic analysis of the rat alveolar macrophage cell line NR8383\"; abstract: \"NR8383 cells, a rat alveolar macrophage-derived cell line\". The material analysed is therefore a cell line.",
+      "locators": {"pride": "projectDescription", "europepmc": "abstract", "cellosaurus": "name-list"}
+    },
+    {
+      "id": "developmental-stage",
+      "location": "characteristics[developmental stage] rows 1-17",
+      "value": "adult",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus CVCL_4396 age: \"Adult\" (donor age of the cell line). No separate developmental stage is stated for the cultures, so the donor's age is the only evidence and is written as the EFO label 'adult'.",
+      "locators": {"cellosaurus": "age"}
+    },
+    {
+      "id": "strain-or-breed",
+      "location": "characteristics[strain or breed] rows 1-17",
+      "value": "Sprague Dawley",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus CVCL_4396 breed: \"Sprague Dawley\" (RS_0000681). Note that parse_sdrf warns that this label is not in NCBITaxon, which is expected: RS is the rat-strain ontology.",
+      "locators": {"cellosaurus": "breed"}
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-17",
+      "value": "male",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus CVCL_4396 sex: \"Male\" (sex of the rat the cell line was derived from).",
+      "locators": {"cellosaurus": "sex"}
+    },
+    {
+      "id": "cell-line",
+      "location": "characteristics[cell line] rows 1-17",
+      "value": "NR8383",
+      "source_ids": ["pride", "europepmc", "cellosaurus"],
+      "evidence": "PRIDE projectDescription names \"the rat alveolar macrophage cell line NR8383\"; Cellosaurus name-list identifier \"NR8383\" (synonyms NR-8383, NR 8383.1). parse_sdrf warns that NR8383 is not in CLO/BTO/EFO; the cell line is identified by its Cellosaurus accession instead.",
+      "locators": {"pride": "projectDescription", "europepmc": "abstract", "cellosaurus": "name-list"}
+    },
+    {
+      "id": "cellosaurus-accession",
+      "location": "characteristics[cellosaurus accession] rows 1-17",
+      "value": "CVCL_4396",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus accession-list primary accession CVCL_4396 for NR8383 (looked up with the Cellosaurus REST API for 'NR8383'; the local sdrf-tools cell line database does not contain this line).",
+      "locators": {"cellosaurus": "accession-list"}
+    },
+    {
+      "id": "cellosaurus-name",
+      "location": "characteristics[cellosaurus name] rows 1-17",
+      "value": "NR8383",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus name-list, type 'identifier': NR8383.",
+      "locators": {"cellosaurus": "name-list"}
+    },
+    {
+      "id": "sample-group-characteristic",
+      "location": "characteristics[sample group] rows 1-17",
+      "value": "control | iE-DAP 100ug | iE-DAP 100ug + CDX 10mM | iE-DAP 100ug + GlySar 10mM",
+      "source_ids": ["filelist", "pride", "europepmc"],
+      "evidence": "The deposited run names carry the treatment arm as their first token: 'Cont', 'iE-DAP100ug', 'iE-DAP100ugandCDX10mM', 'iE-DAP100ugandGlySar10mM'. PRIDE projectDescription: \"to elucidate the mechanisms of inflammation triggered by the bacterial-derived peptide iE-DAP in the absence or presence of PEPT2 inhibitors\". The amounts are written exactly as the file names give them (100ug, 10mM); 'CDX' and 'GlySar' are not expanded because no source in the deposit or the abstract does.",
+      "locators": {"filelist": "17 file names, first token", "pride": "projectDescription", "europepmc": "abstract"}
+    },
+    {
+      "id": "factor-sample-group",
+      "location": "factor value[sample group] rows 1-17",
+      "value": "control | iE-DAP 100ug | iE-DAP 100ug + CDX 10mM | iE-DAP 100ug + GlySar 10mM",
+      "source_ids": ["filelist", "pride", "europepmc"],
+      "evidence": "The compared variable of the study is the treatment arm: iE-DAP alone versus iE-DAP with each PEPT2 inhibitor versus the untreated control, four arms of four biological replicates. It mirrors characteristics[sample group].",
+      "locators": {"filelist": "file names", "pride": "projectDescription", "europepmc": "abstract"}
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-17",
+      "value": "file stem of each deposited run (e.g. Cont_24hr_250ng_n1, iE-DAP100ugandCDX10mM_24hr_250ng_n3)",
+      "source_ids": ["filelist"],
+      "evidence": "One assay per deposited raw file; the assay name is the file stem, which is the only run identifier the deposit gives.",
+      "locators": {"filelist": "evidence/files.json, key \"files\""}
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-17",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["pride", "templates"],
+      "evidence": "The study is LC-MS/MS proteomics (QTOF SWATH acquisition, DIA-NN analysis), so the ms-proteomics technology template applies; the value is filled in by sdrf-tools build from the templates.",
+      "locators": {"pride": "experimentTypes (PRIDE:0000447 SWATH MS); sampleProcessingProtocol", "templates": "templates.yaml, ms-proteomics"}
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate] rows 1-17",
+      "value": "1 for every run except Cont_24hr_250ng_n1_1.wiff (2)",
+      "source_ids": ["filelist", "diann-report"],
+      "evidence": "Cont_24hr_250ng_n1.wiff and Cont_24hr_250ng_n1_1.wiff are the only two deposited runs that share a sample token (Cont + n1); they are two injections of the same culture replicate, so the deposit's '_1' suffix is recorded as technical replicate 2. The DIA-NN report analyses only one of them (…n1_1.wiff), which shows the two files are interchangeable injections of one sample, not two biological samples.",
+      "locators": {"filelist": "files: Cont_24hr_250ng_n1.wiff, Cont_24hr_250ng_n1_1.wiff", "diann-report": "run columns"}
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-17",
+      "value": "the 17 deposited .wiff run names of PXD066610",
+      "source_ids": ["filelist"],
+      "evidence": "Every row names one deposited vendor raw file from the PRIDE file list (.wiff); the .wiff2, .wiff.scan and report.*_matrix.tsv files are not runs and are not annotated.",
+      "locators": {"filelist": "evidence/files.json, key \"files\""}
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-17",
+      "value": "v2.0.0",
+      "source_ids": ["spec"],
+      "evidence": "The specification in the bundle declares :spec-version: 2.0.0, so the file declares v2.0.0 (the draft numbers 1.1.0/1.2.0 were never released).",
+      "locators": {"spec": "README.adoc line 12"}
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] columns 1-4, rows 1-17",
+      "value": "NT=ms-proteomics;VV=v2.0.0 | NT=vertebrates;VV=v1.1.0 | NT=dia-acquisition;VV=v1.1.0 | NT=cell-lines;VV=v1.1.0",
+      "source_ids": ["templates"],
+      "evidence": "templates.yaml latest versions: ms-proteomics 2.0.0 (core template, raised to 2.0.0 as required), vertebrates 1.1.0 (rat), dia-acquisition 1.1.0 (SWATH/DIA), cell-lines 1.1.0 (NR8383). base and sample-metadata are inherited at 2.0.0.",
+      "locators": {"templates": "templates.yaml: base 2.0.0, sample-metadata 2.0.0, ms-proteomics 2.0.0, vertebrates 1.1.0, dia-acquisition 1.1.0, cell-lines 1.1.0"}
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-17",
+      "value": "NT=sdrf-skills-tools;VV=v0.1.0",
+      "source_ids": ["spec"],
+      "evidence": "The file was produced by the sdrf-annotate workflow with the sdrf-tools builder of the installed sdrf-skills-tools package (importlib.metadata version 0.1.0); the value follows the contract's NT=name;VV=vX.Y.Z form.",
+      "locators": {"spec": "sdrf-tools contract, comment[sdrf annotation tool] value form"}
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-17",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": ["pride", "europepmc"],
+      "evidence": "PRIDE sampleProcessingProtocol: \"…analyzed by ZenoSWATH-MS acquisition… SWATH window, 100 variable windows from 400 m/z to 1000 m/z\"; PRIDE experimentTypes and quantificationMethods PRIDE:0000447 \"SWATH MS\". SWATH is data-independent acquisition, written with the PRIDE DIA term as the dia-acquisition template and ms-proteomics recommend.",
+      "locators": {"pride": "sampleProcessingProtocol; experimentTypes; quantificationMethods", "europepmc": "abstract ('SWATH-based quantitative proteomics')"}
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-17",
+      "value": "NT=ZenoTOF 7600;AC=MS:1003293",
+      "source_ids": ["pride", "europepmc"],
+      "evidence": "PRIDE instruments: MS:1003293 \"ZenoTOF 7600\"; PRIDE sampleProcessingProtocol: \"coupled with a ZenoTOF 7600 mass spectrometer (SCIEX, Framingham, MA, USA)\". The record, the protocol text and the ZenoSWATH acquisition mode agree; the binary SCIEX .wiff/.wiff2 headers contain no readable method text without vendor software, so the RAW header could not add anything.",
+      "locators": {"pride": "instruments; sampleProcessingProtocol", "europepmc": "abstract (SWATH-based proteomics on the ZenoTOF data set)"}
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-17",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["pride"],
+      "evidence": "PRIDE sampleProcessingProtocol: \"Protein digestion from the cells was performed using 50 μg of protein per tube. Trypsin digests were washed using Self-Pack SDB-XD 200 μL tips\". Trypsin is the only protease named anywhere in the deposit (no Lys-C, no Glu-C), so one cleavage-agent column is correct.",
+      "locators": {"pride": "sampleProcessingProtocol"}
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-17",
+      "value": "NT=label free sample;AC=MS:1002038",
+      "source_ids": ["pride", "diann-report"],
+      "evidence": "No reagent is named in the deposit: the protocol describes digestion, SDB-XD clean-up and ZenoSWATH acquisition only, and the quantification is DIA-NN label-free (MAXLFQ). The DIA-NN report has one run column per raw file (no channel columns), so the runs are label free.",
+      "locators": {"pride": "sampleProcessingProtocol; dataProcessingProtocol ('Protein levels were determined as a MAXLFQ value estimated by DIA-NN')", "diann-report": "26 columns = 10 metadata + 16 run columns"}
+    },
+    {
+      "id": "fraction",
+      "location": "comment[fraction identifier] rows 1-17",
+      "value": "1",
+      "source_ids": ["pride", "filelist"],
+      "evidence": "Each sample is a single injection: the protocol describes one Trap-and-Elute injection per cleaned peptide sample (\"The cleaned peptide samples (0.25 μg peptide) were injected…\") and the deposit holds one run file per sample-replicate (plus one repeat of the control n1 and the n3 repeat of the CDX arm). No fractionation is described.",
+      "locators": {"pride": "sampleProcessingProtocol", "filelist": "evidence/files.json"}
+    },
+    {
+      "id": "modification-parameters",
+      "location": "comment[modification parameters] rows 1-17",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": ["diann-report", "pride"],
+      "evidence": "The deposited DIA-NN result report.pr_matrix.tsv writes Carbamidomethyl in every cysteine-containing Modified.Sequence (25,625 '(UniMod:4)' occurrences; all C-containing precursors carry it), and reports no other modification (0 'UniMod:35' among 19,516 M-containing precursors, no N-terminal acetyl), i.e. Carbamidomethyl on C was the search's fixed modification and there was no variable modification. PRIDE identifiedPTMStrings agrees that no PTM is part of the dataset (PRIDE:0000398 \"No PTMs are included in the dataset\").",
+      "locators": {"diann-report": "columns Stripped.Sequence/Modified.Sequence; summary in evidence/diann_report_pr_matrix_summary.txt", "pride": "identifiedPTMStrings"}
+    },
+    {
+      "id": "ms2-scan-range",
+      "location": "comment[ms2 scan range] rows 1-17",
+      "value": "100m/z-1500m/z",
+      "source_ids": ["pride"],
+      "evidence": "PRIDE sampleProcessingProtocol: \"product ion scan range, 100–1500 m/z\".",
+      "locators": {"pride": "sampleProcessingProtocol"}
+    },
+    {
+      "id": "scan-window-limits",
+      "location": "comment[scan window lower limit] and comment[scan window upper limit] rows 1-17",
+      "value": "400 (lower) and 1000 (upper)",
+      "source_ids": ["pride"],
+      "evidence": "PRIDE sampleProcessingProtocol: \"SWATH window, 100 variable windows from 400 m/z to 1000 m/z\". The overall DIA m/z range is 400-1000; the individual windows are variable, so no single isolation window width is written.",
+      "locators": {"pride": "sampleProcessingProtocol"}
+    }
+  ],
+  "limitations": [
+    "comment[dissociation method] is 'not available': no source states the activation type. The full text of 10.1007/s43188-025-00335-7 is paywalled (Europe PMC holds the abstract only, evidence/manuscript.txt says 'ABSTRACT ONLY') and the instrument method inside the SCIEX .wiff/.wiff2 files is binary: the deposited files contain no readable method text (a 3 MB range read of Cont_24hr_250ng_n1.wiff and a 4 MB range read of Cont_24hr_250ng_n1.wiff2 yielded no method/sample strings), and reading it needs vendor software. The PRIDE protocol gives a rolling collision energy (0.049 x m/z - 1, spread 0), which is a hint for CID but not a statement of the activation type.",
+    "comment[precursor mass tolerance] and comment[fragment mass tolerance] are 'not available': the deposit searched with 'DIA-NN version 1.8.1, with DIA-NN default settings used' (PRIDE dataProcessingProtocol) and DIA-NN sizes the tolerances itself; no manuscript, protocol or deposited parameter file states a numeric tolerance. No default value was invented.",
+    "comment[isolation window width] is 'not available': the protocol states 100 variable SWATH windows from 400 to 1000 m/z, so the data have no single window width, and the window table is not deposited. The overall range is recorded in comment[scan window lower limit]/[scan window upper limit].",
+    "The supplementary information announced by the abstract could not be read: link.springer.com answered every request (article HTML and PDF, with a browser user agent) with HTTP 503, and Europe PMC has no open full text for this article. No value in this SDRF rests on a supplement; the Methods-level facts come from the PRIDE protocols, which repeat the proteomics methods.",
+    "The DIA-NN report's run folder is called '...20231203 takeuchi NR8383 ZenoSW iEDAP,CDX,GlySar 500ngInj...' while the deposited file names and the PRIDE protocol give 250 ng of peptide injected ('0.25 μg peptide'); no SDRF column depends on it, and the deposited file names were kept.",
+    "The DIA-NN report holds 16 run columns for the 17 deposited runs: Cont_24hr_250ng_n1.wiff is absent from the analysis while Cont_24hr_250ng_n1_1.wiff is present. All 17 deposited runs are annotated because the deposit lists all 17.",
+    "The PRIDE disease dropdown value 'Wounds and Injuries' (DOID:10429) describes neither the samples nor the study and was replaced by 'normal' (see the conflict on characteristics[disease]).",
+    "comment[collision energy] was left out: the method uses a rolling collision energy (0.049 x m/z - 1, spread 0), which is not a single value the column can hold; the formula is quoted in the claim for the acquisition method's source (PRIDE sampleProcessingProtocol)."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[technical replicate]",
+      "reason": "The control replicate n1 is deposited twice (Cont_24hr_250ng_n1.wiff and Cont_24hr_250ng_n1_1.wiff) and the CDX replicate n3 only as iE-DAP100ugandCDX10mM_24hr_250ng_n3_2.wiff. The '_1'/'_2' suffixes were read as repeat injections of the same culture: the two n1 files share one source name with technical replicate 1 and 2, and the CDX n3_2 file is the single injection of replicate n3 (technical replicate 1). The DIA-NN report analyses only Cont_..._n1_1.wiff, which supports the reading but does not prove it.",
+      "candidate_sources": ["laboratory acquisition records", "evidence/diann_report_pr_matrix_summary.txt (run columns of the deposited DIA-NN report)"]
+    },
+    {
+      "column": "comment[dissociation method]",
+      "reason": "No source states the fragmentation type; the article is paywalled and the SCIEX instrument method is not readable from the deposited binaries without vendor software.",
+      "candidate_sources": ["Methods section of 10.1007/s43188-025-00335-7", "instrument method embedded in the deposited Cont_24hr_250ng_n1.wiff2"]
+    },
+    {
+      "column": "characteristics[sample group]",
+      "reason": "The treatment arms are taken from the deposited file names without units being resolved: 'iE-DAP100ug' (no dilution basis given), and the inhibitors appear only as 'CDX' and 'GlySar' at '10mM'. The names were kept verbatim rather than expanded or converted.",
+      "candidate_sources": ["Methods section of 10.1007/s43188-025-00335-7", "PRIDE projectDescription (mentions 'PEPT2 inhibitors' without naming them)"]
+    }
+  ]
+}

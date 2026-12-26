@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD050002.sdrf.tsv",
+  "artifact_sha256": "f976842906776b2fe67f42c3a948c48d54fba180237742f6b539d0875dbea3c1",
+  "dataset": "PXD050002",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD050002 (copy: evidence/pride.json)"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/10/PXD050002/ file list (copy: evidence/files.json)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "PMC12673616, doi:10.3389/fvets.2025.1702063, PMID 41346807 (full text: evidence/manuscript.txt)"
+    },
+    {
+      "id": "mzid",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/10/PXD050002/JabasMix_all.mzid.gz (copy: evidence/JabasMix_all.mzid.gz; mzIdentML 1.2.0 from ProteinPilot 5.0.2.0, search of the IDA library runs)"
+    },
+    {
+      "id": "wiff",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/10/PXD050002/J_2-1.wiff (copy: evidence/J_2-1.wiff; header read for the instrument model)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/api (OLS4 lookups via sdrf-tools ols/verify)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (README.adoc spec-version 2.0.0; sdrf-templates/templates.yaml; TERMS.tsv)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-22",
+      "value": "Sus scrofa",
+      "source_ids": [
+        "paper",
+        "pride",
+        "ols"
+      ],
+      "evidence": "The paper names the study animal in its title and methods: 'Complement system activation in wild boar (Sus scrofa) following parenteral administration of heat-inactivated Mycobacterium bovis' and 'serum proteomics approach ... in the wild boar (Sus scrofa) animal model'; the search database is the Uniprot Sus scrofa proteome. The PRIDE structured organism field says Bos taurus (NEWT:9913), a submitter dropdown that names the BSA standard of the BCA assay or a default, and it contradicts the paper. Sus scrofa = NCBITaxon:9823 (OLS4).",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 5 (title) and line 76 (Introduction: 'wild boar animal model')",
+        "pride": "organisms[0] = NEWT:9913 Bos taurus (bovine)",
+        "ols": "OLS4 search 'Sus scrofa' -> NCBITaxon:9823"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "evidence/manuscript.txt title line 5, Introduction line 76, Methods line 92 (Uniprot Sus scrofa proteome)",
+            "value": "Sus scrofa (wild boar)"
+          },
+          {
+            "source_id": "pride",
+            "locator": "evidence/pride.json organisms[0] and sampleAttributes organism NEWT:9913",
+            "value": "Bos taurus"
+          }
+        ],
+        "chosen": "Sus scrofa",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Bos taurus"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "Sample metadata order: paper text outranks the archive's structured (submitter dropdown) organism. The dropdown is a known PRIDE default/error; the paper, its title, every figure legend and the searched proteome all name wild boar (Sus scrofa). EuroPMC/PubMed record 41346807 repeats the wild-boar title."
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-22",
+      "value": "blood serum",
+      "source_ids": [
+        "paper",
+        "pride",
+        "ols"
+      ],
+      "evidence": "The paper states the material: 'The extracted sera were stored at -20 C until analysis', 'Protein concentration in serum samples from immunized and control individuals', and the proteomics samples are 'Sera from the field experiment ... five randomly selected males per group'. PRIDE's organismPart field agrees (BTO:0000133 blood serum).",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 92 (Methods: serum protein samples)",
+        "pride": "organismParts[0] = BTO:0000133 Blood serum",
+        "ols": "OLS4 'blood serum' -> UBERON:0001977 / BTO:0000133"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-22",
+      "value": "study sample",
+      "source_ids": [
+        "spec",
+        "paper"
+      ],
+      "evidence": "Default child of PRIDE:0000895 for the samples of a study. Neither the deposit nor the paper calls any run a control sample, calibration sample, blank, single cell, multiplex sample or environmental sample: the 20 SWATH runs are the study serum samples and the 2 JabasMix runs the mixed library sample of the same study.",
+      "locators": {
+        "spec": "/opt/sdrf-skills/spec/sdrf-proteomics/TERMS.tsv, term 'sample type' (PRIDE:0000895)"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-22",
+      "value": "not available",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "No per-animal diagnosis is given. PRIDE's disease field is empty; the paper reports only group-level pathogen seroprevalence ('Most of the animals from the field trial experiment were negative for the detection of pathogen infection'), so no disease value holds for an individual sample.",
+      "locators": {
+        "pride": "diseases = []",
+        "paper": "evidence/manuscript.txt line 130 (Discussion, seroprevalence)"
+      }
+    },
+    {
+      "id": "developmental-stage",
+      "location": "characteristics[developmental stage] rows 1-22",
+      "value": "adult",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "The proteomics samples come from the field-trial animals: '31 animals over 1.5-years-old from the breeding facility were selected for the study'; the three IV doses were given at 3, 4 and 15 months of age and blood was taken '11 months after the last dose', i.e. from animals over 1.5 years old = adults (EFO:0001272).",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 83 (Experimental design, field trial)",
+        "ols": "OLS4 'adult' -> EFO:0001272"
+      }
+    },
+    {
+      "id": "strain-or-breed",
+      "location": "characteristics[strain or breed] rows 1-22",
+      "value": "wild boar",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The animals are wild boar (Sus scrofa), kept in a breeding facility of a hunting area: 'The study site is dedicated to recreational wild boar hunting, which has a breeding facility for restocking the hunting area'; 'Five male wild boar piglets were treated'.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 83"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-22",
+      "value": "male",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "'Serum samples from immunized animals with three doses of IV and untreated controls were randomly selected for proteomics analysis (n = 5 males per group)' and 'Sera from the field experiment included five randomly selected males per group (three doses of IV and untreated controls) for proteomics analysis'. All ten animals, and therefore the JabasMix pool of them, are male.",
+      "locators": {
+        "paper": "evidence/manuscript.txt lines 83 and 92"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-22",
+      "value": "2, 3, 4, 7, 8 (group J), 9, 12, 14, 15, 16 (group JV), pooled (JabasMix rows)",
+      "source_ids": [
+        "files",
+        "paper"
+      ],
+      "evidence": "The animal identifier in each deposited file name (J_2 ... JV_16) identifies the biological replicate; the paper states five biological replicates per group ('2 technical replicated from each of the 5 biological replicates for vaccinated and non-vaccinated groups'), which matches the five J_ and five JV_ animals. The JabasMix rows carry 'pooled' because they are the mixture of all ten samples.",
+      "locators": {
+        "files": "evidence/files.json run_files: J_2-1.wiff, J_3-1.wiff, J_4-1.wiff, J_7-1.wiff, J_8-1.wiff, JV_9-1.wiff, JV_12-1.wiff, JV_14-1.wiff, JV_15-1.wiff, JV_16-1.wiff",
+        "paper": "evidence/manuscript.txt line 92 (Methods)"
+      }
+    },
+    {
+      "id": "pooled-sample",
+      "location": "characteristics[pooled sample] rows 1-20 = 'not pooled'; rows 21-22 = SN=PXD050002_J_2;...;SN=PXD050002_JV_16",
+      "value": "not pooled (rows 1-20); SN= list of the ten contributing sources (rows 21-22)",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "'For IDA experiments, an equal number of the 10 samples for each vaccinated and non-vaccinated group were joined together as a representative mixed sample, which was used for the generation of the reference spectral ion library as part of SWATH-MS analysis. A total amount of 4 ug was injected in duplicate.' The two duplicate injections are the deposited runs JabasMix-1.wiff and JabasMix-2.wiff; the ten source names they pool are the rows of the ten animals.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 92 (Methods, IDA experiments)",
+        "files": "evidence/files.json run_files: JabasMix-1.wiff, JabasMix-2.wiff"
+      }
+    },
+    {
+      "id": "treatment-characteristic",
+      "location": "characteristics[treatment] rows 1-22",
+      "value": "untreated control (group J, 10 rows); heat-inactivated Mycobacterium bovis (IV) vaccination, 3 doses (group JV, 10 rows); not applicable (JabasMix rows 21-22)",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "The paper's design: 'Serum samples analysis included serum proteomics in animals treated with three doses of IV and controls (n = 5 per group)'. The JV_ files and the J_ files split the 20 study runs 5/5, matching the two groups of five males. The JabasMix pool received no treatment of its own (it mixes both groups), hence 'not applicable'.",
+      "locators": {
+        "paper": "evidence/manuscript.txt lines 83-84 (Figure 1 legend) and 92",
+        "files": "evidence/files.json run_files (J_2-1.wiff ... J_8-2.wiff = 10 runs; JV_9-1.wiff ... JV_16-2.wiff = 10 runs)"
+      }
+    },
+    {
+      "id": "factor-treatment",
+      "location": "factor value[treatment] rows 1-22",
+      "value": "control (10 rows), IV vaccinated (10 rows), not applicable (JabasMix rows 21-22)",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "The compared variable of the study is IV treatment: 'proteins that were significantly differentially represented between vaccinated and non-vaccinated individuals' (two-sample t-test, p<0.001). The group of each run is taken from the file-name prefix, JV = the IV-treated group and J = the untreated control group (5 runs each, as in the paper's n = 5 males per group); the prefix decoding is recorded under uncertainties because the deposit names no group explicitly.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 92 (Methods) and line 97 (statistics)",
+        "files": "evidence/files.json run_files"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-22",
+      "value": "JV_12-1.wiff, JV_12-2.wiff, JV_14-1.wiff, JV_14-2.wiff, JV_15-1.wiff, JV_15-2.wiff, JV_16-1.wiff, JV_16-2.wiff, JV_9-1.wiff, JV_9-2.wiff, J_2-1.wiff, J_2-2.wiff, J_3-1.wiff, J_3-2.wiff, J_4-1.wiff, J_4-2.wiff, J_7-1.wiff, J_7-2.wiff, J_8-1.wiff, J_8-2.wiff, JabasMix-1.wiff, JabasMix-2.wiff",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "All 22 deposited run files of the project, one row per run. The .wiff.scan companion files and the result file JabasMix_all.mzid.gz are not runs and are not listed.",
+      "locators": {
+        "files": "evidence/files.json run_files (22 entries)"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-22",
+      "value": "the file stem of each run (J_2-1 ... JV_16-2, JabasMix-1, JabasMix-2)",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "One assay per injection; the file stem is the only run identifier the deposit gives. Each of the two technical replicates of an animal is its own assay.",
+      "locators": {
+        "files": "evidence/files.json run_files"
+      }
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate] rows 1-22",
+      "value": "1, 2 (the -1/-2 suffix of each file name; JabasMix-1 = 1, JabasMix-2 = 2)",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "The paper describes exactly two injections per sample: '20 independent samples (2 technical replicated from each of the 5 biological replicates for vaccinated and non-vaccinated groups)' and 'A total amount of 4 ug was injected in duplicate' for the library mix. The deposited file names carry the same -1/-2 suffix.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 92",
+        "files": "evidence/files.json run_files"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-22",
+      "value": "1",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "No fractionation: each run is a single reversed-phase injection of one desalted digest ('Peptides elution was done in a 60-min gradient ... and directly injected into the mass spectrometer'), and every SDRF row lists exactly one data file. 1 is the position of that single file in comment[data file].",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 92 (LC section)"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-22",
+      "value": "NT=TripleTOF 6600;AC=MS:1002533",
+      "source_ids": [
+        "paper",
+        "pride",
+        "mzid",
+        "wiff",
+        "ols"
+      ],
+      "evidence": "Paper Methods: 'an Ekspert nLC 415 system coupled with a 6,600 TripleTOF mass spectrometer (AB Sciex, Framingham, MA, USA)'. The deposited search result agrees: mzIdentML AdditionalSearchParams cvParam MS:1002424 'Paragon: instrument setting' value='TripleTOF 6600'. The PRIDE record says TripleTOF 5600 (MS:1000932). The deposited .wiff files carry no instrument header (the whole J_2-1.wiff was scanned: it holds only SCIEX_ANALYST_ACQUISITION_METHOD stubs, no model, serial or method block), so the raw header neither confirms nor contradicts. MS:1002533 = TripleTOF 6600 (OLS4).",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 92 (Methods)",
+        "pride": "instruments[0] = MS:1000932 TripleTOF 5600",
+        "mzid": "evidence/JabasMix_all.mzid.gz, SpectrumIdentificationProtocol > AdditionalSearchParams > MS:1002424 value='TripleTOF 6600'",
+        "wiff": "evidence/J_2-1.wiff, printable strings 0x8bc8-0xa433 (acquisition-method stubs only)",
+        "ols": "OLS4/sdrf-tools ols 'TripleTOF 6600' -> MS:1002533"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "evidence/manuscript.txt line 92: 'a 6,600 TripleTOF mass spectrometer'",
+            "value": "TripleTOF 6600"
+          },
+          {
+            "source_id": "mzid",
+            "locator": "AdditionalSearchParams MS:1002424 'Paragon: instrument setting'",
+            "value": "TripleTOF 6600"
+          },
+          {
+            "source_id": "pride",
+            "locator": "evidence/pride.json instruments[0] (MS:1000932)",
+            "value": "TripleTOF 5600"
+          }
+        ],
+        "chosen": "NT=TripleTOF 6600;AC=MS:1002533",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "TripleTOF 5600"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Acquisition order: raw header > paper Methods > archive protocols > archive structured fields. The raw header is silent (stripped .wiff), the paper Methods and the deposited ProteinPilot search both say TripleTOF 6600, so the PRIDE dropdown (5600) is rejected. The same 6,600 wording is in PRIDE's own sampleProcessingProtocol, i.e. the submitter's text contradicts the dropdown too."
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-22",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "paper",
+        "mzid"
+      ],
+      "evidence": "Single enzyme, no co-digestion: 'Protein serum samples (150 ug per sample) were trypsin digested using the FASP Protein Digestion Kit (Expedeon Ltd., UK) and sequencing grade trypsin (Promega, Madison, WI, USA)'. The deposited search agrees: Enzyme id=ENZ_1 name='Trypsin' semiSpecific=false and cvParam MS:1002436 'Paragon: digestion' value='Trypsin'.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 92",
+        "mzid": "SpectrumIdentificationProtocol > Enzymes > Enzyme ENZ_1 and AdditionalSearchParams MS:1002436"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-22",
+      "value": "NT=label free sample;AC=MS:1002038",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "No labelling reagent is used: the digests are injected directly and quantified by SWATH extraction of unlabelled peptide XIC peak areas in PeakView/MarkerView ('Global normalization was performed according to the Total Area Sums of all detected proteins'). PRIDE lists no quantification method and no labelling in its protocols (label free sample, MS:1002038). Written in the NT=/AC= form required for an ontology column of the ms-proteomics template (sdrf-tools qc: ontology.valid 1.000 after the change; the bare label was 0.875).",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 92 (Methods) and the data-processing protocol in evidence/pride.json",
+        "pride": "quantificationMethods = []"
+      }
+    },
+    {
+      "id": "modification-carbamidomethyl",
+      "location": "comment[modification parameters] (first column) rows 1-22",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "mzid",
+        "paper"
+      ],
+      "evidence": "The deposited search states iodoacetamide cysteine alkylation (AdditionalSearchParams MS:1002423 'Paragon: cysteine alkylation' value='Iodoacetamide') and every identified cysteine carries the modification: <Modification location=\"3\" residues=\"C\" monoMassDelta 57.0215><cvParam cvRef=\"UNIMOD\" accession=\"UNIMOD:4\" name=\"Carbamidomethyl\"/>. The paper's search description says the same ('iodoacetamide cysteine alkylation'). Fixed, since alkylation of C is complete by design of the protocol.",
+      "locators": {
+        "mzid": "evidence/JabasMix_all.mzid.gz: SpectrumIdentificationProtocol > AdditionalSearchParams MS:1002423; AnalysisProtocolCollection > Peptide entries e.g. SHC[CAM]IAEAK with UNIMOD:4",
+        "paper": "evidence/manuscript.txt line 92 (ProteinPilot parameters)"
+      }
+    },
+    {
+      "id": "modification-oxidation",
+      "location": "comment[modification parameters] (second column) rows 1-22",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "mzid"
+      ],
+      "evidence": "The ProteinPilot search ran with ID focus 'Biological modifications' and oxidation is searched as a variable modification: identified peptides carry <Modification residues=\"M\" monoMassDelta 15.9949><cvParam cvRef=\"UNIMOD\" accession=\"UNIMOD:35\" name=\"Oxidation\"/>, e.g. HQGVM[Oxi]VGM[Oxi]GQK and RQEFEM[Oxi]K. No modification list is exported by the deposit, so only the two modifications the result file shows as searched (fixed carbamidomethyl, variable oxidation) are declared.",
+      "locators": {
+        "mzid": "evidence/JabasMix_all.mzid.gz: AdditionalSearchParams MS:1002426 'Paragon: ID focus' value='Biological modifications'; Peptide modifications UNIMOD:35"
+      }
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-22",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "mzid",
+        "paper",
+        "ols"
+      ],
+      "evidence": "Deposited search: MS:1002423 'Paragon: cysteine alkylation' value='Iodoacetamide'; paper: 'iodoacetamide cysteine alkylation'. PRIDE ontology lookup: PRIDE:0000599 = 'Iodoacetamide (IAA)' (OLS4 REST /api/search?q=iodoacetamide&ontology=pride). sdrf-tools check reported 'expected Iodoacetamide, got Iodoacetamide (IAA)' when the NT was the short form; the value now carries the OLS label. parse_sdrf's ontology cache does not resolve PRIDE:0000599 ('not found in the given ontology list pride;ms'), a cache gap: the accession exists in OLS and names iodoacetamide.",
+      "locators": {
+        "mzid": "AdditionalSearchParams MS:1002423",
+        "paper": "evidence/manuscript.txt line 92",
+        "ols": "https://www.ebi.ac.uk/ols4/api/search?q=iodoacetamide&ontology=pride -> PRIDE:0000599 'Iodoacetamide (IAA)'"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-22",
+      "value": "NT=data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "The quantitative experiment is SWATH/DIA: '20 independent samples ... were subjected to the cyclic Data Independent Acquisition (DIA) of mass spectra using the SWATH variable windows calculator' and PRIDE's experimentType is 'SWATH MS' (PRIDE:0000447). Held at the study-level DIA value for all rows because the ms-proteomics structure rule forbids one file mixing DDA and DIA runs ('annotate each acquisition method in its own SDRF'); the two JabasMix library runs are in fact IDA runs, recorded under limitations.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 92 (Methods, SWATH)",
+        "pride": "experimentTypes[0] = PRIDE:0000447 SWATH MS"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-22",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": [
+        "paper",
+        "spec"
+      ],
+      "evidence": "Inferred, not stated in words by any source: fragmentation is by collision energy in the collision cell of the SCIEX QTOF - for SWATH 'Collision energy for each window was determined according to the calculation for a charge +2 ion-centered upon the window with a collision energy spread of 15', and for IDA 'Data were acquired in high sensitivity mode with rolling collision energy on and a collision energy spread of 5'. Neither the deposited mzIdentML nor the stripped .wiff header names a dissociation method. MS:1000133 is a child of MS:1000044 (OLS4), the permitted root for this column.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 92 (collision energy sentences)"
+      },
+      "scope": {
+        "column": "comment[dissociation method]",
+        "all_rows": true,
+        "expected_rows": 22,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-22",
+      "value": "0.05 Da",
+      "source_ids": [
+        "mzid"
+      ],
+      "evidence": "The deposited ProteinPilot search protocol gives the precursor (parent) tolerance: <ParentTolerance> MS:1001412 search tolerance plus value 0.05 and MS:1001413 minus value 0.05, unit UO:0000221 dalton. Not derived from the manuscript's SWATH sentence ('15 ppm ion library tolerance'), which is the PeakView XIC extraction tolerance, not the database-search tolerance.",
+      "locators": {
+        "mzid": "evidence/JabasMix_all.mzid.gz: SpectrumIdentificationProtocol > ParentTolerance (0.05 Da, ±)"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-22",
+      "value": "0.1 Da",
+      "source_ids": [
+        "mzid"
+      ],
+      "evidence": "Same deposited search protocol: <FragmentTolerance> MS:1001412 search tolerance plus value 0.1 and MS:1001413 minus value 0.1, unit UO:0000221 dalton.",
+      "locators": {
+        "mzid": "evidence/JabasMix_all.mzid.gz: SpectrumIdentificationProtocol > FragmentTolerance (0.1 Da, ±)"
+      }
+    },
+    {
+      "id": "scan-window",
+      "location": "comment[scan window lower limit] and comment[scan window upper limit] rows 1-22",
+      "value": "400 (lower), 1250 (upper)",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "'A set of 50 overlapping windows was constructed (1 m/z for window overlap), covering the precursor mass range of 400-1250 m/z based on data from the IDA runs previously acquired.'",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 92 (Methods, SWATH windows)"
+      }
+    },
+    {
+      "id": "isolation-window-width",
+      "location": "comment[isolation window width] rows 1-22",
+      "value": "not available",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The study used SWATH variable windows: 50 overlapping windows of differing width over 400-1250 m/z with 1 m/z overlap, computed by the SWATH variable windows calculator. No single width is stated, so no number is written.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 92 (variable windows)"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-22",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The SDRF-Proteomics specification version this file follows: spec/sdrf-proteomics/README.adoc ':spec-version: 2.0.0'. The core templates (base, sample-metadata, ms-proteomics) are taken at their latest 2.0.0 versions; vertebrates stays at its released v1.1.0.",
+      "locators": {
+        "spec": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc line 12; sdrf-templates/templates.yaml (base 2.0.0, sample-metadata 2.0.0, ms-proteomics 2.0.0, vertebrates 1.1.0, dia-acquisition 1.1.0)"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] (three repeated columns) rows 1-22",
+      "value": "NT=ms-proteomics;VV=v2.0.0 | NT=vertebrates;VV=v1.1.0 | NT=dia-acquisition;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "ms-proteomics (MS/MS proteomics technology template), vertebrates (sample template for a non-human, non-model vertebrate: Sus scrofa) and dia-acquisition (experiment template for a data-independent-acquisition study). Templates pinned to the versions released in templates.yaml.",
+      "locators": {
+        "spec": "/opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-22",
+      "value": "sdrf-tools v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The file was written by `sdrf-tools build` (sdrf-tools 0.1.0) from samples.tsv and technical.tsv, following the sdrf-annotate workflow; comment[sdrf annotation tool] carries the tool and version, not comment[tool metadata].",
+      "locators": {
+        "spec": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc: comment[sdrf annotation tool] records the annotation tool and version"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-22",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Filled by `sdrf-tools build` from the ms-proteomics template: the study profiles serum proteins by RP-LC-MS/MS on a TripleTOF 6600.",
+      "locators": {
+        "spec": "/opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/ms-proteomics"
+      }
+    }
+  ],
+  "limitations": [
+    "comment[proteomics data acquisition method] is held at the study-level value 'data-independent acquisition' for all 22 rows, but the two deposited JabasMix-1.wiff / JabasMix-2.wiff runs are the IDA (data-dependent) duplicate injections of the mixed sample used to build the SWATH spectral library ('A total amount of 4 ug was injected in duplicate'; the library was searched with ProteinPilot into JabasMix_all.mzid.gz). The ms-proteomics structure rule and parse_sdrf both forbid one SDRF mixing DDA and DIA runs ('file mixes DDA AND DIA runs; annotate each acquisition method in its own SDRF'), so the DDA value cannot be written in this file; the library runs are annotated in it as members of the study.",
+    "characteristics[disease] is 'not available': the paper gives only group-level pathogen seroprevalence and no per-animal diagnosis ('Most of the animals from the field trial experiment were negative for the detection of pathogen infection').",
+    "comment[isolation window width] is 'not available': SWATH variable windows (50 overlapping windows of different width over 400-1250 m/z, 1 m/z overlap) have no single width.",
+    "The ProteinPilot/Paragon search ran with ID focus 'Biological modifications', which considers many biological modifications; the deposit exports no modification list, and the mzIdentML shows carbamidomethyl (C), oxidation (M and H), deamidation (N/Q) and many others among the identified peptides. Only carbamidomethyl (fixed, C) and oxidation (variable, M) are declared in comment[modification parameters]; the wider Paragon set is not enumerated by any source.",
+    "The paper's supplementary material could not be read: Europe PMC supplementaryFiles returned HTTP 429 (twice), the PMC bin/ paths (/articles/instance/12673616/bin/Data_Sheet_1.xlsx, Supplementary_file_1.pdf) returned a Google reCAPTCHA page, and the Frontiers file URLs returned 404. The captions (evidence/manuscript.txt lines 166-173) show Supplementary Data Sheets 1-3 are proteomics fold-change, serum-biomarker and serosurveillance tables and Supplementary file 1 a figure, so no run-level design or search setting is expected to be missing, but this is unverified.",
+    "The deposited .wiff files carry no instrument header or acquisition method beyond an empty SCIEX_ANALYST_ACQUISITION_METHOD stub (J_2-1.wiff scanned in full; the 20 sample .wiff files are all exactly 9216000 bytes and their spectra live in the .wiff.scan companions), so the instrument model and the collision energy could not be verified from the raw files.",
+    "sdrf-tools reconcile reports BLOCKER organism_contradicted: 'the record names only Homo sapiens and never Sus scrofa'. This is a false positive of the tool's species vocabulary: the record's prose contains 'human and animal health' (projectDescription) and its structured organism field is Bos taurus (NEWT:9913), so the deposit itself contradicts Sus scrofa; the published paper and its title name wild boar (Sus scrofa) throughout, which is the organism of the annotated samples (see the organism claim).",
+    "No disease, treatment or pathogen status is available per animal; the two group labels are decoded from the run-name prefixes (see uncertainties).",
+    "sdrf-tools audit-existing reports one MINOR finding, source_name_convention: 'source name does not follow <ACCESSION>-Sample-<n>'. The source names keep the animal identifier from the deposited file names (PXD050002_J_2 ... PXD050002_JV_16, PXD050002_JabasMix) so that every source can be traced to its runs without a lookup table; the same identifier is in characteristics[biological replicate]. Renaming to <ACCESSION>-Sample-<n> would lose that traceability, so the deviation is kept and documented here.",
+    "Three parse_sdrf warnings are kept on purpose: (1) characteristics[pooled sample] 'SN=...' is the documented pooled-sample form and satisfies the template pattern ^(not pooled|pooled|SN=.+(;SN=.+)*)$ - only the loose values: check complains - and it records which ten sources the library pool mixes; (2) characteristics[treatment] carries the free-text treatment 'heat-inactivated Mycobacterium bovis (IV) vaccination, 3 doses' because no EFO/NCIT term names it; (3) characteristics[strain or breed] 'wild boar' is an exact synonym of Sus scrofa and is the informative value for a breed column."
+  ],
+  "uncertainties": [
+    {
+      "column": "factor value[treatment]",
+      "reason": "Which run-name prefix is the IV-treated group is inferred: JV (10 runs, 5 animals) is read as the IV-vaccinated group and J (10 runs, 5 animals) as the untreated control group, matching the paper's 'n = 5 males per group'. The deposit names no group in the run names or the file list, and the paper never cites a run name.",
+      "candidate_sources": "Supplementary Data Sheet 1 (Proteomics analysis, Frontiers/PMC, not downloadable during this annotation); the Analyst sample/experiment metadata inside the deposited .wiff files, which are stripped"
+    },
+    {
+      "column": "comment[dissociation method]",
+      "reason": "No source states the dissociation method in words; CID is inferred from the SCIEX QTOF collision-cell acquisition with a stated collision energy (rolling CE for IDA, per-window CE with spread 15 for SWATH).",
+      "candidate_sources": "The Analyst TF acquisition method inside the raw .wiff/.wiff.scan files (header empty in the deposited copies); the paper's Methods"
+    },
+    {
+      "column": "characteristics[disease]",
+      "reason": "Per-animal pathogen/disease status is not given; the paper reports seroprevalence only at group level.",
+      "candidate_sources": "Supplementary Data Sheet 3 (Serosurveillance of pathogen prevalence), not downloadable during this annotation"
+    },
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "The animal IDs (J_2 ... JV_16) are taken from the deposited file names; the paper confirms five biological replicates per group but never lists the animal IDs.",
+      "candidate_sources": "Supplementary Data Sheet 1; the laboratory's sample records"
+    },
+    {
+      "column": "comment[proteomics data acquisition method]",
+      "reason": "The file holds a single DIA value although JabasMix-1.wiff and JabasMix-2.wiff are IDA library runs; the structure rule forbids mixing DDA and DIA in one SDRF.",
+      "candidate_sources": "Splitting the deposit into a DIA SDRF (20 runs) and a DDA SDRF (the two library runs)"
+    }
+  ]
+}

@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD037151.sdrf.tsv",
+  "artifact_sha256": "e14184aa41edb5a9b6dfe80c169df13a8020b3eca8ee148a71f464f1d3c7045c",
+  "dataset": "PXD037151",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD037151 (local copy: evidence/pride.json)"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/11/PXD037151/ (local copy: evidence/files.json)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://europepmc.org/articles/PMC10611581 (doi 10.1038/s41589-023-01426-y, PMID 37770699, PMCID PMC10611581; local copy: evidence/manuscript.txt)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/api/ontologies/ (PSI-MS, PRIDE and NCBITaxon term lookups)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc (:spec-version: 2.0.0), sdrf-templates/templates.yaml and TERMS.tsv"
+    },
+    {
+      "id": "raw-headers",
+      "kind": "raw-file",
+      "location": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2023/11/PXD037151/<run>.raw.zip: HTTP range reads of the ZIP central directory plus the stored/deflated <run>/_HEADER.TXT of each of the 48 runs (about 300 kB tail + about 1 kB per run, no file downloaded in full); extracted headers in revised/downloads/headers/<run>.raw_HEADER.txt, parsed fields in revised/downloads/raw_headers.json"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-name",
+      "location": "source name rows 1-48 (16 source names, three rows each)",
+      "value": "one source name per sample (16 samples), naming construct, ligand state and HDX time: NicA2_<ligand state>[_30s|_2min|_5min] for wild type and NicA2Var_<ligand state>[...] for v321",
+      "source_ids": [
+        "raw-headers",
+        "paper",
+        "pride-files"
+      ],
+      "evidence": "The embedded _HEADER.TXT of all 48 deposited runs gives '$$ Sample Description' = the sample identity the authors typed: 'NicA2' (runs NN 01,03,05 of both series), 'NicA2 30s' (NN 07,09,11), 'NicA2 2min' (NN 13,15,17), 'NicA2 5min' (NN 19,21,23), and the same four for the variant ('NicA2 Var[ 30s| 2min| 5min]', NN 25-47). Each distinct sample description therefore holds exactly three runs, matching Methods 'Three replicate measurements were performed for each time point and condition', and the 24 runs of the 220909B_NicA2_NMM series share the same four descriptions. 8 descriptions x 2 ligand states = 16 samples over 48 runs, so each sample is one source name and its three runs are technical replicates of it (not 48 independent samples).",
+      "locators": {
+        "raw-headers": "revised/downloads/raw_headers.json: 'Sample Description' of the 48 runs; revised/downloads/headers/*.raw_HEADER.txt",
+        "paper": "evidence/manuscript.txt line 114 (Methods: 'Three replicate measurements were performed for each time point and condition')",
+        "pride-files": "files.json: files[] (48 runs, 24 x fbsaca_220908_NicA2_NN.raw and 24 x fbsaca_220909B_NicA2_NMM_NN.raw)"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-48",
+      "value": "study sample",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "The deposit and the paper describe only the two study proteins (wild-type NicA2 and variant v321) under two ligand conditions; no run is designated a control sample, calibration sample, blank, single cell, multiplex sample or environmental sample, so the default child of sample type applies.",
+      "locators": {
+        "pride": "pride.json: title 'HDX-MS of NicA2 and a NicA2 variant with increased activity'; projectDescription",
+        "paper": "evidence/manuscript.txt line 114"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-48",
+      "value": "Pseudomonas putida S16",
+      "source_ids": [
+        "paper",
+        "pride",
+        "ols"
+      ],
+      "evidence": "The measured protein is NicA2 of Pseudomonas putida S16: Methods 'P. putida S16 was obtained from ATCC (BAA-2546)' and 'A pET28a-His-SUMO-nicA2 plasmid was transformed into E. coli BL21 (DE3) cells for expression'. The PRIDE record's organism dropdown says Homo sapiens (NEWT:9606), which no method, result or run name supports (the title is 'HDX-MS of NicA2 and a NicA2 variant with increased activity'). NCBITaxon:1042876 = Pseudomonas putida S16 in OLS; the strain is the source of the nicA2 gene, E. coli BL21(DE3) is only the expression host.",
+      "locators": {
+        "paper": "evidence/manuscript.txt, Methods 'Strains and culture conditions' ('P. putida S16 was obtained from ATCC (BAA-2546)'); Methods 'Purification of NicA2 variants for crystallography and stopped-flow assays' ('A pET28a-His-SUMO-nicA2 plasmid was transformed into E. coli BL21 (DE3) cells for expression')",
+        "pride": "pride.json: organisms[0] = NEWT:9606 Homo sapiens (human); sampleAttributes organism NEWT:9606",
+        "ols": "OLS4 NCBITaxon query 'Pseudomonas putida' -> NCBITaxon:1042876 Pseudomonas putida S16"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "pride.json: organisms / sampleAttributes",
+            "value": "Homo sapiens (NEWT:9606)"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, Strains and culture conditions; Purification of NicA2 variants",
+            "value": "Pseudomonas putida S16"
+          }
+        ],
+        "chosen": "Pseudomonas putida S16",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Homo sapiens (NEWT:9606)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "For a sample property the publication outweighs the archive dropdown, and the PRIDE organism here is a submitter default: the paper uses no human material and the run names carry only NicA2. The remaining question is source organism versus expression host (E. coli BL21(DE3)); see uncertainties."
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-48",
+      "value": "not applicable",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "The samples are purified NicA2 protein (8 uM in 10 mM potassium phosphate pH 7.6, with or without 5 mM NMM), a protein from the bacterium Pseudomonas putida S16; a bacterial, tissue-free protein preparation has no anatomical organism part, for which the specification allows 'not applicable' (TERMS.tsv: organism part allow_not_applicable = true). No tissue is named anywhere in the deposit or the paper.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 114 ('Samples comprised protein (at a concentration of 8 µM with or without 5 mM NMM) in 10 mM potassium phosphate (pH 7.6)')",
+        "pride": "pride.json: sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "ligand-free-runs",
+      "location": "characteristics[ligand state] rows 1-24 (fbsaca_220908_NicA2_01.raw ... fbsaca_220908_NicA2_47.raw)",
+      "value": "ligand-free",
+      "source_ids": [
+        "raw-headers",
+        "pride-files",
+        "pride",
+        "paper"
+      ],
+      "evidence": "The 24 runs of the 220908 series are named ..._NicA2_NN.raw while the 220909B series carries the token NMM; the protocol states 'Samples comprised protein ... either with or without NMM at concentration of 5 mM', i.e. the two acquisition days are the two ligand conditions. The assignment is inferred from the run names (basis inferred), not from a deposited sample sheet. The embedded header cannot settle it: '$$ Sample Description' of fbsaca_220908_NicA2_NN is identical to that of fbsaca_220909B_NicA2_NMM_NN for the same NN and time token, so the split rests on the run-name token NMM and on the two acquisition days (job codes 220908A and 220909).",
+      "locators": {
+        "pride-files": "files.json: files[0-23]",
+        "pride": "pride.json: sampleProcessingProtocol ('with or without NMM at concentration of 5 mM')",
+        "paper": "evidence/manuscript.txt line 114",
+        "raw-headers": "revised/downloads/raw_headers.json: identical 'Sample Description' and 'Bottle Number' across the two series"
+      }
+    },
+    {
+      "id": "nmm-bound-runs",
+      "location": "characteristics[ligand state] rows 25-48 (fbsaca_220909B_NicA2_NMM_01.raw ... fbsaca_220909B_NicA2_NMM_47.raw)",
+      "value": "NMM-bound",
+      "source_ids": [
+        "raw-headers",
+        "pride-files",
+        "pride",
+        "paper"
+      ],
+      "evidence": "The 24 runs of the 220909B series carry the token NMM in their file names, and the protocol describes the NMM-containing condition ('either with or without NMM at concentration of 5 mM'); NMM (N-methylmyosmine) is the reaction product bound in the NMM-bound HDX experiments of the paper. Inferred from the run names. The embedded header cannot settle it either (see ligand-free-runs); the NMM token in the file name and the separate acquisition day remain the only per-run evidence.",
+      "locators": {
+        "pride-files": "files.json: files[24-47]",
+        "pride": "pride.json: sampleProcessingProtocol",
+        "paper": "evidence/manuscript.txt line 114 and Extended Data Fig. 9 legend ('NMM-bound NicA2 v321 vs wildtype')",
+        "raw-headers": "revised/downloads/raw_headers.json"
+      }
+    },
+    {
+      "id": "factor-ligand-free",
+      "location": "factor value[ligand state] rows 1-24",
+      "value": "ligand-free",
+      "source_ids": [
+        "pride-files",
+        "paper"
+      ],
+      "evidence": "Ligand binding is one of the two variables the study compares (ligand-free versus NMM-bound states in the differential HDX-MS); for the 220908 series the run names and the protocol give the ligand-free state. Copied from characteristics[ligand state].",
+      "locators": {
+        "pride-files": "files.json: files[0-23]",
+        "paper": "evidence/manuscript.txt line 114; Extended Data Fig. 8 legend ('Differential HDX-MS analysis of NicA2 v321 vs wildtype')"
+      }
+    },
+    {
+      "id": "factor-nmm-bound",
+      "location": "factor value[ligand state] rows 25-48",
+      "value": "NMM-bound",
+      "source_ids": [
+        "pride-files",
+        "paper"
+      ],
+      "evidence": "The compared variable's second level: the 220909B_NicA2_NMM series measured the NMM-bound state (Extended Data Fig. 9 legend: 'Differential HDX-MS analysis of NMM-bound NicA2 v321 vs wildtype'). Copied from characteristics[ligand state].",
+      "locators": {
+        "pride-files": "files.json: files[24-47]",
+        "paper": "evidence/manuscript.txt line 114; Extended Data Fig. 9 legend"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-48",
+      "value": "the run file stem (e.g. fbsaca_220908_NicA2_01), one assay per run, so the three technical replicates of a sample carry three assay names",
+      "source_ids": [
+        "spec",
+        "pride-files"
+      ],
+      "evidence": "sdrf-tools build sets assay name to the file stem unless samples.tsv overrides it; the deposit gives no other run grouping (each run is a separate raw file and a separate LC-MS injection), and the run stem equals the header's '$$ Acquired Name'.",
+      "locators": {
+        "spec": "sdrf-tools contract -t base@2.0.0 ... (assay name: free text)",
+        "pride-files": "files.json: files[]"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-48",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec",
+        "pride"
+      ],
+      "evidence": "Set by sdrf-tools build from the ms-proteomics template; the runs are LC-MS/MS on a Synapt G2Si (PRIDE experimentTypes: HDMSE).",
+      "locators": {
+        "spec": "sdrf-tools build, ms-proteomics@2.0.0",
+        "pride": "pride.json: experimentTypes"
+      }
+    },
+    {
+      "id": "data-files",
+      "location": "comment[data file] rows 1-48",
+      "value": "the 48 deposited run files, one per row",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "files.json lists exactly 48 run files; each is deposited inside its own single-file archive (fbsaca_220908_NicA2_01.raw.zip etc.), so the SDRF names the runs inside the archives. The remaining deposited file, NicA2_NEW.DnX (1200028672 bytes), is a DynamX project, not a run, and is not an SDRF data file.",
+      "locators": {
+        "pride-files": "files.json: files[] (48) and urls (48 *.raw.zip), other_files ['NicA2_NEW.DnX']"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-48",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "spec/sdrf-proteomics/README.adoc declares ':spec-version: 2.0.0'; every new SDRF is written against v2.0.0.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc line 12 (:spec-version: 2.0.0)"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-48",
+      "value": "NT=base;VV=v2.0.0, NT=sample-metadata;VV=v2.0.0, NT=ms-proteomics;VV=v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "templates.yaml gives latest = 2.0.0 for the three core templates base, sample-metadata and ms-proteomics, which are the templates passed to sdrf-tools build; no organism-specific, acquisition-mode-specific or clinical template applies (the organism is a bacterium and the study has no clinical arm).",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml (base, sample-metadata, ms-proteomics: latest 2.0.0)"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-48",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The file was written by sdrf-tools build (installed distribution sdrf-skills-tools 0.1.0, with sdrf-pipelines 2.0.0) from samples.tsv and technical.tsv; no cell of the SDRF was edited by hand.",
+      "locators": {
+        "spec": "sdrf-tools build --samples samples.tsv --technical technical.tsv -t base@2.0.0 -t sample-metadata@2.0.0 -t ms-proteomics@2.0.0"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-48",
+      "value": "NT=HDMSE;AC=PRIDE:0000452",
+      "source_ids": [
+        "raw-headers",
+        "pride",
+        "paper",
+        "ols"
+      ],
+      "evidence": "Methods: 'The eluate was infused into a Synapt G2Si mass spectrometer (Waters) operating in HDMSE mode, with dynamic range extension enabled'; the PRIDE record states the same experiment type (PRIDE:0000452 HDMSE). Every one of the 48 embedded headers names the HDMSe acquisition method '$$ MS Method: C:\\MassLynx\\2101_HDX.pro\\ACQUDB\\210517_HDX_HDMSe_23min-celuc.EXP', which confirms the data-acquisition mode from the deposit itself. OLS4 confirms HDMSE is a descendant of PRIDE:0000659.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 114 (Methods, Hydrogen-deuterium exchange mass spectrometry)",
+        "pride": "pride.json: experimentTypes[0] PRIDE:0000452 HDMSE; sampleProcessingProtocol",
+        "ols": "OLS4 pride hierarchicalDescendants of PRIDE_0000659 includes PRIDE_0000452 HDMSE",
+        "raw-headers": "revised/downloads/headers/*.raw_HEADER.txt: '$$ MS Method: ...\\210517_HDX_HDMSe_23min-celuc.EXP' (48 of 48 runs)"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-48",
+      "value": "NT=SYNAPT G2-Si;AC=MS:1002726",
+      "source_ids": [
+        "raw-headers",
+        "paper",
+        "pride",
+        "ols"
+      ],
+      "evidence": "All 48 embedded _HEADER.TXT files state '$$ Instrument: SYNAPTG2-Si#NotSet', which is the source that ranks above the manuscript and the archive dropdown; Methods say 'a Synapt G2Si mass spectrometer (Waters)' and the PRIDE dropdown says only 'Synapt MS' (MS:1001782). OLS4 PSI-MS: MS:1002726 SYNAPT G2-Si. The value is confirmed against the deposit itself, not only against the paper.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 114",
+        "pride": "pride.json: instruments[0] MS:1001782 Synapt MS; sampleProcessingProtocol ('Synapt G2Si mass spectrometer (Waters)')",
+        "ols": "OLS4 PSI-MS query 'Synapt G2-Si' -> MS:1002726 SYNAPT G2-Si",
+        "raw-headers": "revised/downloads/headers/*.raw_HEADER.txt: '$$ Instrument: SYNAPTG2-Si#NotSet' (48 of 48 runs); revised/downloads/raw_headers.json"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "pride.json: instruments",
+            "value": "Synapt MS (MS:1001782)"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, Hydrogen-deuterium exchange mass spectrometry",
+            "value": "Synapt G2Si mass spectrometer (Waters)"
+          }
+        ],
+        "chosen": "NT=SYNAPT G2-Si;AC=MS:1002726",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Synapt MS (MS:1001782)"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The acquisition order is RAW header, then manuscript Methods, then the PRIDE dropdown. The RAW header of all 48 runs confirms the Synapt G2Si, so the paper and the header agree and only the PRIDE dropdown (MS:1001782 Synapt MS) is the lower-rank value that was rejected."
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-48",
+      "value": "NT=PepsinA;AC=MS:1001311",
+      "source_ids": [
+        "paper",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Methods: 'Proteolysis was performed by taking 50 μl of the quenched sample and flowing it through an immobilized pepsin column (Waters; 20 °C)'; the PRIDE sampleProcessingProtocol states the same ('flowing it through an immobilised pepsin columns (Waters)'). OLS4 PSI-MS: MS:1001311 PepsinA. The PLGS search itself used 'digest reagent = non-specific' (dataProcessingProtocol), which is the search specificity, not a second enzyme. sdrf-tools reconcile reports a MINOR 'cleavage_agent_unsupported' finding; the pepsin digest is quoted verbatim in the record and the paper, so the value stands.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 114",
+        "pride": "pride.json: sampleProcessingProtocol ('immobilised pepsin columns (Waters) (20 °C)'); dataProcessingProtocol ('digest reagent = non-specific')",
+        "ols": "OLS4 PSI-MS query 'pepsin' -> MS:1001311 PepsinA"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-48",
+      "value": "label free sample",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "No labelling reagent (TMT, iTRAQ, SILAC, dimethyl) appears in the methods, the PRIDE protocols or the run names; the experiments are label-free HDX-MS ('we used the label-free method differential hydrogen-deuterium exchange mass spectrometry (HDX-MS)').",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 159 (Results) and line 114 (Methods)",
+        "pride": "pride.json: sampleProcessingProtocol, dataProcessingProtocol (PLGS/DynamX/Deuteros only)"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-48",
+      "value": "1",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Each run is one injection: the quenched digest is trapped and separated on a single C18 column with a 7-min gradient, and neither the methods nor the deposit describes prefractionation; the runs are one file each, so the fraction identifier is 1 on every row.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 114",
+        "pride": "pride.json: sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-48",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": [
+        "paper",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Methods: 'Peptides were separated by ion mobility before collision-induced dissociation fragmentation in the transfer cell'; the PRIDE sampleProcessingProtocol says 'Peptides were separated by IM prior to CID fragmentation in the transfer cell'. OLS4 PSI-MS: MS:1000133 collision-induced dissociation. The RAW-header method could not be read (runs are ~1.1 GB .zip archives) and the activation type is not 'ambiguous' in any source, both of which name CID.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 114",
+        "pride": "pride.json: sampleProcessingProtocol",
+        "ols": "OLS4 PSI-MS query 'collision-induced dissociation' -> MS:1000133"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-48",
+      "value": "not available",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "No source states a numeric precursor tolerance: 'The following PLGS search parameters were used: peptide and fragment tolerances = automatic' (Methods and dataProcessingProtocol). PLGS chose the tolerance itself, so the reserved word is written instead of a made-up 10 ppm default.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 114",
+        "pride": "pride.json: dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-48",
+      "value": "not available",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Same sentence as the precursor tolerance: 'peptide and fragment tolerances = automatic'; no numeric fragment tolerance is stated anywhere in the deposit or the paper.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 114",
+        "pride": "pride.json: dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "modification-parameters",
+      "location": "comment[modification parameters] rows 1-48",
+      "value": "not applicable",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "The PRIDE record states 'No PTMs are included in the dataset' (PRIDE:0000398) and the PLGS parameter list (peptide/fragment tolerances automatic, min fragment ion matches 1, digest reagent non-specific, FDR 4) names no fixed or variable modification; the HDX work-flow uses no reduction/alkylation, so there is no search modification to declare.",
+      "locators": {
+        "pride": "pride.json: identifiedPTMStrings[0] PRIDE:0000398; dataProcessingProtocol",
+        "paper": "evidence/manuscript.txt line 114"
+      }
+    },
+    {
+      "location": "characteristics[construct] rows 1-48 and factor value[construct] rows 1-48",
+      "value": "wild type on rows 1-12 and 25-36 (NicA2); v321 on rows 13-24 and 37-48 (NicA2 Var)",
+      "source_ids": [
+        "raw-headers",
+        "paper",
+        "pride"
+      ],
+      "evidence": "Every deposited run states its construct in its own header: '$$ Sample Description' starts with 'NicA2' for the wild-type protein (24 runs) and 'NicA2 Var' for the variant (24 runs). The paper compares wild-type NicA2 with the variant v321 ('Analyzing differences in deuterium uptake between wild-type NicA2 and v321'; Extended Data Fig. 8/9 'NicA2 v321 vs wildtype') and the PRIDE title names 'NicA2 and a NicA2 variant with increased activity', so 'NicA2 Var' = v321. The construct is the primary contrast of the study and is written both as the characteristic and as factor value[construct], with the same value on each row.",
+      "locators": {
+        "raw-headers": "revised/downloads/raw_headers.json: 'Sample Description' 'NicA2' (rows 1-12, 25-36) and 'NicA2 Var...' (rows 13-24, 37-48)",
+        "paper": "evidence/manuscript.txt, Results 'A change in tunnel accessibility enhances catalysis'; Extended Data Fig. 8 and 9 legends",
+        "pride": "pride.json: title 'HDX-MS of NicA2 and a NicA2 variant with increased activity'"
+      }
+    },
+    {
+      "location": "characteristics[sampling time] rows 4-12, 16-24, 28-36 and 40-48; factor value[sampling time] same rows",
+      "value": "0.5 minute (the '30s' runs), 2 minute, 5 minute",
+      "source_ids": [
+        "raw-headers",
+        "paper"
+      ],
+      "evidence": "The embedded header of 36 runs carries the HDX on-exchange time in '$$ Sample Description': '... 30s' for NN 07,09,11, '... 2min' for NN 13,15,17 and '... 5min' for NN 19,21,23 of both the wild-type and the variant series, i.e. three runs per time point per construct per ligand state. Methods state the exchange was 'incubated at 4 °C for 0.5, 2 or 5 min', so '30s' is written in the template's unit word as '0.5 minute' (number + unit 'minute', the form the ms-proteomics and sample-metadata templates validate). The time course is one of the compared variables (Woods plots at the 0.5, 2 and 5 min timepoints), so factor value[sampling time] carries the same values.",
+      "locators": {
+        "raw-headers": "revised/downloads/raw_headers.json: 'Sample Description' tokens 30s / 2min / 5min",
+        "paper": "evidence/manuscript.txt line 114 ('incubated at 4 °C for 0.5, 2 or 5 min'); Extended Data Fig. 8 and 9 legends ('for the 0.5, 2, 5 min timepoints')"
+      }
+    },
+    {
+      "location": "characteristics[sampling time] rows 1-3, 13-15, 25-27 and 37-39; factor value[sampling time] same rows",
+      "value": "not available",
+      "source_ids": [
+        "raw-headers",
+        "paper",
+        "pride"
+      ],
+      "evidence": "The 12 runs whose header '$$ Sample Description' is 'NicA2' or 'NicA2 Var' without a time token (NN 01, 03, 05 of both series) carry no time anywhere: the header has no time field, the run name has no time token, the paper names only the 0.5, 2 and 5 min timepoints, and the PRIDE protocol does not describe a zero-time sample. They are most plausibly the undeuterated reference acquired before each series, but no source states it, so the reserved word is written instead of an inferred '0 minute' (see limitations and uncertainties).",
+      "locators": {
+        "raw-headers": "revised/downloads/raw_headers.json: 'Sample Description' 'NicA2' / 'NicA2 Var' with no time token",
+        "paper": "evidence/manuscript.txt line 114",
+        "pride": "pride.json: sampleProcessingProtocol"
+      }
+    },
+    {
+      "location": "comment[technical replicate] rows 1-48",
+      "value": "1, 2, 3 within each of the 16 samples",
+      "source_ids": [
+        "raw-headers",
+        "paper"
+      ],
+      "evidence": "The three runs of every (construct x ligand state x time) sample are replicate measurements of one sample (Methods: 'Three replicate measurements were performed for each time point and condition'), acquired consecutively with the same '$$ Sample Description' in their headers. comment[technical replicate] numbers them 1, 2, 3 in run-name order within the sample, so tools can see the replicate structure instead of reading 48 independent samples. No characteristics[biological replicate] is written: one biological sample per group, so it would be a constant placeholder.",
+      "locators": {
+        "raw-headers": "revised/downloads/raw_headers.json",
+        "paper": "evidence/manuscript.txt line 114"
+      }
+    },
+    {
+      "location": "factor value[construct] rows 1-48",
+      "value": "'wild type' (rows 1-12, 25-36) and 'v321' (rows 13-24, 37-48), copied from characteristics[construct]",
+      "source_ids": [
+        "raw-headers",
+        "paper"
+      ],
+      "evidence": "The wild type versus v321 comparison is the study's main contrast (Extended Data Fig. 8 'Differential HDX-MS analysis of NicA2 v321 vs wildtype'), and the per-run construct comes from the embedded header, so the factor carries exactly the characteristic's value on every row.",
+      "locators": {
+        "paper": "evidence/manuscript.txt, Extended Data Fig. 8 and 9 legends",
+        "raw-headers": "revised/downloads/raw_headers.json"
+      }
+    },
+    {
+      "location": "factor value[sampling time] rows 1-12, 16-24, 28-36, 40-48 (time) and rows 1-3, 13-15, 25-27, 37-39 (not available)",
+      "value": "0.5 minute / 2 minute / 5 minute, copied from characteristics[sampling time], including the reserved word for the 12 runs the deposit gives no time for",
+      "source_ids": [
+        "raw-headers",
+        "paper"
+      ],
+      "evidence": "The time course (0.5, 2, 5 min at 4 °C) is analysed per timepoint in the differential HDX-MS Woods plots, and each run's time comes from the embedded header; the 12 runs with no time in any source keep the same sentinel as the characteristic.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 114; Extended Data Fig. 8 and 9 legends",
+        "raw-headers": "revised/downloads/raw_headers.json"
+      }
+    }
+  ],
+  "limitations": [
+    "Supplementary file not read: the Supplementary Information PDF (41589_2023_1426_MOESM1_ESM.pdf) and the Source Data workbooks (41589_2023_1426_MOESM3-11_ESM.xlsx) could not be retrieved - pmc.ncbi.nlm.nih.gov returns a reCAPTCHA challenge page, https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10611581/supplementaryFiles streams a ZIP that is cut after 65-122 KB on three attempts, and static-content.springer.com / nature.com return HTTP 503. The HDX-MS summary Supplementary Table recommended by the HDX guidelines is therefore unread; it is the most likely place to confirm the timepoint of the 12 unlabelled runs.",
+    "HDX time of 12 runs not available: the embedded _HEADER.TXT of fbsaca_220908_NicA2_{01,03,05}, fbsaca_220908_NicA2_{25,27,29}, fbsaca_220909B_NicA2_NMM_{01,03,05} and fbsaca_220909B_NicA2_NMM_{25,27,29} gives '$$ Sample Description' 'NicA2' / 'NicA2 Var' with no time token, the run names carry no time, and the paper names only the 0.5, 2 and 5 min timepoints, so no source settles their on-exchange time (most plausibly the undeuterated reference acquired first in each series). characteristics[sampling time] and factor value[sampling time] are 'not available' for those 12 rows rather than an inferred '0 minute'.",
+    "DynamX project not opened: the deposited NicA2_NEW.DnX (1,200,028,672 bytes) is above the 524,288,000-byte download cap. Range reads show an SQLite database (page size 1024, 1,171,903 pages) with a RawFiles table holding filePath, notes and exposureTime, i.e. it would be the source of the per-run HDX times and the ligand-state assignment, but its b-tree pages could not be walked reliably through HTTP range reads, so it is unread and every value that depends on it rests on the raw-file headers instead.",
+    "Ligand state rests on the run names: the ligand-free versus NMM-bound split is inferred from the run-name token 'NMM' and the two acquisition days (job codes 220908A and 220909), because the embedded header's '$$ Sample Description', '$$ Bottle Number' and '$$ Plate Desc' are identical for the two series. It is recorded under uncertainties.",
+    "Mass tolerances: PLGS was run with 'peptide and fragment tolerances = automatic', so both tolerance columns are 'not available'; parse_sdrf convert-openms -t2 consequently fails with 'Error: Cannot read precursor mass tolerance: not available' - the quantms conversion requires numeric tolerances that no source provides.",
+    "The Europe PMC 'curated' lookup (evidence/curated.txt) failed with 'HTTP Error 403: rate limit exceeded', so that cross-check is missing.",
+    "Figshare data repository 10.6084/m9.figshare.23635986 (raw data for the figures, cited in Data availability) was not readable (api.figshare.com/v4/articles/23635986 returns 404); it holds figure source data, not run-to-sample metadata.",
+    "characteristics[biological replicate] is not written: the 16 samples are one biological sample per (construct x ligand state x time) group, so the column would hold a constant placeholder '1'. The three replicate measurements are written as comment[technical replicate] 1-3 within each sample instead. parse_sdrf keeps one warning about the missing recommended column."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[organism]",
+      "reason": "Pseudomonas putida S16 is the source organism of the nicA2 gene, but the protein was expressed in Escherichia coli BL21 (DE3); the PRIDE record instead says Homo sapiens (NEWT:9606). The value records the source organism of the measured protein, which is a curation choice rather than a statement of the deposit.",
+      "candidate_sources": [
+        "publication Methods 'Purification of NicA2 variants for crystallography and stopped-flow assays'",
+        "pride.json sampleAttributes"
+      ]
+    },
+    {
+      "column": "comment[dissociation method]",
+      "reason": "The sources say 'collision-induced dissociation fragmentation in the transfer cell' - a transfer-cell (beam-type) CID - so MS:1000133 CID was written; beam-type CID (MS:1000422) may be the more precise term. The embedded header names only the MS method file and the _extern.inf tune parameters, no activation type.",
+      "candidate_sources": [
+        "_extern.inf tune parameters in each deposited .raw.zip",
+        "publication Methods 'Hydrogen-deuterium exchange mass spectrometry'"
+      ]
+    },
+    {
+      "column": "characteristics[ligand state]",
+      "reason": "The ligand-free versus NMM-bound split is inferred from the run-name token 'NMM' and the two acquisition days (220908A, 220909); the embedded headers carry identical '$$ Sample Description', '$$ Bottle Number' and '$$ Plate Desc' for the two series, so the header does not confirm it.",
+      "candidate_sources": [
+        "DynamX project NicA2_NEW.DnX",
+        "Supplementary Information HDX-MS summary table"
+      ]
+    },
+    {
+      "column": "characteristics[sampling time]",
+      "reason": "12 runs (NN 01, 03, 05 of both series) carry no time in any source; 'not available' is written rather than assuming the undeuterated 0-minute reference.",
+      "candidate_sources": [
+        "Supplementary Information HDX-MS summary table",
+        "DynamX project NicA2_NEW.DnX (RawFiles.exposureTime)"
+      ]
+    }
+  ]
+}

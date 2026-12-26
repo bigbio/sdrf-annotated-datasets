@@ -18,3 +18,8 @@ and no bioRxiv preprint is linked to the DOI.
 ## To unblock
 Table S4 / S1 of the paper if they name the TMT channel per sample, otherwise the channel to sample table
 from the authors (Zhao lab).
+
+## Files
+
+- `sandbox/PXD073079/BLOCKED.md` — this note
+- No SDRF was built (see reason above).

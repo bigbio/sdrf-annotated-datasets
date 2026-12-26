@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD059876.sdrf.tsv",
+  "dataset": "PXD059876",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json - PRIDE project record PXD059876 (https://www.ebi.ac.uk/pride/archive/projects/PXD059876)",
+      "sha256": "cf349092943afb5bada63acb2279dc9cd9687923db80056cac8b6fb26486de14"
+    },
+    {
+      "id": "deposited_files",
+      "kind": "repository",
+      "location": "evidence/files.json - deposited file list of PXD059876 (52 .wiff runs, .wiff.scan, SWATH_library__FDR.xlsx)",
+      "sha256": "20e6cb912242b72509d151a6c577dde3f9c7a98ddc54f63fcd800c3f54ef2818"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt - abstract of DOI 10.1016/j.meatsci.2024.109618 (PMID 39096797, Meat Science); Europe PMC reports isOpenAccess=N, hasSuppl=N, no PMCID, so no Methods section and no supplement exist in any accessible form",
+      "sha256": "6a8bc5c043d755133e0b933bc89868a38fbb00a3aeb8c782ac0f2061d54d793b"
+    },
+    {
+      "id": "proteinpilot",
+      "kind": "search-output",
+      "location": "evidence/SWATH_library__FDR.xlsx - ProteinPilot SWATH library export deposited by the authors (sheet 'Search Summary' and 'Advanced Metadata')",
+      "sha256": "2366b7fceec03e98d795c1b02341923641089d03726a88e419b5027b392b4882"
+    },
+    {
+      "id": "wiff_ctr_1",
+      "kind": "raw-file",
+      "location": "evidence/CTR_1.wiff - one deposited Sciex WIFF run (representative of the 52 runs)",
+      "sha256": "966f1dc75c04c8be71a0586f567fc8b350a9a6c23b5a2a07a7fd0e7d19f0ea4d"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "OLS4 (https://www.ebi.ac.uk/ols4) and UniMOD (https://www.unimod.org/obo/unimod.obo): UBERON:0001401 longissimus thoracis muscle, UBERON:0001134 skeletal muscle tissue, MS:1002533 TripleTOF 6600, MS:1001251 Trypsin, MS:1002038 label free sample, PRIDE:0000450 Data-independent acquisition, UNIMOD:4 Carbamidomethyl, UNIMOD:35 Oxidation"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "sdrf-proteomics specification 2.0.0 templates (ms-proteomics, dia-acquisition, vertebrates) as installed with sdrf-tools 0.1.0 / sdrf-pipelines 2.0.0"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sample_type",
+      "location": "characteristics[sample type] rows 1-52",
+      "value": "study sample",
+      "source_ids": ["pride", "deposited_files", "manuscript"],
+      "evidence": "Every deposited run is one muscle sample of the study (project description: sample processing protocol for the samples of this study; 'n=52' in the abstract). The deposit contains no pooled reference, calibration, blank or standard run.",
+      "locators": {
+        "pride": "sampleProcessingProtocol / project description",
+        "manuscript": "abstract: 'a total of 52 samples (26 pairs)'"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-52",
+      "value": "Bos taurus",
+      "source_ids": ["pride", "manuscript", "ols"],
+      "evidence": "PRIDE record lists organisms as Bos taurus (NEWT/NCBITaxon 9913); the abstract describes beef cattle (young bulls of the Asturiana de los Valles breed). OLS: Bos taurus = NCBITaxon:9913.",
+      "locators": {
+        "pride": "organisms[0].name / accession 9913",
+        "manuscript": "abstract: 'young bulls from Asturiana de los Valles breed'",
+        "ols": "OLS4 search 'Bos taurus' -> NCBITaxon:9913"
+      }
+    },
+    {
+      "id": "organism_part",
+      "location": "characteristics[organism part] rows 1-52",
+      "value": "longissimus thoracis muscle",
+      "source_ids": ["manuscript", "pride", "ols"],
+      "evidence": "The abstract names the tissue the 26 pairs were taken from: 'Longissimus thoracis muscle'. OLS resolves it to UBERON:0001401, the most specific available term (the deposit only gives the parent UBERON:0001134 skeletal muscle tissue).",
+      "locators": {
+        "manuscript": "abstract: '26 pairs of the Longissimus thoracis muscle samples'",
+        "pride": "organismParts: Skeletal muscle tissue (UBERON:0001134)",
+        "ols": "OLS4 'longissimus thoracis muscle' -> UBERON:0001401 (uberon, efo, pride)"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "locator": "organismParts[0]", "value": "Skeletal muscle tissue (UBERON:0001134)"},
+          {"source_id": "manuscript", "locator": "abstract", "value": "Longissimus thoracis muscle"}
+        ],
+        "chosen": "longissimus thoracis muscle",
+        "rejected": [
+          {"source_id": "pride", "value": "Skeletal muscle tissue (UBERON:0001134)"}
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "For a sample characteristic the publication outranks the repository's coarse dropdown value; UBERON:0001401 is a child of UBERON:0001134, so the record is not contradicted, only less specific."
+      }
+    },
+    {
+      "id": "biological_replicate",
+      "location": "characteristics[biological replicate] rows 1-52",
+      "value": "1-26 within each of the two groups",
+      "source_ids": ["deposited_files", "manuscript"],
+      "evidence": "Each run is a different animal, so the biological replicate is the animal index: the deposited runs are named CTR_1..CTR_26 (plus the misspelt CRT_18) and Treatment_1..Treatment_26, and the abstract reports 26 pairs / 52 samples. The number is the index in the file name; it is inferred, not stated by a source.",
+      "locators": {
+        "deposited_files": "file names CTR_1.wiff..CTR_26.wiff, CRT_18.wiff, Treatment_1.wiff..Treatment_26.wiff",
+        "manuscript": "abstract: 'a total of 52 samples (26 pairs)'"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-52",
+      "value": "not applicable",
+      "source_ids": ["pride", "ols", "manuscript"],
+      "evidence": "The record lists no disease (diseases: []), and the animals were healthy young bulls: dark-cutting (DFD) is a post-mortem meat-quality defect defined by ultimate pH, not a disease of the animal. An OLS search for 'dark-cutting'/'DFD' returns no MONDO, EFO, DOID, NCIT or PATO term, so no accession exists for the compared condition; 'not applicable' is used and the contrast is carried by characteristics[sample group] / factor value[sample group].",
+      "locators": {
+        "pride": "diseases: []",
+        "manuscript": "abstract: DFD samples defined by pH24 >= 6.2 vs CONTROL 5.4-5.6 (meat quality, not a disease)",
+        "ols": "OLS4 'dark-cutting' / 'DFD' -> no term in mondo, efo, doid, ncit, pato"
+      }
+    },
+    {
+      "id": "material_type",
+      "location": "characteristics[material type] rows 1-52",
+      "value": "tissue",
+      "source_ids": ["manuscript", "ols"],
+      "evidence": "The samples are pieces of Longissimus thoracis muscle, i.e. tissue, not cells or a body fluid.",
+      "locators": {"manuscript": "abstract: Longissimus thoracis muscle samples"}
+    },
+    {
+      "id": "strain_or_breed",
+      "location": "characteristics[strain or breed] rows 1-52",
+      "value": "Asturiana de los Valles",
+      "source_ids": ["manuscript"],
+      "evidence": "Abstract: the animals are 'young bulls from Asturiana de los Valles breed'. The column's value form in the vertebrates template is free text; OLS has no NCBITaxon term for this cattle breed (parse_sdrf warns 'not found in the given ontology list ncbitaxon'), so the breed name is kept verbatim.",
+      "locators": {"manuscript": "abstract: 'from Asturiana de los Valles breed'"}
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-52",
+      "value": "male",
+      "source_ids": ["manuscript", "ols"],
+      "evidence": "The animals are bulls, i.e. intact males.",
+      "locators": {"manuscript": "abstract: 'young bulls'"}
+    },
+    {
+      "id": "sample_group",
+      "location": "characteristics[sample group] and factor value[sample group] rows 1-52",
+      "value": "control (CTR_/CRT_ runs) and 'DFD (dark-cutting)' (Treatment_ runs)",
+      "source_ids": ["deposited_files", "manuscript"],
+      "evidence": "The 26 runs named CTR_*/CRT_* form the CONTROL series and the 26 runs named Treatment_* the DFD series, matching the abstract's two groups (CONTROL 5.4-5.6 pH24, DFD >= 6.2 pH24, 26 samples each). The prefix-to-group mapping is inferred from the file names; the free-text group column keeps the comparison machine-readable with no fabricated ontology accession (see characteristics[disease]).",
+      "locators": {
+        "deposited_files": "CTR_1.wiff..CTR_26.wiff, CRT_18.wiff, Treatment_1.wiff..Treatment_26.wiff",
+        "manuscript": "abstract: CONTROL vs DFD (dark, firm and dry) groups, 26 samples each"
+      }
+    },
+    {
+      "id": "assay_name",
+      "location": "assay name rows 1-52",
+      "value": "the run stem (CTR_1 ... Treatment_26)",
+      "source_ids": ["spec"],
+      "evidence": "One assay per deposited run: the assay name is the file stem, so each row is traceable to exactly one run.",
+      "locators": {"spec": "sdrf-proteomics: assay name identifies the mass-spectrometry assay of a row"}
+    },
+    {
+      "id": "technology_type",
+      "location": "technology type rows 1-52",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["spec", "pride"],
+      "evidence": "Fixed value filled by the template for a mass-spectrometry proteomics experiment.",
+      "locators": {"spec": "ms-proteomics template: technology type = proteomic profiling by mass spectrometry"}
+    },
+    {
+      "id": "data_file",
+      "location": "comment[data file] rows 1-52",
+      "value": "CTR_1.wiff ... CTR_17.wiff, CRT_18.wiff, CTR_19.wiff ... CTR_26.wiff, Treatment_1.wiff ... Treatment_26.wiff",
+      "source_ids": ["deposited_files"],
+      "evidence": "One row per deposited .wiff run; the 52 names are exactly the 52 raw files in the deposit's file list (`.wiff.scan` companions and the library xlsx excluded). CTR_18 exists only as CRT_18.wiff - the single departure from the CTR_<n> pattern in the file list - and is annotated as control animal 18.",
+      "locators": {"deposited_files": "files[] entries ending in .wiff"}
+    },
+    {
+      "id": "acquisition_method",
+      "location": "comment[proteomics data acquisition method] rows 1-52",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": ["pride", "manuscript", "proteinpilot", "ols"],
+      "evidence": "The record's experiment type is SWATH MS, and the sample-processing protocol states the samples were acquired with a data-independent acquisition method (SWATH-MS). The protocol also describes a DDA shotgun run, but only for the pooled library vials, which are not part of the deposited 52 runs; the library xlsx is a ProteinPilot result, i.e. derived from DDA library runs.",
+      "locators": {
+        "pride": "experimentTypes: SWATH MS (PRIDE:0000447); dataProcessingProtocol: 'data-independent acquisition method (DIA), specifically SWATH-MS'; 'DDA ... pooled vials'",
+        "manuscript": "abstract: 'using SWATH-MS on a TripleTOF 6600'",
+        "ols": "PRIDE:0000450 Data-independent acquisition"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "locator": "dataProcessingProtocol, SWATH-MS sentence", "value": "DIA (SWATH-MS) for the study samples"},
+          {"source_id": "pride", "locator": "dataProcessingProtocol, library sentence", "value": "DDA shotgun acquisition for pooled library vials (not deposited)"}
+        ],
+        "chosen": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+        "rejected": [
+          {"source_id": "pride", "value": "DDA shotgun acquisition for pooled library vials (not deposited)"}
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The DDA runs are library-building runs; none of the 52 deposited .wiff files is one of them (the deposit holds exactly the 52 sample runs), so the acquisition of every annotated row is DIA."
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-52",
+      "value": "NT=TripleTOF 6600;AC=MS:1002533",
+      "source_ids": ["pride", "manuscript", "proteinpilot", "wiff_ctr_1", "ols"],
+      "evidence": "RAW header first: the deposited .wiff carries an SCIEX_ANALYST_ACQUISITION_METHOD block that is empty (only <version_1/>), so the instrument cannot be read from the header. The ProteinPilot export produced from these raw files states 'Instrument | TripleTOF 6600' (Search Summary), which agrees with the record and the publication text; MS:1002533 is the exact model (MS:1003456 is the TripleTOF 6600+).",
+      "locators": {
+        "wiff_ctr_1": "SCIEX_ANALYST_ACQUISITION_METHOD block: empty, no method stored",
+        "proteinpilot": "sheet Search Summary, row 'Instrument' = 'TripleTOF 6600'",
+        "pride": "instruments: TripleTOF 6600 (MS:1002533); protocol text 'Triple TOF 6600'",
+        "manuscript": "abstract: 'TripleTOF 6600'",
+        "ols": "MS:1002533 TripleTOF 6600"
+      }
+    },
+    {
+      "id": "cleavage_agent",
+      "location": "comment[cleavage agent details] rows 1-52",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["pride", "proteinpilot", "ols"],
+      "evidence": "The sample-processing protocol digests with 20 ng/uL Trypsin; the ProteinPilot export reports 'Digestion | Trypsin'. Only one enzyme is used, so there is a single cleavage-agent column (no co-digestion).",
+      "locators": {
+        "pride": "sampleProcessingProtocol: 'enzymatic digestion with 20 ng/uL Trypsin'",
+        "proteinpilot": "sheet Search Summary, row 'Digestion' = 'Trypsin'",
+        "ols": "MS:1001251 Trypsin"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-52",
+      "value": "NT=label free sample;AC=MS:1002038",
+      "source_ids": ["pride", "proteinpilot", "ols"],
+      "evidence": "SWATH-MS quantification of single runs with no labelling reagent in the protocol or the record; ProteinPilot reports no chemical labelling and the search treats iodoacetamide as alkylation, not as an isotopic label. One sample per run, so one label value.",
+      "locators": {
+        "pride": "experimentTypes: SWATH MS; no labelling in protocols",
+        "proteinpilot": "sheet Search Summary: Cysteine Alkylation = Iodoacetamide (no isotope label)",
+        "ols": "MS:1002038 label free sample"
+      }
+    },
+    {
+      "id": "fraction_identifier",
+      "location": "comment[fraction identifier] rows 1-52",
+      "value": "1",
+      "source_ids": ["deposited_files", "pride"],
+      "evidence": "One .wiff run per sample and no fractionation step in the protocol; each sample therefore has a single fraction.",
+      "locators": {"deposited_files": "one .wiff per sample; no fraction-style naming"}
+    },
+    {
+      "id": "precursor_mass_tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-52",
+      "value": "0.05 Da",
+      "source_ids": ["proteinpilot"],
+      "evidence": "The deposited search export states the precursor tolerance: Advanced Metadata 'MSTOLERANCE_type = dalton, value = 0.05' and RESULTS_SEARCH_1_PARAMETERS_MSTOLERANCE_value = 0.05. It is a search setting of the deposited ProteinPilot library search (see limitations: no SWATH extraction parameter file is deposited).",
+      "locators": {"proteinpilot": "sheet 'Advanced Metadata': MSTOLERANCE_type dalton / value 0.05"}
+    },
+    {
+      "id": "fragment_mass_tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-52",
+      "value": "0.1 Da",
+      "source_ids": ["proteinpilot"],
+      "evidence": "The deposited search export states the fragment tolerance: Advanced Metadata 'MSMSTOLERANCE_type = dalton, value = 0.1'. Kept separate from the precursor tolerance as the source gives them.",
+      "locators": {"proteinpilot": "sheet 'Advanced Metadata': MSMSTOLERANCE_type dalton / value 0.1"}
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] (two columns) rows 1-52",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": ["proteinpilot", "pride", "ols"],
+      "evidence": "The ProteinPilot Search Summary reports 'Cysteine Alkylation | Iodoacetamide', which makes carbamidomethylation of cysteine a fixed modification of the search; the library's modified peptide sequences carry 'Carbamidomethyl(C)@' and 'Oxidation(M)@' (the ID Focus is 'Biological modifications'). Both accessions verified in UniMOD.",
+      "locators": {
+        "proteinpilot": "sheet Search Summary 'Cysteine Alkylation' = Iodoacetamide; shared strings of modified peptides 'Carbamidomethyl(C)@', 'Oxidation(M)@'",
+        "pride": "sampleProcessingProtocol: reduction and alkylation with DTT/iodoacetamide",
+        "ols": "UNIMOD:4 Carbamidomethyl, UNIMOD:35 Oxidation"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "locator": "identifiedPTMStrings", "value": "No PTMs are included in the dataset"},
+          {"source_id": "proteinpilot", "locator": "Search Summary, Cysteine Alkylation", "value": "Iodoacetamide (carbamidomethylation as a search modification)"}
+        ],
+        "chosen": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+        "rejected": [
+          {"source_id": "pride", "value": "No PTMs are included in the dataset"}
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "The repository PTM field is a coarse dropdown that cannot express fixed alkylation; the search parameters of the deposited search output outrank it for search settings."
+      }
+    },
+    {
+      "id": "sdrf_version",
+      "location": "comment[sdrf version] rows 1-52",
+      "value": "v2.0.0",
+      "source_ids": ["spec"],
+      "evidence": "The SDRF is written against sdrf-proteomics 2.0.0; core templates ms-proteomics and sample-metadata are declared at v2.0.0 (latest released), the domain/technology templates at their released versions (dia-acquisition v1.1.0, vertebrates v1.1.0).",
+      "locators": {"spec": "sdrf-proteomics 2.0.0 templates as installed with sdrf-pipelines 2.0.0"}
+    },
+    {
+      "id": "sdrf_template",
+      "location": "comment[sdrf template] (three columns) rows 1-52",
+      "value": "NT=ms-proteomics;VV=v2.0.0 | NT=dia-acquisition;VV=v1.1.0 | NT=vertebrates;VV=v1.1.0",
+      "source_ids": ["spec"],
+      "evidence": "ms-proteomics is the core technology template; dia-acquisition supplies the SWATH/DIA columns; vertebrates is the sample template for Bos taurus (breed and sex characteristics). The column contract of this union was used to order every column.",
+      "locators": {"spec": "sdrf-tools contract -t ms-proteomics@2.0.0 -t dia-acquisition@1.1.0 -t vertebrates@1.1.0"}
+    },
+    {
+      "id": "annotation_tool",
+      "location": "comment[sdrf annotation tool] rows 1-52",
+      "value": "sdrf-tools v0.1.0",
+      "source_ids": ["spec"],
+      "evidence": "Records the tool that generated the table (sdrf-tools build, sdrf-skills-tools 0.1.0).",
+      "locators": {"spec": "sdrf-proteomics: comment[sdrf annotation tool] value form 'name vX.Y.Z'"}
+    }
+  ],
+  "limitations": [
+    "The publication is only available as an abstract (DOI 10.1016/j.meatsci.2024.109618, PMID 39096797; Europe PMC isOpenAccess=N, hasSuppl=N, no PMCID), so the Methods section - LC gradient, collision energies, SWATH window layout, search engine and every statement the sheet marked '(confirm)' about acquisition and gradients - could not be read. Gradients and acquisition-method details are therefore not annotated.",
+    "The deposited .wiff files store an empty SCIEX_ANALYST_ACQUISITION_METHOD block (only <version_1/>), so neither instrument, dissociation/activation type, collision energies nor scan windows can be read from the RAW header of any run. Instrument was confirmed from the ProteinPilot export generated from these raw files (Search Summary: 'TripleTOF 6600'), which agrees with the record and the abstract.",
+    "comment[dissociation method] = 'not available': no source states the fragmentation type used for the SWATH runs (the method block is empty, the Methods section is unavailable, the record does not give it). CID would be the expected type on a Q-TOF, but it is not stated, so it is not annotated.",
+    "SWATH scan-window limits and isolation-window width are 'not available': the deposited protocol says the SWATH method used 100 overlapping windows but gives no m/z range or window width, and no acquisition-method or extraction-parameter file is deposited.",
+    "Mass tolerances (precursor 0.05 Da, fragment 0.1 Da) are taken from the deposited ProteinPilot search export (Advanced Metadata: MSTOLERANCE/MSMSTOLERANCE in dalton). That export is the library search report: it lists 39 input files - fewer than the 52 deposited runs and naming none of them - so it documents the search that built the SWATH library, not confirmed per-run settings of the SWATH extraction, for which no parameter file is deposited.",
+    "The ProteinPilot ID Focus is 'Biological modifications' and the export contains no discrete list of variable modifications; only Carbamidomethyl(C) (fixed, from 'Cysteine Alkylation | Iodoacetamide') and Oxidation(M) (variable, present in the library's modified sequences) are supported by the deposited evidence. Any further variable modification used by a downstream SWATH/OpenSWATH extraction is unknown and not annotated.",
+    "The age / developmental stage of the animals is not given anywhere accessible (the abstract says only 'young bulls'), so characteristics[developmental stage] = 'not available'.",
+    "characteristics[strain or breed] = 'Asturiana de los Valles' is free text: no NCBITaxon term exists for this cattle breed (parse_sdrf warns that it is not found in ncbitaxon), and the vertebrates template defines the column as free text, so the breed name is kept without an invented accession.",
+    "characteristics[disease] = 'not applicable': dark-cutting (DFD) beef is a post-mortem meat-quality defect (pH24 >= 6.2), not a disease of the animal, and OLS has no MONDO/EFO/DOID/NCIT/PATO term for it. `sdrf-tools check` reported the earlier round's value 'dark-cutting beef' as hallucinated (no resolving accession); rather than keep an ungroundable value in an ontology-backed column, the DFD/control contrast is carried by characteristics[sample group] and factor value[sample group], and `sdrf-tools check` is now CLEAN.",
+    "Two recommended columns are absent rather than filled with a placeholder: characteristics[cell type] (the samples are bulk muscle tissue, no cell type applies; the record's 'Skeletal muscle cell' dropdown value describes the type of study, not the assayed material) and comment[technical replicate] (each sample has exactly one deposited injection and no source states repeat injections, so no replicate structure can be stated). `sdrf-tools score` counts both as completeness gaps (98/100, completeness 94/100).",
+    "Per-run overrides cannot be verified: with every run's acquisition-method block empty, the assumption that all 52 runs share one instrument method rests on the deposit containing a single series of sample runs plus the record's single instrument and experiment type, not on per-file evidence.",
+    "No existing SDRF for PXD059876 was found at the community repository path (datasets/PXD059876/PXD059876.sdrf.tsv returns HTTP 404 on master and main; the GitHub API was rate-limited during this run), so this annotation was produced from the deposit and the publication rather than from a previous SDRF."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[dissociation method]",
+      "reason": "No accessible source states the activation type: the RAW method block is empty and the publication's Methods are unavailable. 'not available' was chosen over guessing CID.",
+      "candidate_sources": ["Methods of DOI 10.1016/j.meatsci.2024.109618 (paywalled)", "the original Analyst/SWATH acquisition method (.dam) file or the SCIEX method used", "the authors or the PRIDE curator"]
+    },
+    {
+      "column": "characteristics[sample group]",
+      "reason": "The control/DFD assignment is inferred from the run-name prefixes (CTR_ and the single CRT_18 = control, Treatment_ = DFD); the deposit does not define the prefixes and the abstract only defines the pH24 thresholds of the two groups.",
+      "candidate_sources": ["evidence/pride.json project description", "authors: mapping of CTR_n / Treatment_n to the CONTROL / DFD groups"]
+    },
+    {
+      "column": "comment[data file]",
+      "reason": "CRT_18.wiff is the only control run not matching CTR_<n>; it is annotated as control animal 18 (source name CTR_18). The file list contains exactly 52 runs (CTR_1..CTR_17, CRT_18, CTR_19..CTR_26, Treatment_1..Treatment_26), so the typo reading is the only one consistent with 26 + 26.",
+      "candidate_sources": ["evidence/files.json", "evidence/manuscript.txt (52 samples, 26 pairs)"]
+    },
+    {
+      "column": "comment[scan window lower limit]",
+      "reason": "The SWATH window boundaries (lower limit, upper limit, isolation width) are stated nowhere accessible; the protocol mentions 100 overlapping windows without an m/z range.",
+      "candidate_sources": ["the SWATH acquisition method of the TripleTOF 6600", "Methods of DOI 10.1016/j.meatsci.2024.109618", "a deposited extraction/quantitation parameter file (none deposited)"]
+    },
+    {
+      "column": "comment[precursor mass tolerance]",
+      "reason": "0.05/0.1 Da are the ProteinPilot library-search tolerances; no parameter file for the SWATH extraction of the 52 runs is deposited, and the library report names none of its 39 input files.",
+      "candidate_sources": ["evidence/SWATH_library__FDR.xlsx (Advanced Metadata)", "a deposited SWATH extraction parameter file (none deposited)"]
+    },
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "The replicate numbers are the animal index taken from the run names; the publication reports 26 pairs but does not identify the animals or state whether pairs were matched by farm/batch.",
+      "candidate_sources": ["evidence/files.json", "evidence/manuscript.txt", "authors: pairing scheme of the 26 pairs"]
+    }
+  ]
+}

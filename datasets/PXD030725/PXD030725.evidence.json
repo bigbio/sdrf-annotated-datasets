@@ -1,0 +1,518 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD030725.sdrf.tsv",
+  "artifact_sha256": "5d8a488ea0c59ee08524bb8124f674ad552b43cb0c0cb153dc712d57ea9a4009",
+  "dataset": "PXD030725",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD030725 (saved as evidence/pride.json)"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/files/byProject?accession=PXD030725 (saved as evidence/files.json)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "Li S et al., Nat Commun 2023;14:778, doi:10.1038/s41467-023-36462-8, PMC9922290 (full text saved as evidence/manuscript.txt)"
+    },
+    {
+      "id": "raw_header",
+      "kind": "raw-file",
+      "location": "ZA063LQ_1_C0488963_Slot1-46_1_8668.d.zip -> microTOFQImpacTemAcquisition.method, hystar.method, system-info.txt (range-read from https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/11/PXD030725/; copies in evidence/raw/)"
+    },
+    {
+      "id": "sdrf_spec",
+      "kind": "specification",
+      "location": "sdrf-proteomics specification 2.0.0 (/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-206",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "files"
+      ],
+      "evidence": "PRIDE organisms = Homo sapiens (NCBITaxon:9606); all deposited run names are human AEG resection samples; the paper describes a human AEG cohort.",
+      "locators": {
+        "pride": "organisms[]",
+        "files": "files[] (206 .d names)"
+      }
+    },
+    {
+      "id": "organism_part",
+      "location": "characteristics[organism part] rows 1-206",
+      "value": "esophagogastric junction",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "The title and abstract state the cohort is adenocarcinoma of the esophagogastric junction (AEG); both tumour and NAT specimens were resected from that junction. UBERON:0007650 verified with sdrf-tools verify (label 'esophagogastric junction').",
+      "locators": {
+        "paper": "Title; Abstract; Methods 'Patients and specimens'",
+        "pride": "title; organismParts[]"
+      }
+    },
+    {
+      "id": "sample_type",
+      "location": "characteristics[sample type] rows 1-206",
+      "value": "study sample",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "The deposit holds primary human resection tissue (tumour and paired NAT) from a patient cohort; no cell line, xenograft, single cell or environmental sample is described, so the PRIDE:0000895 child 'study sample' applies.",
+      "locators": {
+        "pride": "sampleProcessingProtocol 'tissue specimens ... frozen in -80 C'",
+        "paper": "Methods 'Patients and specimens'"
+      }
+    },
+    {
+      "id": "disease_tumor",
+      "location": "characteristics[disease] rows of the 103 tumour runs",
+      "value": "adenocarcinoma",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "The study cohort is adenocarcinoma of the esophagogastric junction; run names carrying the token 'C' are the tumour specimens (see claim sample_group). MONDO:0004970 verified with sdrf-tools verify.",
+      "locators": {
+        "paper": "Title; Abstract",
+        "pride": "diseases[]; title"
+      }
+    },
+    {
+      "id": "disease_nat",
+      "location": "characteristics[disease] rows of the 103 NAT runs",
+      "value": "normal",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "The 'N' runs are the paired normal adjacent tissues ('103 AEG tumor tissues and paired NATs'); they are non-tumorous tissue, annotated with the PATO term 'normal' (PATO:0000461, verified) rather than broadcasting the project-level adenocarcinoma onto them.",
+      "locators": {
+        "paper": "Methods 'For proteomic analysis ... 103 AEG tumor tissues and paired NATs'",
+        "files": "run names with token 'N'"
+      }
+    },
+    {
+      "id": "sample_group",
+      "location": "characteristics[sample group] and factor value[sample group] rows 1-206",
+      "value": "tumor / normal adjacent tissue",
+      "source_ids": [
+        "files",
+        "paper"
+      ],
+      "evidence": "Each of the 103 patient tokens appears exactly twice in the file list, once with the token 'C' and once with 'N' (e.g. ZA063LQ_99_C0590054 and ZA063LQ_100_N0590054), so the compared groups are tumour and its paired NAT; 103 + 103 = 206 runs, matching the '103 paired tumors and NATs' of the paper.",
+      "locators": {
+        "files": "files[] run names (token 3 = C or N, token 4 = patient id)",
+        "paper": "Abstract; Methods 'For proteomic analysis ... 206 samples'"
+      }
+    },
+    {
+      "id": "individual",
+      "location": "characteristics[individual] rows 1-206",
+      "value": "AEG-<patient id from the run name>",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Inferred from the run names: token 4 is a specimen/patient number that is shared by exactly one 'C' and one 'N' run for all 103 pairs, so C and NAT rows of one patient carry the same characteristics[individual].",
+      "locators": {
+        "files": "files[] run names, e.g. ZA063LQB1_13_C194922... / ZA063LQB1_14_N194922..."
+      }
+    },
+    {
+      "id": "data_file",
+      "location": "comment[data file] rows 1-206",
+      "value": "<run>.d",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Every comment[data file] value is one of the 206 run names in the deposit's file list (each deposited object is '<run>.d.zip' holding one Bruker .d directory).",
+      "locators": {
+        "files": "files[]"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-206",
+      "value": "NT=timsTOF Pro;AC=MS:1003005",
+      "source_ids": [
+        "raw_header",
+        "paper",
+        "pride"
+      ],
+      "evidence": "The acquisition method inside the sampled deposited RAW declares appname='Bruker otofControl' with a timsTOF_Pro configuration and PASEF settings; the paper states 'timsTOF Pro (Bruker Daltonics)'. MS:1003005 verified with sdrf-tools verify.",
+      "locators": {
+        "raw_header": "microTOFQImpacTemAcquisition.method: appname=\"Bruker otofControl\", <configuration> timsTOF_Pro",
+        "paper": "Methods, LC-MS/MS section"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "instruments[]",
+            "value": "autoflex (MS:1001555)"
+          },
+          {
+            "source_id": "raw_header",
+            "locator": "microTOFQImpacTemAcquisition.method",
+            "value": "timsTOF Pro"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods LC-MS/MS",
+            "value": "timsTOF Pro (Bruker Daltonics)"
+          }
+        ],
+        "chosen": "NT=timsTOF Pro;AC=MS:1003005",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "autoflex (MS:1001555)"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The PRIDE instrument field is a submitter dropdown and is contradicted by both the RAW acquisition method and the publication; the RAW header outranks the publication, which outranks the record. The deposited files are Bruker .d directories, which an autoflex (MALDI-TOF) could not have produced with this otofControl timsTOF Pro method."
+      }
+    },
+    {
+      "id": "acquisition_method",
+      "location": "comment[proteomics data acquisition method] rows 1-206",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "paper",
+        "raw_header"
+      ],
+      "evidence": "The paper states the timsTOF Pro was operated in PASEF mode; the acquisition method sets MSMS_Pasef_NumRampsPerCycle=10 (PASEF with a fixed top-N schedule), which is data-dependent (ddaPASEF). PRIDE:0000627 verified with sdrf-tools verify.",
+      "locators": {
+        "paper": "Methods 'The timsTOF Pro was operated in parallel accumulation serial fragmentation (PASEF) mode'",
+        "raw_header": "microTOFQImpacTemAcquisition.method: MSMS_Pasef_NumRampsPerCycle=10, ExclusionReleaseTime=0.5 min"
+      }
+    },
+    {
+      "id": "dissociation",
+      "location": "comment[dissociation method] rows 1-206",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw_header",
+        "paper"
+      ],
+      "evidence": "The acquisition method fragments in the collision cell with a stepped collision-energy ramp (20 to 59 eV, Energy_Ramping_Advanced_ListCollisionEnergyValues), i.e. beam-type CID; the paper reports PASEF on a timsTOF Pro without naming a separate fragmentation mode. MS:1000422 verified with sdrf-tools verify.",
+      "locators": {
+        "raw_header": "microTOFQImpacTemAcquisition.method: collision-energy ramp 20 -> 59 eV in the collision cell",
+        "paper": "Methods 'capillary source followed by timsTOF Pro ... PASEF mode'"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-206",
+      "value": "NT=label free sample;AC=MS:1002038",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "The paper's quantitative method is label-free (LFQ); the record lists no labelling reagent and every run is a single injection. MS:1002038 verified with sdrf-tools verify.",
+      "locators": {
+        "paper": "Methods 'The quantitative method was set as label free quantitative (LFQ)'",
+        "pride": "quantificationMethods[]; sampleProcessingProtocol (no labelling step)"
+      }
+    },
+    {
+      "id": "cleavage_agent",
+      "location": "comment[cleavage agent details] rows 1-206",
+      "value": "NT=Trypsin/P;AC=MS:1001313",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "The paper and the record's data processing protocol both state 'Trypsin/P was specified as cleavage enzyme allowing up to 2 missing cleavages'; only trypsin is used (no second protease in the protocol). MS:1001313 verified with sdrf-tools verify.",
+      "locators": {
+        "paper": "Methods, database search section",
+        "pride": "dataProcessingProtocol"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "structured digest field",
+            "value": "Trypsin (MS:1001251)"
+          },
+          {
+            "source_id": "pride",
+            "locator": "dataProcessingProtocol",
+            "value": "Trypsin/P"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, database search section",
+            "value": "Trypsin/P"
+          }
+        ],
+        "chosen": "NT=Trypsin/P;AC=MS:1001313",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Trypsin (MS:1001251)"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "The record's digest field is a submitter dropdown naming the generic enzyme; the record's own data processing protocol and the publication both state the search specificity actually used (Trypsin/P, i.e. no cleavage N-terminal to proline), and search settings are taken from the search description, not the dropdown."
+      }
+    },
+    {
+      "id": "mod_carbamidomethyl",
+      "location": "comment[modification parameters] (Carbamidomethyl) rows 1-206",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Both sources: 'Carbamidomethyl on Cys was specified as fixed modification'. UNIMOD:4 verified with sdrf-tools verify.",
+      "locators": {
+        "paper": "Methods, database search section",
+        "pride": "dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "mod_acetyl",
+      "location": "comment[modification parameters] (Acetyl) rows 1-206",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Both sources: 'acetylation on protein N-terminal ... variable'. UNIMOD:1 verified with sdrf-tools verify.",
+      "locators": {
+        "paper": "Methods, database search section",
+        "pride": "dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "mod_oxidation",
+      "location": "comment[modification parameters] (Oxidation) rows 1-206",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Both sources: 'oxidation on Met ... variable'. UNIMOD:35 verified with sdrf-tools verify.",
+      "locators": {
+        "paper": "Methods, database search section",
+        "pride": "dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "mod_phospho",
+      "location": "comment[modification parameters] (Phospho) rows 1-206",
+      "value": "NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Both sources: 'phosphorylation on Ser, Thr, and Tyr ... variable'. UNIMOD:21 verified with sdrf-tools verify.",
+      "locators": {
+        "paper": "Methods, database search section",
+        "pride": "dataProcessingProtocol"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "identifiedPTMStrings[]",
+            "value": "No PTMs are included in the dataset (MS:1002864)"
+          },
+          {
+            "source_id": "pride",
+            "locator": "dataProcessingProtocol",
+            "value": "phosphorylation on Ser, Thr, Tyr as variable modification"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, database search section",
+            "value": "phosphorylation on Ser, Thr, and Tyr as variable modification"
+          }
+        ],
+        "chosen": "NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "No PTMs are included in the dataset (MS:1002864)"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "The record's PTM field is a submitter dropdown that contradicts the record's own data processing protocol and the publication; a search modification stated by the paper is never dropped to match an empty dropdown."
+      }
+    },
+    {
+      "id": "precursor_tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-206",
+      "value": "20 ppm",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Both sources give the main-search precursor tolerance as 20 ppm ('20 ppm in First search and 20 ppm in main search'). The stated unit is ppm, so it is written as-is and not converted to Da.",
+      "locators": {
+        "paper": "Methods, database search section",
+        "pride": "dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "fragment_tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-206",
+      "value": "20 ppm",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Both sources: 'the mass tolerance for fragment ions was set as 20 ppm'.",
+      "locators": {
+        "paper": "Methods, database search section",
+        "pride": "dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "technology_type",
+      "location": "technology type rows 1-206",
+      "value": "proteomics",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "MS-based shotgun proteomics: the record's experiment type is Shotgun proteomics (PRIDE:0000429) and the paper describes LC-MS/MS on a timsTOF Pro.",
+      "locators": {
+        "pride": "experimentTypes[]",
+        "paper": "Methods, LC-MS/MS section"
+      }
+    },
+    {
+      "id": "technical_replicate_absent",
+      "location": "comment[technical replicate] and characteristics[biological replicate] (columns absent)",
+      "value": "absent: each sample was injected once, no replicate run exists",
+      "source_ids": [
+        "files",
+        "paper"
+      ],
+      "evidence": "206 deposited runs for 206 samples (103 tumour + 103 NAT), one run per sample; the paper reports a single LC-MS/MS analysis per specimen, so no replicate column is written (a placeholder 1 is not used in SDRF 2.0.0).",
+      "locators": {
+        "files": "files[] (one .d per patient-tissue combination)",
+        "paper": "Methods '206 samples (103 paired tumors and NATs)'"
+      }
+    },
+    {
+      "id": "sdrf_version",
+      "location": "comment[sdrf version] rows 1-206",
+      "value": "v2.0.0",
+      "source_ids": [
+        "sdrf_spec"
+      ],
+      "evidence": "The file declares the released SDRF-Proteomics specification version, with base, sample-metadata and ms-proteomics at 2.0.0 and human at 1.1.0.",
+      "locators": {
+        "sdrf_spec": "README.adoc ':spec-version: 2.0.0'"
+      }
+    },
+    {
+      "id": "annotation_tool",
+      "location": "comment[sdrf annotation tool] rows 1-206",
+      "value": "sdrf-tools v0.1.0",
+      "source_ids": [
+        "sdrf_spec"
+      ],
+      "evidence": "The table was produced with sdrf-tools build (version of the sdrf-skills bundle installed here); the column names the tool and version as the contract's pattern requires.",
+      "locators": {
+        "sdrf_spec": "format rules, comment[sdrf annotation tool] pattern NT=name;VV=vX.Y.Z"
+      }
+    },
+    {
+      "id": "fraction_identifier",
+      "location": "comment[fraction identifier] rows 1-206",
+      "value": "1",
+      "source_ids": [
+        "files",
+        "paper"
+      ],
+      "evidence": "Each run is a single unfractionated injection: the deposit holds exactly one .d per specimen (206 .d for 206 samples) and no fractionated series is described, so every row is fraction 1.",
+      "locators": {
+        "files": "files[] (one .d per patient-tissue)",
+        "paper": "Methods '206 samples (103 paired tumors and NATs)'"
+      }
+    }
+  ],
+  "limitations": [
+    "Supplementary Data 1-15 of Li S et al., Nat Commun 2023;14:778 could not be retrieved: static-content.springer.com and nature.com returned HTTP 503, the PMC bin links returned HTML, and the Europe PMC supplementaryFiles archive stream truncated before the clinical workbook. Per-sample age and sex (cohort only: 40-87 years, 81 male / 22 female) and per-patient stage/Siewert type are therefore 'not available' in this SDRF.",
+    "It is unresolved whether PXD030725 holds the proteome or the phosphoproteome run set. The paper's Data Availability sentence assigns PXD030725 to phosphoproteomics, but the acquisition method read from the sampled deposited RAW (ZA063LQ_1_C0488963_Slot1-46_1_8668.d.zip) uses the 90-min proteomic LC gradient (LQ_homemade_30cm_90min_100um.m) and dynamic exclusion 30 s, not the 50-min phospho gradient and 24 s exclusion; PXD030667 carries the same protocols, so the two deposits cannot be told apart from the record. No enrichment characteristic is annotated because no source states which runs were IMAC-enriched.",
+    "searchLQ.zip (19.4 GB, the only non-RAW deposit) was not read: its MaxQuant mqpar.xml/parameters.txt would confirm the search settings, but the record's data processing protocol and the publication already state enzyme, tolerances and all four modifications, and the download exceeds the 524 MB limit for a single deposited file.",
+    "The acquisition method was read from one representative run only (ZA063LQ_1_C0488963_Slot1-46_1_8668.d), not from all 206; per-run differences (batch ZA063LQB1, slot-specific methods) are not verified.",
+    "comment[collision energy], comment[chromatography duration], comment[acquisition date], comment[reduction reagent] and comment[alkylation reagent] are not annotated: the values differ per run and no source states them per run (the method's 90-min gradient and the 20-59 eV ramp were read for one file only).",
+    "The record's identifiedPTMStrings is 'No PTMs are included in the dataset' and its instruments field is 'autoflex'; both are contradicted by the record's own protocols and by the RAW header, and were set aside (see the instrument and mod_phospho claims).",
+    "The curated-SDRF lookup could not be performed (sdrf-tools curated PXD030725 -> HTTP 403 rate limit exceeded, twice, also via evidence/curated.txt), so any previously deposited SDRF for PXD030725 could not be compared with this annotation."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[organism part]",
+      "reason": "All specimens are annotated with the junctional tissue (UBERON:0007650) from the study title; the per-patient Siewert type (I/II/III) and thus the exact anatomical origin (distal oesophagus vs gastric cardia) is not available in the sources that could be read.",
+      "candidate_sources": [
+        "paper",
+        "supplementary (Supplementary Data 1, unretrievable)"
+      ]
+    },
+    {
+      "column": "comment[dissociation method]",
+      "reason": "Beam-type CID is inferred from the collision-cell energy ramp in the acquisition method; neither the paper nor the record names the fragmentation mode explicitly.",
+      "candidate_sources": [
+        "raw_header",
+        "paper"
+      ]
+    },
+    {
+      "column": "characteristics[enrichment process]",
+      "reason": "The paper describes IMAC phosphopeptide enrichment and assigns PXD030725 to phosphoproteomics, but the sampled run's LC method matches the proteomic gradient; the column is left out rather than guessing which run set this deposit holds.",
+      "candidate_sources": [
+        "paper",
+        "pride",
+        "raw_header",
+        "supplementary (Description of Additional Supplementary Files)"
+      ]
+    },
+    {
+      "column": "characteristics[age]",
+      "reason": "Only a cohort summary exists (40-87 years); the per-sample clinical table is in Supplementary Data 1, which could not be retrieved, and the run names carry no age.",
+      "candidate_sources": [
+        "supplementary (Supplementary Data 1)"
+      ]
+    },
+    {
+      "column": "characteristics[sex]",
+      "reason": "Only a cohort summary exists (81 male / 22 female); the per-sample clinical table is in Supplementary Data 1, which could not be retrieved, and the run names carry no sex.",
+      "candidate_sources": [
+        "supplementary (Supplementary Data 1)"
+      ]
+    },
+    {
+      "column": "characteristics[disease]",
+      "reason": "NAT rows are annotated 'normal' (PATO:0000461); the sources state only 'paired normal adjacent tissues' and do not describe the NAT histology per patient.",
+      "candidate_sources": [
+        "paper",
+        "supplementary (Supplementary Data 1)"
+      ]
+    },
+    {
+      "column": "comment[cleavage agent details]",
+      "reason": "sdrf-tools reconcile reports a BLOCKER because the record's digest dropdown names the generic enzyme (Trypsin, MS:1001251) while the annotation declares the search specificity Trypsin/P (MS:1001313). Both the publication and the record's own dataProcessingProtocol state Trypsin/P, so the annotation keeps the more specific, source-supported term.",
+      "candidate_sources": [
+        "paper",
+        "pride"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,589 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD060208.sdrf.tsv",
+ "artifact_sha256": "c329e4f892ff8338b53a24c70a36095093907971efdbd66d4a45f22346e76a08",
+ "dataset": "PXD060208",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json (PRIDE project record PXD060208, https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD060208)"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json (PRIDE file list of PXD060208, https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/02/PXD060208/)"
+  },
+  {
+   "id": "manuscript",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt (Ford PW et al., Cell Rep 2025;44(3):115371; PMID 40022732; PMCID PMC12008924; DOI 10.1016/j.celrep.2025.115371)"
+  },
+  {
+   "id": "matrix",
+   "kind": "search-output",
+   "location": "evidence/193_extracted_pr_matrix.xlsx (deposited DIA-NN report matrix, header row and Modified.Sequence UniMod tags only)"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "ontology",
+   "location": "https://api.cellosaurus.org/cell-line/CVCL_U421"
+  },
+  {
+   "id": "cellline_lookup",
+   "kind": "ontology",
+   "location": "sdrf-tools cellline lookup HEK293 (local Cellosaurus-derived table)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics (README.adoc, TERMS.tsv, sdrf-templates/templates.yaml)"
+  }
+ ],
+ "limitations": [
+  "No supplementary material is available: the Europe PMC record PMC12008924 reports 0 supplementaryFiles and evidence/manuscript.txt marks 'Supplementary Material' as 0 chars, so no supplementary table or sheet could be read.",
+  "The instrument could not be verified from a RAW header: every deposited run is a 3.4-3.7 GB .d.zip, above the 524288000-byte download limit, so the instrument rests on the PRIDE dropdown and the Methods, which agree (timsTOF Pro 2).",
+  "comment[dissociation method] is 'not available': no read source states the fragmentation method (the prefill's raw-derived dissociation_method list is empty, and the prides' protocol says only 'diaPASEF').",
+  "comment[technical replicate] is omitted: the deposit describes no re-injection structure, and the 12 runs are 12 distinct biological samples (4 conditions x 3).",
+  "The 14 sibling PRIDE projects linked from this record (other figures of the same paper) were not read; the design of this dataset was taken from its own run names and the Fig. 6 legend.",
+  "sdrf-tools check reports characteristics[cell line] '293Flp-In' as 'hallucinated' because the template's ontology list (clo;bto;efo) has no Flp-In-293 class; the line exists in Cellosaurus as CVCL_U421 (synonym '293 Flp-In') and the value was kept.",
+  "sdrf-tools reconcile raised 'cleavage_agent_unsupported' for Lys-C/Trypsin, a false positive: the record's sampleProcessingProtocol names '200ng of Lys-C (121-05063 ...) and 500ng mass spectrometry grade Trypsin (V511, Promega)' verbatim.",
+  "parse_sdrf reports ontology warnings for the four characteristics[treatment] values (NCIT/EFO have no siRNA-knockdown class) and for characteristics[cell line]; both values are kept as the publication states them."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[dissociation method]",
+   "reason": "No read source states the fragmentation method for the diaPASEF runs; the value is the reserved word 'not available'.",
+   "candidate_sources": [
+    "instrument method / analysis.tdf properties inside the deposited .d archives (not downloaded, >3.4 GB each)"
+   ]
+  },
+  {
+   "column": "comment[modification parameters]",
+   "reason": "The Methods say the data 'were also searched using the same settings for diglycine remnant-containing peptide library' (UNIMOD:121 GG on K), but the deposited DIA-NN matrix for these 12 runs contains only UniMod:1, UniMod:4 and UniMod:35 modifications, so the GG search may belong to a sibling dataset (e.g. the uS3/uS5 ubiquitylation figures). GG (UNIMOD:121) was therefore not added as a fourth modification column.",
+   "candidate_sources": [
+    "METHODS, DIA-NN paragraph",
+    "evidence/193_extracted_pr_matrix.xlsx Modified.Sequence column",
+    "the sibling PRIDE projects of this paper (PXD060206-PXD060375)"
+   ]
+  },
+  {
+   "column": "comment[precursor mass tolerance]",
+   "reason": "The manuscript gives the DIA-NN settings as 'mass accuracy 10.0, MS1 accuracy 10.0' without units; they were read as ppm (DIA-NN's unit for both parameters) and written as 10 ppm for precursor and fragment.",
+   "candidate_sources": [
+    "METHODS, 'Search settings: ... mass accuracy 10.0, MS1 accuracy 10.0 ...'",
+    "DIA-NN documentation for --mass-acc and --mass-acc-ms1"
+   ]
+  },
+  {
+   "column": "characteristics[cell line]",
+   "reason": "The line is written as the publication names it ('293Flp-In'); Cellosaurus's primary name for CVCL_U421 is 'Flp-In-293' and the template ontology list has no entry for either label.",
+   "candidate_sources": [
+    "https://api.cellosaurus.org/cell-line/CVCL_U421",
+    "METHODS, Cell culture"
+   ]
+  },
+  {
+   "column": "characteristics[treatment]",
+   "reason": "The knockdown conditions are given as free text (non-targeting/GTPBP4/RIOK3 siRNA) because NCIT and EFO have no class for an siRNA knockdown of a specific gene; the four levels come from the run names and the Fig. 6 legend.",
+   "candidate_sources": [
+    "evidence/files.json files[]",
+    "Figure 6 caption (B)-(D)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "source_name",
+   "location": "source name rows 1-12",
+   "value": "293FlpIn_<condition>_rep<1-3>: one source name per biological sample (12 samples: 4 conditions x 3 biological replicates)",
+   "source_ids": [
+    "files",
+    "matrix"
+   ],
+   "evidence": "The 12 deposited run names encode condition and replicate index (193_<n>_293FI_siControl_1 ... 193_15_293FI_siGTPBP4_siRIOK3_3); the deposited DIA-NN protein matrix has exactly these 12 run names as its 12 sample columns.",
+   "locators": {
+    "files": "evidence/files.json files[] (12 .d names)",
+    "matrix": "xl/sharedStrings.xml of the xlsx: columns 193_1_293FI_siControl_1_Slot1-10_1_6180 ... 193_15_293FI_siGTPBP4_siRIOK3_3_Slot1-24_1_6196"
+   }
+  },
+  {
+   "id": "sample_type",
+   "location": "characteristics[sample type] rows 1-12",
+   "value": "study sample",
+   "source_ids": [
+    "spec",
+    "pride"
+   ],
+   "evidence": "Default child of sample type (PRIDE:0000895) for a study sample; the deposit and the publication name no control, calibration, blank, single-cell, multiplex or environmental sample - all 12 runs are siRNA-treated cell cultures of one study.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/TERMS.tsv: sample type (PRIDE:0000895)",
+    "pride": "evidence/pride.json title/projectDescription"
+   }
+  },
+  {
+   "id": "organism",
+   "location": "characteristics[organism] rows 1-12",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "manuscript"
+   ],
+   "evidence": "PRIDE organism NEWT:9606 Homo sapiens (human); the Methods describe only human cell lines (HEK293T, 293Flp-In, HAP1, OVTOKO).",
+   "locators": {
+    "pride": "sampleAttributes organism NEWT:9606 / organisms[0]",
+    "manuscript": "METHODS, Cell culture: 'HEK293T (female) and 293Flp-In (female) cells ...'"
+   }
+  },
+  {
+   "id": "organism_part",
+   "location": "characteristics[organism part] rows 1-12",
+   "value": "kidney",
+   "source_ids": [
+    "cellosaurus",
+    "cellline_lookup",
+    "pride"
+   ],
+   "evidence": "The samples are the human cell line 293Flp-In (Flp-In-293, Cellosaurus CVCL_U421), a Flp-In derivative of HEK293 (CVCL_0045); HEK293 was established from human embryonic kidney, so the cell line's tissue of origin is kidney (UBERON:0002113). The PRIDE dropdown says 'Cell culture' (BTO:0000214), which is not an organism part and was not used.",
+   "locators": {
+    "cellosaurus": "https://api.cellosaurus.org/cell-line/CVCL_U421: derived-from CVCL_0045 HEK293 (kidney)",
+    "cellline_lookup": "sdrf-tools cellline lookup HEK293 -> Cellosaurus HEK293 (CVCL_0045), Tissue: Kidney",
+    "pride": "organismParts BTO:0000214 'Cell culture'"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "organismParts[0]",
+      "value": "Cell culture"
+     },
+     {
+      "source_id": "cellosaurus",
+      "locator": "CVCL_U421 derived-from CVCL_0045 (HEK293, kidney)",
+      "value": "kidney"
+     }
+    ],
+    "chosen": "kidney",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Cell culture"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The PRIDE organism-part field is a submitter dropdown that here holds the placeholder 'Cell culture'; the sample class rule takes the tissue of origin of the cell line from Cellosaurus/the publication. 'cell culture' is never a valid organism part."
+   }
+  },
+  {
+   "id": "biological_replicate",
+   "location": "characteristics[biological replicate] rows 1-12",
+   "value": "1,2,3 within each of the 4 conditions",
+   "source_ids": [
+    "files",
+    "manuscript"
+   ],
+   "evidence": "Run names end in the replicate index (_1, _2, _3 per condition); the Methods state 'All mass spectrometry experiments were performed in triplicate (n=3) as biologically distinct samples'.",
+   "locators": {
+    "files": "evidence/files.json files[]",
+    "manuscript": "METHODS, Statistics: 'All mass spectrometry experiments were performed in triplicate (n=3) as biologically distinct samples'"
+   }
+  },
+  {
+   "id": "material_type",
+   "location": "characteristics[material type] rows 1-12",
+   "value": "cell line",
+   "source_ids": [
+    "manuscript",
+    "cellosaurus"
+   ],
+   "evidence": "All samples are cultured 293Flp-In cells; the record's organism part placeholder 'Cell culture' also shows no tissue was taken from an organism.",
+   "locators": {
+    "manuscript": "METHODS: 'HEK293T (female) and 293Flp-In (female) cells were grown in DMEM ...'",
+    "cellosaurus": "CVCL_U421 category 'Transformed cell line'"
+   }
+  },
+  {
+   "id": "treatment",
+   "location": "characteristics[treatment] rows 1-12",
+   "value": "non-targeting siRNA / GTPBP4 siRNA / RIOK3 siRNA / GTPBP4 and RIOK3 siRNA",
+   "source_ids": [
+    "files",
+    "manuscript"
+   ],
+   "evidence": "Run names carry the knockdown (siControl, siGTPBP4, siRIOK3, siGTPBP4_siRIOK3); Fig. 6B legend: 'Relative median intensity of 60S and 40S proteins ... in 293 Flp-In cells transfected with siCon or siRNAs targeting GTPBP4 or RIOK3'; the combined knockdown corresponds to 'depleted RIOK3 alone and in combination with GTPBP4'.",
+   "locators": {
+    "files": "evidence/files.json files[]",
+    "manuscript": "Figure 6 caption (B)-(D); Results: 'we depleted RIOK3 alone and in combination with GTPBP4'"
+   }
+  },
+  {
+   "id": "sex",
+   "location": "characteristics[sex] rows 1-12",
+   "value": "female",
+   "source_ids": [
+    "manuscript",
+    "cellosaurus"
+   ],
+   "evidence": "Methods: '293Flp-In (female) cells'; Cellosaurus CVCL_U421 sex Female.",
+   "locators": {
+    "manuscript": "METHODS, Cell culture: '293Flp-In (female) cells'",
+    "cellosaurus": "CVCL_U421 sex 'Female'"
+   }
+  },
+  {
+   "id": "cell_line",
+   "location": "characteristics[cell line] rows 1-12",
+   "value": "293Flp-In",
+   "source_ids": [
+    "manuscript",
+    "files",
+    "cellosaurus"
+   ],
+   "evidence": "Methods name the line '293Flp-In' (also '293 Flp-In'); all run names carry the token 293FI; Cellosaurus CVCL_U421 primary name 'Flp-In-293' has the synonyms '293 Flp-In', 'Flp-In 293', 'HEK-293-Flp-In'. sdrf-tools check reports this label as 'hallucinated' only because the template's ontology list (CLO/BTO/EFO) has no Flp-In-293 class; the line exists and Cellosaurus names it.",
+   "locators": {
+    "manuscript": "METHODS, Cell culture: '293Flp-In (female) cells were grown in DMEM (ThermoFisher: 11995065)'",
+    "files": "evidence/files.json: token 293FI in every run name",
+    "cellosaurus": "https://api.cellosaurus.org/cell-line/CVCL_U421 name-list"
+   }
+  },
+  {
+   "id": "cellosaurus_accession",
+   "location": "characteristics[cellosaurus accession] rows 1-12",
+   "value": "CVCL_U421",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus CVCL_U421 = Flp-In-293, derived from CVCL_0045 HEK293; its synonym list contains '293 Flp-In'.",
+   "locators": {
+    "cellosaurus": "https://api.cellosaurus.org/cell-line/CVCL_U421 accession-list primary CVCL_U421"
+   }
+  },
+  {
+   "id": "cellosaurus_name",
+   "location": "characteristics[cellosaurus name] rows 1-12",
+   "value": "Flp-In-293",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus primary identifier for CVCL_U421 is 'Flp-In-293'.",
+   "locators": {
+    "cellosaurus": "https://api.cellosaurus.org/cell-line/CVCL_U421 name-list[{type:identifier}]"
+   }
+  },
+  {
+   "id": "culture_medium",
+   "location": "characteristics[culture medium] rows 1-12",
+   "value": "Dulbecco's Modified Eagle Medium",
+   "source_ids": [
+    "manuscript"
+   ],
+   "evidence": "Methods: '293Flp-In (female) cells were grown in DMEM (ThermoFisher: 11995065) supplemented with 10% fetal bovine serum (FBS) and 1% penicillin/streptomycin'; parse_sdrf resolves DMEM to the NCIT label 'Dulbecco's Modified Eagle Medium' (NCIT:C185409).",
+   "locators": {
+    "manuscript": "METHODS, Cell culture, first sentence"
+   }
+  },
+  {
+   "id": "assay_name",
+   "location": "assay name rows 1-12",
+   "value": "file stem of each deposited run (e.g. 193_1_293FI_siControl_1_Slot1-10_1_6180)",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "One .d run per sample; sdrf-tools build sets assay name to the file stem, which is the run name the submitter used (also the sample column name in the deposited matrix).",
+   "locators": {
+    "files": "evidence/files.json files[]"
+   }
+  },
+  {
+   "id": "technology_type",
+   "location": "technology type rows 1-12",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Filled by sdrf-tools build from the ms-proteomics template; the deposit is a bottom-up LC-MS/MS (diaPASEF) experiment.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/sdrf-templates/ms-proteomics@2.0.0"
+   }
+  },
+  {
+   "id": "data_file",
+   "location": "comment[data file] rows 1-12",
+   "value": "the 12 .d run names of run_files",
+   "source_ids": [
+    "files",
+    "pride"
+   ],
+   "evidence": "Every value is a name from run_files: the deposit packs each Bruker .d directory as <name>.d.zip, and the archive of each zip holds one run (.d).",
+   "locators": {
+    "files": "evidence/files.json files[] and archives{<zip>: runs 1}",
+    "pride": "evidence/pride.json submissionType PARTIAL"
+   }
+  },
+  {
+   "id": "sdrf_version",
+   "location": "comment[sdrf version] rows 1-12",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The specification version declared for every new SDRF (spec/sdrf-proteomics/README.adoc :spec-version: 2.0.0).",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/README.adoc"
+   }
+  },
+  {
+   "id": "sdrf_template",
+   "location": "comment[sdrf template] rows 1-12",
+   "value": "base v2.0.0, sample-metadata v2.0.0, ms-proteomics v2.0.0, human v1.1.0, cell-lines v1.1.0, dia-acquisition v1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Templates chosen for a human cell-line DIA bottom-up experiment; core templates (base, sample-metadata, ms-proteomics) at their latest 2.0.0 release, other templates at their released versions, per templates.yaml.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+   }
+  },
+  {
+   "id": "annotation_tool",
+   "location": "comment[sdrf annotation tool] rows 1-12",
+   "value": "NT=sdrf-tools;VV=v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The file was written by 'sdrf-tools build' (sdrf-tools driving sdrf-pipelines 2.0.0) from samples.tsv, technical.tsv and evidence/files.json.",
+   "locators": {
+    "spec": "sdrf-tools build output; sdrf-pipelines 2.0.0 installed in /opt/venv"
+   }
+  },
+  {
+   "id": "acquisition_method",
+   "location": "comment[proteomics data acquisition method] rows 1-12",
+   "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+   "source_ids": [
+    "pride",
+    "manuscript"
+   ],
+   "evidence": "PRIDE experimentTypes lists Data-independent acquisition (PRIDE:0000450); Methods: 'Data was acquired in data independent analysis Parallel Accumulation Serial Fragmentation (diaPASEF) with an MS1 range of 100-1700 m/z using a custom 50-window scheme'.",
+   "locators": {
+    "pride": "experimentTypes[0] PRIDE:0000450",
+    "manuscript": "METHODS, mass spectrometry paragraph"
+   }
+  },
+  {
+   "id": "instrument",
+   "location": "comment[instrument] rows 1-12",
+   "value": "NT=timsTOF Pro 2;AC=MS:1003230",
+   "source_ids": [
+    "pride",
+    "manuscript"
+   ],
+   "evidence": "PRIDE instruments MS:1003230 timsTOF Pro 2 and the Methods both say timsTOF Pro 2: 'Samples were analyzed on the timsTOF Pro 2 mass spectrometer platform (Bruker) coupled with a nanoElute 2 for HPLC'. The RAW header inside the deposited .d archives was not read (each .d.zip is ~3.4-3.7 GB, above the download limit), so the two independent sources that were read agree.",
+   "locators": {
+    "pride": "instruments[0] MS:1003230",
+    "manuscript": "METHODS and sampleProcessingProtocol: 'timsTOF Pro 2 mass spectrometer platform (Bruker)'"
+   }
+  },
+  {
+   "id": "cleavage_agent",
+   "location": "comment[cleavage agent details] rows 1-12",
+   "value": "NT=Lys-C;AC=MS:1001309 and NT=Trypsin;AC=MS:1001251 (two repeated columns, one per enzyme of the co-digestion)",
+   "source_ids": [
+    "pride",
+    "manuscript"
+   ],
+   "evidence": "The record's sampleProcessingProtocol states: '200ng of Lys-C (121-05063, FUJIFILM Wako Pure Chemical Corporation) and 500ng mass spectrometry grade Trypsin (V511, Promega) were added'. sdrf-tools reconcile raised the MINOR finding 'cleavage_agent_unsupported: the record never names Lys-C, Trypsin'; that finding is a false positive of the reconciler's text parse - the quoted sentence names both enzymes verbatim.",
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "manuscript": "METHODS: '200ng of Lys-C (121-05063, FUJIFILM Wako Pure Chemical Corporation) and 500ng mass spectrometry grade Trypsin (V511, Promega) were added'"
+   }
+  },
+  {
+   "id": "label",
+   "location": "comment[label] rows 1-12",
+   "value": "NT=label free sample;AC=MS:1002038",
+   "source_ids": [
+    "pride",
+    "manuscript",
+    "matrix"
+   ],
+   "evidence": "No labelling reagent is named in the record, the Methods or the search settings; the deposited matrix carries one value column per run (no channel structure), so the experiment is label free.",
+   "locators": {
+    "pride": "no quantificationMethods / labelling keyword",
+    "manuscript": "METHODS, DIA-NN search settings (no isobaric or SILAC reagent)",
+    "matrix": "sheet1.xml header: one column per run name"
+   }
+  },
+  {
+   "id": "fraction",
+   "location": "comment[fraction identifier] rows 1-12",
+   "value": "1",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Each sample was analysed in a single injection: one .d per sample, one run per archive, and no fractionation is described in the Methods.",
+   "locators": {
+    "files": "evidence/files.json archives{...: runs 1}"
+   }
+  },
+  {
+   "id": "precursor_tolerance",
+   "location": "comment[precursor mass tolerance] rows 1-12",
+   "value": "10 ppm",
+   "source_ids": [
+    "manuscript"
+   ],
+   "evidence": "Methods, DIA-NN search settings: 'Search settings: use isotopologues selected, MBR selected, no shared spectra selected, mass accuracy 10.0, MS1 accuracy 10.0 ...'. The MS1 accuracy of 10.0 is the precursor tolerance applied by DIA-NN for these runs.",
+   "locators": {
+    "manuscript": "METHODS, 'Search settings: ... mass accuracy 10.0, MS1 accuracy 10.0 ...'"
+   }
+  },
+  {
+   "id": "fragment_tolerance",
+   "location": "comment[fragment mass tolerance] rows 1-12",
+   "value": "10 ppm",
+   "source_ids": [
+    "manuscript"
+   ],
+   "evidence": "Same sentence: 'mass accuracy 10.0' is the DIA-NN MS2 (fragment) accuracy, stated as 10.0 for these runs, next to 'MS1 accuracy 10.0'.",
+   "locators": {
+    "manuscript": "METHODS, 'Search settings: ... mass accuracy 10.0, MS1 accuracy 10.0 ...'"
+   }
+  },
+  {
+   "id": "reduction_reagent",
+   "location": "comment[reduction reagent] rows 1-12",
+   "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+   "source_ids": [
+    "pride",
+    "manuscript"
+   ],
+   "evidence": "Both record and Methods: 'Samples were reduced with 10mM TCEP for 30min, then alkylated with 15mM IAA for 45min in the dark'.",
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "manuscript": "METHODS, mass spectrometry sample preparation"
+   }
+  },
+  {
+   "id": "alkylation_reagent",
+   "location": "comment[alkylation reagent] rows 1-12",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "pride",
+    "manuscript"
+   ],
+   "evidence": "Same sentence (15mM IAA for 45min); identifiedPTMStrings also lists 'iodoacetamide derivatized residue' (MOD:00397).",
+   "locators": {
+    "pride": "sampleProcessingProtocol; identifiedPTMStrings MOD:00397",
+    "manuscript": "METHODS, 'alkylated with 15mM IAA for 45min in the dark'"
+   }
+  },
+  {
+   "id": "mod_carbamidomethyl",
+   "location": "comment[modification parameters] (column 1 of 3) rows 1-12",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+   "source_ids": [
+    "manuscript",
+    "matrix"
+   ],
+   "evidence": "Methods, DIA-NN library generation: 'C carbamidomethylation selected'; the deposited matrix's Modified.Sequence values carry UniMod:4 (94030 occurrences) on cysteine.",
+   "locators": {
+    "manuscript": "METHODS, 'Library generation: ... C carbamidomethylation selected, M oxidation, N-term acetylation ...'",
+    "matrix": "xl/sharedStrings.xml: 'UniMod:4' in Modified.Sequence values"
+   }
+  },
+  {
+   "id": "mod_oxidation",
+   "location": "comment[modification parameters] (column 2 of 3) rows 1-12",
+   "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "manuscript",
+    "matrix"
+   ],
+   "evidence": "Methods: 'M oxidation' among the variable modifications; the deposited matrix's Modified.Sequence values carry UniMod:35 (37147 occurrences).",
+   "locators": {
+    "manuscript": "METHODS, 'Library generation: ... M oxidation ...'",
+    "matrix": "xl/sharedStrings.xml: 'UniMod:35'"
+   }
+  },
+  {
+   "id": "mod_acetyl",
+   "location": "comment[modification parameters] (column 3 of 3) rows 1-12",
+   "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+   "source_ids": [
+    "manuscript",
+    "matrix"
+   ],
+   "evidence": "Methods: 'N-term acetylation' among the variable modifications; the deposited matrix's Modified.Sequence values carry UniMod:1 as a leading '(UniMod:1)' on the peptide N-terminus (3936 occurrences).",
+   "locators": {
+    "manuscript": "METHODS, 'Library generation: ... N-term acetylation ...'",
+    "matrix": "xl/sharedStrings.xml: '(UniMod:1)<peptide>' values"
+   }
+  },
+  {
+   "id": "ms_charge",
+   "location": "comment[ms min charge] and comment[ms max charge] rows 1-12",
+   "value": "2 and 4",
+   "source_ids": [
+    "manuscript"
+   ],
+   "evidence": "Methods, library generation: 'precursor charge range 2-4'.",
+   "locators": {
+    "manuscript": "METHODS, 'Library generation: ... precursor charge range 2-4 ...'"
+   }
+  },
+  {
+   "id": "ms_im",
+   "location": "comment[ms min im] and comment[ms max im] rows 1-12",
+   "value": "0.7 and 1.34",
+   "source_ids": [
+    "manuscript"
+   ],
+   "evidence": "Methods: the isolation windows span 'from 323.6 to 1221.6 m/z and 0.7 to 1.34 V s/cm2 in 1/k0'.",
+   "locators": {
+    "manuscript": "METHODS, mass spectrometry paragraph (py_diAID window scheme)"
+   }
+  },
+  {
+   "id": "ms1_scan_range",
+   "location": "comment[ms1 scan range] rows 1-12",
+   "value": "100m/z-1700m/z",
+   "source_ids": [
+    "manuscript",
+    "pride"
+   ],
+   "evidence": "Methods and record: 'an MS1 range of 100-1700 m/z'.",
+   "locators": {
+    "manuscript": "METHODS, mass spectrometry paragraph",
+    "pride": "sampleProcessingProtocol"
+   }
+  },
+  {
+   "id": "dia_windows",
+   "location": "comment[scan window lower limit], comment[scan window upper limit] and comment[isolation window width] rows 1-12",
+   "value": "323.6 / 1221.6 / 40",
+   "source_ids": [
+    "manuscript"
+   ],
+   "evidence": "Methods: 'The isolation windows were designed ... ranging from 323.6 to 1221.6 m/z ... Each 75 ms diaPASEF scan spanned a 40 Da mass width with a 1 Da mass overlap, with 50 windows and 25 PASEF cycles'.",
+   "locators": {
+    "manuscript": "METHODS, mass spectrometry paragraph (diaPASEF window scheme)"
+   }
+  },
+  {
+   "id": "factor_treatment",
+   "location": "factor value[treatment] rows 1-12",
+   "value": "non-targeting siRNA / GTPBP4 siRNA / RIOK3 siRNA / GTPBP4 and RIOK3 siRNA",
+   "source_ids": [
+    "files",
+    "manuscript"
+   ],
+   "evidence": "The compared variable is the siRNA knockdown: Fig. 6B-D compare siCon with siGTPBP4, siRIOK3 and the combined knockdown; the run names give each sample's condition.",
+   "locators": {
+    "files": "evidence/files.json files[]",
+    "manuscript": "Figure 6 caption (B)-(D); Results paragraph 'To directly test if RIOK3 contributes to 40S degradation ...'"
+   }
+  }
+ ]
+}

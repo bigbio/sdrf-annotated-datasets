@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD072158.sdrf.tsv",
+  "dataset": "PXD072158",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD072158 (saved as evidence/pride.json)"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/08/PXD072158/ (file list saved as evidence/files.json)"
+    },
+    {
+      "id": "sample_list",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/08/PXD072158/sample_list_c200-c214.xlsx (saved as evidence/sample_list_c200-c214.xlsx), sheet 'Sheet1' columns Sample_ID / condition"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "Nat Metab 2026 8(10):2084-2101, doi:10.1038/s42255-026-01615-8, PMID 42811166, PMC13690586 (full text saved as evidence/manuscript.txt; XML in scratchpad/PXD072158/pmc.xml)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "EBI OLS4 (https://www.ebi.ac.uk/ols4/) queried with `sdrf-tools verify` and `sdrf-tools ols` for UBERON:0002107, CL:0000091, NCBITaxon:10090, MS:1003230, MS:1001251, MS:1001309, UNIMOD:4, PRIDE:0000450, MS:1002038, PRIDE:0000600, PRIDE:0000609, EFO:0001272"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name rows 1-15",
+      "value": "PBS_C200, PBS_C201, PBS_C208, PBS_C209, PBS_C210, NP_C202, NP_C203, NP_C204, NP_C211, NP_C212, MP_C205, MP_C206, MP_C207, MP_C213, MP_C214",
+      "source_ids": ["sample_list", "files"],
+      "evidence": "One source name per deposited sample: the deposited design file lists Sample_ID C200-C214 with the condition of each sample; the run file names carry the same sample IDs. The source name keeps the sample ID and prefixes its condition so the deposit's sample IDs stay traceable.",
+      "locators": {
+        "sample_list": "Sheet1 rows 2-16: C200 pbs, C201 pbs, C202 np, C203 np, C204 np, C205 mp, C206 mp, C207 mp, C208 pbs, C209 pbs, C210 pbs, C211 np, C212 np, C213 mp, C214 mp",
+        "files": "evidence/files.json: run file names ..._C200_..., ..._C214_..."
+      }
+    },
+    {
+      "location": "characteristics[sample type] rows 1-15",
+      "value": "study sample",
+      "source_ids": ["sample_list", "manuscript"],
+      "evidence": "Samples are FACS/magnetic-bead enriched Kupffer cells from mice after 12 weeks of PBS, NP or MP gavage - study samples of a treatment comparison, not control samples, blanks, single cells or multiplexed pools.",
+      "locators": {
+        "sample_list": "Sheet1: 15 biological samples C200-C214 with condition",
+        "manuscript": "Results: 'quantitative proteomic profiling of isolated KCs from Ctrl, MP-exposed and NP-exposed mice'"
+      }
+    },
+    {
+      "location": "characteristics[organism] rows 1-15",
+      "value": "Mus musculus",
+      "source_ids": ["pride", "manuscript", "ols"],
+      "evidence": "The deposit states the organism as NEWT:10090 Mus musculus (mouse); the Methods describe C57BL/6 mice. NCBITaxon:10090 = Mus musculus.",
+      "locators": {
+        "pride": "organisms[0]: cvLabel NEWT, accession NEWT:10090, name 'Mus musculus (mouse)'",
+        "manuscript": "Methods, animals: 'All mice were originally of C57BL/6J background'",
+        "ols": "sdrf-tools verify NCBITaxon:10090 -> 'Mus musculus'"
+      }
+    },
+    {
+      "location": "characteristics[organism part] rows 1-15",
+      "value": "liver",
+      "source_ids": ["pride", "manuscript", "sample_list", "ols"],
+      "evidence": "The proteomics samples are Kupffer cells, the liver-resident macrophages, isolated from mouse liver after liver perfusion, collagenase digestion and hepatocyte removal. The deposit states organism part 'Liver' (BTO:0000759); UBERON:0002107 = liver.",
+      "locators": {
+        "pride": "organismParts[0]: BTO:0000759 Liver; title: 'Kupffer cells exposed to 12 weeks of microplastic (500nm), nanoplastic (50nm) or PBS control'",
+        "manuscript": "Methods, KC isolation: 'Livers were minced and digested ... centrifuged at 50g ... to remove hepatocytes ... incubated with biotinylated CD11b antibody ... enriched ... macrophages for proteomics were scraped'",
+        "sample_list": "Sheet1: 15 KC samples C200-C214",
+        "ols": "sdrf-tools verify UBERON:0002107 -> 'liver'"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "locator": "organismParts[0]", "value": "Liver (BTO:0000759)"},
+          {"source_id": "manuscript", "locator": "projectDescription sentence 'In humans, MNPs have been detected in macrophages within carotid artery plaques'", "value": "carotid artery"},
+          {"source_id": "ols", "locator": "sdrf-tools verify UBERON:0002107", "value": "liver"}
+        ],
+        "chosen": "liver",
+        "rejected": [
+          {"source_id": "manuscript", "value": "carotid artery"}
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The word 'carotid artery' occurs only in the projectDescription sentence about human atherosclerotic plaques, which is background, not a sample of this deposit; `sdrf-tools reconcile` raises it as 'organism_part_contradicted ... the title names carotid artery, but the annotation says liver'. The title names Kupffer cells, the Methods isolate KCs from livers, and the deposit's own organismParts field is Liver, so liver is kept."
+      }
+    },
+    {
+      "location": "characteristics[cell type] rows 1-15",
+      "value": "Kupffer cell",
+      "source_ids": ["manuscript", "pride", "ols"],
+      "evidence": "Samples are isolated Kupffer cells (CD11b-enriched, plated liver macrophages). CL:0000091 = Kupffer cell.",
+      "locators": {
+        "pride": "title: 'Kupffer cells exposed to 12 weeks of microplastic (500nm), nanoplastic (50nm) or PBS control.'",
+        "manuscript": "Results: 'we performed quantitative proteomic profiling of isolated KCs from Ctrl, MP-exposed and NP-exposed mice'",
+        "ols": "sdrf-tools verify CL:0000091 -> 'Kupffer cell'"
+      }
+    },
+    {
+      "location": "characteristics[material type] rows 1-15",
+      "value": "cell",
+      "source_ids": ["manuscript"],
+      "evidence": "The deposited samples are isolated, plated and scraped cells (Kupffer cells), not whole tissue.",
+      "locators": {
+        "manuscript": "Methods, KC isolation: 'macrophages for proteomics were scraped in PBS + EDTA, centrifuged at 400g for 5 min at 4 °C and snap-frozen in liquid nitrogen'"
+      }
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-5, rows 6-10, rows 11-15",
+      "value": "1-5 within each of the three conditions",
+      "source_ids": ["sample_list"],
+      "evidence": "The deposited design file holds 15 distinct biological samples, five per condition (pbs C200, C201, C208, C209, C210; np C202, C203, C204, C211, C212; mp C205, C206, C207, C213, C214); each sample is one mouse and one run, so the replicates are numbered 1-5 in the order of the deposited sample IDs within each condition.",
+      "locators": {
+        "sample_list": "Sheet1 rows 2-16 (condition column)"
+      }
+    },
+    {
+      "location": "characteristics[disease] rows 1-15",
+      "value": "not available",
+      "source_ids": ["pride", "manuscript"],
+      "evidence": "The deposit reports no disease (diseases[] is empty) and the experiment uses healthy C57BL/6 male mice gavaged with PBS, 50 nm or 500 nm polystyrene particles; no disease state is asserted for these animals, so the reserved word is used rather than naming one.",
+      "locators": {
+        "pride": "diseases: []",
+        "manuscript": "Methods: wild-type C57BL/6 mice, PBS/NP/MP oral gavage for 12 weeks"
+      }
+    },
+    {
+      "location": "characteristics[developmental stage] rows 1-15",
+      "value": "adult",
+      "source_ids": ["manuscript", "ols"],
+      "evidence": "Inferred from the Methods: the animals were young adults (8-12 weeks old) at the start of a 12-week exposure, i.e. adults at sacrifice. EFO:0001272 = adult.",
+      "locators": {
+        "manuscript": "Methods, animals: 'Young (8–12-week-old) male mice were used for all experiments'; 'For chronic feeding, mice received PBS or MNPs once weekly by oral gavage for 12 weeks'",
+        "ols": "sdrf-tools ols adult -> EFO:0001272 adult"
+      }
+    },
+    {
+      "location": "characteristics[strain or breed] rows 1-15",
+      "value": "C57BL/6J",
+      "source_ids": ["manuscript"],
+      "evidence": "The Methods state the genetic background of all mice used. The substrain in the colony is C57BL/6Jrcc after back-crossing; the value follows the stated background.",
+      "locators": {
+        "manuscript": "Methods, animals: 'All mice were originally of C57BL/6J background, crossed to C57BL/6Jrcc for two to five generations, back-crossed to C57BL/6Jrcc once per year and genotyped according to protocols provided by JAX or donating researchers.'"
+      }
+    },
+    {
+      "location": "characteristics[sex] rows 1-15",
+      "value": "male",
+      "source_ids": ["manuscript"],
+      "evidence": "The Methods restrict the experiments to male mice, with the exception of the Cxcr4CreERT2 experiments (not this proteomics cohort); the abstract states the findings are from young male mice.",
+      "locators": {
+        "manuscript": "Methods, animals: 'Young (8–12-week-old) male mice were used for all experiments, with the exception of experiments with Cxcr4CreERT2/+; Rosa26LSL-tdTomato/+ mice, in which both sexes were used.'; abstract: 'KCs as the primary hepatic reservoir for MNPs in young male mice'"
+      }
+    },
+    {
+      "location": "characteristics[treatment] rows 1-5; rows 6-10; rows 11-15 (and factor value[treatment])",
+      "value": "PBS control (rows 1-5); 50 nm polystyrene nanoparticles (rows 6-10); 500 nm polystyrene microparticles (rows 11-15)",
+      "source_ids": ["sample_list", "manuscript", "pride"],
+      "evidence": "The deposited design file assigns each sample to pbs, np or mp; the manuscript defines np = 50 nm polystyrene nanoparticles and mp = 500 nm microparticles, given weekly by oral gavage at 100 mg/kg for 12 weeks; the deposit title names the same three groups.",
+      "locators": {
+        "sample_list": "Sheet1: C200/C201/C208/C209/C210 = pbs, C202/C203/C204/C211/C212 = np, C205/C206/C207/C213/C214 = mp",
+        "manuscript": "Methods: 'Mice were then on ... weekly gavage with 50 nm (NP) or 500 nm (MP) PS particles'; 'Mice that had received PBS, NP or MP at 100 mg kg−1 by oral gavage for 12 weeks were anaesthetised and perfused'",
+        "pride": "title: '... microplastic (500nm), nanoplastic (50nm) or PBS control.'"
+      }
+    },
+    {
+      "location": "assay name rows 1-15",
+      "value": "run file stem (one assay per run)",
+      "source_ids": ["files"],
+      "evidence": "Each deposited run is one single-channel label-free injection; the default assay name from the file stem is kept.",
+      "locators": {
+        "files": "evidence/files.json: 15 .d run files, one per sample"
+      }
+    },
+    {
+      "location": "technology type rows 1-15",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["pride", "manuscript"],
+      "evidence": "Bottom-up LC-MS/MS proteomics on a timsTOF Pro 2 (PRIDE experimentType PRIDE:0000428 Bottom-up proteomics).",
+      "locators": {
+        "pride": "experimentTypes: PRIDE:0000450 Data-independent acquisition, PRIDE:0000428 Bottom-up proteomics",
+        "manuscript": "Methods, LC-MS: 'tandem LC-MS/MS system consisting of an Evosep One liquid chromatograph (Evosep) and a timsTOF Pro 2 mass spectrometer (Bruker)'"
+      }
+    },
+    {
+      "location": "comment[data file] rows 1-15",
+      "value": "the 15 deposited .d run names (20251110_T1_Evo_ColID_AUR15_DF_C200_S2-A1_1_17493.d ... C214 ... _17507.d)",
+      "source_ids": ["files", "sample_list"],
+      "evidence": "The deposit packs each Bruker .d run directory in its own zip; files.json lists the 15 run names inside them. The Sample_ID token in each name (C200-C214) matches the design file, so each run maps to one sample.",
+      "locators": {
+        "files": "evidence/files.json files[]: 15 entries, all '20251110_T1_Evo_ColID_AUR15_DF_C<ID>_S2-<?>_1_<job>.d'",
+        "sample_list": "Sheet1: Sample_ID C200-C214"
+      }
+    },
+    {
+      "location": "comment[sdrf version] rows 1-15",
+      "value": "v2.0.0",
+      "source_ids": ["pride"],
+      "evidence": "New SDRF written against the released SDRF-Proteomics specification 2.0.0 (spec README.adoc :spec-version:).",
+      "locators": {
+        "pride": "n/a - specification value"
+      }
+    },
+    {
+      "location": "comment[sdrf template] rows 1-15",
+      "value": "base v2.0.0, sample-metadata v2.0.0, ms-proteomics v2.0.0, vertebrates v1.1.0, dia-acquisition v1.1.0",
+      "source_ids": ["pride"],
+      "evidence": "Core templates at their latest released version (2.0.0); vertebrates v1.1.0 for a mouse study and dia-acquisition v1.1.0 for the diaPASEF acquisition, both at their released latest versions in templates.yaml.",
+      "locators": {
+        "pride": "n/a - specification value"
+      }
+    },
+    {
+      "location": "comment[sdrf annotation tool] rows 1-15",
+      "value": "sdrf-tools v0.1.0",
+      "source_ids": ["pride"],
+      "evidence": "The SDRF was written with `sdrf-tools build` (sdrf-skills tools 0.1.0) from samples.tsv/technical.tsv.",
+      "locators": {
+        "pride": "n/a - tool version"
+      }
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-15",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": ["pride", "manuscript"],
+      "evidence": "The deposit declares Data-independent acquisition (PRIDE:0000450) and the Methods describe diaPASEF; the sheet's pattern hit 'data-independent' was confirmed against this sentence.",
+      "locators": {
+        "pride": "experimentTypes[0]: PRIDE:0000450 Data-independent acquisition",
+        "manuscript": "Methods, LC-MS: 'We used the data-independent acquisition parallel accumulation-serial fragmentation (diaPASEF) mode with the TIMS analyser operating with 100 ms accumulation and ramping times and a 100% duty cycle.'"
+      }
+    },
+    {
+      "location": "comment[instrument] rows 1-15",
+      "value": "NT=timsTOF Pro 2;AC=MS:1003230",
+      "source_ids": ["pride", "manuscript", "ols"],
+      "evidence": "The PRIDE dropdown, the manuscript Methods and the paper's term match all name a Bruker timsTOF Pro 2; MS:1003230 = timsTOF Pro 2. The RAW header could not be read (see limitations), so the Methods are the highest source consulted.",
+      "locators": {
+        "pride": "instruments[0]: MS:1003230 timsTOF Pro 2",
+        "manuscript": "Methods, LC-MS: 'transferred online to a timsTOF Pro 2 (Bruker) with a CaptiveSpray source at 1.5 kV'",
+        "ols": "sdrf-tools verify MS:1003230 -> 'timsTOF Pro 2'"
+      }
+    },
+    {
+      "location": "comment[cleavage agent details] (two columns) rows 1-15",
+      "value": "NT=Trypsin;AC=MS:1001251 and NT=Lys-C;AC=MS:1001309",
+      "source_ids": ["pride", "manuscript", "ols"],
+      "evidence": "The digest is a trypsin/LysC co-digestion, so both enzymes get their own column; the search used trypsin as protease with one missed cleavage.",
+      "locators": {
+        "pride": "sampleProcessingProtocol: 'incubated with a trypsin/LysC mix at a 1:50 enzyme-to-protein ratio'; dataProcessingProtocol: 'In-silico digestion was performed using trypsin as the specified protease, allowing up to one missed cleavage.'",
+        "manuscript": "Methods: 'digested with trypsin/LysC (1:50 enzyme-to-protein, 16 h, 800 rpm)'",
+        "ols": "sdrf-tools verify MS:1001251 -> Trypsin; MS:1001309 -> Lys-C"
+      }
+    },
+    {
+      "location": "comment[label] rows 1-15",
+      "value": "NT=label free sample;AC=MS:1002038",
+      "source_ids": ["pride", "manuscript", "ols"],
+      "evidence": "No labelling reagent is used: single-shot DIA runs quantified by DIA-NN label-free with MaxLFQ; no TMT/iTRAQ/SILAC keyword in the deposit or the Methods. MS:1002038 = label free sample.",
+      "locators": {
+        "pride": "sampleProcessingProtocol and dataProcessingProtocol mention no labelling; quantificationMethods is empty",
+        "manuscript": "Methods: 'Protein group intensities from the DIA-NN main output were normalized with the MaxLFQ algorithm ... using proteotypic peptides only.'",
+        "ols": "sdrf-tools verify MS:1002038 -> 'label free sample'"
+      }
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-15",
+      "value": "1",
+      "source_ids": ["files", "manuscript"],
+      "evidence": "One single-shot run per sample, no fractionation: each sample has exactly one deposited run and the Methods describe one Evosep 40-samples-per-day injection per sample.",
+      "locators": {
+        "files": "evidence/files.json: 15 run files, one per sample",
+        "manuscript": "Methods: '200 ng was loaded onto EvoTip Pure trap columns ... using the 40 samples-per-day method with a 31 min gradient'"
+      }
+    },
+    {
+      "location": "comment[reduction reagent] rows 1-15",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+      "source_ids": ["pride", "manuscript", "ols"],
+      "evidence": "Reduction with Bond-Breaker TCEP. OLS lookup: PRIDE:0000609 = Tris(2-carboxyethyl)phosphine (TCEP). `parse_sdrf validate-sdrf` warns that this accession 'is not found in the given ontology list pride;ms' (its OLS cache lacks the PRIDE CV term); the accession exists and names the reagent, so it is kept.",
+      "locators": {
+        "pride": "sampleProcessingProtocol: 'Disulfide bonds were reduced and alkylated by adding 10 mM Bond-Breaker TCEP solution (Thermo) together with 30 mM chloroacetamide'",
+        "manuscript": "Methods: 'reduced and alkylated with 10 mM Bond-Breaker TCEP (Thermo) and 30 mM chloroacetamide'",
+        "ols": "sdrf-tools ols 'tris(2-carboxyethyl)phosphine' -> PRIDE:0000609; sdrf-tools verify PRIDE:0000609 -> 'Tris(2-carboxyethyl)phosphine (TCEP)'"
+      }
+    },
+    {
+      "location": "comment[alkylation reagent] rows 1-15",
+      "value": "NT=Chloroacetamide (ClAA);AC=PRIDE:0000600",
+      "source_ids": ["pride", "manuscript", "ols"],
+      "evidence": "Alkylation with 30 mM chloroacetamide (which produces carbamidomethyl cysteine). OLS lookup: PRIDE:0000600 = Chloroacetamide (ClAA). `parse_sdrf validate-sdrf` warns that this accession 'is not found in the given ontology list pride;ms' (cache gap); the accession exists and names the reagent, so it is kept.",
+      "locators": {
+        "pride": "sampleProcessingProtocol: '30 mM chloroacetamide'",
+        "manuscript": "Methods: '30 mM chloroacetamide'",
+        "ols": "sdrf-tools ols chloroacetamide (ontology=pride) -> PRIDE:0000600; sdrf-tools verify PRIDE:0000600 -> 'Chloroacetamide (ClAA)'"
+      }
+    },
+    {
+      "location": "comment[modification parameters] rows 1-15",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": ["manuscript", "pride", "ols"],
+      "evidence": "The search applied carbamidomethylation of cysteine as a fixed modification and no variable modification is stated; UNIMOD:4 = Carbamidomethyl, target C. The deposit's PTM summary ('No PTMs are included in the dataset') is a submitter dropdown about reported PTMs, not the search settings, so it is rejected.",
+      "locators": {
+        "manuscript": "Methods: 'with in silico trypsin digestion allowing up to one missed cleavage, carbamidomethylation of cysteine as a fixed modification, precursor FDR below 1% and match-between-runs enabled'",
+        "pride": "dataProcessingProtocol: 'Carbamidomethylation of cysteine residues was applied as a fixed modification.'",
+        "ols": "sdrf-tools verify UNIMOD:4 -> 'Carbamidomethyl'"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "manuscript", "locator": "Methods, proteomics data analysis", "value": "carbamidomethylation of cysteine as a fixed modification"},
+          {"source_id": "pride", "locator": "identifiedPTMStrings[0]", "value": "No PTMs are included in the dataset (MS:1002864)"}
+        ],
+        "chosen": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+        "rejected": [
+          {"source_id": "pride", "value": "No PTMs are included in the dataset (MS:1002864)"}
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "The search settings (manuscript and dataProcessingProtocol) outrank the deposit's free-text PTM summary; a fixed carbamidomethyl is a search setting even when no PTM is reported in the result table."
+      }
+    },
+    {
+      "location": "comment[dissociation method] rows 1-15",
+      "value": "not available",
+      "source_ids": ["manuscript", "pride"],
+      "evidence": "Neither the deposit nor the Methods name the fragmentation method; the Methods give only a collision-energy ramp (24 eV at 0.70 Vs/cm2 to 49 eV at 1.35 Vs/cm2), which is consistent with collision-induced dissociation but does not name it. The instrument method embedded in the Bruker .d files could not be read (see limitations), so the reserved word is used.",
+      "locators": {
+        "manuscript": "Methods, LC-MS: 'Collision energies were increased progressively, starting at 24 eV ... reaching 49 eV'",
+        "pride": "sampleProcessingProtocol: same collision-energy ramp, no fragmentation method named"
+      }
+    },
+    {
+      "location": "comment[precursor mass tolerance]; comment[fragment mass tolerance] rows 1-15",
+      "value": "not available (both)",
+      "source_ids": ["manuscript", "pride"],
+      "evidence": "The search was DIA-NN 1.8.1 in library-free mode, which determines the mass accuracy itself; neither the Methods nor the deposit states a precursor or fragment mass tolerance, so no value is written (no 10 ppm/20 ppm default).",
+      "locators": {
+        "manuscript": "Methods: 'Spectral library prediction, peptide identification and protein quantification were performed in library-free mode with DIA-NN (v.1.8.1)'",
+        "pride": "dataProcessingProtocol: 'Spectral library prediction, peptide identification and protein quantification were performed in library-free mode using DIA-NN 1.8.1.'"
+      }
+    },
+    {
+      "location": "comment[chromatography duration] rows 1-15",
+      "value": "1860 s",
+      "source_ids": ["manuscript", "pride"],
+      "evidence": "31-minute Evosep gradient (31 min = 1860 s); the sheet's pattern hit '31-minute gradient' was confirmed against this sentence.",
+      "locators": {
+        "manuscript": "Methods, LC-MS: 'using the 40 samples-per-day method with a 31 min gradient'",
+        "pride": "sampleProcessingProtocol: 'employing the 40 samples-per-day separation method with a 31-minute gradient preprogrammed on the LC system'"
+      }
+    },
+    {
+      "location": "comment[ms min mz]; comment[ms max mz] rows 1-15",
+      "value": "350m/z; 1100m/z",
+      "source_ids": ["manuscript", "pride"],
+      "evidence": "The diaPASEF peptide range was limited to m/z 350-1100.",
+      "locators": {
+        "manuscript": "Methods, LC-MS: 'm/z = 350–1,100'",
+        "pride": "sampleProcessingProtocol: 'Peptide ranges were limited to a mass-to-charge range of 350 ? 1100 m/z'"
+      }
+    },
+    {
+      "location": "comment[scan window lower limit]; comment[scan window upper limit] rows 1-15",
+      "value": "350; 1100",
+      "source_ids": ["manuscript", "pride"],
+      "evidence": "The 12 diaPASEF windows of variable width span the acquired peptide mass-to-charge range 350-1100 m/z, so the scan window limits are the bounds of that range.",
+      "locators": {
+        "manuscript": "Methods, LC-MS: 'm/z = 350–1,100, ion mobility 0.63–1.45 Vs cm−2 and 12 pydiAID-optimised windows of variable width'",
+        "pride": "sampleProcessingProtocol: 'Peptide ranges were limited to a mass-to-charge range of 350 ? 1100 m/z ... with 12 pydiAID optimised diaPASEF windows of variable widths'"
+      }
+    },
+    {
+      "location": "comment[isolation window width] rows 1-15",
+      "value": "not available",
+      "source_ids": ["manuscript", "pride"],
+      "evidence": "The diaPASEF method uses 12 pydiAID-optimised windows of variable width; the individual widths are not published in the Methods or the record, so no single width is written.",
+      "locators": {
+        "manuscript": "Methods, LC-MS: '12 pydiAID-optimised windows of variable width'",
+        "pride": "sampleProcessingProtocol: '12 pydiAID optimised diaPASEF windows of variable widths'"
+      }
+    },
+    {
+      "location": "comment[ms min im]; comment[ms max im] rows 1-15",
+      "value": "0.63; 1.45",
+      "source_ids": ["manuscript", "pride"],
+      "evidence": "The TIMS ion-mobility range used for the diaPASEF method was 0.63-1.45 Vs/cm2.",
+      "locators": {
+        "manuscript": "Methods, LC-MS: 'ion mobility 0.63–1.45 Vs cm−2 and 12 pydiAID-optimised windows of variable width'",
+        "pride": "sampleProcessingProtocol: 'an ion mobility range of 0.63 ? 1.45 Vs/cm2 with 12 pydiAID optimised diaPASEF windows of variable width'"
+      }
+    }
+  ],
+  "limitations": [
+    "instrument: the RAW header of the Bruker .d files could not be read. Each run is deposited as a ~3 GB .d.zip (over the 524288000-byte download limit) and `sdrf-tools bruker-dia`, which range-reads the analysis.tdf, failed on this host ('urllib.error.URLError: [Errno 111] Connection refused' when its HEAD/Range request hit ftp.pride.ebi.ac.uk). The instrument therefore rests on the manuscript Methods and the PRIDE dropdown, which agree (timsTOF Pro 2, MS:1003230).",
+    "comment[dissociation method] = not available: no source names the fragmentation method; only a collision-energy ramp (24 eV to 49 eV) is given, which does not identify CID/beam-type CID by name, and the RAW instrument method could not be read (see the instrument limitation).",
+    "comment[precursor mass tolerance] and comment[fragment mass tolerance] = not available: DIA-NN 1.8.1 in library-free mode sets the mass accuracy itself and no source states a value. Consequence: `parse_sdrf convert-openms -s PXD072158.sdrf.tsv -t2` refuses the file with 'Error: Cannot read precursor mass tolerance: not available' (recorded in PXD072158.validation.txt); a quantms reanalysis would have to supply explicit tolerances.",
+    "sdrf-tools reconcile reports 'BLOCKER organism_part_contradicted ... the title names carotid artery, but the annotation says liver'. This is a false positive: 'carotid artery' occurs only in the projectDescription's background sentence about human atherosclerotic plaques, while the title names Kupffer cells, the Methods isolate KCs from liver and the deposit's organismParts field is Liver (BTO:0000759). liver (UBERON:0002107) is kept; the disagreement is recorded as a resolved conflict on the organism-part claim.",
+    "The supplementary tables of the paper could not be downloaded: Europe PMC's supplementaryFiles archive for PMC13690586 stopped after 433,363 bytes (incomplete zip, curl timeout), the Springer ESM URL (static-content.springer.com/.../42255_2026_1615_MOESM8_ESM.xlsx) returned an HTML block page and the NCBI OA service answered 404. Supplementary Table 5 ('Differentially expressed proteins in KCs following chronic plastic feeding') was therefore not read; the condition assignment used here comes from the deposited design file sample_list_c200-c214.xlsx, which lists every sample ID with its condition.",
+    "All 15 deposited runs are annotated although the manuscript states 'Three samples were excluded because of 20% lower protein identifications' in the downstream Perseus analysis; the exclusion is an analysis step and the deposit does not say which three samples it affected, so no run is dropped.",
+    "comment[technical replicate] is omitted: the deposit documents one injection per sample and no re-injections, so there is no replicate number to write (SDRF 2.0.0 forbids a placeholder 1).",
+    "Mass-spectrometry check messages kept on purpose: `parse_sdrf validate-sdrf` warns 'Term: NT=Tris(2-carboxyethyl)phosphine;AC=PRIDE:0000609 ... not found in the given ontology list pride;ms' and the same for NT=Chloroacetamide;AC=PRIDE:0000600. OLS lookups (sdrf-tools ols/verify) confirm both accessions exist and name the values, so they are kept; the warning reflects the validator's OLS cache, not a wrong accession. `parse_sdrf validate-sdrf` also warns 'Term: C57BL/6J in column characteristics[strain or breed], is not found in the given ontology list ncbitaxon' - strain or breed is a free-text column in the contract, and C57BL/6J is the background the Methods state.",
+    "characteristics[treatment] and factor value[treatment] carry free-text study-group names ('PBS control', '50 nm polystyrene nanoparticles', '500 nm polystyrene microparticles') because no NCIT/EFO term names polystyrene nano-/microparticle exposure; `parse_sdrf validate-sdrf` warns that they are not in ncit;efo."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[strain or breed]",
+      "reason": "The Methods give the background as C57BL/6J but state that the colony was crossed to and back-crossed to C57BL/6JRcc; the substrain of the 12-week PBS/NP/MP cohort is not named and the deposited design file has no strain column.",
+      "candidate_sources": ["manuscript Methods, section 'Animals'", "Supplementary Table 5 / source data of the proteomics figure (not retrievable, see limitations)"]
+    },
+    {
+      "column": "characteristics[developmental stage]",
+      "reason": "'adult' is inferred from 'young (8-12-week-old) male mice' at the start of a 12-week exposure; the exact age at sacrifice is not stated per sample.",
+      "candidate_sources": ["manuscript Methods, section 'Animals'", "sample_list_c200-c214.xlsx (no age column)"]
+    },
+    {
+      "column": "characteristics[cell type]",
+      "reason": "The proteomics samples are CD11b-enriched, plated liver macrophages that the paper calls KCs; the isolation is a bead enrichment rather than a KC-specific sort, so the samples may contain other CD11b+ liver macrophages.",
+      "candidate_sources": ["manuscript Methods, section 'Kupffer cell isolation'", "manuscript Results, KC proteomics paragraph"]
+    },
+    {
+      "column": "comment[dissociation method]",
+      "reason": "No source names the fragmentation method and the instrument method inside the .d files could not be read, so the SDRF carries the reserved word.",
+      "candidate_sources": ["analysis.tdf inside the deposited .d.zip of any run (instrument method)", "Bruker diaPASEF method description in the manuscript's data-availability section"]
+    }
+  ]
+}

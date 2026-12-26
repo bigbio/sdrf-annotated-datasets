@@ -1,0 +1,366 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD058981.sdrf.tsv",
+  "dataset": "PXD058981",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD058981 (saved as evidence/pride.json)"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/04/PXD058981/ (deposited file list, saved as evidence/files.json)"
+    },
+    {
+      "id": "europepmc",
+      "kind": "publication",
+      "location": "https://europepmc.org/article/MED/40157355 (evidence/manuscript.txt; ABSTRACT ONLY), doi:10.1016/j.neuron.2025.03.008, PMID 40157355"
+    },
+    {
+      "id": "diann-log",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/04/PXD058981/report.log.txt (DIA-NN 1.8.2 beta 8 log, saved as evidence/report.log.txt)"
+    },
+    {
+      "id": "diann-report",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/04/PXD058981/report.tsv (734 MB; header and 5 range-read samples only, evidence/report_head.tsv)"
+    },
+    {
+      "id": "tdf",
+      "kind": "raw-file",
+      "location": "the 11 deposited *.d.zip archives: analysis.tdf GlobalMetadata and the diaPASEF isolation-window scheme read by `sdrf-tools bruker-dia` (range reads; table in evidence/bruker_methods.tsv, JSON in evidence/bruker_neg1.json and evidence/bruker_atto2.json)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "data-repository",
+      "location": "https://api.cellosaurus.org/cell-line/CVCL_0019?format=json (evidence/cellosaurus_CVCL_0019.json) and `sdrf-tools cellline lookup SH-SY5Y` (evidence/cellline_lookup_SH-SY5Y.txt)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "sdrf-proteomics spec: TERMS.tsv, sdrf-templates/templates.yaml (base/sample-metadata/ms-proteomics v2.0.0, human v1.1.0, cell-lines v1.1.0, dia-acquisition v1.1.0)"
+    },
+    {
+      "id": "diann-docs",
+      "kind": "code-repository",
+      "location": "https://github.com/vdemichev/DiaNN README (evidence/diann_README.md), the documentation of the search engine the deposit used"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name rows 1-11",
+      "value": "neg_1, neg_2, neg_3, atto_1, atto_2, atto_3, ms_1, ms_2, ms_3, KD_1, KD_2",
+      "source_ids": ["pride-files", "pride"],
+      "evidence": "One source name per deposited run: the run names carry a per-sample number (S852806-S852816), a condition token (neg/atto/ms/KD) and a replicate number (1-3). The source name keeps the condition and replicate token of the deposit and drops the acquisition suffix, which is mislabelled (see comment[proteomics data acquisition method]).",
+      "locators": {"pride-files": "files[].files, 11 names such as 20241206_005_S852806_neg_1_dda.d"}
+    },
+    {
+      "location": "characteristics[sample type] rows 1-11",
+      "value": "study sample",
+      "source_ids": ["pride", "spec"],
+      "evidence": "All 11 runs are sorted populations of the study (PRIDE sample processing protocol: 'SH-SY5Y TDP-REG cells seeded or treated with shRNA for TDP-43 knockdown were sorted based on Atto 488/mScarlet intensity'); no source calls any run a control, blank, calibration, pooled or single-cell sample, so the default child of PRIDE:0000895 applies.",
+      "locators": {"pride": "sampleProcessingProtocol"}
+    },
+    {
+      "location": "characteristics[organism] rows 1-11",
+      "value": "Homo sapiens",
+      "source_ids": ["pride", "cellosaurus"],
+      "evidence": "PRIDE organisms: NEWT:9606 'Homo sapiens (human)'; Cellosaurus CVCL_0019 species-list NCBI_TaxID 9606.",
+      "locators": {"pride": "organisms[0]", "cellosaurus": "cell-line-list[0].species-list"}
+    },
+    {
+      "location": "characteristics[organism part] rows 1-11",
+      "value": "peripheral nervous system",
+      "source_ids": ["pride", "cellosaurus", "diann-log"],
+      "evidence": "SH-SY5Y (CVCL_0019) is a neuroblastoma line whose Cellosaurus tissue of origin is the peripheral nervous system; `sdrf-tools cellline lookup SH-SY5Y` gives 'Tissue: Peripheral Nervous System'. The PRIDE organism-part dropdown values ('Cell culture' BTO:0000214, 'Permanent cell line cell' CL:0000002) are not organism parts.",
+      "locators": {"pride": "organismParts / sampleAttributes[organism part]", "cellosaurus": "sdrf-tools cellline lookup SH-SY5Y: Tissue: Peripheral Nervous System", "diann-log": "line 7 -f arguments all *_dda.d / *_dia.d .d runs of the SH-SY5Y line"},
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "value": "Cell culture (BTO:0000214) / Permanent cell line cell (CL:0000002)", "locator": "organismParts, sampleAttributes key EFO:0000635"},
+          {"source_id": "cellosaurus", "value": "Peripheral Nervous System", "locator": "sdrf-tools cellline lookup SH-SY5Y, field 'Tissue'"}
+        ],
+        "chosen": "peripheral nervous system",
+        "rejected": [{"source_id": "pride", "value": "Cell culture (BTO:0000214) / Permanent cell line cell (CL:0000002)"}],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "For a declared cell line the organism part is the line's tissue of origin (sdrf-annotate references/cellline.md, reconcile.md 'Cell lines are the exception'), not the deposition dropdown's 'cell culture'."
+      }
+    },
+    {
+      "location": "characteristics[material type] rows 1-11",
+      "value": "cell",
+      "source_ids": ["pride", "cellosaurus"],
+      "evidence": "The material analysed is a sorted cell population lysed in 0.1% DDM/TEAB ('2000 cells per population were lysed'), i.e. cells rather than the tissue or the cell line as such; the curated cell-line record also gives Material type = cell.",
+      "locators": {"pride": "sampleProcessingProtocol", "cellosaurus": "sdrf-tools cellline lookup SH-SY5Y (curated cell-line record, Material type)"}
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-11",
+      "value": "1,2,3 (neg, atto, ms); 1,2 (KD)",
+      "source_ids": ["pride-files", "pride"],
+      "evidence": "The replicate index is the last token before the acquisition suffix in each run name (neg_1/neg_2/neg_3, atto_1/atto_2/atto_3, ms_1/ms_2/ms_3, KD_1/KD_2); every replicate has its own sample number S8528xx, i.e. its own digestion. The deposit never states whether these are biological or technical replicates.",
+      "locators": {"pride-files": "files[].files"}
+    },
+    {
+      "location": "characteristics[disease] rows 1-11",
+      "value": "neuroblastoma",
+      "source_ids": ["cellosaurus", "pride"],
+      "evidence": "Cellosaurus CVCL_0019 disease-list: NCIt C3270 / ORDO Orphanet_635 'Neuroblastoma'; the cell line's disease is a property of the line, so it holds for all sorted populations including the shRNA knockdown runs.",
+      "locators": {"cellosaurus": "cell-line-list[0].disease-list"}
+    },
+    {
+      "location": "characteristics[ancestry category] rows 1-11",
+      "value": "European ancestry",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus CVCL_0019 comment-list category 'Population': 'Caucasian'; written as HANCESTRO:0005 'European ancestry'.",
+      "locators": {"cellosaurus": "cell-line-list[0].comment-list, category Population"}
+    },
+    {
+      "location": "characteristics[age] rows 1-11",
+      "value": "4Y",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus CVCL_0019 age '4Y' (donor age, female).",
+      "locators": {"cellosaurus": "cell-line-list[0].age"}
+    },
+    {
+      "location": "characteristics[sex] rows 1-11",
+      "value": "female",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus CVCL_0019 sex 'Female'.",
+      "locators": {"cellosaurus": "cell-line-list[0].sex"}
+    },
+    {
+      "location": "characteristics[cell line] rows 1-11",
+      "value": "SH-SY5Y",
+      "source_ids": ["pride", "cellosaurus"],
+      "evidence": "PRIDE sample processing protocol: 'SH-SY5Y TDP-REG cells seeded or treated with shRNA for TDP-43 knockdown'; Cellosaurus CVCL_0019 recommended name SH-SY5Y.",
+      "locators": {"pride": "sampleProcessingProtocol", "cellosaurus": "cell-line-list[0].identifier"}
+    },
+    {
+      "location": "characteristics[cellosaurus accession] rows 1-11",
+      "value": "CVCL_0019",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus record for SH-SY5Y is CVCL_0019 (https://www.cellosaurus.org/CVCL_0019).",
+      "locators": {"cellosaurus": "cell-line-list[0].accession"}
+    },
+    {
+      "location": "characteristics[cellosaurus name] rows 1-11",
+      "value": "SH-SY5Y",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus recommended name of CVCL_0019 is 'SH-SY5Y'.",
+      "locators": {"cellosaurus": "cell-line-list[0].identifier"}
+    },
+    {
+      "location": "characteristics[sample group] rows 1-11",
+      "value": "negative (rows 1-3), atto positive mScarlet negative (rows 4-6), mScarlet positive (rows 7-9), TDP-43 knockdown (rows 10-11)",
+      "source_ids": ["pride", "pride-files"],
+      "evidence": "PRIDE sample processing protocol: 'SH-SY5Y TDP-REG cells seeded or treated with shRNA for TDP-43 knockdown were sorted based on Atto 488/mScarlet intensity D7 post seeding/treatment to have populations of negative, atto positive mScarlet negative, mScarlet positive.' The run-name tokens map onto these populations: neg = negative, atto = atto positive mScarlet negative, ms = mScarlet positive, KD = shRNA TDP-43 knockdown.",
+      "locators": {"pride": "sampleProcessingProtocol", "pride-files": "files[].files condition token (neg/atto/ms/KD)"}
+    },
+    {
+      "location": "factor value[sample group] rows 1-11",
+      "value": "negative, atto positive mScarlet negative, mScarlet positive, TDP-43 knockdown",
+      "source_ids": ["pride", "pride-files"],
+      "evidence": "The compared variable is the sorted population / knockdown condition described in the sample processing protocol; the deposit's own run names separate exactly these four groups (3 + 3 + 3 + 2 runs).",
+      "locators": {"pride": "sampleProcessingProtocol", "pride-files": "files[].files"}
+    },
+    {
+      "location": "assay name rows 1-11",
+      "value": "file stem of each run (e.g. 20241206_005_S852806_neg_1_dda)",
+      "source_ids": ["pride-files"],
+      "evidence": "One assay per deposited run; the assay name is the run's file stem, since no other assay identifier is deposited.",
+      "locators": {"pride-files": "files[].files"}
+    },
+    {
+      "location": "technology type rows 1-11",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["pride", "diann-log"],
+      "evidence": "Shotgun LC-MS/MS of tryptic peptides on a Bruker timsTOF; the deposit is an MS proteomics dataset (PRIDE experimentType plus the DIA-NN search of the 11 runs).",
+      "locators": {"pride": "experimentTypes", "diann-log": "line 1 and line 7"}
+    },
+    {
+      "location": "comment[data file] rows 1-11",
+      "value": "the 11 run names inside the *.d.zip archives",
+      "source_ids": ["pride-files", "tdf"],
+      "evidence": "Each deposited *.d.zip holds exactly one Bruker .d run; the run names are the ones listed in files.json and were confirmed against the TDF SampleName of every archive (evidence/bruker_methods.tsv).",
+      "locators": {"pride-files": "files[].files", "tdf": "SampleName column of evidence/bruker_methods.tsv"}
+    },
+    {
+      "location": "comment[sdrf version] rows 1-11",
+      "value": "v2.0.0",
+      "source_ids": ["spec"],
+      "evidence": "New SDRF written against the released SDRF-Proteomics specification 2.0.0 (spec/sdrf-proteomics/README.adoc :spec-version:).",
+      "locators": {"spec": "sdrf-proteomics README.adoc, spec-version"}
+    },
+    {
+      "location": "comment[sdrf template] rows 1-11",
+      "value": "ms-proteomics v2.0.0, human v1.1.0, cell-lines v1.1.0, dia-acquisition v1.1.0",
+      "source_ids": ["spec"],
+      "evidence": "Template union used to build the file: ms-proteomics (MS technology), human (Homo sapiens), cell-lines (SH-SY5Y), dia-acquisition (data-independent acquisition). Versions are the released 'latest' in templates.yaml; the core templates (base, sample-metadata, ms-proteomics) are 2.0.0, human and cell-lines keep their released 1.1.0.",
+      "locators": {"spec": "sdrf-templates/templates.yaml"}
+    },
+    {
+      "location": "comment[sdrf annotation tool] rows 1-11",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": ["spec"],
+      "evidence": "The file was produced with `sdrf-tools build` (installed distribution sdrf-skills-tools 0.1.0) from samples.tsv/technical.tsv/runs.tsv.",
+      "locators": {"spec": "python -m tools build --help; installed metadata: sdrf-skills-tools 0.1.0"}
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-11",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": ["pride", "tdf", "diann-log", "pride-files"],
+      "evidence": "Every one of the 11 archives was acquired with the Bruker method '30spd_diaPASEF_longGradient.m' and its TDF holds a diaPASEF isolation-window scheme (32 uniform windows of 26 m/z, 16 window groups, is_dia=True); PRIDE experimentTypes says Data-independent acquisition (PRIDE:0000450) and DIA-NN processed all 11 runs as DIA. The '_dda' suffix in 10 of the 11 run names is contradicted by the raw files.",
+      "locators": {"tdf": "evidence/bruker_methods.tsv: MethodName column (all 11) and is_dia column", "pride": "experimentTypes[0]", "diann-log": "line 43-44 'First pass: generating a spectral library from DIA data'", "pride-files": "files[].files (10 names end _dda.d, 1 ends _dia.d)"},
+      "conflict": {
+        "observations": [
+          {"source_id": "pride-files", "value": "Data-dependent acquisition (10 of 11 run names end in '_dda.d')", "locator": "files[].files"},
+          {"source_id": "tdf", "value": "Data-independent acquisition (method 30spd_diaPASEF_longGradient.m, diaPASEF windows, is_dia=True in all 11 archives)", "locator": "evidence/bruker_methods.tsv"},
+          {"source_id": "pride", "value": "Data-independent acquisition (PRIDE:0000450)", "locator": "experimentTypes"}
+        ],
+        "chosen": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+        "rejected": [{"source_id": "pride-files", "value": "Data-dependent acquisition (10 of 11 run names end in '_dda.d')"}],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The acquisition method comes from the raw header (which outranks the run names and the deposition dropdown); the raw files are diaPASEF acquisitions whose .d folder names carry a stale '_dda' suffix, and the zip file names say '_dia'."
+      }
+    },
+    {
+      "location": "comment[instrument] rows 1-11",
+      "value": "NT=timsTOF Pro;AC=MS:1003005",
+      "source_ids": ["tdf", "pride", "diann-log"],
+      "evidence": "analysis.tdf GlobalMetadata of all 11 archives: InstrumentVendor = Bruker, InstrumentName = 'timsTOF Pro', InstrumentSerialNumber = 1854399.00100. The PRIDE dropdown says 'timsTOF Pro 2' (MS:1003230). The manuscript Methods are not available (abstract only).",
+      "locators": {"tdf": "evidence/bruker_methods.tsv InstrumentName column; GlobalMetadata InstrumentName/InstrumentVendor/InstrumentSerialNumber", "pride": "instruments[0]", "diann-log": "line 4 'CPU: GenuineIntel ...' (acquisition-side model not named in the log)"},
+      "conflict": {
+        "observations": [
+          {"source_id": "tdf", "value": "timsTOF Pro", "locator": "analysis.tdf GlobalMetadata InstrumentName"},
+          {"source_id": "pride", "value": "timsTOF Pro 2 (MS:1003230)", "locator": "instruments[0]"}
+        ],
+        "chosen": "NT=timsTOF Pro;AC=MS:1003005",
+        "rejected": [{"source_id": "pride", "value": "timsTOF Pro 2 (MS:1003230)"}],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Source order for an instrument is raw header, then manuscript Methods, then the PRIDE record; the manuscript full text is not accessible (Europe PMC holds the abstract only), so the raw header decides."
+      }
+    },
+    {
+      "location": "comment[cleavage agent details] (first column) rows 1-11",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["pride", "diann-log"],
+      "evidence": "PRIDE sample processing protocol: 'proceeding with over night digestion with Trypsin/LyC'; DIA-NN in silico digest used --cut K*,R* (trypsin specificity).",
+      "locators": {"pride": "sampleProcessingProtocol", "diann-log": "line 7 '--cut K*,R*' and line 20 'In silico digest will involve cuts at K*,R*'"}
+    },
+    {
+      "location": "comment[cleavage agent details] (second column) rows 1-11",
+      "value": "NT=Lys-C;AC=MS:1001309",
+      "source_ids": ["pride", "diann-log"],
+      "evidence": "The deposited digest sentence names a co-digestion, 'Trypsin/LyC'; a co-digestion gets one cleavage-agent column per enzyme. The database search declares trypsin specificity only (K*,R*), which is why `sdrf-tools reconcile` reports cleavage_agent_unsupported (MINOR); the digest itself is Trypsin + Lys-C.",
+      "locators": {"pride": "sampleProcessingProtocol", "diann-log": "line 20 'In silico digest will involve cuts at K*,R*'"},
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "value": "Trypsin/LyC (co-digestion)", "locator": "sampleProcessingProtocol"},
+          {"source_id": "diann-log", "value": "K*,R* only (trypsin specificity; no Lys-C cut site declared)", "locator": "report.log.txt line 20"}
+        ],
+        "chosen": "NT=Lys-C;AC=MS:1001309",
+        "rejected": [{"source_id": "diann-log", "value": "K*,R* only (trypsin specificity; no Lys-C cut site declared)"}],
+        "rule": "preparation",
+        "status": "resolved",
+        "note": "comment[cleavage agent details] describes the sample preparation, which the record states as a Trypsin/Lys-C co-digestion; the search engine's in-silico specificity is a property of the search, not of the digest."
+      }
+    },
+    {
+      "location": "comment[label] rows 1-11",
+      "value": "label free sample",
+      "source_ids": ["pride", "diann-log"],
+      "evidence": "PRIDE quantificationMethods: 'label-free quantification' (EFO:0030054); the sample processing protocol names no labelling reagent, and the DIA-NN command line declares no labelling (no plexDIA/--channels).",
+      "locators": {"pride": "quantificationMethods[0]", "diann-log": "line 7 (diann.exe argument list)"}
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-11",
+      "value": "1",
+      "source_ids": ["pride-files", "tdf"],
+      "evidence": "One run per sample and one Bruker .d run inside each archive: nothing was fractionated, so every row is fraction 1.",
+      "locators": {"pride-files": "archives[].runs = 1", "tdf": "evidence/bruker_methods.tsv (one SampleName per archive)"}
+    },
+    {
+      "location": "comment[dissociation method] rows 1-11",
+      "value": "not available",
+      "source_ids": ["tdf", "europepmc"],
+      "evidence": "The TDF GlobalMetadata of all 11 archives carries no fragmentation/dissociation key (only instrument, method name, m/z and 1/K0 ranges), the deposited DIA-NN log does not state a fragmentation method, and the manuscript full text with its Methods is not accessible (Europe PMC: ABSTRACT ONLY, not in PMC).",
+      "locators": {"tdf": "analysis.tdf GlobalMetadata key list", "europepmc": "evidence/manuscript.txt line 2: 'ABSTRACT ONLY'"}
+    },
+    {
+      "location": "comment[modification parameters] rows 1-11",
+      "value": "not available",
+      "source_ids": ["diann-log", "diann-report", "pride", "diann-docs"],
+      "evidence": "The DIA-NN 1.8.2 command line declares no --fixed-mod and no --var-mod (only --met-excision); the deposited report.tsv shows cysteine- and methionine-containing peptides with no modification notation in Modified.Sequence/Precursor.Id (5 range reads); PRIDE states 'No PTMs are included in the dataset'. DIA-NN's documentation does not state the fixed/variable modification defaults for FASTA-digest mode, so no modification can be written as a sourced fact.",
+      "locators": {"diann-log": "line 7 (diann.exe command line)", "diann-report": "Modified.Sequence column, e.g. GGLVLWCFQGVSDSCTGPVNALIR unmodified", "pride": "identifiedPTMStrings[0]", "diann-docs": "PTMs and peptidoforms section (--var-mod / --fixed-mod must be given explicitly)"}
+    },
+    {
+      "location": "comment[precursor mass tolerance] rows 1-11",
+      "value": "not available",
+      "source_ids": ["diann-log"],
+      "evidence": "DIA-NN was run without a fixed mass accuracy; it optimises it per experiment ('DIA-NN will optimise the mass accuracy automatically using the first run in the experiment'), reporting run-specific values such as 'Optimised mass accuracy: 19.0583 ppm'. No source states a precursor tolerance the search used, so none is written.",
+      "locators": {"diann-log": "line 32 and line 58"}
+    },
+    {
+      "location": "comment[fragment mass tolerance] rows 1-11",
+      "value": "not available",
+      "source_ids": ["diann-log"],
+      "evidence": "Same as the precursor tolerance: DIA-NN 1.8.2 library-free optimisation sets the fragment mass accuracy itself and the deposit states no value.",
+      "locators": {"diann-log": "line 32"}
+    },
+    {
+      "location": "comment[acquisition date] rows 1-11",
+      "value": "2024-12-06 (10 runs), 2024-12-05 (20241205_009_S852809_atto_1_dda)",
+      "source_ids": ["pride-files"],
+      "evidence": "Each run name starts with the acquisition date (20241205 or 20241206); no other acquisition timestamp is deposited in a form we could read.",
+      "locators": {"pride-files": "files[].files"}
+    },
+    {
+      "location": "comment[isolation window width] rows 1-11",
+      "value": "26",
+      "source_ids": ["tdf"],
+      "evidence": "The diaPASEF scheme in analysis.tdf uses 32 windows in 16 window groups, all of the same 26 m/z width in the two archives read for the window table plus the 9 read for the method name (evidence/bruker_neg1.json).",
+      "locators": {"tdf": "isolation_window: {'n_windows': 32, 'n_window_groups': 16, 'widths': [26.0], 'mz_range': [400.0, 1201.0]}"}
+    }
+  ],
+  "limitations": [
+    "The manuscript full text is not available: Europe PMC holds the abstract only (isOpenAccess N, inPMC N, hasSuppl N) and no preprint of 'Seeded aggregation of TDP-43 induces its loss of function' exists, so the Methods (instrument, digestion, tolerances, sorting design) and every supplementary table could not be read; the values come from the PRIDE record, the deposited DIA-NN output and the raw-file headers.",
+    "comment[dissociation method] is 'not available': neither the TDF GlobalMetadata, the deposited DIA-NN log nor the accessible publication text states the fragmentation method of the diaPASEF method '30spd_diaPASEF_longGradient.m'.",
+    "comment[modification parameters] is 'not available': the DIA-NN command line declares no --fixed-mod/--var-mod and the deposited report.tsv shows unmodified cysteine and methionine peptides, while DIA-NN's documentation does not state the FASTA-digest defaults; protein N-terminal methionine excision (--met-excision) was enabled but is a digest feature, not a sourced modification parameter.",
+    "comment[precursor mass tolerance] and comment[fragment mass tolerance] are 'not available' because DIA-NN 1.8.2 optimised them itself (report.log.txt: 'DIA-NN will optimise the mass accuracy automatically using the first run in the experiment'); no deposited file states the values used.",
+    "The PRIDE record names the instrument 'timsTOF Pro 2' (MS:1003230) while the analysis.tdf of all 11 archives says 'timsTOF Pro' (MS:1003005); the raw header was used and the disagreement is recorded on the claim. The manuscript Methods that could settle it are not accessible.",
+    "10 of the 11 run names carry a '_dda' suffix although every archive was acquired with the diaPASEF method 30spd_diaPASEF_longGradient.m (and the deposited zip file names say '_dia'); the acquisition method is written as data-independent for all rows, per the raw header.",
+    "The sample processing protocol names a Trypsin/Lys-C co-digestion, but the deposited DIA-NN search used trypsin specificity only (--cut K*,R*); both enzymes are written as cleavage agents and the discrepancy is recorded on the claim.",
+    "'sdrf-tools reconcile' reports organism_part_from_cultured_material (MAJOR) for 'recombinant': the word comes from the project description 'both patient-derived and recombinant TDP-43 pathological aggregates were abundantly internalized', which refers to the recombinant TDP-43 seeds used to treat the cells, not to recombinant cells, so the organism part (the cell line's tissue of origin, peripheral nervous system) is kept.",
+    "'sdrf-tools reconcile' reports cleavage_agent_unsupported (MINOR): the record's digest sentence does name LyC ('Trypsin/LyC'), but the checker does not recognise the abbreviation; the value is kept with the protocol quote as evidence.",
+    "The study sample design was reconstructed from the PRIDE sample-processing protocol and the run-name tokens (neg/atto/ms/KD and _1/_2/_3) only; the deposit does not say whether the replicate numbers are biological or technical replicates, and no sample table was deposited (only one DIA-NN log, one report.tsv and a FASTA file).",
+    "An existing community annotation could not be checked: the GitHub API was rate-limited (HTTP 403) when the bigbio/sdrf-annotated-datasets repository was queried; the request asked for a reannotation in any case.",
+    "`parse_sdrf convert-openms -t2` refuses the file because the precursor mass tolerance is 'not available' (ValueError: Cannot read precursor mass tolerance: not available); the openms/quantms conversion needs a numeric tolerance that no source states, so the reserved word was kept."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "The replicate index comes from the run-name token (_1/_2/_3) and the distinct sample numbers; the deposit does not state whether these are biological replicates, digestion replicates or re-injections, nor whether KD_1/KD_2 belong to the same experiment as the neg/atto/ms populations.",
+      "candidate_sources": "the Neuron paper's Methods and supplementary tables (doi:10.1016/j.neuron.2025.03.008), which are behind a paywall; an author query to the PRIDE submitter"
+    },
+    {
+      "column": "characteristics[sample group]",
+      "reason": "The mapping of the run-name tokens (neg, atto, ms, KD) onto the sorted populations of the protocol sentence is inferred from the sentence order and the token abbreviations; no deposited sample sheet states it.",
+      "candidate_sources": "the paper's sorting scheme and supplementary table S1 of the Neuron publication"
+    },
+    {
+      "column": "comment[modification parameters]",
+      "reason": "Neither the DIA-NN log nor the deposit states the fixed and variable modifications; the deposited report.tsv shows unmodified cysteine and methionine peptides, which suggests none were searched, but DIA-NN's FASTA-digest defaults are not documented in the deposit.",
+      "candidate_sources": "the DIA-NN .quant files or the search configuration of the authors (not deposited); the paper's Methods"
+    },
+    {
+      "column": "comment[dissociation method]",
+      "reason": "No source states the fragmentation method of the diaPASEF acquisition; timsTOF diaPASEF typically uses CID, but that is not evidenced here.",
+      "candidate_sources": "the acquisition method file 30spd_diaPASEF_longGradient.m (not deposited) or the paper's Methods"
+    }
+  ]
+}

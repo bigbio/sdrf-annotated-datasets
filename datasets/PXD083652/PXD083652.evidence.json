@@ -1,0 +1,608 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD083652.sdrf.tsv",
+  "dataset": "PXD083652",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json"
+    },
+    {
+      "id": "design",
+      "kind": "supplementary",
+      "location": "evidence/experimental_design.csv"
+    },
+    {
+      "id": "raw-1",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD083652/20260115-05-2024037-1.raw"
+    },
+    {
+      "id": "raw-28",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD083652/20260114-03-2024037-28.raw"
+    },
+    {
+      "id": "raw-26b",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD083652/20260118-27-2024037-26-2.raw"
+    },
+    {
+      "id": "raw-116b",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD083652/20260123-12-2024037-116-2.raw"
+    },
+    {
+      "id": "raw-120",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD083652/20260116-23-2024037-120.raw"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-120",
+      "value": "study sample",
+      "source_ids": [
+        "design",
+        "pride"
+      ],
+      "evidence": "All 120 deposited design samples are samples of the crossover itself: experimental_design.csv gives each of Sample 1-120 a Diet and a Time_Point of the four test emulsions. The record names no control, calibration, blank, quality-control, single-cell or multiplex sample, so the SDRF default child of PRIDE:0000895 (study sample) applies.",
+      "locators": {
+        "design": "experimental_design.csv columns Sample, Diet, Time_Point, rows 1-120",
+        "pride": "projectDescription: 'Participants consumed four oral test emulsions in randomized order'"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-120",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "PRIDE organisms: NEWT:9606 'Homo sapiens (human)'; projectDescription: 'a randomized acute crossover pilot study in ten apparently healthy adults'. Label resolved to NCBITaxon:9606 by sdrf-tools ols/verify.",
+      "locators": {
+        "pride": "organisms[0] and projectDescription",
+        "ols": "NCBITaxon:9606 Homo sapiens"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-120",
+      "value": "blood plasma",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "PRIDE organismParts lists Blood plasma (BTO:0000131) and Extracellular vesicle (GO:1903561). sampleProcessingProtocol: 'Plasma samples were collected at fasting baseline, the postprandial peak, and the late postprandial phase. EV-enriched plasma fractions were obtained'. The anatomical part of the sample is blood plasma (BTO:0000131, verified in OLS); 'extracellular vesicle' is a cell part/organelle of that plasma and has no UBERON/BTO entry, the two vocabularies the column accepts.",
+      "locators": {
+        "pride": "organismParts[0..1], sampleProcessingProtocol, title 'postprandial circulating extracellular vesicle-enriched fractions'",
+        "ols": "BTO:0000131 blood plasma / UBERON:0001969 blood plasma"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "organismParts[1] 'Blood plasma' BTO:0000131",
+            "value": "blood plasma"
+          },
+          {
+            "source_id": "pride",
+            "locator": "organismParts[0] 'Extracellular vesicle' GO:1903561",
+            "value": "Extracellular vesicle"
+          }
+        ],
+        "chosen": "blood plasma",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Extracellular vesicle"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "Both values are submitter dropdown values of the same source, so the source order cannot separate them; the column's contract does (organism part is UBERON/BTO). The extracellular-vesicle enrichment of the analysed plasma fraction is not dropped, it is recorded in the limitations because no contract column carries it."
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-120",
+      "value": "normal",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "projectDescription: 'a randomized acute crossover pilot study in ten apparently healthy adults' - no disease arm is described; PRIDE diseases is empty. 'normal' is the reserved healthy value (PATO:0000461).",
+      "locators": {
+        "pride": "projectDescription; diseases []",
+        "ols": "PATO:0000461 normal"
+      }
+    },
+    {
+      "id": "age",
+      "location": "characteristics[age] rows 1-120",
+      "value": "not available",
+      "source_ids": [
+        "pride",
+        "design"
+      ],
+      "evidence": "No per-sample age anywhere: the record says only 'ten apparently healthy adults', experimental_design.csv carries Sample, Diet, Time_Point, Run_Label and File_Name only, the deposit holds no sample sheet with demographics, and the record has no publication (references [], doi '').",
+      "locators": {
+        "pride": "projectDescription; references []",
+        "design": "experimental_design.csv header"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-120",
+      "value": "not available",
+      "source_ids": [
+        "pride",
+        "design"
+      ],
+      "evidence": "No per-sample sex in the record, the deposited design file or any deposited table; the record has no publication.",
+      "locators": {
+        "pride": "projectDescription; references []",
+        "design": "experimental_design.csv header"
+      }
+    },
+    {
+      "id": "diet-characteristic",
+      "location": "characteristics[diet] rows 1-120",
+      "value": "MUFA (30 rows), SFA (30 rows), fat-free (30 rows), omega-3 LCPUFA (30 rows)",
+      "source_ids": [
+        "design",
+        "pride"
+      ],
+      "evidence": "experimental_design.csv column Diet assigns every run to one of four emulsions: MUFA, fat-free, SFA and '?3-LCPUFA' (30 samples each); projectDescription names the same four: 'a fat-free control and three fat-containing meals enriched in saturated fatty acids (SFA), monounsaturated fatty acids (MUFA), or ω3 long-chain polyunsaturated fatty acids (ω3-LCPUFA)'.",
+      "locators": {
+        "design": "experimental_design.csv column Diet, rows 1-120",
+        "pride": "projectDescription"
+      }
+    },
+    {
+      "id": "diet-omega3-spelling",
+      "location": "characteristics[diet] rows where the Diet column is '?3-LCPUFA' (30 rows)",
+      "value": "omega-3 LCPUFA",
+      "source_ids": [
+        "design",
+        "pride"
+      ],
+      "evidence": "The 30 rows of the omega-3 emulsion are written '?3-LCPUFA' in experimental_design.csv (a literal 0x3F where the omega should be) and '\\u03c93-LCPUFA' in the record's projectDescription; the SDRF uses the record's spelling.",
+      "locators": {
+        "design": "experimental_design.csv column Diet, 30 rows",
+        "pride": "projectDescription '(\\u03c93-LCPUFA)'"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "design",
+            "locator": "experimental_design.csv Diet column, byte 0x3F before '3-LCPUFA'",
+            "value": "?3-LCPUFA"
+          },
+          {
+            "source_id": "pride",
+            "locator": "projectDescription 'ω3-LCPUFA'",
+            "value": "omega-3 LCPUFA"
+          }
+        ],
+        "chosen": "omega-3 LCPUFA",
+        "rejected": [
+          {
+            "source_id": "design",
+            "value": "?3-LCPUFA"
+          }
+        ],
+        "rule": "design",
+        "status": "resolved",
+        "note": "The design file is the higher design source, but its token '?3-LCPUFA' contains a literal 0x3F where the omega of the same label in the record sits; the record's spelling is used so the value is discriminating. The meaning is identical - only a character was lost in the deposited CSV."
+      }
+    },
+    {
+      "id": "diet-factor",
+      "location": "factor value[diet] rows 1-120",
+      "value": "MUFA (30 rows), SFA (30 rows), fat-free (30 rows), omega-3 LCPUFA (30 rows)",
+      "source_ids": [
+        "design",
+        "pride"
+      ],
+      "evidence": "The dietary fat quality of the test emulsion is one of the two variables the study compares (paired between-diet comparisons, dataProcessingProtocol); the value is mirrored from characteristics[diet].",
+      "locators": {
+        "design": "experimental_design.csv column Diet",
+        "pride": "projectDescription; dataProcessingProtocol 'paired between-diet comparisons'"
+      }
+    },
+    {
+      "id": "time-point-characteristic",
+      "location": "characteristics[time point] rows 1-120",
+      "value": "baseline (40 rows), postprandial (40 rows), late_postprandial (40 rows)",
+      "source_ids": [
+        "design",
+        "pride"
+      ],
+      "evidence": "experimental_design.csv column Time_Point assigns every run one of baseline, postprandial, late_postprandial; sampleProcessingProtocol: 'Plasma samples were collected at fasting baseline, the postprandial peak, and the late postprandial phase'.",
+      "locators": {
+        "design": "experimental_design.csv column Time_Point, rows 1-120",
+        "pride": "sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "time-point-factor",
+      "location": "factor value[time point] rows 1-120",
+      "value": "baseline (40 rows), postprandial (40 rows), late_postprandial (40 rows)",
+      "source_ids": [
+        "design",
+        "pride"
+      ],
+      "evidence": "Postprandial time is the second compared variable: the study is described as a postprandial time course with temporal clustering (dataProcessingProtocol); the value is mirrored from characteristics[time point].",
+      "locators": {
+        "design": "experimental_design.csv column Time_Point",
+        "pride": "projectDescription; dataProcessingProtocol 'Temporal clustering'"
+      }
+    },
+    {
+      "id": "source-name",
+      "location": "source name rows 1-120",
+      "value": "PXD083652-Sample-1 ... PXD083652-Sample-120",
+      "source_ids": [
+        "design"
+      ],
+      "evidence": "One source per deposited design sample: experimental_design.csv has 120 distinct Sample ids, each with one Diet, one Time_Point and one run; the source name carries that Sample id. No participant identifier is deposited, so no sample is merged with another (see uncertainties).",
+      "locators": {
+        "design": "experimental_design.csv column Sample, values 1-120, unique"
+      }
+    },
+    {
+      "id": "data-file-mapping",
+      "location": "comment[data file] rows 1-120",
+      "value": "one deposited raw file per row, taken from the design's File_Name column (+.raw)",
+      "source_ids": [
+        "design",
+        "files"
+      ],
+      "evidence": "The 120 File_Name values of experimental_design.csv match the 120 raw files of the deposit exactly (with the .raw extension added: the CSV stores stems) - no design run is missing from the deposit and no deposited raw file is left unassigned (set comparison in both directions).",
+      "locators": {
+        "design": "experimental_design.csv column File_Name, rows 1-120",
+        "files": "files.json 'files' (120 raw file names)"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-120",
+      "value": "file stem of the run (build default)",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "One injection per sample and no multiplexing, so one assay per run; the assay name is the deposited file stem.",
+      "locators": {
+        "files": "files.json 'files'"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-120",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "All runs are bottom-up LC-MS/MS on an Orbitrap Exploris 480 (experimentTypes: Bottom-up proteomics, Data-independent acquisition).",
+      "locators": {
+        "pride": "experimentTypes; sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "fraction",
+      "location": "comment[fraction identifier] rows 1-120",
+      "value": "1",
+      "source_ids": [
+        "design",
+        "files"
+      ],
+      "evidence": "Every sample is a single injection: the design maps each of the 120 samples to exactly one run, and neither the record nor the file list mentions fractions or a fractionation method.",
+      "locators": {
+        "design": "experimental_design.csv one File_Name per Sample",
+        "files": "files.json 'files'"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-120",
+      "value": "NT=label free sample;AC=MS:1002038",
+      "source_ids": [
+        "pride",
+        "design"
+      ],
+      "evidence": "No labelling reagent is stated anywhere: PRIDE quantificationMethods is empty, neither the protocols nor the keywords name TMT, iTRAQ or SILAC, and experimental_design.csv gives one run per sample (no channel map). Label-free DIA quantified with Spectronaut.",
+      "locators": {
+        "pride": "quantificationMethods []; dataProcessingProtocol 'Runs were processed with Spectronaut v19.0'",
+        "design": "experimental_design.csv one run per Sample"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-120",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": [
+        "raw-1",
+        "pride"
+      ],
+      "evidence": "The instrument method embedded in the raw file has 'Experiment 1 ... Experiment Name = MS' and 'Experiment 2 ... Experiment Name = DIA' with 42 DIA scan events and 12 m/z isolation windows; PRIDE experimentTypes: Data-independent acquisition. The same method was found in the four further raw files checked (20260114-03-2024037-28, 20260118-27-2024037-26-2, 20260123-12-2024037-116-2, 20260116-23-2024037-120).",
+      "locators": {
+        "raw-1": "embedded 'Orbitrap Exploris 480 Method Summary', Experiment 2 DIAScan",
+        "pride": "experimentTypes[0] PRIDE:0000450"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-120",
+      "value": "NT=Orbitrap Exploris 480;AC=MS:1003028",
+      "source_ids": [
+        "raw-1",
+        "pride"
+      ],
+      "evidence": "The raw-file header carries 'Orbitrap Exploris 480 Method Summary' and 'Creator: EXPLORIS480\\Thermo' (also in 20260114-03-2024037-28, 20260118-27-2024037-26-2, 20260123-12-2024037-116-2, 20260116-23-2024037-120); the PRIDE dropdown gives the same instrument (MS:1003028). No disagreement between record, RAW header and protocol ('analyzed by DIA LC-MS/MS in an Orbitrap Exploris 480 coupled to a Vanquish Neo HPLC system').",
+      "locators": {
+        "raw-1": "instrument method header",
+        "pride": "instruments[0] MS:1003028; sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "cleavage-trypsin",
+      "location": "comment[cleavage agent details] (first of two columns) rows 1-120",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "sampleProcessingProtocol: 'including the protein digestion with Trypsin and LysC'; the co-digestion needs one cleavage-agent column per enzyme.",
+      "locators": {
+        "pride": "sampleProcessingProtocol",
+        "ols": "MS:1001251 Trypsin"
+      }
+    },
+    {
+      "id": "cleavage-lysc",
+      "location": "comment[cleavage agent details] (second of two columns) rows 1-120",
+      "value": "NT=Lys-C;AC=MS:1001309",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "sampleProcessingProtocol: 'the protein digestion with Trypsin and LysC'.",
+      "locators": {
+        "pride": "sampleProcessingProtocol",
+        "ols": "MS:1001309 Lys-C"
+      }
+    },
+    {
+      "id": "dissociation",
+      "location": "comment[dissociation method] rows 1-120",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw-1",
+        "ols"
+      ],
+      "evidence": "The instrument method embedded in the raw files states 'Collision Energy Type = Normalized' and 'HCD Collision Energies (%) = 28' for the DIA scan, i.e. HCD (beam-type CID). Verified in the same five raw files as the acquisition method.",
+      "locators": {
+        "raw-1": "method summary, Experiment 2 DIAScan",
+        "ols": "MS:1000422 beam-type collision-induced dissociation"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-120",
+      "value": "28 NCE",
+      "source_ids": [
+        "raw-1"
+      ],
+      "evidence": "'Collision Energy Type = Normalized' and 'HCD Collision Energies (%) = 28' in the DIA scan of the embedded method - a single, non-stepped normalized collision energy of 28. Same value in 20260114-03-2024037-28, 20260118-27-2024037-26-2, 20260123-12-2024037-116-2 and 20260116-23-2024037-120.",
+      "locators": {
+        "raw-1": "method summary, Experiment 2 DIAScan"
+      }
+    },
+    {
+      "id": "ms2-analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-120",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "raw-1",
+        "ols"
+      ],
+      "evidence": "The DIA (MS2) scan of the embedded method is read out in an Orbitrap: 'Orbitrap Resolution = 15000' within the DIAScan block.",
+      "locators": {
+        "raw-1": "method summary, Experiment 2 DIAScan 'Orbitrap Resolution = 15000'",
+        "ols": "MS:1000484 orbitrap"
+      }
+    },
+    {
+      "id": "isolation-window",
+      "location": "comment[isolation window width] rows 1-120",
+      "value": "12",
+      "source_ids": [
+        "raw-1"
+      ],
+      "evidence": "Embedded method, DIA scan: 'Isolation Window = Custom', 'Isolation Window (m/z) = 12', 'Window Overlap (m/z) = 1', 'Number Of Scan Events = 42'; the mass list table confirms consecutive 12 m/z windows from 399.43 to 880.65. Same in the four further raw files checked.",
+      "locators": {
+        "raw-1": "method summary, Experiment 2 DIAScan + Mass List Table"
+      }
+    },
+    {
+      "id": "scan-window-lower",
+      "location": "comment[scan window lower limit] rows 1-120",
+      "value": "400",
+      "source_ids": [
+        "raw-1"
+      ],
+      "evidence": "Embedded method: MS1 'Scan MasterScan ... Scan Range (m/z) = 400-900' and DIA 'Precursor MassRange (m/z) = 400-900' - the precursor range the DIA windows cover starts at 400 m/z.",
+      "locators": {
+        "raw-1": "method summary, Experiment 1 MS and Experiment 2 DIAScan"
+      }
+    },
+    {
+      "id": "scan-window-upper",
+      "location": "comment[scan window upper limit] rows 1-120",
+      "value": "900",
+      "source_ids": [
+        "raw-1"
+      ],
+      "evidence": "Embedded method: 'Scan Range (m/z) = 400-900' (MS1) and 'Precursor MassRange (m/z) = 400-900' (DIA). The 42 DIA windows themselves end at 880.65 m/z; the value given is the method's precursor range (see uncertainties).",
+      "locators": {
+        "raw-1": "method summary, Experiment 1 MS and Experiment 2 DIAScan"
+      }
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] (first of three columns) rows 1-120",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "PRIDE identifiedPTMStrings contains 'iodoacetamide derivatized residue' (MOD:00397), i.e. cysteine alkylation by iodoacetamide, which is the fixed Carbamidomethyl modification (UNIMOD:4 'Iodoacetamide derivative').",
+      "locators": {
+        "pride": "identifiedPTMStrings[2] MOD:00397",
+        "ols": "UNIMOD:4 Carbamidomethyl 'Iodoacetamide derivative.'"
+      }
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] (second of three columns) rows 1-120",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "PRIDE identifiedPTMStrings contains 'monohydroxylated residue' (MOD:00425), the PRIDE mapping of methionine oxidation: UNIMOD:35 'Oxidation or Hydroxylation', variable on M.",
+      "locators": {
+        "pride": "identifiedPTMStrings[0] MOD:00425",
+        "ols": "UNIMOD:35 Oxidation"
+      }
+    },
+    {
+      "id": "mod-acetyl",
+      "location": "comment[modification parameters] (third of three columns) rows 1-120",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "PRIDE identifiedPTMStrings contains 'acetylated residue' (MOD:00394). Acetylation is written without TA and with PP=Protein N-term (UNIMOD:1 Acetyl), the form for protein N-terminal acetylation; the position comes from the PRIDE mapping of the search's Acetyl (Protein N-term) variable modification (see uncertainties).",
+      "locators": {
+        "pride": "identifiedPTMStrings[1] MOD:00394",
+        "ols": "UNIMOD:1 Acetyl"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-120",
+      "value": "not available",
+      "source_ids": [
+        "pride",
+        "files"
+      ],
+      "evidence": "No source states the precursor tolerance: the deposit holds no search parameter file or result table (other_files: the Spectronaut experiment .sne of 2.05 GB, two FASTA files, the design CSV), dataProcessingProtocol only names Spectronaut v19.0, and the record has no publication. A value was not invented.",
+      "locators": {
+        "pride": "dataProcessingProtocol; references []",
+        "files": "files.json 'other_files'"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-120",
+      "value": "not available",
+      "source_ids": [
+        "pride",
+        "files"
+      ],
+      "evidence": "No deposited parameter file states the fragment tolerance (the Spectronaut .sne is 2.05 GB, above the 500 MiB read limit) and there is no publication.",
+      "locators": {
+        "pride": "dataProcessingProtocol",
+        "files": "files.json 'other_files' sizes"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-120",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "SDRF specification version 2.0.0 (spec/sdrf-proteomics README ':spec-version:').",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc :spec-version:"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] (three columns) rows 1-120",
+      "value": "NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0 | NT=dia-acquisition;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "templates.yaml latest: ms-proteomics 2.0.0 (core), human 1.1.0, dia-acquisition 1.1.0; the file is MS bottom-up DIA on human plasma, so both the human and the dia-acquisition layer templates apply.",
+      "locators": {
+        "spec": "sdrf-templates/templates.yaml 'latest' entries"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-120",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The table was expanded from samples.tsv/technical.tsv by sdrf-tools build (sdrf-tools version 0.1.0); values were curated manually against the sources cited here.",
+      "locators": {
+        "spec": "tools/__init__.py __version__ = 0.1.0"
+      }
+    }
+  ],
+  "limitations": [
+    "No publication is deposited: pride.json 'references' is empty (doi '') and no manuscript.txt exists, so all method facts come from the PRIDE protocols and the RAW instrument methods. Age, sex and per-sample demographics of the ten participants are therefore not available.",
+    "The search settings (precursor and fragment mass tolerance, PTM search settings, library/tolerances) live only in the deposited Spectronaut experiment 2024037-MagNetOT2_EV-enrichment.sne (2,056,762,228 bytes), which exceeds the 500 MiB read limit and was not downloaded; precursor and fragment mass tolerance are written 'not available' and the modification list was taken from the PRIDE identified PTMs. The .sne head (first 6 MB) holds only UTF-16 file-name metadata.",
+    "The analysed material is an extracellular-vesicle-enriched plasma fraction (PRIDE organismParts GO:1903561 'Extracellular vesicle'; title 'extracellular vesicle-enriched fractions'; automated Mag-Net EV enrichment). characteristics[organism part] carries the anatomical part (blood plasma) because the column's contract is UBERON/BTO; the enrichment is not captured in a column: characteristics[material type] has no body-fluid/EV value and no EFO child of EFO:0009090 for EV isolation was found.",
+    "The deposit gives no participant identifier: experimental_design.csv numbers samples 1-120 with Diet and Time_Point only, so the 10-adult x 4-diet x 3-time-point crossover structure cannot be reconstructed per row. characteristics[individual] and characteristics[biological replicate] are therefore omitted rather than filled with an invented participant id.",
+    "Acquisition settings were read from the instrument method embedded in 5 of the 120 raw files (20260115-05-2024037-1, 20260114-03-2024037-28, 20260118-27-2024037-26-2, 20260123-12-2024037-116-2, 20260116-23-2024037-120 - spanning all four acquisition days and both '-2' re-injections); all five are identical, the remaining 115 were not downloaded (each ~0.7-1.2 GB).",
+    "parse_sdrf convert-openms stops on comment[precursor mass tolerance] = not available, so this SDRF cannot be converted to OpenMS/quantms input as it stands; the sentinel is kept because no source states the tolerance (validation.md documents this trade-off).",
+    "Step 0.5 audit of an existing community annotation could not be completed: the GitHub API was rate-limited (HTTP 403) and the sdrf-annotated-datasets path for PXD083652 returned 404 over raw.githubusercontent, consistent with no community SDRF; the request states 'reannotate', so this SDRF was written from the deposit. sdrf-tools curated also failed with HTTP 403 (rate limit), recorded in evidence/curated.txt."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[scan window upper limit]",
+      "reason": "The method's precursor mass range is 400-900 m/z, but the 42 DIA windows of the mass list table end at 880.65 m/z (first window 399.43-412.44). The SDRF records the method's precursor range; a reader may expect the covered window edges.",
+      "candidate_sources": "raw-1 instrument method: 'Precursor MassRange (m/z) = 400-900' vs the 'Mass List Table' of the same method"
+    },
+    {
+      "column": "characteristics[individual]",
+      "reason": "The design file's Sample 1-120 order falls into ten blocks of twelve (MUFA, fat-free, SFA, omega-3 for baseline/postprandial/late), which is consistent with one participant per block - the expected 10 participants - but no participant column is deposited, so this was not written.",
+      "candidate_sources": "evidence/experimental_design.csv (row order and Sample numbering); the authors' sample sheet, not deposited"
+    },
+    {
+      "column": "comment[modification parameters]",
+      "reason": "The acetyl position (Protein N-term) and the fixed/variable assignment come from the PRIDE PTM strings and their MaxQuant-style mapping; the deposited Spectronaut experiment, which would state the PTM settings of the search, is too large to read.",
+      "candidate_sources": "2024037-MagNetOT2_EV-enrichment.sne (Search settings / PTM editor); pride.json identifiedPTMStrings"
+    },
+    {
+      "column": "characteristics[organism part]",
+      "reason": "PRIDE lists two organism parts (Blood plasma BTO:0000131 and Extracellular vesicle GO:1903561); the EV term cannot be written in a UBERON/BTO column, so the EV-enriched nature of the fraction survives only in this manifest and not in the SDRF.",
+      "candidate_sources": "pride.json organismParts; sampleProcessingProtocol 'EV-enriched plasma fractions'"
+    }
+  ]
+}

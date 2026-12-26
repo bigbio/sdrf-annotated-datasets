@@ -1,0 +1,486 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD088671.sdrf.tsv",
+  "dataset": "PXD088671",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD088671 (saved as evidence/pride.json)",
+      "sha256": "5210a5c905af1594760fec0e45bee1285f1cd7407fb7e0463c71d07b3986750c"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD088671/ (file list saved as evidence/files.json)"
+    },
+    {
+      "id": "raw-methods",
+      "kind": "raw-file",
+      "location": "evidence/raw_method_headers.txt - instrument method embedded in the 12 deposited .raw files, read by HTTP range request of bytes 0-399999 of each file under https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD088671/"
+    },
+    {
+      "id": "txt7z",
+      "kind": "search-output",
+      "location": "evidence/txt7z_filelist.txt - file list of https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD088671/txt.7z (MaxQuant output archive), read from its 7z end header, bytes 690948575-690949092"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "evidence/ols_lookups.txt - sdrf-tools ols / sdrf-tools verify against https://www.ebi.ac.uk/ols4"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc and /opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+    },
+    {
+      "id": "tools",
+      "kind": "code-repository",
+      "location": "/opt/sdrf-skills (sdrf-tools, __version__ = 0.1.0 in /opt/sdrf-skills/tools/__init__.py)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-name",
+      "location": "source name rows 1-12",
+      "value": "EV_1, EV_2, EV_3, EV_4, Msp1EQ_1, Msp1EQ_2, Msp1EQ_3, Msp1EQ_4, Msp1OE_1, Msp1OE_2, Msp1OE_3, Msp1OE_4",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "The deposited run names carry a condition token and a replicate token: 20261111_HF1_MaRa_SA_P0341_<EV|Msp1EQ|Msp1OE>_<01-04>.raw. One source name per run, built from those two tokens; the four runs of one condition are independent cultures (see biological replicate).",
+      "locators": {
+        "files": "evidence/files.json, files[0-11]"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-12",
+      "value": "study sample",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "The deposit is a comparative mitoproteome study of three Msp1 expression strains with n = 4 (dataProcessingProtocol: 'log2-transformed LFQ-values of proteins that were identified in at least one sample were normalized ... of the Msp1 expression strains (n = 4)'). Every run belongs to one of the three study arms; no run is a calibration, blank, single-cell, multiplexed or environmental sample, and the record declares no control-sample type.",
+      "locators": {
+        "pride": "evidence/pride.json, dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-12",
+      "value": "Saccharomyces cerevisiae",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "The record lists one organism, NEWT:4932 Saccharomyces cerevisiae (baker's yeast), and the sampleProcessingProtocol starts 'Yeast cells were propagated in selective galactose or lactate media at 30°C'. NCBITaxon:4932 resolves to Saccharomyces cerevisiae in OLS.",
+      "locators": {
+        "pride": "evidence/pride.json, organisms[0] and sampleProcessingProtocol",
+        "ols": "evidence/ols_lookups.txt, NCBITaxon:4932"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-12",
+      "value": "not applicable",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "The measured material is isolated mitochondria of a unicellular eukaryote: 'To collect mitochondria, the supernatant was centrifuged at 12,000 x g for 12 min' and '300 ug of isolated mitochondria was pelleted'. Saccharomyces cerevisiae has no anatomical part, and no UBERON/BTO anatomy term exists for the organelle (UBERON:0005739 does not exist; BTO has no mitochondrion), so the organism has no organism part and the reserved word applies.",
+      "locators": {
+        "pride": "evidence/pride.json, sampleProcessingProtocol (mitochondria isolation)",
+        "ols": "evidence/ols_lookups.txt, last three lines"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "evidence/pride.json, organismParts[0] / sampleAttributes[organism part]",
+            "value": "Cell culture (BTO:0000214)"
+          },
+          {
+            "source_id": "ols",
+            "locator": "evidence/ols_lookups.txt - sdrf-tools ols mitochondrion --ontology bto; sdrf-tools verify UBERON:0005739",
+            "value": "no anatomy term for the organelle in UBERON or BTO"
+          }
+        ],
+        "chosen": "not applicable",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Cell culture (BTO:0000214)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The PRIDE organism-part field is a submitter dropdown and 'cell culture' is not an organism part (curation rule of sdrf-annotated-datasets). The organism is a unicellular eukaryote and the analysed material is a subcellular fraction, so no anatomical part exists and 'not applicable' is the value; the mitochondrion itself has no UBERON/BTO term."
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-12",
+      "value": "not applicable",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "The record lists no disease (diseases: []) and a disease concept does not apply to a Saccharomyces cerevisiae strain.",
+      "locators": {
+        "pride": "evidence/pride.json, diseases"
+      }
+    },
+    {
+      "id": "genotype-characteristic",
+      "location": "characteristics[genotype] rows 1-12",
+      "value": "EV, Msp1EQ, Msp1OE",
+      "source_ids": [
+        "files",
+        "pride"
+      ],
+      "evidence": "The three arms are the construct tokens of the deposited run names. The record names them in the data processing protocol: 'missing values of the empty vector control were imputed', 'the Msp1 expression strains (n = 4)', 'affected mitochondrial proteins in the Msp1EQ or Msp1OE strains'. EV therefore is the empty-vector control and Msp1EQ / Msp1OE are the two Msp1 expression strains.",
+      "locators": {
+        "files": "evidence/files.json, files[0-11]",
+        "pride": "evidence/pride.json, dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-12",
+      "value": "1, 2, 3, 4 within each of the three conditions",
+      "source_ids": [
+        "pride",
+        "files"
+      ],
+      "evidence": "n = 4 per condition: 'proteins were kept only if a minimum of 3 replicates (n = 4) were detected for at least one experimental condition' and the analysis of the Msp1 expression strains was done with '(n = 4)'. The four run files of a condition are four independent cultures, so each is its own source name and carries biological replicate 1-4.",
+      "locators": {
+        "pride": "evidence/pride.json, dataProcessingProtocol",
+        "files": "evidence/files.json, files[0-11]"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-12",
+      "value": "20261111_HF1_MaRa_SA_P0341_EV_01 ... 20261111_HF1_MaRa_SA_P0341_Msp1OE_04 (file stem of each run)",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "build derives assay name from the stem of the deposited data file; each run is one unfractionated injection, so the stem identifies the run.",
+      "locators": {
+        "files": "evidence/files.json, files[0-11]"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-12",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "pride",
+        "raw-methods"
+      ],
+      "evidence": "The record declares PRIDE:0000428 Bottom-up proteomics and the depositor instrument MaxQuant analysis of LC-MS/MS runs; the RAW headers show a Q Exactive HF method with Full MS plus dd-MS^2 scan events.",
+      "locators": {
+        "pride": "evidence/pride.json, experimentTypes",
+        "raw-methods": "evidence/raw_method_headers.txt, 'FULL MS / DD-MS^2 (TOPN)'"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-12",
+      "value": "20261111_HF1_MaRa_SA_P0341_EV_01.raw, ...EV_02.raw, ...EV_03.raw, ...EV_04.raw, ...Msp1EQ_01.raw, ...Msp1EQ_02.raw, ...Msp1EQ_03.raw, ...Msp1EQ_04.raw, ...Msp1OE_01.raw, ...Msp1OE_02.raw, ...Msp1OE_03.raw, ...Msp1OE_04.raw",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "The twelve names are the deposited raw files of the project, each listed once; no name was added, dropped or renamed.",
+      "locators": {
+        "files": "evidence/files.json, files[0-11]"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-12",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The specification declares ':spec-version: 2.0.0'; a new SDRF states v2.0.0.",
+      "locators": {
+        "spec": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc, :spec-version: line"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-12",
+      "value": "NT=base;VV=v2.0.0, NT=sample-metadata;VV=v2.0.0, NT=ms-proteomics;VV=v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "templates.yaml gives base 2.0.0, sample-metadata 2.0.0 and ms-proteomics 2.0.0 as their latest releases; no organism template exists for a yeast (only human, vertebrates, invertebrates and plants are released), and the study is label-free DDA bottom-up MS, so no experiment-layer template applies.",
+      "locators": {
+        "spec": "/opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml, entries base, sample-metadata, ms-proteomics"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-12",
+      "value": "sdrf-tools v0.1.0",
+      "source_ids": [
+        "tools"
+      ],
+      "evidence": "The file was assembled by sdrf-tools 0.1.0 (build from samples.tsv and technical.tsv) with values read from the sources cited in this manifest.",
+      "locators": {
+        "tools": "/opt/sdrf-skills/tools/__init__.py, __version__ = \"0.1.0\""
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-12",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "raw-methods",
+        "ols"
+      ],
+      "evidence": "The instrument method embedded in every deposited RAW file runs one experiment, 'FULL MS / DD-MS^2 (TOPN)', with a TopN MS2 scan event (Deukalion.TopN_MsMs) under a method named MaRa_HF_Top15_GRADIENT_180 min_50cm_4ul_newTF; a data-dependent, Top15 acquisition. PRIDE:0000627 is Data-dependent acquisition.",
+      "locators": {
+        "raw-methods": "evidence/raw_method_headers.txt, lines 'experiment' and 'method file'",
+        "ols": "evidence/ols_lookups.txt, PRIDE:0000627"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-12",
+      "value": "NT=Q Exactive HF;AC=MS:1002523",
+      "source_ids": [
+        "raw-methods",
+        "pride",
+        "ols"
+      ],
+      "evidence": "The RAW header of all twelve files names the instrument in the embedded method ('Method of Q Exactive HF') and the MS1/MS2 scan events are Q Exactive HF events (full MS 60,000 at 3e6 AGC, dd-MS^2 15,000 at 1e5 AGC, 1.4 m/z isolation). The PRIDE record's instrument dropdown (MS:1002523 Q Exactive HF) and the file-name token 'HF1' agree; there is no manuscript to contradict it.",
+      "locators": {
+        "raw-methods": "evidence/raw_method_headers.txt, line 'instrument'",
+        "pride": "evidence/pride.json, instruments[0]",
+        "ols": "evidence/ols_lookups.txt, MS:1002523"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] columns 1-2, rows 1-12",
+      "value": "NT=Trypsin;AC=MS:1001251 and NT=Lys-C;AC=MS:1001309",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "Co-digestion of the same sample with two enzymes: '25 ug of protein (equals 12.5 ul of the supernatant) was taken for trypsin and LysC digestion'. One column per enzyme.",
+      "locators": {
+        "pride": "evidence/pride.json, sampleProcessingProtocol",
+        "ols": "evidence/ols_lookups.txt, MS:1001251 and MS:1001309"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-12",
+      "value": "NT=label free sample;AC=MS:1002038",
+      "source_ids": [
+        "pride",
+        "txt7z"
+      ],
+      "evidence": "No labelling reagent appears in the sample processing protocol and the record lists no quantification method; the data processing protocol quantifies from MaxQuant LFQ intensities ('LFQ intensities were log2 transformed'), i.e. a label-free experiment. The deposited MaxQuant output holds no reporter-channel table.",
+      "locators": {
+        "pride": "evidence/pride.json, sampleProcessingProtocol and dataProcessingProtocol",
+        "txt7z": "evidence/txt7z_filelist.txt, FilesInfo"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-12",
+      "value": "1",
+      "source_ids": [
+        "pride",
+        "files"
+      ],
+      "evidence": "No fractionation step is described: the peptides were desalted on SDB-RPS stage tips and '4 ul of the resolubilized peptides' were separated on one 50 cm column. Each run is a single, unfractionated injection, so every row is fraction 1.",
+      "locators": {
+        "pride": "evidence/pride.json, sampleProcessingProtocol",
+        "files": "evidence/files.json, files[0-11] (12 runs, one file each)"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-12",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw-methods",
+        "ols"
+      ],
+      "evidence": "Every RAW file carries the same instrument method, whose MS2 scan event fragments in the HCD cell: <Fragmentation_HCD FullInternalName=\"decimal?\" EnergyType=\"normalized\">28</Fragmentation_HCD> with <Fragmentation_Source unit=\"eV\">0</Fragmentation_Source>. HCD is beam-type collision-induced dissociation (MS:1000422). No publication states a different method.",
+      "locators": {
+        "raw-methods": "evidence/raw_method_headers.txt, 'dd-MS^2 (TOPN)' block and the per-file list",
+        "ols": "evidence/ols_lookups.txt, MS:1000422"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-12",
+      "value": "28 NCE",
+      "source_ids": [
+        "raw-methods"
+      ],
+      "evidence": "The dd-MS^2 scan event of the method embedded in all twelve RAW files gives <Fragmentation_HCD EnergyType=\"normalized\">28</Fragmentation_HCD>, i.e. a normalized collision energy of 28.",
+      "locators": {
+        "raw-methods": "evidence/raw_method_headers.txt, per-file Fragmentation_HCD=28"
+      }
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent] rows 1-12",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "The lysis buffer of the protocol contains the reductant: '100 ul lysis buffer (6 M guanidinium chloride, 10 mM TCEP-HCl, 40 mM chloroacetamide, 100 mM Tris pH 8.5)'.",
+      "locators": {
+        "pride": "evidence/pride.json, sampleProcessingProtocol",
+        "ols": "evidence/ols_lookups.txt, PRIDE:0000609"
+      }
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-12",
+      "value": "NT=Chloroacetamide (ClAA);AC=PRIDE:0000600",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "The same lysis buffer carries the alkylating agent: '40 mM chloroacetamide' (used at 40 mM with 10 mM TCEP-HCl, so cysteine alkylation). PRIDE:0000600 is Chloroacetamide (ClAA).",
+      "locators": {
+        "pride": "evidence/pride.json, sampleProcessingProtocol",
+        "ols": "evidence/ols_lookups.txt, PRIDE:0000600"
+      }
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] columns 1-2, rows 1-12",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed and NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "pride",
+        "txt7z",
+        "ols"
+      ],
+      "evidence": "Carbamidomethyl (C, fixed) is the adduct of the chloroacetamide alkylation in the lysis buffer ('40 mM chloroacetamide'). The MaxQuant output archive holds exactly one modification-site table, txt/Oxidation (M)Sites.txt, and MaxQuant writes such a table for a variable modification of the search, so Oxidation (M) was the variable modification; no second Sites table exists, so no other variable modification was searched.",
+      "locators": {
+        "pride": "evidence/pride.json, sampleProcessingProtocol (chloroacetamide)",
+        "txt7z": "evidence/txt7z_filelist.txt, 'txt/Oxidation (M)Sites.txt'",
+        "ols": "evidence/ols_lookups.txt, UNIMOD:4 and UNIMOD:35"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "evidence/pride.json, identifiedPTMStrings[0]",
+            "value": "No PTMs are included in the dataset (PRIDE:0000398)"
+          },
+          {
+            "source_id": "txt7z",
+            "locator": "evidence/txt7z_filelist.txt, FilesInfo",
+            "value": "txt/Oxidation (M)Sites.txt - one modification-site table in the MaxQuant output"
+          }
+        ],
+        "chosen": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed and NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "No PTMs are included in the dataset (PRIDE:0000398)"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "identifiedPTMStrings is a submitter dropdown describing deposited PTM-site tables, not the search configuration. The search configuration is the MaxQuant run whose output is deposited, and that output contains an Oxidation (M) site table plus the chloroacetamide alkylation chemistry of the protocol."
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-12",
+      "value": "not available",
+      "source_ids": [
+        "pride",
+        "raw-methods",
+        "txt7z"
+      ],
+      "evidence": "No readable source states the precursor mass tolerance: the PRIDE protocols describe sample preparation and downstream statistics only, and the MaxQuant parameter file that states it (txt/parameters.txt) lies inside the solid LZMA2 block of txt.7z (690,949,092 bytes), which was not downloaded. The 'DD_mass_tolerance_ppm 10' in the RAW instrument method is the data-dependent MS2 mass tolerance of the acquisition, not a database-search tolerance, and is not used here.",
+      "locators": {
+        "pride": "evidence/pride.json, sampleProcessingProtocol and dataProcessingProtocol",
+        "raw-methods": "evidence/raw_method_headers.txt, 'DD settings' line",
+        "txt7z": "evidence/txt7z_filelist.txt, 'txt/parameters.txt'"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-12",
+      "value": "not available",
+      "source_ids": [
+        "pride",
+        "raw-methods",
+        "txt7z"
+      ],
+      "evidence": "No readable source states the fragment mass tolerance; it is set in the MaxQuant search whose parameters (txt/parameters.txt inside txt.7z) could not be read, and the MS2 resolution of the method (15,000) is an acquisition setting, not a search tolerance.",
+      "locators": {
+        "pride": "evidence/pride.json, dataProcessingProtocol",
+        "raw-methods": "evidence/raw_method_headers.txt, 'dd-MS^2 (TOPN)' block",
+        "txt7z": "evidence/txt7z_filelist.txt, 'txt/parameters.txt'"
+      }
+    },
+    {
+      "id": "factor-genotype",
+      "location": "factor value[genotype] rows 1-12",
+      "value": "EV, Msp1EQ, Msp1OE",
+      "source_ids": [
+        "files",
+        "pride"
+      ],
+      "evidence": "The compared variable is the Msp1 expression construct of the strain: the record describes 'mitochondrial proteome changes upon different Msp1 expression' and the statistics compare the empty vector control with the Msp1EQ and Msp1OE strains ('z-scores were calculated and centered to the wild type strain', 'affected mitochondrial proteins in the Msp1EQ or Msp1OE strains'). Each run is assigned by the condition token of its file name.",
+      "locators": {
+        "files": "evidence/files.json, files[0-11]",
+        "pride": "evidence/pride.json, projectDescription, sampleProcessingProtocol and dataProcessingProtocol"
+      }
+    }
+  ],
+  "limitations": [
+    "No publication is linked to the deposit: pride.json references is empty, doi is empty and submissionType is PARTIAL. The manuscript Methods, its supplementary files and any linked code or data repository were therefore unavailable, and every value rests on the PRIDE protocols, the deposited file names and the RAW headers.",
+    "The MaxQuant search parameters could not be read. txt/parameters.txt is inside txt.7z (690,949,092 bytes) in a solid LZMA2 block that cannot be extracted without reading the whole block, and the file exceeds the 524,288,000-byte download limit; ftp.pride.ebi.ac.uk stopped answering range requests after the header reads. Precursor and fragment mass tolerances are therefore 'not available', and parse_sdrf convert-openms stops on them (see PXD088671.validation.txt).",
+    "andromeda.7z (2,452,177,226 bytes) and txt.7z were not downloaded; only the file list of txt.7z was read from its end header. No result table (proteinGroups.txt, peptides.txt, summary.txt) was inspected, so nothing about the search was cross-checked against a result file.",
+    "comment[technical replicate] is omitted: no source states re-injections or repeat injections of the same culture, and the four runs per condition are independent cultures (biological replicates), so there is no technical replicate to number.",
+    "sdrf-tools curated (evidence/curated.txt) returned 'HTTP Error 403: rate limit exceeded', so no curated-lookup aid was available."
+  ],
+  "uncertainties": [
+    {
+      "column": "factor value[genotype]",
+      "reason": "The group labels are the file-name tokens EV / Msp1EQ / Msp1OE. The record confirms EV as the empty vector control and the other two as Msp1 expression strains, but no readable source says which construct Msp1EQ carries (endogenous-level expression or a point mutant), so the label was kept as deposited.",
+      "candidate_sources": [
+        "the study's publication (pride.json references is empty)",
+        "txt/experimentalDesignTemplate.txt inside txt.7z"
+      ]
+    },
+    {
+      "column": "comment[precursor mass tolerance]",
+      "reason": "The search tolerance is set in MaxQuant and stated only in txt/parameters.txt, which sits in an unreadable solid block of txt.7z; the value written is the sentinel, not a search setting.",
+      "candidate_sources": [
+        "txt/parameters.txt in https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD088671/txt.7z"
+      ]
+    },
+    {
+      "column": "comment[fragment mass tolerance]",
+      "reason": "Same as the precursor tolerance: only the MaxQuant parameter file states it, and that file could not be read.",
+      "candidate_sources": [
+        "txt/parameters.txt in https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD088671/txt.7z"
+      ]
+    },
+    {
+      "column": "comment[modification parameters]",
+      "reason": "Oxidation (M) as the variable modification is inferred from the single modification-site table in the MaxQuant output archive; the full modification list (and whether Acetyl (protein N-term) was also enabled) is stated only in txt/parameters.txt.",
+      "candidate_sources": [
+        "txt/parameters.txt in txt.7z",
+        "txt/summary.txt in txt.7z"
+      ]
+    }
+  ]
+}

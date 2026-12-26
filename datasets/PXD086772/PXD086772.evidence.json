@@ -1,0 +1,653 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD086772.sdrf.tsv",
+ "dataset": "PXD086772",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json (PRIDE project record for PXD086772: title, description, sampleProcessingProtocol, dataProcessingProtocol, structured fields)",
+   "sha256": "355f51b24865741c054cea29a4b2ec377aa39c960a806538d6ddac1582d8e58a"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json (PRIDE deposited file list with names and sizes)",
+   "sha256": "1dc1cd85291e94d49297810f161d4bf202462ab0d5c3ae60dd363350c6e3750b"
+  },
+  {
+   "id": "diann-log",
+   "kind": "search-output",
+   "location": "evidence/report.log.txt (deposited DIA-NN log with the command line actually run)",
+   "sha256": "a369c0014844287eaa5189c7e654885c55e05a7a05938862e3bd31d41215949a"
+  },
+  {
+   "id": "diann-stats",
+   "kind": "search-output",
+   "location": "evidence/report.stats.tsv (deposited DIA-NN per-file statistics)",
+   "sha256": "2442397b33acf2f51be6fc23cca963c84411053f82ecb1483e2ae58724857968"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "ontology",
+   "location": "sdrf-tools cellline lookup HEK293T -> Cellosaurus CVCL_0063 (tissue: Kidney; sex: Female; age: not available)"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "OLS lookups via sdrf-tools ols/verify: UBERON:0002113 kidney, CL:0000066 epithelial cell, CLO:0037372 HEK293T cell, CVCL_0063, PATO:0000461 normal, PRIDE:0000609, PRIDE:0000599, MS:1001251, MS:1001313, MS:1003356, MS:1000422, MS:1000484, PRIDE:0000450, PRIDE:0000312, UNIMOD:4, UNIMOD:35; DOID:0000018 not found"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics (templates.yaml, TERMS.tsv, dia-acquisition 1.1.0, cell-lines 1.1.0): template versions, reserved words, column value forms"
+  },
+  {
+   "id": "tools",
+   "kind": "specification",
+   "location": "sdrf-tools 2.0.0 (sdrf-pipelines 2.0.0) used to build and validate this SDRF (`pip show sdrf-pipelines` -> 2.0.0)"
+  },
+  {
+   "id": "prefill",
+   "kind": "raw-file",
+   "location": "PXD086772.prefill.json (values the pipeline extracted from the PRIDE record and from the Thermo instrument method embedded in the deposited RAW files)"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-16",
+   "value": "HEK293T_iTSA_DMSO_1 ... HEK293T_OA_iTSA_Drug_4",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "The deposit holds 16 raw runs; each run is one lysate aliquot, so each deposited run is one source. The source names combine the cell line with the run's own name (iTSA/OA_iTSA, DMSO/Drug, replicate 1-4) given by the file names.",
+   "locators": {
+    "files": "files.json \"files\": the 16 .raw names"
+   }
+  },
+  {
+   "location": "characteristics[sample type] rows 1-16",
+   "value": "study sample",
+   "source_ids": [
+    "files",
+    "pride"
+   ],
+   "evidence": "All 16 deposited runs are experimental study samples; the deposit names no blank, QC, calibration or pooled run (files.json lists only the 16 .raw files plus search output).",
+   "locators": {
+    "files": "files.json \"files\"",
+    "pride": "pride.json submissionType=PARTIAL, no QC/standard sample in the record"
+   }
+  },
+  {
+   "location": "characteristics[organism] rows 1-16",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "ols"
+   ],
+   "evidence": "The PRIDE record states Homo sapiens (NEWT:9606) as the organism of the project; the HEK293T cell line is human (Cellosaurus organism Homo sapiens).",
+   "locators": {
+    "pride": "pride.json organisms[0] = NEWT:9606 Homo sapiens (human); sampleAttributes organism NEWT:9606",
+    "ols": "NCBITaxon matches 'Homo sapiens'"
+   }
+  },
+  {
+   "location": "characteristics[organism part] rows 1-16",
+   "value": "kidney",
+   "source_ids": [
+    "cellosaurus",
+    "ols",
+    "pride"
+   ],
+   "evidence": "The samples are HEK293T lysates; HEK293T (Cellosaurus CVCL_0063) derives from human embryonic kidney, so its tissue of origin is kidney (UBERON:0002113). The PRIDE dropdown gives 'Cell culture' (BTO:0000214) and 'Epithelial cell' (CL:0000066), neither of which is an organism part.",
+   "locators": {
+    "cellosaurus": "sdrf-tools cellline lookup HEK293T -> 'Tissue: Kidney'",
+    "ols": "UBERON:0002113 'kidney'",
+    "pride": "pride.json sampleAttributes organism part = BTO:0000214 cell culture / CL:0000066 epithelial cell"
+   },
+   "id": "organism_part",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "value": "cell culture",
+      "locator": "pride.json organismParts[1] BTO:0000214"
+     },
+     {
+      "source_id": "pride",
+      "value": "epithelial cell",
+      "locator": "pride.json organismParts[0] CL:0000066 (a cell type, listed under organism part)"
+     },
+     {
+      "source_id": "cellosaurus",
+      "value": "Kidney",
+      "locator": "sdrf-tools cellline lookup HEK293T, line 'Tissue: Kidney'"
+     }
+    ],
+    "chosen": "kidney",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "cell culture"
+     },
+     {
+      "source_id": "pride",
+      "value": "epithelial cell"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "BTO:0000214 'cell culture' is not an organism part and CL:0000066 'epithelial cell' is a cell type (recorded in characteristics[cell type]); the tissue of a cell line is taken from Cellosaurus."
+   }
+  },
+  {
+   "location": "characteristics[cell type] rows 1-16",
+   "value": "epithelial cell",
+   "source_ids": [
+    "pride",
+    "ols"
+   ],
+   "evidence": "The PRIDE sample attributes give CL:0000066 epithelial cell for these HEK293T samples.",
+   "locators": {
+    "pride": "pride.json sampleAttributes organism part value CL:0000066 epithelial cell; organismParts[0]",
+    "ols": "CL:0000066 'epithelial cell'"
+   }
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-16",
+   "value": "1-4",
+   "source_ids": [
+    "files",
+    "pride"
+   ],
+   "evidence": "Each treatment x protocol group has four lysate aliquots numbered 1-4 in the deposited file names, described by the record as n = 4 per group.",
+   "locators": {
+    "files": "files.json: iTSA_DMSO_1..4, iTSA_Drug_1..4, OA_iTSA_DMSO_1..4, OA_iTSA_Drug_1..4",
+    "pride": "pride.json dataProcessingProtocol: 'Welch's t-test was used to compare normalized intensities between CsA-treated and DMSO control samples (n = 4 per group)'"
+   }
+  },
+  {
+   "location": "characteristics[disease] rows 1-16",
+   "value": "normal",
+   "source_ids": [
+    "pride",
+    "ols",
+    "spec"
+   ],
+   "evidence": "The PRIDE record marks the samples disease free. The accession the dropdown carries (DOID:0000018 'disease free') does not resolve, and the specification says to use 'normal' (PATO:0000461) for healthy samples, so the healthy state is recorded as 'normal'.",
+   "locators": {
+    "pride": "pride.json diseases[0] = DOID:0000018 'Disease free'; sampleAttributes disease DOID:0000018",
+    "ols": "sdrf-tools verify DOID:0000018 -> 'Accession DOID:0000018 not found in OLS'; OLS doid search for 'disease free' returns no such term; PATO:0000461 'normal' resolves",
+    "spec": "TERMS.tsv characteristics[disease]: 'Disease state of the sample (use \\'normal\\' from PATO for healthy samples)'"
+   },
+   "id": "disease",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "value": "disease free",
+      "locator": "pride.json diseases[0] DOID:0000018"
+     },
+     {
+      "source_id": "ols",
+      "value": "PATO:0000461 normal",
+      "locator": "sdrf-tools verify / ols: DOID:0000018 not found, PATO:0000461 resolves"
+     }
+    ],
+    "chosen": "normal",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "disease free"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The semantics are unchanged (healthy cell line). DOID:0000018 is not resolvable in OLS, so the PATO term the specification names for healthy samples is used."
+   }
+  },
+  {
+   "location": "characteristics[material type] rows 1-16",
+   "value": "cell line",
+   "source_ids": [
+    "pride",
+    "cellosaurus"
+   ],
+   "evidence": "The samples are lysates of the HEK293T cell line ('HEK293T cell lysates were incubated with DMSO (vehicle) or 20 uM CsA'), and the record files the material under 'Cell culture'.",
+   "locators": {
+    "pride": "pride.json sampleProcessingProtocol: 'HEK293T cell lysates were incubated with DMSO (vehicle) or 20 uM CsA'; organismParts BTO:0000214 cell culture",
+    "cellosaurus": "Cellosaurus CVCL_0063 HEK293T"
+   }
+  },
+  {
+   "location": "characteristics[treatment] rows 1-16",
+   "value": "Dimethyl Sulfoxide (control runs); cyclosporin A (drug runs)",
+   "source_ids": [
+    "pride",
+    "ols",
+    "files"
+   ],
+   "evidence": "The protocol says the HEK293T lysates were incubated with DMSO (vehicle) or 20 uM CsA for 1 h; the deposited file names split the runs into DMSO and Drug, so DMSO runs are the vehicle controls and Drug runs the CsA-treated samples.",
+   "locators": {
+    "pride": "pride.json sampleProcessingProtocol: 'HEK293T cell lysates were incubated with DMSO (vehicle) or 20 uM CsA, at a final DMSO concentration of 1%, for 1 h at room temperature'",
+    "files": "files.json: *_DMSO_1..4.raw and *_Drug_1..4.raw",
+    "ols": "DMSO = NCIT:C437 'Dimethyl Sulfoxide'; cyclosporin A = CHEBI:4031"
+   }
+  },
+  {
+   "location": "characteristics[sex] rows 1-16",
+   "value": "female",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus records the sex of the HEK293T donor as female.",
+   "locators": {
+    "cellosaurus": "sdrf-tools cellline lookup HEK293T: 'Age: not available, Sex: Female'"
+   }
+  },
+  {
+   "location": "characteristics[cell line] rows 1-16",
+   "value": "HEK293T cell",
+   "source_ids": [
+    "cellosaurus",
+    "ols",
+    "pride"
+   ],
+   "evidence": "The samples are HEK293T cells; the ontology label for the cell line in CLO is 'HEK293T cell' (CLO:0037372), and the record's keyword list names Hek293t.",
+   "locators": {
+    "cellosaurus": "Cellosaurus CVCL_0063, name HEK293T",
+    "ols": "CLO:0037372 'HEK293T cell'",
+    "pride": "pride.json keywords: 'Hek293t'"
+   }
+  },
+  {
+   "location": "characteristics[cellosaurus accession] rows 1-16",
+   "value": "CVCL_0063",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus gives HEK293T the accession CVCL_0063 (exact match, confidence 1.00).",
+   "locators": {
+    "cellosaurus": "sdrf-tools cellline lookup HEK293T: 'Cellosaurus: HEK293T (CVCL_0063)'"
+   }
+  },
+  {
+   "location": "characteristics[cellosaurus name] rows 1-16",
+   "value": "HEK293T",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus official name for CVCL_0063 is HEK293T.",
+   "locators": {
+    "cellosaurus": "sdrf-tools cellline lookup HEK293T: 'Cellosaurus: HEK293T (CVCL_0063)'"
+   }
+  },
+  {
+   "location": "characteristics[assay variant] rows 1-16",
+   "value": "iTSA (8 runs); OA-iTSA (8 runs)",
+   "source_ids": [
+    "files",
+    "pride"
+   ],
+   "evidence": "The deposited file names carry the assay variant as a prefix (iTSA_* vs OA_iTSA_*), and the record compares the oxidation-assisted protocol with conventional iTSA in parallel on the same lysates.",
+   "locators": {
+    "files": "files.json: iTSA_DMSO_*/iTSA_Drug_* vs OA_iTSA_DMSO_*/OA_iTSA_Drug_*",
+    "pride": "pride.json projectDescription: 'OA-iTSA and conventional iTSA were compared parallel'; sampleProcessingProtocol sections 'Isothermal shift assay sample preparation' and 'OA-iTSA sample preparation'"
+   }
+  },
+  {
+   "location": "assay name rows 1-16",
+   "value": "iTSA_DMSO_1 ... OA_iTSA_Drug_4 (file stem)",
+   "source_ids": [
+    "files",
+    "spec"
+   ],
+   "evidence": "The build step takes the assay name from the deposited file stem; each run is a separate injection of one source.",
+   "locators": {
+    "files": "files.json \"files\"",
+    "spec": "sdrf-tools build: assay name from the file stem unless overridden"
+   }
+  },
+  {
+   "location": "technology type rows 1-16",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The technology layer of the SDRF is ms-proteomics; the build step writes the technology type the template declares for it.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/sdrf-templates/ms-proteomics/2.0.0 (technology type = proteomic profiling by mass spectrometry)"
+   }
+  },
+  {
+   "location": "comment[data file] rows 1-16",
+   "value": "the 16 deposited .raw names (iTSA_DMSO_1.raw ... OA_iTSA_Drug_4.raw)",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "The 16 raw run names are exactly the deposited run files; the deposit is not zipped, so the names are the file names themselves.",
+   "locators": {
+    "files": "files.json \"files\""
+   }
+  },
+  {
+   "location": "comment[sdrf version] all rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "A new SDRF declares specification version 2.0.0; the core templates (base, sample-metadata, ms-proteomics) are at their released 2.0.0.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/README.adoc :spec-version: 2.0.0; templates.yaml base/sample-metadata/ms-proteomics latest 2.0.0"
+   }
+  },
+  {
+   "location": "comment[sdrf template] all rows",
+   "value": "NT=base;VV=v2.0.0 | NT=sample-metadata;VV=v2.0.0 | NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0 | NT=cell-lines;VV=v1.1.0 | NT=dia-acquisition;VV=v1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Template choice: MS bottom-up proteomics (ms-proteomics), human cell line (human + cell-lines), DIA acquisition (dia-acquisition); each at the latest released version in templates.yaml.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml: base 2.0.0, sample-metadata 2.0.0, ms-proteomics 2.0.0, human 1.1.0, cell-lines 1.1.0, dia-acquisition 1.1.0"
+   }
+  },
+  {
+   "location": "comment[sdrf annotation tool] all rows",
+   "value": "NT=sdrf-tools;VV=v2.0.0",
+   "source_ids": [
+    "tools"
+   ],
+   "evidence": "The SDRF was written by sdrf-tools (sdrf-pipelines 2.0.0) from samples.tsv/technical.tsv, with the values curated against the deposit as recorded in this manifest.",
+   "locators": {
+    "tools": "pip show sdrf-pipelines -> 2.0.0; parse_sdrf --version -> 2.0.0"
+   }
+  },
+  {
+   "location": "comment[proteomics data acquisition method] all rows",
+   "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+   "source_ids": [
+    "pride",
+    "diann-log"
+   ],
+   "evidence": "The protocol states 'Data were acquired in data-independent acquisition (DIA) mode', the record's experiment type is Data-independent acquisition, and the deposited search log is a DIA-NN run over 16 DIA files.",
+   "locators": {
+    "pride": "pride.json experimentTypes PRIDE:0000450; sampleProcessingProtocol: 'Data were acquired in data-independent acquisition (DIA) mode'",
+    "diann-log": "report.log.txt line 1: DIA-NN run; '4002 MS1 and 196098 MS2 scans in 4002 (inferred) and 4002 (encoded) cycles'"
+   }
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "NT=Orbitrap Ascend;AC=MS:1003356",
+   "source_ids": [
+    "pride",
+    "diann-log",
+    "prefill"
+   ],
+   "evidence": "The PRIDE record's instrument is Orbitrap Ascend (MS:1003356) and the protocol text names an 'Orbitrap Ascend Tribrid mass spectrometer (Tune application version 4.2.4321)'; the DIA-NN log reports the matching Orbitrap MS2 resolution of 15000.",
+   "locators": {
+    "pride": "pride.json instruments[0] MS:1003356 Orbitrap Ascend; sampleProcessingProtocol: 'analyzed with an Orbitrap Ascend Tribrid mass spectrometer (Tune application version 4.2.4321; Thermo Scientific)'",
+    "diann-log": "report.log.txt: 'the MS2 mass accuracy setting (15 ppm) deviates ... for the Orbitrap resolution of this run (15000)'",
+    "prefill": "PXD086772.prefill.json instrument[0] (basis record, MS:1003356)"
+   }
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "pride",
+    "diann-log",
+    "ols"
+   ],
+   "evidence": "The samples were digested with trypsin ('Proteins were digested with trypsin at a trypsin/protein ratio of 1:50 to 1:100 for 16 h'); the search used trypsin specificity with up to two missed cleavages.",
+   "locators": {
+    "pride": "pride.json sampleProcessingProtocol: 'Proteins were digested with trypsin at a trypsin/protein ratio of 1:50 to 1:100 for 16 h'; dataProcessingProtocol: 'Trypsin/P specificity with up to two missed cleavages'",
+    "diann-log": "report.log.txt command line: '--cut K*,R* --missed-cleavages 2'; 'In silico digest will involve cuts at K*,R*'",
+    "ols": "MS:1001251 'Trypsin'; MS:1001313 'Trypsin/P'"
+   },
+   "id": "cleavage_agent",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "value": "trypsin (digest reagent)",
+      "locator": "pride.json sampleProcessingProtocol, FASP paragraph"
+     },
+     {
+      "source_id": "pride",
+      "value": "Trypsin/P specificity",
+      "locator": "pride.json dataProcessingProtocol, search settings sentence"
+     },
+     {
+      "source_id": "diann-log",
+      "value": "--cut K*,R* (Trypsin/P)",
+      "locator": "report.log.txt line 9, DIA-NN command line"
+     }
+    ],
+    "chosen": "NT=Trypsin;AC=MS:1001251",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Trypsin/P specificity"
+     },
+     {
+      "source_id": "diann-log",
+      "value": "--cut K*,R* (Trypsin/P)"
+     }
+    ],
+    "rule": "preparation",
+    "status": "resolved",
+    "note": "Trypsin/P (MS:1001313) is the search specificity of the same enzyme; comment[cleavage agent details] names the digest reagent, which both the protocol and DIA-NN's K/R cut describe as trypsin."
+   }
+  },
+  {
+   "location": "comment[label] all rows",
+   "value": "label free sample",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "The record's quantification method is label free (PRIDE:0000312) and no reagent (TMT/iTRAQ/SILAC) is named anywhere in the deposit.",
+   "locators": {
+    "pride": "pride.json quantificationMethods[0] PRIDE:0000312 Label free; no labelling step in sampleProcessingProtocol"
+   }
+  },
+  {
+   "location": "comment[fraction identifier] all rows",
+   "value": "1",
+   "source_ids": [
+    "files",
+    "diann-log"
+   ],
+   "evidence": "No fractionation is described and each sample is a single injection: one raw file per sample, 16 runs for 16 samples in the search log.",
+   "locators": {
+    "files": "files.json: 16 .raw files, one per sample, no fraction numbering",
+    "diann-log": "report.log.txt: '16 files will be processed', each run listed once"
+   }
+  },
+  {
+   "location": "comment[dissociation method] all rows",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "prefill",
+    "pride",
+    "ols"
+   ],
+   "evidence": "The instrument method embedded in the deposited raw files sets ActivationType = HCD (beam-type CID), and the protocol states that precursors were fragmented by higher-energy collisional dissociation (HCD) at 26% NCE.",
+   "locators": {
+    "prefill": "PXD086772.prefill.json dissociation_method: basis raw, evidence 'ActivationType = HCD' in OA_iTSA_Drug_3.raw and iTSA_DMSO_2.raw, ambiguous=false",
+    "pride": "pride.json sampleProcessingProtocol: 'Precursors were fragmented by higher-energy collisional dissociation (HCD) at a normalized collision energy of 26%'",
+    "ols": "MS:1000422 'beam-type collision-induced dissociation' (the HCD term)"
+   }
+  },
+  {
+   "location": "comment[collision energy] all rows",
+   "value": "26% NCE",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "The protocol states a normalized collision energy of 26% for the HCD fragmentation.",
+   "locators": {
+    "pride": "pride.json sampleProcessingProtocol: 'Precursors were fragmented by higher-energy collisional dissociation (HCD) at a normalized collision energy of 26%'"
+   }
+  },
+  {
+   "location": "comment[precursor mass tolerance] all rows",
+   "value": "10 ppm",
+   "source_ids": [
+    "pride",
+    "diann-log"
+   ],
+   "evidence": "The protocol sets the MS1 mass accuracy to 10 ppm, and the DIA-NN run set --mass-acc-ms1 10 (1e-05).",
+   "locators": {
+    "pride": "pride.json dataProcessingProtocol: 'MS1 and MS2 mass accuracies were set to 10 and 15 ppm, respectively'",
+    "diann-log": "report.log.txt: '--mass-acc 15 --mass-acc-ms1 10'; 'Mass accuracy will be fixed to 1.5e-05 (MS2) and 1e-05 (MS1)'"
+   }
+  },
+  {
+   "location": "comment[fragment mass tolerance] all rows",
+   "value": "15 ppm",
+   "source_ids": [
+    "pride",
+    "diann-log"
+   ],
+   "evidence": "The protocol sets the MS2 mass accuracy to 15 ppm, and the DIA-NN run set --mass-acc 15 (1.5e-05).",
+   "locators": {
+    "pride": "pride.json dataProcessingProtocol: 'MS1 and MS2 mass accuracies were set to 10 and 15 ppm, respectively'",
+    "diann-log": "report.log.txt: '--mass-acc 15'; 'Modification ... Mass accuracy will be fixed to 1.5e-05 (MS2)'; the run warning quotes the 15 ppm MS2 setting"
+   }
+  },
+  {
+   "location": "comment[reduction reagent] all rows",
+   "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+   "source_ids": [
+    "pride",
+    "ols"
+   ],
+   "evidence": "The protocol reduces the samples with TCEP (10 mM, 30 min) in the FASP step.",
+   "locators": {
+    "pride": "pride.json sampleProcessingProtocol: 'reduced with TCEP (10 mM, 30 min)'",
+    "ols": "PRIDE:0000609 'Tris(2-carboxyethyl)phosphine (TCEP)'"
+   }
+  },
+  {
+   "location": "comment[alkylation reagent] all rows",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "pride",
+    "ols"
+   ],
+   "evidence": "The protocol alkylates with IAM (50 mM, 30 min); the search fixes carbamidomethylation of cysteine, which iodoacetamide produces.",
+   "locators": {
+    "pride": "pride.json sampleProcessingProtocol: 'alkylated with IAM (50 mM, 30 min)'; dataProcessingProtocol: 'Carbamidomethylation of cysteine was set as a fixed modification'",
+    "ols": "PRIDE:0000599 'Iodoacetamide (IAA)'"
+   }
+  },
+  {
+   "location": "comment[modification parameters] all rows",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "pride",
+    "diann-log",
+    "ols"
+   ],
+   "evidence": "The search fixed carbamidomethylation of cysteine and left methionine oxidation variable (up to three variable modifications); the DIA-NN command line carries --unimod4 and a variable UniMod:35 at M.",
+   "locators": {
+    "pride": "pride.json dataProcessingProtocol: 'Carbamidomethylation of cysteine was set as a fixed modification and methionine oxidation as a variable modification, with up to three variable modifications per peptide'; identifiedPTMStrings MOD:00397, UNIMOD:35",
+    "diann-log": "report.log.txt: '--unimod4 ... --var-mods 3 --var-mod UniMod:35,15.994915,M'; 'Cysteine carbamidomethylation enabled as a fixed modification'",
+    "ols": "UNIMOD:4 Carbamidomethyl, UNIMOD:35 Oxidation"
+   }
+  },
+  {
+   "location": "comment[ms2 mass analyzer] all rows",
+   "value": "NT=orbitrap;AC=MS:1000484",
+   "source_ids": [
+    "pride",
+    "ols"
+   ],
+   "evidence": "MS2 spectra were collected in an Orbitrap at a resolution of 15,000 (the DIA-NN log also reports the Orbitrap MS2 resolution 15000).",
+   "locators": {
+    "pride": "pride.json sampleProcessingProtocol: 'MS2 spectra were collected over an m/z range of 145-1,450 at an Orbitrap resolution of 15,000'",
+    "ols": "MS:1000484 'orbitrap'"
+   }
+  },
+  {
+   "location": "comment[scan window lower limit] all rows",
+   "value": "400",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "The DIA method starts at 400 m/z: MS1 spectra were collected over 400-900 m/z and the 50 sequential 10-m/z DIA windows span that precursor range.",
+   "locators": {
+    "pride": "pride.json sampleProcessingProtocol: 'MS1 spectra were collected in profile mode over an m/z range of 400-900'; 'Precursors were isolated by the quadrupole using 50 sequential 10-m/z DIA windows with a 1-m/z overlap'"
+   }
+  },
+  {
+   "location": "comment[scan window upper limit] all rows",
+   "value": "900",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "The DIA method ends at 900 m/z: the precursor range is 400-900 m/z (also the DIA-NN --min-pr-mz 400 --max-pr-mz 900).",
+   "locators": {
+    "pride": "pride.json sampleProcessingProtocol: 'MS1 spectra were collected ... over an m/z range of 400-900'; dataProcessingProtocol: 'a precursor m/z range of 400-900'"
+   }
+  },
+  {
+   "location": "comment[isolation window width] all rows",
+   "value": "10",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "The protocol states 50 sequential 10-m/z DIA windows with a 1-m/z overlap.",
+   "locators": {
+    "pride": "pride.json sampleProcessingProtocol: 'Precursors were isolated by the quadrupole using 50 sequential 10-m/z DIA windows with a 1-m/z overlap'"
+   }
+  },
+  {
+   "location": "factor value[treatment] rows 1-16",
+   "value": "Dimethyl Sulfoxide (control runs); cyclosporin A (drug runs)",
+   "source_ids": [
+    "pride",
+    "files"
+   ],
+   "evidence": "The compared variable of the study is CsA treatment against the DMSO vehicle control; the deposited file names assign each run to DMSO or Drug.",
+   "locators": {
+    "pride": "pride.json sampleProcessingProtocol: 'HEK293T cell lysates were incubated with DMSO (vehicle) or 20 uM CsA'; dataProcessingProtocol: 'Fold changes were calculated as the ratio of mean normalized intensities (CsA/DMSO), and Welch's t-test was used to compare normalized intensities between CsA-treated and DMSO control samples (n = 4 per group)'",
+    "files": "files.json: *_DMSO_* vs *_Drug_* run names"
+   }
+  },
+  {
+   "location": "factor value[assay variant] rows 1-16",
+   "value": "iTSA (8 runs); OA-iTSA (8 runs)",
+   "source_ids": [
+    "pride",
+    "files"
+   ],
+   "evidence": "The second compared variable is the assay protocol: conventional iTSA against oxidation-assisted iTSA, run in parallel on aliquots of the same lysates.",
+   "locators": {
+    "pride": "pride.json projectDescription: 'OA-iTSA and conventional iTSA were compared parallel using the well-studied immunosuppressive drug, cyclosporin A (CsA), and the proteins in a HEK293T cell lysate'",
+    "files": "files.json: iTSA_* vs OA_iTSA_* run names"
+   }
+  }
+ ],
+ "limitations": [
+  "No publication is linked to the project: pride.json has an empty doi and an empty references list, so no manuscript or supplement existed to check the submitter's protocols against; every method fact here comes from the PRIDE record's own protocols.",
+  "The instrument was not verified against a RAW header: the deposited raw files are 1.5-2.6 GB, above the download limit (524288000 bytes). The PRIDE dropdown (Orbitrap Ascend, MS:1003356) and the protocol text (Orbitrap Ascend Tribrid) agree, and the deposited DIA-NN log is consistent with it.",
+  "comment[technical replicate] is left out: the deposit gives no evidence of repeat injections of the same sample, and '1' may not be used as a placeholder.",
+  "characteristics[age], characteristics[passage number] and characteristics[culture medium] are 'not available': neither the PRIDE record nor Cellosaurus states the donor age or the culture conditions of these lysates.",
+  "comment[chromatography duration] is not written: the protocol gives the planned 136 min acquisition method, which the specification's column explicitly excludes (it wants the observed retention-time span, not the gradient length), and no observed span was computed.",
+  "The deposited DIA-NN log (evidence/report.log.txt) was the search-parameter source that confirms the tolerances and modifications; it is a log, not a parameter file, but it prints the full command line actually run."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[scan window lower limit], comment[scan window upper limit]",
+   "reason": "The protocol states the MS1 range 400-900 m/z and 50 sequential 10-m/z DIA windows; the per-window boundaries themselves (and hence whether the windows span exactly 400-900) are derived, not quoted.",
+   "candidate_sources": "the instrument method embedded in a deposited RAW file (DIA window list), which exceeds the download limit for this task"
+  },
+  {
+   "column": "characteristics[treatment], factor value[treatment]",
+   "reason": "The deposit names the groups 'DMSO' and 'Drug' in the file names and 'DMSO (vehicle) or 20 uM CsA' in the protocol; that 'Drug' means cyclosporin A is inferred from the protocol description, not stated per run.",
+   "candidate_sources": "evidence/report.stats.tsv (file names only) and the deposited report.pg_matrix.tsv column headers (D:\\OA_iTSA paths), which give no further treatment labels"
+  }
+ ]
+}

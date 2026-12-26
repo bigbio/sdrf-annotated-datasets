@@ -1,0 +1,528 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD017232.sdrf.tsv",
+  "artifact_sha256": "e9f66072fa9849a484e124c06dcd4e46adc80d6de2170e9cc64ccf3cd1e6a2cc",
+  "dataset": "PXD017232",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD017232 (copy: evidence/pride.json)",
+      "sha256": "fdd5c8682c78ffe18903f9fddde0394aa023397aeccadea859792e11fd449f80"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD017232/files (copy: evidence/files.json)",
+      "sha256": "457ae68c2af2e563b016b3769afca9a35a255a905bf423f83bd92777980fbe08"
+    },
+    {
+      "id": "article",
+      "kind": "publication",
+      "location": "PMC8014997, doi:10.1074/mcp.RA120.002174, PMID 32651226 (Europe PMC full text, copy: evidence/manuscript.txt)",
+      "sha256": "6ddc4597dd01f3848be86249f85acab08793b05dcd7f896a25ee7fe29f774a82"
+    },
+    {
+      "id": "raw-tmt1",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/07/PXD017232/PR484_JH_TMT1_1_7.raw (HTTP range reads: first 8 MiB and last 2 MiB)"
+    },
+    {
+      "id": "unimod",
+      "kind": "ontology",
+      "location": "https://www.unimod.org/obo/unimod.obo (UNIMOD:737 TMT6plex, UNIMOD:4 Carbamidomethyl, UNIMOD:35 Oxidation; each verified with `sdrf-tools ols`)"
+    },
+    {
+      "id": "pride-ontology",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/ontologies/pride (label and reagent accessions PRIDE:0000516, 0000519, 0000518, 0000522, 0000521, 0000525, 0000524, 0000528, 0000527, 0000529, 0000609, 0000599, 0000553, 0000627; each verified with `sdrf-tools ols`)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc (:spec-version: v2.0.0) and TERMS.tsv"
+    },
+    {
+      "id": "protein-xlsx",
+      "kind": "supplementary",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/07/PXD017232/PR484_JH_TMT2_1_7_6_12_IEF_Mudpit_HT_protein.xlsx (copy: evidence/PR484_JH_TMT2_1_7_6_12_IEF_Mudpit_HT_protein.xlsx)",
+      "sha256": "ea784f0a0929a17e32d19bfa68351641e9b843a0e928d9e3e50218fa3b9a14b9"
+    },
+    {
+      "id": "raw-qc",
+      "kind": "raw-file",
+      "location": "prideQC raw-file QC of the 36 deposited .raw files (PXD017232.checks.md, section 'Raw-file QC comparison'): comment[instrument] observed 'Orbitrap Velos Pro' in 36 of 36 files. Files: https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/07/PXD017232/PR484_JH_TMT{1..6}_{1_7,2_8,3_9,4_10,5_11,6_12}.raw (this round also range-read the first 3 MiB of PR484_JH_TMT1_1_7.raw, copy: revised/downloads/hdr.raw.part)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-name-scheme",
+      "location": "source name rows 1-360",
+      "value": "P<participant>_<compound><concentration>ppm_R<repeat> for the 48 experimental samples; P<participant>_unstimulated_pool_TMT<batch> for the six separately labelled aliquots of each of the two pooled unstimulated controls",
+      "source_ids": [
+        "article",
+        "pride-files"
+      ],
+      "evidence": "Table III names the sample in every channel as 'Participant #.Repeat #' (e.g. '2.2' = participant 2, repeat 2) and '1.P' / '2.P' for the pooled unstimulated controls of participants 1 and 2; the article adds that the 48 experimental samples are the post-rinse WMS samples of eight conditions with three repeats each for two participants. The study has exactly two unstimulated pools ('The 24 unstimulated samples from each of the two participants (48 in total) were pooled into two unstimulated pools, one for each participant'), labelled once in each of the six TMT10plex batches. Each of the six aliquots of one pool needs its own source name because the tooling cannot express one source labelled six times: `sdrf-tools build` exits 2 with \"build refused: samples.tsv: two rows for source 'P1_unstimulated_pool' share biological replicate 'pooled', technical replicate 1 and fraction 1 (files 'PR484_JH_TMT1_1_7.raw' and 'PR484_JH_TMT2_1_7.raw')\" when the six aliquots share one source name, and giving them technical replicate 1-6 builds but makes `sdrf-tools structure` exit 1 (\"technical-replicate-varies-within-file ... 30 data file(s) carry more than one technical replicate value\", \"technical-replicate-not-contiguous ... 40 sample(s) number technical replicates with a gap or not from 1\"). The two-pool identity therefore stays visible through characteristics[individual] = participant_1/participant_2 with characteristics[sample type] = reference, characteristics[pooled sample] = pooled and characteristics[treatment] = unstimulated, which select the two biological pools, not twelve; the batch stays visible in assay name and comment[data file].",
+      "locators": {
+        "article": "Table III (tblIII), columns 'Sample ID (Participant #.Repeat #)' and 'TMT 10plex 1'..'TMT 10plex 6'; Methods, Experimental Design and Statistical Rationale",
+        "pride-files": "36 raw files PR484_JH_TMT{1..6}_{1_7,2_8,3_9,4_10,5_11,6_12}.raw"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-360",
+      "value": "study sample for the 48 post-rinse WMS samples; reference for the pooled unstimulated controls",
+      "source_ids": [
+        "article"
+      ],
+      "evidence": "'Forty eight experimental samples consisting of WMS produced after mouth rinsing were split randomly across six TMT10plex batches with each batch containing two controls consisting of pooled unstimulated saliva from each participant'. The 48 experimental samples are the study samples; the pools serve as the per-batch reference ('TMT intensities were normalized ... to the geomean of the two standard values for each peptide'), so they are typed 'reference', a child of PRIDE:0000895.",
+      "locators": {
+        "article": "Methods, Experimental Design and Statistical Rationale; Methods, Quantitative MS Data Analysis"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-360",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "article"
+      ],
+      "evidence": "The deposit record gives organism 'Homo sapiens' (NCBITaxon:9606); the article analyses human whole mouth saliva from two volunteers.",
+      "locators": {
+        "pride": "organism",
+        "article": "Methods, Experimental Design and Statistical Rationale"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-360",
+      "value": "saliva",
+      "source_ids": [
+        "article",
+        "pride"
+      ],
+      "evidence": "All samples are whole mouth saliva (WMS): 'One minute of unstimulated WMS was collected', 'saliva samples were transferred to ice cooled 1.5 ml microtube'. Saliva is UBERON:0001836; the value is written bare because sample characteristics carry no NT=/AC= form.",
+      "locators": {
+        "article": "Methods, WMS Saliva Collection; Methods, Proteomics Study of TRP Agonist Stimulation on Two Subjects",
+        "pride": "organism part: Saliva (BTO:0001202)"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-360",
+      "value": "normal",
+      "source_ids": [
+        "article",
+        "pride"
+      ],
+      "evidence": "The donors are 'two male volunteers of ages 24 and 27' who gave informed consent for a mouth-rinse study; neither the article nor the deposit record reports a disease, a patient group or a clinical condition, so the samples carry PATO:0000461 'normal' rather than a disease term.",
+      "locators": {
+        "article": "Methods, Experimental Design and Statistical Rationale; Methods, Ethics",
+        "pride": "no disease field in the project record"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-360",
+      "value": "male",
+      "source_ids": [
+        "article"
+      ],
+      "evidence": "'the proteome of 60 WMS samples, obtained from two male volunteers of ages 24 and 27'.",
+      "locators": {
+        "article": "Methods, Experimental Design and Statistical Rationale"
+      }
+    },
+    {
+      "id": "individual",
+      "location": "characteristics[individual] rows 1-360",
+      "value": "participant_1 / participant_2",
+      "source_ids": [
+        "article"
+      ],
+      "evidence": "Table III prefixes every sample ID with the participant number ('1.P', '2.P', '2.2', '1.3') and the article reports 'two participants' with eight conditions and three experimental repeats each; the two donors are therefore identified as participant_1 and participant_2.",
+      "locators": {
+        "article": "Table III (tblIII), column 'Sample ID (Participant #.Repeat #)'; Methods, Experimental Design and Statistical Rationale"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-360",
+      "value": "1, 2 or 3 for the experimental samples; pooled for the pooled controls",
+      "source_ids": [
+        "article"
+      ],
+      "evidence": "'The 48 WMS samples were collected from two participants after being exposed to eight conditions each with three experimental repeats'; the repeat digit of each Table III sample ID is that replicate. The pooled controls are 'pooled': each combines the 24 unstimulated collections of one participant, so they have no replicate index of their own.",
+      "locators": {
+        "article": "Methods, Experimental Design and Statistical Rationale; Table III (tblIII)"
+      }
+    },
+    {
+      "id": "pooled-sample",
+      "location": "characteristics[pooled sample] rows 1-360",
+      "value": "pooled for the 72 rows (12 aliquot source names x 6 IEF fractions) of the two pooled unstimulated controls; not pooled for the 48 experimental samples",
+      "source_ids": [
+        "article"
+      ],
+      "evidence": "'The 24 unstimulated samples from each of the two participants (48 in total) were pooled into two unstimulated pools, one for each participant'; every other sample is a single post-rinse collection ('Eight different mouth rinse solutions were tested in triplicate').",
+      "locators": {
+        "article": "Methods, Proteomics Study of TRP Agonist Stimulation on Two Subjects"
+      }
+    },
+    {
+      "id": "channel-map",
+      "location": "comment[label] rows 1-360",
+      "value": "TMT126, TMT127N, TMT127C, TMT128N, TMT128C, TMT129N, TMT129C, TMT130N, TMT130C, TMT131",
+      "source_ids": [
+        "article",
+        "pride-ontology"
+      ],
+      "evidence": "Table III fixes each channel's sample in all six batches: 126 = '1.P' and 127_N = '2.P' (the pooled unstimulated controls), 127_C = Cinnamaldehyde 180 ppm, 128_N = Nonivamide 0.6 ppm, 128_C = Cinnamaldehyde 300 ppm, 129_N = PG 3.0 x 10^4 ppm, 129_C = Menthol 500 ppm, 130_N = PG 1.8 x 10^4 ppm, 130_C = Menthol 300 ppm, 131 = Nonivamide 1 ppm. The ten channel names are the TMT10plex labels; their PRIDE accessions are 126 PRIDE:0000516, 127N PRIDE:0000519, 127C PRIDE:0000518, 128N PRIDE:0000522, 128C PRIDE:0000521, 129N PRIDE:0000525, 129C PRIDE:0000524, 130N PRIDE:0000528, 130C PRIDE:0000527, 131 PRIDE:0000529. The labels are written bare (TMT126 ...) because build identifies a channel of a multiplexed file by the bare channel name.",
+      "locators": {
+        "article": "Table III (tblIII), column 'TMT Label' and 'Compound'/'Concentration (Ppm)'",
+        "pride-ontology": "OLS labels, e.g. PRIDE:0000516 'TMT reagent 126'"
+      }
+    },
+    {
+      "id": "channel-130n-batch2",
+      "location": "characteristics[individual] of channel TMT130N in PR484_JH_TMT2_*.raw (and its biological replicate and source name)",
+      "value": "participant_1",
+      "source_ids": [
+        "article"
+      ],
+      "evidence": "Table III gives the sample ID '2.1' for channel 130_N (PG 1.8 x 10^4 ppm) in both TMT 10plex batch 2 and batch 6, and no channel anywhere carries '1.2', although the design is two participants x eight conditions x three repeats = 48 samples placed one per channel. A single transposed cell ('2.1' for '1.2') explains both facts; batch 2 is the cell corrected here, batch 6 keeps '2.1'.",
+      "locators": {
+        "article": "Table III (tblIII), row '130_N', columns 'TMT 10plex 2' and 'TMT 10plex 6'; Methods, Experimental Design and Statistical Rationale"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "article",
+            "locator": "Table III, row 130_N, column 'TMT 10plex 2'",
+            "value": "2.1 (participant 2, repeat 1)"
+          },
+          {
+            "source_id": "article",
+            "locator": "Methods, Experimental Design and Statistical Rationale ('48 WMS samples ... eight conditions each with three experimental repeats') plus Table III as a whole, where '1.2' is the only sample ID of the 48 that never appears",
+            "value": "1.2 (participant 1, repeat 2)"
+          }
+        ],
+        "chosen": "participant_1",
+        "rejected": [
+          {
+            "source_id": "article",
+            "value": "2.1 (participant 2, repeat 1)"
+          }
+        ],
+        "rule": "design",
+        "status": "unresolved",
+        "note": "No supplied source decides which of the two identical Table III cells is the mistyped one: the table prints '2.1' for channel 130_N in batches 2 and 6 and '1.2' nowhere, and only the deposited search output (~600 MB .msf, above the 500 MB read limit) or the authors' sample sheet could settle it. The cell is read as the transposed '1.2' here because it is the only unused sample ID of the 48 and it makes every condition carry participant 1 and 2 with repeats 1-3, but the record does not claim that this reading is proven; the value is listed under uncertainties."
+      }
+    },
+    {
+      "id": "treatment",
+      "location": "characteristics[treatment] rows 1-360 (and its factor value[treatment])",
+      "value": "cinnamaldehyde 180 ppm, cinnamaldehyde 300 ppm, menthol 300 ppm, menthol 500 ppm, nonivamide 0.6 ppm, nonivamide 1.0 ppm, propylene glycol 18000 ppm, propylene glycol 30000 ppm, unstimulated",
+      "source_ids": [
+        "article"
+      ],
+      "evidence": "Table II gives the eight mouth-rinse solutions of the proteomics study and Table III gives the compound and concentration of each channel: Cinnamaldehyde 180 and 300 ppm, Nonivamide 0.6 and 1 ppm, Menthol 300 and 500 ppm, PG 3.0 x 10^4 and 1.8 x 10^4 ppm. The two unstimulated channels (126, 127_N) have concentration 'na' and are the pooled unstimulated saliva, annotated 'unstimulated'. The stimulus is the dataset's factor: the study compares the salivary proteome after each mouth rinse. The column is the template term characteristics[treatment] (EFO:0000727); the earlier annotation called it 'stimulus', which is not a property of any active template nor a TERMS.tsv term. The nine values stay free text because each names agent plus concentration (the two doses of a compound are different groups of the study); parse_sdrf therefore emits one warning-level 'not found in the given ontology list ncit;efo' message per value - the template declares that ontology validator at warning level and the run exits 0 (see limitations).",
+      "locators": {
+        "article": "Table II (tblII); Table III (tblIII), columns 'Compound' and 'Concentration (Ppm)'"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-360",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "article"
+      ],
+      "evidence": "'the proteome of 60 WMS samples ... were analyzed by TMT quantitative MS'; the runs are LC-MS/MS acquisitions on an Orbitrap.",
+      "locators": {
+        "article": "Methods, Experimental Design and Statistical Rationale; Methods, Quantitative Tandem Mass Spectrometry"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-360",
+      "value": "PR484_JH_TMT{1..6}_{1_7,2_8,3_9,4_10,5_11,6_12}.raw",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "The deposit holds exactly these 36 raw files, six IEF-fraction-pool runs for each of the six TMT10plex batches, plus the .msf/.xlsx search exports; the file names match the six fraction pools of the methods.",
+      "locators": {
+        "pride-files": "files[] (36 .raw entries), also sizes[]"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-360",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "article",
+        "pride-ontology"
+      ],
+      "evidence": "'Ions were analyzed using a Top-10 data-dependent switching mode with the 10 most intense ions selected for HCD for peptide identification and reporter ion fragmentation in the Orbitrap'.",
+      "locators": {
+        "article": "Methods, Quantitative Tandem Mass Spectrometry",
+        "pride-ontology": "PRIDE:0000627 'Data-dependent acquisition'"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-360",
+      "value": "NT=Orbitrap Velos Pro;AC=MS:1003096",
+      "source_ids": [
+        "raw-qc",
+        "raw-tmt1",
+        "article",
+        "pride"
+      ],
+      "evidence": "The instrument model read from the 36 deposited raw files is 'Orbitrap Velos Pro' (MS:1003096, label verified with `sdrf-tools ols`), and the article's Methods agree: 'ions were analyzed by using an LTQ Orbitrap Velos Pro'. The PRIDE record and the Xcalibur method <owner> string in the raw header both say 'LTQ Orbitrap Velos' (MS:1001742), but the <owner> string is the method-creation text, not the instrument-model field the raw-file QC reads, and an observed acquisition value outranks the repository record. `sdrf-tools reconcile` now reports 'every annotated value agrees with the deposit record'.",
+      "locators": {
+        "raw-qc": "prideQC comment[instrument] observation, 36/36 files",
+        "raw-tmt1": "header XML, element method/owner (offset < 3 MiB): 'LTQ Orbitrap Velos'",
+        "article": "Methods, Quantitative Tandem Mass Spectrometry ('LTQ Orbitrap Velos Pro')",
+        "pride": "instrument: LTQ Orbitrap Velos (MS:1001742)"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw-qc",
+            "locator": "prideQC instrument model of all 36 .raw files",
+            "value": "Orbitrap Velos Pro (MS:1003096)"
+          },
+          {
+            "source_id": "raw-tmt1",
+            "locator": "header XML, element method/owner",
+            "value": "LTQ Orbitrap Velos (Xcalibur method owner string)"
+          },
+          {
+            "source_id": "pride",
+            "locator": "instrument field of the project record",
+            "value": "LTQ Orbitrap Velos (MS:1001742)"
+          },
+          {
+            "source_id": "article",
+            "locator": "Methods, Quantitative Tandem Mass Spectrometry",
+            "value": "LTQ Orbitrap Velos Pro"
+          }
+        ],
+        "chosen": "NT=Orbitrap Velos Pro;AC=MS:1003096",
+        "rejected": [
+          {
+            "source_id": "raw-tmt1",
+            "value": "LTQ Orbitrap Velos (Xcalibur method owner string)"
+          },
+          {
+            "source_id": "pride",
+            "value": "LTQ Orbitrap Velos (MS:1001742)"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The acquisition source order puts the observation from the raw files first, then the publication; the manuscript's 'LTQ Orbitrap Velos Pro' and the observed model name the same instrument (MS:1003096). Only the repository record and the Xcalibur <owner> string disagree, and both name the method's configuration rather than the acquiring model. The previous round had chosen the repository value and sdrf-tools reconcile reported it as a MAJOR contradiction; the observed value now agrees with the record."
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-360",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "article"
+      ],
+      "evidence": "'4 uL of 0.25 ug/uL trypsin (Roche, sequencing grade) was added to each sample and left overnight at 37 C'; the search parameters name 'trypsin enzyme'. One enzyme, so one cleavage-agent column.",
+      "locators": {
+        "article": "Methods, Proteomics Study of TRP Agonist Stimulation on Two Subjects; Methods, Quantitative MS Data Analysis"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-360",
+      "value": "1, 2, 3, 4, 5, 6",
+      "source_ids": [
+        "article",
+        "pride-files"
+      ],
+      "evidence": "'Fractions were thawed on ice and pooled into six fraction pools (Fraction 1 with 7, 2 with 8, 3 with 9, 4 with 10, 5 with 11 and 6 with 12)' after 12-well OFFGEL focusing; each batch therefore has six runs, and the run names carry the pair of IEF fractions (_1_7 ... _6_12).",
+      "locators": {
+        "article": "Methods, Quantitative Tandem Mass Spectrometry",
+        "pride-files": "file names PR484_JH_TMT*_{1_7,2_8,3_9,4_10,5_11,6_12}.raw"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-360",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "article",
+        "raw-tmt1",
+        "pride-ontology"
+      ],
+      "evidence": "'the 10 most intense ions selected for HCD for peptide identification and reporter ion fragmentation in the Orbitrap'; the raw file's acquisition status lines record 'HCD=<n>eV' for every scan, confirming HCD (beam-type CID, MS:1000422) as the only fragmentation mode.",
+      "locators": {
+        "article": "Methods, Quantitative Tandem Mass Spectrometry",
+        "raw-tmt1": "trailer status lines 'MCal=1d RF=1180V HCD=<n>eV Lock(...)'",
+        "pride-ontology": "PRIDE record lists no dissociation method; MS:1000422 from the PSI-MS ontology via `sdrf-tools ols`"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-360",
+      "value": "not available",
+      "source_ids": [
+        "article",
+        "pride",
+        "raw-tmt1"
+      ],
+      "evidence": "No collision energy is stated: the article gives the instrument, the Top-10 method and the search tolerances but no energy, and the deposit record has no acquisition-parameter field. The raw file's status lines show that the instrument used charge-state dependent energies - the 6351 'HCD=<n>eV' lines in the last 2 MiB of PR484_JH_TMT1_1_7.raw span 20-112 eV - so a single eV value would be false and the reserved word is written instead.",
+      "locators": {
+        "article": "Methods, Quantitative Tandem Mass Spectrometry (no energy given)",
+        "pride": "no collision energy in the project record",
+        "raw-tmt1": "trailer status lines, HCD energies 20-112 eV"
+      }
+    },
+    {
+      "id": "fractionation-method",
+      "location": "comment[fractionation method] rows 1-360",
+      "value": "NT=Isoelectric focusing;AC=PRIDE:0000553",
+      "source_ids": [
+        "article",
+        "pride-ontology"
+      ],
+      "evidence": "'IEF fractionation was carried out using the Agilent 3100 OFFGEL system ... Six OFFGEL strips with a linear pH gradient ranging from 3 to 10, one for each 10plex sample pool ... 12-fraction frames were fitted to each of the strips'.",
+      "locators": {
+        "article": "Methods, Quantitative Tandem Mass Spectrometry",
+        "pride-ontology": "PRIDE:0000553 'Isoelectric focusing'"
+      }
+    },
+    {
+      "id": "precursor-mass-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-360",
+      "value": "20 ppm",
+      "source_ids": [
+        "article"
+      ],
+      "evidence": "'The parameters included: 20 ppm peptide precursor mass tolerance; 0.5 Da for the fragment mass tolerance; 2 missed cleavages, trypsin enzyme'.",
+      "locators": {
+        "article": "Methods, Quantitative MS Data Analysis"
+      }
+    },
+    {
+      "id": "fragment-mass-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-360",
+      "value": "0.5 Da",
+      "source_ids": [
+        "article"
+      ],
+      "evidence": "'0.5 Da for the fragment mass tolerance' in the Mascot/Proteome Discoverer search parameters.",
+      "locators": {
+        "article": "Methods, Quantitative MS Data Analysis"
+      }
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent] rows 1-360",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+      "source_ids": [
+        "article",
+        "pride-ontology"
+      ],
+      "evidence": "'10 uL 8 mm tris (2-carboxyethyl) phosphine (TCEP) in 100 mm TEAB, 0.1% SDS was added to each sample and incubated at 55 C for one hour'.",
+      "locators": {
+        "article": "Methods, Proteomics Study of TRP Agonist Stimulation on Two Subjects",
+        "pride-ontology": "PRIDE:0000609 'Tris(2-carboxyethyl)phosphine (TCEP)'"
+      }
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-360",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "article",
+        "pride-ontology"
+      ],
+      "evidence": "'10 uL 375 mm iodoacetamide (IAA) in 100 mm TEAB, 0.1% SDS was added to each sample and incubated at room temperature for 30 min'.",
+      "locators": {
+        "article": "Methods, Proteomics Study of TRP Agonist Stimulation on Two Subjects",
+        "pride-ontology": "PRIDE:0000599 'Iodoacetamide (IAA)'"
+      }
+    },
+    {
+      "id": "modification-parameters",
+      "location": "comment[modification parameters] rows 1-360 (four columns)",
+      "value": "NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Variable | NT=TMT6plex;AC=UNIMOD:737;PP=Any N-term;MT=Variable | NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Variable | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "article",
+        "unimod",
+        "pride"
+      ],
+      "evidence": "The search sentence lists exactly these three chemistries: 'TMT-6plex (N terminus and K), carbamidomethyl (C) and oxidation (M) dynamic modifications'. UNIMOD:737 (TMT6plex, 229.163 Da) is the tag of both the 6-plex and the 10-plex reagents, and the study labelled ten channels per batch ('Forty one uL of TMT reagent was added to each of the 48 post mouth rinse samples and the 12 unstimulated pool samples'), so the tag is written once for K and once for Any N-term. All four entries carry MT=Variable because the sentence calls all three modifications dynamic; the PRIDE record lists the same identified PTMs (TMT6plex MOD:01720, monohydroxylated, iodoacetamide-derivatized).",
+      "locators": {
+        "article": "Methods, Quantitative MS Data Analysis; Methods, Proteomics Study of TRP Agonist Stimulation on Two Subjects",
+        "unimod": "UNIMOD:737, UNIMOD:4, UNIMOD:35 (verified with `sdrf-tools ols`)",
+        "pride": "identified PTMs: TMT6plex (MOD:01720), monohydroxylated, iodoacetamide-derivatized"
+      }
+    },
+    {
+      "id": "ms2-mass-analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-360",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "article"
+      ],
+      "evidence": "'the 10 most intense ions selected for HCD for peptide identification and reporter ion fragmentation in the Orbitrap' - the MS2 (including the TMT reporter ions) was measured in the Orbitrap.",
+      "locators": {
+        "article": "Methods, Quantitative Tandem Mass Spectrometry"
+      }
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate] rows 1-360",
+      "value": "1 on every row",
+      "source_ids": [
+        "article",
+        "pride-files"
+      ],
+      "evidence": "Each of the 48 post-rinse WMS samples and each of the 12 separately labelled pool aliquots was labelled once with TMT reagent and measured in one series of six IEF-fraction-pool runs ('Forty one uL of TMT reagent was added to each of the 48 post mouth rinse samples and the 12 unstimulated pool samples'; the deposit holds six runs per batch), so every source name in this file is technical replicate 1 of its biological sample. The TMT batch cannot be carried by this column: sdrf-tools structure requires one technical-replicate value per data file and a contiguous 1..n within a source, which is why the pool aliquots are separate source names (see claim source-name-scheme and limitations).",
+      "locators": {
+        "article": "Methods, Proteomics Study of TRP Agonist Stimulation on Two Subjects; Methods, Quantitative Tandem Mass Spectrometry",
+        "pride-files": "six .raw runs per TMT batch (36 in total)"
+      }
+    }
+  ],
+  "limitations": [
+    "sdrf-tools curated PXD017232 failed with 'HTTP Error 403: rate limit exceeded', so whether bigbio/sdrf-annotated-datasets already holds an SDRF for this accession (existing annotation: reannotate) is unknown; this file is a fresh annotation from the record.",
+    "characteristics[age] is 'not available': the article gives the two donors' ages ('two male volunteers of ages 24 and 27') but never says which age belongs to participant 1 and which to participant 2, and no per-run source assigns them.",
+    "characteristics[ancestry category] is 'not available': neither the article nor the deposit record reports the donors' ancestry.",
+    "comment[collision energy] is 'not available': no source states a collision energy and the RAW acquisition status lines show charge-state dependent HCD energies (20-112 eV in the sampled file), so any single value would be false.",
+    "Table III of the article is internally inconsistent for channel 130_N: sample '2.1' is printed for both TMT 10plex batch 2 and batch 6 while '1.2' is missing. The batch-2 cell was read as the transposed '1.2' (see claim channel-130n-batch2 and the uncertainty); the deposited .msf that could settle it is ~600 MB, above the 500 MB read limit, so it was not read.",
+    "comment[technical replicate] is 1 on every row: each of the 48 experimental samples and each of the 12 pool aliquots was labelled and injected once. The TMT batch cannot be carried by this column, because sdrf-tools structure requires one technical-replicate value per data file and a contiguous 1..n within one source; the batch stays visible in assay name and comment[data file].",
+    "The two unstimulated pools are written as 12 source names, one per TMT10plex batch (P1_unstimulated_pool_TMT1 ... P2_unstimulated_pool_TMT6), although they are two biological samples. Collapsing a pool to one source name is refused by the tooling: `sdrf-tools build ... -t base@2.0.0 -t sample-metadata@2.0.0 -t ms-proteomics@2.0.0 -t human@1.1.0` exits 2 with \"build refused: samples.tsv: two rows for source 'P1_unstimulated_pool' share biological replicate 'pooled', technical replicate 1 and fraction 1 (files 'PR484_JH_TMT1_1_7.raw' and 'PR484_JH_TMT2_1_7.raw'). Separate replicate runs need a different 'characteristics[biological replicate]' or 'technical replicate'; fractions of one injection go in one row's 'files'.\" Giving the six aliquots technical replicate 1-6 builds, but `sdrf-tools structure` then exits 1 with \"technical-replicate-varies-within-file [comment[technical replicate]]: 30 data file(s) carry more than one technical replicate value ('PR484_JH_TMT2_1_7.raw' has ['1', '2'])\" and \"technical-replicate-not-contiguous [comment[technical replicate]]: 40 sample(s) number technical replicates with a gap or not from 1\". The two pools remain identifiable from characteristics[individual] (participant_1/participant_2) with characteristics[sample type] = reference, characteristics[pooled sample] = pooled and characteristics[treatment] = unstimulated.",
+    "The peptide-level Proteome Discoverer exports (PR484_JH_TMT*_1_7_6_12_IEF_Mudpit_HT.xlsx, 3.4-5 MB each) were not read; the protein-level export that was read (PR484_JH_TMT2_1_7_6_12_IEF_Mudpit_HT_protein.xlsx) has no TMT channel or sample-name column.",
+    "The raw files (416-575 MB) were read only by HTTP range (header and trailer) to confirm the instrument, HCD fragmentation and the absence of a single collision energy; no raw file was searched or converted.",
+    "characteristics[treatment] carries free-text values ('cinnamaldehyde 180 ppm', 'menthol 300 ppm', ...) because each names an agent and its concentration; parse_sdrf validate-sdrf answers one warning per value ('Term: ... in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo'). The template declares that ontology validator at warning level, the run exits 0, and writing bare ontology terms would drop the concentration that separates the two doses of a compound while factor value[treatment] must repeat the characteristic."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[individual]",
+      "reason": "Table III prints sample '2.1' for channel 130_N of both TMT 10plex batch 2 and batch 6 and never prints '1.2', although the design has one sample per channel. Batch 2 is annotated as participant 1, repeat 2 (the unused ID of the design); correcting batch 6 instead would fit the same evidence, and the claim records the conflict as unresolved.",
+      "candidate_sources": [
+        "article (Table III of PMC8014997)",
+        "PR484_JH_TMT2_1_7_6_12_IEF_Mudpit_HT-01.msf (search output, ~600 MB, not read)",
+        "the authors' sample sheet"
+      ]
+    },
+    {
+      "column": "comment[modification parameters]",
+      "reason": "The search sentence says 'TMT-6plex (N terminus and K), carbamidomethyl (C) and oxidation (M) dynamic modifications' while the experiment used 10-plex reagents with ten channels; all four entries are MT=Variable because the sentence calls them dynamic, although carbamidomethyl is usually a fixed modification and only the search output can show the static/dynamic flags Mascot actually used.",
+      "candidate_sources": [
+        "PR484_JH_TMT*_1_7_6_12_IEF_Mudpit_HT.msf (Proteome Discoverer search output, ~600 MB, not read)",
+        "article (Methods, Quantitative MS Data Analysis)"
+      ]
+    }
+  ]
+}

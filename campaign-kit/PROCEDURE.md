@@ -5,6 +5,12 @@ free and really are liver-disease-related proteomics datasets (replace a skipped
 "Liver-disease-related" includes liver disease, liver cancer, hepatotoxicity, hepatitis viruses and disease models;
 skip purely normal physiology in non-model animals and non-proteomics data.
 
+## PRIDE only (user instruction, 2026-12-26; overrides groups.txt)
+- Take only datasets hosted on PRIDE (`https://www.ebi.ac.uk/pride/ws/archive/v3/projects/<PXD>` returns the project).
+  Skip every `MSV...` accession and every PXD hosted elsewhere (MassIVE, iProX, jPOST ...).
+- Take nothing from `massive.ucsd.edu`: no files, no metadata.
+- If you already claimed or started such a dataset and it has no PR, stop, `RELEASE` it and open no PR.
+
 ## Setup
 - Repos: this one (`bigbio/sdrf-annotated-datasets`) and `bigbio/sdrf-skills` (add it to the session or clone it;
   `git submodule update --init --recursive`). Install it in a venv with its validator (`sdrf-tools doctor`).

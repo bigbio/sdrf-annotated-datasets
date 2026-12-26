@@ -1,0 +1,540 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD007234.sdrf.tsv",
+  "artifact_sha256": "3b9069a26b523cc21877ee4903afc1fc47c57558df46d3f8254f2a5c2e83aabf",
+  "dataset": "PXD007234",
+  "sources": [
+    {
+      "id": "pride-record",
+      "kind": "repository",
+      "location": "evidence/pride.json (PRIDE project PXD007234, https://www.ebi.ac.uk/pride/archive/projects/PXD007234)",
+      "sha256": "3e17119d81ae161f7e54325777df8886f778a77ff70c2c9283da5de04f658002"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "evidence/files.json (deposited file list of PXD007234, https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/07/PXD007234/)",
+      "sha256": "5d626cd533daaf8ea18f576c43a02ecadc0da28bb731c3865c26928626ad13a5"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt (Evans J et al., FASEB J 2018, PMID 30036086, DOI 10.1096/fj.201800086r; Europe PMC full text not open, abstract only)",
+      "sha256": "5bb3b7a0129ef9cfb902c5cca8de9a9f8e46f399f4ebcd4a793b38ee1196d147"
+    },
+    {
+      "id": "raw-headers",
+      "kind": "raw-file",
+      "location": "instrument method embedded in the deposited .raw files; per-run values read by prideQC, summarised in PXD007234.sheet.md section 'Raw-file QC (prideQC)'; dissociation evidence strings in PXD007234.prefill.json dissociation_method[0].evidence (GI-JE-13PB_PB_01_06.raw = 27, GI_JE_Recal_MBF_01_14.raw = 24); a bounded head/tail range-read probe of the raw headers is recorded in evidence/raw-header-probe.txt"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "OLS4 (https://www.ebi.ac.uk/ols4) and sdrf-tools verify: UBERON, PSI-MS, UNIMOD, PRIDE, EFO labels and accessions"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (README.adoc spec version, TERMS.tsv, sdrf-templates/templates.yaml); column set produced by sdrf-tools contract/build for ms-proteomics v2.0.0 + human v1.1.0"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-name",
+      "location": "source name rows 1-46",
+      "value": "PXD007234-<material>-<workflow>-<index> (46 distinct source names)",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "One source name per deposited .raw file, minted from the file name: material token (MB = menstrual fluid, PB = peripheral blood plasma), workflow token (unbiased / CPLL / fibronectin / heparin) and the trailing index of the file name. No two rows share a source name because each run is a different biological sample (see characteristics[sample group]).",
+      "locators": {
+        "pride-files": "evidence/files.json: 46 entries in 'files'"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-46",
+      "value": "study sample",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "The deposit describes one study of menstrual fluid and matched peripheral blood, with no control, calibration, blank, single-cell, multiplex or environmental sample class. Default child of PRIDE:0000895.",
+      "locators": {
+        "pride-record": "projectDescription, sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-46",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride-record",
+        "paper"
+      ],
+      "evidence": "PRIDE organisms: NEWT:9606 'Homo sapiens (human)'; keywords 'Human'; the study analyses human menstrual fluid and matched peripheral blood (n=7 matched samples).",
+      "locators": {
+        "pride-record": "organisms[0] = NEWT:9606; keywords",
+        "paper": "abstract: menstrual fluid ... human skin reconstruct model"
+      }
+    },
+    {
+      "id": "organism-part-MF",
+      "location": "characteristics[organism part] rows of the menstrual-fluid runs (23 rows: the 6 GI-JE-*MB_* files, 5 GI_JE_Recal_MBC_*, 6 GI_JE_Recal_MBF_*, 6 GI_JE_Recal_MBH_* files)",
+      "value": "menstrual fluid",
+      "source_ids": [
+        "pride-record",
+        "paper"
+      ],
+      "evidence": "UBERON:8480042 'menstrual fluid'. The deposit's sample-processing protocol says 'Particulate matter was removed from MF and PB (n=7 matched samples)', the title names menstrual fluid, and the MB token in every menstrual-fluid file name matches it. The PRIDE organismParts dropdown says 'blood plasma' (BTO:0000131) only: the submitter dropdown is not the record, the protocol prose and title outrank it.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol sentence 1",
+        "paper": "title"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride-record",
+            "locator": "organismParts[0] / sampleAttributes organism part",
+            "value": "blood plasma (BTO:0000131)"
+          },
+          {
+            "source_id": "pride-record",
+            "locator": "sampleProcessingProtocol: 'Particulate matter was removed from MF and PB (n=7 matched samples)'",
+            "value": "MF = menstrual fluid, analysed alongside matched PB"
+          }
+        ],
+        "chosen": "menstrual fluid",
+        "rejected": [
+          {
+            "source_id": "pride-record",
+            "value": "blood plasma (BTO:0000131)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The structured organism-part dropdown is a submitter choice covering the plasma arm only; the title, the abstract and the sample-processing protocol name menstrual fluid as the second, compared material, and the MB token appears in 23 of the 46 file names."
+      }
+    },
+    {
+      "id": "organism-part-PB",
+      "location": "characteristics[organism part] rows of the peripheral-blood runs (23 rows: the 6 GI-JE-*PB_* files, 5 GI_JE_Recal_PBC_*, 6 GI_JE_Recal_PBF_*, 6 GI_JE_Recal_PBH_* files)",
+      "value": "blood plasma",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "UBERON:0001969 'blood plasma'. The protocol analyses 'MF and PB (n=7 matched samples)' and '1mg of MF or matched PB (each n=5)'; PB = peripheral blood plasma, as the PRIDE dropdown (BTO:0000131 blood plasma) and the PB token in the file names state.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol; organismParts[0] = BTO:0000131 blood plasma"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-46",
+      "value": "integer taken from the trailing index of the file name (1-6 per group)",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "Each row is one biological sample; the index is the last numeric token of the deposited file name (GI-JE-04MB_MB_01_01 -> 1 ... _01_06 -> 6; GI_JE_Recal_MBC_01_11 -> 1 ... _01_16 -> 6). The numbers restart within each workflow, matching the protocol's n=7/n=5/n=6 sample counts per group.",
+      "locators": {
+        "pride-files": "evidence/files.json file names"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-46",
+      "value": "female",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "Inferred: the material is menstrual fluid, which is collected from women, and the peripheral-blood samples are the 'matched PB' of the same donors ('Particulate matter was removed from MF and PB (n=7 matched samples)'; '1mg of MF or matched PB (each n=5)'). No source states the sex per sample.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol"
+      },
+      "scope": {
+        "column": "characteristics[sex]",
+        "all_rows": true,
+        "expected_rows": 46,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "depletion",
+      "location": "characteristics[depletion] rows of the 12 unbiased (GI-JE-*) runs; 'not available' on the 34 GI_JE_Recal_* runs",
+      "value": "depletion | not available",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "'Unbiased proteomics: ... Samples were applied to a MARS-human 14 column (Agilent Technologies) to remove high abundance proteins (albumin, IgG, anti-trypsin, ...)'. The CPLL, fibronectin and heparin paragraphs do not say whether that MARS-14 depletion preceded them, so those 34 runs carry 'not available'.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol, first paragraph vs 'Enrichment of low abundance proteins' paragraph"
+      }
+    },
+    {
+      "id": "sample-group",
+      "location": "characteristics[sample group] rows 1-46 (8 groups) and factor value[sample group]",
+      "value": "menstrual fluid, unbiased | blood plasma, unbiased | menstrual fluid, CPLL | blood plasma, CPLL | menstrual fluid, fibronectin capture | blood plasma, fibronectin capture | menstrual fluid, heparin capture | blood plasma, heparin capture (8 groups; one value per row)",
+      "source_ids": [
+        "pride-record",
+        "pride-files"
+      ],
+      "evidence": "The four deposited archives (unbiasedLFQ.7z, CPLL.7z, fibronectinCapture.7z, HeparinCapture.7z) and the protocol name the four workflows (MARS-14 depletion only; CPLL/ProteoMiner; heparin-agarose capture; gelatin-agarose fibronectin-binding capture). The file-name token maps C -> CPLL (recall n=5: MBC/PBC have 5 files each, exactly the protocol's 'each n=5'), F -> fibronectin capture (6 files, 'each n=6') and H -> heparin capture (6 files, 'each n=6'); plain MB/PB is the unbiased set. The letter-to-workflow mapping is inferred from those counts and the archive names.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol",
+        "pride-files": "evidence/files.json: CPLL.7z, HeparinCapture.7z, fibronectinCapture.7z, unbiasedLFQ.7z and the MBC/MBF/MBH/PBC/PBF/PBH file names"
+      }
+    },
+    {
+      "id": "factor-organism-part",
+      "location": "factor value[organism part] rows 1-46",
+      "value": "menstrual fluid | blood plasma",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "Mirrors characteristics[organism part]: the study compares menstrual fluid against matched peripheral blood plasma in every workflow.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol; title"
+      }
+    },
+    {
+      "id": "factor-sample-group",
+      "location": "factor value[sample group] rows 1-46",
+      "value": "menstrual fluid, unbiased | blood plasma, unbiased | menstrual fluid, CPLL | blood plasma, CPLL | menstrual fluid, fibronectin capture | blood plasma, fibronectin capture | menstrual fluid, heparin capture | blood plasma, heparin capture (8 groups, mirroring characteristics[sample group])",
+      "source_ids": [
+        "pride-record",
+        "pride-files"
+      ],
+      "evidence": "Mirrors characteristics[sample group]; the design compares the four workflows within each material.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol",
+        "pride-files": "file names"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-46",
+      "value": "file stem of comment[data file]",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "sdrf-tools build derives assay name from the data-file stem when samples.tsv gives none; one run per assay (label-free, unfractionated single injections).",
+      "locators": {
+        "spec": "sdrf-tools build default"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-46",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec",
+        "pride-record"
+      ],
+      "evidence": "Set by the ms-proteomics template that sdrf-tools build applied (SDRF 2.0.0); the deposit is an LC-MS/MS shotgun proteomics study (PRIDE experimentTypes: Shotgun proteomics PRIDE:0000429).",
+      "locators": {
+        "spec": "contract for ms-proteomics v2.0.0",
+        "pride-record": "experimentTypes"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-46",
+      "value": "the 46 deposited .raw file names",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "Every value is one of the 46 names in the deposit's file list; no derived or peak-list file is written. The four .7z archives in the deposit are not runs and are not listed.",
+      "locators": {
+        "pride-files": "evidence/files.json: files[0..45]"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-46",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The specification version of this annotation is 2.0.0 (spec/sdrf-proteomics/README.adoc :spec-version:), and the core templates are declared at their 2.0.0 release.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc; templates.yaml: base/sample-metadata/ms-proteomics latest 2.0.0"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-46 (two columns)",
+      "value": "NT=ms-proteomics;VV=v2.0.0 and NT=human;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "ms-proteomics (technology layer, 2.0.0 = latest) and human (organism layer, 1.1.0 = latest released version); no cell-line, DIA, single-cell, immunopeptidomics, crosslinking, top-down or clinical/oncology layer applies.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-46",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The file was produced by sdrf-tools 0.1.0 (sdrf-tools build) driven by the sdrf-annotate skill; the tool name and version are recorded in the contract's NT=name;VV=version form.",
+      "locators": {
+        "spec": "sdrf-tools contract value form for comment[sdrf annotation tool]"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-46",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "pride-record",
+        "paper"
+      ],
+      "evidence": "'The Q-Exactive was operated in a data-dependent mode, switching automatically between one full-scan and subsequent MS/MS scans of the ten most abundant peaks.' prideQC also infers data-dependent acquisition for 46/46 raw files. PRIDE:0000627 is a child of PRIDE:0000659.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol",
+        "paper": "abstract-only record, methods held in the PRIDE protocol"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-46",
+      "value": "NT=Q Exactive;AC=MS:1001911",
+      "source_ids": [
+        "raw-headers",
+        "pride-record"
+      ],
+      "evidence": "RAW header (prideQC): instrument model 'Q Exactive Orbitrap' in 46/46 files; PRIDE instrument: Q Exactive (MS:1001911); protocol: 'coupled to a Q-Exactive mass spectrometer (Thermo Fisher Scientific, Bremen, Germany)'. MS:1001911 is the PSI-MS term for the Thermo Scientific Q Exactive, so the three sources name the same model.",
+      "locators": {
+        "raw-headers": "prideQC instrument model, 46/46 files",
+        "pride-record": "instruments[0]; sampleProcessingProtocol"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw-headers",
+            "locator": "raw file header of all 46 .raw files (prideQC)",
+            "value": "Q Exactive Orbitrap"
+          },
+          {
+            "source_id": "pride-record",
+            "locator": "instruments[0], PRIDE dropdown",
+            "value": "Q Exactive (MS:1001911)"
+          }
+        ],
+        "chosen": "NT=Q Exactive;AC=MS:1001911",
+        "rejected": [
+          {
+            "source_id": "pride-record",
+            "value": "Q Exactive (MS:1001911)"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The RAW header wording ('Q Exactive Orbitrap') and the PRIDE dropdown ('Q Exactive') denote the same Thermo model, whose PSI-MS term is MS:1001911; the manuscript Methods agree ('Q-Exactive mass spectrometer'). No different model is claimed by any source."
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-46",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pride-record",
+        "ols"
+      ],
+      "evidence": "'The database search was performed using the Ludwig NR non-redundant protein database ... with strict trypsin specificity allowing up to 4 missed cleavages.' One enzyme only, so one column. sdrf-tools reconcile reports a MINOR 'cleavage_agent_unsupported' finding because it searches only the sampleProcessingProtocol for an enzyme name; the enzyme is named in the dataProcessingProtocol (quoted above), which is the right source for a search setting.",
+      "locators": {
+        "pride-record": "dataProcessingProtocol",
+        "ols": "MS:1001251 = Trypsin"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-46",
+      "value": "label free sample",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "PRIDE quantification method is TIC (PRIDE:0000323), and no protocol paragraph names TMT, iTRAQ or SILAC; MaxQuant label-free quantification was used ('unbiasedLFQ'), so every run is one label-free sample.",
+      "locators": {
+        "pride-record": "quantificationMethods[0] = TIC; dataProcessingProtocol (MaxQuant)"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-46",
+      "value": "1",
+      "source_ids": [
+        "pride-files",
+        "pride-record"
+      ],
+      "evidence": "Each .raw file is one unfractionated single injection: the protocol describes one 60-min gradient per sample and no fractionation step, and the file names carry no fraction token.",
+      "locators": {
+        "pride-files": "46 run files, one per sample",
+        "pride-record": "sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-46",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw-headers",
+        "pride-record"
+      ],
+      "evidence": "Read from the instrument method embedded in the deposited RAW files (basis raw, not ambiguous): '<Fragmentation_HCD FullInternalName=\"decimal?\">27</Fragmentation_HCD>' in GI-JE-13PB_PB_01_06.raw and '...24...' in GI_JE_Recal_MBF_01_14.raw; prideQC reports HCD/beam-type CID for 46/46 files. The protocol agrees: 'fragmented using HCD with normalized collision energy of 27 and stepped collision energy of 15%'. HCD is beam-type CID, MS:1000422.",
+      "locators": {
+        "raw-headers": "PXD007234.prefill.json dissociation_method[0].evidence; prideQC 46/46",
+        "pride-record": "sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "collision-energy-27",
+      "location": "comment[collision energy] rows of the 12 unbiased runs (GI-JE-04MB_MB_01_01.raw, GI-JE-04PB_PB_01_01.raw, GI-JE-05MB_MB_01_02.raw, GI-JE-05PB_PB_01_02.raw, GI-JE-06MB_MB_01_03.raw, GI-JE-06PB_PB_01_03.raw, GI-JE-09MB_MB_01_04.raw, GI-JE-09PB_PB_01_04.raw, GI-JE-10PB_PB_01_05.raw, GI-JE-11MB_MB_01_05.raw, GI-JE-13MB_MB_01_06.raw, GI-JE-13PB_PB_01_06.raw)",
+      "value": "27 eV",
+      "source_ids": [
+        "raw-headers",
+        "pride-record"
+      ],
+      "evidence": "The RAW instrument method of GI-JE-13PB_PB_01_06.raw gives HCD energy 27, and prideQC observed 27 for 12 of the 46 files; those 12 are exactly the files without the 'Recal' prefix. The protocol's stated normalized collision energy of 27 agrees for this group. The unit is the one prideQC reports (eV); see uncertainties.",
+      "locators": {
+        "raw-headers": "PXD007234.prefill.json dissociation_method[0].evidence[0]; prideQC collision energy 27 eV (12 runs)",
+        "pride-record": "sampleProcessingProtocol: 'normalized collision energy of 27'"
+      }
+    },
+    {
+      "id": "collision-energy-24",
+      "location": "comment[collision energy] rows of the 34 GI_JE_Recal_* runs",
+      "value": "24 eV",
+      "source_ids": [
+        "raw-headers"
+      ],
+      "evidence": "The RAW instrument method of GI_JE_Recal_MBF_01_14.raw gives HCD energy 24, and prideQC observed 24 for 34 of the 46 files; those 34 are exactly the 'Recal' files. This differs from the protocol's single stated normalized collision energy of 27: the observed value outranks the manuscript for acquisition settings and is recorded per run.",
+      "locators": {
+        "raw-headers": "PXD007234.prefill.json dissociation_method[0].evidence[1]; prideQC collision energy 24 eV (34 runs)"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-46",
+      "value": "4.5 ppm",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "'During the MaxQuant main search, precursor ion mass error tolerance was set to 4.5 ppm and fragment ions were allowed a mass deviation of 20 ppm.'",
+      "locators": {
+        "pride-record": "dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-46",
+      "value": "20 ppm",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "Same sentence: fragment ions were allowed a mass deviation of 20 ppm (MaxQuant main search).",
+      "locators": {
+        "pride-record": "dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] column 1 rows 1-46",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "pride-record",
+        "ols"
+      ],
+      "evidence": "'Carbamidomethylation of cysteine was set as a fixed modification'. UNIMOD:4 Carbamidomethyl = iodoacetamide derivative of cysteine, agreeing with the PRIDE PTM string MOD:00397 'iodoacetamide derivatized residue'.",
+      "locators": {
+        "pride-record": "dataProcessingProtocol; identifiedPTMStrings",
+        "ols": "UNIMOD:4 = Carbamidomethyl"
+      }
+    },
+    {
+      "id": "mod-acetyl-nterm",
+      "location": "comment[modification parameters] column 2 rows 1-46",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "pride-record",
+        "ols"
+      ],
+      "evidence": "'N-acetylation of proteins N-termini ... were set as variable modifications'. Position is the protein N-terminus, so PP=Protein N-term and no TA (a position written in TA converts to an unknown modification). UNIMOD:1 Acetyl.",
+      "locators": {
+        "pride-record": "dataProcessingProtocol; identifiedPTMStrings MOD:00394 'acetylated residue'",
+        "ols": "UNIMOD:1 = Acetyl"
+      }
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] column 3 rows 1-46",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "pride-record",
+        "ols"
+      ],
+      "evidence": "'... oxidation of methionine ... were set as variable modifications'. UNIMOD:35 Oxidation (+15.995) matches PRIDE MOD:00425 'monohydroxylated residue'.",
+      "locators": {
+        "pride-record": "dataProcessingProtocol; identifiedPTMStrings",
+        "ols": "UNIMOD:35 = Oxidation"
+      }
+    },
+    {
+      "id": "mod-glu-pyro",
+      "location": "comment[modification parameters] column 4 rows 1-46",
+      "value": "NT=Glu->pyro-Glu;AC=UNIMOD:27;TA=E;PP=Any N-term;MT=Variable",
+      "source_ids": [
+        "pride-record",
+        "ols"
+      ],
+      "evidence": "'... pyroglutamate at peptides N-termini Glu and Gln were set as variable modifications' - the Glu arm, at a peptide N-terminus (MaxQuant 'Glu->pyro-Glu', Any N-term). UNIMOD:27 = Glu->pyro-Glu.",
+      "locators": {
+        "pride-record": "dataProcessingProtocol",
+        "ols": "UNIMOD:27 = Glu->pyro-Glu"
+      }
+    },
+    {
+      "id": "mod-gln-pyro",
+      "location": "comment[modification parameters] column 5 rows 1-46",
+      "value": "NT=Gln->pyro-Glu;AC=UNIMOD:28;TA=Q;PP=Any N-term;MT=Variable",
+      "source_ids": [
+        "pride-record",
+        "ols"
+      ],
+      "evidence": "The Gln arm of the same sentence: pyroglutamate at peptide N-termini from Gln (MaxQuant 'Gln->pyro-Glu', Any N-term). UNIMOD:28 = Gln->pyro-Glu.",
+      "locators": {
+        "pride-record": "dataProcessingProtocol",
+        "ols": "UNIMOD:28 = Gln->pyro-Glu"
+      }
+    }
+  ],
+  "limitations": [
+    "No open full text: Europe PMC holds only the abstract of the FASEB J paper (PMID 30036086, DOI 10.1096/fj.201800086r) and the journal is not open access, so the manuscript Methods and every supplementary table/figure were unavailable. The methods used here are the submitter's sampleProcessingProtocol and dataProcessingProtocol in the PRIDE record plus the abstract.",
+    "The four deposited archives (CPLL.7z, HeparinCapture.7z, fibronectinCapture.7z, unbiasedLFQ.7z; 57-71 MB each, likely MaxQuant output) could not be opened: the container has no 7z extractor (no 7z/7za binary, no py7zr, and no pip to install one). A deposited mqpar.xml/parameters.txt therefore did not confirm the search settings, which rest on the PRIDE dataProcessingProtocol; a run-to-workflow table inside those archives was not available to confirm the file-name letter codes.",
+    "Step 0.5 audit of the community repository (bigbio/sdrf-annotated-datasets) could not be enumerated: the GitHub API answered 403 (rate limit exceeded). The pipeline request already specified 'existing annotation: reannotate'.",
+    "characteristics[age]: no age (or age range) is stated anywhere in the record, the abstract or the file names; written 'not available'.",
+    "characteristics[disease]: the deposit states no disease or health status for the donors; written 'not available' rather than assuming 'normal'.",
+    "Whether the MARS-human 14 depletion preceded the CPLL, fibronectin and heparin workflows is not stated, so characteristics[depletion] is 'not available' on those 34 runs.",
+    "Subject-level pairing between the menstrual-fluid and peripheral-blood files is not stated by the deposit (the leading tokens 04-13 do not pair consistently with the trailing index, e.g. GI-JE-10PB_PB_01_05 vs GI-JE-11MB_MB_01_05); characteristics[biological replicate] is therefore the trailing index within each workflow, not a donor id, and no characteristics[individual] column is written.",
+    "The protocol says n=7 matched MF/PB samples for the unbiased workflow, but only 6 pairs of unbiased raw files are deposited."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[collision energy]",
+      "reason": "The value is per run and rests on an inferred split: prideQC reports 27 eV for 12 of 46 files and 24 eV for 34, and the 12 non-'Recal' files are exactly those 12, with the two raw headers read by the prefill (GI-JE-13PB = 27, GI_JE_Recal_MBF_01_14 = 24) matching that split. The unit is written as the 'eV' that prideQC reports, while the protocol states a normalized collision energy of 27 (unitless) with a stepped 15%.",
+      "candidate_sources": "raw-headers (instrument method of each .raw file); the MaxQuant mqpar.xml inside unbiasedLFQ.7z / CPLL.7z / HeparinCapture.7z / fibronectinCapture.7z"
+    },
+    {
+      "column": "characteristics[sample group]",
+      "reason": "The mapping of the file-name letter codes C/F/H to CPLL / fibronectin capture / heparin capture is inferred from the archive names and from the sample counts (C = 5 files per material, matching the protocol's 'each n=5' for CPLL; F and H = 6 each, matching 'each n=6'). No deposited table maps a raw file to its workflow.",
+      "candidate_sources": "the MaxQuant result folders inside CPLL.7z, fibronectinCapture.7z, HeparinCapture.7z (file lists per search); the paper's supplementary tables"
+    },
+    {
+      "column": "characteristics[sex]",
+      "reason": "Female is inferred from the material (menstrual fluid) and from 'matched PB' of the same donors; no source gives sex per sample.",
+      "candidate_sources": "full text of the paper (Methods, donor description), PMID 30036086"
+    }
+  ]
+}

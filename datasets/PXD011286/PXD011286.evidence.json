@@ -1,0 +1,523 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD011286.sdrf.tsv",
+  "dataset": "PXD011286",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD011286 (copy: evidence/pride.json)"
+    },
+    {
+      "id": "pride_files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD011286/files (copy: evidence/files.json)"
+    },
+    {
+      "id": "mzid_acrA",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/07/PXD011286/WT_acrA.mzid.gz (Proteome Discoverer 2.2 export, read locally)"
+    },
+    {
+      "id": "mzid_acrB_tolC",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/07/PXD011286/WT_acrB_tolC.mzid.gz (Proteome Discoverer 2.2 export, read locally)"
+    },
+    {
+      "id": "raw_qc",
+      "kind": "raw-file",
+      "location": "headers of the 54 deposited .raw files (https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/07/PXD011286/), read by prideQC; table in PXD011286.sheet.md, section 'Raw-file QC (prideQC)'"
+    },
+    {
+      "id": "epmc",
+      "kind": "publication",
+      "location": "Europe PMC PMID 31123134, DOI 10.1126/science.aav6390: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:31123134&resultType=core (copy: evidence/epmc_31123134.json)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "OLS4 https://www.ebi.ac.uk/ols4/api/search (PSI-MS, PRIDE: MS:1002523, PRIDE:0000627, PRIDE:0000516/17/20/23/26/29) and https://www.unimod.org/obo/unimod.obo (UNIMOD:1, UNIMOD:4, UNIMOD:35, UNIMOD:737)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "${SDRF_SKILLS_ROOT}/spec/sdrf-proteomics/TERMS.tsv, sdrf-templates/templates.yaml, README.adoc (:spec-version: 2.0.0)"
+    },
+    {
+      "id": "tools",
+      "kind": "code-repository",
+      "location": "${SDRF_SKILLS_ROOT}/tools (sdrf-tools 0.1.0, tools/__init__.py __version__); build.py, contract.py"
+    }
+  ],
+  "claims": [
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-324",
+      "value": "Escherichia coli",
+      "source_ids": ["pride", "epmc"],
+      "evidence": "PRIDE organisms: NEWT:562 'Escherichia coli'. The record's sample-processing protocol opens 'Wild-type, dAcrA, dAcrB and dTolC Escherichia coli strains were grown separately in LB at 37 C'. The publication abstract names the organism too ('transfer of the Escherichia coli fertility factor-conjugation plasmid').",
+      "locators": {
+        "pride": "pride.json organisms[0]; sampleProcessingProtocol, first sentence",
+        "epmc": "abstractText, sentence 2"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-324",
+      "value": "not applicable",
+      "source_ids": ["pride", "spec"],
+      "evidence": "Escherichia coli is a bacterium: a whole bacterium has no anatomical organism part, so the reserved word 'not applicable' is the value the specification allows for a bacterial sample (TERMS.tsv: organism part allows not applicable). The PRIDE dropdown value 'Cell culture' (BTO:0000214) is a culture description, not an organism part, and is rejected.",
+      "locators": {
+        "pride": "pride.json sampleAttributes key 'organism part' -> BTO:0000214 'cell culture'; organismParts[0] 'Cell culture'",
+        "spec": "TERMS.tsv row 'organism part' (allow_not_applicable=true)"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "locator": "pride.json sampleAttributes (key EFO:0000635 organism part)", "value": "Cell culture (BTO:0000214)"},
+          {"source_id": "pride", "locator": "pride.json sampleProcessingProtocol: 'Wild-type, dAcrA, dAcrB and dTolC Escherichia coli strains were grown separately in LB at 37 C to an A600 comprised between 0.7 and 0.9'", "value": "whole bacterial cells grown in LB (no tissue)"}
+        ],
+        "chosen": "not applicable",
+        "rejected": [
+          {"source_id": "pride", "value": "Cell culture (BTO:0000214)"}
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The record's own protocol text outranks its submitter dropdown for a sample property, and 'cell culture' is not an organism part for a bacterium; the specification's reserved word for a whole bacterium applies."
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-324",
+      "value": "study sample",
+      "source_ids": ["spec", "pride"],
+      "evidence": "study sample is the default child of sample type (PRIDE:0000895) and the deposit designates no control, calibration, blank, single-cell or environmental sample: the record describes four E. coli strains grown with or without tetracycline, i.e. study samples.",
+      "locators": {
+        "spec": "TERMS.tsv row 'sample type' (children of PRIDE:0000895)",
+        "pride": "pride.json projectDescription and sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "strain-unknown",
+      "location": "characteristics[strain] rows 1-324",
+      "value": "not available",
+      "source_ids": ["pride", "pride_files"],
+      "evidence": "The record says which strains were compared ('Wild-type, dAcrA, dAcrB and dTolC', 'Tc 10 ug/ml was added or not'), but neither the deposit nor any accessible source states which strain, or whether tetracycline was added, occupies each TMT channel of each labelled set; the 54 run files are named only by set (WT_acrA, WT_acrB_tolC), fraction and injection. A value per row cannot be written without inventing it.",
+      "locators": {
+        "pride": "pride.json projectDescription; sampleProcessingProtocol",
+        "pride_files": "evidence/files.json files[] (run names)"
+      }
+    },
+    {
+      "id": "treatment-unknown",
+      "location": "characteristics[treatment] rows 1-324",
+      "value": "not available",
+      "source_ids": ["pride", "pride_files"],
+      "evidence": "The record states the treatment ('Tc 10 ug/ml was added or not, and cells were incubated for 3 hours at 37 C without shaking') but not which TMT channel of each labelled set holds the tetracycline-treated cells, so the per-row value is unknown.",
+      "locators": {
+        "pride": "pride.json sampleProcessingProtocol, second sentence",
+        "pride_files": "evidence/files.json files[] (run names carry set, fraction, injection only)"
+      }
+    },
+    {
+      "id": "sample-group-S1",
+      "location": "characteristics[sample group] rows 1-162",
+      "value": "WT_acrB_tolC",
+      "source_ids": ["pride_files", "mzid_acrB_tolC"],
+      "evidence": "The first TMT set is the deposit's 'WT_acrB_tolC' files (27 run files WT_acrB_tolC_Fraction*-0*.raw), whose deposited Proteome Discoverer export names the same runs as '180718-SN-0224-0229_S1_Fraction*-0*.raw' (set S1, six samples SN-0224..SN-0229).",
+      "locators": {
+        "pride_files": "evidence/files.json files[] entries WT_acrB_tolC_*",
+        "mzid_acrB_tolC": "SpectraData location attributes, e.g. '...\\0224-0239\\180718-SN-0224-0229_S1_FractionW2-01.raw'"
+      }
+    },
+    {
+      "id": "sample-group-S2",
+      "location": "characteristics[sample group] rows 163-324",
+      "value": "WT_acrA",
+      "source_ids": ["pride_files", "mzid_acrA"],
+      "evidence": "The second TMT set is the deposit's 'WT_acrA' files (27 run files WT_acrA_Fraction*-0*.raw), whose deposited Proteome Discoverer export names the same runs as '180720-SN-0230-0235_S2_Fraction*-0*.raw' (set S2, six samples SN-0230..SN-0235).",
+      "locators": {
+        "pride_files": "evidence/files.json files[] entries WT_acrA_*",
+        "mzid_acrA": "SpectraData location attributes, e.g. '...\\0224-0239\\180720-SN-0230-0235_S2_FractionW2-01.raw'"
+      }
+    },
+    {
+      "id": "factor-sample-group-S1",
+      "location": "factor value[sample group] rows 1-162",
+      "value": "WT_acrB_tolC",
+      "source_ids": ["pride_files", "mzid_acrB_tolC"],
+      "evidence": "The compared grouping the deposit itself states is the labelled set: the WT_acrB_tolC set (S1) is a separate TMT6plex mixture from the WT_acrA set. Every row of a set carries that set name; the strain x tetracycline contrasts inside a set are not resolvable to channels (see limitations and uncertainties).",
+      "locators": {
+        "pride_files": "evidence/files.json files[] entries WT_acrB_tolC_*",
+        "mzid_acrB_tolC": "MzIdentML SpectraData names with the '_S1_' set token"
+      }
+    },
+    {
+      "id": "factor-sample-group-S2",
+      "location": "factor value[sample group] rows 163-324",
+      "value": "WT_acrA",
+      "source_ids": ["pride_files", "mzid_acrA"],
+      "evidence": "The WT_acrA set (S2) is the second TMT6plex mixture, named as the set token in the deposited raw-file names and in the deposited mzid export.",
+      "locators": {
+        "pride_files": "evidence/files.json files[] entries WT_acrA_*",
+        "mzid_acrA": "MzIdentML SpectraData names with the '_S2_' set token"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-324",
+      "value": "data-file stem of the run, e.g. WT_acrB_tolC_Fraction1-01",
+      "source_ids": ["pride_files", "tools"],
+      "evidence": "build sets assay name from the run-file stem unless overridden; one assay covers all six TMT channels of one multiplexed run, and comment[label] tells the channels apart.",
+      "locators": {
+        "pride_files": "evidence/files.json files[]",
+        "tools": "tools/build.py: assay name from the file stem, 'one assay per data file: the channels of a multiplexed run share it'"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-324",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["spec", "pride"],
+      "evidence": "build fills technology type from the ms-proteomics template; the record's experiment type is 'Shotgun proteomics' (PRIDE:0000429) on a nanoLC-MS/MS instrument.",
+      "locators": {
+        "spec": "sdrf-templates ms-proteomics@2.0.0 technology type",
+        "pride": "pride.json experimentTypes[0] PRIDE:0000429"
+      }
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate] rows 1-324",
+      "value": "1, 2 or 3",
+      "source_ids": ["pride", "mzid_acrA", "mzid_acrB_tolC"],
+      "evidence": "PRIDE sample processing: 'The 9 fractions were analyzed in triplicate by nanoLC-MSMS operating in DDA TOP15 acquisition mode.' The run names carry the injection number as their last token (-01, -02, -03) for every fraction, and the deposited mzid exports list the same three injections per fraction.",
+      "locators": {
+        "pride": "pride.json sampleProcessingProtocol, last sentence",
+        "mzid_acrA": "SpectraData names, e.g. 180720-SN-0230-0235_S2_Fraction1-01/-02/-03.raw",
+        "mzid_acrB_tolC": "SpectraData names, e.g. 180718-SN-0224-0229_S1_Fraction1-01/-02/-03.raw"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-324",
+      "value": "one of the 54 deposited run files; each run file is listed once per TMT channel (6 rows)",
+      "source_ids": ["pride_files", "mzid_acrA", "mzid_acrB_tolC"],
+      "evidence": "All 54 .raw files of the deposit are used, named exactly as deposited; the two deposited mzid exports list the same 27 runs per set under their original names (180718-SN-0224-0229_S1_* for WT_acrB_tolC, 180720-SN-0230-0235_S2_* for WT_acrA), so the mapping of deposited names to the two sets is confirmed by the search output.",
+      "locators": {
+        "pride_files": "evidence/files.json files[] (54 entries)",
+        "mzid_acrA": "DataCollection/Inputs/SpectraData (27 raw entries)",
+        "mzid_acrB_tolC": "DataCollection/Inputs/SpectraData (27 raw entries)"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-324",
+      "value": "v2.0.0",
+      "source_ids": ["spec"],
+      "evidence": "The specification declares :spec-version: 2.0.0 in spec/sdrf-proteomics/README.adoc, and every new SDRF declares v2.0.0.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc line 12 (:spec-version:)"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-324",
+      "value": "NT=ms-proteomics;VV=v2.0.0",
+      "source_ids": ["spec"],
+      "evidence": "ms-proteomics is the only template needed: LC-MS/MS shotgun proteomics (DDA), bacterial cells, no cell line, no DIA, no single cell, no crosslinking, no immunopeptidome, no clinical or oncology metadata. templates.yaml gives ms-proteomics latest 2.0.0; build fills the column from the -t pin.",
+      "locators": {
+        "spec": "sdrf-templates/templates.yaml, templates.ms-proteomics.latest: 2.0.0"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-324",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": ["tools"],
+      "evidence": "The file was produced by sdrf-tools build (version 0.1.0, tools/__init__.py) from samples.tsv and technical.tsv; no value was edited in the SDRF by hand.",
+      "locators": {
+        "tools": "tools/__init__.py: __version__ = \"0.1.0\"; tools/build.py"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-324",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": ["pride", "raw_qc", "ols"],
+      "evidence": "PRIDE sample processing: 'The 9 fractions were analyzed in triplicate by nanoLC-MSMS operating in DDA TOP15 acquisition mode.' The raw-file QC independently classified all 54 runs as data-dependent acquisition (inferred). PRIDE:0000627 is the PRIDE 'Data-dependent acquisition' term.",
+      "locators": {
+        "pride": "pride.json sampleProcessingProtocol, last sentence",
+        "raw_qc": "PXD011286.sheet.md, Raw-file QC, row 'acquisition method'",
+        "ols": "OLS4 PRIDE:0000627 Data-dependent acquisition"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-324",
+      "value": "NT=Q Exactive HF;AC=MS:1002523",
+      "source_ids": ["raw_qc", "pride", "ols"],
+      "evidence": "The instrument method embedded in the deposited RAW files names 'Q Exactive HF Orbitrap' for all 54 runs (observed), and OLS4 gives MS:1002523 = 'Q Exactive HF' (MS:1002877 is the distinct model Q Exactive HF-X). The PRIDE dropdown only says 'Q Exactive' (MS:1001911). Acquisition class order (raw header -> paper Methods -> record) decides for the raw header.",
+      "locators": {
+        "raw_qc": "PXD011286.sheet.md, Raw-file QC, row 'instrument model' (54/54, observed)",
+        "pride": "pride.json instruments[0] MS:1001911 Q Exactive",
+        "ols": "OLS4 ms MS:1002523 Q Exactive HF"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "raw_qc", "locator": "instrument method embedded in the RAW files, all 54 runs", "value": "Q Exactive HF Orbitrap (MS:1002523)"},
+          {"source_id": "pride", "locator": "pride.json instruments[0]", "value": "Q Exactive (MS:1001911)"}
+        ],
+        "chosen": "NT=Q Exactive HF;AC=MS:1002523",
+        "rejected": [
+          {"source_id": "pride", "value": "Q Exactive (MS:1001911)"}
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The raw header outranks both the paper and the record for acquisition settings; the PRIDE dropdown is the lowest source and is only a model family, not the model."
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-324",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["mzid_acrA", "mzid_acrB_tolC"],
+      "evidence": "Both deposited Proteome Discoverer exports state the enzyme of the search: <Enzyme id=\"Trypsin\" missedCleavages=\"2\"><EnzymeName><cvParam accession=\"MS:1001251\" cvRef=\"PSI-MS\" name=\"Trypsin\"/>. One enzyme only, so one column. sdrf-tools reconcile notes that the PRIDE record does not describe the digest (no digestion reagent is named there); the search output is the source.",
+      "locators": {
+        "mzid_acrA": "SpectrumIdentificationProtocol/SpecIdentProt_1/Enzymes/Enzyme",
+        "mzid_acrB_tolC": "SpectrumIdentificationProtocol/SpecIdentProt_1/Enzymes/Enzyme"
+      }
+    },
+    {
+      "id": "label-TMT126",
+      "location": "comment[label] rows 1-27, 163-189",
+      "value": "TMT126",
+      "source_ids": ["pride", "ols"],
+      "evidence": "The study is TMT labelled: PRIDE quantificationMethods PRIDE:0000314 'TMT' and identifiedPTMStrings UNIMOD:737 'TMT6plex'; the record says the samples were 'treated by a classical TMT protocol'. A TMT6plex reagent carries six channels (126, 127, 128, 129, 130, 131); TMT126 = PRIDE:0000516. Which strain/condition sits in this channel is not stated (see limitations).",
+      "locators": {
+        "pride": "pride.json quantificationMethods[0], identifiedPTMStrings[0], sampleProcessingProtocol",
+        "ols": "OLS4 PRIDE:0000516 TMT126"
+      }
+    },
+    {
+      "id": "label-TMT127",
+      "location": "comment[label] rows 28-54, 190-216",
+      "value": "TMT127",
+      "source_ids": ["pride", "ols"],
+      "evidence": "TMT6plex channel 2 of 6 (see label-TMT126 for the TMT6plex evidence); TMT127 = PRIDE:0000517 (the 6-plex reagent uses 127, not the 10/11-plex 127N/127C).",
+      "locators": {
+        "pride": "pride.json quantificationMethods[0], identifiedPTMStrings[0]",
+        "ols": "OLS4 PRIDE:0000517 TMT127"
+      }
+    },
+    {
+      "id": "label-TMT128",
+      "location": "comment[label] rows 55-81, 217-243",
+      "value": "TMT128",
+      "source_ids": ["pride", "ols"],
+      "evidence": "TMT6plex channel 3 of 6; TMT128 = PRIDE:0000520.",
+      "locators": {
+        "pride": "pride.json quantificationMethods[0], identifiedPTMStrings[0]",
+        "ols": "OLS4 PRIDE:0000520 TMT128"
+      }
+    },
+    {
+      "id": "label-TMT129",
+      "location": "comment[label] rows 82-108, 244-270",
+      "value": "TMT129",
+      "source_ids": ["pride", "ols"],
+      "evidence": "TMT6plex channel 4 of 6; TMT129 = PRIDE:0000523.",
+      "locators": {
+        "pride": "pride.json quantificationMethods[0], identifiedPTMStrings[0]",
+        "ols": "OLS4 PRIDE:0000523 TMT129"
+      }
+    },
+    {
+      "id": "label-TMT130",
+      "location": "comment[label] rows 109-135, 271-297",
+      "value": "TMT130",
+      "source_ids": ["pride", "ols"],
+      "evidence": "TMT6plex channel 5 of 6; TMT130 = PRIDE:0000526.",
+      "locators": {
+        "pride": "pride.json quantificationMethods[0], identifiedPTMStrings[0]",
+        "ols": "OLS4 PRIDE:0000526 TMT130"
+      }
+    },
+    {
+      "id": "label-TMT131",
+      "location": "comment[label] rows 136-162, 298-324",
+      "value": "TMT131",
+      "source_ids": ["pride", "ols"],
+      "evidence": "TMT6plex channel 6 of 6; TMT131 = PRIDE:0000529.",
+      "locators": {
+        "pride": "pride.json quantificationMethods[0], identifiedPTMStrings[0]",
+        "ols": "OLS4 PRIDE:0000529 TMT131"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-324",
+      "value": "1-9",
+      "source_ids": ["pride", "pride_files"],
+      "evidence": "PRIDE sample processing: 'Then the samples were treated by a classical TMT protocol and fractionated. The 9 fractions were analyzed in triplicate by nanoLC-MSMS...' The 54 run names hold exactly nine distinct fraction tokens per set (Fraction1..Fraction8 and FractionW2), so the fraction identifiers run 1-9 with FractionW2 as the ninth; every fraction is measured in three injections.",
+      "locators": {
+        "pride": "pride.json sampleProcessingProtocol, last two sentences",
+        "pride_files": "evidence/files.json files[] (Fraction1..Fraction8, FractionW2 per set)"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-324",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": ["raw_qc"],
+      "evidence": "The instrument method embedded in the deposited RAW files (all 54 runs, unambiguous, one activation type) states HCD: <Fragmentation_HCD FullInternalName=\"decimal?\" EnergyType=\"normalized\">32</Fragmentation_HCD>; HCD is beam-type collision-induced dissociation, MS:1000422. No publication statement contradicts it (the Methods are not accessible, see limitations).",
+      "locators": {
+        "raw_qc": "PXD011286.sheet.md, Raw-file QC, row 'dissociation' (54/54, observed); prefill dissociation_method[0].evidence"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-324",
+      "value": "32 NCE",
+      "source_ids": ["raw_qc"],
+      "evidence": "The HCD energy in the embedded instrument method is 32 with EnergyType='normalized', i.e. 32 NCE, identical in all 54 runs.",
+      "locators": {
+        "raw_qc": "PXD011286.sheet.md, Raw-file QC, row 'collision energy' (32 eV/NCE, 54/54, observed)"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-324",
+      "value": "10 ppm",
+      "source_ids": ["pride", "raw_qc"],
+      "evidence": "PRIDE data processing: 'Precursor mass tolerance was set at 10 ppm and fragment mass tolerance was set at 0.02 Da, and up to 2 missed cleavages were allowed.' The raw-file QC figure (4.9 ppm median measured precursor error) is instrument precision, not the search setting, and is not used.",
+      "locators": {
+        "pride": "pride.json dataProcessingProtocol, second sentence",
+        "raw_qc": "PXD011286.sheet.md, Raw-file QC, row 'precursor tolerance ppm' (inferred)"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "locator": "dataProcessingProtocol, second sentence", "value": "10 ppm"},
+          {"source_id": "raw_qc", "locator": "Raw-file QC, measured precursor mass error over 54 runs", "value": "4.9 ppm (median; 2.71-6.91)"}
+        ],
+        "chosen": "10 ppm",
+        "rejected": [
+          {"source_id": "raw_qc", "value": "4.9 ppm (median; 2.71-6.91)"}
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "A stated search setting in the deposit outranks an error distribution measured from the spectra, which describes instrument precision rather than the tolerance the search used."
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-324",
+      "value": "0.02 Da",
+      "source_ids": ["pride", "raw_qc"],
+      "evidence": "PRIDE data processing: 'Precursor mass tolerance was set at 10 ppm and fragment mass tolerance was set at 0.02 Da, and up to 2 missed cleavages were allowed.' The raw-file QC figure (7.07 ppm median measured fragment error) is instrument precision, not the search setting, and is not used.",
+      "locators": {
+        "pride": "pride.json dataProcessingProtocol, second sentence",
+        "raw_qc": "PXD011286.sheet.md, Raw-file QC, row 'fragment tolerance ppm' (inferred)"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "locator": "dataProcessingProtocol, second sentence", "value": "0.02 Da"},
+          {"source_id": "raw_qc", "locator": "Raw-file QC, measured fragment mass error over 54 runs", "value": "7.07 ppm (median; 5.28-9.37)"}
+        ],
+        "chosen": "0.02 Da",
+        "rejected": [
+          {"source_id": "raw_qc", "value": "7.07 ppm (median; 5.28-9.37)"}
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "The deposit states the fragment tolerance (0.02 Da); a measured fragment error in ppm is not a search tolerance."
+      }
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] (first column) rows 1-324",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": ["pride", "ols"],
+      "evidence": "PRIDE data processing: '...and Carbamidomethylation (C) as fixed modification'; identifiedPTMStrings UNIMOD:4 Carbamidomethyl. UNIMOD:4 is Carbamidomethyl on cysteine.",
+      "locators": {
+        "pride": "pride.json dataProcessingProtocol, third sentence; identifiedPTMStrings[1]",
+        "ols": "unimod.obo UNIMOD:4 Carbamidomethyl"
+      }
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] (second column) rows 1-324",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": ["pride", "ols"],
+      "evidence": "PRIDE data processing: 'Oxidation (M), acetylation (Protein N-terminus) and TMT labeled peptides in primary amino groups (+229.163 Da K and N-ter) were set as variable modification'; identifiedPTMStrings UNIMOD:35 Oxidation.",
+      "locators": {
+        "pride": "pride.json dataProcessingProtocol, third sentence; identifiedPTMStrings[2]",
+        "ols": "unimod.obo UNIMOD:35 Oxidation"
+      }
+    },
+    {
+      "id": "mod-acetyl-protein-nterm",
+      "location": "comment[modification parameters] (third column) rows 1-324",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": ["pride", "ols"],
+      "evidence": "PRIDE data processing: 'acetylation (Protein N-terminus) ... were set as variable modification'; identifiedPTMStrings UNIMOD:1 Acetyl. The position is a protein N-terminus, so it is written in PP without TA.",
+      "locators": {
+        "pride": "pride.json dataProcessingProtocol, third sentence; identifiedPTMStrings[3]",
+        "ols": "unimod.obo UNIMOD:1 Acetyl"
+      }
+    },
+    {
+      "id": "mod-tmt-lysine",
+      "location": "comment[modification parameters] (fourth column) rows 1-324",
+      "value": "NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Variable",
+      "source_ids": ["pride", "ols"],
+      "evidence": "PRIDE data processing: 'TMT labeled peptides in primary amino groups (+229.163 Da K and N-ter) were set as variable modification'; identifiedPTMStrings UNIMOD:737 TMT6plex (delta 229.1629 Da on primary amines). The lysine site and the peptide N-terminus take one column each.",
+      "locators": {
+        "pride": "pride.json dataProcessingProtocol, third sentence; identifiedPTMStrings[0]",
+        "ols": "unimod.obo UNIMOD:737 TMT6plex"
+      }
+    },
+    {
+      "id": "mod-tmt-nterm",
+      "location": "comment[modification parameters] (fifth column) rows 1-324",
+      "value": "NT=TMT6plex;AC=UNIMOD:737;PP=Any N-term;MT=Variable",
+      "source_ids": ["pride", "ols"],
+      "evidence": "PRIDE data processing: 'TMT labeled peptides in primary amino groups (+229.163 Da K and N-ter) were set as variable modification' - the N-terminus site of the TMT6plex reagent, written in its own column with PP=Any N-term and no TA.",
+      "locators": {
+        "pride": "pride.json dataProcessingProtocol, third sentence",
+        "ols": "unimod.obo UNIMOD:737 TMT6plex"
+      }
+    }
+  ],
+  "limitations": [
+    "TMT channel-to-sample map: not stated in any accessible source. The deposit holds only 54 .raw files, two mzML/MGF conversions and the two Proteome Discovery mzid exports (WT_acrA, WT_acrB_tolC); there is no sample sheet, search-parameter file, study design file or supplementary table. The raw-file names of the mzid exports only confirm six samples per TMT set (SN-0224..SN-0229 for set S1 = WT_acrB_tolC, SN-0230..SN-0235 for set S2 = WT_acrA), not which strain or tetracycline condition each channel holds. Rows therefore carry channel-level source names (WT_acrA_S2-TMT126 etc.) and characteristics[strain] / characteristics[treatment] are 'not available'.",
+    "The manuscript is closed access: Europe PMC PMID 31123134 (DOI 10.1126/science.aav6390) has inEPMC=N, no PMCID, no supplementary files; Unpaywall and Semantic Scholar report oa_status 'closed'; science.org returns HTTP 403 for the article and its supplementary PDF, and HAL holds the record without a file. No manuscript.txt was prefetched either, so the Methods (and any per-channel labelling table) could not be read; the PRIDE protocols, the deposited mzid protocol section and the RAW headers were the only sources for the search and acquisition settings.",
+    "The publication is not linked from the deposit: pride.json 'references' is empty. PMID 31123134 is proposed as the paper because the submitter (Delolme F) and the lab PI (Lesterlin C) are authors of it, its abstract matches the record's project description, and the deposit was published 2019-07-16 after the paper (2019-05-23). It was not used for any SDRF value.",
+    "characteristics[organism part]: the PRIDE dropdown says 'Cell culture' (BTO:0000214), which is not an organism part; Escherichia coli is a whole bacterium, so the reserved word 'not applicable' is used (no tissue exists, so no manual curation is needed).",
+    "characteristics[biological replicate] is omitted: neither the deposit nor the record states a biological replicate count; the three injections per fraction are technical replicates (PRIDE: 'The 9 fractions were analyzed in triplicate'). parse_sdrf reports the missing recommended column as a warning.",
+    "comment[reduction reagent], comment[alkylation reagent] and comment[fractionation method] are omitted: the PRIDE protocol only says 'a classical TMT protocol and fractionated' and names neither reagent nor the fractionation chemistry.",
+    "comment[fraction identifier]: the record states 9 fractions; the run names give Fraction1..Fraction8 and FractionW2, so FractionW2 is written as fraction 9. No W1 fraction exists, and no source lists the fraction names.",
+    "comment[cleavage agent details] rests on the deposited search output (mzid Enzyme 'Trypsin', missedCleavages=2) because the PRIDE record does not describe the digest; sdrf-tools reconcile reports this as a MINOR finding (cleavage_agent_unsupported).",
+    "comment[collision energy] and comment[dissociation method] come from the instrument method embedded in the deposited RAW files; no publication statement was available to confirm them."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[label]",
+      "reason": "Which strain (WT, dAcrA, dAcrB, dTolC) and whether tetracycline was added, occupies TMT126..TMT131 in each of the two TMT6plex sets is not stated in the deposit; the rows identify the channel and the set only. The channel order is not inferred from file-name order.",
+      "candidate_sources": ["Science 2019 supplementary materials (aav6390_nolivos_sm.pdf, publisher-restricted, HTTP 403)", "the submitter's Proteome Discoverer study design (WT_acrA.pdResult / WT_acrB_tolC.pdResult, cited in the mzid MzIdentML id attribute, not deposited)", "a query to the submitter (Frederic Delolme, Protein Science Facility, Lyon)"]
+    },
+    {
+      "column": "factor value[sample group]",
+      "reason": "The only grouping the deposit states is the labelled set (WT_acrA vs WT_acrB_tolC). The contrasts the record describes (WT vs each AcrAB-TolC mutant, with vs without tetracycline 10 ug/ml) could not be resolved to rows.",
+      "candidate_sources": ["Science 2019 supplementary materials", "Proteome Discoverer study design table", "submitter"]
+    },
+    {
+      "column": "source name",
+      "reason": "Source names are channel identifiers derived from the set name plus the channel; a real sample name per channel would come from the same channel map.",
+      "candidate_sources": ["Science 2019 supplementary materials", "Proteome Discoverer study design table"]
+    },
+    {
+      "column": "comment[fraction identifier]",
+      "reason": "FractionW2 is written as fraction 9 because the record states 9 fractions and the run names hold exactly nine distinct fraction tokens; the deposit does not list the fraction identities.",
+      "candidate_sources": ["PRIDE sampleProcessingProtocol", "Science 2019 Methods"]
+    }
+  ]
+}

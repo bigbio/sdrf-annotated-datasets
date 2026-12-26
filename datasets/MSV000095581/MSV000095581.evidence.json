@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "MSV000095581.sdrf.tsv",
- "artifact_sha256": "6902b9c131104700e333faf8f6efbdb6d740b3901a42e9618e3129e957d1a87b",
+ "artifact_sha256": "67280e9d4eee2b9d807de41a3ede01f54c90691e6e192897682d761465deab98",
  "dataset": "MSV000095581",
  "sources": [
   {
@@ -33,6 +33,16 @@
    "id": "spec",
    "kind": "specification",
    "location": "https://github.com/bigbio/proteomics-sample-metadata"
+  },
+  {
+   "id": "hcmi",
+   "kind": "biosample",
+   "location": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-CMO9492"
+  },
+  {
+   "id": "geo",
+   "kind": "biosample",
+   "location": "https://www.ebi.ac.uk/ena/browser/api/xml/SAMN43065444"
   }
  ],
  "claims": [
@@ -87,38 +97,86 @@
   {
    "id": "c6",
    "location": "characteristics[organism part] all rows",
-   "value": "colorectum",
+   "value": "ileum",
    "source_ids": [
+    "hcmi",
+    "geo",
     "paper"
    ],
-   "evidence": "The paper calls PDM-272 a colorectal cancer organoid; the model identifier HCM-CSHL-0459-C17 ends in C17, the ICD-10 code for small intestine.",
+   "evidence": "HCMI model record of HCM-CSHL-0459-C17 (PDM-272): collection site ileum (primary site small intestine); GSM8444631 of the same model: tissue Small Intestine, which contains the ileum. UBERON:0002116.",
    "conflict": {
     "observations": [
+     {
+      "source_id": "hcmi",
+      "value": "ileum",
+      "locator": "Collection Site: ileum (Primary Site: small intestine)"
+     },
+     {
+      "source_id": "geo",
+      "value": "small intestine",
+      "locator": "GSM8444631 tissue: Small Intestine"
+     },
      {
       "source_id": "paper",
       "value": "colorectum",
       "locator": "Methods and Results: colorectal cancer organoid"
+     }
+    ],
+    "chosen": "ileum",
+    "rejected": [
+     {
+      "source_id": "geo",
+      "value": "small intestine"
      },
      {
       "source_id": "paper",
-      "value": "small intestine",
-      "locator": "Methods, cell culture: identifier HCM-CSHL-0459-C17 (reading the C17 suffix as ICD-10 small intestine is the annotator inference, not a statement of the paper)"
+      "value": "colorectum"
      }
     ],
-    "chosen": "colorectum",
-    "status": "unresolved",
+    "status": "resolved",
     "rule": "sample",
-    "note": "The ATCC HCMI model page would settle it."
+    "note": "The HCMI model record gives the most specific site (ileum); GSM8444631 (small intestine) agrees at a coarser level. Both outrank the paper wording, which groups PDM-272 with colorectal cancer organoids without giving per-model tissue data in the text read."
    }
   },
   {
    "id": "c7",
    "location": "characteristics[disease] all rows",
-   "value": "colorectal carcinoma",
+   "value": "small intestine adenocarcinoma",
    "source_ids": [
+    "hcmi",
+    "geo",
     "paper"
    ],
-   "evidence": "Colorectal cancer organoid."
+   "evidence": "HCMI model record histology Small Intestinal Adenocarcinoma; GSM8444631: cell type Adenocarcinoma, tissue Small Intestine. MONDO:0003198.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "hcmi",
+      "value": "small intestine adenocarcinoma",
+      "locator": "Histology: Small Intestinal Adenocarcinoma"
+     },
+     {
+      "source_id": "geo",
+      "value": "small intestine adenocarcinoma",
+      "locator": "GSM8444631 cell type: Adenocarcinoma; tissue: Small Intestine"
+     },
+     {
+      "source_id": "paper",
+      "value": "colorectal carcinoma",
+      "locator": "colorectal cancer organoid"
+     }
+    ],
+    "chosen": "small intestine adenocarcinoma",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "colorectal carcinoma"
+     }
+    ],
+    "status": "resolved",
+    "rule": "sample",
+    "note": "Per-model records outrank the paper wording here: the HCMI model record and the authors' own sequencing sample record (GSM8444631) for HCM-CSHL-0459-C17 both give small intestine; the paper groups PDM-272 with colorectal cancer organoids without giving per-model tissue data in the text read."
+   }
   },
   {
    "id": "c8",
@@ -364,14 +422,40 @@
    "source_ids": [
     "raw"
    ]
+  },
+  {
+   "id": "c34",
+   "location": "characteristics[sex] all rows",
+   "value": "male",
+   "source_ids": [
+    "hcmi"
+   ],
+   "evidence": "HCMI model record S-CMO9492 (HCM-CSHL-0459-C17), Patient Sex: male."
+  },
+  {
+   "id": "c35",
+   "location": "characteristics[age] all rows",
+   "value": "50Y-59Y",
+   "source_ids": [
+    "hcmi"
+   ],
+   "evidence": "HCMI model record S-CMO9492 (HCM-CSHL-0459-C17), Patient Age: 50 - 59."
+  },
+  {
+   "id": "c36",
+   "location": "characteristics[ancestry category] all rows",
+   "value": "White",
+   "source_ids": [
+    "hcmi"
+   ],
+   "evidence": "HCMI model record S-CMO9492 (HCM-CSHL-0459-C17), Patient Ethnicity: White (Ethnicity Group: White), taken as recorded."
   }
  ],
  "limitations": [
   "G0803 = inactive Ceapin-A7 analog and G8255 = Ceapin-A7 is inferred from replicate counts, not stated.",
-  "Sex, age, ancestry of the organoid donor not given.",
-  "The organoid identifier HCM-CSHL-0459-C17 ends in C17 (ICD-10 small intestine) while the paper calls PDM-272 a colorectal cancer organoid; the paper is followed.",
   "Channel 130N (inactive analog replicate 4) is omitted from the deposited annotation and was excluded by the authors from statistical analysis as a PCA outlier; its row is kept because the channel was loaded.",
-  "The supplementary tables were not used."
+  "The supplementary tables were not used.",
+  "The paper calls PDM-272 a colorectal cancer organoid; organism part and disease follow the HCMI model record and GSM8444631 (ileum; small intestine adenocarcinoma)."
  ],
  "uncertainties": [
   {
@@ -379,13 +463,6 @@
    "reason": "compound codes matched to conditions by replicate counts and the replicate-4 exclusion; no source names the codes",
    "candidate_sources": [
     "authors"
-   ]
-  },
-  {
-   "column": "characteristics[organism part]",
-   "reason": "identifier suffix C17 versus colorectal description",
-   "candidate_sources": [
-    "ATCC HCMI model page"
    ]
   }
  ]

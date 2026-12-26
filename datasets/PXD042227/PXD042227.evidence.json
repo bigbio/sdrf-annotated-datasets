@@ -1,0 +1,977 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD042227.sdrf.tsv",
+ "dataset": "PXD042227",
+ "artifact_sha256": "f3f32ff3ef956e444cd75be5723d6a0f39fc0a73d0be57c9bb96769201ed02c5",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json (PRIDE project record, https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD042227)"
+  },
+  {
+   "id": "pride-protocol",
+   "kind": "repository",
+   "location": "evidence/pride.json#sampleProcessingProtocol and #dataProcessingProtocol (PRIDE protocol prose of PXD042227)"
+  },
+  {
+   "id": "filelist",
+   "kind": "repository",
+   "location": "evidence/files.json (PRIDE file list, https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD042227/files)"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "PMC10882755, doi:10.1186/s13395-024-00335-5 (evidence/manuscript.txt)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics (SDRF-Proteomics 2.0.0: README.adoc, TEMPLATES.adoc, TERMS.tsv)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "sample-type-study",
+   "location": "characteristics[sample type] rows 1-48",
+   "value": "study sample",
+   "source_ids": [
+    "pride-protocol",
+    "spec"
+   ],
+   "evidence": "The 48 TESM runs are the study's own proteome samples ('Three biological replicas were used per condition on days 3, 5, 7, or day 9 of myogenic differentiation'); 'study sample' is the sample-metadata default for the samples under investigation.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, first sentence"
+   }
+  },
+  {
+   "id": "sample-type-negative-control",
+   "location": "characteristics[sample type] rows 49-51",
+   "value": "negative control",
+   "source_ids": [
+    "pride-protocol",
+    "filelist"
+   ],
+   "evidence": "Record: 'As a negative control, three cell-free tissues containing only fibrinogen, thrombin, and Matrigel were snap-frozen after 30 minutes of polymerization.' The three runs named ..._matrix_01..03 are those cell-free tissues.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, negative-control sentence",
+    "filelist": "run names 202200907_Q3_LC6colID459_TB_Stijn_matrix_01/02/03.mzML"
+   }
+  },
+  {
+   "id": "organism-homo-sapiens",
+   "location": "characteristics[organism] rows 1-48",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper",
+    "pride-protocol"
+   ],
+   "evidence": "PRIDE organisms NEWT:9606 Homo sapiens (human); title and Methods describe humanized hiPSC-derived 3D-TESMs ('hiPSC-derived MPCs were generated from healthy iPSCs'). The mouse mention in the data-processing protocol is the search database, not the sample organism.",
+   "locators": {
+    "pride": "organisms[0] = NEWT:9606 Homo sapiens (human)",
+    "paper": "Methods > Myogenic progenitor culture: 'hiPSC-derived MPCs were generated from healthy iPSCs'",
+    "pride-protocol": "dataProcessingProtocol: 'canonical mouse UniProt database'"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "organisms / sampleAttributes (organism)",
+      "value": "Homo sapiens (NEWT:9606)"
+     },
+     {
+      "source_id": "pride-protocol",
+      "locator": "dataProcessingProtocol, search database sentence",
+      "value": "Mus musculus (canonical mouse UniProt database)"
+     }
+    ],
+    "chosen": "Homo sapiens",
+    "rejected": [
+     {
+      "source_id": "pride-protocol",
+      "value": "Mus musculus (canonical mouse UniProt database)"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The sample class outranks a species word in the search protocol: the mouse UniProt database named in the data-processing protocol is the FASTA the DIA-NN search used, not the organism of the samples. sdrf-tools reconcile reports this as BLOCKER organism_contradicted; the value was kept because the record's own organisms field, the title ('humanized') and the Methods all name human cells. Whether the mouse FASTA is a deposit error is recorded under limitations."
+   }
+  },
+  {
+   "id": "organism-not-applicable",
+   "location": "characteristics[organism] rows 49-51",
+   "value": "not applicable",
+   "source_ids": [
+    "pride-protocol"
+   ],
+   "evidence": "The matrix runs are cell-free tissues of fibrinogen, thrombin and Matrigel - no cells and therefore no organism.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, negative-control sentence"
+   }
+  },
+  {
+   "id": "organism-part-skeletal-muscle",
+   "location": "characteristics[organism part] rows 1-48",
+   "value": "skeletal muscle tissue",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "PRIDE organismParts BTO:0001103 skeletal muscle; the paper and the title describe 3D-tissue-engineered-skeletal-muscle built from hiPSC-derived myogenic progenitors that are differentiated into myotubes. UBERON:0001134 skeletal muscle tissue.",
+   "locators": {
+    "pride": "organismParts[0] = BTO:0001103 Skeletal muscle",
+    "paper": "title: '... in 3D-tissue-engineered-skeletal muscle'; Methods: 3D-TESM generation"
+   }
+  },
+  {
+   "id": "organism-part-not-applicable",
+   "location": "characteristics[organism part] rows 49-51",
+   "value": "not applicable",
+   "source_ids": [
+    "pride-protocol"
+   ],
+   "evidence": "The cell-free hydrogel matrix (fibrinogen, thrombin, Matrigel) is a synthetic sample with no anatomical part.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, negative-control sentence"
+   }
+  },
+  {
+   "id": "cell-type-myotube",
+   "location": "characteristics[cell type] rows 1-48",
+   "value": "myotube",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods: 'Myogenic differentiation into myotubes was induced with differentiation medium consisting of high glucose DMEM, 1% knockout serum replacement, 1% ITS-X, and 1% p/s/g.' The proteome samples are the differentiated 3D-TESMs (CL:0002372 myotube).",
+   "locators": {
+    "paper": "Methods > Myogenic progenitor culture and 2D differentiation"
+   }
+  },
+  {
+   "id": "cell-type-not-applicable",
+   "location": "characteristics[cell type] rows 49-51",
+   "value": "not applicable",
+   "source_ids": [
+    "pride-protocol"
+   ],
+   "evidence": "Cell-free matrix; no cells are present in these samples.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, negative-control sentence"
+   }
+  },
+  {
+   "id": "material-type",
+   "location": "characteristics[material type] rows 1-51",
+   "value": "tissue / synthetic",
+   "source_ids": [
+    "spec",
+    "pride-protocol"
+   ],
+   "evidence": "The TESM runs are engineered tissue (material type 'tissue'); the three matrix runs are a synthetic hydrogel (material type 'synthetic'), the fixed values of the material-type column.",
+   "locators": {
+    "spec": "TEMPLATES.adoc characteristics[material type]: tissue, cell, cell line, organism part, whole organism, synthetic",
+    "pride-protocol": "sampleProcessingProtocol, hydrogel and negative-control sentences"
+   }
+  },
+  {
+   "id": "biological-replicate",
+   "location": "characteristics[biological replicate] rows 1-51",
+   "value": "1, 2, 3 (biological replica index of the run name)",
+   "source_ids": [
+    "pride-protocol",
+    "filelist"
+   ],
+   "evidence": "Record: 'Three biological replicas were used per condition on days 3, 5, 7, or day 9'. The _01/_02/_03 suffix of each run name gives the replica index; for the matrix runs the same suffix numbers the three cell-free tissues.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, first sentence",
+    "filelist": "run names, trailing _01|_02|_03 before the optional acquisition timestamp"
+   }
+  },
+  {
+   "id": "disease-dmd",
+   "location": "characteristics[disease] rows 4-6, 16-18, 28-30, 40-42",
+   "value": "Duchenne muscular dystrophy",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Project description: 'we recapitulated disease-associated pathology of Duchenne Muscular Dystrophy ... caused by loss of function of DMD'; these runs carry the DMD-targeting shRNA.",
+   "locators": {
+    "paper": "Introduction: 'we induced genetic deficiencies for DMD (Duchenne muscular dystrophy, OMIM#310200)'",
+    "pride": "projectDescription"
+   }
+  },
+  {
+   "id": "disease-capn3",
+   "location": "characteristics[disease] rows 1-3, 13-15, 25-27, 37-39",
+   "value": "autosomal recessive limb-girdle muscular dystrophy type 2A",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Introduction: 'genetic deficiencies for DMD ... and CAPN3 (limb-girdle muscular dystrophy type 2A (LGMD2A), OMIM#253600)'; project description: 'LGMD2A caused by loss of function of ... CAPN3'. These runs carry the CAPN3-targeting shRNA.",
+   "locators": {
+    "paper": "Introduction, OMIM#253600 sentence",
+    "pride": "projectDescription"
+   }
+  },
+  {
+   "id": "disease-normal",
+   "location": "characteristics[disease] rows 7-12, 19-24, 31-36, 43-48",
+   "value": "normal",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "The non-targeting shRNA control and the MSTN knock down are not disease models: MSTN knock down 'did not result in any significant differences in contractile force, tissue quality, or proteomic changes compared to control 3D-TESMs', and the cells come from a healthy iPSC line.",
+   "locators": {
+    "paper": "Results > Proteomic analysis ... and Discussion (MSTN knock down paragraph); Methods: 'healthy iPSCs'"
+   }
+  },
+  {
+   "id": "disease-not-applicable",
+   "location": "characteristics[disease] rows 49-51",
+   "value": "not applicable",
+   "source_ids": [
+    "pride-protocol"
+   ],
+   "evidence": "Cell-free matrix control; no disease state applies.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, negative-control sentence"
+   }
+  },
+  {
+   "id": "sampling-time-day3",
+   "location": "characteristics[sampling time] rows 1-12",
+   "value": "3 day",
+   "source_ids": [
+    "pride-protocol",
+    "paper",
+    "filelist"
+   ],
+   "evidence": "Record: 'Three biological replicas were used per condition on days 3, 5, 7, or day 9 of myogenic differentiation'; the paper analyses '3, 5, 7, and 9 days of 3D-TESM formation'; the day token in each run name (e.g. _3_) gives the run's day.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, first sentence",
+    "paper": "Results, time-course paragraph",
+    "filelist": "run names, token after TB_Stijn_"
+   }
+  },
+  {
+   "id": "sampling-time-matrix",
+   "location": "characteristics[sampling time] rows 49-51",
+   "value": "30 minute",
+   "source_ids": [
+    "pride-protocol"
+   ],
+   "evidence": "Record: the cell-free tissues were 'snap-frozen after 30 minutes of polymerization'.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, negative-control sentence"
+   }
+  },
+  {
+   "id": "sampling-time-day5",
+   "location": "characteristics[sampling time] rows 13-24",
+   "value": "5 day",
+   "source_ids": [
+    "pride-protocol",
+    "paper",
+    "filelist"
+   ],
+   "evidence": "Record: 'Three biological replicas were used per condition on days 3, 5, 7, or day 9 of myogenic differentiation'; the paper analyses '3, 5, 7, and 9 days of 3D-TESM formation'; the day token in each run name (e.g. _3_) gives the run's day.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, first sentence",
+    "paper": "Results, time-course paragraph",
+    "filelist": "run names, token after TB_Stijn_"
+   }
+  },
+  {
+   "id": "sampling-time-day7",
+   "location": "characteristics[sampling time] rows 25-36",
+   "value": "7 day",
+   "source_ids": [
+    "pride-protocol",
+    "paper",
+    "filelist"
+   ],
+   "evidence": "Record: 'Three biological replicas were used per condition on days 3, 5, 7, or day 9 of myogenic differentiation'; the paper analyses '3, 5, 7, and 9 days of 3D-TESM formation'; the day token in each run name (e.g. _3_) gives the run's day.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, first sentence",
+    "paper": "Results, time-course paragraph",
+    "filelist": "run names, token after TB_Stijn_"
+   }
+  },
+  {
+   "id": "sampling-time-day9",
+   "location": "characteristics[sampling time] rows 37-48",
+   "value": "9 day",
+   "source_ids": [
+    "pride-protocol",
+    "paper",
+    "filelist"
+   ],
+   "evidence": "Record: 'Three biological replicas were used per condition on days 3, 5, 7, or day 9 of myogenic differentiation'; the paper analyses '3, 5, 7, and 9 days of 3D-TESM formation'; the day token in each run name (e.g. _3_) gives the run's day.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, first sentence",
+    "paper": "Results, time-course paragraph",
+    "filelist": "run names, token after TB_Stijn_"
+   }
+  },
+  {
+   "id": "sample-group-CAPN3-knockdown",
+   "location": "characteristics[sample group] rows 1-3, 13-15, 25-27, 37-39",
+   "value": "CAPN3 knockdown",
+   "source_ids": [
+    "filelist",
+    "paper",
+    "pride-protocol"
+   ],
+   "evidence": "Run-name token CAPN3; the paper's time-course experiment used the CAPN3-targeting shRNA ('knock down of CAPN3').",
+   "locators": {
+    "filelist": "run names",
+    "paper": "Results > Proteomic analysis of shRNA-mediated knock downs",
+    "pride-protocol": "sampleProcessingProtocol (conditions and negative control)"
+   }
+  },
+  {
+   "id": "sample-group-DMD-knockdown",
+   "location": "characteristics[sample group] rows 4-6, 16-18, 28-30, 40-42",
+   "value": "DMD knockdown",
+   "source_ids": [
+    "filelist",
+    "paper",
+    "pride-protocol"
+   ],
+   "evidence": "Run-name token DMD; the paper's time-course experiment used the DMD-targeting shRNA ('knock down of DMD').",
+   "locators": {
+    "filelist": "run names",
+    "paper": "Results > Proteomic analysis of shRNA-mediated knock downs",
+    "pride-protocol": "sampleProcessingProtocol (conditions and negative control)"
+   }
+  },
+  {
+   "id": "sample-group-MSTN-knockdown",
+   "location": "characteristics[sample group] rows 7-9, 19-21, 31-33, 43-45",
+   "value": "MSTN knockdown",
+   "source_ids": [
+    "filelist",
+    "paper",
+    "pride-protocol"
+   ],
+   "evidence": "Run-name token MSTN; the paper's time-course experiment used the MSTN-targeting shRNA ('knock down of MSTN').",
+   "locators": {
+    "filelist": "run names",
+    "paper": "Results > Proteomic analysis of shRNA-mediated knock downs",
+    "pride-protocol": "sampleProcessingProtocol (conditions and negative control)"
+   }
+  },
+  {
+   "id": "sample-group-cell-free-matrix-control",
+   "location": "characteristics[sample group] rows 49-51",
+   "value": "cell-free matrix control",
+   "source_ids": [
+    "filelist",
+    "paper",
+    "pride-protocol"
+   ],
+   "evidence": "Run-name token matrix; the record's three cell-free tissues (fibrinogen, thrombin, Matrigel) used as negative control.",
+   "locators": {
+    "filelist": "run names",
+    "paper": "Results > Proteomic analysis of shRNA-mediated knock downs",
+    "pride-protocol": "sampleProcessingProtocol (conditions and negative control)"
+   }
+  },
+  {
+   "id": "sample-group-non-targeting-control",
+   "location": "characteristics[sample group] rows 10-12, 22-24, 34-36, 46-48",
+   "value": "non-targeting control",
+   "source_ids": [
+    "filelist",
+    "paper",
+    "pride-protocol"
+   ],
+   "evidence": "Run-name token RNAi; the paper compares every knock down to the non-targeting shRNA control ('compared to non-targeting control').",
+   "locators": {
+    "filelist": "run names",
+    "paper": "Results > Proteomic analysis of shRNA-mediated knock downs",
+    "pride-protocol": "sampleProcessingProtocol (conditions and negative control)"
+   }
+  },
+  {
+   "id": "assay-name",
+   "location": "assay name rows 1-51",
+   "value": "file stem of comment[data file]",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Every run is a separate injection of a separate biological sample, so assay name is the file stem the SDRF builder assigns (one assay per run; no multiplexing).",
+   "locators": {
+    "spec": "README.adoc: assay name; one assay per LC-MS run"
+   }
+  },
+  {
+   "id": "technology-type",
+   "location": "technology type rows 1-51",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride",
+    "spec"
+   ],
+   "evidence": "PRIDE experimentTypes PRIDE:0000429 Shotgun proteomics; the ms-proteomics template fixes the technology type for MS proteomics.",
+   "locators": {
+    "pride": "experimentTypes[0] = PRIDE:0000429 Shotgun proteomics",
+    "spec": "ms-proteomics template, technology type"
+   }
+  },
+  {
+   "id": "data-file",
+   "location": "comment[data file] rows 1-51",
+   "value": "the 51 deposited mzML run files",
+   "source_ids": [
+    "filelist"
+   ],
+   "evidence": "evidence/files.json lists exactly these 51 run files; each is claimed by one SDRF row (48 TESM + 3 matrix), so no deposited run is dropped and no name is invented. The deposit holds one further file, SEARCH_Fig3.zip, which is a search archive, not a run.",
+   "locators": {
+    "filelist": "files[] (51 entries); other_files[] = [SEARCH_Fig3.zip]"
+   }
+  },
+  {
+   "id": "sdrf-version",
+   "location": "comment[sdrf version] rows 1-51",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "New annotation declaring SDRF-Proteomics 2.0.0 (spec README ':spec-version:').",
+   "locators": {
+    "spec": "README.adoc spec version"
+   }
+  },
+  {
+   "id": "sdrf-template-base",
+   "location": "comment[sdrf template] rows 1-51",
+   "value": "NT=base;VV=v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "base is used at its released version in sdrf-templates/templates.yaml.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml: base: latest 2.0.0"
+   }
+  },
+  {
+   "id": "sdrf-template-sample-metadata",
+   "location": "comment[sdrf template] rows 1-51",
+   "value": "NT=sample-metadata;VV=v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "sample-metadata is used at its released version in sdrf-templates/templates.yaml.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml: sample-metadata: latest 2.0.0"
+   }
+  },
+  {
+   "id": "sdrf-template-ms-proteomics",
+   "location": "comment[sdrf template] rows 1-51",
+   "value": "NT=ms-proteomics;VV=v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "ms-proteomics is used at its released version in sdrf-templates/templates.yaml.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml: ms-proteomics: latest 2.0.0"
+   }
+  },
+  {
+   "id": "sdrf-template-human",
+   "location": "comment[sdrf template] rows 1-51",
+   "value": "NT=human;VV=v1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "human is used at its released version in sdrf-templates/templates.yaml.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml: human: latest 1.1.0"
+   }
+  },
+  {
+   "id": "sdrf-template-dia-acquisition",
+   "location": "comment[sdrf template] rows 1-51",
+   "value": "NT=dia-acquisition;VV=v1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "dia-acquisition is used at its released version in sdrf-templates/templates.yaml.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml: dia-acquisition: latest 1.1.0"
+   }
+  },
+  {
+   "id": "annotation-tool",
+   "location": "comment[sdrf annotation tool] rows 1-51",
+   "value": "manual curation",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The values were curated by hand from the PRIDE record, the publication and the run names; the table was assembled with `sdrf-tools build` from samples.tsv/technical.tsv.",
+   "locators": {
+    "spec": "TEMPLATES.adoc comment[sdrf annotation tool] accepted values"
+   }
+  },
+  {
+   "id": "acquisition-method",
+   "location": "comment[proteomics data acquisition method] rows 1-51",
+   "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+   "source_ids": [
+    "pride-protocol",
+    "paper",
+    "spec"
+   ],
+   "evidence": "Record: 'Samples derived from SP3 digestion were measured in data-independent acquisition mode (DIA) over a 90 min gradient'; paper: analysed with DIA-NN. PRIDE:0000450 is the spec's DIA value under PRIDE:0000659.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, DIA sentence",
+    "paper": "Methods > Proteomic analysis",
+    "spec": "README.adoc data-acquisition-method table: DIA = PRIDE:0000450"
+   }
+  },
+  {
+   "id": "instrument",
+   "location": "comment[instrument] rows 1-51",
+   "value": "NT=Q Exactive Plus;AC=MS:1002634",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Methods: 'proteome samples were analyzed using a Q-Exactive Plus Hybrid Quadrupole-Orbitrap Mass Spectrometer (Thermo Fisher)'. The MS:1002634 header could not be read (the mzML files are hosted on ftp.pride.ebi.ac.uk, unreachable from this host), so the Methods outrank the PRIDE dropdown, which lists the parent model 'Q Exactive' (MS:1001911).",
+   "locators": {
+    "paper": "Methods > Proteomic analysis",
+    "pride": "instruments[0] = MS:1001911 Q Exactive"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "locator": "Methods > Proteomic analysis",
+      "value": "Q-Exactive Plus Hybrid Quadrupole-Orbitrap"
+     },
+     {
+      "source_id": "pride",
+      "locator": "instruments[0]",
+      "value": "Q Exactive (MS:1001911)"
+     }
+    ],
+    "chosen": "NT=Q Exactive Plus;AC=MS:1002634",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Q Exactive (MS:1001911)"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "Precedence is RAW header, then manuscript Methods, then the PRIDE dropdown. The RAW/mzML header could not be read because ftp.pride.ebi.ac.uk is unreachable from this host (recorded under limitations), so the Methods decide. PRIDE's 'Q Exactive' is the parent model of the Q Exactive Plus, not a contradiction of the file format."
+   }
+  },
+  {
+   "id": "cleavage-trypsin",
+   "location": "comment[cleavage agent details] rows 1-51",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "pride-protocol"
+   ],
+   "evidence": "Record: 'resuspended in digestion buffer (50 mM TEAB with 0.1 µg LysC and 0.1 µg Trypsin/sample) for overnight incubation at 37 °C' - a Lys-C + trypsin co-digestion, so two cleavage-agent columns are written.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, SP3 digestion sentence"
+   }
+  },
+  {
+   "id": "cleavage-lysc",
+   "location": "comment[cleavage agent details] rows 1-51",
+   "value": "NT=Lys-C;AC=MS:1001309",
+   "source_ids": [
+    "pride-protocol"
+   ],
+   "evidence": "Same record sentence: '0.1 µg LysC and 0.1 µg Trypsin/sample'.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, SP3 digestion sentence"
+   }
+  },
+  {
+   "id": "label-free",
+   "location": "comment[label] rows 1-51",
+   "value": "label free sample",
+   "source_ids": [
+    "pride-protocol",
+    "pride"
+   ],
+   "evidence": "No TMT, iTRAQ or SILAC reagent appears in the record, the paper or the run names; quantification is label-free DIA with DIA-NN ('PG.MaxLFQ values were log2 transformed').",
+   "locators": {
+    "pride-protocol": "dataProcessingProtocol (DIA-NN, PG.MaxLFQ)",
+    "pride": "quantificationMethods = [] and no labelling keyword"
+   }
+  },
+  {
+   "id": "fraction-identifier",
+   "location": "comment[fraction identifier] rows 1-51",
+   "value": "1",
+   "source_ids": [
+    "pride-protocol",
+    "filelist"
+   ],
+   "evidence": "No fractionation is described (SP3 digestion, StageTip clean-up only) and each sample has a single deposited mzML file, so every run is fraction 1.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol (SP3, StageTips)",
+    "filelist": "one run file per sample"
+   }
+  },
+  {
+   "id": "dissociation-method",
+   "location": "comment[dissociation method] rows 1-51",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "pride-protocol",
+    "spec"
+   ],
+   "evidence": "Record: 'HCD fragmentation was performed at nominal collisional energy (NCE) of 27'. The spec prescribes MS:1000422 (its HCD synonym) for HCD, not PRIDE:0000590 or MS:1002481.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, HCD sentence",
+    "spec": "README.adoc: For HCD the canonical accession is MS:1000422"
+   }
+  },
+  {
+   "id": "collision-energy",
+   "location": "comment[collision energy] rows 1-51",
+   "value": "27 NCE",
+   "source_ids": [
+    "pride-protocol"
+   ],
+   "evidence": "Record: 'HCD fragmentation was performed at nominal collisional energy (NCE) of 27'.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, HCD sentence"
+   }
+  },
+  {
+   "id": "precursor-mass-tolerance",
+   "location": "comment[precursor mass tolerance] rows 1-51",
+   "value": "not available",
+   "source_ids": [
+    "pride-protocol"
+   ],
+   "evidence": "No source states a precursor tolerance of the DIA-NN search: the record says 'mass deviation was automatically determined from the first data file' and 'All other parameters were set to the default values'. The 10 ppm in the same paragraph is the mass error of the ProteoWizard demultiplexing step, not a search tolerance.",
+   "locators": {
+    "pride-protocol": "dataProcessingProtocol (DIA-NN paragraph)"
+   }
+  },
+  {
+   "id": "fragment-mass-tolerance",
+   "location": "comment[fragment mass tolerance] rows 1-51",
+   "value": "not available",
+   "source_ids": [
+    "pride-protocol"
+   ],
+   "evidence": "No fragment tolerance is stated anywhere; DIA-NN determined the mass accuracy itself, so no number is written.",
+   "locators": {
+    "pride-protocol": "dataProcessingProtocol (DIA-NN paragraph)"
+   }
+  },
+  {
+   "id": "reduction-reagent",
+   "location": "comment[reduction reagent] rows 1-51",
+   "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+   "source_ids": [
+    "pride-protocol"
+   ],
+   "evidence": "Record: '10 µg protein was reduced and alkylated with 5 mM tris(2-carboxyethyl)phosphine (TCEP) and 15 mM chloroacetamide (CAA) at 70 °C for 10 minutes'.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, reduction/alkylation sentence"
+   }
+  },
+  {
+   "id": "alkylation-reagent",
+   "location": "comment[alkylation reagent] rows 1-51",
+   "value": "NT=Chloroacetamide (ClAA);AC=PRIDE:0000600",
+   "source_ids": [
+    "pride-protocol"
+   ],
+   "evidence": "Same record sentence: alkylated with 15 mM chloroacetamide (CAA).",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, reduction/alkylation sentence"
+   }
+  },
+  {
+   "id": "modification-carbamidomethyl",
+   "location": "comment[modification parameters] rows 1-51",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+   "source_ids": [
+    "pride-protocol"
+   ],
+   "evidence": "The samples are alkylated with 15 mM chloroacetamide, which carbamidomethylates cysteine, and the record states the DIA-NN 1.8.1 search ran with 'All other parameters ... set to the default values', whose fixed modification is carbamidomethyl of C. The search parameter export (SEARCH_Fig3.zip) and the supplementary proteomic methods could not be read.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol (CAA alkylation); dataProcessingProtocol (DIA-NN defaults)"
+   }
+  },
+  {
+   "id": "modification-oxidation",
+   "location": "comment[modification parameters] rows 1-51",
+   "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "pride-protocol"
+   ],
+   "evidence": "Variable modification of the library-free DIA-NN 1.8.1 search, which the record says was run with default parameters apart from those listed ('All other parameters were set to the default values'). No accessible source states the variable modifications explicitly.",
+   "locators": {
+    "pride-protocol": "dataProcessingProtocol (DIA-NN defaults)"
+   }
+  },
+  {
+   "id": "ms2-mass-analyzer",
+   "location": "comment[ms2 mass analyzer] rows 1-51",
+   "value": "NT=orbitrap;AC=MS:1000484",
+   "source_ids": [
+    "pride-protocol"
+   ],
+   "evidence": "Record: 'MS2 spectra were recorded at R = 17,500, a max. IT of 60 ms, and an AGC target of 1e6' - a resolving-power specification, i.e. Orbitrap detection.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, MS2 sentence"
+   }
+  },
+  {
+   "id": "chromatography-duration",
+   "location": "comment[chromatography duration] rows 1-51",
+   "value": "not available",
+   "source_ids": [
+    "pride-protocol",
+    "filelist",
+    "spec"
+   ],
+   "evidence": "The column is defined as the observed retention-time span of each raw run (maximum minus minimum finite spectrum retention time), not as the programmed gradient, so the record's '90 min gradient' cannot fill it. The observed span is readable only from the run files, which are all 751 MB to 3.3 GB (evidence/files.json), above the 524,288,000-byte download limit, and ftp.pride.ebi.ac.uk (the only host of the mzML) does not answer from this host; no per-run span could therefore be measured, and a single constant in 51 rows could not be the measured span of 51 different runs. 'not available' is the value the column explicitly allows.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, DIA sentence (programmed 90 min gradient, not an observed span)",
+    "filelist": "51 mzML entries with their sizes",
+    "spec": "TERMS.tsv comment[chromatography duration] (MS:4000053) and ms-proteomics 2.0.0 description: observed span, not the planned gradient"
+   }
+  },
+  {
+   "id": "ms1-scan-range",
+   "location": "comment[ms1 scan range] rows 1-51",
+   "value": "385m/z-1015m/z",
+   "source_ids": [
+    "pride-protocol"
+   ],
+   "evidence": "Record: 'Full MS spectra (385–1,015 m/z) were recorded at a resolution (R) of 35,000'.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, full-MS sentence"
+   }
+  },
+  {
+   "id": "isolation-window-width",
+   "location": "comment[isolation window width] rows 1-51",
+   "value": "24",
+   "source_ids": [
+    "pride-protocol"
+   ],
+   "evidence": "Record: 'The isolation window size was set to 24 m/z with staggered windows (12 m/z)'.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, isolation-window sentence"
+   }
+  },
+  {
+   "id": "factor-sample-group",
+   "location": "factor value[sample group] rows 1-51",
+   "value": "CAPN3 knockdown / DMD knockdown / MSTN knockdown / non-targeting control / cell-free matrix control",
+   "source_ids": [
+    "paper",
+    "filelist"
+   ],
+   "evidence": "The compared variable is the shRNA knock down: the paper compares CAPN3, DMD and MSTN knock downs against the non-targeting shRNA control over 3, 5, 7 and 9 days, and the three cell-free matrix tissues form the negative control. Values are per run as the run-name token gives them.",
+   "locators": {
+    "paper": "Results > Proteomic analysis of shRNA-mediated knock downs",
+    "filelist": "run names"
+   }
+  },
+  {
+   "id": "factor-sampling-time",
+   "location": "factor value[sampling time] rows 1-51",
+   "value": "3 day / 5 day / 7 day / 9 day / 30 minute",
+   "source_ids": [
+    "paper",
+    "pride-protocol"
+   ],
+   "evidence": "Second compared variable: day of 3D-TESM formation (3, 5, 7, 9) for the knock-down time course; the matrix samples were taken 30 min after polymerization.",
+   "locators": {
+    "paper": "Results, time-course paragraph ('after 3, 5, 7, and 9 days of 3D-TESM formation')",
+    "pride-protocol": "sampleProcessingProtocol"
+   }
+  },
+  {
+   "id": "technical-replicate",
+   "location": "comment[technical replicate] rows 1-51",
+   "value": "1",
+   "source_ids": [
+    "filelist",
+    "pride-protocol"
+   ],
+   "evidence": "Each biological sample has exactly one deposited mzML file: the 51 run files of evidence/files.json map one-to-one onto the 51 samples, no second injection of any sample exists in the deposit and the record describes a single acquisition per tissue. Every sample therefore has exactly one LC-MS technical replicate, numbered 1; this is a measured count of one, not a placeholder for an unknown replicate.",
+   "locators": {
+    "filelist": "51 run files, one per sample token (no repeated sample token)",
+    "pride-protocol": "sampleProcessingProtocol (single measurement per tissue; no re-injection or re-run described)"
+   }
+  },
+  {
+   "id": "individual-not-available",
+   "location": "characteristics[individual] rows 1-48",
+   "value": "not available",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "One hiPSC-derived line was used for the whole study ('a single hiPSC-derived cell line', 'hiPSC-derived MPCs were generated from healthy iPSCs using a transgene-free protocol and expanded as described previously (Table S1)'). The line identifier and the donor identity are in Additional file 1 Table S1, which could not be downloaded from this host, so no individual identifier is asserted.",
+   "locators": {
+    "paper": "Methods > Generation of hiPSC-derived myogenic progenitors 3D-TESM; Additional file 1 legend (Table S1. hiPSC lines used in this study)",
+    "pride": "projectDescription (single hiPSC-derived cell line)"
+   }
+  },
+  {
+   "id": "individual-not-applicable",
+   "location": "characteristics[individual] rows 49-51",
+   "value": "not applicable",
+   "source_ids": [
+    "pride-protocol"
+   ],
+   "evidence": "The three cell-free matrix controls contain only fibrinogen, thrombin and Matrigel; they contain no cells and no donor, so no individual applies.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, negative-control sentence"
+   }
+  },
+  {
+   "id": "scan-window-lower-limit",
+   "location": "comment[scan window lower limit] rows 1-51",
+   "value": "not available",
+   "source_ids": [
+    "pride-protocol"
+   ],
+   "evidence": "The record states the full-MS range (385-1,015 m/z), the isolation window width (24 m/z with 12 m/z staggered windows) and that the runs were acquired in DIA, but never the lower bound of the DIA scan windows themselves; the DIA-NN setting that fixes the analysed m/z range is in SEARCH_Fig3.zip, which is 1.07 GB (above the download limit) and hosted on the unreachable ftp.pride.ebi.ac.uk. The full-MS range is not a DIA window bound, so no number is written.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, full-MS and isolation-window sentences; dataProcessingProtocol (DIA-NN \"mass ranges were set according to the settings of the MS method\")"
+   }
+  },
+  {
+   "id": "scan-window-upper-limit",
+   "location": "comment[scan window upper limit] rows 1-51",
+   "value": "not available",
+   "source_ids": [
+    "pride-protocol"
+   ],
+   "evidence": "Same as for the lower limit: the record gives the full-MS range (385-1,015 m/z) and the 24 m/z staggered DIA windows but no explicit DIA window bound, and the search parameter export that would state it (SEARCH_Fig3.zip) could not be read.",
+   "locators": {
+    "pride-protocol": "sampleProcessingProtocol, full-MS and isolation-window sentences; dataProcessingProtocol (DIA-NN paragraph)"
+   }
+  }
+ ],
+ "limitations": [
+  "The mzML run files and the deposited search archive SEARCH_Fig3.zip are hosted on ftp.pride.ebi.ac.uk, which is unreachable from this host (connection refused/timeout); the RAW header check of instrument, dissociation method and search settings and the file list of SEARCH_Fig3.zip (1.07 GB, above the download limit) could not be done. No raw file was read.",
+  "The publication's Additional file 1 (Supplemental methods 'Proteomic analysis', Figures S1-S9, Table S1 hiPSC lines) could not be downloaded: the Europe PMC supplementaryFiles endpoint stalls and the PMC/Springer hosts return block pages. It is the only place the full proteomic method (LC gradient, DIA-NN parameter export, database, iPSC donor) is described, so characteristics[age], [sex] and [ancestry category] stay `not available`.",
+  "PRIDE identifiedPTMStrings says 'No PTMs are included in the dataset' while the sample protocol alkylates with chloroacetamide and the search was a DIA-NN default search; interpreted as 'no PTM reporting', so comment[modification parameters] carries carbamidomethyl (C, fixed) and oxidation (M, variable) rather than nothing.",
+  "The data-processing protocol describes the DIA-NN search against 'the canonical mouse UniProt database' although the samples are human hiPSC-derived cells; this looks like an error in the deposit. It does not change characteristics[organism] (the record's organisms field, title and Methods all name human) but it is a conflict about the search, recorded here because no deposited parameter file could be read to settle it.",
+  "sdrf-tools reconcile flags MAJOR organism_part_from_cultured_material for the iPSC-derived material (an engineered tissue has an anatomical identity but no anatomical source). characteristics[organism part] was kept as skeletal muscle tissue because the paper, the title and the PRIDE organismParts field all name skeletal muscle; the anatomical source tissue of the hiPSC line is in Table S1, which could not be read.",
+  "characteristics[organism], [organism part] and [sex] are `not applicable` for the three cell-free matrix runs (a synthetic fibrinogen/thrombin/Matrigel sample); sdrf-tools score notes that 'not applicable' is not binomial nomenclature, which is expected for a synthetic sample.",
+  "parse_sdrf convert-openms -t2 rejects the file because comment[precursor mass tolerance] and comment[fragment mass tolerance] are `not available`; the converter needs a number, but no source states one (DIA-NN determined the mass accuracy itself), so no default was invented.",
+  "The mapping 'shRNA-condition token RNAi = non-targeting control' rests on the run names plus the paper, which contrasts every knock down with a non-targeting shRNA control; the construct table (Table 1) that would name the control construct is a paper table, not deposited metadata.",
+  "comment[chromatography duration] is `not available` in all 51 rows: the column is the observed retention-time span of each run, while the only accessible duration is the programmed 90 min gradient of the record, which the column's definition excludes. The observed span needs the run file, and all 51 mzML are above the 524,288,000-byte download limit on ftp.pride.ebi.ac.uk, which did not answer from this host.",
+  "comment[technical replicate] is 1 on every row because each sample has exactly one deposited mzML file and no re-injection is described; it is the count of technical replicates, not a placeholder for an unknown one.",
+  "characteristics[individual] is `not available` for the 48 cell-derived runs: the single hiPSC line of the study is named only in Additional file 1 Table S1, which three further fetch routes failed to deliver in this round (Springer static host 503, Europe PMC supplementaryFiles 429, PMC open-access service 404). The three cell-free matrix controls carry `not applicable`.",
+  "comment[scan window lower limit] and comment[scan window upper limit] are `not available`: the deposit gives the full-MS range (385-1,015 m/z) and the 24 m/z staggered isolation windows, not the DIA window bounds, and the DIA-NN parameter export in SEARCH_Fig3.zip could not be read."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[modification parameters]",
+   "reason": "The variable modification (oxidation of M) is not stated by any accessible source; it is the DIA-NN 1.8.1 default the record says was used for all unlisted parameters. The fixed carbamidomethyl follows from the chloroacetamide alkylation.",
+   "candidate_sources": [
+    "SEARCH_Fig3.zip (deposited DIA-NN search output)",
+    "Additional file 1, Supplemental methods 'Proteomic analysis'"
+   ]
+  },
+  {
+   "column": "comment[precursor mass tolerance]",
+   "reason": "DIA-NN determined the mass deviation itself ('mass deviation was automatically determined from the first data file'); the record gives no precursor tolerance for the main search.",
+   "candidate_sources": [
+    "SEARCH_Fig3.zip (DIA-NN log/parameter export)"
+   ]
+  },
+  {
+   "column": "comment[fragment mass tolerance]",
+   "reason": "No fragment tolerance is stated in the record, the paper or the run names.",
+   "candidate_sources": [
+    "SEARCH_Fig3.zip (DIA-NN log/parameter export)"
+   ]
+  },
+  {
+   "column": "characteristics[age]",
+   "reason": "Donor age of the hiPSC line used is not in the PRIDE record or the paper text; Table S1 of the supplement lists the hiPSC lines.",
+   "candidate_sources": [
+    "Additional file 1, Table S1"
+   ]
+  },
+  {
+   "column": "characteristics[sex]",
+   "reason": "Donor sex of the hiPSC line is not in the PRIDE record or the paper text.",
+   "candidate_sources": [
+    "Additional file 1, Table S1"
+   ]
+  },
+  {
+   "column": "characteristics[organism part]",
+   "reason": "Reconcile flags iPSC-derived engineered tissue as having an anatomical identity without an anatomical source; skeletal muscle tissue was kept from the title, the paper and PRIDE.",
+   "candidate_sources": [
+    "Additional file 1, Table S1 (hiPSC line and its source tissue)"
+   ]
+  },
+  {
+   "column": "characteristics[sample group]",
+   "reason": "The condition of each run comes from the run-name token (CAPN3/DMD/MSTN/RNAi/matrix); 'RNAi' is read as the non-targeting shRNA control as the paper contrasts knock downs with a non-targeting control.",
+   "candidate_sources": [
+    "paper Table 1 (viral constructs used in this study)"
+   ]
+  },
+  {
+   "column": "characteristics[sampling time]",
+   "reason": "The day of differentiation of each run comes from the day token in the run name (e.g. _3_); the paper and the record confirm only that the time points are 3, 5, 7 and 9 days, not which file belongs to which day.",
+   "candidate_sources": [
+    "the authors design sheet / sample-to-run mapping",
+    "SEARCH_Fig3.zip (deposited DIA-NN experiment design)",
+    "paper Table 1"
+   ]
+  },
+  {
+   "column": "characteristics[biological replicate]",
+   "reason": "The replica index comes from the trailing _01/_02/_03 of each run name; the record confirms three biological replicas per condition but not the file-to-replica assignment.",
+   "candidate_sources": [
+    "the authors design sheet / sample-to-run mapping",
+    "SEARCH_Fig3.zip (deposited DIA-NN experiment design)"
+   ]
+  },
+  {
+   "column": "characteristics[disease]",
+   "reason": "Each run's modelled disease state is derived from the group token of its run name (DMD/CAPN3 knock down = the modelled dystrophy, MSTN knock down and RNAi = normal); no deposited per-run table states it.",
+   "candidate_sources": [
+    "the authors design sheet / sample-to-run mapping",
+    "paper Table 1 (viral constructs used in this study)"
+   ]
+  },
+  {
+   "column": "comment[chromatography duration]",
+   "reason": "The observed retention-time span of each run can only be read from the run file; the mzML files are above the download limit and their only host (ftp.pride.ebi.ac.uk) is unreachable from this host, and the programmed 90 min gradient is not what the column means.",
+   "candidate_sources": [
+    "the 51 mzML run files (header/spectrum retention times)",
+    "SEARCH_Fig3.zip (DIA-NN log with run durations)"
+   ]
+  },
+  {
+   "column": "comment[scan window lower limit], comment[scan window upper limit]",
+   "reason": "The deposit states the full-MS range and the isolation-window width but not the DIA window bounds; the DIA-NN parameter export would state the analysed m/z range.",
+   "candidate_sources": [
+    "SEARCH_Fig3.zip (DIA-NN parameter export/log)",
+    "Additional file 1, Supplemental methods \"Proteomic analysis\""
+   ]
+  }
+ ]
+}

@@ -1,0 +1,589 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD075995.sdrf.tsv",
+ "artifact_sha256": "4535db33cb0271c444d0f938ca54554b76ce9b11d7c7eda34a582c1898882482",
+ "dataset": "PXD075995",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD075995 (local copy evidence/pride.json)",
+   "sha256": "5528daec105537243cdce08a836ff906683c8a2363b47556ea8bc9ccef707af6"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD075995/ (local file list evidence/files.json)",
+   "sha256": "15319139e898612a945e0be69195398e848a468b6cce9226e73b40e6e7d3f52d"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "Pires R, Santos FM, Campos C, Rodrigues L, Ciordia S, Peixe A, Cardoso H. Plant Methods 2026;22(1):105, DOI 10.1186/s13007-026-01562-1, PMCID PMC13813578 (local full text evidence/manuscript.txt)",
+   "sha256": "831f76742b695173c7e9775d9cf7a24b350a19a6b2187f2b3db64f3f6d2ba919"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics (TERMS.tsv, sdrf-templates/templates.yaml, README.adoc spec-version 2.0.0)"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4 (PSI-MS, BTO, PRIDE, UNIMOD lookups with `sdrf-tools ols` / `sdrf-tools verify`)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "sample-names",
+   "location": "source name rows 1-12",
+   "value": "A55, A140, A148 (high efficiency) and A23, A157, A158 (low efficiency)",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "The paper names the six lines: \"Three high efficient - HE (A55, A140, A148) and three low efficient - LE (A23, A157, A158) embryogenic lines were selected\". Each run file name carries the line token (PH_55, PH_140, PH_148, PL_23, PL_157, PL_158): evidence/files.json lists 12 run files.",
+   "locators": {
+    "paper": "METHODS, first paragraph",
+    "files": "files[0-11]"
+   }
+  },
+  {
+   "id": "sample-type",
+   "location": "characteristics[sample type] rows 1-12",
+   "value": "study sample",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "All 12 deposited runs are the six embryogenic lines under two digestion protocols; the deposit has no control, blank, calibration or pooled-bridge runs (evidence/files.json: 12 .raw files, 2 per line), so every row is a study sample (PRIDE:0000895 child).",
+   "locators": {
+    "files": "files[0-11]",
+    "paper": "METHODS; Results, paragraph on the 2 x 2 design"
+   }
+  },
+  {
+   "id": "organism",
+   "location": "characteristics[organism] rows 1-12",
+   "value": "Olea europaea",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "PRIDE record: organisms NEWT:4146 \"Olea europaea (common olive)\"; the paper title and Methods say O. europaea cv. 'Arbequina'.",
+   "locators": {
+    "pride": "organisms[0]",
+    "paper": "title; METHODS, first paragraph"
+   }
+  },
+  {
+   "id": "organism-part",
+   "location": "characteristics[organism part] rows 1-12",
+   "value": "callus",
+   "source_ids": [
+    "paper",
+    "pride",
+    "ols"
+   ],
+   "evidence": "The analysed material is embryogenic callus of the olive lines: \"the embryogenic calli were collected from each Erlenmeyer and subsequently ground and homogenised in liquid nitrogen\". Written as BTO:0001010 callus because the column's ontology list is UBERON and BTO; the more specific PO:0006091 embryogenic callus is not in it (`parse_sdrf validate-sdrf` warns for it - see PXD075995.validation.txt round 1).",
+   "locators": {
+    "paper": "METHODS, first paragraph",
+    "ols": "BTO:0001010 callus (sdrf-tools verify BTO:0001010)",
+    "pride": "organismParts[] (submitter dropdown, see the conflict)"
+   },
+   "conflict": {
+    "rule": "sample",
+    "status": "resolved",
+    "chosen": "callus",
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "organismParts[]",
+      "value": "Embryogenic cell line (BTO:0004975); Plant cell (CL:0000610)"
+     },
+     {
+      "source_id": "paper",
+      "locator": "METHODS, first paragraph",
+      "value": "embryogenic calli collected from each Erlenmeyer flask"
+     }
+    ],
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Embryogenic cell line (BTO:0004975); Plant cell (CL:0000610)"
+     }
+    ],
+    "note": "The PRIDE organismParts are submitter dropdown values and describe a cultured line, which the spec does not accept as an organism part; the paper's material (embryogenic callus tissue) is the sample-level source and BTO:0001010 is its closest UBERON/BTO term."
+   }
+  },
+  {
+   "id": "biological-replicate",
+   "location": "characteristics[biological replicate] rows 1-12",
+   "value": "1, 2, 3 within each efficiency group",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "\"The experimental design followed a 2 x 2 factorial structure with two factors: efficiency (HE, LE) and extraction method (SP3 and S-Trap), each comprising three biological replicates per condition\"; the three biological replicates of each condition are the three lines of that efficiency group, numbered 1-3 in the order the paper lists them.",
+   "locators": {
+    "paper": "Data analysis, paragraph 2 (limma design)"
+   }
+  },
+  {
+   "id": "pooled",
+   "location": "characteristics[pooled sample] rows 1-12",
+   "value": "pooled",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "\"Prior to downstream analysis the six replicates of each line were pooled in a single sample to obtain a representative sample of each embryogenic line\" - every line sample is a pool of six Erlenmeyer flasks.",
+   "locators": {
+    "paper": "METHODS, first paragraph"
+   }
+  },
+  {
+   "id": "strain",
+   "location": "characteristics[strain or breed] rows 1-12",
+   "value": "Arbequina",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "\"Embryogenic cultures previously established using zygotic embryos of O. europaea cv. 'Arbequina'\".",
+   "locators": {
+    "paper": "METHODS, first paragraph"
+   }
+  },
+  {
+   "id": "growth-condition",
+   "location": "characteristics[growth condition] rows 1-12",
+   "value": "in vitro culture in liquid ECO (embryogenesis cyclic olive) medium, three 30-day subcultures",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "\"maintained through cyclic SE in liquid ECO (embryogenesis cyclic olive) culture medium. Each embryogenic line was propagated independently in liquid culture ... After three subcultures of 30 days each\".",
+   "locators": {
+    "paper": "METHODS, first paragraph"
+   }
+  },
+  {
+   "id": "efficiency",
+   "location": "characteristics[embryogenic line efficiency] rows 1-12",
+   "value": "high embryogenic efficiency / low embryogenic efficiency",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "Paper: \"Three high efficient - HE (A55, A140, A148) and three low efficient - LE (A23, A157, A158) embryogenic lines\". Run names mark it with PH (A55, A140, A148) and PL (A23, A157, A158); the mapping is consistent in all 12 names of evidence/files.json.",
+   "locators": {
+    "paper": "METHODS, first paragraph; Results, 'Three HE lines (A55, A140, and A148) and three LE lines (A23, A157, and A158) were analysed with each method'",
+    "files": "files[0-11]"
+   }
+  },
+  {
+   "id": "digestion-method",
+   "location": "characteristics[protein digestion method] rows 1-12",
+   "value": "SP3 / S-Trap",
+   "source_ids": [
+    "paper",
+    "pride",
+    "files"
+   ],
+   "evidence": "\"Protein digestion was performed using the SP3 or the S-Trap methods\"; the SP3 arm was automated: \"50 \u00b5g of protein from each sample was processed on the OT-2 platform\". Run names mark OT2 (SP3 on the OT-2) and ST (S-Trap); each line has exactly one of each.",
+   "locators": {
+    "paper": "METHODS, sample preparation paragraphs",
+    "pride": "projectDescription (SP3 on an OT-2 automated platform, or the Suspension Trapping S-Trap)",
+    "files": "files[0-11]"
+   }
+  },
+  {
+   "id": "assay-names",
+   "location": "assay name rows 1-12",
+   "value": "file stem of each run (e.g. 20231215_15_2085_PH_55_OT2)",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "`sdrf-tools build` derives assay name from the run file stem; the 12 stems come from the run_files list of evidence/files.json.",
+   "locators": {
+    "files": "files[0-11]"
+   }
+  },
+  {
+   "id": "technology",
+   "location": "technology type rows 1-12",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "PRIDE experimentTypes: PRIDE:0000428 Bottom-up proteomics and PRIDE:0000627 Data-dependent acquisition; the paper analyses the samples by nanoLC-ESI-MS/MS on an Orbitrap Exploris 240.",
+   "locators": {
+    "pride": "experimentTypes[]",
+    "paper": "METHODS, LC-MS/MS paragraph"
+   }
+  },
+  {
+   "id": "technical-replicate",
+   "location": "comment[technical replicate] rows 1-12",
+   "value": "1 = SP3 (OT-2) run, 2 = S-Trap run of the same line",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "Each line was digested twice, once with SP3 and once with S-Trap, from the same pooled homogenate (\"Protein digestion was performed using the SP3 or the S-Trap methods\"); the two runs per line are therefore parallel preparations of one biological sample. No source numbers them, so 1/2 is this annotation's encoding, chosen so that the two rows of a line stay one source name. This is not stated by any source.",
+   "locators": {
+    "paper": "METHODS, sample preparation paragraphs; Data analysis (2 x 2 design)",
+    "files": "files[0-11] (each line token appears with OT2 and with ST)"
+   }
+  },
+  {
+   "id": "data-files",
+   "location": "comment[data file] rows 1-12",
+   "value": "the 12 deposited .raw run files",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "evidence/files.json run_files lists exactly these 12 .raw files; each is claimed by one row. The .mgf, .msf and .pdResult files of the deposit are search output, not runs, and are not in the SDRF.",
+   "locators": {
+    "files": "files[0-11]"
+   }
+  },
+  {
+   "id": "acquisition",
+   "location": "comment[proteomics data acquisition method] rows 1-12",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "\"Data acquisition was performed using a data-dependent top method, in full scan positive mode, scanning 375 to 1200 m/z\"; PRIDE experimentTypes include PRIDE:0000627 Data-dependent acquisition.",
+   "locators": {
+    "paper": "METHODS, LC-MS/MS paragraph",
+    "pride": "experimentTypes[1]"
+   }
+  },
+  {
+   "id": "instrument",
+   "location": "comment[instrument] rows 1-12",
+   "value": "NT=Orbitrap Exploris 240;AC=MS:1003094",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "\"using an Ultimate 3000 nano HPLC system (Thermo Fisher Scientific) coupled online to an Orbitrap Exploris 240 mass spectrometer\"; the PRIDE record's instrument dropdown says the same (MS:1003094). The RAW header was not read: each deposited .raw file is 1.3 GB and exceeds the download limit, so the Methods are the highest source available here - they and the record agree.",
+   "locators": {
+    "paper": "METHODS, LC-MS/MS paragraph",
+    "pride": "instruments[0]"
+   }
+  },
+  {
+   "id": "cleavage-sp3",
+   "location": "comment[cleavage agent details] row 1 of the pair, rows with comment[data file] 20231215_15_2085_PH_55_OT2.raw, 20231215_3_2085_PH_140_OT2.raw, 20231215_9_2085_PH_148_OT2.raw, 20231215_6_2085_PL_23_OT2.raw, 20231215_12_2085_PL_157_OT2.raw, 20231215_18_2085_PL_158_OT2.raw",
+   "value": "NT=Trypsin;AC=MS:1001251 and NT=Lys-C;AC=MS:1001309",
+   "source_ids": [
+    "paper",
+    "pride",
+    "ols"
+   ],
+   "evidence": "SP3 arm: \"For protein digestion, samples were incubated for 16 h at 37 \u00b0C with 1.5 \u00b5g trypsin and 0.10 \u00b5g Lys-C (125-05061, WAKO) prepared in 25 mM TEAB\" - a trypsin/Lys-C co-digestion, hence one cleavage agent column per enzyme.",
+   "locators": {
+    "paper": "METHODS, SP3 paragraph",
+    "ols": "MS:1001251 Trypsin, MS:1001309 Lys-C",
+    "pride": "dataProcessingProtocol (names trypsin/P only - see the conflict)"
+   },
+   "conflict": {
+    "rule": "preparation",
+    "status": "resolved",
+    "chosen": "NT=Trypsin;AC=MS:1001251 and NT=Lys-C;AC=MS:1001309",
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "dataProcessingProtocol",
+      "value": "trypsin/P was selected as a protease"
+     },
+     {
+      "source_id": "paper",
+      "locator": "METHODS, SP3 paragraph",
+      "value": "1.5 \u00b5g trypsin and 0.10 \u00b5g Lys-C"
+     }
+    ],
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "trypsin/P was selected as a protease"
+     }
+    ],
+    "note": "The record states the database-search protease, the paper the digestion enzymes of the SP3 workflow. Both are true; the cleavage agent column describes the digestion, so both enzymes are written for the SP3 runs. `sdrf-tools reconcile` reports this as MINOR cleavage_agent_unsupported."
+   }
+  },
+  {
+   "id": "cleavage-st",
+   "location": "comment[cleavage agent details] rows with comment[data file] 20231215_15_2085_PH_55_ST.raw, 20231215_21_2085_PH_140_ST.raw, 20231215_27_2085_PH_148_ST.raw, 20231215_24_2085_PL_23_ST.raw, 20231215_12_2085_PL_157_ST.raw, 20231215_18_2085_PL_158_ST.raw",
+   "value": "NT=Trypsin;AC=MS:1001251, second enzyme column not applicable",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "S-Trap arm: \"For S-Trap digestion, 20 \u00b5g of sample were subjected to an overnight digestion process at 37 \u00b0C on a S-Trap column (Protifi, Huntington, NY, USA) using 1 \u00b5g of trypsin\" - trypsin only, no Lys-C, so the second cleavage agent column is `not applicable` on these rows.",
+   "locators": {
+    "paper": "METHODS, S-Trap paragraph",
+    "ols": "MS:1001251 Trypsin"
+   }
+  },
+  {
+   "id": "label",
+   "location": "comment[label] rows 1-12",
+   "value": "label free sample",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "\"The proteome of HE and LE embryogenic olive lines were analysed using a label-free quantitative (LFQ) strategy\"; the PRIDE record states no labelling reagent and the protocols describe no TMT/iTRAQ/SILAC step.",
+   "locators": {
+    "paper": "Results, first paragraph",
+    "pride": "quantificationMethods[] is empty; sampleProcessingProtocol has no labelling step"
+   }
+  },
+  {
+   "id": "fraction",
+   "location": "comment[fraction identifier] rows 1-12",
+   "value": "1",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "\"1 \u00b5g of each sample was individually analysed\"; one run per preparation, no fractionation step in the Methods or in the file names (12 runs, 2 per line, none numbered as fractions).",
+   "locators": {
+    "paper": "METHODS, LC-MS/MS paragraph",
+    "files": "files[0-11]"
+   }
+  },
+  {
+   "id": "dissociation",
+   "location": "comment[dissociation method] rows 1-12",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422 (HCD)",
+   "source_ids": [
+    "paper",
+    "ols",
+    "pride"
+   ],
+   "evidence": "\"The top 20 most intense ions from each MS1 scan were isolated and fragmented with a Higher-energy collisional dissociation (HCD) value of 30%\"; MS:1000422 is PSI-MS's HCD term (child of MS:1000044).",
+   "locators": {
+    "paper": "METHODS, LC-MS/MS paragraph",
+    "ols": "MS:1000422 beam-type collision-induced dissociation",
+    "pride": "sampleProcessingProtocol, same sentence"
+   }
+  },
+  {
+   "id": "collision-energy",
+   "location": "comment[collision energy] rows 1-12",
+   "value": "30% NCE",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "\"fragmented with a Higher-energy collisional dissociation (HCD) value of 30%\" - a normalised collision energy of 30%.",
+   "locators": {
+    "paper": "METHODS, LC-MS/MS paragraph",
+    "pride": "sampleProcessingProtocol"
+   }
+  },
+  {
+   "id": "precursor-tol",
+   "location": "comment[precursor mass tolerance] rows 1-12",
+   "value": "10 ppm",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "\"Precursor mass tolerances were set at 10 ppm, and the fragment mass tolerance at 0.02 Da\" (Methods); the PRIDE data processing protocol repeats the same sentence.",
+   "locators": {
+    "paper": "METHODS, database search paragraph",
+    "pride": "dataProcessingProtocol"
+   }
+  },
+  {
+   "id": "fragment-tol",
+   "location": "comment[fragment mass tolerance] rows 1-12",
+   "value": "0.02 Da",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "\"Precursor mass tolerances were set at 10 ppm, and the fragment mass tolerance at 0.02 Da\" (Methods); the PRIDE data processing protocol repeats the same sentence.",
+   "locators": {
+    "paper": "METHODS, database search paragraph",
+    "pride": "dataProcessingProtocol"
+   }
+  },
+  {
+   "id": "reduction",
+   "location": "comment[reduction reagent] rows 1-12",
+   "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "\"Plant material was lysed with a buffer containing ... 5 mM tris(2-carboxyethyl) phosphine (TCEP) ... Protein cysteine residues were reduced and alkylated at 60 \u00b0C for 30 min\"; PRIDE:0000609 is the PRIDE term Tris(2-carboxyethyl)phosphine (TCEP).",
+   "locators": {
+    "paper": "METHODS, sample preparation paragraph",
+    "ols": "PRIDE:0000609"
+   }
+  },
+  {
+   "id": "alkylation",
+   "location": "comment[alkylation reagent] rows 1-12",
+   "value": "NT=Chloroacetamide (ClAA);AC=PRIDE:0000600",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "\"... and 10 mM chloroacetamide (CAA). Protein cysteine residues were reduced and alkylated at 60 \u00b0C for 30 min\"; PRIDE:0000600 is the PRIDE term Chloroacetamide (ClAA).",
+   "locators": {
+    "paper": "METHODS, sample preparation paragraph",
+    "ols": "PRIDE:0000600"
+   }
+  },
+  {
+   "id": "mod-cam",
+   "location": "comment[modification parameters] column 1 rows 1-12",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+   "source_ids": [
+    "paper",
+    "pride",
+    "ols"
+   ],
+   "evidence": "\"Search parameters were set as follows: cysteine carbamidomethylation (+ 57.021464 Da)\"; the PRIDE data processing protocol repeats it. +57.021464 Da on C is UNIMOD:4, fixed.",
+   "locators": {
+    "paper": "METHODS, database search paragraph",
+    "pride": "dataProcessingProtocol",
+    "ols": "UNIMOD:4 Carbamidomethyl"
+   }
+  },
+  {
+   "id": "mod-ox",
+   "location": "comment[modification parameters] column 2 rows 1-12",
+   "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "paper",
+    "pride",
+    "ols"
+   ],
+   "evidence": "\"methionine oxidation (M) (+ 15.994915 Da) ... as variable modifications\"; +15.994915 Da on M is UNIMOD:35.",
+   "locators": {
+    "paper": "METHODS, database search paragraph",
+    "pride": "dataProcessingProtocol",
+    "ols": "UNIMOD:35 Oxidation"
+   }
+  },
+  {
+   "id": "mod-acetyl",
+   "location": "comment[modification parameters] column 3 rows 1-12",
+   "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+   "source_ids": [
+    "paper",
+    "pride",
+    "ols"
+   ],
+   "evidence": "\"N-term acetylation (+ 42.010565 Da) ... as variable modifications\"; +42.010565 Da on the protein N-terminus is UNIMOD:1 with PP=Protein N-term (a position, not a residue, so no TA).",
+   "locators": {
+    "paper": "METHODS, database search paragraph",
+    "pride": "dataProcessingProtocol",
+    "ols": "UNIMOD:1 Acetyl"
+   }
+  },
+  {
+   "id": "mod-pyroglu",
+   "location": "comment[modification parameters] column 4 rows 1-12",
+   "value": "NT=Gln->pyro-Glu;AC=UNIMOD:28;TA=Q;PP=Any N-term;MT=Variable",
+   "source_ids": [
+    "paper",
+    "pride",
+    "ols"
+   ],
+   "evidence": "\"Gln->pyro-Glu (-17.026549 Da) as variable modifications\"; -17.026549 Da on N-terminal Gln is UNIMOD:28 Gln->pyro-Glu (site N-term Q).",
+   "locators": {
+    "paper": "METHODS, database search paragraph",
+    "pride": "dataProcessingProtocol",
+    "ols": "UNIMOD:28 Gln->pyro-Glu"
+   }
+  },
+  {
+   "id": "ms2-analyzer",
+   "location": "comment[ms2 mass analyzer] rows 1-12",
+   "value": "NT=orbitrap;AC=MS:1000484",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "\"Resolution for HCD spectra was set to 15,000 at m/z 200\" - the HCD spectra were acquired in the orbitrap, not in a linear trap.",
+   "locators": {
+    "paper": "METHODS, LC-MS/MS paragraph",
+    "ols": "MS:1000484 orbitrap"
+   }
+  },
+  {
+   "id": "ms1-range",
+   "location": "comment[ms1 scan range] rows 1-12",
+   "value": "375m/z-1200m/z",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "\"Data acquisition was performed using a data-dependent top method, in full scan positive mode, scanning 375 to 1200 m/z\".",
+   "locators": {
+    "paper": "METHODS, LC-MS/MS paragraph",
+    "pride": "sampleProcessingProtocol"
+   }
+  },
+  {
+   "id": "factor-efficiency",
+   "location": "factor value[embryogenic line efficiency] rows 1-12",
+   "value": "high embryogenic efficiency / low embryogenic efficiency",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "\"Linear models were fitted to evaluate the effects of protein extraction method (SP3 and S-Trap) and embryogenic efficiency (HE and LE). The experimental design followed a 2 x 2 factorial structure with two factors: efficiency (HE, LE) and extraction method (SP3 and S-Trap)\" - efficiency is one of the two compared variables.",
+   "locators": {
+    "paper": "Data analysis, paragraph 2",
+    "files": "files[0-11] (PH/PL tokens)"
+   }
+  },
+  {
+   "id": "factor-method",
+   "location": "factor value[protein digestion method] rows 1-12",
+   "value": "SP3 / S-Trap",
+   "source_ids": [
+    "paper",
+    "files"
+   ],
+   "evidence": "The second factor of the paper's 2 x 2 design is the protein extraction/digestion method (SP3 vs S-Trap); the run names mark it OT2 vs ST.",
+   "locators": {
+    "paper": "Data analysis, paragraph 2; Results, first paragraph",
+    "files": "files[0-11]"
+   }
+  }
+ ],
+ "limitations": [
+  "The only additional file of the publication (13007_2026_1562_MOESM1_ESM.docx, 3.2 MB, PMC13813578) could not be downloaded: BMC/Springer static-content returned HTTP 503, the Europe PMC supplementaryFiles endpoint returned HTTP 500 and a truncated zip, and NCBI PMC served a captcha page. Its content (Figs S1-S4 and protein/peptide tables S1-S4) is not in evidence/; the Methods it repeats are in evidence/manuscript.txt.",
+  "The deposited parameter files were not read: 20231215_3_2085_PH_140_OT2.msf (8.2 GB), 20231215_12_2085_PL_157_ST.msf (8.3 GB) and 20231220_2085_LFQ_Efficiency_SE_OT2/ST.pdResult (9.6/9.5 GB) exceed the 524288000-byte download limit, and each .raw file is 1.3 GB. Search settings therefore rest on the manuscript Methods and the PRIDE data processing protocol, which state the same values, and the instrument was not confirmed from a RAW header.",
+  "characteristics[developmental stage] is `not available`: no source states an ontology-backed developmental stage for the embryogenic callus cultures (the paper gives only cyclic somatic embryogenesis with three 30-day subcultures).",
+  "`comment[technical replicate]` 1/2 is this annotation's encoding of the two digestion protocols applied to one pooled line sample; no source numbers the two runs of a line."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[organism part]",
+   "reason": "The analysed material is embryogenic callus. The spec allows only UBERON and BTO for this column, so BTO:0001010 'callus' is written; PO:0006091 'embryogenic callus' is the more specific term but `parse_sdrf validate-sdrf` warns that it is not in the column's ontology list.",
+   "candidate_sources": "OLS PO:0006091 vs BTO:0001010; spec/sdrf-proteomics/TERMS.tsv organism part row"
+  },
+  {
+   "column": "source name",
+   "reason": "The line-to-run mapping (PH/PL = efficiency, 55/140/148/23/157/158 = line, OT2/ST = digestion) is read from the deposited file names; the deposit has no sample sheet, and only the paper's line names confirm it.",
+   "candidate_sources": "evidence/files.json run names; Supplementary Table S1 of the paper (not downloadable)"
+  },
+  {
+   "column": "characteristics[biological replicate]",
+   "reason": "The integer 1-3 is an index within each efficiency group in the order the paper lists the lines; no source numbers the biological replicates.",
+   "candidate_sources": "paper Results; deposited .pdResult sample names (too large to download)"
+  }
+ ]
+}

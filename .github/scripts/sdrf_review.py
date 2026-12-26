@@ -168,12 +168,14 @@ VENDOR_PATTERNS = (
     (re.compile(r"triple\s*tof|qstar|q\s*trap|x500|zenotof", re.I), "sciex"),
     (re.compile(r"synapt|xevo", re.I), "waters"),
 )
+# `.d.raw` is ambiguous: repositories deposit archived Bruker .d folders under that name, and
+# it is also a plain .raw run whose stem ends in ".d". It therefore only contradicts Sciex.
 VENDOR_EXT = {
-    "thermo": (".raw", ".raw.zip"),
-    "bruker": (".d", ".d.zip", ".d.7z", ".d.tar", ".baf", ".yep", ".tdf", ".fid"),
+    "thermo": (".raw", ".raw.zip", ".d.raw"),
+    "bruker": (".d", ".d.raw", ".d.zip", ".d.7z", ".d.tar", ".baf", ".yep", ".tdf", ".fid"),
     "sciex": (".wiff", ".wiff.zip"),
     # Waters .raw is a directory, usually deposited as an archive
-    "waters": (".raw", ".raw.zip"),
+    "waters": (".raw", ".raw.zip", ".d.raw"),
 }
 # Converted formats are vendor-neutral and never contradict an instrument.
 NEUTRAL_EXT = (".mzml", ".mzxml", ".mgf")

@@ -140,6 +140,10 @@ class TestInstrumentVendorCheck:
         ("timsTOF Pro", ["a.raw"], 1),                     # Bruker model, Thermo file
         ("Q Exactive", ["a.raw", "b.raw"], 0),
         ("timsTOF Pro", ["a.d.zip"], 0),
+        ("timsTOF Pro", ["a.d.raw", "b.d.RAW"], 0),        # archived .d deposited as .d.raw
+        ("timsTOF Pro", ["a.d.raw", "b.raw"], 1),          # a plain .raw still counts
+        ("Q Exactive", ["rep.D.raw"], 0),                  # Thermo run whose stem ends in .D
+        ("TripleTOF 6600", ["a.d.raw"], 1),
         ("Q Exactive", ["a.mzML"], 0),                     # converted, vendor-neutral
         ("Some Unlisted Analyzer", ["a.d"], 0),            # unrecognised model: silent
     ])

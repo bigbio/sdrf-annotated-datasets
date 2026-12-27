@@ -141,6 +141,31 @@ file names.
 
 Resolution: re-annotate with one row per channel from the channel-to-sample map.
 
+## Major: unresolved sample-identity conflict between raw header and deposit
+
+Category: `sample-identity-conflict`. The original instrument acquisition path recorded
+in the Thermo `.raw` file header names a different patient or tissue-source code from
+the deposited file name and clinical/repository metadata, without independent genotype
+or chain-of-custody verification. The SDRF retains the deposited identifiers for
+traceability and flags the affected runs with
+`comment[exclude from patient-level analysis] = yes`. A pipeline performing
+patient-level clinical or genomic integration should exclude the listed runs until
+sample identity is independently resolved.
+
+| Dataset | Affected runs | Intact runs in the SDRF | Conflict | Exclusion flag & evidence |
+|---|---|---|---|---|
+| MSV000079166 | 45 (3 samples × 15 fractions): `TCGA-AG-3580-01A-22_W_VU_20121224_A0218_8C_R_FR01.raw`–`TCGA-AG-3580-01A-22_W_VU_20121225_A0218_8C_R_FR15.raw` (15), `TCGA-AG-A01W-01A-23_W_VU_20121115_A0218_6C_R_FR01.raw`–`TCGA-AG-A01W-01A-23_W_VU_20121116_A0218_6C_R_FR15.raw` (15), `TCGA-A6-3807-01A-22_W_VU_20121019_A0218_4I_R_FR01.raw`–`TCGA-A6-3807-01A-22_W_VU_20121020_A0218_4I_R_FR15.raw` (15) | 1,380 (87 cases, 92 aliquots) | Deposited names and PDC000111 assign `TCGA-AG-3580-01A`, `TCGA-AG-A01W-01A`, and `TCGA-A6-3807-01A`, whereas internal Thermo `.raw` sequence paths carry `A0218_8C-AG-A01J-01A-22_...` (cohort participant `TCGA-AG-A01J`), `A0218_6C-AG-A01N-01A-23_...` (cohort participant `TCGA-AG-A01N`), and `A0218_4I-AG-3807-01A-22_...` (tissue-source code `AG-3807`). | `comment[exclude from patient-level analysis] = yes` on all 45 conflicting rows (`no` on the other 1,380). Originating CPTAC study integrates proteomics with patient-matched TCGA genomics (DOI `10.1038/sdata.2015.22`); no independent acquisition tracking or genotype concordance check is available in MassIVE or PDC000111 to confirm which patient was measured. |
+
+How this was checked: the original acquisition path stored in the Thermo `.raw` header
+(`comment[original raw file name]`) was compared against the deposited MassIVE file name
+(`comment[data file]`) and PDC000111 biospecimen/aliquot mapping across all 1,425 runs
+of MSV000079166 (90 cases, 95 aliquots). All other 1,380 runs match on participant code.
+
+Resolution: confirm sample identity from originating laboratory acquisition/preparation
+records or proteogenomic genotype concordance; until then, exclude rows with
+`comment[exclude from patient-level analysis] = yes` from patient-level clinical or
+genomic analyses.
+
 ## Moderate: PRIDE instrument field contradicts the raw file
 
 Category: `repository-instrument-mismatch`. PRIDE's project-level instrument names a

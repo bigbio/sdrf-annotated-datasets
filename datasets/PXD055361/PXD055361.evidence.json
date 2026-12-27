@@ -1,0 +1,488 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD055361.sdrf.tsv",
+ "dataset": "PXD055361",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD055361 (evidence/pride.json)"
+  },
+  {
+   "id": "pride_files",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD055361/files/all (evidence/files.json)"
+  },
+  {
+   "id": "pride_saliva",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD055472 (evidence/pxd055472.json; companion saliva dataset of the same study, linked as otherOmicsLink pride.project:PXD055472)"
+  },
+  {
+   "id": "epmc_abstract",
+   "kind": "publication",
+   "location": "DOI 10.1016/j.jdent.2026.106517, PMID 41577165 (evidence/manuscript.txt; Europe PMC abstract only)"
+  },
+  {
+   "id": "design",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/06/PXD055361/2022_75a_P_Kanzow_Pellice_v19_ConditionSetup.tsv (evidence/cs.tsv; Spectronaut condition setup, columns Run Label and Condition)"
+  },
+  {
+   "id": "deposited_sdrf",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/06/PXD055361/20240827_SDRF_Pellicle_final.sdrf (submitter's own SDRF shipped in this deposit's other_files; saved as revised/downloads/20240827_SDRF_Pellicle_final.sdrf)",
+   "sha256": "00d97df19d4651ce42cddb7dea7a7be790fba02721b56c6ce745e074129ff457"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4 (UBERON:0001836 saliva, NCIT:C19796 smoking status and its children NCIT:C68751 Smoker / NCIT:C219706 Non-Smoker, PRIDE:0000609 TCEP, PRIDE:0000599 IAA, MS:1001251 Trypsin, MS:1002038 label free sample, MS:1000084 time-of-flight, PRIDE:0000650 diaPASEF, MS:1003230 timsTOF Pro 2, UNIMOD:4 Carbamidomethyl)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "sdrf-proteomics specification 2.0.0 and templates ms-proteomics v2.0.0, human v1.1.0, dia-acquisition v1.1.0, clinical-metadata v1.0.0"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-98",
+   "value": "Pellicle_<specimen code> (49 distinct source names)",
+   "source_ids": [
+    "design",
+    "pride_files"
+   ],
+   "evidence": "The Spectronaut condition setup lists every deposited run with its specimen token in the file name (e.g. ..._Pellikel_B_01_GD2_1_10034.d -> GD2); each specimen token occurs exactly twice, once with the second-injection prefix B and once with the third-injection prefix C, so it is one biological sample measured twice. Filenames in evidence/files.json carry the same token. Source name = 'Pellicle_' + token.",
+   "locators": {
+    "design": "columns Run Label / File Name",
+    "pride_files": "files[]"
+   }
+  },
+  {
+   "location": "comment[data file] rows 1-98",
+   "value": "one deposited .d run per row (98 files)",
+   "source_ids": [
+    "pride_files"
+   ],
+   "evidence": "Every row names a run from the deposit's file list: 49 B-runs (..._Pellikel_B_..d) and 49 C-runs (..._Pellikel_C_..d); the .d directories are deposited as one .zip per run and the 98 runs inside them are listed in files.json 'files'.",
+   "locators": {
+    "pride_files": "files[] (98 entries), archives{}"
+   }
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-98",
+   "value": "1",
+   "source_ids": [
+    "design",
+    "pride_files"
+   ],
+   "evidence": "Single-injection runs, no fractionation: each .d holds one acquisition and the condition setup has no fraction column other than a constant 'NA'.",
+   "locators": {
+    "design": "column Fraction = NA for all 147 runs"
+   }
+  },
+  {
+   "location": "comment[technical replicate] rows 1-98",
+   "value": "1 for the B-runs, 2 for the C-runs",
+   "source_ids": [
+    "deposited_sdrf",
+    "pride",
+    "design"
+   ],
+   "evidence": "The submitter's SDRF in this deposit numbers comment[technical replicate] 1 for every B run and 2 for every C run (49/49), which agrees with our mapping; PRIDE sampleProcessingProtocol states 'Two technical replicates per biological replicate were acquired.' The acquisition-number suffixes run A (98xx, not deposited) < B (10008-10057) < C (10059-10108), so B is technical replicate 1 and C is 2. The Spectronaut condition setup's own Replicate column numbers the runs differently and cannot be mapped to 1/2 per sample, so the deposited design file outranks it.",
+   "locators": {
+    "deposited_sdrf": "column comment[technical replicate], rows 2-99",
+    "pride": "sampleProcessingProtocol",
+    "design": "column File Name"
+   }
+  },
+  {
+   "location": "assay name rows 1-98",
+   "value": "file stem of each run",
+   "source_ids": [
+    "pride_files"
+   ],
+   "evidence": "Default: one assay per deposited run, named after the .d file.",
+   "locators": {
+    "pride_files": "files[]"
+   }
+  },
+  {
+   "location": "characteristics[sample type] rows 1-98",
+   "value": "study sample",
+   "source_ids": [
+    "pride",
+    "epmc_abstract"
+   ],
+   "evidence": "All runs are study samples of the smokers vs. non-smokers comparison; the deposit names no control, calibration, blank or pooled-bridge sample. PRIDE title: 'Saliva and salivary pellicle composition and proteomic profile in smokers vs. non-smokers ...'.",
+   "locators": {
+    "pride": "title",
+    "epmc_abstract": "abstract, Objective/Methods"
+   }
+  },
+  {
+   "location": "characteristics[organism] rows 1-98",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "epmc_abstract"
+   ],
+   "evidence": "PRIDE organisms: NEWT:9606 'Homo sapiens (human)' and sampleAttributes organism NEWT:9606; the abstract: 'Twenty-five smokers and 25 non-smokers were included.' sdrf-tools reconcile flags 'the record names only Bos taurus and never Homo sapiens'; that is its species keyword matching the record's 'bovine enamel and dentin specimens', which are the in-situ erosion-test substrate, not the analysed samples (the analysed material is the human salivary pellicle formed on them). The structured organism field and the cohort decide: Homo sapiens. The deposited SDRF states 'Homo sapiens' in all 98 rows. sdrf-tools reconcile reports BLOCKER organism_contradicted: 'the record names only Bos taurus and never Homo sapiens'; looking the record up again, pride.json organisms[] = NEWT:9606 'Homo sapiens (human)', sampleAttributes organism NEWT:9606 and the deposited SDRF characteristics[organism] = 'Homo sapiens'. 'Bos taurus' occurs only in the sampleProcessingProtocol as the bovine enamel/dentin substrate of the in-situ erosion test, not as an analysed sample; the reconcile keyword match is a false positive and the value stays Homo sapiens.",
+   "locators": {
+    "pride": "organisms[], sampleAttributes, sampleProcessingProtocol",
+    "epmc_abstract": "abstract, Methods"
+   }
+  },
+  {
+   "location": "characteristics[organism part] rows 1-98",
+   "value": "saliva",
+   "source_ids": [
+    "pride",
+    "epmc_abstract",
+    "ols"
+   ],
+   "evidence": "PRIDE organismParts: BTO:0001202 'Saliva'; sampleProcessingProtocol: 'Salivary pellicle formation On days 2 and 3, splints were inserted in the oral cavity after the collection of saliva samples'; the pellicle is the salivary film deposited from saliva onto the resin specimens. UBERON:0001836 saliva is the organism part of the material analysed (the pellicle itself has no UBERON term).",
+   "locators": {
+    "pride": "organismParts[], sampleProcessingProtocol",
+    "epmc_abstract": "title",
+    "ols": "UBERON:0001836"
+   }
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-98",
+   "value": "1-25 among the non-smokers, 1-24 among the smokers",
+   "source_ids": [
+    "design"
+   ],
+   "evidence": "One biological sample per participant; the numbers index the participants within each smoking status (condition column: Nichtraucher_PK-K = non-smoker, Raucher_PK-K = smoker) in alphabetical specimen order.",
+   "locators": {
+    "design": "column Condition"
+   }
+  },
+  {
+   "location": "characteristics[smoking status] rows 1-98",
+   "value": "smoker / non-smoker",
+   "source_ids": [
+    "design",
+    "epmc_abstract",
+    "ols"
+   ],
+   "evidence": "The Spectronaut condition setup assigns every deposited run to 'Nichtraucher_PK-K' (non-smoker) or 'Raucher_PK-K' (smoker); the abstract compares 'Twenty-five smokers and 25 non-smokers'. NCIT:C19796 Smoking Status has the children NCIT:C68751 Smoker and NCIT:C219706 Non-Smoker, the bare values written here.",
+   "locators": {
+    "design": "column Condition",
+    "epmc_abstract": "abstract, Methods",
+    "ols": "NCIT:C19796 children"
+   }
+  },
+  {
+   "location": "factor value[smoking status] rows 1-98",
+   "value": "smoker / non-smoker",
+   "source_ids": [
+    "design",
+    "epmc_abstract"
+   ],
+   "evidence": "The compared variable of the study is the participants' smoking status: the title, the abstract ('proteomic profiles of both unstimulated and stimulated saliva and the salivary pellicle differ between smokers and non-smokers') and the deposit's condition column split the runs into exactly these two groups (25 vs. 24 deposited samples).",
+   "locators": {
+    "design": "column Condition",
+    "epmc_abstract": "title, abstract"
+   }
+  },
+  {
+   "location": "characteristics[pooled sample] rows 1-98",
+   "value": "not pooled",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE sampleProcessingProtocol: 'Afterwards, samples were pooled, transferred into Eppendorf cups' - the eight resin specimens of one participant are pooled into the one sample measured here, so the pooling happens below the SDRF: no row is a pool of other SDRF sources.",
+   "locators": {
+    "pride": "sampleProcessingProtocol"
+   }
+  },
+  {
+   "location": "comment[instrument] rows 1-98",
+   "value": "NT=timsTOF Pro 2;AC=MS:1003230",
+   "source_ids": [
+    "pride",
+    "pride_saliva",
+    "ols"
+   ],
+   "evidence": "PRIDE instruments: MS:1003230 timsTOF Pro 2; the submitter's Methods text (also in the companion deposit PXD055472): 'Samples were analyzed on a nanoflow chromatography system (nanoRSLC, Thermo Fisher Scientific) hyphenated to a hybrid timed ion mobility-quadrupole-time of flight mass spectrometer (timsTOF Pro 2, Bruker).' The PRIDE dropdown and the Methods sentence agree; no raw-file header was read (each .d is a multi-GB zip).",
+   "locators": {
+    "pride": "instruments[]; sampleProcessingProtocol",
+    "pride_saliva": "sampleProcessingProtocol",
+    "ols": "MS:1003230"
+   }
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-98",
+   "value": "NT=diaPASEF;AC=PRIDE:0000650",
+   "source_ids": [
+    "pride",
+    "pride_saliva",
+    "ols"
+   ],
+   "evidence": "PRIDE experimentTypes and quantificationMethods list PRIDE:0000650 diaPASEF; sampleProcessingProtocol: 'Data-independent acquisition (DIA) analysis was performed in diaPASEF mode using an 8x2 variable size window acquisition method'.",
+   "locators": {
+    "pride": "experimentTypes[], sampleProcessingProtocol",
+    "pride_saliva": "sampleProcessingProtocol",
+    "ols": "PRIDE:0000650"
+   }
+  },
+  {
+   "location": "comment[label] rows 1-98",
+   "value": "label free sample",
+   "source_ids": [
+    "pride",
+    "ols"
+   ],
+   "evidence": "PRIDE quantificationMethods: PRIDE:0000312 'Label free'; the protocols describe no labelling reagent and label-free DIA quantification by fragment-ion areas. The deposited SDRF 20240827_SDRF_Pellicle_final.sdrf holds the bare term 'label free sample' in all 98 rows. The cell holds the bare term (the label column's convention); the accession MS:1002038 names the same concept but is not written into the cell.",
+   "locators": {
+    "pride": "quantificationMethods[], dataProcessingProtocol",
+    "ols": "MS:1002038"
+   }
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-98",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "deposited_sdrf",
+    "pride_saliva",
+    "ols"
+   ],
+   "evidence": "The submitter's SDRF shipped in this deposit holds comment[cleavage agent details]='trypsin' in all 98 rows, which settles the enzyme for these runs. It agrees with the saliva protocol of the same study (companion deposit PXD055472, linked as otherOmicsLink), which the pellicle protocol refers to ('processed as outlined for saliva above'): 'Samples were digested with trypsin using a modified SP3 protocol ... digested with trypsin (Trypsin Gold, Promega; 1:10 substrate/enzyme ratio)'. Single enzyme, so one column.",
+   "locators": {
+    "deposited_sdrf": "column comment[cleavage agent details], rows 2-99 = 'trypsin'",
+    "pride_saliva": "sampleProcessingProtocol",
+    "ols": "MS:1001251"
+   }
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-98",
+   "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+   "source_ids": [
+    "pride_saliva",
+    "ols"
+   ],
+   "evidence": "PXD055472 sampleProcessingProtocol (the pellicle samples were 'processed as outlined for saliva above'): 'Aliquots containing 15 ug protein equivalent were reduced and alkylated with 10 mM tris(2-carboxyethyl)phosphine (TCEP) and 40 mM iodoacetamide (IAA)'. PRIDE:0000609 is a child of PRIDE:0000607 reduction reagent.",
+   "locators": {
+    "pride_saliva": "sampleProcessingProtocol",
+    "ols": "PRIDE:0000609"
+   }
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-98",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "pride_saliva",
+    "ols"
+   ],
+   "evidence": "Same sentence: 'alkylated with ... 40 mM iodoacetamide (IAA)'. PRIDE:0000599 is a child of PRIDE:0000598 alkylation reagent.",
+   "locators": {
+    "pride_saliva": "sampleProcessingProtocol",
+    "ols": "PRIDE:0000599"
+   }
+  },
+  {
+   "location": "comment[modification parameters] rows 1-98",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+   "source_ids": [
+    "pride_saliva",
+    "ols"
+   ],
+   "evidence": "The cysteine alkylation with 40 mM iodoacetamide (PXD055472 sampleProcessingProtocol) makes carbamidomethyl on C a fixed modification of the search. PRIDE's identifiedPTMStrings ('No PTMs are included in the dataset') is the submitter's free-text PTM field, not a search parameter, and cannot overrule the documented alkylation chemistry.",
+   "locators": {
+    "pride_saliva": "sampleProcessingProtocol",
+    "ols": "UNIMOD:4"
+   }
+  },
+  {
+   "location": "comment[ms2 mass analyzer] rows 1-98",
+   "value": "NT=time-of-flight;AC=MS:1000084",
+   "source_ids": [
+    "pride",
+    "ols"
+   ],
+   "evidence": "sampleProcessingProtocol: 'hybrid timed ion mobility-quadrupole-time of flight mass spectrometer (timsTOF Pro 2, Bruker)' - fragment spectra are recorded by its time-of-flight analyzer.",
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "ols": "MS:1000084"
+   }
+  },
+  {
+   "location": "comment[ms2 scan range] rows 1-98",
+   "value": "400m/z-1200m/z",
+   "source_ids": [
+    "pride",
+    "pride_saliva"
+   ],
+   "evidence": "sampleProcessingProtocol: 'an 8x2 variable size window acquisition method from m/z 400 to 1,200'.",
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "pride_saliva": "sampleProcessingProtocol"
+   }
+  },
+  {
+   "location": "comment[ms min charge] / comment[ms max charge] rows 1-98",
+   "value": "2 / 4",
+   "source_ids": [
+    "pride",
+    "pride_saliva"
+   ],
+   "evidence": "sampleProcessingProtocol: 'to include the 2+/3+/4+ population in the m/z-ion mobility plane'.",
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "pride_saliva": "sampleProcessingProtocol"
+   }
+  },
+  {
+   "location": "comment[ms min im] / comment[ms max im] rows 1-98",
+   "value": "0.7 / 1.5",
+   "source_ids": [
+    "pride",
+    "pride_saliva"
+   ],
+   "evidence": "sampleProcessingProtocol: 'The collision energy was ramped linearly as a function of the mobility from 59 eV at 1/K0=1.5 Vs cm-2 to 20 eV at 1/K0=0.7 Vs cm-2' - the ion-mobility range of the method is 0.7-1.5 Vs cm-2.",
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "pride_saliva": "sampleProcessingProtocol"
+   }
+  },
+  {
+   "location": "comment[chromatography duration] rows 1-98",
+   "value": "780 s",
+   "source_ids": [
+    "pride",
+    "pride_saliva"
+   ],
+   "evidence": "sampleProcessingProtocol: 'using a 13 min linear gradient of 5-35 % ACN / 0.1 % FA (v:v) at 850 nl min-1'; 13 min = 780 s. The gradient length is the only duration the sources state.",
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "pride_saliva": "sampleProcessingProtocol"
+   }
+  },
+  {
+   "location": "comment[sdrf version] rows 1-98",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "New SDRF written against the SDRF-Proteomics specification 2.0.0; core templates at their 2.0.0 releases.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/README.adoc :spec-version:"
+   }
+  },
+  {
+   "location": "comment[sdrf template] rows 1-98",
+   "value": "ms-proteomics v2.0.0; human v1.1.0; dia-acquisition v1.1.0; clinical-metadata v1.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "MS bottom-up proteomics (ms-proteomics), human samples (human), diaPASEF DIA acquisition (dia-acquisition) and a smoking-status exposure group (clinical-metadata, which supplies characteristics[smoking status]).",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+   }
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-98",
+   "value": "NT=sdrf-tools;VV=v0.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The file was built with sdrf-tools (sdrf-skills-tools 0.1.0) on top of sdrf-pipelines 2.0.0.",
+   "locators": {
+    "spec": "sdrf-tools build"
+   }
+  },
+  {
+   "location": "characteristics[disease] rows 1-98",
+   "value": "normal",
+   "source_ids": [
+    "deposited_sdrf",
+    "spec"
+   ],
+   "evidence": "The submitter's SDRF in this deposit states characteristics[disease]='normal' in all 98 rows (and the companion PXD055472 SDRF in all 581 rows): the cohort is a smokers vs. non-smokers comparison of healthy participants, no disease arm is described. spec/sdrf-proteomics/TERMS.tsv, term 'disease' (MONDO:0000001, allowed ontologies MONDO/EFO/DOID/PATO): \"Disease state of the sample (use 'normal' from PATO for healthy samples)\". No source states a disease for an individual participant; 'normal' is the healthy value for the whole cohort, not a per-sample diagnosis.",
+   "locators": {
+    "deposited_sdrf": "column characteristics[disease], rows 2-99 = 'normal'",
+    "spec": "spec/sdrf-proteomics/TERMS.tsv, term 'disease'"
+   }
+  },
+  {
+   "location": "characteristics[individual] rows 1-98",
+   "value": "the specimen token of the run name (GA1, GD2, RC1, ...; 49 distinct tokens)",
+   "source_ids": [
+    "pride_files",
+    "design",
+    "deposited_sdrf"
+   ],
+   "evidence": "Every run name carries a specimen token (2022_75a_P_Kanzow_191022_060423_Pellikel_B_50_GA1_1_10008.d -> GA1) that occurs exactly twice, once in the B and once in the C injection, i.e. one donor specimen measured twice; the 49 tokens are the 49 donor individuals of which this pellicle deposit holds samples. The deposited SDRF's own characteristics[individual] column holds the smoking group ('nonsmoker' 50 rows / 'smoker' 48 rows) instead of a donor identifier - a lesSDRF templating defect, so the run-name token is taken.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "deposited_sdrf",
+      "locator": "column characteristics[individual], rows 2-99",
+      "value": "nonsmoker / smoker"
+     },
+     {
+      "source_id": "pride_files",
+      "locator": "file names of the 98 deposited .d runs",
+      "value": "GA1, GD2, RC1, ... (49 specimen tokens, each twice)"
+     }
+    ],
+    "chosen": "the specimen token of the run name (GA1, GD2, RC1, ...; 49 distinct tokens)",
+    "rejected": [
+     {
+      "source_id": "deposited_sdrf",
+      "value": "nonsmoker / smoker"
+     }
+    ],
+    "rule": "design",
+    "status": "resolved"
+   },
+   "locators": {
+    "pride_files": "files[]",
+    "design": "columns Run Label / File Name",
+    "deposited_sdrf": "column characteristics[individual]"
+   }
+  }
+ ],
+ "limitations": [
+  "Full text of the publication (DOI 10.1016/j.jdent.2026.106517, PMID 41577165) could not be read: it is subscription-only, Europe PMC holds no full text and no supplement (hasSuppl: N), and the only open copy (Max Planck pure.mpg.de, unpaywall) answers HTTP 403 with an anti-bot page. Only the abstract was readable, so the manuscript Methods rest on the submitter's protocol text in the PRIDE record.",
+  "Mass tolerances: the only statement is 'Mass and retention time calibration as well as the corresponding extraction tolerances were dynamically determined' (Spectronaut, default settings). No numeric precursor or fragment tolerance is stated by any source, so both columns hold 'not available'. For the same reason parse_sdrf convert-openms cannot convert the file (it requires numeric tolerances); see PXD055361.validation.txt.",
+  "comment[dissociation method] is 'not available': neither the record nor the abstract names the fragmentation method (the protocols state only the collision-energy ramp).",
+  "Per-sample age and sex are not stated for this cohort by any source (the paper is abstract-only and the submitter SDRF writes 'Not available' in both columns), so characteristics[age] and [sex] hold 'not available'. Disease is 'normal' for the whole healthy cohort on the strength of the deposited SDRF and the specification's healthy-sample rule.",
+  "The record mentions 50 salivary pellicle samples, but the deposit holds 49 biological samples (25 non-smokers, 24 smokers); the Spectronaut setup's A-injections (.htrms, one per sample) and the run numbered 30 are not deposited, so the SDRF covers the 98 deposited runs only.",
+  "The iRT peptide spike of the saliva protocol (PXD055472: 'spiked with a calibration peptide mixture (iRT Peptides, Biognosys; 1:100 dilution)') is not represented: no characteristics[spiked compound] column was written because the pellicle protocol only refers back to the saliva protocol.",
+  "No raw-file header was read (each .d is a multi-GB zip and the deposit has no extracted header); the instrument, acquisition and scan-range values come from the PRIDE record and the submitter's Methods text, which agree.",
+  "The pellicle of one participant is a pool of eight intraoral resin specimens (PRIDE: 'Afterwards, samples were pooled'); characteristics[pooled sample] is written 'not pooled' because the pooled constituents are not SDRF sources, not because no pooling happened.",
+  "comment[chromatography duration] is 'not available': the specification defines it as the observed raw-run retention-time span, and the only duration any source states is the planned 13-min gradient. The observed span would have to be read from a raw-file header, and each .d is deposited only as a multi-GB zip (above the fetch limit).",
+  "The submitter's own SDRF shipped in this deposit (20240827_SDRF_Pellicle_final.sdrf, lesSDRF v0.1.0, cited as source 'deposited_sdrf') has visible templating defects: a per-row 'Bruker timsTOF Pro <n>' instrument, 15 repeated characteristics[organism] columns and characteristics[individual] holding the smoking group. It was used only where its values are constant over all 98 rows and consistent with the protocols or the Spectronaut default set (enzyme trypsin, the three modifications, technical-replicate order, fraction 1, label free, disease 'normal'); its instrument, per-row organism and individual values were not taken."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[collision energy]",
+   "reason": "The protocol states a mobility-dependent ramp ('from 59 eV at 1/K0=1.5 Vs cm-2 to 20 eV at 1/K0=0.7 Vs cm-2'), which the column's value pattern ({value} {unit} or stepped values) cannot express; the column is 'not available' rather than a wrong single energy. The ramp is recorded in the ms min im / ms max im claims.",
+   "candidate_sources": [
+    "comment[collision energy] value pattern in spec/sdrf-proteomics/TERMS.tsv",
+    "the paper's full Methods (subscription only)"
+   ]
+  },
+  {
+   "column": "comment[chromatography duration]",
+   "reason": "The observed retention-time span the specification asks for is not stated by any readable source; the 13-min figure is the planned gradient and is not that value.",
+   "candidate_sources": [
+    "Bruker analysis.tdf / the .sne of the deposited Spectronaut experiment (raw-file header)",
+    "the paper's full Methods"
+   ]
+  },
+  {
+   "column": "characteristics[individual]",
+   "reason": "The donor identifier is the specimen token of the run name (the deposited SDRF's individual column holds the smoking group instead), so it rests on the file names and on each token occurring exactly once in the B and once in the C injection.",
+   "candidate_sources": [
+    "deposited_sdrf",
+    "Spectronaut condition setup 2022_75a_P_Kanzow_Pellice_v19_ConditionSetup.tsv"
+   ]
+  }
+ ],
+ "artifact_sha256": "ff395d15313c299a45bfcecd3e518000b97a899a72a3d1bfb3aab48741b33631"
+}

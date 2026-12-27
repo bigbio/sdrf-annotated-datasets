@@ -1,0 +1,714 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD075885.sdrf.tsv",
+ "artifact_sha256": "df907af42d5f6994944b28052aff8ac9b0834eb6d1197ce59d2f69a4db836040",
+ "dataset": "PXD075885",
+ "sources": [
+  {
+   "id": "pride-record",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD075885",
+   "sha256": "01dbd805c245b2b22e38de3df11d25e06ed053afadbafb696ed77ae4a7d582a2"
+  },
+  {
+   "id": "pride-files",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/files/PXD075885",
+   "sha256": "38188c552b76f7f0c9a0147be6d53f722bfa044f2af03111e801b2c8c33682ad"
+  },
+  {
+   "id": "biorxiv-preprint",
+   "kind": "publication",
+   "location": "10.64898/2026.03.24.713925",
+   "sha256": "d55099307cf435551fba1ac465c763cf92e7c37e3fbec8e4c8148a465e85de33"
+  },
+  {
+   "id": "acscatal-paper",
+   "kind": "publication",
+   "location": "10.1021/acscatal.6c03694"
+  },
+  {
+   "id": "raw-5236",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/10/PXD075885/LinB-I138N_ND_6-27-2025_17-52-51.d.zip"
+  },
+  {
+   "id": "psi-ms-obo",
+   "kind": "ontology",
+   "location": "https://raw.githubusercontent.com/HUPO-PSI/psi-ms-CV/master/psi-ms.obo",
+   "sha256": "f2dad0cc0eaf560f475428f21ea90b05b203e937428f6f025847172ee529076a"
+  },
+  {
+   "id": "ols4-ec",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4/ontologies/ec/terms?obo_id=EC:3.4.23.12"
+  },
+  {
+   "id": "sdrf-spec-2.0.0",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics"
+  },
+  {
+   "id": "tool-metadata",
+   "kind": "code-repository",
+   "location": "/opt/sdrf-skills/pyproject.toml"
+  }
+ ],
+ "claims": [
+  {
+   "id": "organism",
+   "location": "characteristics[organism] rows 1-24",
+   "value": "Escherichia coli",
+   "source_ids": [
+    "pride-record"
+   ],
+   "evidence": "The deposit record gives the sample organism as Escherichia coli (NCBI taxonomy 562); the protein is a recombinant haloalkane dehalogenase (LinB) preparation.",
+   "locators": {
+    "pride-record": "evidence/pride.json -> organism / taxonomy (NCBITaxon:562); every deposited file name carries the LinB variant token"
+   },
+   "scope": {
+    "column": "characteristics[organism]",
+    "all_rows": true,
+    "expected_rows": 24,
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "organism-part",
+   "location": "characteristics[organism part] rows 1-24",
+   "value": "not applicable",
+   "source_ids": [
+    "pride-record",
+    "sdrf-spec-2.0.0"
+   ],
+   "evidence": "The organism is a bacterium (Escherichia coli, NCBITaxon:562), so no anatomical organism part exists for the sample; the SDRF reserved value for this case is 'not applicable' (TERMS.tsv: organism part allows not applicable). No tissue was guessed.",
+   "locators": {
+    "pride-record": "evidence/pride.json -> organism: Escherichia coli",
+    "sdrf-spec-2.0.0": "spec/sdrf-proteomics/TERMS.tsv line for 'organism part' (allow_not_applicable=true)"
+   },
+   "scope": {
+    "column": "characteristics[organism part]",
+    "all_rows": true,
+    "expected_rows": 24,
+    "basis": "inferred"
+   }
+  },
+  {
+   "id": "sample-type-study",
+   "location": "characteristics[sample type] rows 1-20 and 22-24",
+   "value": "study sample",
+   "source_ids": [
+    "pride-record",
+    "biorxiv-preprint"
+   ],
+   "evidence": "These runs are the deuterium-labelled time course and the peptide-map acquisitions of the HDX-MS study (PRIDE: 'The HDX-MS analysis of LinB variants was carried out in apo-state ... in technical triplicate'; preprint: 'incubated in D2O buffer for time points ranging from 10 to 7200 s'). The deposit does not call them controls, so the default child of PRIDE:0000895 (study sample) is kept.",
+   "locators": {
+    "pride-record": "evidence/pride.json -> sampleProcessingProtocol, first sentence",
+    "biorxiv-preprint": "evidence/biorxiv.txt lines 790-797 (HDX-MS methods)"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride-record",
+      "locator": "sampleProcessingProtocol",
+      "value": "technical triplicate HDX-MS samples of LinB variants, apo state"
+     },
+     {
+      "source_id": "biorxiv-preprint",
+      "locator": "HDX-MS methods",
+      "value": "time course 10-7200 s in D2O plus fully deuterated controls"
+     }
+    ],
+    "chosen": "study sample",
+    "rejected": [
+     {
+      "source_id": "biorxiv-preprint",
+      "value": "time course 10-7200 s in D2O plus fully deuterated controls"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "Neither source labels the deuterated time-course runs or the peptide-map runs as controls; the 'fully deuterated controls' sentence is applied only to the FD run (see the control-sample claim)."
+   }
+  },
+  {
+   "id": "sample-type-fd-control",
+   "location": "characteristics[sample type] row 21 (FD run)",
+   "value": "control sample",
+   "source_ids": [
+    "biorxiv-preprint",
+    "pride-files"
+   ],
+   "evidence": "The preprint states 'Fully deuterated controls were prepared for back-exchange correction'; the run is the fully deuterated (FD) acquisition (file token 'FD').",
+   "locators": {
+    "biorxiv-preprint": "evidence/biorxiv.txt line 794-795",
+    "pride-files": "evidence/files.json -> 5323_LinB-I138N_FD_1_7-4-2025_18-02-56.d"
+   },
+   "scope": {
+    "column": "characteristics[sample type]",
+    "runs": [
+     {
+      "data_file": "5323_LinB-I138N_FD_1_7-4-2025_18-02-56.d"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "biological-replicate",
+   "location": "characteristics[biological replicate] rows 1-24",
+   "value": "1",
+   "source_ids": [
+    "biorxiv-preprint",
+    "pride-record"
+   ],
+   "evidence": "One protein preparation per variant/condition was analysed; the repeated injections are technical, not biological, replicates (preprint: 'HDX data were acquired in technical triplicates'), so the single biological preparation is recorded as biological replicate 1 (not a placeholder: no second preparation exists in this deposit).",
+   "locators": {
+    "biorxiv-preprint": "evidence/biorxiv.txt line 796-797",
+    "pride-record": "sampleProcessingProtocol: 'in technical triplicate'"
+   },
+   "scope": {
+    "column": "characteristics[biological replicate]",
+    "all_rows": true,
+    "expected_rows": 24,
+    "basis": "inferred"
+   }
+  },
+  {
+   "id": "protein-variant",
+   "location": "characteristics[protein variant] rows 1-24",
+   "value": "LinB I138N",
+   "source_ids": [
+    "pride-files",
+    "biorxiv-preprint"
+   ],
+   "evidence": "Every one of the 24 deposited run names carries the token 'LinB-I138N'/'LinB_I138N', i.e. the I138N variant of the haloalkane dehalogenase LinB; the wild type and P208S series are deposited in other accessions (PXD075948, PXD076026), so no variant contrast exists inside this deposit.",
+   "locators": {
+    "pride-files": "evidence/files.json -> files[]: e.g. 5188_LinB-I138N_10s_r02_6-26-2025_19-20-18.d",
+    "biorxiv-preprint": "evidence/biorxiv.txt line 65, 269 (variant I138N of LinB)"
+   },
+   "scope": {
+    "column": "characteristics[protein variant]",
+    "all_rows": true,
+    "expected_rows": 24,
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "c-hdx-time-10s",
+   "location": "characteristics[HDX labeling time] and factor value[HDX labeling time] rows 1-3",
+   "value": "10 s",
+   "source_ids": [
+    "pride-files",
+    "biorxiv-preprint"
+   ],
+   "evidence": "The run names of these rows carry the labelling-time token '10s'; the preprint describes the same series ('incubated in D2O buffer for time points ranging from 10 to 7200 s'). The characteristic and the factor value carry the same string.",
+   "locators": {
+    "pride-files": "evidence/files.json -> files[] names",
+    "biorxiv-preprint": "evidence/biorxiv.txt lines 791-793"
+   }
+  },
+  {
+   "id": "c-hdx-time-20s",
+   "location": "characteristics[HDX labeling time] and factor value[HDX labeling time] rows 4-6",
+   "value": "20 s",
+   "source_ids": [
+    "pride-files",
+    "biorxiv-preprint"
+   ],
+   "evidence": "The run names of these rows carry the labelling-time token '20s'; the preprint describes the same series ('incubated in D2O buffer for time points ranging from 10 to 7200 s'). The characteristic and the factor value carry the same string.",
+   "locators": {
+    "pride-files": "evidence/files.json -> files[] names",
+    "biorxiv-preprint": "evidence/biorxiv.txt lines 791-793"
+   }
+  },
+  {
+   "id": "c-hdx-time-30s",
+   "location": "characteristics[HDX labeling time] and factor value[HDX labeling time] rows 7-9",
+   "value": "30 s",
+   "source_ids": [
+    "pride-files",
+    "biorxiv-preprint"
+   ],
+   "evidence": "The run names of these rows carry the labelling-time token '30s'; the preprint describes the same series ('incubated in D2O buffer for time points ranging from 10 to 7200 s'). The characteristic and the factor value carry the same string.",
+   "locators": {
+    "pride-files": "evidence/files.json -> files[] names",
+    "biorxiv-preprint": "evidence/biorxiv.txt lines 791-793"
+   }
+  },
+  {
+   "id": "c-hdx-time-60s",
+   "location": "characteristics[HDX labeling time] and factor value[HDX labeling time] rows 10-12",
+   "value": "60 s",
+   "source_ids": [
+    "pride-files",
+    "biorxiv-preprint"
+   ],
+   "evidence": "The run names of these rows carry the labelling-time token '60s'; the preprint describes the same series ('incubated in D2O buffer for time points ranging from 10 to 7200 s'). The characteristic and the factor value carry the same string.",
+   "locators": {
+    "pride-files": "evidence/files.json -> files[] names",
+    "biorxiv-preprint": "evidence/biorxiv.txt lines 791-793"
+   }
+  },
+  {
+   "id": "c-hdx-time-300s",
+   "location": "characteristics[HDX labeling time] and factor value[HDX labeling time] rows 13-15",
+   "value": "300 s",
+   "source_ids": [
+    "pride-files",
+    "biorxiv-preprint"
+   ],
+   "evidence": "The run names of these rows carry the labelling-time token '300s'; the preprint describes the same series ('incubated in D2O buffer for time points ranging from 10 to 7200 s'). The characteristic and the factor value carry the same string.",
+   "locators": {
+    "pride-files": "evidence/files.json -> files[] names",
+    "biorxiv-preprint": "evidence/biorxiv.txt lines 791-793"
+   }
+  },
+  {
+   "id": "c-hdx-time-600s",
+   "location": "characteristics[HDX labeling time] and factor value[HDX labeling time] rows 16-18",
+   "value": "600 s",
+   "source_ids": [
+    "pride-files",
+    "biorxiv-preprint"
+   ],
+   "evidence": "The run names of these rows carry the labelling-time token '600s'; the preprint describes the same series ('incubated in D2O buffer for time points ranging from 10 to 7200 s'). The characteristic and the factor value carry the same string.",
+   "locators": {
+    "pride-files": "evidence/files.json -> files[] names",
+    "biorxiv-preprint": "evidence/biorxiv.txt lines 791-793"
+   }
+  },
+  {
+   "id": "c-hdx-time-7200s",
+   "location": "characteristics[HDX labeling time] and factor value[HDX labeling time] row 19",
+   "value": "7200 s",
+   "source_ids": [
+    "pride-files",
+    "biorxiv-preprint"
+   ],
+   "evidence": "The run names of these rows carry the labelling-time token '7200s'; the preprint describes the same series ('incubated in D2O buffer for time points ranging from 10 to 7200 s'). The characteristic and the factor value carry the same string.",
+   "locators": {
+    "pride-files": "evidence/files.json -> files[] names",
+    "biorxiv-preprint": "evidence/biorxiv.txt lines 791-793"
+   }
+  },
+  {
+   "id": "c-hdx-time-not-applicable",
+   "location": "characteristics[HDX labeling time] and factor value[HDX labeling time] rows 20-24 (ND, FD, peptide-map runs)",
+   "value": "not applicable",
+   "source_ids": [
+    "pride-files",
+    "biorxiv-preprint"
+   ],
+   "evidence": "The ND (non-deuterated reference), FD (fully deuterated reference) and map (peptide-map identification) runs are not part of the D2O incubation series and carry no labelling-time token in their file names, so the deuterium labelling time does not apply to them; the role is recorded in characteristics[sample group].",
+   "locators": {
+    "pride-files": "evidence/files.json -> files[]: 5236_..._ND_r03..., 5323_..._FD_1..., 5268/5269/5270_..._map_1..3..."
+   }
+  },
+  {
+   "id": "sample-group-time-course",
+   "location": "characteristics[sample group] rows 1-19",
+   "value": "HDX deuterium time course",
+   "source_ids": [
+    "pride-record",
+    "biorxiv-preprint"
+   ],
+   "evidence": "Rows 1-19 are the deuterated time-course acquisitions (10-7200 s), i.e. the HDX series with D2O incubation described by the preprint and by the deposit protocol.",
+   "locators": {
+    "biorxiv-preprint": "evidence/biorxiv.txt lines 790-793",
+    "pride-record": "sampleProcessingProtocol"
+   }
+  },
+  {
+   "id": "sample-group-nd",
+   "location": "characteristics[sample group] row 20",
+   "value": "non-deuterated reference",
+   "source_ids": [
+    "pride-files",
+    "pride-record",
+    "raw-5236"
+   ],
+   "evidence": "Run 5236 carries the token 'ND' (non-deuterated) and the RAW sample metadata names the sample 'LinB-I138N_ND_r03'; the deposit says the raw files cover 'deuterated and undeuterated samples'.",
+   "locators": {
+    "pride-files": "evidence/files.json -> 5236_LinB-I138N_ND_r03_6-27-2025_17-52-51.d",
+    "pride-record": "dataProcessingProtocol, last sentence",
+    "raw-5236": "5236.m/SampleInfo.xml SampleID"
+   }
+  },
+  {
+   "id": "sample-group-fd",
+   "location": "characteristics[sample group] row 21",
+   "value": "fully deuterated reference",
+   "source_ids": [
+    "biorxiv-preprint",
+    "pride-files"
+   ],
+   "evidence": "Run 5323 carries the token 'FD'; the preprint states fully deuterated controls were prepared for back-exchange correction.",
+   "locators": {
+    "pride-files": "evidence/files.json -> 5323_LinB-I138N_FD_1_7-4-2025_18-02-56.d",
+    "biorxiv-preprint": "evidence/biorxiv.txt lines 794-795"
+   }
+  },
+  {
+   "id": "sample-group-map",
+   "location": "characteristics[sample group] rows 22-24",
+   "value": "peptide map identification",
+   "source_ids": [
+    "pride-files"
+   ],
+   "evidence": "Runs 5268/5269/5270 carry the token 'map_1..3' in their names and were acquired as an undeuterated peptide-map series for peptide/sequence identification.",
+   "locators": {
+    "pride-files": "evidence/files.json -> 5268_LinB_I138N_map_1..., 5269_..., 5270_..."
+   }
+  },
+  {
+   "id": "instrument",
+   "location": "comment[instrument] rows 1-24",
+   "value": "NT=timsTOF SCP;AC=MS:1003231",
+   "source_ids": [
+    "raw-5236",
+    "pride-record",
+    "biorxiv-preprint"
+   ],
+   "evidence": "RAW header takes precedence: the acquisition method file of run 5236 contains the instrument configuration string 'timsTOF_SCP'. The PRIDE record also gives timsTOF SCP (MS:1003231). The publication only says 'Bruker timsTOF' without the model.",
+   "locators": {
+    "raw-5236": "5236.m/microTOFQImpacTemAcquisition.method -> configuration 'timsTOF_SCP' (the same method name is used by runs 5150 and 5323)",
+    "pride-record": "evidence/pride.json -> instrument: timsTOF SCP (MS:1003231)",
+    "biorxiv-preprint": "evidence/biorxiv.txt line 796: 'coupled to a Bruker timsTOF mass spectrometer'"
+   },
+   "scope": {
+    "column": "comment[instrument]",
+    "all_rows": true,
+    "expected_rows": 24,
+    "basis": "direct"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw-5236",
+      "locator": "microTOFQImpacTemAcquisition.method, configuration",
+      "value": "timsTOF SCP"
+     },
+     {
+      "source_id": "pride-record",
+      "locator": "instrument field",
+      "value": "timsTOF SCP"
+     },
+     {
+      "source_id": "biorxiv-preprint",
+      "locator": "HDX-MS methods",
+      "value": "Bruker timsTOF"
+     }
+    ],
+    "chosen": "NT=timsTOF SCP;AC=MS:1003231",
+    "rejected": [
+     {
+      "source_id": "biorxiv-preprint",
+      "value": "Bruker timsTOF"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "Source order for the instrument is RAW header > Methods > PRIDE. RAW and PRIDE agree on the model; the publication names the instrument family only, so its less specific value is not used."
+   }
+  },
+  {
+   "id": "cleavage-agents",
+   "location": "comment[cleavage agent details] rows 1-24 (one column)",
+   "value": "NT=PepsinA;AC=MS:1001311",
+   "source_ids": [
+    "pride-record",
+    "psi-ms-obo",
+    "ols4-ec"
+   ],
+   "evidence": "The deposit protocol describes an 'immobilized dual protease column, composed of Pepsin/Nepenthesin2 (PepNep2, Affipro) in 1:2'. comment[cleavage agent details] is restricted to PSI-MS by the specification (TERMS.tsv: values 'MS (PSI-MS)'), and only PepsinA has a PSI-MS term (MS:1001311, present in evidence/psi-ms.obo), so that single PSI-MS-verifiable enzyme is written in the column. Nepenthesin has no PSI-MS term: a live OLS4 search of the 'ms' ontology for 'nepenthesin' returned 0 hits, and the only ontology that names it is EC, where EC:3.4.23.12 = 'nepenthesin' (OLS4, verified). That accession exists and names the enzyme, but it belongs to another ontology than the column allows and its label ('nepenthesin') is not the vendor product name 'Nepenthesin-2'; 'sdrf-tools check' reported it as \"Hallucinated: 'Nepenthesin-2' in comment[cleavage agent details]__2\" because it resolves accessions against PSI-MS only. The accession is therefore not written into the SDRF cell but is kept resolved and recorded here, together with the second protease of the dual digest, so the preparation is not lost.",
+   "locators": {
+    "pride-record": "evidence/pride.json -> sampleProcessingProtocol sentence 2 ('Pepsin/Nepenthesin2 (PepNep2, Affipro)')",
+    "psi-ms-obo": "MS:1001311 PepsinA; grep -i 'nepenthesin' over evidence/psi-ms.obo (data-version 4.2.24) returns no entry",
+    "ols4-ec": "OLS4 https://www.ebi.ac.uk/ols4/api/search?q=nepenthesin&ontology=ms -> 0 hits; unrestricted search -> EC:3.4.23.12 'nepenthesin' (the only ontology that names it)"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride-record",
+      "locator": "sampleProcessingProtocol",
+      "value": "Pepsin/Nepenthesin2 (PepNep2, Affipro) dual protease column"
+     },
+     {
+      "source_id": "pride-record",
+      "locator": "dataProcessingProtocol",
+      "value": "MASCOT search with no enzyme specificity"
+     },
+     {
+      "source_id": "psi-ms-obo",
+      "locator": "cleavage agent terms",
+      "value": "only PepsinA (MS:1001311) of the two proteases has a PSI-MS term"
+     },
+     {
+      "source_id": "ols4-ec",
+      "locator": "OLS4 EC:3.4.23.12 = 'nepenthesin' (the only ontology naming the enzyme); OLS4 search of the 'ms' ontology for 'nepenthesin' = 0 hits",
+      "value": "NT=Nepenthesin-2;AC=EC:3.4.23.12 (EC is outside the PSI-MS-only column ontology)"
+     }
+    ],
+    "chosen": "NT=PepsinA;AC=MS:1001311",
+    "rejected": [
+     {
+      "source_id": "pride-record",
+      "value": "MASCOT search with no enzyme specificity"
+     },
+     {
+      "source_id": "ols4-ec",
+      "value": "NT=Nepenthesin-2;AC=EC:3.4.23.12 (EC is outside the PSI-MS-only column ontology)"
+     }
+    ],
+    "rule": "preparation",
+    "status": "resolved",
+    "note": "The physical digest reagents (preparation) decide the column, and within that the column ontology decides the form: the search setting 'no enzyme specificity' names no enzyme, and the EC accession for nepenthesin is not PSI-MS, so only PepsinA is written. Nepenthesin-2 (EC:3.4.23.12, resolved) is recorded in this evidence entry."
+   }
+  },
+  {
+   "id": "dissociation-method",
+   "location": "comment[dissociation method] rows 1-24",
+   "value": "NT=collision-induced dissociation;AC=MS:1000133",
+   "source_ids": [
+    "raw-5236",
+    "biorxiv-preprint"
+   ],
+   "evidence": "Neither the record nor the publication names a fragmentation method. The RAW acquisition method of run 5236 is a DDA method whose MS/MS parameters are collision-energy based (Energy_Ramping_Collision_Energy_StartEnd, CollisionSweep_Mode_Set=1) with no ETD/ECD parameters, i.e. collision-induced dissociation in the collision cell; the more specific 'beam-type CID' (MS:1000422) was considered but is not stated by any source.",
+   "locators": {
+    "raw-5236": "MS method 'DDA PASE-OFF-low_sample_amount_1.9sec_cycletime_HD_measure.m' (MSMS_Pasef parameters, CollisionSweep_Mode_Set=1, Energy_Ramping_Collision_Energy_StartEnd, no ETD/ECD parameters); same method for runs 5150 and 5323",
+    "biorxiv-preprint": "HDX-MS methods: no fragmentation method given"
+   },
+   "scope": {
+    "column": "comment[dissociation method]",
+    "all_rows": true,
+    "expected_rows": 24,
+    "basis": "inferred"
+   }
+  },
+  {
+   "id": "acquisition-method",
+   "location": "comment[proteomics data acquisition method] rows 1-24",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "raw-5236"
+   ],
+   "evidence": "The MS method recorded in the RAW headers of runs 5150 (10 s, 2025-06-25), 5236 (ND, 2025-06-27) and 5323 (FD, 2025-07-04) is named 'DDA PASE-OFF-low_sample_amount_1.9sec_cycletime_HD_measure.m' (LC method '1290_20min_HDX_6m_grad_1-13_AgiLP.m'), and its parameters are MSMS_Pasef charge-state/intensity-threshold driven MS/MS selection, i.e. data-dependent acquisition (not DIA). The deposit and the publication do not state the acquisition mode.",
+   "locators": {
+    "raw-5236": "submethods.xml (MS method name) + microTOFQImpacTemAcquisition.method (MSMS_Pasef parameters); same method name found in the submethods.xml of 5150_LinB_I138N_10s_6-25-2025_16-35-08.d.zip and 5323_LinB-I138N_FD_1_7-4-2025_18-02-56.d.zip"
+   },
+   "scope": {
+    "column": "comment[proteomics data acquisition method]",
+    "all_rows": true,
+    "expected_rows": 24,
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "precursor-tolerance",
+   "location": "comment[precursor mass tolerance] rows 1-24",
+   "value": "10 ppm",
+   "source_ids": [
+    "pride-record"
+   ],
+   "evidence": "The deposit search description states 'a mass tolerance for precursor ions of 10 ppm'.",
+   "locators": {
+    "pride-record": "evidence/pride.json -> dataProcessingProtocol, MASCOT search settings"
+   },
+   "scope": {
+    "column": "comment[precursor mass tolerance]",
+    "all_rows": true,
+    "expected_rows": 24,
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "fragment-tolerance",
+   "location": "comment[fragment mass tolerance] rows 1-24",
+   "value": "0.05 Da",
+   "source_ids": [
+    "pride-record"
+   ],
+   "evidence": "The deposit search description states 'a mass tolerance for fragment ions of 0.05 Da'. Precursor and fragment tolerance are kept apart.",
+   "locators": {
+    "pride-record": "evidence/pride.json -> dataProcessingProtocol, MASCOT search settings"
+   },
+   "scope": {
+    "column": "comment[fragment mass tolerance]",
+    "all_rows": true,
+    "expected_rows": 24,
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "modification-parameters",
+   "location": "comment[modification parameters] rows 1-24",
+   "value": "not applicable",
+   "source_ids": [
+    "pride-record"
+   ],
+   "evidence": "The absence of modifications is known, not unknown: the MASCOT search used 'no fixed or variable modifications' and the record's PTM field is the placeholder MS:1002864 'No PTMs are included in the dataset'. So no modification CV term applies to these runs and the reserved value that states 'does not apply' ('not applicable', permitted for modification parameters in TERMS.tsv) is used rather than 'not available', which would claim the setting is unknown.",
+   "locators": {
+    "pride-record": "dataProcessingProtocol: '... and no fixed or variable modifications'; identifiedPTMStrings: 'No PTMs are included in the dataset'"
+   },
+   "scope": {
+    "column": "comment[modification parameters]",
+    "all_rows": true,
+    "expected_rows": 24,
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "label",
+   "location": "comment[label] rows 1-24",
+   "value": "label free sample",
+   "source_ids": [
+    "pride-record",
+    "biorxiv-preprint"
+   ],
+   "evidence": "No metabolic, enzymatic or chemical labelling step is described; the study is an HDX-MS (hydrogen/deuterium exchange) experiment measured label-free, so the label-free child of PRIDE:0000514 applies.",
+   "locators": {
+    "pride-record": "sampleProcessingProtocol/dataProcessingProtocol (no labelling reagent)",
+    "biorxiv-preprint": "HDX-MS methods: no labelling for quantification"
+   }
+  },
+  {
+   "id": "technical-replicate",
+   "location": "comment[technical replicate] rows 1-24",
+   "value": "1,2,3 within each label/time-point source; 1 for the single-run sources (7200 s, ND, FD) and 1,2,3 for the map source",
+   "source_ids": [
+    "biorxiv-preprint",
+    "pride-record",
+    "raw-5236",
+    "pride-files"
+   ],
+   "evidence": "The preprint states 'HDX data were acquired in technical triplicates'. comment[technical replicate] is a per-source numbering of the injections in acquisition order (file date/time), 1..n within each label/time-point source; it is NOT the rNN token of the deposited folder names nor the RAW SampleID. Those tokens are acquisition-level identifiers that are not present on every run (the six 6-25-2025 runs carry none) and that differ per series (10 s uses the implicit first injection plus r02/r03, 30 s uses r02/r03/r04 written as 1/2/3, 60 s uses r02/r04 plus the implicit first injection written as 1/2/3), so they cannot be carried as a replicate number without leaving gaps in every other series. The single-run sources (7200 s, ND - folder token r03 and SampleID 'LinB-I138N_ND_r03', FD) keep 1; the three peptide-map runs are 1/2/3.",
+   "locators": {
+    "biorxiv-preprint": "evidence/biorxiv.txt line 796",
+    "pride-record": "sampleProcessingProtocol: 'in technical triplicate'",
+    "raw-5236": "5236.m/SampleInfo.xml SampleID 'LinB-I138N_ND_r03'",
+    "pride-files": "evidence/files.json -> files[] (acquisition timestamps in names)"
+   }
+  },
+  {
+   "id": "data-file",
+   "location": "comment[data file] rows 1-24",
+   "value": "the 24 deposited run names listed in evidence/files.json",
+   "source_ids": [
+    "pride-files"
+   ],
+   "evidence": "Each row names one deposited .d archive exactly as it appears in the PRIDE file list (with the run-number prefix). The DEPOSIT is zipped: for each zip the inner .d folder name equals comment[data file], verified by reading the zip central directories (range requests only, no full download).",
+   "locators": {
+    "pride-files": "evidence/files.json -> files[]"
+   }
+  },
+  {
+   "id": "fraction-identifier",
+   "location": "comment[fraction identifier] rows 1-24",
+   "value": "1",
+   "source_ids": [
+    "pride-record"
+   ],
+   "evidence": "No fractionation is described (single-shot HDX-MS with on-line microtrap desalting and one analytical column); each file is a single fraction, so the column is 1 for every row.",
+   "locators": {
+    "pride-record": "sampleProcessingProtocol: on-line trapping then one analytical column"
+   },
+   "scope": {
+    "column": "comment[fraction identifier]",
+    "all_rows": true,
+    "expected_rows": 24,
+    "basis": "inferred"
+   }
+  },
+  {
+   "id": "assay-name",
+   "location": "assay name rows 1-24",
+   "value": "file stem of the row's comment[data file]",
+   "source_ids": [
+    "pride-files"
+   ],
+   "evidence": "One assay per data file (no multiplexing): the assay name is the run name without the '.d' suffix, as built from the PRIDE file list.",
+   "locators": {
+    "pride-files": "evidence/files.json -> files[]"
+   }
+  },
+  {
+   "id": "sdrf-declaration",
+   "location": "comment[sdrf version], comment[sdrf template] (x3), comment[sdrf annotation tool] rows 1-24",
+   "value": "v2.0.0; templates base v2.0.0, sample-metadata v2.0.0, ms-proteomics v2.0.0; tool sdrf-skills-tools v0.1.0",
+   "source_ids": [
+    "sdrf-spec-2.0.0",
+    "tool-metadata"
+   ],
+   "evidence": "SDRF version 2.0.0 is declared because the file uses the 2.0.0 core templates (base, sample-metadata, ms-proteomics, all released at 2.0.0 per templates.yaml); no organism- or method-specific template with a different released version is needed (no human/vertebrates/plants/cell-line/DIA/targeted subset applies). The annotation tool and its version are named as installed.",
+   "locators": {
+    "sdrf-spec-2.0.0": "spec/sdrf-proteomics/sdrf-templates/templates.yaml: base 2.0.0, sample-metadata 2.0.0, ms-proteomics 2.0.0",
+    "tool-metadata": "/opt/sdrf-skills/pyproject.toml: name sdrf-skills-tools, version 0.1.0"
+   }
+  }
+ ],
+ "limitations": [
+  "No manuscript full text was retrievable: the published article (ACS Catalysis, 10.1021/acscatal.6c03694) is not in Europe PMC (evidence/manuscript.txt: 'NOT IN EUROPE PMC: no text retrieved'), so the methods were read from the bioRxiv preprint of the same study (10.64898/2026.03.24.713925, CC-BY) and from the PRIDE protocols. The curated PRIDE metadata lookup also failed ('HTTP Error 403: rate limit exceeded'), so no curator-supplied values were available.",
+  "The deposit's PTM field is the placeholder 'No PTMs are included in the dataset' (MS:1002864) and the MASCOT search used 'no fixed or variable modifications'. The absence is known, so comment[modification parameters] carries 'not applicable' (does not apply), not 'not available' (unknown).",
+  "Nepenthesin-2, the second protease of the deposited PepNep2 dual-protease column, has no PSI-MS term: psi-ms.obo (data-version 4.2.24) contains only PepsinA (MS:1001311) and a live OLS4 search of the 'ms' ontology for 'nepenthesin' returns 0 hits. The enzyme is named only by the EC ontology (EC:3.4.23.12 'nepenthesin'), which is outside the PSI-MS-only ontology of comment[cleavage agent details]; the earlier revision wrote that EC accession in the column and 'sdrf-tools check' reported \"Hallucinated: 'Nepenthesin-2' in comment[cleavage agent details]__2\" (label/accession mismatch plus wrong ontology). The accession still exists and is recorded, un-deleted, in the cleavage-agents claim, but the column now carries only the PSI-MS-verifiable PepsinA, so the SDRF does not state the full dual digest. A PSI-MS nepenthesin term would be needed upstream to carry it.",
+  "`sdrf-tools reconcile` reports MINOR cleavage_agent_unsupported for PepsinA. This is a false positive of its heuristic: it does not read PRIDE's sampleProcessingProtocol, which explicitly names 'Pepsin/Nepenthesin2 (PepNep2, Affipro)'. Same message, same cause, was reported for the previous value.",
+  "`sdrf-tools reconcile` reports MINOR cleavage_agent_unsupported because its automatic check does not read the sampleProcessingProtocol field, which explicitly names 'Pepsin/Nepenthesin2 (PepNep2, Affipro)'. The value is supported by that sentence.",
+  "The publication names only 'Bruker timsTOF' (no model); the model in the SDRF comes from the RAW header and agrees with the PRIDE record.",
+  "The I138N vs wild-type/P208S comparison spans three accessions (PXD075885 = I138N, PXD075948 = wild type, PXD076026 = P208S); it cannot be expressed inside this single SDRF, whose only designed variable is the deuterium labelling time.",
+  "Missed cleavages (maximum of two in the MASCOT search), the 1% peptide FDR and the DeutEx/pyHDX back-exchange correction have no dedicated ms-proteomics column and are only recorded in this manifest and in the report.",
+  "The deposit files are zipped .d archives of 171-353 MB, which may not be downloaded (>524288000 byte limit for some, and a whole raw file only as a last resort). The RAW method names were therefore read from the zip central directories and the small method files of three archives (5150, 5150's sibling 5236, 5323) by HTTP range requests; the instrument configuration string was read for 5236. The other 21 archives were not opened: the acquisition settings in the SDRF are one method shared by the deposit, as documented by the three sampled runs."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[dissociation method]",
+   "reason": "No source states the fragmentation method. Collision-induced dissociation (MS:1000133) is inferred from the collision-energy ramping MS/MS parameters of the RAW DDA method and the absence of ETD/ECD parameters; the more specific 'beam-type collision-induced dissociation' (MS:1000422, a quadrupole/collision-cell process as in a timsTOF) could equally be argued.",
+   "candidate_sources": [
+    "raw-5236",
+    "biorxiv-preprint"
+   ]
+  },
+  {
+   "column": "characteristics[sample type]",
+   "reason": "The ND (non-deuterated, 0% D) run is a reference sample but neither the deposit nor the publication calls it a control, so it is recorded as study sample while the fully deuterated run - explicitly called 'fully deuterated controls' - is control sample.",
+   "candidate_sources": [
+    "biorxiv-preprint",
+    "pride-record"
+   ]
+  },
+  {
+   "column": "factor value[HDX labeling time]",
+   "reason": "The ND run is arguably a 0 s labelling time; 'not applicable' is used because no source gives a labelling time for it, and FD/map runs are outside the time course.",
+   "candidate_sources": [
+    "pride-record",
+    "biorxiv-preprint",
+    "raw-5236"
+   ]
+  },
+  {
+   "column": "characteristics[protein variant]",
+   "reason": "The variant is taken from the file-name tokens ('LinB-I138N') only; the deposit does not list variants as metadata, and the wild type/P208S series sit in sister accessions (PXD075948/PXD076026).",
+   "candidate_sources": [
+    "pride-files",
+    "biorxiv-preprint"
+   ]
+  },
+  {
+   "column": "comment[cleavage agent details]",
+   "reason": "The deposited digest is a Pepsin/Nepenthesin2 (PepNep2) dual-protease column, but only PepsinA has a PSI-MS term and the column accepts PSI-MS only. Nepenthesin-2 is resolved (EC:3.4.23.12, EC ontology) and recorded in the cleavage-agents claim and in limitations; carrying it in the SDRF would need a PSI-MS term accepted upstream.",
+   "candidate_sources": [
+    "psi-ms-obo",
+    "ols4-ec",
+    "pride-record"
+   ]
+  },
+  {
+   "column": "comment[technical replicate]",
+   "reason": "The column is a per-source renumbering 1..n in acquisition order, not the rNN tokens present in some deposited folder names (e.g. the ND run is r03 by folder name and SampleID but is the only run of its source, so it is written 1). Rows 7-9 (30 s) were r02/r03/r04 and are written 1/2/3; row 12 (60 s) was r04 and is written 3.",
+   "candidate_sources": [
+    "pride-files",
+    "raw-5236",
+    "biorxiv-preprint"
+   ]
+  }
+ ]
+}

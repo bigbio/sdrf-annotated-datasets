@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD053278.sdrf.tsv",
-  "artifact_sha256": "a23b31c01c3c77fefda762e949f62825d3922161e5cc3f7e48922609095de375",
+  "artifact_sha256": "c7196ff06193c9b382fcca70d615c89da28e1e35db1d7eec86321c1b43b060f1",
   "dataset": "PXD053278",
   "sources": [
     {
@@ -101,7 +101,7 @@
     {
       "id": "ols",
       "kind": "ontology",
-      "location": "EBI OLS4 lookups: NCBITaxon:9606 Homo sapiens; UBERON:0002097 skin of body; UBERON:0001003 skin epidermis; CL:0000066 epithelial cell; MONDO:0002529 skin squamous cell carcinoma; EFO:0006268 A431; EFO:0001272 adult; MS:1002523 Q Exactive HF; PRIDE:0000627 Data-dependent acquisition; MS:1001251 Trypsin; MS:1000422 beam-type collision-induced dissociation; UNIMOD:4 Carbamidomethyl; UNIMOD:35 Oxidation; PRIDE:0000608 Dithiothreitol (DTT); PRIDE:0000599 Iodoacetamide (IAA); MS:1000484 orbitrap; NCIT:C185409 Dulbecco's Modified Eagle Medium"
+      "location": "EBI OLS4 lookups: NCBITaxon:9606 Homo sapiens; UBERON:0002097 skin of body; UBERON:0001003 skin epidermis; CL:0000066 epithelial cell; MONDO:0002529 skin squamous cell carcinoma; EFO:0006268 A431; EFO:0001272 adult; MS:1001911 Q Exactive; PRIDE:0000627 Data-dependent acquisition; MS:1001251 Trypsin; MS:1000422 beam-type collision-induced dissociation; UNIMOD:4 Carbamidomethyl; UNIMOD:35 Oxidation; PRIDE:0000608 Dithiothreitol (DTT); PRIDE:0000599 Iodoacetamide (IAA); MS:1000484 orbitrap; NCIT:C185409 Dulbecco's Modified Eagle Medium"
     },
     {
       "id": "spec",
@@ -487,15 +487,43 @@
     },
     {
       "location": "comment[instrument] rows 1-21",
-      "value": "NT=Q Exactive HF;AC=MS:1002523",
+      "value": "NT=Q Exactive;AC=MS:1001911",
       "source_ids": [
         "pride",
         "paper",
         "raw_header",
         "ols"
       ],
-      "evidence": "PRIDE structured instruments field lists Q Exactive HF (MS:1002523); paper Methods says Q Exactive Hybrid Quadrupole-Orbitrap mass spectrometer; the first 256 KB of all 21 raw files names the generic controller 'Q Exactive - Orbitrap MS' (identical method block in all 21), which does not distinguish the HF variant; HF is taken from PRIDE. All 21 data files share this metadata.",
-      "uncertainties_note": "See top-level uncertainties: instrument model rests on PRIDE's specific Q Exactive HF field."
+      "evidence": "The method block of all 21 raw files is a 'Method of Q Exactive' and names the instrument 'Q Exactive - Orbitrap MS'; its resolution settings (full MS 70,000, dd-MS2 17,500) are those of the Q Exactive, not of the Q Exactive HF (60,000/120,000 and 15,000/30,000). Paper Methods says Q Exactive Hybrid Quadrupole-Orbitrap mass spectrometer. PRIDE's structured instruments field lists Q Exactive HF (MS:1002523), which the raw files and the paper contradict.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw_header",
+            "locator": "method block of all 21 raw files",
+            "value": "Q Exactive - Orbitrap MS; resolution 70,000/17,500"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, Mass spectrometry and data analysis",
+            "value": "Q Exactive Hybrid Quadrupole-Orbitrap mass spectrometer"
+          },
+          {
+            "source_id": "pride",
+            "locator": "instruments[0]",
+            "value": "Q Exactive HF (MS:1002523)"
+          }
+        ],
+        "chosen": "NT=Q Exactive;AC=MS:1001911",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Q Exactive HF (MS:1002523)"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Raw file header and paper Methods outrank the archive's structured instrument field."
+      }
     },
     {
       "location": "comment[cleavage agent details] rows 1-21",
@@ -649,15 +677,6 @@
     }
   ],
   "uncertainties": [
-    {
-      "column": "comment[instrument]",
-      "reason": "PRIDE's structured instruments field lists Q Exactive HF (MS:1002523), while the paper only says Q Exactive Hybrid Quadrupole-Orbitrap and all 21 raw file headers name the generic controller 'Q Exactive - Orbitrap MS'; the raw header cannot distinguish the HF variant, so HF rests on the PRIDE field.",
-      "candidate_sources": [
-        "pride",
-        "paper",
-        "raw_header"
-      ]
-    },
     {
       "column": "comment[technical replicate]",
       "reason": "The assignment of replicate indices 1-3 to each condition's three raw files (and the pairing of probe and competitor replicate indices, e.g. kira1 with kira1-comp) is inferred from matching filename indices, the order in files.json and the '+' suffix in the Mascot scan titles; the paper and supplement confirm three replicates per condition from one lysate batch but do not tabulate the pairing explicitly.",

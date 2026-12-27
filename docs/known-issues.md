@@ -123,6 +123,23 @@ the PRIDE FTP mirror; of the `.raw` file only the first 4 kB were read. No other
 
 Resolution: none expected; the run has to be left out of identification and quantification.
 
+## Major: fraction run that mostly repeats the preceding fraction
+
+Category: `suspected-carry-over`. The run is assigned its fraction by vial position, but it
+has few identifications and most of them are shared with the run of the fraction before it.
+The SDRF keeps the rows. A pipeline should not use the listed run as a measurement of that
+fraction.
+
+| Dataset | Run | SDRF says | What the search results show |
+|---|---|---|---|
+| PXD011653 (`PXD011653-fractionated.sdrf.tsv`) | `a09586.raw` (6 rows) | IT-MS3 method, fraction 4 | 468 peptides, against 4,800 to 5,300 in the runs of the neighbouring fractions; 340 of them are also in `a09585.raw` (fraction 3) |
+
+How this was checked: peptides with rank 1 and `passThreshold="true"` were compared between
+the deposited mzIdentML files of `a09584` to `a09587`. That this is carry-over after a
+failed injection is an inference; no source says so.
+
+Resolution: the submitters confirm what was injected.
+
 ## Major: labelled experiment annotated as a single label-free sample
 
 Category: `collapsed-multiplex`. Each SDRF has one row labelled `label free sample`,

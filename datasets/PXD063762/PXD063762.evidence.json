@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD063762.sdrf.tsv",
+  "artifact_sha256": "f7e31f1bb7a81d01b1457634dd1ea239b3ec81713cd470db6e14ec6f87b83f50",
   "dataset": "PXD063762",
   "sources": [
     {
@@ -180,15 +181,6 @@
         "paper": "Methods 4.2 Expansion of GD2 CAR-T cells and tgTCR-T Cells; Results 5.5",
         "ols": "CL:0000084 T cell"
       }
-    },
-    {
-      "location": "characteristics[biological replicate] rows 1-260",
-      "value": "NT_1..NT_4 = 1..4; TCR_1..TCR_3 = 1..3; CLU_1..CLU_3 = 1..3",
-      "source_ids": [
-        "reporter-annotations",
-        "paper"
-      ],
-      "evidence": "The deposited channel map names the Experiment series NT_1-NT_4, TCR_1-TCR_3 and CLU_1-CLU_3; the numeric suffix of each series is used as the biological replicate index. The paper reports comparing the three groups but does not state replicate counts or whether these are independent cultures."
     },
     {
       "location": "characteristics[disease] rows 1-260",
@@ -373,26 +365,26 @@
     {
       "id": "dissociation-method",
       "location": "comment[dissociation method] rows 1-260",
-      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
       "source_ids": [
-        "msms-scans",
         "raw-h01",
+        "msms-scans",
         "paper",
         "ols"
       ],
-      "evidence": "comment[dissociation method] records the MS/MS (MS2) fragmentation method observed per MS2 scan. The deposited MaxQuant msmsScans.txt export reports Fragmentation CID, Mass analyzer FTMS, Collision energy 34 for the analyzed MS2 scans (first rows for H01_TMT10_01; 24 MaxQuant-mapped files). The H01_TMT10_01.raw header embeds the Xcalibur method path 60min_TMT_SPS_MS3_HCD-OT_Turbo_FP.meth naming HCD-OT for the SPS-MS3 method, but a method filename is not an active MS2 scan record and the `HCD` in it refers to the SPS-MS3 fragmentation; the paper Methods 4.9 only says MS3 method. The observed MS2 scan records therefore establish the MS2 value: CID (PSI-MS collision-induced dissociation, MS:1000133; OLS preferred label; synonym CID). Collision energy is omitted because its unit is not stated.",
+      "evidence": "The instrument method embedded in H01_TMT10_01.raw (first 1.5 MB, UTF-16LE) states for MSn Level = 2: 'ActivationType = HCD', 'Collision Energy (%) = 34', 'Detector Type = Orbitrap', 'Orbitrap Resolution = 15K'. MSn Level = 3 is HCD 55 with 'Orbitrap Resolution = 30K'. An independent review read the same MS2 block in all 26 raw files. The MaxQuant export msmsScans.txt labels the MS2 scans CID, but with the same energy (34) and FTMS detection. The PSI-MS term for HCD is beam-type collision-induced dissociation (MS:1000422).",
       "locators": {
         "msms-scans": "txt/msmsScans.txt columns Fragmentation/Mass analyzer/Collision energy, first rows for H01_TMT10_01",
-        "raw-h01": "Ecl1_0211_R0077-01_S003060_L_H01_TMT10_01.raw header: method path",
+        "raw-h01": "Ecl1_0211_R0077-01_S003060_L_H01_TMT10_01.raw, embedded method, block MSn Level = 2",
         "paper": "Methods 4.9 Proteomic Analysis",
-        "ols": "MS:1000133 collision-induced dissociation"
+        "ols": "MS:1000422 beam-type collision-induced dissociation"
       },
       "conflict": {
         "observations": [
           {
             "source_id": "raw-h01",
-            "locator": "Ecl1_0211_R0077-01_S003060_L_H01_TMT10_01.raw header: method path",
-            "value": "60min_TMT_SPS_MS3_HCD-OT_Turbo_FP.meth (HCD-OT)"
+            "locator": "Ecl1_0211_R0077-01_S003060_L_H01_TMT10_01.raw, embedded method, block MSn Level = 2",
+            "value": "ActivationType = HCD; Collision Energy (%) = 34; Detector Type = Orbitrap"
           },
           {
             "source_id": "msms-scans",
@@ -400,16 +392,30 @@
             "value": "CID; FTMS; collision energy 34"
           }
         ],
-        "chosen": "NT=collision-induced dissociation;AC=MS:1000133",
+        "chosen": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
         "rejected": [
           {
-            "source_id": "raw-h01",
-            "value": "60min_TMT_SPS_MS3_HCD-OT_Turbo_FP.meth (HCD-OT)"
+            "source_id": "msms-scans",
+            "value": "CID; FTMS; collision energy 34"
           }
         ],
         "rule": "acquisition",
         "status": "resolved",
-        "note": "Review finding important/dissociation_method resolved: the SDRF was corrected from HCD (MS:1000422) to CID (MS:1000133). comment[dissociation method] is the MS2 fragmentation method, and the deposited MaxQuant msmsScans MS2 scan records report CID (FTMS, collision energy 34); the HCD evidence was only the Xcalibur method filename embedded in the H01 raw header, naming the SPS-MS3 HCD method, not an active MS2 scan record. Observed scan records establish the setting; collision energy remains omitted because its unit is not stated."
+        "note": "The instrument method in the raw file outranks the fragmentation label of the MaxQuant export."
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-260",
+      "value": "34% NCE",
+      "source_ids": [
+        "raw-h01",
+        "msms-scans"
+      ],
+      "evidence": "MS2 block of the embedded instrument method: 'Collision Energy Type = Normalized', 'Collision Energy Mode = Fixed', 'Collision Energy (%) = 34'; msmsScans.txt also reports collision energy 34. The MS3 energy (55) is not recorded in this column.",
+      "locators": {
+        "raw-h01": "embedded method, block MSn Level = 2",
+        "msms-scans": "txt/msmsScans.txt column Collision energy"
       }
     },
     {
@@ -591,12 +597,13 @@
     }
   ],
   "limitations": [
+    "characteristics[biological replicate] is omitted: ReporterAnnotations_Experiment.csv numbers the channels NT_1-NT_4, TCR_1-TCR_3 and CLU_1-CLU_3, but no source states whether these are independent donors or cultures or repeated preparations. The ten labeled samples keep distinct source names taken from that file.",
     "Per-sample donor demographics are not available: the preprint Methods 4.1 says PBMCs were isolated from healthy DRK donors (18-65 years; screened for HIV, HBV, HCV, syphilis) but gives no per-sample age, sex, ancestry or donor identifier mapping; characteristics[age], [sex], [ancestry category] and [individual] are 'not available' and characteristics[developmental stage] = adult is cohort-level.",
     "The published Cancer Letters version (PMID 43025794, DOI 10.1016/j.canlet.2026.218948, Cancer Lett 2027;665:218948) is not open access; ScienceDirect returned a bot/challenge page and only the abstract was saved. The full Methods, Results and Supplementary Tables S1-S2 used here come from the bioRxiv preprint (DOI 10.64898/2025.12.16.694090) whose title matches the PRIDE title and whose Data Availability cites PXD063762. Europe PMC has no full text for the preprint (PPR1231033; 502/503 on fullTextXML/supplementaryFiles); BioStudies S-EPPR1231033 not found; bioRxiv inline table markup endpoint returned HTTP 429. Supplementary Tables S1-S2 are embedded in the preprint PDF (pages 20-21) and have no separate xlsx/docx file.",
     "The deposited MaxQuant mqpar.xml and summary.txt cover 24 of the 26 deposited raw files (fractions 1-24 using H22_TMT10_02 and H23_TMT10_02); H22_TMT10_01 and H23_TMT10_01 are in files.json but absent from the MaxQuant input. They are annotated as technical replicate 1 of fractions 22 and 23 (the _TMT10_02 files are technical replicate 2); H23_TMT10_01.raw is only 8.5 MB and may be a failed/empty injection. Only H01_TMT10_01.raw was range-read for its header; settings for the other runs are taken from the paper and the shared MaxQuant configuration.",
     "Only the first 262144 bytes of one raw file (H01_TMT10_01) were range-read and the first 1.5 MB compressed of msmsScans.txt was sampled (msms.txt was not read); the full raw-file headers of all 26 files were not read. Acquisition settings are shared across runs per the paper and methods.",
     "PRIDE's structured disease field (DOID:3369 peripheral primitive neuroectodermal tumor) is project-level; the analyzed samples are healthy-donor T cells and characteristics[disease] is normal. The conflict is recorded on the disease claim.",
-    "The raw-file method name (HCD-OT, naming the SPS-MS3 method) and MaxQuant msmsScans MS2 scan Fragmentation (CID) differ; CID is written for the MS2 fragmentation method based on the observed MS2 scan records (msmsScans reports CID, FTMS, CE 34), and collision energy was omitted; the conflict is recorded on the dissociation-method claim.",
+    "The MaxQuant msmsScans.txt export labels the MS2 scans CID, but the instrument method in the raw file sets HCD at 34% normalized collision energy with Orbitrap detection; HCD is annotated and the conflict is recorded on the dissociation-method claim.",
     "Two raw files (H22_TMT10_01 and H23_TMT10_01) were not in the MaxQuant input list; they still appear in the SDRF because files.json lists them, and the SDRF assigns fraction 22/23 and technical replicate 1 (from the _TMT10_01 suffix) from the file-name prefix/suffix; the corresponding _TMT10_02 files are technical replicate 2."
   ],
   "uncertainties": [
@@ -607,15 +614,6 @@
         "authors' acquisition/design sheet",
         "raw-file acquisition timestamps",
         "submitter confirmation"
-      ]
-    },
-    {
-      "column": "characteristics[biological replicate]",
-      "reason": "Replicate numbers 1-4 (NT) and 1-3 (TCR, CLU) are inferred from the numeric suffix of the Experiment series in ReporterAnnotations_Experiment.csv; the paper does not state replicate counts or whether replicates are independent biological cultures.",
-      "candidate_sources": [
-        "submitter confirmation",
-        "paper supplementary material",
-        "authors' acquisition records"
       ]
     },
     {

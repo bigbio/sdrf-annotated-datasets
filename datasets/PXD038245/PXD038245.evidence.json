@@ -1,5 +1,5 @@
 {
-  "artifact_sha256": "7b352d2966ae813647c2ebde8b56d12202a1561d073a53f34b8ede0cff6c0b24",
+  "artifact_sha256": "4ea3b75291429f988b3abcdc1761205cafc3da4cf1e1523a78734fbdf81b01e6",
   "schema_version": 1,
   "artifact": "PXD038245.sdrf.tsv",
   "dataset": "PXD038245",
@@ -28,6 +28,12 @@
       "id": "ols",
       "kind": "ontology",
       "location": "https://www.ebi.ac.uk/ols4/"
+    },
+    {
+      "id": "si",
+      "kind": "supplementary",
+      "location": "https://ndownloader.figshare.com/files/42565236",
+      "sha256": "1f96e83e7df53dbb1c1567533e2c3d59247e2629f180f7aa58d4f4572dede9ef"
     }
   ],
   "claims": [
@@ -144,11 +150,12 @@
     },
     {
       "location": "characteristics[strain or breed] rows 1-27",
-      "value": "not available",
+      "value": "C57BL/6J",
       "source_ids": [
-        "paper"
+        "si"
       ],
-      "evidence": "Strain only in the Supplementary Information, which was not retrievable."
+      "evidence": "SI p. S2, Animals: tissues from P8 and P21 'WT C57BL/6J mice (The Jackson Laboratory, stock no. 000664) of both sexes were used to analyze local proteomes'.",
+      "id": "strain-1"
     },
     {
       "location": "characteristics[cell type] rows 1-27",
@@ -180,10 +187,12 @@
       "location": "comment[cleavage agent details] rows 1-27",
       "value": "NT=Trypsin;AC=MS:1001251",
       "source_ids": [
-        "mq",
-        "pride"
+        "si",
+        "pride",
+        "mq"
       ],
-      "evidence": "MaxQuant summary.txt enzyme Trypsin/P; PRIDE protocol: proteins trypsin-digested."
+      "evidence": "SI p. S3 and the PRIDE protocol: digested with trypsin. The cleavage rule of the deposited MaxQuant search (summary.txt) is Trypsin/P; it is recorded here only, because the column holds the digestion enzyme.",
+      "id": "enzyme-1"
     },
     {
       "location": "comment[modification parameters] rows 1-27",
@@ -191,7 +200,7 @@
       "source_ids": [
         "mq"
       ],
-      "evidence": "MaxQuantresult.zip txt/summary.txt: 'Fixed modifications' = Carbamidomethyl (C) and 'Variable modifications' = Oxidation (M);Acetyl (Protein N-term) on every raw-file row, including all 27 deposited runs (matched by date and SC number). The deposit does not describe the alkylation step itself; the value is the search setting.",
+      "evidence": "MaxQuantresult.zip txt/summary.txt: 'Fixed modifications' = Carbamidomethyl (C) and 'Variable modifications' = Oxidation (M);Acetyl (Protein N-term) on every raw-file row, including all 27 deposited runs (matched by date and SC number). The value is the search setting; alkylation with iodoacetamide is described in the SI (p. S3).",
       "id": "mods-1",
       "locators": {
         "mq": "txt/summary.txt, columns Fixed modifications and Variable modifications"
@@ -201,17 +210,42 @@
       "location": "comment[fragment mass tolerance] rows 1-27",
       "value": "40 ppm",
       "source_ids": [
-        "mq"
+        "mq",
+        "si"
       ],
-      "evidence": "parameters.txt: MS/MS tol. (TOF) 40 ppm."
+      "evidence": "parameters.txt: MS/MS tol. (TOF) 40 ppm. The SI describes another MaxQuant version (1.6.7.0) with 4.5 ppm; the deposited search (1.6.17.0) is followed.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "mq",
+            "locator": "parameters.txt, MS/MS tol. (TOF)",
+            "value": "40 ppm"
+          },
+          {
+            "source_id": "si",
+            "locator": "p. S5, search parameters",
+            "value": "4.5 ppm"
+          }
+        ],
+        "chosen": "40 ppm",
+        "rejected": [
+          {
+            "source_id": "si",
+            "value": "4.5 ppm"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved"
+      }
     },
     {
       "location": "comment[precursor mass tolerance] (column omitted)",
       "value": "not available",
       "source_ids": [
-        "mq"
+        "mq",
+        "si"
       ],
-      "evidence": "Not in parameters.txt; no mqpar.xml deposited. Column left out because convert-openms rejects the reserved word."
+      "evidence": "Not in parameters.txt; no mqpar.xml deposited. The SI gives 20 ppm, but for MaxQuant 1.6.7.0, not for the deposited 1.6.17.0 search. Column left out because convert-openms rejects the reserved word."
     },
     {
       "location": "comment[label] rows 1-27",
@@ -249,14 +283,33 @@
         "ols"
       ],
       "evidence": "PRIDE sampleProcessingProtocol: peptides separated and ionized on a custom-built CE-ESI platform; paper: CE-ESI TimsTOF PRO. CHMO:0001024 'capillary electrophoresis' found in OLS. The column term is described for protein separation (top-down); here it records the online peptide separation, which is not LC."
+    },
+    {
+      "id": "dissociation-1",
+      "location": "comment[dissociation method] rows 1-27",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": [
+        "si"
+      ],
+      "evidence": "SI p. S3-S4: ions 'fragmented using collision-induced dissociation (CID)', collision energy 38-45 eV."
+    },
+    {
+      "id": "reagents-1",
+      "location": "comment[reduction reagent] and comment[alkylation reagent] rows 1-27",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608 and NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "si"
+      ],
+      "evidence": "SI p. S3: lysate reduced with 1 M dithiothreitol (30 min, 60 C) and alkylated with 1 M iodoacetamide (15 min, dark)."
     }
   ],
   "limitations": [
-    "The paper's Supplementary Information (animals, strain, sex, digestion, search settings) was not retrievable; only the main text via PMC was read.",
+    "The SI states that mice of both sexes were used but gives no sex per sample, so sex is not available.",
     "The deposit is 27 zip archives of Bruker .d runs; comment[data file] holds the archive names, which PRIDE classes as RAW. Raw headers (collision energy, acquisition date, instrument) were not read.",
     "The MaxQuant raw-file names carry native sample labels (P8 #1,#3,#4,#5,#4; B3 and B5 both '#4') that disagree with the deposited B1-B5; the deposited names, the MaxQuant Experiment grouping and the paper's n = 5 were followed (conflict recorded on claim biorep-1). The native raw name of P21 B4 reads '1 ng suprachiasmatic neural tissue combined' (Experiment 4), while the paper says each biological replicate was analysed individually; the label is not explained.",
-    "Precursor mass tolerance is not in the deposited MaxQuant output (no mqpar.xml); the column is omitted.",
-    "Sex per sample is not stated (both sexes analysed)."
+    "Precursor mass tolerance is not in the deposited MaxQuant output (no mqpar.xml); the column is omitted. The SI value (20 ppm) belongs to another MaxQuant version.",
+    "Sex per sample is not stated (both sexes analysed).",
+    "The native run names in summary.txt give 3-4 ng for P21 B1-B3 and 1 ng for all other samples, while the SI gives about 10 ng; the injected amount is partly confounded with age and is not in the SDRF."
   ],
   "unavailable": [
     {
@@ -268,11 +321,6 @@
       "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10728713/fullTextXML",
       "reason": "server-error",
       "http_status": 500
-    },
-    {
-      "location": "Supplementary Information of PMC10728713",
-      "reason": "other",
-      "note": "not listed in the PMC open-access bucket or Europe PMC supplementaryFiles"
     }
   ]
 }

@@ -257,6 +257,22 @@ name, without the `.scan` suffix.
 
 Resolution: the submitters deposit the missing `.wiff` files.
 
+## Moderate: raw file of one run is missing and another run has its name
+
+Category: `wrong-raw-file`. The deposit has a `.raw` file with the code of the run, but the
+content is another run. The SDRF does not list this `.raw` file, so the replicate has no row.
+A pipeline can use all rows of the SDRF, but should not add the listed `.raw` file.
+
+| Dataset | Replicate without a row | Raw file that is not listed | Runs in the SDRF | Evidence |
+|---|---|---|---|---|
+| PXD024759 | 5_1_3 (missed abortion, 4% SDS, replicate 3 of 3) | `070218PNA_18_5_1_3.raw` (60,857,246 B) | 42 | The `.raw` header gives the original name `070218PNA_18.raw` and the date 2018-02-23. The file has 20,552 MS1 scans and no MS2 scan. The titles in the deposited peak list `191218PNA18_5_1_3.mgf` name `191218PNA18.raw`, which is not in the deposit. The MS1 scans of the `.raw` file contain the MS2 precursors of the peak list only at the level of chance (7.1%, control 8.1%) |
+
+How this was checked: the `.raw` file was read in full from the PRIDE FTP mirror. The original
+names in the headers of all raw files, and the first and last spectrum titles of all 44 peak
+lists, were compared with the deposited file names.
+
+Resolution: the submitters deposit `191218PNA18.raw`.
+
 ## Moderate: deposited SDRF is internally inconsistent
 
 Category: `deposited-sdrf-inconsistent`. The SDRF was deposited by the submitter and is

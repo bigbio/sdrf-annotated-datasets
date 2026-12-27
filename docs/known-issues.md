@@ -186,6 +186,22 @@ records or proteogenomic genotype concordance; until then, exclude rows with
 `comment[exclude from patient-level analysis] = yes` from patient-level clinical or
 genomic analyses.
 
+## Major: unresolved compound-identity conflict between design sheet and publication
+
+Category: `compound-identity-conflict`. A deposited design file names a different compound
+from the PRIDE title and protocol and the publication. The SDRF follows the title and the
+publication. A compound-specific analysis should not use the listed runs until the
+submitters confirm which molecule was applied.
+
+| Dataset | Affected runs | Other runs in the SDRF | Conflict |
+|---|---|---|---|
+| PXD071931 | 9: `250327_Disha_BV2_1TAD1.raw` to `_1TAD3.raw`, `250327_Disha_BV2_3TAD1.raw` to `_3TAD3.raw`, `250327_Disha_BV2_U3TAD1.raw` to `_U3TAD3.raw` | 6 (DMSO, crizotinib) | `characteristics[compound]` and `factor value[compound]` say `compound 32` (PRIDE title and sample processing protocol; publication, kinome profiling results). The `drug treatment` column of the deposited `KinomeMetadata.xlsx` says `compound 22`. |
+
+How this was checked: the deposited workbook was read and compared with the PRIDE record and
+the publication. No source states how the two compound numbers relate.
+
+Resolution: the submitters confirm the compound applied in the nine runs.
+
 ## Moderate: PRIDE instrument field contradicts the raw file
 
 Category: `repository-instrument-mismatch`. PRIDE's project-level instrument names a

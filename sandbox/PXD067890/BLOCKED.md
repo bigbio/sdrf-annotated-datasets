@@ -12,7 +12,7 @@
 
 ## State of the draft
 
-The SDRF, evidence manifest and provenance record in this folder pass validation but do not give the study design: channels 127-131 have disease `not available`. Channel 126 is `normal` on the strength of the `SampleType=Control` flag alone, which need not mean a healthy participant; confirm it before promoting the file.
+The SDRF, evidence manifest and provenance record in this folder pass validation but do not give the study design: all six channels have disease `not available`, and there is no factor value column. The `SampleType=Control` flag of channel 126 need not mean a healthy participant, so it is not used.
 
 An earlier draft that relied on an inferred channel map failed review and was withdrawn.
 

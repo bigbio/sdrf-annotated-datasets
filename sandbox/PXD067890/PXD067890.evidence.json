@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD067890.sdrf.tsv",
-  "artifact_sha256": "f9f9ed38320eb0dc77aaddb58a7772e5a2034d2d07a4f2a17736d3456516f135",
+  "artifact_sha256": "86b96eef35f8806f45b181a2707b4afe8d526de78e486ee2ce9976e8b927344f",
   "dataset": "PXD067890",
   "sources": [
   {
@@ -126,41 +126,14 @@
    ]
   },
   {
-   "location": "characteristics[disease] rows 1-15",
-   "value": "normal",
-   "source_ids": [
-    "pdstudy",
-    "proteins_xlsx",
-    "ols"
-   ],
-   "evidence": "P0791S_S1 is channel 126: P0791S_.pdStudy Sample for QuanChannel 126 has SampleType Control; xlsx Proteins column Found in Sample: [S1] F1: 126, Control marks it Control; OLS PATO:0000461 label normal is the healthy-control value allowed in characteristics[disease].",
-   "observations": [
-    {
-     "source_id": "pdstudy",
-     "locator": "Samples/Sample[SampleNumber=1] SampleType=Control",
-     "value": "normal"
-    },
-    {
-     "source_id": "proteins_xlsx",
-     "locator": "sheet Proteins [S1] F1: 126, Control",
-     "value": "normal"
-    },
-    {
-     "source_id": "ols",
-     "locator": "PATO:0000461",
-     "value": "normal"
-    }
-   ]
-  },
-  {
-   "location": "characteristics[disease] rows 16-90",
+   "location": "characteristics[disease] rows 1-90",
    "value": "not available",
    "source_ids": [
     "pdstudy",
     "proteins_xlsx",
     "paper"
    ],
-   "evidence": "Channels 127-131 (S2-S6) are labelled only Sample in the deposited Proteome Discoverer study and xlsx exports; no deposited source assigns them to PHN patients or healthy controls. The paper states three PHN patients and three healthy controls, so the remaining five channels cannot be mapped without guessing; the value is therefore not available.",
+   "evidence": "The deposited Proteome Discoverer study and xlsx exports label channel 126 (S1) Control and channels 127-131 (S2-S6) Sample. The paper has three PHN patients and three healthy controls, so one Control against five Samples is not the clinical grouping; the Control flag is a software sample type and need not mean a healthy participant. No source assigns any channel to a participant or group, so the value is not available for all six.",
    "conflict": {
     "observations": [
      {
@@ -188,56 +161,7 @@
     ],
     "rule": "design",
     "status": "unresolved",
-    "note": "Deposited channel labels distinguish only one Control channel (126) from five generic Sample channels; the paper 3+3 group description does not map channels 127-131 to PHN or control. A per-channel sample sheet or clinical record would settle this."
-   }
-  },
-  {
-   "location": "factor value[disease] rows 1-15",
-   "value": "normal",
-   "source_ids": [
-    "pdstudy",
-    "proteins_xlsx",
-    "ols"
-   ],
-   "evidence": "Mirrors characteristics[disease] for P0791S_S1 (channel 126), deposited as Control in P0791S_.pdStudy and xlsx Proteins headers; OLS PATO:0000461 normal."
-  },
-  {
-   "location": "factor value[disease] rows 16-90",
-   "value": "not available",
-   "source_ids": [
-    "pdstudy",
-    "proteins_xlsx",
-    "paper"
-   ],
-   "evidence": "Mirrors characteristics[disease] for channels 127-131 (S2-S6): deposited study labels them only Sample, while the paper describes 3 PHN + 3 healthy controls without a per-channel map; not available rather than guessed.",
-   "conflict": {
-    "observations": [
-     {
-      "source_id": "pdstudy",
-      "locator": "Samples/Sample SampleType attributes",
-      "value": "channel 126 SampleType=Control; channels 127-131 SampleType=Sample"
-     },
-     {
-      "source_id": "proteins_xlsx",
-      "locator": "sheet Proteins headers Found in Sample columns",
-      "value": "[S1] F1: 126, Control; [S2]-[S6] F1: 127-131, Sample"
-     },
-     {
-      "source_id": "paper",
-      "locator": "Methods, Clinical samples; Results",
-      "value": "three biological replicates for each group; three PHN patients and three age- and sex-matched healthy volunteers"
-     }
-    ],
-    "chosen": "not available",
-    "rejected": [
-     {
-      "source_id": "paper",
-      "value": "three biological replicates for each group; three PHN patients and three age- and sex-matched healthy volunteers"
-     }
-    ],
-    "rule": "design",
-    "status": "unresolved",
-    "note": "Mirrors characteristics[disease]; deposited channel labels do not map channels 127-131 to PHN or control."
+    "note": "Deposited channel labels distinguish only one Control channel (126) from five generic Sample channels; the paper 3+3 group description does not map any channel to PHN or control. A per-channel sample sheet or clinical record would settle this."
    }
   },
   {
@@ -651,11 +575,37 @@
    }
   }
  ],
+  "blockers": [
+   {
+    "reason": "no-channel-map",
+    "detail": "No source states which TMT channel holds which participant or group. The deposited Proteome Discoverer study only flags channel 126 as Control and channels 127-131 as Sample.",
+    "unblock": "The submitter's sample sheet (channel to participant and group).",
+    "unblock_by": "submitter",
+    "source_ids": [
+     "pdstudy",
+     "proteins_xlsx",
+     "paper",
+     "pride"
+    ]
+   },
+   {
+    "reason": "contradicting-evidence",
+    "detail": "The paper and PRIDE describe TripleTOF and iTRAQ 8-plex; the deposited runs are Q Exactive with TMT.",
+    "unblock": "An explanation of the platform discrepancy.",
+    "unblock_by": "submitter",
+    "source_ids": [
+     "paper",
+     "pride",
+     "raw_headers",
+     "pdstudy"
+    ]
+   }
+  ],
   "limitations": [
   "PRIDE fetch failed because Europe PMC fullTextXML returned HTTP 500; pride.json/files.json were rebuilt from PRIDE REST v3 and manuscript.txt from NCBI eutils efetch XML for PMC12477200 (title/PMCID verified) plus the Frontiers publisher PDF/HTML. The article has no supplementary data tables: Europe PMC reports hasSuppl=N; the Europe PMC supplementaryFiles zip for PMC12477200 contains only figure images g001-g010; BioStudies S-E lookup returned 404; the PMC open-access S3 listing contains only article json/pdf/txt/xml and figures; the Frontiers HTML/PDF names no supplementary files. No linked code or data repository other than PRIDE PXD067890 (Data Availability statement).",
   "Recurring sdrf-tools reconcile false positive: it reports organism_contradicted because PRIDE projectDescription mentions a rat spared-nerve-injury validation model, while the deposited MS samples are human serum (PRIDE structured organisms NEWT:9606 Homo sapiens, sampleProcessingProtocol Human serum, paper human participants/serum, and P0791S_.pdStudy human UniProt FASTA); organism remains Homo sapiens.",
   "Paper Methods/protocol prose conflicts with all deposited primary files: paper and PRIDE protocol describe SCIEX TripleTOF 5600+ (.wiff), ProteinPilot 5.0 and iTRAQ8-plex; all 15 raw headers are Thermo Q Exactive - Orbitrap MS .raw files sharing method TMT6_90min_NCE32_2ul_20171130.meth, PRIDE structured instruments lists MS:1001911 Q Exactive, and the deposited Proteome Discoverer study/searches use Sequest HT with TMT6plex 6-plex. Conflicts are recorded on the instrument, mass analyzer, label and TMT6plex modification claims with the acquisition/search rules.",
-  "Per-channel disease assignment is incomplete in the deposit: P0791S_.pdStudy and both xlsx exports label channel 126 (S1) as Control but only label channels 127-131 (S2-S6) as generic Sample; the paper states three PHN patients and three healthy controls without a per-channel table. characteristics[disease] and factor value[disease] for channels 127-131 are therefore not available (unresolved design conflict); channel 126 is normal. An author sample sheet linking channels 127-131 to PHN/control participants would settle this.",
+  "No channel is assigned to a participant or group: P0791S_.pdStudy and both xlsx exports label channel 126 (S1) as Control and channels 127-131 (S2-S6) as Sample, while the paper states three PHN patients and three healthy controls. The Control flag is a software sample type and does not identify a healthy participant. characteristics[disease] is therefore not available for all six channels, and factor value[disease] is omitted because it would hold no information. An author sample sheet linking channels 126-131 to participants would settle this.",
   "No per-sample age, sex, ancestry, individual or developmental-stage data are provided for the six proteomics serum samples; paper Table 1 gives only aggregate demographics for a separate 30+30 ELISA validation cohort. characteristics[age] and characteristics[sex] (required by clinical-metadata) are not available.",
   "characteristics[biological replicate] and comment[technical replicate] are omitted: biological replicate numbering would require the missing group/channel assignment, and the 15 files are 15 fractions of one 6-plex injection mixture, not technical replicates. Each source row therefore has fraction identifiers 1-15 and no replicate column; parse_sdrf reports the two recommended-column warnings.",
   "P0791S_.pdStudy contains a Spectrum Files RC node 0 with template defaults (20 ppm precursor, 0.5 Da fragment, Carbamidomethyl only) and the active Sequest HT node 2 (ProcessingNodeNumber 2) with 10 ppm / 0.02 Da, fixed Carbamidomethyl and TMT6plex (K, any N-term), variable Oxidation (M) and Acetyl (protein N-term). The active Sequest HT search node values were annotated; node 0 defaults were not used.",
@@ -667,16 +617,9 @@
   "uncertainties": [
   {
    "column": "characteristics[disease]",
-   "reason": "Deposited PD study labels only channel 126 as Control and channels 127-131 as generic Sample; paper says 3 PHN + 3 healthy controls without a per-channel map, so channels 127-131 are set not available.",
+   "reason": "The paper says 3 PHN + 3 healthy controls without a per-channel map, and the deposited PD study flags channel 126 as Control and channels 127-131 as Sample, which does not match 3 + 3. All six channels are not available, and factor value[disease] is omitted for the same reason.",
    "candidate_sources": [
-    "authors sample sheet or clinical metadata linking channels 127-131 to PHN/control participants"
-   ]
-  },
-  {
-   "column": "factor value[disease]",
-   "reason": "Mirrors characteristics[disease]; same missing per-channel PHN/control assignment for channels 127-131.",
-   "candidate_sources": [
-    "authors sample sheet or clinical metadata linking channels 127-131 to PHN/control participants"
+    "authors sample sheet or clinical metadata linking channels 126-131 to PHN/control participants"
    ]
   },
   {

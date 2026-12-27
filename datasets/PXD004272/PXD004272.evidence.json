@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD004272.sdrf.tsv",
-  "artifact_sha256": "487c5996cb0e5d2c8d156e81140fb47855ad4dc731d9747e0bc585890620b881",
+  "artifact_sha256": "ed8fac053e31eac140d83ea474984ba80f4cdb88f1f0af3e9075c1370862b539",
   "dataset": "PXD004272",
   "sources": [
     {
@@ -88,6 +88,11 @@
       "kind": "raw-file",
       "location": "evidence/raw/P150014_1.wiff",
       "sha256": "d4ffed7de2c27387e1d0087f2e605d467372be2611f8efa95236c2a7c71ed605"
+    },
+    {
+      "id": "mascot_dat",
+      "kind": "search-output",
+      "location": "https://ftp.ebi.ac.uk/pride-archive/2018/10/PXD004272/Bactrocera_all.dat (Mascot result file; header and several spectrum-title ranges read by HTTP range requests)"
     }
   ],
   "claims": [
@@ -454,13 +459,13 @@
     {
       "id": "pooled-late",
       "location": "characteristics[pooled sample] rows 41-80",
-      "value": "not pooled",
+      "value": "not available",
       "source_ids": [
         "paper",
         "pride",
         "sra"
       ],
-      "evidence": "Paper Methods iTRAQ paragraph: 'another samples was collected 5 days after the primary exposure'; PRIDE projectDescription: 'a sample from 5 days (late set)'; ENA SRP075856 rows E5D/L5D: 'a sample from 5 days (late set)'. The late E5D/L5D samples are single 5-day samples rather than mixtures, so characteristics[pooled sample] is not pooled.",
+      "evidence": "Paper Methods iTRAQ paragraph: 'another samples was collected 5 days after the primary exposure'; PRIDE projectDescription: 'a sample from 5 days (late set)'; ENA SRP075856 rows E5D/L5D: 'a sample from 5 days (late set)'. This gives a single collection time but not whether one or several flies were combined, so characteristics[pooled sample] is not available.",
       "locators": {
         "paper": "evidence/manuscript.txt Methods > Isobaric Tag ... iTRAQ (line 81) and Results (line 95)",
         "pride": "evidence/pride.json projectDescription",
@@ -474,14 +479,16 @@
         "pride",
         "paper",
         "raw",
-        "raw_listing"
+        "raw_listing",
+        "mascot_dat"
       ],
-      "evidence": "PRIDE sampleProcessingProtocol says 'The eluted peptides were pooled into 20 fractions'; raw1.rar contains 20 distinct deposited .wiff files (P150014_1.wiff..P150014_20.wiff) verified in the RAR header walk; paper Methods iTRAQ paragraph says 'resolved into 12 fractions using an Ultremex SCX column'. The design source order ranks the paper above archive protocols and file names, but the deposit contains the checkable fact of 20 distinct .wiff files, so the 20-fraction value is kept and the conflict is recorded as unresolved (not resolved) with the 20-file fact in note, and flagged in limitations and uncertainties.",
+      "evidence": "PRIDE sampleProcessingProtocol says 'The eluted peptides were pooled into 20 fractions'; raw1.rar contains 20 .wiff files (P150014_1.wiff..P150014_20.wiff), and the spectrum titles of the deposited Mascot result file name all 20 runs in one combined search. The paper Methods iTRAQ paragraph says 'resolved into 12 fractions using an Ultremex SCX column'.",
       "locators": {
         "pride": "evidence/pride.json sampleProcessingProtocol",
         "paper": "evidence/manuscript.txt Methods > Isobaric Tag ... iTRAQ (line 81)",
         "raw": "evidence/raw1_archive_listing.tsv 20 .wiff members",
-        "raw_listing": "evidence/raw1_archive_members.json files[] 20 .wiff"
+        "raw_listing": "evidence/raw1_archive_members.json files[] 20 .wiff",
+        "mascot_dat": "spectrum titles P150014_1.WIFF to P150014_20.WIFF"
       },
       "conflict": {
         "observations": [
@@ -494,12 +501,23 @@
             "source_id": "paper",
             "locator": "evidence/manuscript.txt Methods > Isobaric Tag ... iTRAQ (line 81): 'resolved into 12 fractions'",
             "value": "12 fractions"
+          },
+          {
+            "source_id": "mascot_dat",
+            "locator": "spectrum titles P150014_1.WIFF to P150014_20.WIFF",
+            "value": "20 fractions"
           }
         ],
         "chosen": "20 fractions",
         "rule": "design",
-        "status": "unresolved",
-        "note": "The paper (higher-ranked design source) states 12 fractions, whereas PRIDE's sampleProcessingProtocol says 20 fractions and the deposited raw1.rar contains 20 distinct .wiff files (P150014_1.wiff..P150014_20.wiff; evidence/raw1_archive_members.json and evidence/raw1_archive_listing.tsv). This checkable dataset fact (20 deposited .wiff files) speaks against the higher-ranked paper, so the conflict is unresolved rather than resolved; 20 fractions is retained from the deposit/PRIDE protocol and flagged in limitations and uncertainties. Settling it would need an authors' fractionation record or deposited search/result metadata naming 12 or 20 fractions."
+        "status": "resolved",
+        "note": "The deposit itself shows 20 fraction runs (20 .wiff files, all 20 searched together in the deposited Mascot file), in agreement with the PRIDE protocol, so the 12 fractions in the paper do not describe the deposited data.",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "12 fractions"
+          }
+        ]
       }
     },
     {
@@ -589,50 +607,126 @@
     },
     {
       "location": "comment[precursor mass tolerance] rows 1-80",
-      "value": "0.1 Da",
+      "value": "0.05 Da",
       "source_ids": [
+        "mascot_dat",
         "pride"
       ],
-      "evidence": "PRIDE dataProcessingProtocol: 'a mass tolerance of 0.1 Da(ppm) was permitted for intact peptide masses'; the literal Da value is recorded; the parenthetical '(ppm)' is ambiguous and noted in limitations.",
+      "evidence": "Bactrocera_all.dat, the deposited Mascot result file, records the peptide tolerance as TOL=0.05, TOLU=Da.",
       "locators": {
+        "mascot_dat": "parameters section, TOL and TOLU",
         "pride": "evidence/pride.json dataProcessingProtocol"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "mascot_dat",
+            "locator": "parameters section, TOL and TOLU",
+            "value": "0.05 Da"
+          },
+          {
+            "source_id": "pride",
+            "locator": "evidence/pride.json dataProcessingProtocol",
+            "value": "0.1 Da(ppm) for intact peptide masses"
+          }
+        ],
+        "chosen": "0.05 Da",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "0.1 Da(ppm) for intact peptide masses"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "The deposited search file outranks the PRIDE protocol text, which gives the two tolerances the other way round."
       }
     },
     {
       "location": "comment[fragment mass tolerance] rows 1-80",
-      "value": "0.05 Da",
+      "value": "0.1 Da",
       "source_ids": [
+        "mascot_dat",
         "pride"
       ],
-      "evidence": "PRIDE dataProcessingProtocol: '0.05 Da for fragmented ions'; no separate parameter file is deposited (Bactrocera_all.dat is the sequence database).",
+      "evidence": "Bactrocera_all.dat, the deposited Mascot result file, records the fragment tolerance as ITOL=0.1, ITOLU=Da.",
       "locators": {
+        "mascot_dat": "parameters section, ITOL and ITOLU",
         "pride": "evidence/pride.json dataProcessingProtocol"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "mascot_dat",
+            "locator": "parameters section, ITOL and ITOLU",
+            "value": "0.1 Da"
+          },
+          {
+            "source_id": "pride",
+            "locator": "evidence/pride.json dataProcessingProtocol",
+            "value": "0.05 Da for fragmented ions"
+          }
+        ],
+        "chosen": "0.1 Da",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "0.05 Da for fragmented ions"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "The deposited search file outranks the PRIDE protocol text, which gives the two tolerances the other way round."
       }
     },
     {
       "location": "comment[modification parameters] rows 1-80 (6 repeated columns)",
-      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=iTRAQ8plex;AC=UNIMOD:730;TA=K;MT=Fixed | NT=iTRAQ8plex;AC=UNIMOD:730;PP=Any N-term;MT=Fixed | NT=Gln->pyro-Glu;AC=UNIMOD:28;TA=Q;PP=Any N-term;MT=Variable | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Deamidated;AC=UNIMOD:7;TA=N,Q;MT=Variable",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=iTRAQ8plex;AC=UNIMOD:730;TA=K;MT=Fixed | NT=iTRAQ8plex;AC=UNIMOD:730;PP=Any N-term;MT=Fixed | NT=Gln->pyro-Glu;AC=UNIMOD:28;TA=Q;PP=Any N-term;MT=Variable | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=iTRAQ8plex;AC=UNIMOD:730;TA=Y;MT=Variable",
       "source_ids": [
+        "mascot_dat",
         "pride",
-        "paper",
         "ols"
       ],
-      "evidence": "PRIDE dataProcessingProtocol lists fixed Carbamidomethyl (C), iTRAQ8plex (N-term), iTRAQ8plex (K) and variable Gln->pyro-Glu (N-term Q), Oxidation (M), Deamidated (NQ); paper Methods identifies 8-plex iTRAQ reagents; OLS/UNIMOD accesses match labels and accessions (UNIMOD:4, 730, 28, 35, 7). iTRAQ8plex is written as residue K and peptide Any N-term columns per reagent-site rule.",
+      "evidence": "Bactrocera_all.dat (Mascot result file) lists fixed Carbamidomethyl (C), iTRAQ8plex (N-term) and iTRAQ8plex (K), and variable Gln->pyro-Glu (N-term Q), Oxidation (M) and iTRAQ8plex (Y). Deamidation is not in the deposited search. OLS/UNIMOD labels match accessions 4, 730, 28 and 35.",
       "locators": {
+        "mascot_dat": "parameters section (MODS, IT_MODS), masses section (FixedMod1-3, delta1-3), quantitation method",
         "pride": "evidence/pride.json dataProcessingProtocol",
-        "paper": "evidence/manuscript.txt Methods > Isobaric Tag ... iTRAQ (line 81)",
-        "ols": "OLS UNIMOD:4 Carbamidomethyl; UNIMOD:730 iTRAQ8plex; UNIMOD:28 Gln->pyro-Glu; UNIMOD:35 Oxidation; UNIMOD:7 Deamidated"
+        "ols": "OLS UNIMOD:4 Carbamidomethyl; UNIMOD:730 iTRAQ8plex; UNIMOD:28 Gln->pyro-Glu; UNIMOD:35 Oxidation"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "mascot_dat",
+            "locator": "parameters section (MODS, IT_MODS), masses section (FixedMod1-3, delta1-3), quantitation method",
+            "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=iTRAQ8plex;AC=UNIMOD:730;TA=K;MT=Fixed | NT=iTRAQ8plex;AC=UNIMOD:730;PP=Any N-term;MT=Fixed | NT=Gln->pyro-Glu;AC=UNIMOD:28;TA=Q;PP=Any N-term;MT=Variable | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=iTRAQ8plex;AC=UNIMOD:730;TA=Y;MT=Variable"
+          },
+          {
+            "source_id": "pride",
+            "locator": "evidence/pride.json dataProcessingProtocol",
+            "value": "variable: Gln->pyro-Glu (N-term Q), Oxidation (M), Deamidated (NQ); fixed: Carbamidomethyl (C), iTRAQ8plex (N-term), iTRAQ8plex (K)"
+          }
+        ],
+        "chosen": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=iTRAQ8plex;AC=UNIMOD:730;TA=K;MT=Fixed | NT=iTRAQ8plex;AC=UNIMOD:730;PP=Any N-term;MT=Fixed | NT=Gln->pyro-Glu;AC=UNIMOD:28;TA=Q;PP=Any N-term;MT=Variable | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=iTRAQ8plex;AC=UNIMOD:730;TA=Y;MT=Variable",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "variable: Gln->pyro-Glu (N-term Q), Oxidation (M), Deamidated (NQ); fixed: Carbamidomethyl (C), iTRAQ8plex (N-term), iTRAQ8plex (K)"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "The deposited search file outranks the PRIDE protocol text: it has no Deamidated (NQ) and adds variable iTRAQ8plex (Y) through the quantitation method."
       }
     }
   ],
   "limitations": [
-    "Fraction-count conflict (unresolved): the paper Methods iTRAQ paragraph says samples were resolved into 12 fractions, whereas PRIDE sampleProcessingProtocol reports 20 fractions and the deposited raw1.rar contains 20 distinct .wiff files (P150014_1.wiff..P150014_20.wiff). Because the paper ranks above archive protocols and file names in the design source order, the conflict is recorded as unresolved (not resolved) with the checkable 20-deposited-.wiff-file fact in the conflict note; the 20-fraction values are retained from the deposit/PRIDE protocol and flagged under uncertainties.",
-    "The paper/PRIDE report 8-plex iTRAQ reagents, but only four channels (113, 114, 116, 117) are named and assigned to samples in the deposited quantitative result tables (Supplementary Tables S6-S9) and the linked ENA/SRP075856 metadata describes exactly four samples (EH, LH, E5D, L5D). Channels 115, 118, 119 and 121 have no sample assignment or evidence of use in any source and are omitted rather than guessed.",
+    "The paper Methods iTRAQ paragraph says samples were resolved into 12 fractions, whereas PRIDE sampleProcessingProtocol reports 20, raw1.rar contains 20 .wiff files and the deposited Mascot result file names all 20 runs. The 20 deposited fractions are annotated.",
+    "The paper/PRIDE report 8-plex iTRAQ reagents, but only four channels (113, 114, 116, 117) are named and assigned to samples in the quantitative result tables (Supplementary Tables S6-S9), the quantitation method of the deposited Mascot file (EH_113, LH_114, E5D_116, L5D_117) and the linked ENA/SRP075856 metadata describes exactly four samples (EH, LH, E5D, L5D). Channels 115, 118, 119 and 121 have no sample assignment or evidence of use in any source and are omitted rather than guessed.",
     "Reduction and alkylation reagent identities are not named in PRIDE or the paper (only 'reductive alkylation' and the Carbamidomethyl fixed search modification); comment[reduction reagent] and comment[alkylation reagent] are set to not available rather than a guessed reagent or not applicable.",
-    "PRIDE dataProcessingProtocol gives precursor tolerance as '0.1 Da(ppm)' and fragment tolerance as '0.05 Da'; they are recorded as 0.1 Da and 0.05 Da from the stated Da units, but the '(ppm)' parenthetical is ambiguous and no deposited search parameter file is present (only the Bactrocera_all.dat sequence database).",
+    "PRIDE dataProcessingProtocol gives 0.1 Da(ppm) for precursors, 0.05 Da for fragments and variable Deamidated (NQ). The deposited Mascot result file Bactrocera_all.dat gives peptide tolerance 0.05 Da, fragment tolerance 0.1 Da, no deamidation and variable iTRAQ8plex (Y); its settings are used.",
     "Dissociation method is not stated in the paper, PRIDE record or inspected raw method metadata; comment[dissociation method] is set to not available and convert-openms therefore warns that it assumes HCD.",
     "No biological or technical replicate structure is described for the iTRAQ experiment (the four sources are the four biological sample conditions); characteristics[biological replicate] and comment[technical replicate] are omitted rather than writing placeholder '1' values, as SDRF 2.0.0 recommends.",
-    "Early samples EH/LH are pooled mixed samples collected at 8, 12 and 24 h after primary exposure; characteristics[pooled sample] is pooled for early rows 1-40 and not pooled for late rows 41-80 (single 5-day samples). Sampling time cannot be a single number, so characteristics[sampling time] is not available for early rows and the early/late design is carried by characteristics[time set] / factor value[time set] (early vs late; late rows have sampling time 5 day).",
+    "Early samples EH/LH are pooled mixed samples collected at 8, 12 and 24 h after primary exposure; characteristics[pooled sample] is pooled for early rows 1-40 and not available for late rows 41-80: the 5-day samples have one collection time, but no source says whether they come from one or several flies. Sampling time cannot be a single number, so characteristics[sampling time] is not available for early rows and the early/late design is carried by characteristics[time set] / factor value[time set] (early vs late; late rows have sampling time 5 day).",
     "Strain or breed is not named in any source; characteristics[strain or breed] is not available.",
     "cell type is not applicable to bulk whole-body adult fly samples; characteristics[cell type] is set to not applicable rather than an invented cell type.",
     "The AB Sciex .wiff primary files have 20 .wiff.scan sidecar members in raw1.rar; ms-proteomics v2.0.0 does not define comment[associated data file] / comment[associated file uri], so the sidecars are documented in evidence/raw1_archive_members.json and evidence/raw1_archive_listing.tsv rather than as extra SDRF columns.",
@@ -642,19 +736,12 @@
   ],
   "uncertainties": [
     {
-      "column": "comment[fraction identifier]",
-      "reason": "Unresolved conflict: paper Methods states 12 fractions while PRIDE sampleProcessingProtocol states 20 fractions and the deposited raw1.rar contains 20 distinct .wiff files (P150014_1..20); 20 retained from the deposit/PRIDE protocol, with the 20-file fact recorded in the conflict note.",
+      "column": "characteristics[pooled sample]",
+      "reason": "Rows 41-80 (E5D, L5D): the paper, PRIDE and ENA describe 'a sample from 5 days' without the number of flies per sample, so pooling is not available.",
       "candidate_sources": [
+        "paper",
         "pride",
-        "raw"
-      ]
-    },
-    {
-      "column": "comment[precursor mass tolerance]",
-      "reason": "PRIDE writes '0.1 Da(ppm)', ambiguous between Da and ppm; no search parameter file deposited.",
-      "candidate_sources": [
-        "pride",
-        "paper"
+        "sra"
       ]
     },
     {

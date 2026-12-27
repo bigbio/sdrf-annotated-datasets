@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD050352.sdrf.tsv",
-  "artifact_sha256": "01d8df6bf37b12a747213d38709c0180bdb37c2496dd9aaf2d923e2c6a1befcf",
+  "artifact_sha256": "d58f907c60d057211e0c6be29defe2bf6451ed166e52820fa7e67f38da38d0a1",
   "dataset": "PXD050352",
   "sources": [
     {
@@ -48,7 +48,7 @@
     {
       "id": "raw-archives",
       "kind": "raw-file",
-      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/03/PXD050352/{E-1,E-2,E-3,NC-1,NC-2,NC-3}.rar (RAR headers read by HTTP range request; each archive contains the single raw file with the same name)"
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/03/PXD050352/{E-1,E-2,E-3,NC-1,NC-2,NC-3}.rar (RAR headers read by HTTP range request, and the first 15 MB of each archive unpacked to read the RAW header and instrument method; each archive contains the single raw file with the same name)"
     }
   ],
   "claims": [
@@ -142,45 +142,6 @@
       "evidence": "Cellosaurus CVCL_0059 cell-type: Epithelial cell of kidney (CL_0002518 / CL:0002518).",
       "locators": {
         "cellosaurus": "cell-type: Epithelial cell of kidney, xref CL_0002518"
-      }
-    },
-    {
-      "id": "biological-replicate",
-      "location": "characteristics[biological replicate] rows 1-6",
-      "value": "1, 2, 3 per group (six runs: E-1..E-3, NC-1..NC-3)",
-      "source_ids": [
-        "supplement",
-        "summary",
-        "paper"
-      ],
-      "evidence": "Table S1 reports three LFQ intensity columns per group (E-1, E-2, E-3 and NC-1, NC-2, NC-3), the deposit and MaxQuant summary contain six raw files with experiments E-1..E-3 and NC-1..NC-3, and each is a separate transfection/immunoprecipitation replicate. The Figure 1 legend says two replicates, which disagrees with the deposit and supplement.",
-      "locators": {
-        "supplement": "Table_1.xlsx Sheet1 columns LFQ intensity E-1, E-2, E-3, NC-1, NC-2, NC-3",
-        "summary": "summary.txt rows E-1, E-2, E-3, NC-1, NC-2, NC-3",
-        "paper": "Figure 1 legend (A, B): containing two replicates"
-      },
-      "conflict": {
-        "observations": [
-          {
-            "source_id": "supplement",
-            "locator": "Table_1.xlsx Sheet1 header",
-            "value": "three LFQ columns per group: E-1, E-2, E-3, NC-1, NC-2, NC-3"
-          },
-          {
-            "source_id": "summary",
-            "locator": "summary.txt rows",
-            "value": "six raw runs: E-1, E-2, E-3, NC-1, NC-2, NC-3"
-          },
-          {
-            "source_id": "paper",
-            "locator": "Figure 1 legend",
-            "value": "containing two replicates"
-          }
-        ],
-        "chosen": "1, 2, 3 per group (six runs: E-1..E-3, NC-1..NC-3)",
-        "rule": "design",
-        "status": "unresolved",
-        "note": "Table S1 Sheet1 has three LFQ intensity columns per group (E-1, E-2, E-3 and NC-1, NC-2, NC-3; six runs total), the deposit contains six RAW archives for those six names, and MaxQuant summary.txt lists all six experiments; the paper Figure 1 legend instead says each group is 'containing two replicates'. Under the design source order the paper outranks reconstruction from result tables and deposited run lists, so the lower-ranked result-table/run evidence cannot resolve the conflict in favour of three. Marked unresolved pending author confirmation or a design/sample sheet; the SDRF retains 1, 2, 3 per group because six distinct deposited runs exist."
       }
     },
     {
@@ -363,15 +324,41 @@
     {
       "id": "instrument",
       "location": "comment[instrument] rows 1-6",
-      "value": "NT=Q Exactive HF;AC=MS:1002523",
+      "value": "NT=Q Exactive;AC=MS:1001911",
       "source_ids": [
-        "pride",
-        "paper"
+        "raw-archives",
+        "paper",
+        "pride"
       ],
-      "evidence": "PRIDE instruments lists Q Exactive HF (MS:1002523). The paper Methods names the Q Exactive Hybrid Quadrupole-Orbitrap mass spectrometer and Table 2 gives Q Exactive DDA settings (MS resolution 70,000 at m/z 400, top 20). The RAW header could not be read from the compressed RAR to distinguish the exact model.",
-      "locators": {
-        "pride": "instruments: MS:1002523 Q Exactive HF",
-        "paper": "Materials and methods > LC-MS/MS analysis; Table 2"
+      "evidence": "The RAW header of all six runs names Q Exactive - Orbitrap MS and holds a Method of Q Exactive with resolutions 70,000 (MS1) and 17,500 (MS2). The paper Methods also name the Q Exactive Hybrid Quadrupole-Orbitrap.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw-archives",
+            "locator": "RAW file of all six runs (first 15 MB of each RAR archive unpacked)",
+            "value": "Q Exactive - Orbitrap MS"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Materials and methods > LC-MS/MS analysis",
+            "value": "Q Exactive Hybrid Quadrupole-Orbitrap mass spectrometer"
+          },
+          {
+            "source_id": "pride",
+            "locator": "instruments",
+            "value": "Q Exactive HF (MS:1002523)"
+          }
+        ],
+        "chosen": "NT=Q Exactive;AC=MS:1001911",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Q Exactive HF (MS:1002523)"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "RAW header and paper agree and outrank the PRIDE instrument field."
       }
     },
     {
@@ -421,25 +408,69 @@
     {
       "id": "dissociation-method",
       "location": "comment[dissociation method] rows 1-6",
-      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
       "source_ids": [
+        "raw-archives",
         "paper"
       ],
-      "evidence": "Table 2 Parameters used for mass spectrometry analysis: Activation type CID; Normalized coll. energy 40.0. Annotated with MS:1000133 collision-induced dissociation.",
-      "locators": {
-        "paper": "Table 2 Parameters used for mass spectrometry analysis"
+      "evidence": "The instrument method in all six RAW files fragments with HCD (Fragmentation_HCD, normalized, 28).",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw-archives",
+            "locator": "RAW file of all six runs (first 15 MB of each RAR archive unpacked)",
+            "value": "HCD"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Table 2 Parameters used for mass spectrometry analysis",
+            "value": "Activation type CID"
+          }
+        ],
+        "chosen": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "Activation type CID"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The RAW method outranks the paper table. Table 2 lists ion-trap settings (activation Q, activation time) that this instrument does not have."
       }
     },
     {
       "id": "collision-energy",
       "location": "comment[collision energy] rows 1-6",
-      "value": "40 NCE",
+      "value": "28 NCE",
       "source_ids": [
+        "raw-archives",
         "paper"
       ],
-      "evidence": "Table 2 Parameters used for mass spectrometry analysis: Normalized coll. energy 40.0 (NCE).",
-      "locators": {
-        "paper": "Table 2 Parameters used for mass spectrometry analysis"
+      "evidence": "The instrument method in all six RAW files sets (N)CE to 28 (Fragmentation_HCD, normalized, 28).",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw-archives",
+            "locator": "RAW file of all six runs (first 15 MB of each RAR archive unpacked)",
+            "value": "28 (normalized)"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Table 2 Parameters used for mass spectrometry analysis",
+            "value": "Normalized coll. energy 40.0"
+          }
+        ],
+        "chosen": "28 NCE",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "Normalized coll. energy 40.0"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The RAW method outranks the paper table."
       }
     },
     {
@@ -592,36 +623,42 @@
       "source_ids": [
         "paper"
       ],
-      "evidence": "Table 2 Parameters used for mass spectrometry analysis: MS precursor m/z range 300.0-1800.0.",
+      "evidence": "Table 2 Parameters used for mass spectrometry analysis: MS precursor m/z range 300.0-1800.0. The RAW method of all six runs gives the same scan range (300 to 1800 m/z).",
       "locators": {
         "paper": "Table 2 Parameters used for mass spectrometry analysis"
       }
+    },
+    {
+      "id": "co-immunoprecipitation",
+      "location": "characteristics[enrichment process] and characteristics[immunoprecipitation antibody] rows 1-6",
+      "value": "immunoprecipitation; anti-HA",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Paper section 2.4: the cell lysate was added to anti-HA immunomagnetic beads for 12 h at 4 °C and the samples were then subjected to mass spectrometry. Results 3.1 and the Figure 1 legend describe Co-IP and mass spectrometry for both the E-plasmid and the empty-plasmid cells. PRIDE describes co-immunoprecipitation followed by LC-MS/MS.",
+      "locators": {
+        "paper": "Materials and methods > Co-immunoprecipitation; Results 3.1; Figure 1 legend",
+        "pride": "projectDescription"
+      }
+    },
+    {
+      "id": "acquisition-date",
+      "location": "comment[acquisition date] rows 1-6",
+      "value": "2021-05-08 (E-1, NC-1); 2021-09-26 (E-2, E-3, NC-2, NC-3)",
+      "source_ids": [
+        "raw-archives"
+      ],
+      "evidence": "Creation time in the RAW file header. The original paths in the headers show the same two batches: D:\\Data\\20210420nano (E-1, NC-1) and D:\\Data\\20210918 (the other four)."
     }
   ],
   "uncertainties": [
     {
-      "column": "comment[instrument]",
-      "reason": "Paper Methods names the Q Exactive Hybrid Quadrupole-Orbitrap generically, while PRIDE structured instruments specify Q Exactive HF (MS:1002523). The vendor RAW header could not be read because the RAW is inside a compressed RAR archive; the exact model could not be independently confirmed from a raw header.",
+      "column": "source name",
+      "reason": "Each run has its own source name, but no source says whether the three runs of a group are independent transfections, repeated immunoprecipitations or repeated injections. The runs were acquired in two batches (2021-05-08 and 2021-09-26).",
       "candidate_sources": [
-        "paper",
-        "pride",
+        "authors",
         "raw-archives"
-      ]
-    },
-    {
-      "column": "comment[dissociation method]",
-      "reason": "Table 2 says Activation type CID with normalized collision energy 40.0 on the Q Exactive; annotated as CID (MS:1000133). Q Exactive instruments typically perform HCD/beam-type CID (MS:1000422), which was not independently verified from a raw header.",
-      "candidate_sources": [
-        "paper"
-      ]
-    },
-    {
-      "column": "characteristics[biological replicate]",
-      "reason": "Paper Figure 1 legend says each group has 'containing two replicates', while Table S1 has three LFQ intensity columns per group (E-1..E-3, NC-1..NC-3) and the deposit has six RAW runs (three per group). Paper outranks result-table/run evidence under design source order, so the conflict is unresolved; SDRF keeps 1, 2, 3 per group because six distinct deposited runs exist.",
-      "candidate_sources": [
-        "paper",
-        "supplement",
-        "summary"
       ]
     }
   ],
@@ -630,12 +667,13 @@
     "The six vendor RAW files are deposited inside RAR archives (E-1.rar..NC-3.rar); raw member names were read from the RAR headers and cross-checked against MaxQuant summary.txt. The working build used scratchpad/PXD050352/files_raw.json because evidence/files.json lists the archive containers, not the inner RAW names.",
     "No mqpar.xml was deposited; the MaxQuant parameters.txt (v2.4.14.0) lacks a precursor tolerance entry, so comment[precursor mass tolerance] was taken from the paper Methods (20 ppm). The paper reports MaxQuant 1.6.2.10 while the deposited search output was written by MaxQuant 2.4.14.0.",
     "MaxQuant summary.txt records the search enzyme as Trypsin/P while the paper Methods states Trypsin was used for digestion; comment[cleavage agent details] follows the preparation evidence (Trypsin) and the Trypsin/P search specificity is recorded in the report.",
-    "The paper Figure 1 legend says two replicates per group but the deposit contains six RAW runs and Table S1 has three LFQ columns per group (E-1..E-3, NC-1..NC-3); characteristics[biological replicate] keeps 1-3 per group because six distinct runs exist, but the design conflict is unresolved because the paper outranks result-table/run evidence under the design source order (also listed under uncertainties).",
+    "Biological replication is unknown: the paper Figure 1 legend says two replicates per group, while the deposit has six RAW runs and Table S1 has three LFQ columns per group (E-1..E-3, NC-1..NC-3), and no source says whether these are independent transfections, repeated immunoprecipitations or repeated injections. characteristics[biological replicate] is therefore omitted; the six runs keep their deposited names as source names.",
     "PRIDE structured organism (Sus scrofa domesticus) and disease (Coronavirus infectious disease) refer to the PEDV host/disease context and contradict the Vero (Chlorocebus sabaeus) uninfected cell-line experiment; resolved as sample conflicts.",
     "PRIDE identifiedPTMStrings says no PTMs are included while the deposited MaxQuant summary and paper Methods list Carbamidomethyl (fixed), Oxidation and Protein N-term Acetyl (variable); resolved as a search conflict.",
-    "comment[technical replicate] is omitted because each run is a distinct biological sample with no documented technical re-injections; SDRF 2.0.0 disallows a placeholder value of 1.",
+    "comment[technical replicate] is omitted because no source describes technical re-injections or says how the three runs of a group relate; SDRF 2.0.0 disallows a placeholder value of 1.",
     "No linked code or data repository other than PRIDE is cited in the Data Availability Statement; the European PMC supplementary zip contained only Table_1.xlsx (Table S1 LFQ matrix) and article figures.",
-    "The RAW header could not be inspected for instrument model, collision energy, or dissociation method because the RAW files are compressed inside multi-GB RAR archives; those values come from the paper Table 2 and PRIDE structure field.",
-    "The paper Methods literally names 'Indole-3-acetic acid (IAA)' as the alkylating reagent, whereas PRIDE's sampleProcessingProtocol calls the reagent IAA and MaxQuant summary.txt fixes Carbamidomethyl (C) on every run; comment[alkylation reagent]: retains Iodoacetamide (IAA) (PRIDE:0000599) because indole-3-acetic acid is not the Cys-alkylating reagent that yields carbamidomethyl, and the paper wording discrepancy is recorded as an unresolved conflict pending author confirmation."
+    "Instrument, dissociation method, collision energy, MS1 scan range and acquisition date were read from the header and instrument method of all six RAW files. They contradict the PRIDE instrument field (Q Exactive HF) and paper Table 2 (CID, 40 NCE); the RAW files are followed.",
+    "The paper Methods literally names 'Indole-3-acetic acid (IAA)' as the alkylating reagent, whereas PRIDE's sampleProcessingProtocol calls the reagent IAA and MaxQuant summary.txt fixes Carbamidomethyl (C) on every run; comment[alkylation reagent]: retains Iodoacetamide (IAA) (PRIDE:0000599) because indole-3-acetic acid is not the Cys-alkylating reagent that yields carbamidomethyl, and the paper wording discrepancy is recorded as an unresolved conflict pending author confirmation.",
+    "The runs come from two acquisition batches four months apart, each with both groups (E-1 and NC-1; E-2, E-3, NC-2 and NC-3). No source says whether the later runs come from new cultures."
   ]
 }

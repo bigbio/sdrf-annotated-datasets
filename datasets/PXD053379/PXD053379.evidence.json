@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD053379.sdrf.tsv",
-  "artifact_sha256": "c2aa458519de190b941dcdd44a7ebce27352cf322741d32a6c37f88374cef085",
+  "artifact_sha256": "3c3145cf905be4bf2f2c2eacedaa25d03733d7e4cd89de9b428980b45f056e13",
   "dataset": "PXD053379",
   "sources": [
     {
@@ -139,7 +139,7 @@
         "supp_hdx_pride",
         "raw_listing"
       ],
-      "evidence": "Each of the four sample groups (MORC2 1-603 without/with 60 bp dsDNA; MORC2 496-1032 without/with 60 bp dsDNA) is one purified protein preparation/sample. HDX Summary Table reports technical replicates 3 or 4; raw filenames contain R1-R4. No independent biological preparations are described, so biological replicate is 1 for every row."
+      "evidence": "Each of the four sample groups (MORC2 1-603 without/with 60 bp dsDNA; MORC2 496-1032 without/with 60 bp dsDNA) is one purified protein preparation, labelled for several exposure times; every exposure time is its own source name. HDX Summary Table reports technical replicates 3 or 4; raw filenames contain R1-R4. No independent biological preparations are described, so biological replicate is 1 for every row."
     },
     {
       "id": "disease",
@@ -208,29 +208,58 @@
         "raw_headers",
         "raw_listing"
       ],
-      "evidence": "HDX Summary Table Experimental Conditions lists MORC21-603, MORC21-603 + DNA, MORC2496-1032, MORC2496-1032 + DNA (State values ATPase, ATPase with DNA, CTD, CTD_with_DNA); paper Methods/Results: MORC2 1-603 and CTD 496-1032 assayed with 60 bp dsDNA (1:3 protein:DNA) or without DNA, all with 2.5 mM AMP-PNP. Raw archive/header names map MORC to ATPase (1-603), MORC_DNA to ATPase + DNA, MORC_M to CTD (496-1032), MORC_M_DNA to CTD + DNA."
+      "evidence": "HDX Summary Table Experimental Conditions lists MORC21-603, MORC21-603 + DNA, MORC2496-1032, MORC2496-1032 + DNA (State values ATPase, ATPase with DNA, CTD, CTD_with_DNA); paper Methods/Results: MORC2 1-603 and CTD 496-1032 assayed with 60 bp dsDNA (1:3 protein:DNA) or without DNA, all with 2.5 mM AMP-PNP. Raw archive/header names map MORC to ATPase (1-603), MORC_DNA to ATPase + DNA, MORC_M to CTD (496-1032), MORC_M_DNA to CTD + DNA. One header disagrees: 221111_MORC_M_DNA_6Sec_R4_6_8_20221123_233825.raw has 'Conditions: MORC_DNA - TimePoint 6 seconds'; its file name and the archive it is deposited in say MORC_M_DNA, and these are followed."
     },
     {
       "id": "technical-replicate",
       "location": "comment[technical replicate] rows 1-72",
-      "value": "sequential injection index per source (1-20 for MORC2 1-603 and MORC2 496-1032; 1-16 for MORC2 1-603_DNA and MORC2 496-1032_DNA)",
+      "value": "1-4 within each source (the R1-R4 token of the raw file name)",
       "source_ids": [
         "raw_listing",
         "raw_headers",
         "supp_hdx_pride"
       ],
-      "evidence": "Each raw .raw directory is one injection; raw_listing has 72 .raw directories and raw_headers gives a distinct acquired date/time per file. Original replicate tokens R1-R4 and timepoints are preserved in assay name and comment[data file]. A unique per-source technical replicate is assigned in timepoint-then-R# order so the SDRF row coordinate (source name, biological replicate, technical replicate, fraction identifier, label) is unique; the HDX Summary Table reports technical replicates 3 or 4 per condition/timepoint."
+      "evidence": "Each raw .raw directory is one injection; raw_listing has 72 .raw directories and raw_headers gives a distinct acquired date/time per file. The authors' replicate token R1-R4 in the raw file name is written as technical replicate 1-4 of each source (one protein/DNA state at one deuterium exposure time, 18 sources with 4 runs each); the HDX Summary Table reports technical replicates 3 or 4 per condition/timepoint."
     },
     {
       "id": "acquisition-method",
       "location": "comment[proteomics data acquisition method] rows 1-72",
-      "value": "NT=HDMSE;AC=PRIDE:0000452",
+      "value": "NT=MSE;AC=PRIDE:0000451",
       "source_ids": [
         "pride",
         "paper",
         "raw_headers"
       ],
-      "evidence": "PRIDE experimentTypes lists HDMSE (PRIDE:0000452, a child of PRIDE:0000450 Data-independent acquisition); all 72 raw _HEADER.TXT files name MS Method 'MSPF 17min MSe.exp' and the paper HDX Methods states data were acquired in MSE mode. HDMSE is the HDX-specific MSE term in PRIDE and validates under PRIDE:0000659."
+      "evidence": "Paper HDX Methods and the PRIDE sampleProcessingProtocol/dataProcessingProtocol state 'Data were acquired in MSE mode', and all 72 raw _HEADER.TXT files name the MS Method 'MSPF 17min MSe.exp'. MSE is PRIDE:0000451. HDMSE is MSE with ion-mobility separation; it appears only in PRIDE experimentTypes, and no method text mentions ion mobility.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "HDX Methods",
+            "value": "Data were acquired in MSE mode"
+          },
+          {
+            "source_id": "raw_headers",
+            "locator": "_HEADER.TXT MS Method of all 72 runs",
+            "value": "MSPF 17min MSe.exp"
+          },
+          {
+            "source_id": "pride",
+            "locator": "experimentTypes",
+            "value": "HDMSE (PRIDE:0000452)"
+          }
+        ],
+        "chosen": "NT=MSE;AC=PRIDE:0000451",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "HDMSE (PRIDE:0000452)"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Raw file headers and paper Methods outrank the archive's structured experiment type."
+      }
     },
     {
       "id": "instrument",
@@ -381,12 +410,13 @@
     }
   ],
   "limitations": [
+    "All samples contained 2.5 mM AMP-PNP (paper HDX Methods). It is the same in every run and is recorded here, not in an SDRF column.",
     "Publication and supplement access: PRIDE lists Tan W et al., Nat Commun 2025 16:5606 (DOI 10.1038/s41467-025-60751-z, PMID 40593625); sdrf-tools fetch wrote the Europe PMC open-access full text (PMC12216690). The Europe PMC supplementaryFiles REST returned an HTML 500 error page and BioStudies S-E-PMC12216690 returned 'Study not found', so supplements were retrieved from the PMC open-access S3 bucket (PMC12216690.1/...): MOESM1 Supplementary Information PDF, MOESM2 Reporting Summary, MOESM3 Supplementary Data 1 (crosslinking xlsx, not used for HDX), MOESM4 Supplementary Data 2 (HDX state data + HDX Summary Table), MOESM16 Source Data zip (figure source tables; no HDX sample metadata); movie files were not downloaded. PRIDE's StateData_Sequences_HDXSumamryTable.xlsx and the two PLGS output zips were downloaded from the PRIDE FTP. No code repository or Data/Code Availability statement was present in the retrieved full text; PRIDE otherOmicsLinks lists PXD053380, PXD053383 and GSE274916 for other omics, not repositories for this HDX dataset.",
     "This dataset is hydrogen-deuterium exchange mass spectrometry (HDX-MS) of purified recombinant human MORC2 fragments (1-603 and 496-1032), not a peptide-identification proteomics study. Templates ms-proteomics@2.0.0 + human@1.1.0 were applied with characteristics[material type]=synthetic and organism part/cell type/disease not applicable; deuterium uptake itself is not a search modification, so comment[modification parameters] records the PLGS identification search (Oxidation M, Phospho STY variable).",
     "PLGS database search outputs were deposited only for the 8 undeuterated 0Sec control runs (4 ATPase, 4 CTD). PLGS auto-sets precursor and product windows from each run's resolution, yielding per-run values (precursor 6.470306-6.858168 ppm; product 16.17576-17.14542 ppm); these are recorded per run for those 8 rows. The 64 deuterated runs were analysed with DynamX 3.0 and the paper/PRIDE protocol states a 10 ppm error; comment[fragment mass tolerance] is not available on those 64 rows, so parse_sdrf convert-openms fails on that sentinel (per validation.md, the sentinel is kept because no fragment search tolerance is recorded for the labelled HDX runs).",
     "No reduction reagent, alkylation reagent, dissociation method or collision energy is stated for the HDX workflow (the PLGS search declares no fixed modification); those optional columns were omitted rather than guessed. Optional acquisition settings such as MS2 analyzer and chromatography duration were also omitted.",
     "The vendor .raw directories are deposited inside four .raw.zip archives (25-34 GB each). comment[data file] uses the 72 internal vendor .raw directory names (required by the vendor-RAW rule), with the archive-to-raw mapping in evidence/PXD053379/raw_files_in_zips.tsv; the deposited file list itself only names the four zip archives.",
-    "comment[technical replicate] is a serial injection index per source derived from the raw file listing and file-name order; the original R1-R4 replicate tokens and timepoints are preserved in assay name and comment[data file]. The row coordinate requires a unique technical replicate per timepoint/injection, so it cannot be the per-timepoint R# alone.",
+    "source name combines the protein/DNA state and the deuterium exposure time (for example MORC2_1-603_DNA_0.1min; 18 sources), because each exposure is a separately labelled sample with its own characteristics[sampling time]. These names are annotator-assigned. comment[technical replicate] is the authors' R1-R4 token from the raw file name.",
     "sdrf-tools reconcile reports one MINOR finding, cleavage_agent_unsupported, because PRIDE prose says 'pepsin' while the written OLS label is PepsinA; the paper HDX Methods and PRIDE protocol name pepsin/pepsin column and the PLGS database is Sus scrofa pepsin A, so NT=PepsinA;AC=MS:1001311 is retained.",
     "PRIDE structured diseases (breast cancer, spinal muscular atrophy, Charcot-Marie-Tooth disease) are protein-disease associations, not sample disease; recorded as a resolved conflict (rule sample) and characteristics[disease] is not applicable. PRIDE structured instrument 'Synapt MS' is coarser than the raw headers and paper and is recorded as a resolved acquisition conflict.",
     "The four sample groups each have 4 technical replicate injections per timepoint in the raw files, whereas the HDX Summary Table says technical replicates '3 or 4' and the main-text Figure 2 legend says n=3; all deposited raw runs (4 per timepoint) were annotated, with no raw run dropped."
@@ -394,7 +424,7 @@
   "uncertainties": [
     {
       "column": "comment[technical replicate]",
-      "reason": "Serial 1..n per source assigned from raw file names/order because the SDRF row coordinate must distinguish timepoints and injections; not an author-provided replicate table. Original R1-R4 and timepoint are in assay name/data file.",
+      "reason": "R1-R4 come from the raw file names and are read as the technical replicates 3 or 4 of the HDX Summary Table; the deposit has no table that lists the replicate of each run.",
       "candidate_sources": [
         "raw_files_in_zips.tsv",
         "raw_file_headers.tsv",

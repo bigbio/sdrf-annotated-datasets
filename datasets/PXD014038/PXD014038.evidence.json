@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD014038.sdrf.tsv",
- "artifact_sha256": "032680b869fe435693ccf800a325b94d1f2c3824aca1a419efb8907b7c34c578",
+ "artifact_sha256": "d63b2cdc03718e33869d7148bcbfb68e55646a5fdc78130c36caefec6a065767",
  "dataset": "PXD014038",
  "sources": [
   {
@@ -21,6 +21,12 @@
    "kind": "publication",
    "location": "doi:10.1021/acs.jproteome.0c00320 (PMID 32686424), abstract only",
    "sha256": "93315211863897f8745543e15d2a7eb3699269cf98aaa923f68aa526169bafbd"
+  },
+  {
+   "id": "preprint",
+   "kind": "publication",
+   "location": "doi:10.1101/648600 (bioRxiv version 1, 2019-05-24, not peer reviewed; https://www.biorxiv.org/content/10.1101/648600v1.full.pdf)",
+   "sha256": "2ad29cb1844f1ba25d74ecef9d9039ae2d8a49a77ad5020acfb6ba0362a0f7cc"
   },
   {
    "id": "si_pdf",
@@ -54,9 +60,28 @@
    "value": "PXD014038-P<patient>-<R|L><n>",
    "source_ids": [
     "si_xlsx",
-    "raw"
+    "raw",
+    "files",
+    "preprint"
    ],
-   "evidence": "Own identifiers: patient number from Table S1, eye, and running number of the membrane within that eye. Table S1 lists one row per collected membrane; each raw file was injected from its own vial (C1-C12, D1-D2, E1-E10)."
+   "evidence": "Own identifiers: patient number (inferred, see claim 'ind'), eye, and running number of the file within that eye; each raw file was injected from its own vial (C1-C12, D1-D2, E1-E10). For P12 (rows 17-20) the sources do not establish four distinct samples: Table S1 lists two membranes (one R, one L) and the preprint counts two for that child, but four JN files are deposited (D1, D2, E1, E2). The four distinct names rest on file names and vials only; the extra files may be further membranes or repeat preparations or injections of the two listed.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "si_xlsx",
+      "locator": "Table S1, Patient 12",
+      "value": "2 membranes (R, L)"
+     },
+     {
+      "source_id": "files",
+      "value": "4 raw files (JN-D1, JN-D2, JN-E1, JN-E2)"
+     }
+    ],
+    "chosen": "PXD014038-P<patient>-<R|L><n>",
+    "rule": "sample",
+    "status": "unresolved",
+    "note": "The chosen value keeps one source name per file (P12-R1, R2, L1, L2). No source read says whether JN-D1/D2 and JN-E1/E2 are separate membranes or repeats of one membrane per eye; no technical replicate relationship is asserted either. The submitter or the article full text could settle it."
+   }
   },
   {
    "id": "org",
@@ -113,20 +138,52 @@
    "location": "characteristics[biological replicate] rows 1-24",
    "value": "1-5 (patients 6-10), 1-3 (patients 11-13)",
    "source_ids": [
-    "si_xlsx"
+    "si_xlsx",
+    "preprint"
    ],
-   "evidence": "Numbering of the children within each group, from the Table S1 patient numbers. Membranes of one child share the number."
+   "evidence": "Numbering of the children within each group, from the Table S1 patient numbers. Membranes of one child share the number. The preprint (doi:10.1101/648600, Table 1) independently gives 5 ZIKV and 3 ZIKV-CZS children; it names no files, so the assignment of files to children rests on the inference under 'ind'."
   },
   {
    "id": "dis",
-   "location": "characteristics[disease] rows 1-14 and 15-24",
-   "value": "Zika virus infectious disease (rows 1-14); Zika virus congenital syndrome (rows 15-24)",
+   "location": "characteristics[disease] rows 1-14",
+   "value": "Zika virus infectious disease",
    "source_ids": [
     "raw",
     "si_xlsx",
-    "abstract"
+    "abstract",
+    "preprint"
    ],
-   "evidence": "Raw sample name is 'Child ZIKV ...' for files 03280-03293 and 'Child ZIKV-CZS ...' for 03294-03303. Table S1 legend: Zikv = infected by Zika without clinical characteristics; ZikvCZS = infected by Zika with several clinical characteristics. PRIDE's project-level 'viral infectious disease' is less specific."
+   "evidence": "Raw sample name is 'Child ZIKV ...' for files 03280-03293. Table S1 legend: Zikv = 'Infected by Zika without clinical characteristics'. The sources do not agree on infection status: the preprint (Table 1) gives 'Zika congenital infection: N' for all 5 of these children while also giving 'ZIKV exposition: Y' and describing the group in the table legend as 'children infected by Zika virus during gestation and without Congenital Zika Syndrome'; its text and the published abstract speak of exposure during gestation. PRIDE's project-level 'viral infectious disease' is less specific.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "si_xlsx",
+      "locator": "Table S1 legend",
+      "value": "Zika virus infectious disease"
+     },
+     {
+      "source_id": "preprint",
+      "locator": "Table 1, row 'Zika congenital infection', Zikv column",
+      "value": "no Zika congenital infection (N = 5 of 5)"
+     }
+    ],
+    "chosen": "Zika virus infectious disease",
+    "rule": "sample",
+    "status": "unresolved",
+    "note": "The value follows the published per-sample table (Table S1), which ranks above preprint text, but the preprint table speaks against it for these 5 children. A person should decide whether they were infected or only exposed; the article full text or the submitter could settle it."
+   }
+  },
+  {
+   "id": "dis-czs",
+   "location": "characteristics[disease] rows 15-24",
+   "value": "Zika virus congenital syndrome",
+   "source_ids": [
+    "raw",
+    "si_xlsx",
+    "abstract",
+    "preprint"
+   ],
+   "evidence": "Raw sample name is 'Child ZIKV-CZS ...' for files 03294-03303. Table S1 legend: ZikvCZS = 'Infected by Zika with several clinical characteristics'. The preprint (Table 1) gives 'Zika congenital infection: Y' and 'Microcephaly: Y' for all 3 of these children."
   },
   {
    "id": "fv",
@@ -135,36 +192,74 @@
    "source_ids": [
     "raw",
     "si_xlsx",
-    "abstract"
+    "abstract",
+    "preprint"
    ],
-   "evidence": "The study compares control, ZIKV-exposed and ZIKV/CZS infants; only the latter two groups are deposited."
+   "evidence": "The study compares control, ZIKV-exposed and ZIKV/CZS infants; only the latter two groups are deposited. Rows 1-14 carry the unresolved infection-status conflict recorded under claim 'dis'."
   },
   {
    "id": "age",
    "location": "characteristics[age] rows 1-24",
    "value": "not available",
    "source_ids": [
-    "si_xlsx"
+    "si_xlsx",
+    "preprint"
    ],
-   "evidence": "No per-child age in Table S1."
+   "evidence": "No per-child age in Table S1. The preprint (Table 1) gives only group means (ZIKV 22.4 +/- 3.5, ZIKV-CZS 22.3 +/- 4.2 months)."
   },
   {
    "id": "sex",
    "location": "characteristics[sex] rows 1-24",
    "value": "not available",
    "source_ids": [
-    "si_xlsx"
+    "si_xlsx",
+    "preprint"
    ],
-   "evidence": "No per-child sex in Table S1."
+   "evidence": "No per-child sex in Table S1. The preprint (Table 1) gives only group counts (ZIKV 3 M, 2 F; ZIKV-CZS 2 M, 1 F)."
   },
   {
    "id": "dev",
    "location": "characteristics[developmental stage] rows 1-24",
-   "value": "infant",
+   "value": "child",
    "source_ids": [
+    "si_xlsx",
+    "raw",
+    "preprint",
     "abstract"
    ],
-   "evidence": "Abstract: 'infants exposed to ZIKV during gestation'. Table S1 and raw headers say 'child'."
+   "evidence": "Table S1 column SAMPLE reads 'child' on every row and all 24 raw sample names start with 'Child'. The preprint (Table 1) gives age at sample collection as 22.4 +/- 3.5 months (ZIKV, n=5) and 22.3 +/- 4.2 months (ZIKV-CZS, n=3); with these means, SDs and group sizes no child can have been younger than 12 months. The abstract and preprint nevertheless call the cohort 'infants'.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "si_xlsx",
+      "locator": "Table S1, column SAMPLE",
+      "value": "child"
+     },
+     {
+      "source_id": "abstract",
+      "value": "infant"
+     },
+     {
+      "source_id": "preprint",
+      "locator": "Patient cohort: 'This study comprises 13 infants'",
+      "value": "infant"
+     }
+    ],
+    "chosen": "child",
+    "rejected": [
+     {
+      "source_id": "abstract",
+      "value": "infant"
+     },
+     {
+      "source_id": "preprint",
+      "value": "infant"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The per-sample table and raw sample names say child, and the reported ages at collection are above the infant range (under 12 months). 'Infants' is read as the paper's general wording for the cohort exposed during gestation."
+   }
   },
   {
    "id": "ind",
@@ -172,10 +267,11 @@
    "value": "P6-P13",
    "source_ids": [
     "si_xlsx",
+    "preprint",
     "raw",
     "pd_table"
    ],
-   "evidence": "INFERRED. Table S1 gives patient numbers but no file names. Its rows, taken in order, reproduce the eye sequence of the raw files in acquisition order for all 14 ZIKV files (P6: R; P7: R,R,L; P8: R,R,L,L,R,L; P9: R,L; P10: R,L), with D = right (direita) and E = left (esquerda). For ZIKV-CZS, Table S1 has 8 rows (P11 R,L; P12 R,L; P13 R,L,R,L) against 10 files; this matches once the two F-columns absent from Table S3 (F30, F33, taken to be JN-D1 and JN-E2) are left out. Alternative: one individual per file-name code (10 codes) - rejected in favour of the publication table, but it affects AP/AT (P8) and SM/SPM (P13).",
+   "evidence": "INFERRED. Table S1 gives patient numbers but no file names. Its rows, taken in order, reproduce the eye sequence of the raw files in acquisition order for all 14 ZIKV files (P6: R; P7: R,R,L; P8: R,R,L,L,R,L; P9: R,L; P10: R,L), with D = right (direita) and E = left (esquerda). For ZIKV-CZS, Table S1 has 8 rows (P11 R,L; P12 R,L; P13 R,L,R,L) against 10 files; this matches once the two F-columns absent from Table S3 (F30, F33, taken to be JN-D1 and JN-E2) are left out. Alternative: one individual per file-name code (10 codes) - rejected in favour of the publication table, but it affects AP/AT (P8) and SM/SPM (P13). The preprint (doi:10.1101/648600, Patient cohort and Table 1) independently gives 5 ZIKV and 3 ZIKV-CZS children, membranes per child of 1,2,2,3,6 (ZIKV, 14 in total) and 2,2,4 (ZIKV-CZS, 8 in total), and states that each membrane sample was analysed separately; these agree with Table S1 for P6-P13. It gives no patient numbers or file names, so which file belongs to which child, including the AP/AT and SM/SPM pairing, remains inferred. Its 8 ZIKV-CZS membranes do not account for the 2 further ZIKV-CZS runs deposited.",
    "conflict": {
     "observations": [
      {
@@ -384,13 +480,14 @@
   }
  ],
  "limitations": [
-  "The article full text is closed access; only the abstract and the figshare supplements were read.",
-  "No source maps Table S1 patients to file names: characteristics[individual] and biological replicate rest on row-order correspondence, and Table S1 puts AP with AT (P8) and SM with SPM (P13) although their file-name codes differ.",
+  "The article full text is closed access; read were the abstract, the figshare supplements and the bioRxiv preprint (doi:10.1101/648600, version 1, not peer reviewed).",
+  "No source maps Table S1 patients to file names: characteristics[individual] and biological replicate rest on row-order correspondence. The preprint corroborates the child counts and membranes per child but names no files, so the pairing of AP with AT (P8) and SM with SPM (P13), whose file-name codes differ, remains inferred.",
   "Only the 14 ZIKV and 10 ZIKV-CZS files are deposited; the control group of the publication is absent (PRIDE partial submission).",
   "Table S3 omits search columns F30 and F33 (ZIKV-CZS) and F11 (control); the two omitted ZIKV-CZS runs are annotated like the others.",
   "Search mass tolerances are not reported anywhere readable; the columns are left out (the 10 ppm in the raw method is the dynamic exclusion window).",
-  "Membranes from the same eye (D1/D2, E1/E2) are treated as distinct samples, following the Table S1 membrane list and distinct vials; no technical replicate numbering is asserted.",
-  "Dynamic exclusion differs between PRIDE text (30 s) and raw method (20 s); no SDRF column carries it."
+  "Files from the same eye (D1/D2, E1/E2) carry distinct source names. For P7 and P8 this agrees with the Table S1 membrane list under the inferred file mapping; for P12 (rows 17-20) it does not: Table S1 lists two membranes and four files are deposited, so four distinct samples are not established there and the names rest on file names and vials only. No technical replicate numbering is asserted.",
+  "Dynamic exclusion differs between PRIDE text (30 s) and raw method (20 s); no SDRF column carries it.",
+  "Infection status of the ZIKV group (rows 1-14) is disputed between sources: Table S1 says infected, the preprint table says no Zika congenital infection. characteristics[disease] and factor value[disease] follow Table S1 pending review by a person."
  ],
  "unavailable": [
   {
@@ -420,6 +517,30 @@
    "reason": "follows individual",
    "candidate_sources": [
     "submitter"
+   ]
+  },
+  {
+   "column": "characteristics[disease]",
+   "reason": "rows 1-14: Table S1 legend says infected by Zika; preprint Table 1 says 'Zika congenital infection: N'",
+   "candidate_sources": [
+    "article full text",
+    "submitter"
+   ]
+  },
+  {
+   "column": "factor value[disease]",
+   "reason": "rows 1-14: Table S1 legend says infected by Zika; preprint Table 1 says 'Zika congenital infection: N'",
+   "candidate_sources": [
+    "article full text",
+    "submitter"
+   ]
+  },
+  {
+   "column": "source name",
+   "reason": "rows 17-20 (P12): four files but two membranes in Table S1; distinct samples not established",
+   "candidate_sources": [
+    "submitter",
+    "article full text"
    ]
   }
  ]

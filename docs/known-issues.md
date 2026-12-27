@@ -51,6 +51,7 @@ that is not complete and cannot be unpacked in the normal way.
 | PXD057999 | 1: `ErSO230531_ClapIL6_8_J15_CALPRO_A50802_RD8_1_10863.d.7z` (`PXD057999-Sample-30`) | 36 | One of eight runs of the day 15 calprotectin group | The 7z start header gives an end header with offset 0 and size 0, so the archive has no file list. The size is 7,255,060,674 bytes, against 14,931,261,384 bytes for run 9 of the same group. The submitters' DIA-NN log (`report.log.txt`) shows that the search used this run, so the original data were readable |
 | PXD021022 | 1: `P16186-10.raw` | 19 | SCX fraction 10 of 20 for all eight iTRAQ samples | The file ends after 1,014,892 bytes; the other 19 files have 448 to 608 MB. It starts with a valid Thermo signature, but only the first part of the run is there. The deposited search file (`.msf`) records 465,513 kB for the same file, so the search used the complete file |
 | PXD020164 | 2: `BRAVE_FF_Saliva_211_P_16Nov19_Merry_19-09-02.raw`, `BRAVE_FF_Saliva_213_P_16Nov19_Merry_19-09-02.raw` | 20 | The post-exercise run of donors 11 and 13, so two of 11 pre/post pairs | Both files start with a valid Thermo signature, but the end is missing. They have 223,724,557 and 110,903,296 bytes, against 600 to 653 MB for the other 20 files. The run header address in the file is after the end of the file (573,636,928 and 596,491,664). The deposited `msms.txt` has matches over the full gradient of both runs, so the search used complete files |
+| PXD036068 | 1: `QE_02858_20210219_RQ026_2021_HUVEC_COVID120hN2_precolumn_002.raw` | 22 | The second injection of one sample (SARS-CoV-2 exposure, 120 h, replicate N2). The first injection of the same vial is intact | The file starts with a valid Thermo signature and has a complete instrument method. The data end at byte 317,456,383. After that, all blocks that were read hold only zero bytes. The file has 21,891,249,376 bytes, against 1.1 to 1.5 GB for the other 22 files. The deposited MaxQuant table (`MQ_proteinGroups_120h.txt`) has 8,966 MS/MS counts for this run, near the 9,034 of the first injection, so the search used an intact file |
 
 How this was checked: the first 4 kB and eight 16 kB blocks spread over each `.raw` file
 were read over HTTP from the PRIDE FTP mirror, for all 48 runs of PXD054693 and all 9 runs
@@ -62,6 +63,9 @@ For PXD021022, the sizes of all 20 `.raw` files on the PRIDE FTP mirror were com
 the truncated file was read in full.
 For PXD020164, the first 60 kB of all 22 `.raw` files were read over HTTP, and the run header
 address was compared with the file size. The files were not read in full.
+For PXD036068, 17 blocks of 2 MB between byte 600,000,000 and the end of the damaged file were
+read over HTTP, and the end of the data was found with a binary search. For each of the other 22
+files, blocks at 30, 60 and 99 % of the file hold normal data. The files were not read in full.
 
 Resolution: the submitters re-deposit the damaged files. Until then these runs cannot be
 reprocessed.
@@ -118,6 +122,23 @@ the PRIDE FTP mirror; of the `.raw` file only the first 4 kB were read. No other
 `summary.txt` has 0 MS/MS spectra.
 
 Resolution: none expected; the run has to be left out of identification and quantification.
+
+## Major: fraction run that mostly repeats the preceding fraction
+
+Category: `suspected-carry-over`. The run is assigned its fraction by vial position, but it
+has few identifications and most of them are shared with the run of the fraction before it.
+The SDRF keeps the rows. A pipeline should not use the listed run as a measurement of that
+fraction.
+
+| Dataset | Run | SDRF says | What the search results show |
+|---|---|---|---|
+| PXD011653 (`PXD011653-fractionated.sdrf.tsv`) | `a09586.raw` (6 rows) | IT-MS3 method, fraction 4 | 468 peptides, against 4,800 to 5,300 in the runs of the neighbouring fractions; 340 of them are also in `a09585.raw` (fraction 3) |
+
+How this was checked: peptides with rank 1 and `passThreshold="true"` were compared between
+the deposited mzIdentML files of `a09584` to `a09587`. That this is carry-over after a
+failed injection is an inference; no source says so.
+
+Resolution: the submitters confirm what was injected.
 
 ## Major: labelled experiment annotated as a single label-free sample
 
@@ -229,6 +250,29 @@ the publication. No source states how the two compound numbers relate.
 
 Resolution: the submitters confirm the compound applied in the nine runs.
 
+## Major: one fraction split over two files that share the MS1 survey
+
+Category: `split-acquisition`. One LC-MALDI fraction is deposited as two files, each with
+its own MS/MS acquisition and both with the same MS1 survey. The SDRF gives both the same
+fraction and replicate numbers, so the two rows of each label channel differ only in
+`comment[data file]` and `comment[run identifier]`. `parse_sdrf convert-openms` does not use
+`comment[run identifier]`: it gives both files the same fraction group, fraction and label.
+A pipeline should treat the two files as one fraction and handle the shared MS1 spectra
+explicitly (count them once), or leave both files out where it cannot represent this. They
+are not two fractions or two replicates.
+
+| Dataset | Files | Fraction | MS/MS job run | Shared MS1 |
+|---|---|---|---|---|
+| PXD002693 (`PXD002693-lysate.sdrf.tsv`) | `Spombe_try_i_P2F3R3_1_a.mzML`, `Spombe_try_i_P2F3R3_1_b.mzML` | 3 | a: 50 (spots 984 to 1097), b: 51 (spots 1097 to 1461) | job run 47, 490 spectra (spots 981 to 1470) in each file |
+
+How this was checked: the spectrum ids (`jobRun`, `spotLabel`) and peak arrays of both
+mzML files from the PRIDE FTP mirror were compared, and the SDRF was converted with
+`parse_sdrf convert-openms`. The deposited search result `Spombe_try_i_P2F3R3_1.xml` lists
+both MS/MS job runs.
+
+Resolution: the fraction number needs nothing from the submitters; a pipeline has to handle
+the two files together.
+
 ## Moderate: PRIDE instrument field contradicts the raw file
 
 Category: `repository-instrument-mismatch`. PRIDE's project-level instrument names a
@@ -286,12 +330,16 @@ A pipeline can use all rows of the SDRF, but should not add the listed `.raw` fi
 | Dataset | Replicate without a row | Raw file that is not listed | Runs in the SDRF | Evidence |
 |---|---|---|---|---|
 | PXD024759 | 5_1_3 (missed abortion, 4% SDS, replicate 3 of 3) | `070218PNA_18_5_1_3.raw` (60,857,246 B) | 42 | The `.raw` header gives the original name `070218PNA_18.raw` and the date 2018-02-23. The file has 20,552 MS1 scans and no MS2 scan. The titles in the deposited peak list `191218PNA18_5_1_3.mgf` name `191218PNA18.raw`, which is not in the deposit. The MS1 scans of the `.raw` file contain the MS2 precursors of the peak list only at the level of chance (7.1%, control 8.1%) |
+| PXD032918 | second injection of the succinyl-enriched TMT sample | `PTM_Lopit_rep2_Succinyl2.raw` (1,951,112,966 B) | 21 | The file is a copy of `PTM_Lopit_rep2_Succinyl1.raw`: the PRIDE checksum list gives the MD5 `8de84e03be25ef3aa652816773744a1f` for both, the sizes are equal, and the header of both gives the original name `PTM_Lopit_rep2_Succinyl1.raw`. The input table in the deposited search `PTM_Lopit_Succinyl_rerun_2022.msf` lists another `PTM_Lopit_rep2_Succinyl2.raw` (1,902,142,284 B, created on 2019-08-27) |
 
 How this was checked: the `.raw` file was read in full from the PRIDE FTP mirror. The original
 names in the headers of all raw files, and the first and last spectrum titles of all 44 peak
-lists, were compared with the deposited file names.
+lists, were compared with the deposited file names. For PXD032918, the MD5 checksums from
+PRIDE, the file sizes, the names in the headers and the input tables of the two deposited `.msf`
+files were compared.
 
-Resolution: the submitters deposit `191218PNA18.raw`.
+Resolution: the submitters deposit `191218PNA18.raw` (PXD024759) and the original
+`PTM_Lopit_rep2_Succinyl2.raw` (PXD032918).
 
 ## Moderate: deposited SDRF is internally inconsistent
 

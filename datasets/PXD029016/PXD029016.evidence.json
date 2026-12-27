@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD029016.sdrf.tsv",
-  "artifact_sha256": "f8252a17cc30b6f6d9974cf9dc4e78f844d29ecba8c2420957b6f4419cbd4f77",
+  "artifact_sha256": "a317d6bd2cb1834b20fefff38a8c40ea430f54bee10d12424ecd40eba0717d9f",
   "dataset": "PXD029016",
   "sources": [
     {
@@ -51,6 +51,26 @@
       "id": "wiff-instrument",
       "kind": "raw-file",
       "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/07/PXD029016/ (instrument entry 'Component ID' in the Log stream of 45 of 45 deposited .wiff files, read by HTTP range requests on 2026-12-23)"
+    },
+    {
+      "id": "cellosaurus-live-CVCL_0027",
+      "kind": "ontology",
+      "location": "https://api.cellosaurus.org/cell-line/CVCL_0027?format=txt (read 2026-12-27)"
+    },
+    {
+      "id": "cell-lines-template",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/sdrf-templates (cell-lines/1.1.0/cell-lines.yaml)"
+    },
+    {
+      "id": "hepg2-2009",
+      "kind": "publication",
+      "location": "PMID 19751877, https://doi.org/10.1016/j.humpath.2009.07.003 (Hep G2 is a hepatoblastoma-derived cell line)"
+    },
+    {
+      "id": "atcc-hb-8065",
+      "kind": "ontology",
+      "location": "https://www.atcc.org/products/hb-8065 (read 2026-12-27)"
     }
   ],
   "claims": [
@@ -158,26 +178,6 @@
         "manuscript": "line 118: '... proteins with their presence in minimum two biological replicates.'"
       },
       "id": "characteristics_biological_replicate"
-    },
-    {
-      "location": "characteristics[disease] rows 1-45",
-      "value": "hepatocellular carcinoma",
-      "source_ids": [
-        "manuscript",
-        "ols"
-      ],
-      "evidence": "The publication names the model 'hepatocellular carcinoma (HepG2) cells' and the study is about PA-induced hepatocellular carcinoma cell death. Note: Cellosaurus describes Hep-G2 as derived from a hepatoblastoma; the publication's description is used (see uncertainties).",
-      "locators": {
-        "manuscript": "line 82: 'Hepatocellular carcinoma (HepG2) cells treated with PA recapitulate the global lipotoxic responses...' and title '...palmitic acid-induced hepatocellular carcinoma cell death'",
-        "ols": "MONDO:0007256 hepatocellular carcinoma"
-      },
-      "scope": {
-        "column": "characteristics[disease]",
-        "basis": "direct",
-        "all_rows": true,
-        "expected_rows": 45
-      },
-      "id": "characteristics_disease"
     },
     {
       "location": "characteristics[cell line] rows 1-45",
@@ -726,6 +726,65 @@
         "files": "files.json files: PH0H*, PH6H*, PH12H*, PH18H*, PH24H*"
       },
       "id": "factor_value_sampling_time"
+    },
+    {
+      "id": "disease-hepg2",
+      "location": "characteristics[disease], all rows",
+      "value": "hepatoblastoma",
+      "source_ids": [
+        "cellosaurus-live-CVCL_0027",
+        "cell-lines-template",
+        "hepg2-2009",
+        "atcc-hb-8065",
+        "manuscript"
+      ],
+      "evidence": "Correction of 2026-12-27: the earlier value was 'hepatocellular carcinoma'. HepG2 (CVCL_0027) comes from a hepatoblastoma: Cellosaurus says so and marks the older classification as hepatocellular carcinoma as wrong, on the evidence of PMID 19751877. The ATCC still files the line under hepatocellular carcinoma and mentions the other view; for the origin of a line Cellosaurus goes before the cell bank. The column is defined as 'Disease state of the donor tissue from which the cell line was established' (cell-lines template), so the origin of the line decides and not how a study calls it. The claim before this correction rested on: The publication names the model 'hepatocellular carcinoma (HepG2) cells' and the study is about PA-induced hepatocellular carcinoma cell death.",
+      "locators": {
+        "cellosaurus-live-CVCL_0027": "DI NCIt; C3728, Hepatoblastoma",
+        "cell-lines-template": "characteristics[disease]: 'Disease state of the donor tissue from which the cell line was established'",
+        "hepg2-2009": "title; B. B. Knowles is an author of this letter and of the paper that describes the line (PMID 233137)",
+        "atcc-hb-8065": "'isolated from a hepatocellular carcinoma of a 15-year-old'; 'also referred as hepatoblastoma cell line (PubMed: 19751877)'",
+        "manuscript": "line 82: 'Hepatocellular carcinoma (HepG2) cells treated with PA recapitulate the global lipotoxic responses...' and title '...palmitic acid-induced hepatocellular carcinoma cell death'"
+      },
+      "scope": {
+        "column": "characteristics[disease]",
+        "all_rows": true,
+        "expected_rows": 45,
+        "basis": "direct"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "cellosaurus-live-CVCL_0027",
+            "locator": "DI NCIt C3728",
+            "value": "Hepatoblastoma"
+          },
+          {
+            "source_id": "atcc-hb-8065",
+            "locator": "HB-8065 (HepG2), description and disease",
+            "value": "hepatocellular carcinoma"
+          },
+          {
+            "source_id": "manuscript",
+            "locator": "line 82: 'Hepatocellular carcinoma (HepG2) cells treated with PA recapitulate the global lipotoxic responses...' and title '...palmitic acid-induced hepatocellular carcinoma cell death'",
+            "value": "hepatocellular carcinoma"
+          }
+        ],
+        "chosen": "hepatoblastoma",
+        "rejected": [
+          {
+            "source_id": "atcc-hb-8065",
+            "value": "hepatocellular carcinoma"
+          },
+          {
+            "source_id": "manuscript",
+            "value": "hepatocellular carcinoma"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The order for the origin of a cell line: Cellosaurus goes before the cell bank and before the wording of a study."
+      }
     }
   ],
   "limitations": [
@@ -743,11 +802,6 @@
       "column": "comment[dissociation method]",
       "reason": "No source states the activation type; TripleTOF 5600 IDA with iTRAQ settings normally implies CID, but no consulted text says so, so the cell stays 'not available'.",
       "candidate_sources": "deposited PH*.wiff / PH*.mgf files (instrument method, MS/MS activation), ProteinPilot group files F000045-F000059.dat"
-    },
-    {
-      "column": "characteristics[disease]",
-      "reason": "The publication calls the model hepatocellular carcinoma, while Cellosaurus describes Hep-G2 (CVCL_0027) as derived from a hepatoblastoma; the publication's wording was used.",
-      "candidate_sources": "Cellosaurus CVCL_0027 record vs. manuscript lines 82 and title"
     },
     {
       "column": "characteristics[biological replicate] / comment[technical replicate]",

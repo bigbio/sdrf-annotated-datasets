@@ -4,8 +4,9 @@
 The draft SDRF assigns biological replicates 1-5 from the experiment numbers of the deposited `.msf` search
 results. These show five groups of files per condition, not five independent cultures. The paper (PMID
 31058231) says the proteomic analyses were performed "in quintuplicates" without saying whether these are
-biological or technical, and reports three independent experiments for other assays. `characteristics[biological
-replicate]` does not allow `not available`, so the value cannot be left unknown.
+biological or technical, and reports three independent experiments for other assays. The specification allows
+leaving `characteristics[biological replicate]` out, but then each distinct source name counts as a distinct
+biological sample, so the draft's ten source names would make the same unsupported claim.
 
 ## What would unblock it
 A statement from the authors of which culture each gel lane came from, and which aerated group pairs with

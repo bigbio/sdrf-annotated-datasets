@@ -13,3 +13,11 @@ settle the limited-proteolysis protease, which is not listed in the SDRFs.
 
 ## State
 Partial SDRFs; they have not been independently reviewed.
+
+## Unconfirmed sample identities
+Some deposited file names disagree with the names in the raw headers: IP812-819 (header IP312-319),
+DIA IP820-823 (IP320-323), IP875/876 (IP875b1/b2), DIA IP898-901 (IP902-905) and DIA IP637
+(IP636_DIA2). The SDRFs take `source name` from the deposited name. It is not known which name is
+right, so for these rows the sample identity, the DDA-DIA sharing of a source name and the technical
+replicate number must not be relied on. More generally, DDA and DIA runs share a source name on the
+IP number in the file name only. The authors' run list would settle both.

@@ -1,5 +1,5 @@
 {
-  "artifact_sha256": "c58c8c161cf4a23ba330359fb49b3bb1598374e0b31e5e0569ed2de33dde98b8",
+  "artifact_sha256": "b648bd505f5a3c3430d9e831e7d2afe3fc34dc96f410094dfe437a8d20f1fe87",
   "sources": [
     {
       "id": "pride",
@@ -15,6 +15,21 @@
       "id": "raw",
       "kind": "raw-file",
       "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD010745/Cell_SK-N-AS.rar"
+    },
+    {
+      "id": "raw_cell_dz",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD010745/Cell_SK-N-DZ.rar"
+    },
+    {
+      "id": "raw_xeno_as",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD010745/Xenograft_SK-N-AS.rar"
+    },
+    {
+      "id": "raw_xeno_dz",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD010745/Xenograft_SK-N-DZ.rar"
     },
     {
       "id": "paper",
@@ -117,12 +132,12 @@
     },
     {
       "location": "characteristics[sampling site] all rows",
-      "value": "bone marrow",
+      "value": "bone marrow (cell culture rows); not available (xenograft rows)",
       "source_ids": [
         "cello",
         "cello2"
       ],
-      "evidence": "site of origin of the line"
+      "evidence": "Bone marrow is the site of origin of both cell lines. No source read gives a collection site for the xenograft tumours."
     },
     {
       "location": "characteristics[material type] all rows",
@@ -450,11 +465,39 @@
     },
     {
       "location": "comment[ms1 scan range] all rows",
-      "value": "350m/z-1500m/z",
+      "value": "300m/z-1600m/z",
       "source_ids": [
+        "raw",
+        "raw_cell_dz",
+        "raw_xeno_as",
+        "raw_xeno_dz",
         "pride"
       ],
-      "evidence": "survey scans m/z 350-1500"
+      "evidence": "Method text in the header of all 160 raw files: 'FTMS + p norm o(300.0-1600.0)'. The PRIDE protocol gives m/z 350-1500.",
+      "id": "ms1range-1",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw",
+            "locator": "method text, scan event 1",
+            "value": "300m/z-1600m/z"
+          },
+          {
+            "source_id": "pride",
+            "locator": "data processing protocol",
+            "value": "m/z 350-1500"
+          }
+        ],
+        "chosen": "300m/z-1600m/z",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "m/z 350-1500"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved"
+      }
     },
     {
       "location": "comment[sdrf version] all rows",
@@ -519,7 +562,7 @@
   "limitations": [
     "The article (Huang et al. 2019) is paywalled; only its supplement was read. Niclosamide concentration and duration for the cultured cells are not recorded; the in vivo duration is not encoded.",
     "The in vivo control was vehicle (composition not given in the supplement); the control of the cultured cells is not described.",
-    "Raw headers were read for one file per archive; acquisition dates are not encoded.",
+    "The MS1 scan range was read from the header of every raw file; other header values were read for one file per archive; acquisition dates are not encoded.",
     "sdrf-tools build does not accept dimethyl labels as channels: the table is the concatenation of one build per label (work/build.py)."
   ],
   "uncertainties": [

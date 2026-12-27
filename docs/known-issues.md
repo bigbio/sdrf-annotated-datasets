@@ -50,6 +50,7 @@ that is not complete and cannot be unpacked in the normal way.
 | PXD070325 (`PXD070325-phospho.sdrf.tsv`) | 2: `MIAPaCa2_Phosphoproteomics_siRNA1_1.raw`, `MIAPaCa2_Phosphoproteomics_siRNA2_3.raw` | 7 | One of three replicates in each of the two siRNA groups | No Thermo signature at the start of the file. Size and checksum equal the submitters' own checksum list, so the files were damaged before the upload |
 | PXD057999 | 1: `ErSO230531_ClapIL6_8_J15_CALPRO_A50802_RD8_1_10863.d.7z` (`PXD057999-Sample-30`) | 36 | One of eight runs of the day 15 calprotectin group | The 7z start header gives an end header with offset 0 and size 0, so the archive has no file list. The size is 7,255,060,674 bytes, against 14,931,261,384 bytes for run 9 of the same group. The submitters' DIA-NN log (`report.log.txt`) shows that the search used this run, so the original data were readable |
 | PXD021022 | 1: `P16186-10.raw` | 19 | SCX fraction 10 of 20 for all eight iTRAQ samples | The file ends after 1,014,892 bytes; the other 19 files have 448 to 608 MB. It starts with a valid Thermo signature, but only the first part of the run is there. The deposited search file (`.msf`) records 465,513 kB for the same file, so the search used the complete file |
+| PXD020164 | 2: `BRAVE_FF_Saliva_211_P_16Nov19_Merry_19-09-02.raw`, `BRAVE_FF_Saliva_213_P_16Nov19_Merry_19-09-02.raw` | 20 | The post-exercise run of donors 11 and 13, so two of 11 pre/post pairs | Both files start with a valid Thermo signature, but the end is missing. They have 223,724,557 and 110,903,296 bytes, against 600 to 653 MB for the other 20 files. The run header address in the file is after the end of the file (573,636,928 and 596,491,664). The deposited `msms.txt` has matches over the full gradient of both runs, so the search used complete files |
 
 How this was checked: the first 4 kB and eight 16 kB blocks spread over each `.raw` file
 were read over HTTP from the PRIDE FTP mirror, for all 48 runs of PXD054693 and all 9 runs
@@ -59,6 +60,8 @@ HTTP from the PRIDE FTP mirror, and the acquisition metadata were read from the 
 archives. The archives were not read in full.
 For PXD021022, the sizes of all 20 `.raw` files on the PRIDE FTP mirror were compared, and
 the truncated file was read in full.
+For PXD020164, the first 60 kB of all 22 `.raw` files were read over HTTP, and the run header
+address was compared with the file size. The files were not read in full.
 
 Resolution: the submitters re-deposit the damaged files. Until then these runs cannot be
 reprocessed.
@@ -221,6 +224,7 @@ SDRF records the model in the header.
 | PXD044136 | Q Exactive HF | Q Exactive Plus | `P20180400209_PP.raw` | Header states the full model field (`Q Exactive Plus - Orbitrap MS`) |
 | PXD047407 | Q Exactive HF | Q Exactive Plus | `21082002_YYM_LASV-Z.raw` | Header states the full model field (`Q Exactive Plus - Orbitrap MS`) |
 | PXD051024 | Q Exactive HF | Orbitrap Fusion Lumos | `20220810_ZKhan_sample_C.raw.raw` | The paper also states Q Exactive HF; needs confirmation by the submitter |
+| PXD020164 | Q Exactive HF | Q Exactive Plus | all 22 `.raw` files | Header states the full model field (`Q Exactive Plus - Orbitrap MS`); the paper says only Q-Exactive |
 
 How this was checked: the first 256 KB of each `.raw` file was read over HTTP from the
 PRIDE FTP mirror and decoded as UTF-16-LE. The instrument model is written in the

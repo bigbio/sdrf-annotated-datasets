@@ -25,5 +25,5 @@ The submitting lab or corresponding author confirming:
 - PMID 36369429, DOI 10.1038/s41467-022-34529-6, PMC9652315 (full text, Supplementary Information, reporting summary, peer review file, numeric source data)
 
 ## Limitations
-- The duplicate/already-annotated check is partial: the local checkout has no PXD026181 under datasets/ or sandbox/, but `sdrf-tools curated` failed (truncated GitHub listing). Open PRs and claims were not checked.
+- Duplicate and claim check (2026-12-27): no PXD026181 under datasets/ or sandbox/ on main; none of the open pull requests changed a file of this accession or named it; the only claim on issue #8722 naming it is the one for this annotation round. `sdrf-tools curated` itself failed (truncated GitHub listing).
 - The source-data blot slides were not read.

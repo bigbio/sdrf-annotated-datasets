@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD008187.sdrf.tsv",
- "artifact_sha256": "e21b66963528a54e9c4a661e0f1c3d9e60cfde35c0d98153c79808e12594cdf7",
+ "artifact_sha256": "c36fa3d5c56fb21f45a6607bb290bb031bbc1de9632766728e9d9a7026cb41df",
  "dataset": "PXD008187",
  "sources": [
   {
@@ -66,6 +66,12 @@
    "id": "spec",
    "kind": "specification",
    "location": "sdrf-skills spec/sdrf-proteomics (v2.0.0; templates ms-proteomics v2.0.0, vertebrates v1.1.0)"
+  },
+  {
+   "id": "mht",
+   "kind": "search-output",
+   "location": "PXD008187 SPERM_24.zip, member SPERM_24/673.mht (Mascot protein view)",
+   "sha256": "c03c6e4d6e4f731c661320c3a2ddb3bfc6ba28b3833c4f6f8873aa6a0fdcba47"
   }
  ],
  "claims": [
@@ -420,18 +426,51 @@
   {
    "id": "c32",
    "location": "comment[fragment mass tolerance] row 17",
-   "value": "not applicable",
+   "value": "0.7 Da",
    "source_ids": [
+    "pride",
+    "paper",
+    "mht",
+    "raw",
     "dat"
    ],
-   "evidence": "SPERM_24.dat: SEARCH=PMF, ITOL and ITOLU empty; SPERM_24.mgf holds only an MS peak list, no MS/MS ions. The PRIDE protocol and paper tolerances are general statements and do not describe this search."
+   "evidence": "PRIDE data processing protocol: peptide masses and fragmentation spectra were submitted via BioTools to Mascot 2.4 with fragment mass tolerance 0.7 Da. The 59 deposited MS/MS ion searches of the other runs state ITOL=0.7 Da. SPERM_24.zip holds 13 LIFT MS/MS spectra and 673.mht, a Mascot protein view with peptide ion scores, so an MS/MS search of this run was made; 673.mht states enzyme and modifications but no tolerance. SPERM_24.dat is a peptide mass fingerprint search (SEARCH=PMF, ITOL empty) and does not describe the MS/MS search. The value therefore rests on the depositor's protocol, not on search output of this run.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "value": "0.7 Da",
+      "locator": "dataProcessingProtocol"
+     },
+     {
+      "source_id": "paper",
+      "value": "0.5 Da",
+      "locator": "Methods, database search settings"
+     },
+     {
+      "source_id": "dat",
+      "value": "0.7 Da",
+      "locator": "ITOL in the 59 MS/MS ion searches (SEARCH=MIS) of the other runs; not a search of SPERM_24"
+     }
+    ],
+    "chosen": "0.7 Da",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "0.5 Da"
+     }
+    ],
+    "status": "unresolved",
+    "rule": "search",
+    "note": "The search-settings order ranks a deposited parameter file first, then paper Methods (0.5 Da), then the archive data-processing protocol (0.7 Da). No parameter file or search output of the SPERM_24 MS/MS search states a tolerance. The SDRF keeps 0.7 Da because the 59 deposited MS/MS searches of the other runs agree with the protocol, but those describe other runs, so the source order does not settle the value. The Mascot MS/MS result file (.dat) of spot 24 would."
+   }
   }
  ],
  "limitations": [
   "No source states which gel (and so which GF/PF pair) each spot was excised from; rows describe the 12-male pool of each experiment, so the good/poor freezability contrast is not encoded and there is no factor value column.",
   "Spot-number to file-number correspondence is inferred from matching numbering and search hits, not stated by the depositor.",
   "PRIDE marks the submission PARTIAL; sperm spot 42 (listed in Table 1) has no deposited file.",
-  "SPERM_24 was searched as a peptide mass fingerprint, so its fragment mass tolerance is not applicable (its raw archive does contain LIFT spectra). CRYOSUPERNATANT_16 was searched against a bony fishes database.",
+  "The only deposited .dat result for SPERM_24 is a peptide mass fingerprint search; its MS/MS search survives only as the protein view 673.mht inside SPERM_24.zip, which states no tolerance. CRYOSUPERNATANT_16 was searched against a bony fishes database.",
   "S2 and S3 label the last two gels \"Gel 3\" and \"Gel 4\" again, evidently meaning gels 5 and 6.",
   "Disease status and strain are not reported; comment[technical replicate] is omitted because each spot is a single archive with no stated repeats."
  ],
@@ -443,14 +482,13 @@
     "t1",
     "t2"
    ]
-  }
- ],
- "blockers": [
+  },
   {
-   "reason": "failed-review",
-   "detail": "Review did not pass after one repair: fragment mass tolerance on the SPERM_24.zip row is 'not applicable' although the archive holds MS/MS results.",
-   "unblock": "Set the value to 0.7 Da or 'not available' with a recorded uncertainty and review again.",
-   "unblock_by": "curator"
+   "column": "comment[fragment mass tolerance]",
+   "reason": "Row SPERM_24.zip: 0.7 Da is taken from the PRIDE protocol (matching the 59 other MS/MS searches); no search output of this run states it, and the article gives 0.5 Da.",
+   "candidate_sources": [
+    "depositor Mascot MS/MS result file (.dat) for spot 24"
+   ]
   }
  ]
 }

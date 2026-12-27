@@ -22,11 +22,17 @@ Use the same folder pattern as `datasets/`:
 `sandbox/{ACCESSION}/{ACCESSION}.sdrf.tsv` (and additional `.sdrf.tsv` files in that
 folder if needed).
 
+## Say why it is here
+
+Every new folder needs a `BLOCKED.md` with a `Reason:` code and an `Unblock:`
+line. CI checks this. See
+[Sandbox entries](../CONTRIBUTING.md#sandbox-entries).
+
 ## CI
 
 GitHub Actions **does not** require `sandbox/**/*.sdrf.tsv` to pass validation. It
-only enforces checks on paths under `datasets/`. Pushes that touch only `sandbox/`
-still trigger the workflow so the job can validate `datasets/` when both areas
+only validates SDRF files under `datasets/`; for a new folder here it checks
+`BLOCKED.md`. Pushes that touch only `sandbox/` still trigger the workflow so the job can validate `datasets/` when both areas
 change in one PR.
 
 ## Promoting a sandbox accession to `datasets/`

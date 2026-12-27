@@ -16,7 +16,9 @@ workflows). Follow its setup docs, then apply changes in this repository under
   **only when asked**.
 - **Canonical vs sandbox:** validated accessions belong in `datasets/`. If
   `parse_sdrf validate-sdrf` fails or the file is incomplete, use `sandbox/` (see
-  `sandbox/README.md`) until it passes locally.
+  `sandbox/README.md`) until it passes locally. A new
+  `sandbox/` folder needs a `BLOCKED.md` with `Reason:` and `Unblock:` lines (see
+  CONTRIBUTING.md, "Sandbox entries").
 - **Out of scope:** Changing the SDRF specification or templates here; that belongs
   in [`bigbio/proteomics-sample-metadata`](https://github.com/bigbio/proteomics-sample-metadata).
 

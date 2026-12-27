@@ -55,6 +55,41 @@ CI only blocks merges on validation failures under **`datasets/`**.
 6. CI will re-run validation on changed `.sdrf.tsv` files using **sdrf-pipelines
    from GitHub `main`**, and check the evidence manifest and provenance record.
 
+## Sandbox entries
+
+Every new folder under `sandbox/` needs a `BLOCKED.md` that says why it is not in
+`datasets/`. Put these two lines within its first 10 lines:
+
+```markdown
+# PXD000001 - BLOCKED
+
+Reason: no-channel-map
+Unblock: a table from the submitter that assigns each TMT channel to a sample
+```
+
+`Reason:` takes one code, or several separated by commas:
+
+| Code | Meaning |
+| --- | --- |
+| `no-sample-map` | runs cannot be assigned to samples |
+| `no-channel-map` | label channels (TMT, iTRAQ, SILAC) cannot be assigned to samples |
+| `replicates-unknown` | biological or technical replicates cannot be established |
+| `metadata-missing` | a required value has no source (enzyme, organism part, ...) |
+| `files-missing` | the deposit lacks the data files the SDRF would list |
+| `not-ms-proteomics` | not a mass spectrometry proteomics study |
+| `duplicate` | the same runs or study are already annotated |
+| `failed-review` | the independent review did not pass |
+| `validation-error` | parse_sdrf or a corpus rule rejects the file |
+| `other` | none of the above; explain in the text |
+
+`Unblock:` names, on one line, what would let someone finish the dataset. Below
+the header, write what was checked and what is already established, as freely as
+you like. A draft SDRF and its evidence and provenance files may sit next to the
+note, but none of them replaces it.
+
+CI checks folders that a pull request creates; folders that are already on `main`
+are not affected.
+
 ## Evidence and provenance files
 
 A pull request that adds or modifies `datasets/{ACCESSION}/<stem>.sdrf.tsv` must

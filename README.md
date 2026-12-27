@@ -115,7 +115,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md#evidence-and-provenance-files). A person's
 
 Work-in-progress annotations live under [`sandbox/`](sandbox/README.md).
 Move a folder to `datasets/` and open a PR once it passes `parse_sdrf validate-sdrf`.
-CI only validates `datasets/`; `sandbox/` is exempt so drafts don't block merges.
+CI only validates SDRF files under `datasets/`, so drafts don't block merges. A new
+`sandbox/` folder needs a [`BLOCKED.md`](CONTRIBUTING.md#sandbox-entries) that says why it is there.
 
 ## Contributing
 

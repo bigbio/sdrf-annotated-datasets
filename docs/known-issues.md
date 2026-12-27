@@ -250,6 +250,29 @@ the publication. No source states how the two compound numbers relate.
 
 Resolution: the submitters confirm the compound applied in the nine runs.
 
+## Major: one fraction split over two files that share the MS1 survey
+
+Category: `split-acquisition`. One LC-MALDI fraction is deposited as two files, each with
+its own MS/MS acquisition and both with the same MS1 survey. The SDRF gives both the same
+fraction and replicate numbers, so the two rows of each label channel differ only in
+`comment[data file]` and `comment[run identifier]`. `parse_sdrf convert-openms` does not use
+`comment[run identifier]`: it gives both files the same fraction group, fraction and label.
+A pipeline should treat the two files as one fraction and handle the shared MS1 spectra
+explicitly (count them once), or leave both files out where it cannot represent this. They
+are not two fractions or two replicates.
+
+| Dataset | Files | Fraction | MS/MS job run | Shared MS1 |
+|---|---|---|---|---|
+| PXD002693 (`PXD002693-lysate.sdrf.tsv`) | `Spombe_try_i_P2F3R3_1_a.mzML`, `Spombe_try_i_P2F3R3_1_b.mzML` | 3 | a: 50 (spots 984 to 1097), b: 51 (spots 1097 to 1461) | job run 47, 490 spectra (spots 981 to 1470) in each file |
+
+How this was checked: the spectrum ids (`jobRun`, `spotLabel`) and peak arrays of both
+mzML files from the PRIDE FTP mirror were compared, and the SDRF was converted with
+`parse_sdrf convert-openms`. The deposited search result `Spombe_try_i_P2F3R3_1.xml` lists
+both MS/MS job runs.
+
+Resolution: the fraction number needs nothing from the submitters; a pipeline has to handle
+the two files together.
+
 ## Moderate: PRIDE instrument field contradicts the raw file
 
 Category: `repository-instrument-mismatch`. PRIDE's project-level instrument names a

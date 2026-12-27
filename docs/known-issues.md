@@ -52,6 +52,7 @@ that is not complete and cannot be unpacked in the normal way.
 | PXD021022 | 1: `P16186-10.raw` | 19 | SCX fraction 10 of 20 for all eight iTRAQ samples | The file ends after 1,014,892 bytes; the other 19 files have 448 to 608 MB. It starts with a valid Thermo signature, but only the first part of the run is there. The deposited search file (`.msf`) records 465,513 kB for the same file, so the search used the complete file |
 | PXD020164 | 2: `BRAVE_FF_Saliva_211_P_16Nov19_Merry_19-09-02.raw`, `BRAVE_FF_Saliva_213_P_16Nov19_Merry_19-09-02.raw` | 20 | The post-exercise run of donors 11 and 13, so two of 11 pre/post pairs | Both files start with a valid Thermo signature, but the end is missing. They have 223,724,557 and 110,903,296 bytes, against 600 to 653 MB for the other 20 files. The run header address in the file is after the end of the file (573,636,928 and 596,491,664). The deposited `msms.txt` has matches over the full gradient of both runs, so the search used complete files |
 | PXD036068 | 1: `QE_02858_20210219_RQ026_2021_HUVEC_COVID120hN2_precolumn_002.raw` | 22 | The second injection of one sample (SARS-CoV-2 exposure, 120 h, replicate N2). The first injection of the same vial is intact | The file starts with a valid Thermo signature and has a complete instrument method. The data end at byte 317,456,383. After that, all blocks that were read hold only zero bytes. The file has 21,891,249,376 bytes, against 1.1 to 1.5 GB for the other 22 files. The deposited MaxQuant table (`MQ_proteinGroups_120h.txt`) has 8,966 MS/MS counts for this run, near the 9,034 of the first injection, so the search used an intact file |
+| PXD012794 | 1: `P3536_CIS24hrG_1_2_1_1_01_9811.d.zip` (`PXD012794-Sample-26`) | 29 | Nothing, if the archive is unpacked from its local headers. Usual zip programs refuse it, and then one of three replicates of the CIS-/-, G-CSF, 24 h group is lost | The file ends after the last member, and the zip central directory is missing. All members that were unpacked have a correct CRC. The size of `analysis.baf` in its data descriptor agrees with `BAFSize` in `analysis.sqlite` (5,922,294,315 bytes, modulo 2^32); the CRC of this member was not checked. The deposited MaxQuant search used the run |
 
 How this was checked: the first 4 kB and eight 16 kB blocks spread over each `.raw` file
 were read over HTTP from the PRIDE FTP mirror, for all 48 runs of PXD054693 and all 9 runs
@@ -66,6 +67,9 @@ address was compared with the file size. The files were not read in full.
 For PXD036068, 17 blocks of 2 MB between byte 600,000,000 and the end of the damaged file were
 read over HTTP, and the end of the data was found with a binary search. For each of the other 22
 files, blocks at 30, 60 and 99 % of the file hold normal data. The files were not read in full.
+For PXD012794, the first 40 MB and the last 24 MB of the damaged archive were read over HTTP, and
+the members were unpacked from their local headers. The zip directories of the other 29 archives
+were read and are complete. This run can still be recovered, for example with a streaming unzip tool.
 
 Resolution: the submitters re-deposit the damaged files. Until then these runs cannot be
 reprocessed.
@@ -122,6 +126,23 @@ the PRIDE FTP mirror; of the `.raw` file only the first 4 kB were read. No other
 `summary.txt` has 0 MS/MS spectra.
 
 Resolution: none expected; the run has to be left out of identification and quantification.
+
+## Major: fraction run that mostly repeats the preceding fraction
+
+Category: `suspected-carry-over`. The run is assigned its fraction by vial position, but it
+has few identifications and most of them are shared with the run of the fraction before it.
+The SDRF keeps the rows. A pipeline should not use the listed run as a measurement of that
+fraction.
+
+| Dataset | Run | SDRF says | What the search results show |
+|---|---|---|---|
+| PXD011653 (`PXD011653-fractionated.sdrf.tsv`) | `a09586.raw` (6 rows) | IT-MS3 method, fraction 4 | 468 peptides, against 4,800 to 5,300 in the runs of the neighbouring fractions; 340 of them are also in `a09585.raw` (fraction 3) |
+
+How this was checked: peptides with rank 1 and `passThreshold="true"` were compared between
+the deposited mzIdentML files of `a09584` to `a09587`. That this is carry-over after a
+failed injection is an inference; no source says so.
+
+Resolution: the submitters confirm what was injected.
 
 ## Major: labelled experiment annotated as a single label-free sample
 
@@ -232,6 +253,29 @@ How this was checked: the deposited workbook was read and compared with the PRID
 the publication. No source states how the two compound numbers relate.
 
 Resolution: the submitters confirm the compound applied in the nine runs.
+
+## Major: one fraction split over two files that share the MS1 survey
+
+Category: `split-acquisition`. One LC-MALDI fraction is deposited as two files, each with
+its own MS/MS acquisition and both with the same MS1 survey. The SDRF gives both the same
+fraction and replicate numbers, so the two rows of each label channel differ only in
+`comment[data file]` and `comment[run identifier]`. `parse_sdrf convert-openms` does not use
+`comment[run identifier]`: it gives both files the same fraction group, fraction and label.
+A pipeline should treat the two files as one fraction and handle the shared MS1 spectra
+explicitly (count them once), or leave both files out where it cannot represent this. They
+are not two fractions or two replicates.
+
+| Dataset | Files | Fraction | MS/MS job run | Shared MS1 |
+|---|---|---|---|---|
+| PXD002693 (`PXD002693-lysate.sdrf.tsv`) | `Spombe_try_i_P2F3R3_1_a.mzML`, `Spombe_try_i_P2F3R3_1_b.mzML` | 3 | a: 50 (spots 984 to 1097), b: 51 (spots 1097 to 1461) | job run 47, 490 spectra (spots 981 to 1470) in each file |
+
+How this was checked: the spectrum ids (`jobRun`, `spotLabel`) and peak arrays of both
+mzML files from the PRIDE FTP mirror were compared, and the SDRF was converted with
+`parse_sdrf convert-openms`. The deposited search result `Spombe_try_i_P2F3R3_1.xml` lists
+both MS/MS job runs.
+
+Resolution: the fraction number needs nothing from the submitters; a pipeline has to handle
+the two files together.
 
 ## Moderate: PRIDE instrument field contradicts the raw file
 

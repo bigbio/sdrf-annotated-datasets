@@ -1,6 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD074495.sdrf.tsv",
+ "artifact_sha256": "3d96a4cf169d8489616cd3f45648c4ea0ef6d881f61cac4d1a7b4789d29a69b1",
  "dataset": "PXD074495",
  "sources": [
   {
@@ -180,6 +181,18 @@
    "locators": {
     "paper": "Methods > Animals: 'middle-aged (13–14 months) control or MS male rats'; Results: 'middle-aged animals'",
     "ols": "EFO:0001272 adult"
+   }
+  },
+  {
+   "id": "age",
+   "location": "characteristics[age] rows 1-18",
+   "value": "13M-14M",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "The analysed serum came from middle-aged control and MS male rats of 13-14 months; the paper gives this range for the cohort, not an age per rat.",
+   "locators": {
+    "paper": "Methods > Maternal separation paradigm: 'middle-aged (13–14 months) control or MS male rats'; Methods > Immunoassays: 'Middle-aged male control and MS rats (13–14 months)'"
    }
   },
   {
@@ -478,11 +491,11 @@
   {
    "id": "precursor-tolerance",
    "location": "comment[precursor mass tolerance] rows 1-18",
-   "value": "0.5 Da",
+   "value": "not available",
    "source_ids": [
     "skyline"
    ],
-   "evidence": "Skyline_Result.sky transition_instrument mz_match_tolerance=\"0.5\" (m/z full-scan matching tolerance for the targeted SWATH extraction). No database-search precursor tolerance is stated in the paper or deposited elsewhere; units are Da/m/z in Skyline.",
+   "evidence": "No database-search precursor tolerance is stated in the paper or deposited. Skyline_Result.sky has transition_instrument mz_match_tolerance=\"0.5\" (m/z), an instrument matching window of the targeted SWATH extraction and not a search tolerance.",
    "locators": {
     "skyline": "Skyline_Result.sky transition_instrument min_mz=100 max_mz=1500 mz_match_tolerance=0.5"
    }
@@ -490,11 +503,11 @@
   {
    "id": "fragment-tolerance",
    "location": "comment[fragment mass tolerance] rows 1-18",
-   "value": "0.5 Da",
+   "value": "not available",
    "source_ids": [
     "skyline"
    ],
-   "evidence": "Skyline_Result.sky transition_libraries ion_match_tolerance=\"0.5\" (m/z library ion matching tolerance) and transition_instrument mz_match_tolerance=\"0.5\" for the targeted SWATH extraction; no database-search fragment tolerance is stated in the paper or deposited elsewhere.",
+   "evidence": "No database-search fragment tolerance is stated in the paper or deposited. Skyline_Result.sky has transition_libraries ion_match_tolerance=\"0.5\" and transition_instrument mz_match_tolerance=\"0.5\" (m/z), which are Skyline matching windows and not a search tolerance.",
    "locators": {
     "skyline": "Skyline_Result.sky transition_libraries ion_match_tolerance=0.5; transition_instrument mz_match_tolerance=0.5"
    }
@@ -980,14 +993,14 @@
  ],
  "limitations": [
   "Raw .wiff files are deposited inside two zip archives (Control_SWATH.zip, MS_SWATH.zip); evidence/files.json lists only archive names. comment[data file] uses the 18 vendor .wiff member names from the archive central directories (and Skyline file_path); a derived scope file files_expanded.json was used for sdrf-tools build. Each .wiff has a deposited .wiff.scan companion (~0.8 GB uncompressed each), now recorded in comment[associated data file] on the matching row. TERMS.tsv defines comment[associated data file] for ms-proteomics/dia-acquisition, but the column is not yet defined in the template YAMLs so validators do not check it. comment[associated file uri] is omitted because the .wiff.scan members live inside the zip archives and have no individual deposited URI.",
-  "comment[precursor mass tolerance] and comment[fragment mass tolerance] are the Skyline full-scan/library m/z match tolerances (0.5, preserved as Da/m/z) from Skyline_Result.sky; the paper reports no database-search tolerances and no separate search engine was used (Skyline targeted extraction of known albumin peptides).",
+  "comment[precursor mass tolerance] and comment[fragment mass tolerance] are 'not available': Skyline_Result.sky only holds Skyline instrument/library m/z match windows (0.5 m/z), which are not search tolerances; the paper reports no database-search tolerances and no separate search engine was used (Skyline targeted extraction of known albumin peptides).",
   "comment[isolation window width] is 'not available': the raw .wiff SWATH tables list 34 windows from 350 to 1250 Da with per-window widths 26.47 m/z (Exp1) and ~27.47 m/z (Exp2-34), ~1 Da overlap, whereas the paper and Skyline state 25 m/z (Skyline extraction scheme has 35 windows 400-1240 m/z). The conflict is recorded as unresolved with the measured table in report.md.",
   "comment[dissociation method] is recorded as 'not available' (recommended column; legal reserved word): the paper does not state dissociation, Skyline has no dissociation setting, and the raw SWATH table only reports CES 15.000 (collision energy spread), not a nominal collision energy. comment[collision energy] is omitted because CES is not a nominal CE. parse_sdrf convert-openms warns that it assumes HCD; HCD is not asserted in the SDRF.",
   "Skyline_Result.sky data_settings contains stale/unassigned value-list annotations 'Glycated Albumin: Healthy, Prediab.'; no replicate is assigned these values in the file and they conflict with the rat control vs maternal-separation study. They were not used; group assignment comes from Supplementary Table 2 labels plus SWATH_result value identity and zip membership.",
   "Paper Methods describes a 20 min 3->10% B plus 70 min 10->30% B gradient; the raw .wiff Eksigent LC method table is a 0-120 min gradient at 7 uL/min (3% hold 0-5 min, 10% at 25 min, 30% at 95 min, wash/re-equilibration to 120 min) on a C18 10 cm, 3 um, 40 C column. No selected-template column represents planned LC gradient/column; comment[chromatography duration] was omitted because its definition is observed raw-run retention-time span, not planned gradient length.",
   "characteristics[strain or breed] (Sprague-Dawley) triggers a parse_sdrf warning because no NCBITaxon term matches the free-text strain; kept from paper Methods. characteristics[disease] is 'normal' (PATO:0000461) because the study compares early-life maternal separation stress history with facility-reared controls in non-diseased rats; no disease state is reported and PRIDE diseases is empty; the experimental contrast is carried by factor value[sample group].",
   "comment[proteomics data acquisition method] is written as bare 'Data-independent acquisition' (PRIDE:0000450) because dia-acquisition@1.1.0 parse_sdrf rejects the NT=/AC= form; parse_sdrf emits a preference warning for the bare label. comment[sdrf annotation tool] records sdrf-skills-tools v0.1.0.",
-  "Individual rat identities and exact birth/litter dates were not deposited; each source is a pool of three rats (characteristics[pooled sample]=pooled), with cohort-level male sex and adult/middle-aged status only. Age is not present in the selected template union.",
+  "Individual rat identities and exact birth/litter dates were not deposited; each source is a pool of three rats (characteristics[pooled sample]=pooled), with cohort-level male sex and age range (13-14 months) only.",
   "Skyline's custom 'Amadori' variable modification (+162.052795 Da on K) maps to PSI-MOD MOD:01347 hexose glycated L-lysine; parse_sdrf convert-openms omits non-Unimod MOD terms from OpenMS parameters (warning).",
   "The Step 0.5 sdrf-tools curated check could not list the community repository (GitHub truncated the bigbio/sdrf-annotated-datasets listing); the caller had already verified the dataset absent/unclaimed.",
   "characteristics[cell type] is 'not applicable' on all rows because the sample is blood serum (BTO:0000133), an acellular fluid, and neither the paper nor PRIDE specifies a cell type; the recommended column is included with the legal reserved word."
@@ -1004,7 +1017,7 @@
   },
   {
    "column": "comment[precursor mass tolerance]",
-   "reason": "Value 0.5 Da comes from Skyline transition_instrument mz_match_tolerance; no independent database-search precursor tolerance is deposited/reported.",
+   "reason": "Not available: Skyline transition_instrument mz_match_tolerance (0.5 m/z) is not a search tolerance; no independent database-search precursor tolerance is deposited/reported.",
    "candidate_sources": [
     "Skyline_Result.sky",
     "raw acquisition method file",
@@ -1013,7 +1026,7 @@
   },
   {
    "column": "comment[fragment mass tolerance]",
-   "reason": "Value 0.5 Da comes from Skyline transition_libraries ion_match_tolerance / transition_instrument mz_match_tolerance; no independent database-search fragment tolerance is deposited/reported.",
+   "reason": "Not available: Skyline transition_libraries ion_match_tolerance / transition_instrument mz_match_tolerance (0.5 m/z) are not search tolerances; no independent database-search fragment tolerance is deposited/reported.",
    "candidate_sources": [
     "Skyline_Result.sky",
     "raw acquisition method file",

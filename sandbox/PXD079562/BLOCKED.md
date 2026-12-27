@@ -23,3 +23,17 @@ repeat. Alternatively, a maintainer decision to accept repeated runs of one puri
 
 ## Note
 PXD079571 is the peptide-level experiment of the same paper, not a duplicate.
+
+## The later `datasets/` file (added by #9681, removed again here)
+
+A second SDRF for this accession was added to `datasets/`. These cells contradicted the deposit or the paper:
+
+| Column | It said | Source says |
+|---|---|---|
+| instrument | Q-Tof Ultima | SYNAPT G2-Si (`_HEADER.TXT` of all three raw archives, PRIDE sample protocol, paper Methods) |
+| acquisition method | data-dependent | MS1 only (`_extern.inf`: one TOF MS function, no MS/MS) |
+| cleavage agent | chymotrypsin | none for intact protein; chymotrypsin belongs to the peptide analysis, PXD079571 |
+| fraction identifier | 887 | no fractionation described; 887 is part of the file name |
+
+Its three source names (`run_0001` to `run_0003`) also asserted three distinct samples, which no source states.
+The draft in this folder does not have these four errors.

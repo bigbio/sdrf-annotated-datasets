@@ -55,6 +55,26 @@ a peak-list file of the damaged runs.
 Resolution: the submitters re-deposit the damaged files. Until then these runs cannot be
 reprocessed.
 
+## Critical: data archive lacks the peak data
+
+Category: `damaged-raw-file`. Some referenced Bruker `.d.zip` files open, but do not list a
+peak data file (`analysis.tdf_bin`). In its place is `analysis.tdf_bin_Error.txt` ("This
+file cannot be downloaded"). The SDRF keeps the rows, which still describe the deposited
+result tables. A pipeline should skip the runs listed here. The two intact runs are both
+vehicle (DMSO) controls, so no treatment contrast of the design can be reprocessed from raw
+data.
+
+| Dataset | Damaged runs | Intact runs in the SDRF | What is lost | Evidence |
+|---|---|---|---|---|
+| PXD063384 | 18: `AD_MS_052_DMSO_C_S3-H3_1_7943.d.zip`, `AD_MS_052_DMSO_D_S3-H8_1_7950.d.zip`, `AD_MS_052_NP_A_S3-B9_1_7935.d.zip`, `AD_MS_052_NP_B_S3-H2_1_7942.d.zip`, `AD_MS_052_NP_C_S3-H7_1_7948.d.zip`, `AD_MS_052_NP_D_S3-H12_1_7955.d.zip`, `AD_MS_052_OB-b3_A_S3-B6_1_7931.d.zip`, `AD_MS_052_OB-b3_B_S3-B11_1_7938.d.zip`, `AD_MS_052_OB-b3_C_S3-H4_1_7944.d.zip`, `AD_MS_052_OB-b3_D_S3-H9_1_7951.d.zip`, `AD_MS_052_OP1_A_S3-B8_1_7934.d.zip`, `AD_MS_052_OP1_B_S3-H1_1_7940.d.zip`, `AD_MS_052_OP1_C_S3-H6_1_7947.d.zip`, `AD_MS_052_OP1_D_S3-H11_1_7954.d.zip`, `AD_MS_052_PP2_A_S3-B7_1_7932.d.zip`, `AD_MS_052_PP2_B_S3-B12_1_7939.d.zip`, `AD_MS_052_PP2_C_S3-H5_1_7946.d.zip`, `AD_MS_052_PP2_D_S3-H10_1_7952.d.zip` | 2: `AD_MS_052_DMSO_A_S3-B5_1_7930.d.zip`, `AD_MS_052_DMSO_B_S3-B10_1_7936.d.zip` | All four treatments (NP, OB-b3, OP-1, PP-2) and DMSO replicates C and D | No listed `analysis.tdf_bin`. Some of these zips hold truncated, unlisted bytes of it, which normal unzipping does not extract; no complete copy was found. `OP1_D` also lists no `analysis.tdf` |
+
+How this was checked: the zip listings of all 20 runs were read by byte range from the
+PRIDE FTP mirror. The archives were not downloaded in full, and the contents of the two
+listed `analysis.tdf_bin` files were not checksummed.
+
+Resolution: the submitters re-deposit the 18 archives. Until then these runs cannot be
+reprocessed.
+
 ## Critical: run without MS2 spectra
 
 Category: `no-ms2-spectra`. The `.raw` file is intact and opens normally, but the run holds

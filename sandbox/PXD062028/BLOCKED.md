@@ -2,7 +2,7 @@
 
 ## Reason
 1. The treatment of the 18 EV_Polito runs cannot be established. The paper compares native B-lymphocyte EVs (nEVs) with osmotically lysed EVs (EVsLysed), three biological replicates each. File names carry only 1A/1B, 2A/2B, 3A/3B, and no source says whether A or B is lysed.
-2. The nine PoliTo_1..3_conc runs (acquired 2023-10-31) are described nowhere. Their source material, condition and replicate structure are unknown.
+2. The nine PoliTo_1..3_conc runs (acquired 2023-10-31) are described nowhere. Their source material, condition and replicate structure are unknown, so they are left out of the partial SDRF (18 rows, EV_Polito runs only). Biological replicate numbers on those 18 rows come from the file-name digit and are an inference.
 
 ## Evidence checked
 - PRIDE record and file list; central directories of FileRaw.zip and FilePeak.zip (same 27 raw files).

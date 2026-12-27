@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD077066.sdrf.tsv",
-  "artifact_sha256": "58ad3231d78542f6c08287d836ce9372e4d22f562f6dcad301a2a11498804ec0",
+  "artifact_sha256": "83d7cb243d85e218ff62ae7adf782cc6212ce1a1c2f3c1024d18003922018724",
   "dataset": "PXD077066",
   "sources": [
     {
@@ -96,7 +96,7 @@
         "hdx_cluster",
         "paper"
       ],
-      "evidence": "Each row is one deposited raw file from the ZIP central directory and one sample condition; source names were constructed from the deposited run names (construct, UND/10sec/1min/10min/30min/60min/120min/FD or PepMap Low/Med/High, replicate). No two rows share a source name. The HDX run names are also the File values of HDXresults_CnnC_ClusterData.csv.",
+      "evidence": "Each row is one deposited raw file from the ZIP central directory and one sample condition; source names were constructed from the deposited run names (construct, UND/10sec/1min/10min/30min/60min/120min/FD or PepMap Low/Med/High, replicate). No two rows share a source name. The rep1..rep3 endings are the order of the deposited assay suffixes (UND _01/_02/_03; labelling times _02/_03/_04), not biological replicate numbers. The HDX run names are also the File values of HDXresults_CnnC_ClusterData.csv.",
       "locators": {
         "raw_zip": "ZIP central directory",
         "hdx_cluster": "File column",
@@ -473,70 +473,6 @@
       }
     },
     {
-      "id": "biological-replicate-map",
-      "location": "characteristics[biological replicate] rows 1-73",
-      "value": "1, 2 or 3 per HDX condition (PepMap runs = 1; FD runs = 1)",
-      "source_ids": [
-        "paper",
-        "raw_zip",
-        "hdx_cluster",
-        "hdx_state",
-        "filedesc"
-      ],
-      "evidence": "Paper states all samples were prepared in triplicate. Deposited names carry assay/injection suffixes: UND series has _01,_02,_03; each timepoint series has _02,_03,_04; FD has _01; PepMap runs _01. Mapping used: UND _01/_02/_03 -> replicate 1/2/3; timepoints _02/_03/_04 -> replicate 1/2/3; FD_01 -> 1; PepMap -> 1. HDXresults_CnnC_ClusterData.csv contains 3 distinct files per (construct, Exposure) for UND and all six timepoints, 1 FD file per construct, and all 7 PepMap names are absent from ClusterData.",
-      "locators": {
-        "paper": "HDX-MS Methods: All samples were prepared in triplicate",
-        "raw_zip": "ZIP raw directory names",
-        "hdx_cluster": "File x State x Exposure (3 files per non-FD condition; 1 FD file)",
-        "hdx_state": "Exposure levels",
-        "filedesc": "'Raw data' sheet assay suffixes 01-04"
-      }
-    },
-    {
-      "id": "biological-replicate-fd",
-      "location": "characteristics[biological replicate] rows 19, 44, 67 (FD runs only)",
-      "value": "1",
-      "source_ids": [
-        "raw_zip",
-        "paper",
-        "hdx_cluster"
-      ],
-      "evidence": "Paper Methods says all samples were prepared in triplicate, but the deposit contains exactly one FD run per construct (20260206...1-208_FD_01.raw, 20260209...1-77_FD_01.raw, 20260209...78-208_FD_01.raw) and ClusterData has one FD File per State. Only deposited runs are annotated, with biological replicate 1; replicates 2 and 3 were not invented.",
-      "locators": {
-        "raw_zip": "ZIP raw directory names: one *_FD_01.raw per construct",
-        "paper": "HDX-MS Methods",
-        "hdx_cluster": "File column contains only *_FD_01 for FD Exposure"
-      },
-      "conflict": {
-        "observations": [
-          {
-            "source_id": "paper",
-            "locator": "HDX-MS Methods: 'All samples were prepared in triplicate.'",
-            "value": "triplicate (replicates 1, 2, 3)"
-          },
-          {
-            "source_id": "raw_zip",
-            "locator": "ZIP central directory: three *_FD_01.raw files, one per construct",
-            "value": "one FD_01 run per construct (replicate 1)"
-          },
-          {
-            "source_id": "hdx_cluster",
-            "locator": "File x State for FD",
-            "value": "one FD File per State"
-          }
-        ],
-        "chosen": "1",
-        "rejected": [
-          {
-            "source_id": "paper",
-            "value": "triplicate (replicates 1, 2, 3)"
-          }
-        ],
-        "rule": "design",
-        "status": "resolved"
-      }
-    },
-    {
       "id": "acquisition-method",
       "location": "comment[proteomics data acquisition method] rows 1-73",
       "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
@@ -633,14 +569,14 @@
     {
       "id": "cleavage-agent",
       "location": "comment[cleavage agent details] rows 1-73",
-      "value": "NT=PepsinA;AC=MS:1001311",
+      "value": "NT=PepsinA;AC=MS:1001311 (first column); NT=Nepenthesin-2 (second column)",
       "source_ids": [
         "paper",
         "raw_zip",
         "filedesc",
         "ols"
       ],
-      "evidence": "Paper Methods: online digestion using a Nep2/pepsin immobilized column (Affipro) for 2 min at 20 C. File_Description: 'Enzyme: immobilized Nep2/pepsin (Affipro)' and 'Nep2/Pepsin' in sample descriptions. PSI-MS has PepsinA (MS:1001311) and no nepenthesin-2 term; PepsinA records the pepsin component only (Nep2 is not represented in MS ontology). No second enzyme is documented.",
+      "evidence": "Paper Methods: online digestion using a Nep2/pepsin immobilized column (Affipro) for 2 min at 20 C. File_Description: 'Enzyme: immobilized Nep2/pepsin (Affipro)' and 'Nep2/Pepsin' in sample descriptions. The column holds two proteases, so two cleavage agent columns are used: PepsinA (MS:1001311) for pepsin and Nepenthesin-2 for Nep2. PSI-MS has no nepenthesin term, so the second value carries the name without an accession.",
       "locators": {
         "paper": "HDX-MS Methods",
         "raw_zip": "_HEADER.TXT Sample Description 'Nep2/Pepsin'",
@@ -910,12 +846,12 @@
     "Sample material is purified recombinant Drosophila melanogaster Cnn protein (constructs aa1-208 CAI-L-SCC-LCC, aa1-77 CAI, aa78-208 L-SCC-LCC) expressed in E. coli BL21(DE3); no tissue, organ, cell type or organism exists for these samples. characteristics[organism part], [disease], [developmental stage] and [strain or breed] are not applicable; characteristics[material type] uses the template's non-anatomical controlled value synthetic so the not-applicable organism part passes the corpus curation rule. Expression host and sample material are recorded in custom characteristics.",
     "Search settings: no PLGS 3.0 parameter/configuration file is deposited. Paper reports PLGS 3.0 at 4% FDR and DynamX refinement filters (minimum intensity 10,000, 0.4 products per amino acid, maximum mass error 5.0 ppm) but does not give configured fixed/variable modifications or precursor/fragment search tolerances. comment[modification parameters], comment[precursor mass tolerance] and comment[fragment mass tolerance] are not available; PLGS peptide CSVs show variable Oxidation (M) and Gly->Glu/Asn->Trp substitutions, but observed modifications cannot establish configured search settings.",
     "convert-openms conversion fails (exit 1) because comment[precursor mass tolerance] is not available ('Cannot read precursor mass tolerance: not available'); no deposited PLGS parameter file supplies a search tolerance. The paper's 5.0 ppm is a DynamX refinement filter, not documented as a PLGS search tolerance.",
-    "Cleavage: online digestion used an immobilized Nep2/pepsin column (Affipro). PSI-MS has no Nepenthesin-2 term; comment[cleavage agent details] uses PepsinA (MS:1001311), which represents only the pepsin component. sdrf-tools reconcile reports MINOR cleavage_agent_unsupported because the PRIDE record does not explicitly name PepsinA; the paper and File_Description do name Nep2/pepsin.",
+    "Cleavage: online digestion used an immobilized Nep2/pepsin column (Affipro). Both proteases are recorded in two comment[cleavage agent details] columns. PSI-MS has no Nepenthesin-2 term, so that value is a name without an accession. sdrf-tools reconcile reports MINOR cleavage_agent_unsupported because the PRIDE record does not name PepsinA literally; the paper, the PRIDE protocol and File_Description name Nep2/pepsin.",
     "Collision energy: all acquisition methods use continuous collision-energy ramps, which cannot be encoded in comment[collision energy] (pattern allows single numbers or semicolon-separated stepped numbers). The column is omitted; verified raw header vals: PepMap 1-208 Low 10-30 eV, Med 15-35 eV; 1-77 Low 10-30 eV; 78-208 Low 10-30 eV, Med 15-35 eV, High 20-45 eV; HDX runs use HDX_MS_Betv1_12min.EXP ramp 15-45 eV. Conflict: 20251029_S_SBr_CnnC_1-208_Nep2Pep_High_01.raw raw header records RampMedium 15-35 eV, disagreeing with its High 20-45 eV filename/File_Description/paper; acquisition rule selects raw header 15-35 eV for that run.",
-    "Fully deuterated controls: paper Methods says all samples were prepared in triplicate, but the deposit has only one FD run per construct (FD_01). Only deposited runs are represented; FD biological replicate is 1.",
-    "Biological replicate mapping is reconstructed from deposition/assay suffixes and matching ClusterData runs: UND _01/_02/_03 -> 1/2/3; timepoints 10sec/1min/10min/30min/60min/120min _02/_03/_04 -> 1/2/3; FD_01 -> 1; PepMap _01 -> 1. The suffix itself is an assay/injection number, not the replicate index.",
+    "Fully deuterated controls: paper Methods says all samples were prepared in triplicate, but the deposit has only one FD run per construct (FD_01). Only deposited runs are represented.",
+    "Replication: the paper and PRIDE say only that all samples were prepared in triplicate, and File_Description numbers the runs as assays 01-04. No source says whether the three runs come from independent protein preparations or from repeated labelling of one preparation. characteristics[biological replicate] is therefore omitted; the assay suffixes are not used as replicate numbers.",
     "The 7 PepMap runs (20251028/29 *_Nep2Pep_Low/Med/High_01.raw) are undeuterated peptide-map acquisitions for PLGS identification; deuterium labeling time is not applicable and they are not part of the HDX time course.",
-    "comment[dissociation method] and comment[ms2 mass analyzer] were omitted because the paper and deposited methods do not state the dissociation method or MS2 analyzer explicitly; acquisition is recorded as DIA (MSE). comment[technical replicate] was omitted because each sample was injected once and SDRF 2.0.0 forbids a placeholder 1.",
+    "comment[dissociation method] and comment[ms2 mass analyzer] were omitted because the paper and deposited methods do not state the dissociation method or MS2 analyzer explicitly; acquisition is recorded as DIA (MSE). comment[technical replicate] was omitted because no repeated injection of one labelled sample is documented and SDRF 2.0.0 forbids a placeholder 1.",
     "The published JCB paper was behind a paywall (HTTP 403); Methods, Results and Data Availability were read from the open HAL accepted manuscript (CC BY). The PRIDE record and deposit files were read locally.",
     "Raw data are one 82,399,628,267-byte ZIP (Raw_Data_CnnC.zip) containing 73 Waters .raw directories; raw filenames were read from the ZIP central directory and selected raw header/method files (_HEADER.TXT, _extern.inf, Apex3DLog.txt) were range-read for representative runs (not all 73 raw headers individually inspected).",
     "A file PXD077066_community_annotated.sdrf.tsv appears in the PRIDE file list; per SDRF rules a deposited/community SDRF is not evidence and was not consulted."
@@ -930,17 +866,8 @@
       ]
     },
     {
-      "column": "characteristics[biological replicate]",
-      "reason": "Replicate indices are mapped from assay/injection suffixes and matching triplicate ClusterData runs rather than an explicit author replicate table.",
-      "candidate_sources": [
-        "raw_zip",
-        "hdx_cluster",
-        "paper"
-      ]
-    },
-    {
       "column": "comment[cleavage agent details]",
-      "reason": "PepsinA covers only the pepsin component of the Nep2/pepsin column; no PSI-MS term exists for nepenthesin-2.",
+      "reason": "The second value, Nepenthesin-2, has no accession because no PSI-MS term exists for it.",
       "candidate_sources": [
         "paper",
         "filedesc",

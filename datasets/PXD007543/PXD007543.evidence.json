@@ -1,0 +1,1638 @@
+{
+  "schema_version": 1,
+  "artifact": "refined/PXD007543.sdrf.tsv",
+  "artifact_sha256": "d7dc8fdf4741c1ee4e08c1d16e23e260b12d134f11cfb0025b3c809588beea28",
+  "dataset": "PXD007543",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD007543 (evidence/pride.json)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "PMID:29032073 / PMC5660599 full text (https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5660599/fullTextXML, saved as evidence/manuscript.txt)"
+    },
+    {
+      "id": "design",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/10/PXD007543/experimentalDesignTemplate.txt"
+    },
+    {
+      "id": "mq-summary",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/10/PXD007543/txt.zip member txt/summary.txt (MaxQuant 1.5.0.25 run summary, read by HTTP range request)"
+    },
+    {
+      "id": "mq-params",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/10/PXD007543/txt.zip member txt/parameters.txt (MaxQuant 1.5.0.25 parameter export, read by HTTP range request)"
+    },
+    {
+      "id": "table-s3",
+      "kind": "supplementary",
+      "location": "mmc5.xls of PMC5660599 (sheets 'TableS3 - Processed Proteomics' and 'Table S3 - Raw Proteomics')"
+    },
+    {
+      "id": "fig-s5",
+      "kind": "supplementary",
+      "location": "mmc1.pdf of PMC5660599, Figure S5 caption"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "https://api.cellosaurus.org/cell-line/CVCL_0031?format=txt (saved as evidence/cellosaurus_CVCL_0031.txt)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/api/search (term label lookups)"
+    },
+    {
+      "id": "templates",
+      "kind": "specification",
+      "location": "spec/sdrf-proteomics/sdrf-templates/templates.yaml and the ms-proteomics 2.0.0, human 1.1.0, cell-lines 1.1.0 templates (sdrf-skills bundle)"
+    },
+    {
+      "id": "brca-core",
+      "kind": "code-repository",
+      "location": "https://github.com/cancergenetics/brca-core"
+    }
+  ],
+  "claims": [
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-24",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "paper",
+        "pride",
+        "cellosaurus"
+      ],
+      "evidence": "The paper's cell line is the human breast-cancer line MCF7; PRIDE lists NEWT:9606 Homo sapiens (human); Cellosaurus CVCL_0031 gives OX NCBI_TaxID=9606.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Method Details > MCF7 E-cadherin Defective Clone Selection",
+        "pride": "organisms",
+        "cellosaurus": "OX line"
+      },
+      "scope": {
+        "column": "characteristics[organism]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-24",
+      "value": "breast",
+      "source_ids": [
+        "paper",
+        "cellosaurus",
+        "pride",
+        "ols"
+      ],
+      "evidence": "The paper states the tumour the line came from ('MCF7 cell line are derived from a female breast tumour'); OLS resolves breast to UBERON:0000310. Cellosaurus records only the metastatic site the line was established from (pleural effusion, UBERON:0000175) and PRIDE records the sample class 'cell culture' (BTO:0000214); neither is the tissue of origin, so pleural effusion is written to characteristics[sampling site] and 'cell culture' is not an organism part.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Method Details > MCF7 E-cadherin Defective Clone Selection",
+        "cellosaurus": "DR derived from site: Metastatic; Pleural effusion; UBERON=UBERON:0000175",
+        "pride": "organismParts",
+        "ols": "q=breast&ontology=uberon -> UBERON:0000310"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "STAR\u2605Methods > Method Details > MCF7 E-cadherin Defective Clone Selection",
+            "value": "a female breast tumour"
+          },
+          {
+            "source_id": "cellosaurus",
+            "locator": "DR derived from site",
+            "value": "Metastatic; Pleural effusion (UBERON:0000175)"
+          },
+          {
+            "source_id": "pride",
+            "locator": "organismParts",
+            "value": "Cell culture (BTO:0000214)"
+          }
+        ],
+        "chosen": "breast",
+        "rejected": [
+          {
+            "source_id": "cellosaurus",
+            "value": "Metastatic; Pleural effusion (UBERON:0000175)"
+          },
+          {
+            "source_id": "pride",
+            "value": "Cell culture (BTO:0000214)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "Sample-metadata order puts paper text above archive structured fields, so the tumour of origin wins. Cellosaurus's site is the metastasis the line was established from, not the organ of origin, and is kept in characteristics[sampling site]; BTO:0000214 is the sample class, which characteristics[material type] already carries as 'cell line'."
+      },
+      "scope": {
+        "column": "characteristics[organism part]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "sampling-site",
+      "location": "characteristics[sampling site] rows 1-24",
+      "value": "pleural effusion",
+      "source_ids": [
+        "cellosaurus",
+        "ols"
+      ],
+      "evidence": "Cellosaurus records the derivation site of CVCL_0031 as a metastatic pleural effusion; OLS resolves pleural effusion to UBERON:0000175. The cell-lines template reserves this column for the Cellosaurus source term, which is why it differs from the tissue of origin in characteristics[organism part].",
+      "locators": {
+        "cellosaurus": "DR derived from site: Metastatic; Pleural effusion; UBERON=UBERON:0000175",
+        "ols": "q=pleural effusion&ontology=uberon -> UBERON:0000175"
+      },
+      "scope": {
+        "column": "characteristics[sampling site]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cell-type",
+      "location": "characteristics[cell type] rows 1-24",
+      "value": "MCF7 cell",
+      "source_ids": [
+        "cellosaurus",
+        "ols"
+      ],
+      "evidence": "Cellosaurus maps CVCL_0031 to CLO:0007606 (DR CLO line), whose OLS label is 'MCF7 cell'; the cell-type column accepts CLO, the cell-line ontology whose classes name the cell line's cells. No source states a primary cell type (e.g. epithelial) for this line.",
+      "locators": {
+        "cellosaurus": "DR CLO; CLO_0007606",
+        "ols": "q=MCF7 cell&ontology=clo -> CLO_0007606 label 'MCF7 cell'"
+      },
+      "scope": {
+        "column": "characteristics[cell type]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-24",
+      "value": "invasive breast carcinoma",
+      "source_ids": [
+        "cellosaurus",
+        "paper",
+        "ols"
+      ],
+      "evidence": "Cellosaurus DI for CVCL_0031 is NCIt C4194 'Invasive breast carcinoma of no special type'; the paper calls the material breast cancer/breast tumour. 'invasive breast carcinoma' resolves in MONDO (MONDO:0006256) and is the coarser label the study itself uses; the NCIt term is finer, not contradictory.",
+      "locators": {
+        "cellosaurus": "DI line",
+        "paper": "Summary; STAR\u2605Methods > Method Details > MCF7 E-cadherin Defective Clone Selection",
+        "ols": "q=invasive breast carcinoma&ontology=mondo -> MONDO:0006256"
+      },
+      "scope": {
+        "column": "characteristics[disease]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-24",
+      "value": "cell line",
+      "source_ids": [
+        "paper",
+        "cellosaurus"
+      ],
+      "evidence": "Both samples are cultures of the MCF-7 cell line (parental and a CRISPR clone); Cellosaurus category is 'Cancer cell line'.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Method Details > MCF7 E-cadherin Defective Clone Selection",
+        "cellosaurus": "CA line"
+      },
+      "scope": {
+        "column": "characteristics[material type]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "age",
+      "location": "characteristics[age] rows 1-24",
+      "value": "69Y",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus AG for CVCL_0031 is 69Y, the age of the donor the line was established from; neither the paper nor the deposit gives an age.",
+      "locators": {
+        "cellosaurus": "AG   69Y"
+      },
+      "scope": {
+        "column": "characteristics[age]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-24",
+      "value": "female",
+      "source_ids": [
+        "cellosaurus",
+        "paper"
+      ],
+      "evidence": "Cellosaurus SX is Female; the paper also describes the tumour as coming from a female patient.",
+      "locators": {
+        "cellosaurus": "SX   Female",
+        "paper": "STAR\u2605Methods > Method Details > MCF7 E-cadherin Defective Clone Selection"
+      },
+      "scope": {
+        "column": "characteristics[sex]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "ancestry",
+      "location": "characteristics[ancestry category] rows 1-24",
+      "value": "European ancestry",
+      "source_ids": [
+        "cellosaurus",
+        "ols"
+      ],
+      "evidence": "Cellosaurus records 'CC Population: Caucasian' for CVCL_0031; OLS HANCESTRO:0005 carries the label 'European ancestry', the HANCESTRO category that population annotation maps to (references/cellline.md 4.6).",
+      "locators": {
+        "cellosaurus": "CC   Population: Caucasian.",
+        "ols": "q=European&ontology=hancestro -> HANCESTRO_0005 'European ancestry'"
+      },
+      "scope": {
+        "column": "characteristics[ancestry category]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "individual",
+      "location": "characteristics[individual] rows 1-24",
+      "value": "anonymized",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Neither the paper nor the deposit identifies the MCF-7 donor: the paper says only that the line came from a female breast tumour and the PRIDE record has no sample-level donor field, so the individual identifier is withheld (reserved word `anonymized`, permitted by the human template).",
+      "locators": {
+        "paper": "STAR\u2605Methods > Method Details > MCF7 E-cadherin Defective Clone Selection",
+        "pride": "sampleAttributes"
+      },
+      "scope": {
+        "column": "characteristics[individual]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cell-line",
+      "location": "characteristics[cell line] rows 1-24",
+      "value": "MCF-7",
+      "source_ids": [
+        "cellosaurus",
+        "paper"
+      ],
+      "evidence": "Cellosaurus ID (recommended name) is MCF-7 with synonyms MCF7/MCF 7; the paper writes MCF7. The recommended Cellosaurus name is kept.",
+      "locators": {
+        "cellosaurus": "ID   MCF-7 (SY ... MCF7 ...)",
+        "paper": "STAR\u2605Methods > Method Details > MCF7 E-cadherin Defective Clone Selection"
+      },
+      "scope": {
+        "column": "characteristics[cell line]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cellosaurus-accession",
+      "location": "characteristics[cellosaurus accession] rows 1-24",
+      "value": "CVCL_0031",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus AC for MCF-7 is CVCL_0031 (fetched from the Cellosaurus REST API for this accession).",
+      "locators": {
+        "cellosaurus": "AC   CVCL_0031"
+      },
+      "scope": {
+        "column": "characteristics[cellosaurus accession]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cellosaurus-name",
+      "location": "characteristics[cellosaurus name] rows 1-24",
+      "value": "MCF-7",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus ID line gives the recommended name exactly as stored: MCF-7.",
+      "locators": {
+        "cellosaurus": "ID   MCF-7"
+      },
+      "scope": {
+        "column": "characteristics[cellosaurus name]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "culture-medium",
+      "location": "characteristics[culture medium] rows 1-24",
+      "value": "Dulbecco's Modified Eagle Medium",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "The paper grows the cells in DMEM (Gibco) supplemented with 10% fetal bovine serum and 1% L-glutamine; the base medium is DMEM, which OLS resolves to NCIT:C185409 'Dulbecco's Modified Eagle Medium'. The supplements are a medium recipe, not a second medium.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Method Details > MCF7 E-cadherin Defective Clone Selection",
+        "ols": "q=Dulbecco's Modified Eagle Medium&ontology=ncit -> NCIT_C185409"
+      },
+      "scope": {
+        "column": "characteristics[culture medium]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "passage",
+      "location": "characteristics[passage number] rows 1-24",
+      "value": "not available",
+      "source_ids": [
+        "paper",
+        "pride",
+        "table-s3"
+      ],
+      "evidence": "No passage number is reported: the Methods describe plating, transfection and colony expansion without a passage count, the PRIDE protocols give none and the supplementary tables carry only protein and peptide matrices.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Method Details",
+        "pride": "sampleProcessingProtocol",
+        "table-s3": "sheets 'TableS3 - Processed Proteomics' and 'Table S3 - Raw Proteomics'"
+      },
+      "scope": {
+        "column": "characteristics[passage number]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "storage-temperature",
+      "location": "characteristics[sample storage temperature] rows 1-24",
+      "value": "not available",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Neither the Methods nor the PRIDE protocols state a storage temperature for the cells or the digests (they end at the StageTip eluate being taken to ~5 ul and injected).",
+      "locators": {
+        "paper": "STAR\u2605Methods > Method Details > Total Lysate Preparation for Mass Spectrometry",
+        "pride": "sampleProcessingProtocol"
+      },
+      "scope": {
+        "column": "characteristics[sample storage temperature]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-24",
+      "value": "study sample",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "All 24 runs are the study's own MCF7 samples; the deposit contains no blanks, washes, QC or reference runs (its file list is exactly 12 Lys-C and 12 trypsin runs of the 6 samples), so every row is a study sample.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Quantification and Statistical Analysis > MCF7 Proteomic Analysis",
+        "pride": "file list (evidence/files.json)"
+      },
+      "scope": {
+        "column": "characteristics[sample type]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "genotype-null",
+      "location": "characteristics[genotype] and factor value[genotype] rows 1-12",
+      "value": "CDH1 null",
+      "source_ids": [
+        "paper",
+        "fig-s5",
+        "design"
+      ],
+      "evidence": "CDH1 was mutagenised with CRISPR-Cas9 using a crRNA against exon 7 and a clone with no E-cadherin expression was selected; Figure S5 is labelled 'CDH1 mutant clone' / 'E-cadherin null'. The deposit names these runs Null and the design file names their experiments MCF7_Null_*.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Method Details > MCF7 E-cadherin Defective Clone Selection",
+        "fig-s5": "Figure S5 caption (E-cadherin wild type vs E-cadherin null)",
+        "design": "Experiment column, MCF7_Null_* rows"
+      },
+      "scope": {
+        "column": "characteristics[genotype]",
+        "runs": [
+          {
+            "data_file": "20170210_MCF7_LysC_Null_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_1b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_2b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_3a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_3b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_1b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_2b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_3a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_3b.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "genotype-wt",
+      "location": "characteristics[genotype] and factor value[genotype] rows 13-24",
+      "value": "CDH1 wild-type",
+      "source_ids": [
+        "paper",
+        "fig-s5",
+        "design"
+      ],
+      "evidence": "The parental line the clone was derived from is described as 'parental MCF7 (CDH1 wild-type)'; Figure S5 calls it 'E-cadherin wild type'. The deposit names these runs WT and the design file names their experiments MCF7_WT_*.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Quantification and Statistical Analysis > MCF7 Proteomic Analysis",
+        "fig-s5": "Figure S5 caption",
+        "design": "Experiment column, MCF7_WT_* rows"
+      },
+      "scope": {
+        "column": "characteristics[genotype]",
+        "runs": [
+          {
+            "data_file": "20170210_MCF7_LysC_WT_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_1b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_2b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_3a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_3b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_1b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_2b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_3a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_3b.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "factor-genotype-null",
+      "location": "factor value[genotype] rows 1-12",
+      "value": "CDH1 null",
+      "source_ids": [
+        "paper",
+        "fig-s5",
+        "design"
+      ],
+      "evidence": "The compared variable of the experiment is CDH1 status: three biological replicates of the CDH1-defective clone against three of the parental line. The factor value repeats the characteristic, never a run or batch tag.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Quantification and Statistical Analysis > MCF7 Proteomic Analysis",
+        "fig-s5": "Figure S5 caption",
+        "design": "Experiment column"
+      },
+      "scope": {
+        "column": "factor value[genotype]",
+        "runs": [
+          {
+            "data_file": "20170210_MCF7_LysC_Null_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_1b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_2b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_3a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_3b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_1b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_2b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_3a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_3b.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "factor-genotype-wt",
+      "location": "factor value[genotype] rows 13-24",
+      "value": "CDH1 wild-type",
+      "source_ids": [
+        "paper",
+        "fig-s5",
+        "design"
+      ],
+      "evidence": "The comparison is the isogenic pair: the parental CDH1 wild-type line is the reference level of factor value[genotype].",
+      "locators": {
+        "paper": "STAR\u2605Methods > Quantification and Statistical Analysis > MCF7 Proteomic Analysis",
+        "fig-s5": "Figure S5 caption",
+        "design": "Experiment column"
+      },
+      "scope": {
+        "column": "factor value[genotype]",
+        "runs": [
+          {
+            "data_file": "20170210_MCF7_LysC_WT_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_1b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_2b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_3a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_3b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_1b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_2b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_3a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_3b.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "source-MCF7_Null_1",
+      "location": "source name rows 1-4",
+      "value": "MCF7_Null_1",
+      "source_ids": [
+        "design",
+        "table-s3",
+        "paper"
+      ],
+      "evidence": "One biological sample: the four runs (MCF7_Null_1 Lys-C and trypsin digests, technical replicates a and b) are one MaxQuant experiment across two fractions in the deposited design, and the authors' processed matrix reports them as the single LFQ column 'MCF7_Null_1'. The paper confirms three biological replicates per genotype, each run in technical duplicate, averaged before analysis.",
+      "locators": {
+        "design": "Name/Fraction/Experiment rows whose Experiment is MCF7_Null_1_*",
+        "table-s3": "'TableS3 - Processed Proteomics', column LFQ intensity MCF7_Null_1",
+        "paper": "STAR\u2605Methods > Quantification and Statistical Analysis > MCF7 Proteomic Analysis"
+      }
+    },
+    {
+      "id": "source-MCF7_Null_2",
+      "location": "source name rows 5-8",
+      "value": "MCF7_Null_2",
+      "source_ids": [
+        "design",
+        "table-s3",
+        "paper"
+      ],
+      "evidence": "One biological sample: the four runs (MCF7_Null_2 Lys-C and trypsin digests, technical replicates a and b) are one MaxQuant experiment across two fractions in the deposited design, and the authors' processed matrix reports them as the single LFQ column 'MCF7_Null_2'. The paper confirms three biological replicates per genotype, each run in technical duplicate, averaged before analysis.",
+      "locators": {
+        "design": "Name/Fraction/Experiment rows whose Experiment is MCF7_Null_2_*",
+        "table-s3": "'TableS3 - Processed Proteomics', column LFQ intensity MCF7_Null_2",
+        "paper": "STAR\u2605Methods > Quantification and Statistical Analysis > MCF7 Proteomic Analysis"
+      }
+    },
+    {
+      "id": "source-MCF7_Null_3",
+      "location": "source name rows 9-12",
+      "value": "MCF7_Null_3",
+      "source_ids": [
+        "design",
+        "table-s3",
+        "paper"
+      ],
+      "evidence": "One biological sample: the four runs (MCF7_Null_3 Lys-C and trypsin digests, technical replicates a and b) are one MaxQuant experiment across two fractions in the deposited design, and the authors' processed matrix reports them as the single LFQ column 'MCF7_Null_3'. The paper confirms three biological replicates per genotype, each run in technical duplicate, averaged before analysis.",
+      "locators": {
+        "design": "Name/Fraction/Experiment rows whose Experiment is MCF7_Null_3_*",
+        "table-s3": "'TableS3 - Processed Proteomics', column LFQ intensity MCF7_Null_3",
+        "paper": "STAR\u2605Methods > Quantification and Statistical Analysis > MCF7 Proteomic Analysis"
+      }
+    },
+    {
+      "id": "source-MCF7_WT_1",
+      "location": "source name rows 13-16",
+      "value": "MCF7_WT_1",
+      "source_ids": [
+        "design",
+        "table-s3",
+        "paper"
+      ],
+      "evidence": "One biological sample: the four runs (MCF7_WT_1 Lys-C and trypsin digests, technical replicates a and b) are one MaxQuant experiment across two fractions in the deposited design, and the authors' processed matrix reports them as the single LFQ column 'MCF7_WT_1'. The paper confirms three biological replicates per genotype, each run in technical duplicate, averaged before analysis.",
+      "locators": {
+        "design": "Name/Fraction/Experiment rows whose Experiment is MCF7_WT_1_*",
+        "table-s3": "'TableS3 - Processed Proteomics', column LFQ intensity MCF7_WT_1",
+        "paper": "STAR\u2605Methods > Quantification and Statistical Analysis > MCF7 Proteomic Analysis"
+      }
+    },
+    {
+      "id": "source-MCF7_WT_2",
+      "location": "source name rows 17-20",
+      "value": "MCF7_WT_2",
+      "source_ids": [
+        "design",
+        "table-s3",
+        "paper"
+      ],
+      "evidence": "One biological sample: the four runs (MCF7_WT_2 Lys-C and trypsin digests, technical replicates a and b) are one MaxQuant experiment across two fractions in the deposited design, and the authors' processed matrix reports them as the single LFQ column 'MCF7_WT_2'. The paper confirms three biological replicates per genotype, each run in technical duplicate, averaged before analysis.",
+      "locators": {
+        "design": "Name/Fraction/Experiment rows whose Experiment is MCF7_WT_2_*",
+        "table-s3": "'TableS3 - Processed Proteomics', column LFQ intensity MCF7_WT_2",
+        "paper": "STAR\u2605Methods > Quantification and Statistical Analysis > MCF7 Proteomic Analysis"
+      }
+    },
+    {
+      "id": "source-MCF7_WT_3",
+      "location": "source name rows 21-24",
+      "value": "MCF7_WT_3",
+      "source_ids": [
+        "design",
+        "table-s3",
+        "paper"
+      ],
+      "evidence": "One biological sample: the four runs (MCF7_WT_3 Lys-C and trypsin digests, technical replicates a and b) are one MaxQuant experiment across two fractions in the deposited design, and the authors' processed matrix reports them as the single LFQ column 'MCF7_WT_3'. The paper confirms three biological replicates per genotype, each run in technical duplicate, averaged before analysis.",
+      "locators": {
+        "design": "Name/Fraction/Experiment rows whose Experiment is MCF7_WT_3_*",
+        "table-s3": "'TableS3 - Processed Proteomics', column LFQ intensity MCF7_WT_3",
+        "paper": "STAR\u2605Methods > Quantification and Statistical Analysis > MCF7 Proteomic Analysis"
+      }
+    },
+    {
+      "id": "fraction-lys",
+      "location": "comment[fraction identifier] rows carrying the 12 Lys-C runs",
+      "value": "1",
+      "source_ids": [
+        "design",
+        "mq-summary"
+      ],
+      "evidence": "The deposited MaxQuant design template gives Fraction 1 to all 12 LysC runs and the deposited run summary lists the same fraction per raw file; the Lys-C digest is the first (fraction 1) of the two sequential digests of one sample.",
+      "locators": {
+        "design": "Fraction column, 20170210_MCF7_LysC_* rows",
+        "mq-summary": "Fraction column, LysC rows"
+      },
+      "scope": {
+        "column": "comment[fraction identifier]",
+        "runs": [
+          {
+            "data_file": "20170210_MCF7_LysC_Null_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_1b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_2b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_3a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_3b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_1b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_2b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_3a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_3b.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "fraction-tryp",
+      "location": "comment[fraction identifier] rows carrying the 12 trypsin runs",
+      "value": "2",
+      "source_ids": [
+        "design",
+        "mq-summary",
+        "paper"
+      ],
+      "evidence": "The design template gives Fraction 2 to all 12 trypsin runs and the run summary repeats it. The paper explains the design: proteins were digested with Lys-C overnight, the released peptides collected, and the proteins remaining on the filter digested with trypsin, so the tryptic peptides are the second fraction of the same sample.",
+      "locators": {
+        "design": "Fraction column, 20170210_MCF7_Trypsin_* rows",
+        "mq-summary": "Fraction column, Trypsin rows",
+        "paper": "STAR\u2605Methods > Method Details > Total Lysate Preparation for Mass Spectrometry"
+      },
+      "scope": {
+        "column": "comment[fraction identifier]",
+        "runs": [
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_1b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_2b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_3a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_3b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_1b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_2b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_3a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_3b.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "tech-rep-1",
+      "location": "comment[technical replicate] rows carrying the 12 'a' runs",
+      "value": "1",
+      "source_ids": [
+        "paper",
+        "design"
+      ],
+      "evidence": "The paper states each biological sample was run in technical duplicate; the deposit letters the two injections a and b, and the 'a' run is the first technical replicate.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Method Details > Mass Spectrometry ('Each biological sample (n=3) was run in technical duplicate')",
+        "design": "Name column, *_1a/*_2a/*_3a rows"
+      },
+      "scope": {
+        "column": "comment[technical replicate]",
+        "runs": [
+          {
+            "data_file": "20170210_MCF7_LysC_Null_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_3a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_3a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_3a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_3a.raw"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "tech-rep-2",
+      "location": "comment[technical replicate] rows carrying the 12 'b' runs",
+      "value": "2",
+      "source_ids": [
+        "paper",
+        "design"
+      ],
+      "evidence": "The second injection of the same digest; the paper's technical duplicate and the deposit's a/b letters fix the count of two, and b follows a.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Method Details > Mass Spectrometry",
+        "design": "Name column, *_1b/*_2b/*_3b rows"
+      },
+      "scope": {
+        "column": "comment[technical replicate]",
+        "runs": [
+          {
+            "data_file": "20170210_MCF7_LysC_Null_1b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_2b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_3b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_1b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_2b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_3b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_1b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_2b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_3b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_1b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_2b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_3b.raw"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "bio-rep-1",
+      "location": "characteristics[biological replicate] rows 1-4 and 13-16",
+      "value": "1",
+      "source_ids": [
+        "paper",
+        "design",
+        "table-s3"
+      ],
+      "evidence": "The paper generated protein profiles for three biological replicates of each genotype and the deposit numbers them 1-3; replicate 1 is the culture whose runs carry that number in the design file's Experiment names and the authors' LFQ column.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Quantification & Statistical Analysis > MCF7 Proteomic Analysis",
+        "design": "Experiment column",
+        "table-s3": "'TableS3 - Processed Proteomics' LFQ intensity columns"
+      },
+      "scope": {
+        "column": "characteristics[biological replicate]",
+        "runs": [
+          {
+            "data_file": "20170210_MCF7_LysC_Null_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_1b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_1b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_1b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_1b.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "bio-rep-2",
+      "location": "characteristics[biological replicate] rows 5-8 and 17-20",
+      "value": "2",
+      "source_ids": [
+        "paper",
+        "design",
+        "table-s3"
+      ],
+      "evidence": "The paper generated protein profiles for three biological replicates of each genotype and the deposit numbers them 1-3; replicate 2 is the culture whose runs carry that number in the design file's Experiment names and the authors' LFQ column.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Quantification & Statistical Analysis > MCF7 Proteomic Analysis",
+        "design": "Experiment column",
+        "table-s3": "'TableS3 - Processed Proteomics' LFQ intensity columns"
+      },
+      "scope": {
+        "column": "characteristics[biological replicate]",
+        "runs": [
+          {
+            "data_file": "20170210_MCF7_LysC_Null_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_2b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_2b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_2b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_2b.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "bio-rep-3",
+      "location": "characteristics[biological replicate] rows 9-12 and 21-24",
+      "value": "3",
+      "source_ids": [
+        "paper",
+        "design",
+        "table-s3"
+      ],
+      "evidence": "The paper generated protein profiles for three biological replicates of each genotype and the deposit numbers them 1-3; replicate 3 is the culture whose runs carry that number in the design file's Experiment names and the authors' LFQ column.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Quantification & Statistical Analysis > MCF7 Proteomic Analysis",
+        "design": "Experiment column",
+        "table-s3": "'TableS3 - Processed Proteomics' LFQ intensity columns"
+      },
+      "scope": {
+        "column": "characteristics[biological replicate]",
+        "runs": [
+          {
+            "data_file": "20170210_MCF7_LysC_Null_3a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_3b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_3a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_3b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_3a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_3b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_3a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_3b.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-24",
+      "value": "the 24 deposited raw file names 20170210_MCF7_{LysC,Trypsin}_{Null,WT}_{1,2,3}{a,b}.raw",
+      "source_ids": [
+        "pride",
+        "design"
+      ],
+      "evidence": "Every row carries exactly one deposited vendor .raw name, unchanged from the PRIDE file list; the same 24 names are the Name column of the deposited design template. No peak lists and no derived files are used.",
+      "locators": {
+        "pride": "file list (evidence/files.json)",
+        "design": "Name column"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-24",
+      "value": "the file stem of comment[data file] (24 distinct values, e.g. 20170210_MCF7_LysC_Null_1a)",
+      "source_ids": [
+        "design",
+        "pride"
+      ],
+      "evidence": "Each row is one injection, so the assay name is the run's file stem; a name spanning both fractions would repeat across two rows of the same source and label and break row identity.",
+      "locators": {
+        "design": "Name column",
+        "pride": "file list"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-24",
+      "value": "label free sample",
+      "source_ids": [
+        "paper",
+        "mq-summary",
+        "mq-params"
+      ],
+      "evidence": "The study is label-free: the paper states 'Label free quantification with a minimum ratio count of 2 was selected' and reports LFQ intensities; the MaxQuant run summary has an empty Labels column and multiplicity 1 for every raw file.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Quantification and Statistical Analysis > MCF7 Proteomic Analysis",
+        "mq-summary": "Labels0 column (empty) and Multiplicity (1)",
+        "mq-params": "Min. ratio count 2; no isobaric labels"
+      }
+    },
+    {
+      "id": "acquisition",
+      "location": "comment[proteomics data acquisition method] rows 1-24",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "The instrument was operated in automatic data-dependent switching mode, selecting the 12 most intense ions for MS/MS; PRIDE:0000627 is the PRIDE child of PRIDE:0000659 for data-dependent acquisition.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Method Details > Mass Spectrometry",
+        "pride": "experimentTypes (Shotgun proteomics)"
+      },
+      "scope": {
+        "column": "comment[proteomics data acquisition method]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-24",
+      "value": "NT=Q Exactive;AC=MS:1001911",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "The Methods name a Q-Exactive mass spectrometer (Thermo Scientific) and PRIDE's instruments field is MS:1001911 Q Exactive; the two agree, so no conflict. The raw-file headers were not read (the raw files were not downloaded), so this rests on the paper and the record.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Method Details > Mass Spectrometry",
+        "pride": "instruments"
+      },
+      "scope": {
+        "column": "comment[instrument]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "dissociation",
+      "location": "comment[dissociation method] rows 1-24",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "paper",
+        "templates"
+      ],
+      "evidence": "The paper gives MS2 parameters as Resolution 17,500, AGC 5e4, MIT 250 ms, NCE 27.0, isolation window 1.6 m/z on a Q Exactive; normalized collision energy at that value is HCD, i.e. beam-type CID (MS:1000422), the only higher-energy collisional activation the instrument performs. The paper never writes 'HCD', so the ontology label is inferred from the instrument and the NCE, not quoted.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Method Details > Mass Spectrometry",
+        "templates": "ms-proteomics 2.0.0 comment[dissociation method] (children of MS:1000044)"
+      },
+      "scope": {
+        "column": "comment[dissociation method]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "nce",
+      "location": "comment[collision energy] rows 1-24",
+      "value": "27 NCE",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods: 'scan parameters for MS2 were: Resolution 17,500, AGC 5e4, MIT 250ms, NCE 27.0, Isolation window 1.6m/z'.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Method Details > Mass Spectrometry"
+      },
+      "scope": {
+        "column": "comment[collision energy]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "precursor-tol",
+      "location": "comment[precursor mass tolerance] rows 1-24",
+      "value": "4.5 ppm",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "The paper (and the PRIDE data-processing protocol, verbatim) sets the precursor mass tolerance to 20 ppm for first searches and 4.5 ppm for the main Andromeda search; the column carries the main-search tolerance, the value that governs the reported identifications.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Quantification and Statistical Analysis > MCF7 Proteomic Analysis",
+        "pride": "dataProcessingProtocol"
+      },
+      "scope": {
+        "column": "comment[precursor mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "fragment-tol",
+      "location": "comment[fragment mass tolerance] rows 1-24",
+      "value": "20 ppm",
+      "source_ids": [
+        "mq-params",
+        "paper"
+      ],
+      "evidence": "The deposited MaxQuant parameter export gives 'MS/MS tol. (FTMS) 20 ppm'; the paper says default MaxQuant parameters were used apart from the enzyme, so the MS/MS tolerance was left at that value. (The paper's separate '20 ppm for first searches' is the precursor first-search tolerance, not this one.)",
+      "locators": {
+        "mq-params": "MS/MS tol. (FTMS)",
+        "paper": "STAR\u2605Methods > Quantification and Statistical Analysis > MCF7 Proteomic Analysis"
+      },
+      "scope": {
+        "column": "comment[fragment mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cleavage-lys",
+      "location": "comment[cleavage agent details] rows carrying the 12 Lys-C runs",
+      "value": "NT=Lys-C;AC=MS:1001309",
+      "source_ids": [
+        "paper",
+        "design",
+        "mq-summary",
+        "pride"
+      ],
+      "evidence": "The first digest uses Lys-C (Lysl Endopeptidase, Wako) at 1:50 overnight at 37 C; the design file and the MaxQuant summary give those runs the enzyme LysC, and PRIDE's protocol says the same. MS:1001309 is Lys-C.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Method Details > Total Lysate Preparation for Mass Spectrometry",
+        "design": "Name column, 20170210_MCF7_LysC_* rows",
+        "mq-summary": "Enzyme column, LysC rows",
+        "pride": "sampleProcessingProtocol"
+      },
+      "scope": {
+        "column": "comment[cleavage agent details]",
+        "runs": [
+          {
+            "data_file": "20170210_MCF7_LysC_Null_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_1b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_2b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_3a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_Null_3b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_1b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_2b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_3a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_LysC_WT_3b.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cleavage-tryp",
+      "location": "comment[cleavage agent details] rows carrying the 12 trypsin runs",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "paper",
+        "design",
+        "mq-summary",
+        "pride"
+      ],
+      "evidence": "The second digest uses Sequencing Grade Modified Trypsin (Promega), 37 C for at least 4 h, on the proteins left on the filter. The digest agent is trypsin (MS:1001251). The MaxQuant summary shows the search rule as 'Trypsin/P' for those files; that is the database-search specificity (cleavage before proline allowed) and is not the preparation enzyme, so it is recorded here rather than written into the column.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Method Details > Total Lysate Preparation for Mass Spectrometry",
+        "design": "Name column, 20170210_MCF7_Trypsin_* rows",
+        "mq-summary": "Enzyme column, Trypsin/P rows",
+        "pride": "sampleProcessingProtocol"
+      },
+      "scope": {
+        "column": "comment[cleavage agent details]",
+        "runs": [
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_1b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_2b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_3a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_Null_3b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_1a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_1b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_2a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_2b.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_3a.raw"
+          },
+          {
+            "data_file": "20170210_MCF7_Trypsin_WT_3b.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "reduction",
+      "location": "comment[reduction reagent] rows 1-24",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "DL-dithiothreitol was added to the lysates to a final concentration of 0.1 M before FASP; PRIDE:0000608 is DTT.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Method Details > Total Lysate Preparation for Mass Spectrometry",
+        "pride": "sampleProcessingProtocol"
+      },
+      "scope": {
+        "column": "comment[reduction reagent]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "alkylation",
+      "location": "comment[alkylation reagent] rows 1-24",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Iodoacetamide (100 ul, 0.05 M in UA buffer) was added on the filter and incubated 20 min in darkness; PRIDE:0000599 is IAA.",
+      "locators": {
+        "paper": "STAR\u2605Methods > Method Details > Total Lysate Preparation for Mass Spectrometry",
+        "pride": "sampleProcessingProtocol"
+      },
+      "scope": {
+        "column": "comment[alkylation reagent]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "mod-cam",
+      "location": "comment[modification parameters] column 1 rows 1-24",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "mq-params",
+        "paper",
+        "pride"
+      ],
+      "evidence": "The MaxQuant parameter export lists 'Fixed modifications: Carbamidomethyl (C)' and the paper and PRIDE protocol both state a fixed modification of Carbamidomethyl (C). UNIMOD:4 is Carbamidomethyl on C.",
+      "locators": {
+        "mq-params": "Fixed modifications",
+        "paper": "STAR\u2605Methods > Quantification and Statistical Analysis > MCF7 Proteomic Analysis",
+        "pride": "dataProcessingProtocol"
+      },
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "mod-ox",
+      "location": "comment[modification parameters] column 2 rows 1-24",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "mq-params",
+        "mq-summary",
+        "paper"
+      ],
+      "evidence": "The parameter export lists Oxidation (M) among 'Modifications included in protein quantification' and the run summary lists it as a variable modification of every raw file; the paper states variable Oxidation (M).",
+      "locators": {
+        "mq-params": "Modifications included in protein quantification",
+        "mq-summary": "Variable modifications column",
+        "paper": "STAR\u2605Methods > Quantification and Statistical Analysis > MCF7 Proteomic Analysis"
+      },
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "mod-acetyl",
+      "location": "comment[modification parameters] column 3 rows 1-24",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "mq-params",
+        "mq-summary",
+        "paper"
+      ],
+      "evidence": "MaxQuant searched variable Acetyl (Protein N-term), listed in the parameter export and in the run summary for every file, and the paper states variable Acetyl (Protein N-term). It is a protein N-terminal modification, so it is written as a position (PP=Protein N-term), not TA=.",
+      "locators": {
+        "mq-params": "Modifications included in protein quantification",
+        "mq-summary": "Variable modifications column",
+        "paper": "STAR\u2605Methods > Quantification and Statistical Analysis > MCF7 Proteomic Analysis"
+      },
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 24,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-24",
+      "value": "v2.0.0",
+      "source_ids": [
+        "templates"
+      ],
+      "evidence": "The file is written to the SDRF 2.0.0 specification, the current release the sdrf-skills bundle ships and the version the base, sample-metadata and ms-proteomics templates are released at.",
+      "locators": {
+        "templates": "templates.yaml latest versions"
+      }
+    },
+    {
+      "id": "template-ms",
+      "location": "comment[sdrf template] column 1 rows 1-24",
+      "value": "NT=ms-proteomics;VV=v2.0.0",
+      "source_ids": [
+        "templates"
+      ],
+      "evidence": "ms-proteomics is released at 2.0.0, its latest version in templates.yaml.",
+      "locators": {
+        "templates": "templates.yaml: ms-proteomics latest 2.0.0"
+      }
+    },
+    {
+      "id": "template-human",
+      "location": "comment[sdrf template] column 2 rows 1-24",
+      "value": "NT=human;VV=v1.1.0",
+      "source_ids": [
+        "templates"
+      ],
+      "evidence": "The sample organism is human, so the human layer is declared at its latest released version, 1.1.0 (the human layer is not a core template and keeps its own version).",
+      "locators": {
+        "templates": "templates.yaml: human latest 1.1.0"
+      }
+    },
+    {
+      "id": "template-celllines",
+      "location": "comment[sdrf template] column 3 rows 1-24",
+      "value": "NT=cell-lines;VV=v1.1.0",
+      "source_ids": [
+        "templates"
+      ],
+      "evidence": "The samples are cell lines, so the cell-lines layer is declared at its latest released version, 1.1.0.",
+      "locators": {
+        "templates": "templates.yaml: cell-lines latest 1.1.0"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-24",
+      "value": "NT=sdrf-agentic-annotator;VV=v0.1.0dev",
+      "source_ids": [
+        "templates"
+      ],
+      "evidence": "Producer metadata: names the tool and version that wrote the file (the sdrf-agentic-annotator skill of the sdrf-skills bundle at v0.1.0dev). It records how the file was made, not a fact about the dataset.",
+      "locators": {
+        "templates": "comment[sdrf annotation tool] value form in the contract"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-24",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "templates"
+      ],
+      "evidence": "Filled from the ms-proteomics template by sdrf-tools build; the dataset is a shotgun LC-MS/MS proteomics experiment (PRIDE experimentTypes: Shotgun proteomics).",
+      "locators": {
+        "templates": "ms-proteomics 2.0.0 technology type"
+      }
+    }
+  ],
+  "limitations": [
+    "Raw files were not downloaded (no techsdrf in the image and 24 Thermo .raw files), so instrument, dissociation, collision energy and the run list come from the paper Methods and the deposited MaxQuant files, not from the .raw headers.",
+    "txt.zip (995,239,345 B) was not downloaded: the pipeline's remote-fetch policy skips a single file above 524,288,000 B. Only two small members were read, by HTTP range request on the ZIP central directory: txt/parameters.txt (740 B) and txt/summary.txt (3,136 B). No mqpar.xml is deposited, so parameters.txt is the deposited search configuration.",
+    "characteristics[passage number] and characteristics[sample storage temperature] are `not available`: no source states either, so both recommended columns stay unfilled rather than guessed.",
+    "Cellosaurus CC 'Donor information' names the historical donor of MCF-7 and its 'derived from site' is a metastatic pleural effusion; the donor name is deliberately not written to characteristics[individual] (the paper and deposit identify no donor, so the column carries the reserved word `anonymized`) and the derivation site is kept in characteristics[sampling site], not in characteristics[organism part].",
+    "characteristics[age] and [sex] are Cellosaurus donor values for the MCF-7 line; they describe the donor of the immortalised line, not a subject in this experiment (all samples are cultured cells).",
+    "The Lys-C and trypsin runs are sequential digests of one sample, recorded as fraction 1 and 2 exactly as the deposited MaxQuant design does, not a chromatographic fractionation; a downstream tool that sums fractions therefore sums two digests.",
+    "The paper's contamination-free statement 'presence of reverse and contaminant identifications were removed' was not used as a column value; FDR parameters (PSM/protein 1%) are in parameters.txt but no SDRF column carries them.",
+    "The code repository linked by the paper (github.com/cancergenetics/brca-core) contains only clustering/FDR scripts and placeholder results; it holds no run- or sample-level metadata and added no value to this SDRF.",
+    "PXD007543 has no entry in bigbio/sdrf-annotated-datasets (the contents API returns 404 for datasets/PXD007543), so this file is a new contribution and there was no community SDRF to compare against."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[dissociation method]",
+      "reason": "The paper gives NCE 27.0 and the instrument but never writes 'HCD'; beam-type CID (MS:1000422) is inferred from normalized collision energy on a Q Exactive.",
+      "candidate_sources": [
+        "the MS method block of one of the 24 .raw files (not downloaded)"
+      ]
+    },
+    {
+      "column": "comment[technical replicate]",
+      "reason": "The deposit letters the two injections a and b; that a is replicate 1 and b replicate 2 is inferred from the order of the letters, the paper only fixes the count at two.",
+      "candidate_sources": [
+        "mqpar.xml (not deposited)",
+        "acquisition timestamps of the raw files"
+      ]
+    },
+    {
+      "column": "characteristics[cell type]",
+      "reason": "Cellosaurus offers only CLO/BTO cross-references for MCF-7, so the value is the CLO cell-line class ('MCF7 cell'), not an independent statement of a primary cell type.",
+      "candidate_sources": [
+        "ATCC CRL-12584 / HTB-22 product description (not read)",
+        "Cellosaurus cell-line record CVCL_0031"
+      ]
+    },
+    {
+      "column": "characteristics[ancestry category]",
+      "reason": "The value maps Cellosaurus's population annotation 'Caucasian' to HANCESTRO European ancestry; the mapping is the conventional one but is not stated by Cellosaurus in HANCESTRO terms.",
+      "candidate_sources": [
+        "Cellosaurus CVCL_0031 CC Population line",
+        "the original CelloPub=CLPUB00336 cell-line publication"
+      ]
+    }
+  ]
+}

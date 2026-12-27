@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD050787.sdrf.tsv",
-  "artifact_sha256": "41f1c4a68e190c1af5e1b4849c3be65a399d82d6c8ac93580a17669cb5e9a3ff",
+  "artifact_sha256": "f823140ceaa31f8ac33f44ac2da010562b6753b6eac7fde4881abdfaecfd9b6d",
   "dataset": "PXD050787",
   "sources": [
     {
@@ -227,13 +227,14 @@
     {
       "id": "cleavage-agent",
       "location": "comment[cleavage agent details] rows 1-2",
-      "value": "not applicable",
-      "source_ids": ["pride", "diann-log", "diann-stats"],
-      "evidence": "No preparation evidence names a digestion enzyme: the PRIDE sampleProcessingProtocol describes only lysis in 8 M urea with protease inhibitor, sonication, centrifugation and BCA protein assay, with no digestion step, and the preprint full text is unavailable. The template forbids 'not available' for this preparation column and permits 'not applicable', so the column is neutralized to 'not applicable'. DIA-NN search-level evidence is recorded separately and not written into this preparation column: report.stats.tsv gives Average.Missed.Tryptic.Cleavages 0.129 (Q1) and 0.117 (Q2), and report.log.txt has no --cut/--enzyme override (DIA-NN 1.8.1 default tryptic rule).",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["pride", "diann-log", "diann-stats", "diann-report"],
+      "evidence": "The enzyme is taken from the deposited search output, because the PRIDE sampleProcessingProtocol stops at lysis and BCA assay and the preprint full text is unavailable. DIA-NN identified 26773 distinct peptide sequences at 1% FDR in the two runs (report.tsv, Stripped.Sequence); 26617 of them (99.4%) end in K (14256) or R (12361), and report.stats.tsv gives an average of 0.129 (Q1) and 0.117 (Q2) missed tryptic cleavages. The predicted library is tryptic, so the termini alone follow from the search; that this many tryptic peptides, ending in K and in R alike, pass the target-decoy FDR shows that the sample was a tryptic digest. No source names the enzyme in words; an additional Lys-C step cannot be excluded.",
       "locators": {
         "pride": "pride.json sampleProcessingProtocol",
         "diann-log": "result/report.log.txt command line (no --cut/--enzyme option)",
-        "diann-stats": "result/report.stats.tsv column Average.Missed.Tryptic.Cleavages"
+        "diann-stats": "result/report.stats.tsv column Average.Missed.Tryptic.Cleavages",
+        "diann-report": "result/report.tsv column Stripped.Sequence, last residue"
       }
     },
     {
@@ -370,7 +371,7 @@
     "PRIDE structured instrument (LTQ Orbitrap Elite, MS:1001910) and data-processing protocol (timsTOF Pro, PASEF, secondary scan range 100-1700) contradict both deposited raw file headers (Thermo Orbitrap Astral; DIA method with Astral MS2 detector, 80 x 5 m/z windows 400-800, MS2 scan range 150-2000, HCD 25% NCE). Recorded as separate resolved conflicts on comment[instrument], comment[proteomics data acquisition method] (PASEF vs DIA) and comment[ms2 scan range] (100-1700 vs 150-2000), each with rule acquisition and status resolved to the raw headers per acquisition precedence (raw-file header > paper Methods > archive protocol > archive structured fields).",
     "DIA-NN 1.8.1 report.log.txt command line records no explicit precursor/fragment mass tolerance or modification options; DIA-NN auto-optimized mass accuracy and logs suggested/optimized MS1 mass accuracy per run (Q1 10.0835/10.576 ppm first pass, 10.2151 ppm second pass recommendation; Q2 5.7071/5.94349 ppm). report.stats.tsv gives measured median mass accuracy, which is not the configured search tolerance. comment[precursor mass tolerance] and comment[fragment mass tolerance] are therefore set to 'not available'. parse_sdrf convert-openms fails with 'Cannot read precursor mass tolerance: not available'; the file cannot be converted to OpenMS as is.",
     "The predicted spectral library Mus_musculus_10090_SP_20230103.predicted.speclib was not deposited and the DIA-NN command line contains no --fixed-mod/--var-mod/--unimod4 option, so fixed/variable modification roles are undocumented. DIA-NN report.tsv shows only UniMod:4 observed modification tokens (6892 rows / 4115 distinct modified sequences) and no other token, while PRIDE identifiedPTMStrings says 'No PTMs are included in the dataset'; observed PTM hits and software defaults cannot establish search settings. comment[modification parameters] is therefore 'not available', with the disagreement recorded as an unresolved conflict on the claim (rule search).",
-    "The PRIDE sample-processing protocol describes lysis/sonication/BCA in 8 M urea with protease inhibitor but no digestion, reduction, or alkylation reagent, and the full text is unavailable. comment[cleavage agent details] is therefore 'not applicable' (the template forbids 'not available' and permits 'not applicable'). The DIA-NN search-level rule is recorded separately and not asserted for the preparation: report.stats.tsv Average.Missed.Tryptic.Cleavages (Q1 0.129, Q2 0.117) and report.log.txt with no --cut/--enzyme override indicate a default tryptic search rule. comment[reduction reagent] and comment[alkylation reagent] remain 'not available' because no primary source states the reagents and no deposited search configuration documents alkylation (observed C(UniMod:4) hits alone do not establish a search fixed modification).",
+    "The PRIDE sample-processing protocol describes lysis/sonication/BCA in 8 M urea with protease inhibitor but no digestion, reduction, or alkylation reagent, and the full text is unavailable. comment[cleavage agent details] = Trypsin is therefore read from the deposited DIA-NN output (99.4% of the 26773 identified peptides end in K or R), not from a stated protocol. comment[reduction reagent] and comment[alkylation reagent] remain 'not available' because no primary source states the reagents and no deposited search configuration documents alkylation (observed C(UniMod:4) hits alone do not establish a search fixed modification).",
     "No per-sample information on mouse strain/breed, sex, age/developmental stage, biological replicate structure, or tumor model is available; those fields are 'not available' or omitted (biological and technical replicate columns omitted as required).",
     "characteristics[disease] = breast cancer rests on the PRIDE structured disease field (DOID:1612 / sampleAttributes breast cancer) because the accessible preprint abstract does not name the mouse tumor type and higher-ranked sources are silent.",
     "Raw acquisition metadata came from bounded HTTP range reads of the first 1,048,576 bytes of each raw file (method summary embedded in the Thermo raw header); the files were not downloaded whole and prideQC was not run (prideqc not installed), so values were not independently verified over all scans.",

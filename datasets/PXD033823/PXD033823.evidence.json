@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD033823.sdrf.tsv",
-  "artifact_sha256": "5590974f1152d31abce875f58b04bd51af4a072737b6dab3a826047ff88b5a05",
+  "artifact_sha256": "6a96ae1ccfb4721cb3d8a2d022d182ad4a111478b2afaacaf6e4150c6476027a",
   "dataset": "PXD033823",
   "sources": [
     {
@@ -28,6 +28,11 @@
       "id": "supplement",
       "kind": "supplementary",
       "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9437860/supplementaryFiles (mmc10.xlsx, Supplementary Data file 1; saved as evidence/supplementary/mmc10.xlsx)"
+    },
+    {
+      "id": "uniprot",
+      "kind": "data-repository",
+      "location": "https://rest.uniprot.org/uniprotkb/stream?format=fasta&includeIsoform=true&query=organism_id:10116 and organism_id:10090 (downloaded 2026-12-27)"
     },
     {
       "id": "github",
@@ -117,18 +122,28 @@
   ],
   "claims": [
     {
-      "id": "organism_mouse_brain",
+      "id": "organism_rat_brain",
       "location": "characteristics[organism] rows 1-4",
-      "value": "Mus musculus",
+      "value": "Rattus norvegicus",
       "source_ids": [
+        "xtandem_Ab_Beads_lysate_I",
+        "xtandem_Ab_Beads_lysate_II",
+        "xtandem_Beads_lysate_I",
+        "xtandem_Beads_lysate_II",
+        "xtandem_AB_beads_I",
+        "supplement",
         "paper",
         "pride",
         "pride_fields",
-        "xtandem_AB_beads_I",
-        "supplement"
+        "uniprot"
       ],
-      "evidence": "The paper and PRIDE sampleProcessingProtocol describe mouse brain lysates ('mouse brain lysates' / 'Whole mice brain was homogenized and lysed'), whereas PRIDE structured fields list Homo sapiens fibroblast, and the X!Tandem search was run against rat_swissP (Rattus norvegicus protein labels; Supplementary Data file 1 also lists rat proteins). Sample metadata precedence chooses the paper/protocol organism, Mus musculus, over the archive structured fields and the search database organism.",
+      "evidence": "The deposited identifications contain many rat-specific peptides. Peptides reported in the X!Tandem XML files (expect <= 1e-4, length >= 8, I=L, keratins and immunoglobulins excluded) were compared with all UniProt sequences of rat (taxon 10116) and mouse (taxon 10090). Found in rat but in no mouse sequence: 278 of 1568 (Ab_Beads_lysate_I), 177 of 1028 (Ab_Beads_lysate_II), 190 of 1050 (Beads_lysate_I) and 51 of 151 (Beads_lysate_II), from 99, 63, 66 and 9 genes. Sacsin itself has 16 of 66 and 15 of 56 rat-specific peptides, for example VPGNLAAAVQLSAASATSTASPVR and NHTLLQSSEGK. A mouse sample searched against a rat database would give almost none of these. The search used only a rat database, so mouse-only peptides could not be reported; the finding rests on the rat-specific matches. The paper and PRIDE protocol say mouse brain; the authors chose a rat database and use rat brain lysate elsewhere in the paper.",
       "locators": {
+        "xtandem_Ab_Beads_lysate_I": "<domain> sequences and expect values",
+        "xtandem_Ab_Beads_lysate_II": "<domain> sequences and expect values",
+        "xtandem_Beads_lysate_I": "<domain> sequences and expect values",
+        "xtandem_Beads_lysate_II": "<domain> sequences and expect values",
+        "uniprot": "organism_id 10116 and 10090, Swiss-Prot and TrEMBL with isoforms",
         "paper": "Experimental procedures > Mass spectrometry analysis; Results > Figure 3B legend",
         "pride": "sampleProcessingProtocol; dataProcessingProtocol",
         "pride_fields": "organisms; organismParts; sampleAttributes",
@@ -161,26 +176,31 @@
             "source_id": "supplement",
             "locator": "mmc10.xlsx Sheet1 Accession Number column",
             "value": "Rattus norvegicus proteins"
+          },
+          {
+            "source_id": "xtandem_Ab_Beads_lysate_I",
+            "locator": "<domain> sequences, compared with UniProt",
+            "value": "278 rat-specific peptides (Rattus norvegicus)"
           }
         ],
-        "chosen": "Mus musculus",
+        "chosen": "Rattus norvegicus",
         "rejected": [
+          {
+            "source_id": "paper",
+            "value": "mouse brain lysates"
+          },
+          {
+            "source_id": "pride",
+            "value": "Whole mice brain was homogenized and lysed"
+          },
           {
             "source_id": "pride_fields",
             "value": "Homo sapiens (NEWT:9606); Fibroblast (CL:0000057)"
-          },
-          {
-            "source_id": "xtandem_AB_beads_I",
-            "value": "rat_swissP (Rattus norvegicus protein matches)"
-          },
-          {
-            "source_id": "supplement",
-            "value": "Rattus norvegicus proteins"
           }
         ],
         "rule": "sample",
         "status": "resolved",
-        "note": "Paper text and archive sample protocol (mouse) outrank the archive structured fields (Homo sapiens) and the rat search database organism; PRIDE structured sample fields also name fibroblast, which does not describe whole brain lysate."
+        "note": "The measured peptides show the species directly and outweigh the prose of the paper and the PRIDE protocol (mouse). PRIDE structured fields (Homo sapiens, fibroblast) do not describe a brain lysate. The authors have not confirmed the species."
       }
     },
     {
@@ -192,7 +212,7 @@
         "xtandem_AB_beads_I",
         "xtandem_AB_beads_II"
       ],
-      "evidence": "AB_beads_I.raw and AB_beads_II.raw lack the 'lysate' token used in Ab_Beads_lysate_I/II and Beads_lysate_I/II; their X!Tandem result files contain only 14-17 unique protein groups (mostly trypsin, keratins, BSA/caseins and minor Sacs/complement) versus 390-532 in the lysate-containing runs, consistent with an antibody-bead reagent control without brain lysate. No organism applies to this reagent control; recorded based on filenames and result content (see uncertainties)."
+      "evidence": "AB_beads_I.raw and AB_beads_II.raw lack the 'lysate' token used in Ab_Beads_lysate_I/II and Beads_lysate_I/II; their X!Tandem result files contain only 14-17 unique protein groups (mostly trypsin, keratins, BSA/caseins and minor Sacs/complement) versus 390-532 in the lysate-containing runs, consistent with an antibody-bead reagent control without brain lysate. No tubulin, actin or clathrin protein is reported in either file, while Ab_Beads_lysate_I and Beads_lysate_I report dozens of entries for each. No organism applies to this reagent control; recorded based on filenames and result content (see uncertainties)."
     },
     {
       "id": "organism_part_brain",
@@ -259,7 +279,7 @@
         "pride",
         "pride_fields"
       ],
-      "evidence": "Neither the paper IP methods nor the PRIDE protocols state the genotype or disease status of the mice used for the brain lysates; PRIDE diseases is empty. Recorded as not available."
+      "evidence": "Neither the paper IP methods nor the PRIDE protocols state the genotype or disease status of the animals used for the brain lysates; PRIDE diseases is empty. Recorded as not available."
     },
     {
       "id": "disease_reagent_controls",
@@ -280,7 +300,7 @@
         "paper",
         "pride"
       ],
-      "evidence": "The paper Methods and PRIDE sampleProcessingProtocol do not state the age or developmental stage of the mice used for the brain lysates."
+      "evidence": "The paper Methods and PRIDE sampleProcessingProtocol do not state the age or developmental stage of the animals used for the brain lysates."
     },
     {
       "id": "developmental_stage_reagent_controls",
@@ -292,15 +312,6 @@
         "xtandem_AB_beads_II"
       ],
       "evidence": "Reagent-only antibody-bead controls (no brain lysate); developmental stage does not apply."
-    },
-    {
-      "id": "biological_replicate",
-      "location": "characteristics[biological replicate] rows 1-6",
-      "value": "1 and 2 within each group (rows 1-2, 3-4, 5-6)",
-      "source_ids": [
-        "files"
-      ],
-      "evidence": "Each condition has two raw files with suffix I and II (Ab_Beads_lysate_I/II, Beads_lysate_I_160229154158/Beads_lysate_II, AB_beads_I/II); assigned replicate 1 and 2 per group. The paper/protocol do not state whether these are biological or technical replicates (see uncertainties)."
     },
     {
       "id": "sample_group_lysate",
@@ -323,6 +334,21 @@
         "xtandem_AB_beads_II"
       ],
       "evidence": "AB_beads_I/II raw files lack the 'lysate' token of the lysate-containing runs and their X!Tandem outputs have 14-17 unique protein groups versus 390-532 for lysate IP/control; assigned as antibody beads control without lysate (inferred from filenames and result content; see uncertainties)."
+    },
+    {
+      "id": "enrichment_process",
+      "location": "characteristics[enrichment process] rows 1-6",
+      "value": "immunoprecipitation (rows 1-4); not applicable (rows 5-6)",
+      "source_ids": [
+        "paper",
+        "pride",
+        "files"
+      ],
+      "evidence": "Rows 1-2: brain lysate was immunoprecipitated with sacsin antibody on Protein A Sepharose. Rows 3-4: the matching control of the same procedure, lysate on Protein A Sepharose without the antibody; characteristics[sample group] tells the two apart. Rows 5-6 are antibody beads without lysate (see sample group), so nothing was enriched. 'immunoprecipitation' is the OLS4 label of CHMO:0001691 in the PRIDE ontology.",
+      "locators": {
+        "paper": "Experimental procedures > Mass spectrometry analysis",
+        "pride": "sampleProcessingProtocol; dataProcessingProtocol"
+      }
     },
     {
       "id": "factor_sample_group_lysate",
@@ -349,7 +375,7 @@
     {
       "id": "source_names",
       "location": "source name rows 1-6",
-      "value": "mouse_brain_sacsin_IP_1; mouse_brain_sacsin_IP_2; mouse_brain_beads_control_1; mouse_brain_beads_control_2; antibody_beads_control_1; antibody_beads_control_2",
+      "value": "rat_brain_sacsin_IP_1; rat_brain_sacsin_IP_2; rat_brain_beads_control_1; rat_brain_beads_control_2; antibody_beads_control_1; antibody_beads_control_2",
       "source_ids": [
         "files",
         "paper",
@@ -624,13 +650,13 @@
     }
   ],
   "limitations": [
-    "Paper/protocol do not state the genotype, disease status or age of the mice used for the brain lysates; characteristics[disease] and characteristics[developmental stage] are recorded as not available for rows 1-4.",
+    "Paper/protocol do not state the genotype, disease status or age of the animals used for the brain lysates; characteristics[disease] and characteristics[developmental stage] are recorded as not available for rows 1-4.",
     "Digestion is not described in the paper or PRIDE protocol; comment[cleavage agent details] (Trypsin, MS:1001251) is taken from the identical X!Tandem search parameter block ([RK]|{P}) deposited with the dataset (reconcile minor cleavage_agent_unsupported).",
     "Reduction and alkylation reagents are not stated in any primary source; both are recorded as not available while the fixed Carbamidomethyl modification in the deposited search indicates alkylation occurred.",
     "The paper and PRIDE protocol describe only anti-sacsin IP and beads-with-lysate control; AB_beads_I/II are assigned as antibody beads control without lysate from their filenames and low identification counts (14-17 unique protein groups vs 390-532 in lysate-containing runs).",
     "Two deposited X!Tandem XML result files (Preimmunte_beads_I.xml, Preimmunte_lysate_II.xml) and their MGF peak lists reference raw files Preimmunte_beads_I.raw and Preimmunte_lysate_II.raw that are not present in the PRIDE deposit (HTTP 404); they are not represented as SDRF rows because no deposited raw file exists.",
-    "Whether the I/II file pairs are biological or technical replicates is not stated; they were mapped to distinct source names with characteristics[biological replicate] 1/2 per group, and comment[technical replicate] was omitted (validator/convert-openms warning).",
-    "PRIDE structured organisms/organismParts/sampleAttributes list Homo sapiens and Fibroblast, and the deposited search uses rat_swissP with Supplementary Data file 1 listing Rattus norvegicus proteins; sample organism/organism part are taken as Mus musculus/brain from paper Methods and PRIDE sample protocol, with conflicts recorded.",
+    "Whether the I/II file pairs are biological or technical replicates is not stated in the paper, the PRIDE record or the deposited files; characteristics[biological replicate] and comment[technical replicate] were therefore left out. The two runs of a pair keep distinct source names that follow the file suffix.",
+    "The paper Methods and the PRIDE sample protocol say mouse brain, but the deposited identifications contain hundreds of rat-specific peptides, so characteristics[organism] is Rattus norvegicus for rows 1-4. PRIDE structured fields list Homo sapiens and Fibroblast. The conflicts are recorded on the organism and organism part claims; confirmation by the authors is desirable.",
     "The linked GitHub repository (Vincent-Francis/Quantification-LysosomeDistribution) contains lysosome-distribution image-analysis code only and no MS sample or acquisition metadata.",
     "Raw method headers report 'Collision Energy (%) = 35'; this is encoded as 35% NCE according to the template's allowed NCE/eV format.",
     "comment[technical replicate] is absent from the SDRF because replicate identity (biological vs technical) was not documented; parse_sdrf validate-sdrf reports it only as a missing recommended-column warning."
@@ -655,17 +681,18 @@
       ]
     },
     {
-      "column": "characteristics[biological replicate]",
-      "reason": "Replicate 1/2 assigned from filename suffix I/II; paper/protocol do not state whether these are biological or technical replicates.",
+      "column": "characteristics[organism]",
+      "reason": "Rows 1-4: Rattus norvegicus follows from rat-specific peptides in the deposited search results; the paper and the PRIDE protocol say mouse.",
       "candidate_sources": [
+        "authors",
+        "xtandem_Ab_Beads_lysate_I",
         "paper",
-        "pride",
-        "files"
+        "pride"
       ]
     },
     {
       "column": "characteristics[disease]",
-      "reason": "Mouse genotype/disease status for the brain lysates is not stated; recorded not available for rows 1-4.",
+      "reason": "Animal genotype/disease status for the brain lysates is not stated; recorded not available for rows 1-4.",
       "candidate_sources": [
         "paper",
         "pride"
@@ -673,7 +700,7 @@
     },
     {
       "column": "characteristics[developmental stage]",
-      "reason": "Mouse age/developmental stage is not stated; recorded not available for rows 1-4.",
+      "reason": "Animal age/developmental stage is not stated; recorded not available for rows 1-4.",
       "candidate_sources": [
         "paper",
         "pride"

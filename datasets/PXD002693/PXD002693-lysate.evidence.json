@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "datasets/PXD002693/PXD002693-lysate.sdrf.tsv",
- "artifact_sha256": "1d0201456cc10ccaa2c92149416f9e431a450c2c323edf357c8bb58bdb8fa27b",
+ "artifact_sha256": "2084fac77b7395b04c7056cfb88405dd96840a71794aed87b05c6b228d198419",
  "dataset": "PXD002693",
  "sources": [
   {
@@ -229,13 +229,14 @@
   },
   {
    "location": "comment[fraction identifier] rows 1-148",
-   "value": "F number (1-4); 5 for Spombe_try_i_P2F3R3_1_b.mzML",
+   "value": "F number (1-4); Spombe_try_i_P2F3R3_1_a.mzML and _b.mzML are both 3",
    "source_ids": [
     "paper",
     "mzml",
     "files"
    ],
-   "evidence": "Four pooled high-pH fractions = F1-F4. P2F3R3 is deposited as parts a and b of one spot set (MS/MS spot IDs up to 1097 in a, from 1097 in b; one search result for both). Part b is given identifier 5 only to keep the row coordinate unique; it is nominally fraction 3."
+   "evidence": "Four pooled high-pH fractions = F1-F4. P2F3R3 is deposited as parts a and b of one fraction: both mzML files carry the same MS1 spectra (jobRun 47, spots 981-1470); MS/MS jobRun 50 (part a) covers spots 984-1097 and jobRun 51 (part b) spots 1097-1461; one search result (Spombe_try_i_P2F3R3_1.xml) lists both job runs.",
+   "id": "c-fraction"
   },
   {
    "location": "comment[fractionation method] rows 1-148",
@@ -322,15 +323,25 @@
    "source_ids": [
     "mzml"
    ],
-   "evidence": "Date of the first spectrum in each mzML file."
+   "evidence": "Date of the first spectrum in each mzML file. For Spombe_try_i_P2F3R3_1_a.mzML and _b.mzML the first spectrum is the shared MS1 survey (2012-01-27); their MS/MS spectra are dated 2012-01-28 (a) and 2012-01-29 (b)."
+  },
+  {
+   "id": "c-run",
+   "location": "comment[run identifier] rows 1-148",
+   "value": "MS/MS job run number of the file (9 to 51 across files; 50 for P2F3R3_1_a, 51 for P2F3R3_1_b)",
+   "source_ids": [
+    "mzml",
+    "files"
+   ],
+   "evidence": "Spectrum ids in each of the 37 deposited mzML files read 'jobRun=N spotLabel=S spectrum=K'. Each file holds one MS1 job run (490 spectra) and one higher-numbered MS/MS job run; the value is the MS/MS job run. P2F3R3_1_a and _b share MS1 job run 47 and differ in MS/MS job run (50, 51)."
   }
  ],
  "limitations": [
   "Supplemental tables (including the strain table S1) could not be downloaded.",
   "Peptide-level Y or other side reactions of iTRAQ are not declared; only the settings the paper names are listed.",
   "ProteinPilot XML parameters were read for tolerances from all 36 lysate results; channel ratios were checked in one result file per biological replicate.",
-  "Spombe_try_i_P2F3R3_1_b.mzML carries fraction identifier 5 although it is the second part of the fraction 3, replicate 3 acquisition.",
-  "The pairing of lysate replicate numbers with supernatant replicate numbers is not established."
+  "The pairing of lysate replicate numbers with supernatant replicate numbers is not established.",
+  "Spombe_try_i_P2F3R3_1_a.mzML and _b.mzML are two MS/MS job runs of one fraction-3 injection. They share source name, replicate numbers, fraction identifier and label, so sdrf-tools structure reports duplicate-row-coordinate for 4 rows. This is accepted for this split acquisition: a fifth fraction or an extra technical replicate would be untrue. comment[run identifier] tells the two files apart; tools that ignore it (for example parse_sdrf convert-openms) give both the same fraction group, fraction and label."
  ],
  "unavailable": [
   {
@@ -371,13 +382,6 @@
    "reason": "P as biological and R as technical replicate is inferred from plate and spot layout plus the paper design.",
    "candidate_sources": [
     "supplemental tables"
-   ]
-  },
-  {
-   "column": "comment[fraction identifier]",
-   "reason": "Identifier 5 for part b of a split acquisition.",
-   "candidate_sources": [
-    "mzml"
    ]
   }
  ]

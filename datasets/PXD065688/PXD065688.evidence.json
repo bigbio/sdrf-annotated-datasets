@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD065688.sdrf.tsv",
+  "artifact_sha256": "598bc8bd81de0e3ced138eb996891026279d28ac315f192f67eab8e1dd63e625",
   "dataset": "PXD065688",
   "sources": [
     {
@@ -224,51 +225,6 @@
         "status": "resolved",
         "note": "Sample-metadata precedence ranks paper text above archive structured fields. The paper explicitly identifies the analyzed phosphoproteomics samples as WT and PTEN−/− MES (mesendoderm) cells; BTO:0003953 is the verified ontology term for mesendoderm. PRIDE's organism-part field is a submitter dropdown giving the coarser early embryonic cell (CL:0000007)."
       }
-    },
-    {
-      "location": "characteristics[biological replicate] rows 1-5",
-      "value": "WT: 2, 3 (A-1 omitted); PTEN knockout: 1, 2, 3",
-      "source_ids": [
-        "paper",
-        "ptm_xlsx",
-        "pride"
-      ],
-      "evidence": "Deposited result table has three sample columns per genotype (A-1,A-2,A-3 and B-1,B-2,B-3) and PRIDE lists three raw files per group and says each sample was independently prepared; the paper Methods says phosphoproteomic experiments were performed in biological duplicate. A-1 is a non-RAW metadata text file, so WT_1 is omitted and the SDRF keeps WT replicates 2-3 and PTEN knockout replicates 1-3 with the deposited replicate indices rather than renumbering; the replicate relationship remains unresolved.",
-      "locators": {
-        "paper": "Methods, Statistics and reproducibility",
-        "ptm_xlsx": "Sheet 'B_vs_A有无差异分析' headers B-1,B-2,B-3,A-1,A-2,A-3",
-        "pride": "sampleProcessingProtocol; files list (3 A files, 3 B files; A-1 is metadata text)"
-      },
-      "conflict": {
-        "observations": [
-          {
-            "source_id": "paper",
-            "locator": "Methods, Statistics and reproducibility",
-            "value": "phosphoproteomic experiments were performed in biological duplicate"
-          },
-          {
-            "source_id": "ptm_xlsx",
-            "locator": "Sheet 'B_vs_A有无差异分析' columns B-1,B-2,B-3,A-1,A-2,A-3",
-            "value": "three sample columns per genotype (A-1,A-2,A-3 and B-1,B-2,B-3); A-1 column present"
-          },
-          {
-            "source_id": "pride",
-            "locator": "sampleProcessingProtocol; files list",
-            "value": "each sample independently prepared; three raw files per group (A-1 is non-RAW metadata text)"
-          }
-        ],
-        "chosen": "WT: 2, 3 (A-1 omitted); PTEN knockout: 1, 2, 3",
-        "rejected": [
-          {
-            "source_id": "paper",
-            "value": "phosphoproteomic experiments were performed in biological duplicate"
-          }
-        ],
-        "rule": "design",
-        "status": "unresolved",
-        "note": "No sample sheet states whether the three files per genotype are independent biological replicates or include technical replication; the paper says duplicate while the deposit has three columns/runs per genotype, and A-1 is non-RAW metadata text so only A-2/A-3 are in the SDRF. Retained deposited replicate indices 2,3 for WT and 1,2,3 for PTEN knockout with uncertainty recorded."
-      },
-      "id": "biological-replicate"
     },
     {
       "location": "characteristics[disease] rows 1-5",
@@ -700,8 +656,8 @@
   ],
   "limitations": [
     "No deposited Spectronaut search-configuration/parameter file exists, so precursor and fragment mass tolerances are written as not available (contract-permitted) and parse_sdrf convert-openms fails on the sentinel; modification fixed/variable roles cannot be established from observed PTM hits, so all four comment[modification parameters] columns are set to spec-valid not available (the observed Phospho, Carbamidomethyl, Oxidation and Acetyl annotations remain recorded as a limitation/uncertainty), and trypsin was inferred from peptide termini in the result table.",
-    "YAS202404200006-1-A-1.raw is listed by PRIDE as a raw file but is a 5,037-byte UTF-8 PRIDE submission metadata text file (MTD/FME lines), not a Thermo RAW; it cannot be reanalyzed and violates the vendor-RAW-only rule for comment[data file]. WT_1 was therefore removed from the SDRF and only the five genuine RAW runs A-2, A-3, B-1, B-2 and B-3 are annotated; the deposited result table reports an A-1 sample column and WT biological replicate 1 is absent rather than invented.",
-    "Replicate structure is unresolved: the paper's Methods states phosphoproteomic experiments were performed in biological duplicate, while the deposited result table has three sample columns per genotype and PRIDE lists three raw files per group with each sample independently prepared; A-1 is non-RAW metadata text so the SDRF carries WT replicates 2 and 3 and PTEN knockout replicates 1-3. No sample sheet defines biological versus technical replication.",
+    "YAS202404200006-1-A-1.raw is listed by PRIDE as a raw file but is a 5,037-byte UTF-8 PRIDE submission metadata text file (MTD/FME lines), not a Thermo RAW; it cannot be reanalyzed and violates the vendor-RAW-only rule for comment[data file]. WT_1 was therefore removed from the SDRF and only the five genuine RAW runs A-2, A-3, B-1, B-2 and B-3 are annotated; the deposited result table reports an A-1 sample column and the first WT sample is absent rather than invented.",
+    "Replicate structure is unresolved: the paper Methods says phosphoproteomic experiments were performed in biological duplicate, while the deposited result table has three sample columns per genotype and PRIDE says only that each sample was independently prepared. No sample sheet defines biological versus technical replication, so characteristics[biological replicate] is omitted. The numbers in the source names are the deposited sample numbers (A-2, A-3, B-1..B-3), not replicate assignments.",
     "Genotype-to-run assignment is inferred: raw names only carry A/B; B was assigned to PTEN knockout and A to WT from the direction of SIRT1 and CTNNB1 phosphosites in the deposited result table matching the paper's PTEN−/− phenotype.",
     "Cell-line identity is not explicitly tied to the phosphoproteomics runs in the paper; PRIDE sampleProcessingProtocol names AG28869, while the paper says PTEN knockout lines were derived from AG28869 and AICS-0060-027. AG28869 (CVCL_C7PJ) was used from the PRIDE protocol.",
     "sdrf-tools reconcile raises an advisory MAJOR organism_part_from_cultured_material because the title mentions iPSC-derived material; pedal digit skin (UBERON:0003530) was retained as AG28869's specific Cellosaurus tissue of origin per the cell-line curation rule, and the PRIDE structured early embryonic cell value is recorded in the organism-part conflict.",
@@ -722,15 +678,6 @@
     }
   ],
   "uncertainties": [
-    {
-      "column": "characteristics[biological replicate]",
-      "reason": "Paper Methods says phosphoproteomic experiments were performed in biological duplicate, but the deposited result table has three sample columns per genotype and PRIDE lists three raw files per group; A-1 is non-RAW metadata text so the SDRF carries WT replicates 2-3 and PTEN knockout 1-3, and no sample sheet defines biological versus technical replication.",
-      "candidate_sources": [
-        "paper",
-        "ptm_xlsx",
-        "pride_files"
-      ]
-    },
     {
       "column": "characteristics[genotype]",
       "reason": "A/B genotype assignment was inferred from direction of SIRT1 and CTNNB1 phosphosites in the result table matching the paper; raw file names do not state WT versus PTEN knockout, and A-1 is non-RAW metadata text so WT_1 is omitted.",

@@ -35,22 +35,6 @@ peak-list file that the SDRF could point to instead.
 
 Resolution: the submitters re-deposit the instrument files.
 
-## Critical: deposit holds only DIA-NN intermediates
-
-Category: `data-file-not-spectra`. The files PRIDE lists as raw data are DIA-NN `.quant`
-files, not instrument spectra. `comment[data file]` names them, so the SDRF describes the
-processed results only. A pipeline should skip the dataset.
-
-| Dataset | `comment[data file]` | Size | What the file actually is | Other files in the deposit |
-|---|---|---|---|---|
-| PXD075812 | all 98 runs, `*.raw.quant` (e.g. `1B1_A.raw.quant`) | 37 to 47 MB | DIA-NN quantification intermediate | `BLA_Perseus.sps`, `HPC_Perseus.sps` |
-
-How this was checked: file names and sizes come from the PRIDE Archive file listing
-(`/pride/ws/archive/v3/projects/PXD075812/files/all`), which holds these 98 files and the
-two Perseus sessions. The `.quant` files were not downloaded.
-
-Resolution: the submitters deposit the instrument files.
-
 ## Critical: some raw files of the deposit are damaged
 
 Category: `damaged-raw-file`. Some of the referenced `.raw` files have a normal size but

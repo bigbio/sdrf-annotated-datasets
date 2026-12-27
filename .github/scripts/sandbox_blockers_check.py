@@ -53,9 +53,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--base", required=True, help="Commit the change is compared with")
     ap.add_argument("--command", default=f"{shlex.quote(sys.executable)} -m tools",
                     help="How to run sdrf-tools (default: python -m tools)")
+    ap.add_argument("--count", action="store_true", help="Only print how many new folders there are")
     args = ap.parse_args(argv)
 
     new = sorted(folders("HEAD") - folders(git("merge-base", args.base, "HEAD").strip()))
+    if args.count:
+        print(len(new))
+        return 0
     if not new:
         print("No new sandbox folder.")
         return 0

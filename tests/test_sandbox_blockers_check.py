@@ -9,6 +9,7 @@ from __future__ import annotations
 import shlex
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 from conftest import load_script
@@ -118,6 +119,19 @@ def test_folder_added_on_the_base_branch_is_not_the_changes_fault(repo):
     repo.run("checkout", "-q", "-b", "topic", fork)
     repo.commit({"sandbox/PXD3/PXD3.evidence.json": "blockers"})
     assert repo.check() == 0
+
+
+def test_count_needs_no_tool(repo, sb, capsys):
+    assert sb.main(["--base", repo.base, "--count", "--command", "false"]) == 0
+    repo.commit({"sandbox/PXD3/BLOCKED.md": "x", "datasets/PXD4/PXD4.sdrf.tsv": "a"})
+    assert sb.main(["--base", repo.base, "--count", "--command", "false"]) == 0
+    assert capsys.readouterr().out.split() == ["0", "1"]
+
+
+def test_workflow_runs_on_every_pull_request():
+    """A `paths` filter would leave the check pending, and the merge blocked, once it is required."""
+    text = (Path(__file__).parents[1] / ".github/workflows/sandbox-blockers.yml").read_text(encoding="utf-8")
+    assert "paths:" not in text and "paths-ignore:" not in text
 
 
 def test_tool_failure_is_not_a_pass(repo):

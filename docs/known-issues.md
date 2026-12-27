@@ -55,6 +55,26 @@ a peak-list file of the damaged runs.
 Resolution: the submitters re-deposit the damaged files. Until then these runs cannot be
 reprocessed.
 
+## Critical: data archive lacks the peak data
+
+Category: `damaged-raw-file`. Some referenced Bruker `.d.zip` files open, but do not list a
+peak data file (`analysis.tdf_bin`). In its place is `analysis.tdf_bin_Error.txt` ("This
+file cannot be downloaded"). The SDRF keeps the rows, which still describe the deposited
+result tables. A pipeline should skip the runs listed here. The two intact runs are both
+vehicle (DMSO) controls, so no treatment contrast of the design can be reprocessed from raw
+data.
+
+| Dataset | Damaged runs | Intact runs in the SDRF | What is lost | Evidence |
+|---|---|---|---|---|
+| PXD063384 | 18: `AD_MS_052_DMSO_C_S3-H3_1_7943.d.zip`, `AD_MS_052_DMSO_D_S3-H8_1_7950.d.zip`, `AD_MS_052_NP_A_S3-B9_1_7935.d.zip`, `AD_MS_052_NP_B_S3-H2_1_7942.d.zip`, `AD_MS_052_NP_C_S3-H7_1_7948.d.zip`, `AD_MS_052_NP_D_S3-H12_1_7955.d.zip`, `AD_MS_052_OB-b3_A_S3-B6_1_7931.d.zip`, `AD_MS_052_OB-b3_B_S3-B11_1_7938.d.zip`, `AD_MS_052_OB-b3_C_S3-H4_1_7944.d.zip`, `AD_MS_052_OB-b3_D_S3-H9_1_7951.d.zip`, `AD_MS_052_OP1_A_S3-B8_1_7934.d.zip`, `AD_MS_052_OP1_B_S3-H1_1_7940.d.zip`, `AD_MS_052_OP1_C_S3-H6_1_7947.d.zip`, `AD_MS_052_OP1_D_S3-H11_1_7954.d.zip`, `AD_MS_052_PP2_A_S3-B7_1_7932.d.zip`, `AD_MS_052_PP2_B_S3-B12_1_7939.d.zip`, `AD_MS_052_PP2_C_S3-H5_1_7946.d.zip`, `AD_MS_052_PP2_D_S3-H10_1_7952.d.zip` | 2: `AD_MS_052_DMSO_A_S3-B5_1_7930.d.zip`, `AD_MS_052_DMSO_B_S3-B10_1_7936.d.zip` | All four treatments (NP, OB-b3, OP-1, PP-2) and DMSO replicates C and D | No listed `analysis.tdf_bin`. Some of these zips hold truncated, unlisted bytes of it, which normal unzipping does not extract; no complete copy was found. `OP1_D` also lists no `analysis.tdf` |
+
+How this was checked: the zip listings of all 20 runs were read by byte range from the
+PRIDE FTP mirror. The archives were not downloaded in full, and the contents of the two
+listed `analysis.tdf_bin` files were not checksummed.
+
+Resolution: the submitters re-deposit the 18 archives. Until then these runs cannot be
+reprocessed.
+
 ## Critical: run without MS2 spectra
 
 Category: `no-ms2-spectra`. The `.raw` file is intact and opens normally, but the run holds
@@ -140,6 +160,47 @@ quantification method, the sample and data processing protocols, and the deposit
 file names.
 
 Resolution: re-annotate with one row per channel from the channel-to-sample map.
+
+## Major: unresolved sample-identity conflict between raw header and deposit
+
+Category: `sample-identity-conflict`. The original instrument acquisition path recorded
+in the Thermo `.raw` file header names a different patient or tissue-source code from
+the deposited file name and clinical/repository metadata, without independent genotype
+or chain-of-custody verification. The SDRF retains the deposited identifiers for
+traceability and flags the affected runs with
+`comment[exclude from patient-level analysis] = yes`. A pipeline performing
+patient-level clinical or genomic integration should exclude the listed runs until
+sample identity is independently resolved.
+
+| Dataset | Affected runs | Intact runs in the SDRF | Conflict | Exclusion flag & evidence |
+|---|---|---|---|---|
+| MSV000079166 | 45 (3 samples × 15 fractions): `TCGA-AG-3580-01A-22_W_VU_20121224_A0218_8C_R_FR01.raw`–`TCGA-AG-3580-01A-22_W_VU_20121225_A0218_8C_R_FR15.raw` (15), `TCGA-AG-A01W-01A-23_W_VU_20121115_A0218_6C_R_FR01.raw`–`TCGA-AG-A01W-01A-23_W_VU_20121116_A0218_6C_R_FR15.raw` (15), `TCGA-A6-3807-01A-22_W_VU_20121019_A0218_4I_R_FR01.raw`–`TCGA-A6-3807-01A-22_W_VU_20121020_A0218_4I_R_FR15.raw` (15) | 1,380 (87 cases, 92 aliquots) | Deposited names and PDC000111 assign `TCGA-AG-3580-01A`, `TCGA-AG-A01W-01A`, and `TCGA-A6-3807-01A`, whereas internal Thermo `.raw` sequence paths carry `A0218_8C-AG-A01J-01A-22_...` (cohort participant `TCGA-AG-A01J`), `A0218_6C-AG-A01N-01A-23_...` (cohort participant `TCGA-AG-A01N`), and `A0218_4I-AG-3807-01A-22_...` (tissue-source code `AG-3807`). | `comment[exclude from patient-level analysis] = yes` on all 45 conflicting rows (`no` on the other 1,380). Originating CPTAC study integrates proteomics with patient-matched TCGA genomics (DOI `10.1038/sdata.2015.22`); no independent acquisition tracking or genotype concordance check is available in MassIVE or PDC000111 to confirm which patient was measured. |
+
+How this was checked: the original acquisition path stored in the Thermo `.raw` header
+(`comment[original raw file name]`) was compared against the deposited MassIVE file name
+(`comment[data file]`) and PDC000111 biospecimen/aliquot mapping across all 1,425 runs
+of MSV000079166 (90 cases, 95 aliquots). All other 1,380 runs match on participant code.
+
+Resolution: confirm sample identity from originating laboratory acquisition/preparation
+records or proteogenomic genotype concordance; until then, exclude rows with
+`comment[exclude from patient-level analysis] = yes` from patient-level clinical or
+genomic analyses.
+
+## Major: unresolved compound-identity conflict between design sheet and publication
+
+Category: `compound-identity-conflict`. A deposited design file names a different compound
+from the PRIDE title and protocol and the publication. The SDRF follows the title and the
+publication. A compound-specific analysis should not use the listed runs until the
+submitters confirm which molecule was applied.
+
+| Dataset | Affected runs | Other runs in the SDRF | Conflict |
+|---|---|---|---|
+| PXD071931 | 9: `250327_Disha_BV2_1TAD1.raw` to `_1TAD3.raw`, `250327_Disha_BV2_3TAD1.raw` to `_3TAD3.raw`, `250327_Disha_BV2_U3TAD1.raw` to `_U3TAD3.raw` | 6 (DMSO, crizotinib) | `characteristics[compound]` and `factor value[compound]` say `compound 32` (PRIDE title and sample processing protocol; publication, kinome profiling results). The `drug treatment` column of the deposited `KinomeMetadata.xlsx` says `compound 22`. |
+
+How this was checked: the deposited workbook was read and compared with the PRIDE record and
+the publication. No source states how the two compound numbers relate.
+
+Resolution: the submitters confirm the compound applied in the nine runs.
 
 ## Moderate: PRIDE instrument field contradicts the raw file
 

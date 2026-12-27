@@ -290,12 +290,16 @@ A pipeline can use all rows of the SDRF, but should not add the listed `.raw` fi
 | Dataset | Replicate without a row | Raw file that is not listed | Runs in the SDRF | Evidence |
 |---|---|---|---|---|
 | PXD024759 | 5_1_3 (missed abortion, 4% SDS, replicate 3 of 3) | `070218PNA_18_5_1_3.raw` (60,857,246 B) | 42 | The `.raw` header gives the original name `070218PNA_18.raw` and the date 2018-02-23. The file has 20,552 MS1 scans and no MS2 scan. The titles in the deposited peak list `191218PNA18_5_1_3.mgf` name `191218PNA18.raw`, which is not in the deposit. The MS1 scans of the `.raw` file contain the MS2 precursors of the peak list only at the level of chance (7.1%, control 8.1%) |
+| PXD032918 | second injection of the succinyl-enriched TMT sample | `PTM_Lopit_rep2_Succinyl2.raw` (1,951,112,966 B) | 21 | The file is a copy of `PTM_Lopit_rep2_Succinyl1.raw`: the PRIDE checksum list gives the MD5 `8de84e03be25ef3aa652816773744a1f` for both, the sizes are equal, and the header of both gives the original name `PTM_Lopit_rep2_Succinyl1.raw`. The input table in the deposited search `PTM_Lopit_Succinyl_rerun_2022.msf` lists another `PTM_Lopit_rep2_Succinyl2.raw` (1,902,142,284 B, created on 2019-08-27) |
 
 How this was checked: the `.raw` file was read in full from the PRIDE FTP mirror. The original
 names in the headers of all raw files, and the first and last spectrum titles of all 44 peak
-lists, were compared with the deposited file names.
+lists, were compared with the deposited file names. For PXD032918, the MD5 checksums from
+PRIDE, the file sizes, the names in the headers and the input tables of the two deposited `.msf`
+files were compared.
 
-Resolution: the submitters deposit `191218PNA18.raw`.
+Resolution: the submitters deposit `191218PNA18.raw` (PXD024759) and the original
+`PTM_Lopit_rep2_Succinyl2.raw` (PXD032918).
 
 ## Moderate: deposited SDRF is internally inconsistent
 

@@ -86,6 +86,22 @@ listed `analysis.tdf_bin` files were not checksummed.
 Resolution: the submitters re-deposit the 18 archives. Until then these runs cannot be
 reprocessed.
 
+## Critical: `.wiff` file without its `.wiff.scan` file
+
+Category: `damaged-raw-file`. A SCIEX run has two files: `.wiff` holds the method and the
+index, and `.wiff.scan` holds the spectra. For the runs listed here only the `.wiff` file is
+in the deposit. The SDRF keeps the rows, which still describe the deposited result table. A
+pipeline should skip only these runs.
+
+| Dataset | Runs without spectra | Intact runs of the project | What is lost | Evidence |
+|---|---|---|---|---|
+| PXD019357 | 7: `sajict_L140618_SW_T1.wiff` to `_T3.wiff`, `sajict_L140618_SW_Fp1.wiff` to `_Fp3.wiff` (`PXD019357-DIA.sdrf.tsv`), `sajict_L140618_IDA_mix.wiff` (`PXD019357-DDA.sdrf.tsv`) | 89 (`.zip` files) | The complete intratumor test: three total and three depleted extracts of one tumor, and their mix | The PRIDE file list has no `.wiff.scan` file. The seven `.wiff` files have 6.9 to 8.6 MB. The `.zip` files of the other runs hold a `.wiff` and a `.wiff.scan` file |
+
+How this was checked: the complete PRIDE file list was read. All 96 `.wiff` files were read
+over HTTP from the PRIDE FTP mirror. The spectra files of the other runs were not read in full.
+
+Resolution: the submitters deposit the seven `.wiff.scan` files.
+
 ## Critical: run without MS2 spectra
 
 Category: `no-ms2-spectra`. The `.raw` file is intact and opens normally, but the run holds

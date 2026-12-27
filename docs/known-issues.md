@@ -40,17 +40,21 @@ Resolution: the submitters re-deposit the instrument files.
 Category: `damaged-raw-file`. Some of the referenced `.raw` files have a normal size but
 no Thermo file signature, so they cannot be opened. The SDRF keeps their rows. The other
 runs of the same SDRF have a valid signature. A pipeline should skip only the runs listed
-here, not the dataset, and should not treat the design as complete.
+here, not the dataset, and should not treat the design as complete. The same applies to a
+Bruker `.d.7z` archive that is not complete and cannot be unpacked in the normal way.
 
 | Dataset | Damaged runs | Intact runs in the SDRF | What is lost | Evidence |
 |---|---|---|---|---|
 | PXD054693 | 12: `Capan2_12H_010124_R1.raw` to `_R3.raw`, `H6c7_12H_010124_R1.raw` to `_R3.raw`, `PANC1_12H_311223_R1.raw` to `_R3.raw`, `hTERT_12H_010124_R1.raw` to `_R3.raw` | 36 (0, 6 and 18 h) | The whole 12 h time point of all four cell lines | The first 4 kB hold only `0xFF` bytes; at eight positions across each file 94 to 100 % of the bytes are `0xFF`. The submitters' MaxQuant output (`12H_txt.zip`) reports 0 MS and 0 MS/MS spectra for `hTERT_12H_010124_R1` |
 | PXD070325 (`PXD070325-phospho.sdrf.tsv`) | 2: `MIAPaCa2_Phosphoproteomics_siRNA1_1.raw`, `MIAPaCa2_Phosphoproteomics_siRNA2_3.raw` | 7 | One of three replicates in each of the two siRNA groups | No Thermo signature at the start of the file. Size and checksum equal the submitters' own checksum list, so the files were damaged before the upload |
+| PXD057999 | 1: `ErSO230531_ClapIL6_8_J15_CALPRO_A50802_RD8_1_10863.d.7z` (`PXD057999-Sample-30`) | 36 | One of eight runs of the day 15 calprotectin group | The 7z start header gives an end header with offset 0 and size 0, so the archive has no file list. The size is 7,255,060,674 bytes, against 14,931,261,384 bytes for run 9 of the same group. The submitters' DIA-NN log (`report.log.txt`) shows that the search used this run, so the original data were readable |
 
 How this was checked: the first 4 kB and eight 16 kB blocks spread over each `.raw` file
 were read over HTTP from the PRIDE FTP mirror, for all 48 runs of PXD054693 and all 9 runs
 of `PXD070325-phospho.sdrf.tsv`. The files were not read in full. Neither deposit contains
-a peak-list file of the damaged runs.
+a peak-list file of the damaged runs. For PXD057999, the 7z start headers were read over
+HTTP from the PRIDE FTP mirror, and the acquisition metadata were read from the other 36
+archives. The archives were not read in full.
 
 Resolution: the submitters re-deposit the damaged files. Until then these runs cannot be
 reprocessed.

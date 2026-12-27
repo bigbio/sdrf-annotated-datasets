@@ -14,34 +14,34 @@ The SDRF specification lives in [`bigbio/proteomics-sample-metadata`](https://gi
 <!-- STATS:START -->
 ## Resource at a glance
 
-_Auto-generated from curated `datasets/` on 2026-12-26T11:30:16Z. Sandbox drafts are excluded._
+_Auto-generated from curated `datasets/` on 2026-12-27T10:21:12Z. Sandbox drafts are excluded._
 
 | Metric | Count |
 | --- | ---: |
-| Accessions | 41,544 |
-| SDRF files | 43,519 |
-| Accessions with a declared template | 41,519 |
-| Samples (unique `source name` per file) | 1,744,727 |
-| Runs (unique `comment[data file]` per file) | 2,320,656 |
-| Assay rows | 4,389,692 |
-| Merged PRs that changed curated datasets | 5,557 |
-| ... adding new datasets | 4,871 (88%) |
-| ... modifying existing datasets | 686 (12%) |
+| Accessions | 43,329 |
+| SDRF files | 45,519 |
+| Accessions with a declared template | 43,304 |
+| Samples (unique `source name` per file) | 1,796,330 |
+| Runs (unique `comment[data file]` per file) | 2,404,428 |
+| Assay rows | 4,562,142 |
+| Merged PRs that changed curated datasets | 6,387 |
+| ... adding new datasets | 5,687 (89%) |
+| ... modifying existing datasets | 700 (11%) |
 | Human contributors | 50 |
 | AI agents (named fingerprints) | 10 |
-| Foundation models identified | 22 |
-| AI-assisted accessions | 41,544 |
-| Unidentified agent | 8,324 |
-| Multi-agent accessions | 4,011 |
-| Distinct instruments | 303 |
-| Median runs per accession | 16 |
-| Accessions with modification parameters | 33,204 |
-| ProteomeXchange coverage | 41,470 / 59,602 (69.6%) |
-| PRIDE coverage | 36,214 / 43,475 (83.3%) |
-| MassIVE coverage | 317 / 3,874 (8.2%) |
-| iProX coverage | 4,838 / 8,863 (54.6%) |
+| Foundation models identified | 25 |
+| AI-assisted accessions | 43,329 |
+| Unidentified agent | 5,281 |
+| Multi-agent accessions | 12,497 |
+| Distinct instruments | 309 |
+| Median runs per accession | 18 |
+| Accessions with modification parameters | 34,879 |
+| ProteomeXchange coverage | 43,255 / 59,604 (72.6%) |
+| PRIDE coverage | 37,769 / 43,476 (86.9%) |
+| MassIVE coverage | 343 / 3,874 (8.9%) |
+| iProX coverage | 5,028 / 8,863 (56.7%) |
 
-**Highlights:** most common organism is **Homo sapiens**; **429,031** DIA assay rows; **1,978,629** TMT and **1,893,251** LFQ assay rows; **137** single-cell, **8,727** cell-line, and **796** metaproteomics accessions; sample-field completeness (applicable samples): disease 41%, age 12%; all **41,544** accessions are AI-assisted (**50** human contributors, **10** named AI agents); identified fingerprints are mostly **DeepSeek**; **8,324** accessions have no vendor fingerprint (typical of Claude Code committed as the reviewer); **598** accessions have Codex evidence (`codex/` PR branches); **4,011** accessions were touched by more than one agent (most common handoff **Cursor → Codex**); **5,557** merged PRs have changed curated datasets — **4,871** (88%) added brand-new datasets and **686** (12%) refined existing annotations; most common instrument is **Q Exactive**; most common modification is **Carbamidomethyl**; **69.6%** of public ProteomeXchange datasets have a curated SDRF here; **83.3%** of PRIDE projects are annotated.
+**Highlights:** most common organism is **Homo sapiens**; **447,482** DIA assay rows; **2,056,291** TMT and **1,959,275** LFQ assay rows; **137** single-cell, **9,212** cell-line, and **800** metaproteomics accessions; sample-field completeness (applicable samples): disease 42%, age 13%; all **43,329** accessions are AI-assisted (**50** human contributors, **10** named AI agents); identified fingerprints are mostly **DeepSeek**; **5,281** accessions have no vendor fingerprint (typical of Claude Code committed as the reviewer); **1,622** accessions have Codex evidence (`codex/` PR branches); **12,497** accessions were touched by more than one agent (most common handoff **Cursor → Codex**); **6,387** merged PRs have changed curated datasets — **5,687** (89%) added brand-new datasets and **700** (11%) refined existing annotations; most common instrument is **Q Exactive**; most common modification is **Carbamidomethyl**; **72.6%** of public ProteomeXchange datasets have a curated SDRF here; **86.9%** of PRIDE projects are annotated.
 
 ![How much of public proteomics is annotated](docs/stats/plots/coverage.png)
 

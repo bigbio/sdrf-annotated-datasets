@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD075002.sdrf.tsv",
- "artifact_sha256": "6af958155ff492d66b4abe2f08bd8c192da87b43ad91d03556d49218051ee00e",
+ "artifact_sha256": "56564ff97298b268bcd2b304349431427a840f4e15b2a90b738ba1f22f34a3dd",
  "dataset": "PXD075002",
  "sources": [
   {
@@ -643,13 +643,13 @@
   {
    "id": "precursor-mass-tolerance",
    "location": "comment[precursor mass tolerance] rows 1-12",
-   "value": "not available",
+   "value": "4 ppm",
    "source_ids": [
     "manuscript",
     "diann-log",
     "pride-record"
    ],
-   "evidence": "No source gives a user-set precursor tolerance. The manuscript and the record state that raw spectra were processed with DIA-NN 2.3.1 Academia 'using standard parameters', i.e. no tolerance was supplied; the log's line 'Mass accuracy will be fixed to 1e-05 (MS2) and 4e-06 (MS1)' describes the mass accuracy the engine fixes automatically for the second pass, and the per-file recommended MS1 accuracy it prints differs between files. A single deposited value therefore does not describe the search, so the column keeps the sentinel.",
+   "evidence": "The DIA-NN log states the mass accuracy used in the search: 'Mass accuracy will be fixed to 1e-05 (MS2) and 4e-06 (MS1)', i.e. 4 ppm here. DIA-NN set the value itself; the manuscript and the record only say 'standard parameters'. Maintainer ypriverol confirmed the values annotated in PR #9221.",
    "locators": {
     "manuscript": "Methods: 'Raw spectra were processed using DIA-NN v. 2.3.1. Academia using standard parameters.'",
     "diann-log": "line 26: 'Mass accuracy will be fixed to 1e-05 (MS2) and 4e-06 (MS1)'",
@@ -668,10 +668,16 @@
       "value": "DIA-NN with standard parameters - no tolerance set by the authors"
      }
     ],
-    "chosen": "not available",
+    "chosen": "4 ppm",
     "rule": "search",
-    "status": "unresolved",
-    "note": "The log value is the engine's own automatic mass calibration for the second pass, not a search parameter the depositors chose, and the log prints a different recommended MS1 accuracy per file; resolving this needs the DIA-NN report or the authors' parameter file, not the log. The sentinel is honest and `parse_sdrf convert-openms` consequently stops on this column (recorded in the report)."
+    "status": "resolved",
+    "note": "Maintainer decision: annotate the mass accuracy the search engine applied, as in PR #9221, instead of the sentinel.",
+    "rejected": [
+     {
+      "source_id": "manuscript",
+      "value": "DIA-NN with standard parameters - no tolerance set by the authors"
+     }
+    ]
    },
    "scope": {
     "column": "comment[precursor mass tolerance]",
@@ -683,13 +689,13 @@
   {
    "id": "fragment-mass-tolerance",
    "location": "comment[fragment mass tolerance] rows 1-12",
-   "value": "not available",
+   "value": "10 ppm",
    "source_ids": [
     "manuscript",
     "diann-log",
     "pride-record"
    ],
-   "evidence": "Same reasoning as the precursor tolerance: DIA-NN ran library-free with 'standard parameters' and fixes the MS2 mass accuracy itself (log: 1e-05). No fragment tolerance was chosen by the depositors, so the column keeps the sentinel.",
+   "evidence": "The DIA-NN log states the mass accuracy used in the search: 'Mass accuracy will be fixed to 1e-05 (MS2) and 4e-06 (MS1)', i.e. 10 ppm here. DIA-NN set the value itself; the manuscript and the record only say 'standard parameters'. Maintainer ypriverol confirmed the values annotated in PR #9221.",
    "locators": {
     "manuscript": "Methods: 'using standard parameters'",
     "diann-log": "line 26: 'Mass accuracy will be fixed to 1e-05 (MS2) and 4e-06 (MS1)'",
@@ -708,10 +714,16 @@
       "value": "DIA-NN with standard parameters - no tolerance set by the authors"
      }
     ],
-    "chosen": "not available",
+    "chosen": "10 ppm",
     "rule": "search",
-    "status": "unresolved",
-    "note": "Engine-fixed mass accuracy, not a deposited search parameter; see the precursor tolerance claim."
+    "status": "resolved",
+    "note": "Maintainer decision: annotate the mass accuracy the search engine applied, as in PR #9221, instead of the sentinel.",
+    "rejected": [
+     {
+      "source_id": "manuscript",
+      "value": "DIA-NN with standard parameters - no tolerance set by the authors"
+     }
+    ]
    },
    "scope": {
     "column": "comment[fragment mass tolerance]",
@@ -977,7 +989,7 @@
   "The twelve files fall into four acquisition triplets (888-890, 892-894, 896-898, 900-902; 891, 895 and 899 are absent from the deposit - presumably failed or discarded runs, which no source documents). The reconstruction assigns triplet k to biological replicate k (R1-R4) and orders the three runs of a triplet as untreated, SCR ASO, 7SK ASO.",
   "comment[technical replicate] = 1 on every row is the real value (one LC-MS injection per biological sample, twelve files for twelve samples), not a placeholder: no re-injection, technical repeat or fractionation is described or deposited.",
   "RAW headers were not read: the twelve Thermo .raw files are about 4 GB each, far above the 500 MB download cap, so instrument, acquisition and scan settings rest on the deposit record and the manuscript (which agree) rather than on the file headers.",
-  "comment[precursor mass tolerance] and comment[fragment mass tolerance] are 'not available' because DIA-NN 2.3.1 Academia ran library-free with standard parameters and fixes the mass accuracy itself; parse_sdrf convert-openms therefore stops on 'Cannot read precursor mass tolerance: not available', so this file cannot be converted to OpenMS as is.",
+  "comment[precursor mass tolerance] (4 ppm) and comment[fragment mass tolerance] (10 ppm) are the mass accuracies DIA-NN 2.3.1 Academia fixed for the search according to its log; the authors set no tolerance themselves.",
   "The record's organism-part dropdown says 'Stem cell' (CL:0000034), a cell type rather than an anatomical part; the file uses the declared cell line's tissue of origin (blood) and sdrf-tools reconcile still reports MAJOR organism_part_from_cultured_material for iPSC-derived material.",
   "Ancestry: Cellosaurus records a mixed 'Caucasian and South Asian' population for CVCL_C1W7, which has no single HANCESTRO term, so characteristics[ancestry category] is omitted.",
   "No sample-preparation paragraph exists for the human proteomics samples (lysis, reduction, digestion, desalting); the cleavage agent comes from the deposited DIA-NN search settings and the alkylation reagent is inferred from the search's fixed carbamidomethylation plus the record's identified PTM.",

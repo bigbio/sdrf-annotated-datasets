@@ -53,6 +53,7 @@ that is not complete and cannot be unpacked in the normal way.
 | PXD020164 | 2: `BRAVE_FF_Saliva_211_P_16Nov19_Merry_19-09-02.raw`, `BRAVE_FF_Saliva_213_P_16Nov19_Merry_19-09-02.raw` | 20 | The post-exercise run of donors 11 and 13, so two of 11 pre/post pairs | Both files start with a valid Thermo signature, but the end is missing. They have 223,724,557 and 110,903,296 bytes, against 600 to 653 MB for the other 20 files. The run header address in the file is after the end of the file (573,636,928 and 596,491,664). The deposited `msms.txt` has matches over the full gradient of both runs, so the search used complete files |
 | PXD036068 | 1: `QE_02858_20210219_RQ026_2021_HUVEC_COVID120hN2_precolumn_002.raw` | 22 | The second injection of one sample (SARS-CoV-2 exposure, 120 h, replicate N2). The first injection of the same vial is intact | The file starts with a valid Thermo signature and has a complete instrument method. The data end at byte 317,456,383. After that, all blocks that were read hold only zero bytes. The file has 21,891,249,376 bytes, against 1.1 to 1.5 GB for the other 22 files. The deposited MaxQuant table (`MQ_proteinGroups_120h.txt`) has 8,966 MS/MS counts for this run, near the 9,034 of the first injection, so the search used an intact file |
 | PXD012794 | 1: `P3536_CIS24hrG_1_2_1_1_01_9811.d.zip` (`PXD012794-Sample-26`) | 29 | Nothing, if the archive is unpacked from its local headers. Usual zip programs refuse it, and then one of three replicates of the CIS-/-, G-CSF, 24 h group is lost | The file ends after the last member, and the zip central directory is missing. All members that were unpacked have a correct CRC. The size of `analysis.baf` in its data descriptor agrees with `BAFSize` in `analysis.sqlite` (5,922,294,315 bytes, modulo 2^32); the CRC of this member was not checked. The deposited MaxQuant search used the run |
+| PXD041595 | 1: `esf4_0486_siHUWE1-969_Slot1-10_1_672.d.zip` (`PXD041595-Sample-10`) | 20 | One of three runs with the HUWE1 siRNA 969 | The archive is cut off. It has the size of 2,893,708,928 bytes that PRIDE lists, but no zip central directory. `analysis.tdf` is complete. The method folder and the end of `analysis.tdf_bin` are missing. The deposited DIA-NN table has 88,299 precursors for this run, so the search used an intact file |
 
 How this was checked: the first 4 kB and eight 16 kB blocks spread over each `.raw` file
 were read over HTTP from the PRIDE FTP mirror, for all 48 runs of PXD054693 and all 9 runs
@@ -70,6 +71,9 @@ files, blocks at 30, 60 and 99 % of the file hold normal data. The files were no
 For PXD012794, the first 40 MB and the last 24 MB of the damaged archive were read over HTTP, and
 the members were unpacked from their local headers. The zip directories of the other 29 archives
 were read and are complete. This run can still be recovered, for example with a streaming unzip tool.
+For PXD041595, the damaged archive was read over HTTP and unpacked from its local headers. The frames up
+to 3083 s of the 3602 s run could be unpacked with such a method, but not with normal zip tools. The zip
+directories of the other 20 archives were read and are complete. The other archives were not read in full.
 
 Resolution: the submitters re-deposit the damaged files. Until then these runs cannot be
 reprocessed.

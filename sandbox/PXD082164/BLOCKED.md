@@ -1,16 +1,22 @@
-# PXD082164 — BLOCKED
+# PXD082164 - annotation report
 
-`PXD082164` is held in `sandbox/PXD082164/` (CI-exempt) because its annotation is blocked or did not complete independent review, and is not ready for contribution to `datasets/`.
+Status: blocked. Independent review: FAIL (organism part missing).
 
-## Reason
+On topic: secretomes of neuroblastoma patient-derived tumoroids, with fibroblast, HMEC-1 and medium-blank controls.
 
-**Status: ANNOTATED** — 63 rows × 35 columns; templates `ms-proteomics@2.0.0` + `human@1.1.0`; validation results below; independent review is pending the maintainer review (not performed in this task).
+SDRF: 63 rows (21 samples x 3 injections), label free, templates ms-proteomics 2.0.0 and human 1.1.0.
 
-## Uncertain values / open items (for review and manual curation)
+## Checks
+- parse_sdrf, structure, reconcile: pass. convert-openms: success (no tolerances, no TA= on N-term Acetyl).
+- sdrf-tools rules: BLOCKER organism-part. The paper says the tumoroids come from primary or metastatic tumors and does not give the site per model (only the bone-marrow "B" models). The site was not guessed; a curator or the authors must supply it. MaxFIB293 fibroblast origin is also not stated.
 
-1. **Five unresolved deposit codes** (`000GGU`, `000GKX`, `000IJY`, `000JED`, `000LVG`) — source names kept as codes; organism part, cell type, disease, material type and sample group identity `not available`; likely correspond to four missing named tumoroids (MaxNB182, MaxNB272, MaxNB293, MaxNB400) plus one extra sample, but the mapping is not evidenced. This also causes the `sdrf-tools rules` organism-part BLOCKER on rows 4-12 and 16-21.
-2. **Fibroblast codes 000DBE and 000JEA** — Supplementary Table 1 labels both "(Fibroblasts)"; which is MaxFIB293 (matched with MaxNB293) and which is MaxFIB272 (matched with MaxNB272) is not stated.
-3. **DMEM_control** — not listed in Supplementary Table 1; annotated as cell-free medium control from the raw token `DMEM`, `proteinGroups` label `DMEM_control`, and the preprint's empty-DM
+## Caveats
+- Raw tokens JEA, IJY and LVG (9 rows) are not named in any source. MaxNB293 and MaxFIB272 are in the study, so two of the three are probably those, the third is unaccounted for. Their disease, group and MYCN status are "not available".
+- DBE = MaxFIB293, JED = MaxNB272, GKX = MaxNB182, GGU = MaxNB400 come from the hidden text layer of Supplementary Figure 2B, where the old panel titles sit under the final labels.
+- Age and sex of patients are not reported.
+- Modifications searched: Carbamidomethyl C (fixed); Oxidation M and protein N-term Acetyl (variable). Taken from the paper/PRIDE text; no mqpar.xml is deposited. Search enzyme Trypsin/P; digestion Lys-C + trypsin.
+- IFN-treated samples appear in proteinGroups.txt but their raw files are not deposited.
+- Embedded method read for 3 of 63 files (Exploris 480, DDA, HCD 28, MS2 orbitrap); acquisition dates read for all 63.
 
 ## Files
 

@@ -1,0 +1,31 @@
+# Independent review: PXD015856-aRNaseJ.sdrf.tsv
+
+Verdict: **FAIL**
+Artifact SHA-256: `74da7c20cba6b9b073865c463879942e870d3f2a5a8ebe204283979483a8891f`
+
+Values hold, but one evidence conflict is filed under the wrong rule and marked resolved; fix the manifest.
+
+## Checks
+
+- spec_compliance: pass. parse_sdrf validate-sdrf (ms-proteomics) passes with live ontology lookup and with cache only; only warning is the absent technical replicate column. sdrf-tools structure OK.
+- ontology_integrity: pass. sdrf-tools check: all terms verified, 0 hallucinated, 0 label mismatches, 0 UNIMOD swaps. The one wrong-ontology flag is PRIDE:0000590 (HCD), the term widely used in this repository.
+- source_evidence: fail. Reviewer re-counted spectra in all deposited X!Tandem results. Bait lanes P2,P3,P6,P7,P10,P11 carry 340-452 aRNase J spectra, the other six lanes 1-7. Of the 20 possible 3+3 nuclease splits, P3,P7,P11 reproduces the Table S3 nuclease effects best (median absolute difference 4.8 points, next split 14.3); some proteins still differ, as the paper's normalization is not fully described. Instrument, HCD, collision energy 27, tolerances 10 ppm / 0.02 Da and modification settings were confirmed on every run of this SDRF. Europe PMC supplementaryFiles retried once (HTTP 500); the supplement read from the PMC open-access copy. No disagreement contradicts an SDRF value. The fraction conflict record is defective.
+- file_mapping: pass. 36 data files all exist in the PRIDE file list, no duplicates. Across both SDRFs 52 of 53 mzXML files are covered; Flam_17.mzXML is declared as left out.
+- design_consistency: pass. Counts match the paper: 3 untreated, 3 nuclease-treated, 6 control lanes, 3 fractions each. Factor values mirror the characteristics row by row. Assignments are reconstructions from public deposited data, not a published run table.
+- omission_safety: pass. No demographic or unsupported sample value found. Control nuclease state is kept 'not available'; the search contaminant database gives no nuclease-enzyme entry that would settle it.
+- deterministic_validation: pass. validate-sdrf rc 0; structure OK; check as above; score 95/100; rules: no finding; schema-check valid; manifest-coverage complete.
+
+## Are the run-to-sample assignments established?
+
+Bait versus control follows directly from the deposited search results. Nuclease state and the fraction grouping are reconstructions from those results, checked against published values. The reviewer reproduced them and judges them established by public evidence, not invented. Replicate numbers are order labels for separate assays. An author run table would still be the better source.
+
+## Findings
+
+1. **important** (source_conflict, record) at evidence manifest claim frac conflict (comment[fraction identifier] all rows). The conflict is filed under rule 'acquisition'; fraction assignment belongs to rule 'design'. It is also marked resolved although the chosen value goes against the paper, which ranks above reconstruction from result files. Correction: rule 'design', status 'unresolved', keep the run-content fact in the note, and list the column under uncertainties. The SDRF values 1-3 need no change. Evidence: Paper Methods: 'cutting out each protein track into one piece'. Deposit: three runs A, B, C per lane with disjoint protein content (bait mainly in B, ASH-Ski2 mainly in C), which supports three fractions.
+2. **minor** (evidence_record, record) at evidence manifest claim bait. The claim gives accession G8ZI82 for aRNase J spectra in lanes P1-P12; those searches report Q9V076 (G8ZI82 appears in the Flam searches). Evidence: Deposited X!Tandem XML of 20160212_041_DKP_gel_P2_B.
+3. **minor** (bait, omission) at characteristics[bait] and factor value[bait], aRNase J rows. The C-terminal tag side is stated by the PRIDE description and the paper Results but the value gives only 'His6'; the paper's vector list names pET15-aRNase J (N-terminal) and this disagreement is not recorded. Correction: record the disagreement, and name the side if it is accepted. Evidence: PRIDE projectDescription: 'aRNase J ... with C-terminal (His)6-tag'; Methods, Production of bait proteins; Table S1.
+4. **minor** (source_conflict, record) at evidence manifest: no uncertainties list (source name, biological replicate, bait, nuclease treatment, factor values). These design columns are reconstructed from the deposited search results and run names, but none is listed under uncertainties. Correction: add one uncertainties entry per column with candidate sources. Evidence: gather-context source order: reconstruction from result tables and file names is recorded under uncertainties. Only limitations mention the inference.
+5. **minor** (acquisition, record) at evidence manifest claims diss and ce. The claims rest on two sampled files. Correction: cite per-run coverage. Evidence: Reviewer range reads of all runs in this SDRF show only HCD and collision energy 27.0, so the values stand.
+6. **minor** (evidence_record, record) at evidence manifest claims label, ver, tool, tmpl. The label claim value (NT=label free sample;AC=MS:1002038) differs from the SDRF cell (label free sample); the version, tool and template claims cite PRIDE, which says nothing about them. Evidence: Compared claim values and sources with the SDRF and the PRIDE project record.
+7. **minor** (nuclease_treatment, spec-format) at characteristics[nuclease treatment] and factor value[nuclease treatment], untreated bait rows. The bare word 'none' is flagged by sdrf-tools score. Correction: consider an explicit phrase such as 'no nuclease treatment'; 'not available' would be wrong here. Evidence: sdrf-tools score consistency issue.
+8. **minor** (biological_replicate, design-structure) at characteristics[biological replicate] all rows. Numbers are ordinals in lane or run order over separate pull-down assays. The paper states triplicate or quadruplicate assays but not independent cultures or extracts, and no published number-to-run table exists. They must not be read as pairing across conditions. Evidence: Methods, pull-down: 'performed in triplicate with clarified whole-cells extract'; Proteomic analysis: replicate counts per bait and controls.

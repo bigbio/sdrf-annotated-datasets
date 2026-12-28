@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD002643.sdrf.tsv",
- "artifact_sha256": "44dc019c09981c2182f74b92547056c486fdc37aaa15b2a5602a69353b1a756b",
+ "artifact_sha256": "5a76e3e950c6a60efa04c38c51b2f3bbc7ad6e43a9a70d8f3c34303ea91a7a63",
  "dataset": "PXD002643",
  "sources": [
   {
@@ -37,6 +37,18 @@
    "kind": "data-repository",
    "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/12/PXD002643/Spleen2DDIGEgelimage.tif",
    "sha256": "11583871e4a88cf0af270b6c4235e6b2d206ca4173066b9a1468560673e3ab42"
+  },
+  {
+   "id": "dib",
+   "kind": "publication",
+   "location": "PMC4731419 (doi:10.1016/j.dib.2015.12.045)",
+   "sha256": "2be52ba0143c5e1cfbb0ba37674ad50144afdda211641f3a2548b00188861b5c"
+  },
+  {
+   "id": "dibsupp",
+   "kind": "supplementary",
+   "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4731419.1/mmc2.zip (Table 2_DiB.xlsx, Table 10_DiB_final.xlsx)",
+   "sha256": "d379dbc8ea093b9c0a03d746f473be22ea5bf992f6a881aa2075eff1bd890da7"
   },
   {
    "id": "spec",
@@ -103,9 +115,10 @@
    "value": "NT=ultraflex TOF/TOF;AC=MS:1000202",
    "source_ids": [
     "mzxml",
-    "pride"
+    "pride",
+    "dib"
    ],
-   "evidence": "msModel is ultraFlex TOF/TOF (flexControl 3.4.127.0) in the headers of the mzXML files of all 17 rows; the PRIDE instrument field reads ultraflex. The title and data processing protocol say UltrafleXtreme.",
+   "evidence": "msModel is ultraFlex TOF/TOF (flexControl 3.4.127.0) in the headers of the mzXML files of all 17 rows; the PRIDE instrument field reads ultraflex. The title, data processing protocol and the Data in Brief article (methods and Table 2) say UltrafleXtreme.",
    "id": "instrument",
    "conflict": {
     "observations": [
@@ -118,12 +131,21 @@
       "source_id": "pride",
       "value": "NT=ultrafleXtreme;AC=MS:1001544",
       "locator": "title, dataProcessingProtocol"
+     },
+     {
+      "source_id": "dib",
+      "value": "NT=ultrafleXtreme;AC=MS:1001544",
+      "locator": "Specifications table; Protein identification; Table 2"
      }
     ],
     "chosen": "NT=ultraflex TOF/TOF;AC=MS:1000202",
     "rejected": [
      {
       "source_id": "pride",
+      "value": "NT=ultrafleXtreme;AC=MS:1001544"
+     },
+     {
+      "source_id": "dib",
       "value": "NT=ultrafleXtreme;AC=MS:1001544"
      }
     ],
@@ -143,12 +165,33 @@
   },
   {
    "location": "comment[modification parameters] rows 1-17",
-   "value": "Carbamidomethyl (C) fixed; Oxidation (M) variable",
+   "value": "Carbamidomethyl (C) fixed; Oxidation (M) variable; Deamidated (R) variable",
    "source_ids": [
     "dat",
-    "pride"
+    "pride",
+    "dib",
+    "dibsupp"
    ],
-   "evidence": "MODS=Carbamidomethyl (C) and IT_MODS=Oxidation (M) in the Mascot files of all 17 spots."
+   "evidence": "MODS=Carbamidomethyl (C) and IT_MODS=Oxidation (M) in the Mascot files of all 17 spots. The Data in Brief methods describe a further Mascot search for citrullination that adds deamidation of arginine as a variable modification, on the spectra of the identified proteins; Table 10b lists UltrafleXtreme hits (spots 633, 732, 898, 972). Those search outputs are not deposited.",
+   "id": "mods",
+   "locators": {
+    "dib": "Experimental design, Protein identification by MALDI-TOF/TOF MS/MS, last paragraph",
+    "dibsupp": "Table 10_DiB_final.xlsx, Table 10b"
+   }
+  },
+  {
+   "location": "characteristics[strain or breed] rows 1-17",
+   "value": "C57BL/6",
+   "source_ids": [
+    "dib",
+    "pride",
+    "abstract"
+   ],
+   "evidence": "CD38-KO mice were backcrossed onto the B6 background for more than 12 generations and are compared with B6 WT mice (the PRIDE description reads C57BL/6). So the background is the same whichever animals a spot came from. The substrain is not stated.",
+   "id": "strain",
+   "locators": {
+    "dib": "Experimental design, Mice"
+   }
   },
   {
    "location": "comment[label] rows 1-17",
@@ -249,18 +292,25 @@
   }
  ],
  "limitations": [
-  "The article (PMID:26639305) is closed access: only the abstract was read; no supplement was available.",
-  "No public source says which gel, animals, genotype or treatment group each spot was excised from. disease, strain, sex, developmental stage are not available; biological and technical replicate columns and factor values are omitted.",
+  "The research article (PMID:26639305) is closed access: only its abstract was read. The companion open-access Data in Brief article (PMC4731419) was read with its Tables 2 and 10; its mmc1.pdf did not render as text.",
+  "No public source says which gel, animals, genotype or treatment group each spot was excised from. disease, sex and developmental stage are not available (8-12 week old males are stated only for CIA induction); biological and technical replicate columns and factor values are omitted.",
   "Spots 1103, 572, 732 and 770 are deposited as zips (1103.zip, 572MS.zip, 732.zip, 770.zip) whose mzXML files contain only the XML declaration (no spectra). They have no rows; their Mascot .dat results remain in the deposit (732 and 770 searched at 80 ppm / 0.8 Da).",
   "Source names are per gel spot. Spots are protein fractions of gel-loaded sample mixtures, not independent biological samples.",
-  "Missed cleavages are not an SDRF column: the protocol says two were allowed, while the Mascot files of the 17 spots record PFA=1. Reduction and alkylation reagents are not stated in the protocol and are omitted."
+  "Missed cleavages are not an SDRF column: the protocol and the Data in Brief methods say two were allowed, while the Mascot files of the 17 spots record PFA=1.",
+  "The sample processing protocol names 50 mM DTT in the 2-DE rehydration buffer and PRIDE lists an iodoacetamide-derivatized residue. The in-gel digestion procedure is only cited to an earlier paper, so which reagents reduced and alkylated the digested protein is not established and the optional reagent columns are omitted."
  ],
  "uncertainties": [
+  {
+   "column": "comment[modification parameters]",
+   "reason": "Deamidated (R) comes from the article description of an extra citrullination search; the deposited Mascot files do not contain it, and which spots were searched this way is stated only as the identified proteins.",
+   "candidate_sources": [
+    "submitter"
+   ]
+  },
   {
    "column": "comment[instrument]",
    "reason": "mzXML headers read ultraFlex TOF/TOF; title and protocol read UltrafleXtreme.",
    "candidate_sources": [
-    "article methods (closed access)",
     "submitter"
    ]
   },

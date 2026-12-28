@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD009256.sdrf.tsv",
-  "artifact_sha256": "a2dfd223a860a6f00bb08b148731b0849a67f701f2e3ed387bb63dfaf7f822ad",
+  "artifact_sha256": "6a3b1a531d53b6de480e83e0c31d4cd27ead08650f1a8dcd7abb308aec92a541",
   "dataset": "PXD009256",
   "sources": [
     {
@@ -164,7 +164,36 @@
         "pride",
         "paper"
       ],
-      "evidence": "Token YAD in the run name; the Methods say worms were collected as young adults for proteomics. The legend of Figure S3 A says day 1 of adulthood for the same proteome data; both describe the start of adulthood."
+      "evidence": "Token YAD in the run name; the Methods say worms were collected as young adults for proteomics. The legend of Figure S3 A says day 1 of adulthood for the same proteome data; both describe the start of adulthood.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "Methods, SWATH proteomics",
+            "value": "young adult"
+          },
+          {
+            "source_id": "paper",
+            "locator": "legend of Figure S3 A",
+            "value": "day 1 of adulthood"
+          },
+          {
+            "source_id": "pride",
+            "locator": "run names *_YAD_Run*",
+            "value": "young adult"
+          }
+        ],
+        "chosen": "young adult",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "day 1 of adulthood"
+          }
+        ],
+        "rule": "sample",
+        "status": "unresolved",
+        "note": "Both statements come from the same paper. The run name token YAD agrees with the Methods."
+      }
     },
     {
       "id": "c15-characteristics-developmental-stage",
@@ -416,12 +445,35 @@
     {
       "id": "c31-comment-scan-window-upper-limit",
       "location": "comment[scan window upper limit] all rows",
-      "value": "1200.5",
+      "value": "1249.5",
       "source_ids": [
         "wiff",
         "pride"
       ],
-      "evidence": "Value as in the reviewed draft. It is wrong: 1200.5 is the end of SWATH window 99 in the raw method, and the last window (100) ends at 1249.5. PRIDE gives 1200.5 as the end of its range."
+      "evidence": "The window table of the raw method, the same in all 30 .wiff files, has 100 windows. The last one is 1199.5-1249.5; window 99 is 1155.5-1200.5.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "wiff",
+            "locator": "method block, SWATH window 100, all 30 files",
+            "value": "1249.5"
+          },
+          {
+            "source_id": "pride",
+            "locator": "sample processing protocol, 399.5 - 1200.5 m/z",
+            "value": "1200.5"
+          }
+        ],
+        "chosen": "1249.5",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "1200.5"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved"
+      }
     },
     {
       "id": "c32-comment-ms2-scan-range",
@@ -435,12 +487,13 @@
     }
   ],
   "limitations": [
-    "comment[scan window upper limit]: the SDRF says 1200.5, which is wrong. The window table in all 30 .wiff files ends with window 100 at m/z 1249.5 (1199.5-1249.5); 1200.5 is the end of window 99. Open finding of the second review.",
     "The strain of the proteomics samples is not stated. The spectral library was made from pooled N2 wild type worms, and most RNAi assays of the paper use N2, but no source says it for these runs. characteristics[strain or breed] is therefore not available.",
     "The paper gives five biological replicates per condition. The deposit has four or five runs per group (4, 4, 5, 4, 4, 4, 5). No source explains the missing runs.",
     "The nine L4 runs are not described in the paper. mrps5100pct is read as the undiluted mrps-5 RNAi culture, in contrast to the 1:1 mix with empty vector in mrps5RNAiandHT115.",
     "OpenSWATH extracted the deposited runs with an m/z window of 0.05 Th. The tolerance and modification columns give the Comet search of the spectral library, the only peptide search the sources describe. Its DDA runs are not deposited here.",
     "Isolation windows: the method in all 30 .wiff files has 100 MS2 experiments with windows of variable width (method name LG_SWATH100v). PRIDE and the paper say 64 windows. No single width is written.",
+    "The record says the runs have no technical replicates. There is no technical replicate column; every run is its own biological sample.",
+    "iRT peptides (Biognosys) were added to all samples as calibrants (Methods). The amount is not stated and there is no spiked compound column.",
     "Every .wiff file needs the .wiff.scan file of the same name, which is also deposited.",
     "The supplementary tables hold lifespan statistics and qPCR primers only, no proteomics sample table."
   ],
@@ -481,18 +534,6 @@
       "reason": "other",
       "note": "The tool reported that GitHub truncated the repository listing. The folders datasets/ and sandbox/ of a fresh checkout were checked instead: neither has this accession.",
       "fallback": "checkout of bigbio/sdrf-annotated-datasets main"
-    }
-  ],
-  "blockers": [
-    {
-      "reason": "failed-review",
-      "detail": "The independent review failed twice, which is the limit for this batch. One important finding is open: comment[scan window upper limit] is 1200.5 in all 30 rows, but the last SWATH window in all 30 .wiff files ends at m/z 1249.5. The first review found a wrong MS1 scan range, which is repaired.",
-      "unblock": "Set comment[scan window upper limit] to 1249.5 in all 30 rows, record the difference to PRIDE (1200.5) as a conflict on claim c31, and get a new independent review.",
-      "unblock_by": "curator",
-      "source_ids": [
-        "wiff",
-        "pride"
-      ]
     }
   ]
 }

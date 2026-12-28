@@ -17,5 +17,5 @@ Ask the corresponding authors or the PRIDE submitter for:
 A Libra condition file or a reporter-intensity export with named channels would answer item 1.
 Do not infer the map from reporter intensities (for example from MTOR abundance).
 
-Already established, for the future SDRF (see technical.tsv and the evidence manifest):
+Already established, for the future SDRF (see the evidence manifest):
 Mus musculus, C57BL/6J background, ovulated oocytes; LTQ Orbitrap Velos; DDA with CID and HCD; Trypsin/P; Carbamidomethyl (C), TMT6plex (K, N-term) fixed; Oxidation (M), protein N-terminal Acetyl variable; 6 ppm / 0.5 Da; fractions 1-30.

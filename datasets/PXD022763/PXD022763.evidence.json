@@ -1,0 +1,551 @@
+{
+  "schema_version": 1,
+  "artifact": "refined/PXD022763.sdrf.tsv",
+  "artifact_sha256": "1bf15b93bfa094ec8c81e866c7708beec8abbc935ae6c3666b1d91aded7c207d",
+  "dataset": "PXD022763",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD022763 (local copy evidence/pride.json)",
+      "sha256": "d7a1fa2228350e7bbac15b95e6db9a84b061c74e64b14e00dea1ba3f2567b8d1"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "PRIDE FTP file list of PXD022763 (local copy evidence/files.json)",
+      "sha256": "c5af4d7c05529fbabfe3acbd97e5be71b7c51cc20e4e6fa21d986eee81b494d8"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "Hoecker N, Hennecke Y, Schrott S, Marino G, Schmidt SB, Leister D, Schneider A. Front Plant Sci 2021;12:697848, PMID 34194462, PMC8236900 (local copy evidence/manuscript.txt)",
+      "sha256": "0568fdf12334567cfd30a0dd38e6dacd38248cf9ff672d26463b96539c915fbd"
+    },
+    {
+      "id": "suppl",
+      "kind": "supplementary",
+      "location": "Supplementary Data Sheet 1 of PMC8236900, Tables S2-S7 (local copy evidence/Data_Sheet_1.PDF)",
+      "sha256": "5708321efa34e00660dfc7e67104cdf4e7e4f990e35d89f5ec819fa149f5ee1b"
+    },
+    {
+      "id": "design",
+      "kind": "search-output",
+      "location": "Deposited sample/run design Sample_list.xlsx of PXD022763, 40 samples / 76 runs (local copy evidence/Sample_list.xlsx)",
+      "sha256": "96bf0858ecb24f4fa61eea8cfe789baa2714aa063a2db24c8d98514ea4ed3acb"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "sdrf-pipelines templates ms-proteomics@2.0.0 and plants@1.1.0 (TERMS.tsv / templates.yaml in the sdrf-skills bundle)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-names",
+      "location": "source name rows 1-76",
+      "value": "PXD022763-Sample-1 .. PXD022763-Sample-40: one source name per genotype x subcellular fraction x experiment",
+      "source_ids": [
+        "design"
+      ],
+      "evidence": "the deposited sample list numbers 40 samples (column A); each of them is one genotype prepared in one experiment, split into a thylakoid and/or an envelope measurement. The SDRF keeps that grouping with a PXD prefix, so every row of a source shares genotype, fraction and experiment."
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-76",
+      "value": "study sample",
+      "source_ids": [
+        "design"
+      ],
+      "evidence": "all 76 deposited runs are measurements of prepared plant samples; the design lists no blank, wash or QC run.",
+      "scope": {
+        "column": "characteristics[sample type]",
+        "all_rows": true,
+        "expected_rows": 76,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-76",
+      "value": "Arabidopsis thaliana",
+      "source_ids": [
+        "pride",
+        "paper",
+        "design"
+      ],
+      "evidence": "PRIDE organisms NEWT:3702 Arabidopsis thaliana; the paper works on Arabidopsis thaliana Col-0; design column B 'arabidopsis thaliana' for every run.",
+      "locators": {
+        "pride": "organisms[0]",
+        "paper": "Abstract and Methods",
+        "design": "column B, all rows"
+      },
+      "scope": {
+        "column": "characteristics[organism]",
+        "all_rows": true,
+        "expected_rows": 76,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-76",
+      "value": "leaf",
+      "source_ids": [
+        "pride",
+        "paper",
+        "design"
+      ],
+      "evidence": "PRIDE organismParts BTO:0000713 leaf; the paper Methods start from leaf samples ('leaf samples (5 g fresh weight)' for thylakoid membranes, 'leaf samples (12 g fresh weight)' for chloroplast isolation). The deposited design file uses its column headed 'characteristics[organism part]' for the subcellular fraction (thylakoid/envelope) instead; that disagreement is recorded here and the fraction is kept in characteristics[cellular component].",
+      "locators": {
+        "pride": "organismParts",
+        "paper": "Methods, 'Isolation of thylakoid membrane-protein complexes' and 'Isolation of chloroplasts'",
+        "design": "column D, values thylakoid/envelope"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "organismParts",
+            "value": "leaf (BTO:0000713)"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, chloroplast and thylakoid isolation",
+            "value": "leaf samples"
+          },
+          {
+            "source_id": "design",
+            "locator": "column D 'characteristics[organism part]'",
+            "value": "thylakoid / envelope"
+          }
+        ],
+        "chosen": "leaf",
+        "rejected": [
+          {
+            "source_id": "design",
+            "value": "thylakoid / envelope"
+          }
+        ],
+        "rule": "sample",
+        "status": "unresolved",
+        "note": "the design file's header reuses 'organism part' for the subcellular fraction, so its cell is not a tissue claim: the tissue the plants were grown from is leaf (paper and PRIDE agree), and the fraction is a separate property of the preparation, written to characteristics[cellular component]. Read literally the design column would outrank the paper, which is why the conflict is left unresolved and the column is listed under uncertainties."
+      },
+      "scope": {
+        "column": "characteristics[organism part]",
+        "all_rows": true,
+        "expected_rows": 76,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-76",
+      "value": "1, 2, 3, 4 = the experiment number (experiment 1 = replicate 1 ... experiment 4 = replicate 4)",
+      "source_ids": [
+        "design",
+        "paper",
+        "suppl",
+        "pride-files"
+      ],
+      "evidence": "every run of one experiment shares one biological replicate index and the index is the same across genotypes (a block design). The experiment of a run comes from the deposited design (assay name run_experiment_1..4) and from the four deposited raw archives Raw-data_exp1.7z..Raw-data_exp4.7z; the paper states 'Data were analyzed from three independent biological replicates' and Figure 5A 'based on three independent experiments', the supplement states 'Experiments were derived from three independent grown batches of plants' for experiments 1-3 (Tables S2-S6) and that experiment 4 was 'grown supplementary to experiments 1-3' (Table S7).",
+      "locators": {
+        "design": "column G assay name",
+        "paper": "Methods, MaxQuant paragraph, last sentence; Figure 5 caption",
+        "suppl": "Table S3 preamble and Table S7 preamble",
+        "pride-files": "files[] Raw-data_exp1..4.7z"
+      }
+    },
+    {
+      "id": "developmental-stage",
+      "location": "characteristics[developmental stage] rows 1-76",
+      "value": "rosette growth stage",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "'plants were grown for 4-5 weeks in growth chambers' (Methods, plant growth) and Figure 4A 'Rosette phenotype of the indicated transgenic lines. Plants were grown for 5 weeks' \u2014 the plants were harvested as leaf-stage rosettes before bolting.",
+      "locators": {
+        "paper": "Methods, plant growth paragraph; Figure 4 caption"
+      },
+      "scope": {
+        "column": "characteristics[developmental stage]",
+        "all_rows": true,
+        "expected_rows": 76,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "strain",
+      "location": "characteristics[strain or breed] rows 1-76",
+      "value": "Col-0",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "'Both mutations are in the Colombia-0 background'; the wild-type control in Figure 5 is Col-0, so all genotypes of this dataset are in the Col-0 accession.",
+      "locators": {
+        "paper": "Results, first paragraph of the gene-replacement section; Figure 5 caption"
+      },
+      "scope": {
+        "column": "characteristics[strain or breed]",
+        "all_rows": true,
+        "expected_rows": 76,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "growth-condition",
+      "location": "characteristics[growth condition] rows 1-76",
+      "value": "12-12 h light-dark cycle at 18-22 C, 100 umol photons m-2 s-1",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "'plants were grown for 4-5 weeks in growth chambers on a 12-12 h light-dark cycle at 18-22 C and 100 umol photons m-2 s-1 during the light period'.",
+      "locators": {
+        "paper": "Methods, plant growth paragraph"
+      },
+      "scope": {
+        "column": "characteristics[growth condition]",
+        "all_rows": true,
+        "expected_rows": 76,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cellular-component",
+      "location": "characteristics[cellular component] rows 1-76",
+      "value": "thylakoid / envelope",
+      "source_ids": [
+        "design",
+        "paper",
+        "pride"
+      ],
+      "evidence": "the deposited design assigns each run to 'thylakoid' or 'envelope' (column D); the paper describes the analysis as 'envelope and thylakoid membrane fractions were isolated from purified chloroplasts'; PRIDE's sample processing protocol describes the same envelope/thylakoid fractionation. Per-run values were taken from the design, not from the paper.",
+      "locators": {
+        "design": "column D",
+        "paper": "Results, proteomic analysis paragraph; Methods, 'Thylakoid and envelope fractions'",
+        "pride": "sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "genotype",
+      "location": "characteristics[genotype] rows 1-76",
+      "value": "wild type | pam71 ko | pam71 ko + cPpos-PAM71 | pam71 ko + cP-TMEM165 | pam71 ko + cP-MNX | pam71 ko + cP-CMT1 | pam71 ko + cP-shortMNX | pam71 ko + cPnegPAM71",
+      "source_ids": [
+        "design",
+        "paper"
+      ],
+      "evidence": "the deposited design gives one genotype group per sample in its column 'factor value[phenotype]' (wild type, pam71 ko and four complementation lines); the paper defines the line naming ('cP refers to cTP-PAM71 and pos and neg indicate presence or absence of cTP-PAM71 respectively, followed by the protein name') and the pam71 mutant background, and treats the lines as genotypes of the same accession. The exact strings are the deposited ones; the paper names the same lines cP:TMEM165 #39, cP:MNX #1, cP:CMT1 #27 and cPposPAM71 #25.",
+      "locators": {
+        "design": "column C",
+        "paper": "Results, gene-replacement paragraph; Table S3-S7 preambles"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "design",
+            "locator": "column C 'factor value[phenotype]'",
+            "value": "wild type / pam71 ko / pam71 ko + cPpos-PAM71 / pam71 ko + cP-TMEM165 / pam71 ko + cP-MNX / pam71 ko + cP-CMT1 / pam71 ko + cP-shortMNX / pam71 ko + cPnegPAM71"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Results, line naming and Figure 5",
+            "value": "Col-0, pam71, cPposPAM71 #25, cP:TMEM165 #39, cP:MNX #1, cP:CMT1 #27"
+          }
+        ],
+        "chosen": "wild type | pam71 ko | pam71 ko + cPpos-PAM71 | pam71 ko + cP-TMEM165 | pam71 ko + cP-MNX | pam71 ko + cP-CMT1 | pam71 ko + cP-shortMNX | pam71 ko + cPnegPAM71",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "Col-0, pam71, cPposPAM71 #25, cP:TMEM165 #39, cP:MNX #1, cP:CMT1 #27"
+          }
+        ],
+        "rule": "design",
+        "status": "resolved",
+        "note": "the deposited per-sample design outranks the paper for the value strings; the paper is cited because it identifies these groups as genotypes and confirms the six groups. The design's own column header ('factor value[phenotype]') is the header name it chose; the values are genotypes, so they are written to characteristics[genotype] with the matching factor value."
+      }
+    },
+    {
+      "id": "factor-genotype",
+      "location": "factor value[genotype] rows 1-76",
+      "value": "same eight values as characteristics[genotype]",
+      "source_ids": [
+        "design",
+        "paper"
+      ],
+      "evidence": "the compared variable of the study is the genotype (wild type, pam71 and six complementation lines, of which cPpos-PAM71 and cPneg-PAM71 are the two controls), so factor value[genotype] repeats characteristics[genotype]."
+    },
+    {
+      "id": "factor-cellular-component",
+      "location": "factor value[cellular component] rows 1-76",
+      "value": "thylakoid / envelope",
+      "source_ids": [
+        "design",
+        "paper"
+      ],
+      "evidence": "the second compared variable is the subcellular fraction: the study compares envelope and thylakoid membranes of single chloroplast preparations (paper, proteomic analysis paragraph); the per-run fraction is the design's column D."
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-76",
+      "value": "file stem of each data file (e.g. AS_1_GB1_01_2210)",
+      "source_ids": [
+        "design"
+      ],
+      "evidence": "one assay per run, named from the data file, so that (source name, assay name, comment[label]) is unique per row. The deposited design's assay name column holds only run_experiment_1..4, the name of the experiment, which does not identify a run; the experiment it encodes is kept in characteristics[biological replicate] and comment[sample preparation batch]."
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-76",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec",
+        "pride"
+      ],
+      "evidence": "the ms-proteomics template fixes the value; PRIDE experimentTypes PRIDE:0000429 'Shotgun proteomics' agrees."
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate] rows 1-76",
+      "value": "1, 2, 3",
+      "source_ids": [
+        "design"
+      ],
+      "evidence": "the deposited design numbers the repeated injections of one sample 1-3 in column J 'comment[technical replicate]'; the SDRF copies those numbers per data file.",
+      "locators": {
+        "design": "column J"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-76",
+      "value": "the 76 Bruker .d directories AS_1_GB1_01_2210.d ... AS_8_GD8_01_3209.d",
+      "source_ids": [
+        "design",
+        "pride-files"
+      ],
+      "evidence": "the design lists one .d run per row (column H) and names 76 runs in total. The runs themselves are shipped inside the four deposited archives Raw-data_exp1.7z..Raw-data_exp4.7z (PRIDE file list); the archives were not downloaded (22-64 GB, above the fetch cap), so the run names come from the deposited design file.",
+      "locators": {
+        "design": "column H",
+        "pride-files": "files[]"
+      }
+    },
+    {
+      "id": "sdrf-version-templates",
+      "location": "comment[sdrf version] and comment[sdrf template] rows 1-76",
+      "value": "v2.0.0; NT=ms-proteomics;VV=v2.0.0 and NT=plants;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "SDRF 2.0.0 is the current specification; ms-proteomics is released at 2.0.0 and plants at 1.1.0, its latest release."
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-76",
+      "value": "NT=sdrf-agentic-annotator;VV=v0.1.0dev",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "records the tool that produced this file. Carried over from the baseline SDRF."
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-76",
+      "value": "NT=data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "the paper describes DDA: 'Full MS scans in the mass range 200-2,000 m/z were acquired at a rate of 3 Hz, and the 18 most intense peaks were selected for MS2 analysis'; PRIDE experimentTypes PRIDE:0000429 shotgun proteomics agrees.",
+      "locators": {
+        "paper": "Methods, LC-MS/MS paragraph",
+        "pride": "experimentTypes"
+      },
+      "scope": {
+        "column": "comment[proteomics data acquisition method]",
+        "all_rows": true,
+        "expected_rows": 76,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-76",
+      "value": "NT=impact II;AC=MS:1002666",
+      "source_ids": [
+        "paper",
+        "pride",
+        "design"
+      ],
+      "evidence": "'LC-MS/MS was performed on an Ultimate 3000 RSLCnano HPLC system, coupled online to an Impact II Ultra-High Resolution Qq-Time-Of-Flight (Bruker Daltonics)'; PRIDE instruments MS:1002666 impact II; the design's instrument column gives the same accession. The design also repeats the instrument in its cleavage-agent column (a copy error); the accession agrees there too.",
+      "locators": {
+        "paper": "Methods, LC-MS/MS paragraph",
+        "pride": "instruments",
+        "design": "columns L and M"
+      },
+      "scope": {
+        "column": "comment[instrument]",
+        "all_rows": true,
+        "expected_rows": 76,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-76",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "paper",
+        "pride",
+        "design"
+      ],
+      "evidence": "the paper: 'The specific protease was set to trypsin (Thermo-Fisher Scientific/Invitrogen), allowing a maximum of two missed cleavage sites'; PRIDE dataProcessingProtocol repeats it. The deposited design file puts the instrument accession (NT=impactII;AC=MS:1002666) in its cleavage-agent column, which is a copy error and ranks below the paper Methods for the preparation class.",
+      "locators": {
+        "paper": "Methods, MaxQuant paragraph",
+        "pride": "dataProcessingProtocol",
+        "design": "column M"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "Methods, MaxQuant paragraph",
+            "value": "trypsin"
+          },
+          {
+            "source_id": "design",
+            "locator": "column M 'comment[cleavage agent details]'",
+            "value": "NT=impactII;AC=MS:1002666"
+          }
+        ],
+        "chosen": "NT=Trypsin;AC=MS:1001251",
+        "rejected": [
+          {
+            "source_id": "design",
+            "value": "NT=impactII;AC=MS:1002666"
+          }
+        ],
+        "rule": "preparation",
+        "status": "resolved",
+        "note": "a deposited structured field ranks last for preparation; the instrument cannot be the protease."
+      },
+      "scope": {
+        "column": "comment[cleavage agent details]",
+        "all_rows": true,
+        "expected_rows": 76,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-76",
+      "value": "label free sample",
+      "source_ids": [
+        "paper",
+        "pride",
+        "design"
+      ],
+      "evidence": "the paper searches label-free with MaxQuant and quantifies by iBAQ ('the intensity-based-absolute-quantification (iBAQ) option was enabled'); the design's label column says 'label free sample' for every run; PRIDE reports no quantification method. No isobaric or SILAC reagent appears in the record or the design.",
+      "locators": {
+        "paper": "Methods, MaxQuant paragraph",
+        "design": "column K"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-76",
+      "value": "1",
+      "source_ids": [
+        "paper",
+        "design"
+      ],
+      "evidence": "no LC fractionation: the paper describes single-shot nano-LC runs with a linear gradient and does not mention peptide fractionation, and the design sets comment[fraction identifier] = 1 for every run.",
+      "locators": {
+        "paper": "Methods, LC-MS/MS paragraph",
+        "design": "column I"
+      },
+      "scope": {
+        "column": "comment[fraction identifier]",
+        "all_rows": true,
+        "expected_rows": 76,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] rows 1-76 (three repeated columns)",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "the paper: 'Cysteine carbamidomethylation as fixed modification, methionine oxidation and acetylation of protein N-termini as variable modifications'; PRIDE dataProcessingProtocol repeats the same three modifications. Acetylation is on the protein N-terminus, which is not a residue, so it is given as PP=Protein N-term (the baseline wrote TA=Protein N-term, which sdrf-tools rules flags).",
+      "locators": {
+        "paper": "Methods, MaxQuant paragraph",
+        "pride": "dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "sample-preparation-batch",
+      "location": "comment[sample preparation batch] rows 1-76",
+      "value": "experiment 1 | experiment 2 | experiment 3 | experiment 4",
+      "source_ids": [
+        "design",
+        "pride-files"
+      ],
+      "evidence": "the runs were prepared and measured in four batches: the deposited design names the experiment of each run (assay name run_experiment_1..4) and PRIDE ships one raw archive per experiment (Raw-data_exp1.7z..Raw-data_exp4.7z).",
+      "locators": {
+        "design": "column G",
+        "pride-files": "files[]"
+      }
+    },
+    {
+      "id": "ms1-scan-range",
+      "location": "comment[ms1 scan range] rows 1-76",
+      "value": "200m/z-2000m/z",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "'Full MS scans in the mass range 200-2,000 m/z were acquired at a rate of 3 Hz'.",
+      "locators": {
+        "paper": "Methods, LC-MS/MS paragraph"
+      },
+      "scope": {
+        "column": "comment[ms1 scan range]",
+        "all_rows": true,
+        "expected_rows": 76,
+        "basis": "direct"
+      }
+    }
+  ],
+  "limitations": [
+    "comment[dissociation method], comment[precursor mass tolerance] and comment[fragment mass tolerance] are `not available`: the paper Methods name neither the activation mode nor the search tolerances, and the only files that would give them (mqpar.xml / parameters.txt in MaxQuant-Output_Database.7z, 1.93 GB, and the .d headers inside Raw-data_exp1..4.7z, 22-64 GB) are above the 500 MB single-file fetch limit of this task.",
+    "The run-level design rests on the deposited Sample_list.xlsx; the paper's supplementary tables S2-S7 give per-genotype ratios and t-tests, not a run-level sample sheet, so no second source could confirm the per-run genotype/fraction assignment.",
+    "The deposited design file mislabels two of its columns (its 'characteristics[organism part]' column holds the subcellular fraction, its 'comment[cleavage agent details]' column holds the instrument accession). Where a header contradicts the paper, the paper wins; the affected columns are recorded as conflicts above.",
+    "Raw files were not opened: the runs are only available inside multi-gigabyte .7z archives, so instrument, acquisition and label values are cited from the paper Methods and the PRIDE record, not from a raw-file header."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "no source numbers the biological replicates; the value is the experiment number, inferred from the four deposited experiment archives (Raw-data_exp1..4) and the design's run_experiment_1..4. The paper counts experiments 1-3 as the three independent batches and the supplement calls experiment 4 supplementary, so a curator may prefer to keep experiment 4 out of the replicate series.",
+      "candidate_sources": [
+        "design",
+        "suppl"
+      ]
+    },
+    {
+      "column": "characteristics[organism part]",
+      "reason": "the deposited design file uses this column for the subcellular fraction (thylakoid/envelope); leaf comes from the paper and the PRIDE record. The SDRF keeps the fraction in characteristics[cellular component].",
+      "candidate_sources": [
+        "design",
+        "paper"
+      ]
+    },
+    {
+      "column": "source name",
+      "reason": "deposited samples 17-24 (experiment 2) pair thylakoid and envelope runs of one chloroplast preparation under one sample number; the SDRF splits each of them into a thylakoid and an envelope source so that fraction is constant within a source, which means the numbers do not map 1:1 onto the deposited sample numbers for experiment 2.",
+      "candidate_sources": [
+        "design"
+      ]
+    }
+  ]
+}

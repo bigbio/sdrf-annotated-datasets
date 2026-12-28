@@ -1,0 +1,924 @@
+{
+  "schema_version": 1,
+  "artifact": "refined/PXD018774.sdrf.tsv",
+  "dataset": "PXD018774",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD018774 (saved as evidence/pride.json)"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD018774/files (saved as evidence/files.json)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "PMC7826350; doi:10.1073/pnas.2012408118; PMID 33431669 (full text saved as evidence/manuscript.txt)"
+    },
+    {
+      "id": "si",
+      "kind": "supplementary",
+      "location": "SI Appendix PDF of doi:10.1073/pnas.2012408118 (saved as evidence/pnas.2012408118.sapp.pdf, text evidence/supplement.txt)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "data-repository",
+      "location": "https://api.cellosaurus.org/cell-line/CVCL_0006 (saved as evidence/cellosaurus_CVCL_0006.json)"
+    },
+    {
+      "id": "searchout",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/01/PXD018774/proteinGroups_Resting.txt (first 256 KiB read; listed in evidence/files.json)"
+    },
+    {
+      "id": "baseline",
+      "kind": "correction",
+      "location": "PXD018774.baseline.sdrf.tsv"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/sdrf-proteomics (bundled spec: README.adoc, TERMS.tsv, templates)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4 and https://www.unimod.org/obo/unimod.obo (accessions verified with sdrf-tools verify)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-name-scheme",
+      "location": "source name rows 1-144",
+      "value": "<experiment>_<treatment>_rep<1-3>_<total|phos>",
+      "source_ids": [
+        "si",
+        "paper",
+        "files",
+        "spec"
+      ],
+      "evidence": "One source name per biological sample and analytical branch: the two TMT experiments and the pLac control experiment, the four pretreatments, the three independent macrophage differentiations and the two peptide pools of each labelled mix (flow-through/total and phospho-enriched) are all named in the SI labeling scheme and the Fig. 5 legend; the SDRF specification requires one source name per sample and a constant set of characteristics per source.",
+      "locators": {
+        "si": "Phosphoproteomics, lines 341-345 (labeling schemes) and 347-348 (flow through kept for total protein analysis)",
+        "paper": "Fig. 5 legend, line 614 (three independent differentiations)",
+        "files": "the 18 raw file names: 2019_11_1x_{LPS,Vehicle}_{FT,Phos}_{1,2,3}, 2020_01_20_WTcontrolLac_{FT,Phos}{1,2,3}"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-144",
+      "value": "study sample",
+      "source_ids": [
+        "si",
+        "files"
+      ],
+      "evidence": "Every annotated run is an experimental sample of the two TMT experiments or of the pLac control experiment; the SI labeling scheme uses all channels for vehicle/ligand conditions and names no reference, pool or control channel.",
+      "locators": {
+        "si": "Phosphoproteomics, lines 341-345"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-144",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "cellosaurus",
+        "paper"
+      ],
+      "evidence": "PRIDE records the organism as NEWT:9606 Homo sapiens; the cells are the human THP-1 line (Cellosaurus CVCL_0006) and the paper describes human macrophage cell lines.",
+      "locators": {
+        "pride": "organisms: NEWT:9606 Homo sapiens (human)",
+        "cellosaurus": "CVCL_0006, species Homo sapiens",
+        "paper": "Results, line 195 (THP-1 cells are an immortalized monocyte line)"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-144",
+      "value": "blood",
+      "source_ids": [
+        "cellosaurus",
+        "paper",
+        "baseline"
+      ],
+      "evidence": "The sample is a cell line, so the organism part is its Cellosaurus site of origin: THP-1 (CVCL_0006) was derived from peripheral blood (UBERON:0000178 blood). 'cell culture', the baseline value, is a material type and not an organism part.",
+      "locators": {
+        "cellosaurus": "Derived from site: Peripheral blood (UBERON:0000178 blood)",
+        "paper": "Results, line 195 (immortalized monocyte line)",
+        "baseline": "characteristics[organism part] = cell culture"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "baseline",
+            "locator": "characteristics[organism part], all rows",
+            "value": "cell culture"
+          },
+          {
+            "source_id": "cellosaurus",
+            "locator": "CVCL_0006 DeriveFromSite",
+            "value": "blood"
+          }
+        ],
+        "chosen": "blood",
+        "rejected": [
+          {
+            "source_id": "baseline",
+            "value": "cell culture"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The sample-source order puts the paper and the Cellosaurus record above an existing annotation, and 'cell culture' is not an organism part for a cell line."
+      }
+    },
+    {
+      "id": "cell-type",
+      "location": "characteristics[cell type] rows 1-144",
+      "value": "macrophage",
+      "source_ids": [
+        "paper",
+        "si"
+      ],
+      "evidence": "THP-1 monocytes were differentiated into macrophages with PMA before the experiments.",
+      "locators": {
+        "paper": "Results, lines 210-211 (differentiated into Siglec-9+ macrophages using PMA)",
+        "si": "Cell culture, lines 194-196 (PMA for 24 h, 24 h recovery)"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-144",
+      "value": "1; 2; 3",
+      "source_ids": [
+        "paper",
+        "si"
+      ],
+      "evidence": "The three channels of each condition are the three independent macrophage differentiations that the Fig. 5 legend reports; the three injections per pool are technical replicates of the same differentiation, so replicate numbers do not encode injections.",
+      "locators": {
+        "paper": "Fig. 5 legend, line 614 (Lysates were collected from three independent differentiations of macrophages)",
+        "si": "Phosphoproteomics, line 363 (Triplicate injections were collected for all samples)"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-144",
+      "value": "acute monocytic leukemia",
+      "source_ids": [
+        "cellosaurus",
+        "paper",
+        "ols",
+        "baseline"
+      ],
+      "evidence": "Cellosaurus gives THP-1 the disease 'Childhood acute monocytic leukemia' (NCIt C9163) and 'Acute monoblastic/monocytic leukemia' (ORDO), which is MONDO:0007896 acute monocytic leukemia. The baseline's 'acute megakaryoblastic leukemia' is the outdated label of the bundled sdrf-tools cell-line lookup and is contradicted by both Cellosaurus and the paper's description of THP-1 as a monocytic line.",
+      "locators": {
+        "cellosaurus": "Diseases: Childhood acute monocytic leukemia (NCIt C9163); Acute monoblastic/monocytic leukemia (ORDO Orphanet_514)",
+        "paper": "Results, line 195 (THP-1 cells are an immortalized monocyte line)",
+        "ols": "MONDO:0007896 label 'acute monocytic leukemia'",
+        "baseline": "characteristics[disease] = acute megakaryoblastic leukemia"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "baseline",
+            "locator": "characteristics[disease], all rows",
+            "value": "acute megakaryoblastic leukemia"
+          },
+          {
+            "source_id": "cellosaurus",
+            "locator": "CVCL_0006 Diseases",
+            "value": "acute monocytic leukemia"
+          }
+        ],
+        "chosen": "acute monocytic leukemia",
+        "rejected": [
+          {
+            "source_id": "baseline",
+            "value": "acute megakaryoblastic leukemia"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "Cellosaurus and the paper outrank the existing annotation; the baseline value comes from a stale local cell-line lookup."
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-144",
+      "value": "cell line",
+      "source_ids": [
+        "paper",
+        "si"
+      ],
+      "evidence": "The samples are a THP-1 cell line and its CRISPR derivatives, not tissue or primary cells.",
+      "locators": {
+        "paper": "Results, lines 204-211 (a constitutively hyposialylated THP-1 cell line by CRISPR knockout of CMAS)",
+        "si": "Cell culture, line 192 (THP-1 cells (ATCC, TIB-202) and genetic derivatives)"
+      }
+    },
+    {
+      "id": "treatment-vehicle",
+      "location": "characteristics[treatment] rows 1-27, 55-81, 109-126 vehicle arm",
+      "value": "Drug Vehicle",
+      "source_ids": [
+        "si",
+        "paper",
+        "ols",
+        "baseline"
+      ],
+      "evidence": "The reference condition of every TMT experiment is the medium-only vehicle control (no glycopolypeptide); NCIT:C927 'Drug Vehicle' is the ontology label for a vehicle control, so the label is written instead of the paper's and the baseline's word 'vehicle'.",
+      "locators": {
+        "si": "Phosphoproteomics, lines 328-329 (media and either vehicle or LPS) and 341-345 (vehicle replicates in channels 126C, 127C, 128C)",
+        "paper": "Fig. 5 legend, line 603 (pretreated with glycopolypeptide ... or vehicle)",
+        "ols": "NCIT:C927 Drug Vehicle (exact synonym 'vehicle', as parse_sdrf validate-sdrf reports)",
+        "baseline": "characteristics[treatment] = vehicle"
+      }
+    },
+    {
+      "id": "treatment-pS9L-sol",
+      "location": "characteristics[treatment] pS9L-sol arm",
+      "value": "pS9L-sol",
+      "source_ids": [
+        "si",
+        "paper"
+      ],
+      "evidence": "Soluble Siglec-9 ligand glycopolypeptide; replicates in channels 127N, 128N, 129N.",
+      "locators": {
+        "si": "Phosphoproteomics, lines 342-343 (pS9L-sol replicates in 127N, 128N, and 129N)",
+        "paper": "Fig. 5 legend and Results, line 261 (pS9L-sol)"
+      }
+    },
+    {
+      "id": "treatment-pS9L-lipid",
+      "location": "characteristics[treatment] pS9L-lipid arm",
+      "value": "pS9L-lipid",
+      "source_ids": [
+        "si",
+        "paper"
+      ],
+      "evidence": "Lipid-tethered (cis-binding) Siglec-9 ligand glycopolypeptide; replicates in channels 130N, 130C, 131N.",
+      "locators": {
+        "si": "Phosphoproteomics, line 343 (pS9L-lipid replicates in 130N, 130C, and 131N)",
+        "paper": "Results, line 261 (cis-binding pS9L-lipid)"
+      }
+    },
+    {
+      "id": "treatment-pLac-lipid",
+      "location": "characteristics[treatment] rows 109-144",
+      "value": "pLac-lipid",
+      "source_ids": [
+        "si",
+        "paper",
+        "baseline"
+      ],
+      "evidence": "The pLac control experiment's ligand channels are the lactose (non-Siglec-9-binding) glycopolypeptide of the Fig. 5 phosphoproteome comparison; the SI calls it pLac and the baseline and Fig. 5 call it pLac-lipid.",
+      "locators": {
+        "si": "Phosphoproteomics, line 345 (pLac replicates in 128N, 130N, and 131N)",
+        "paper": "Results, line 261 (pretreated with pS9L-sol or pLac-lipid)",
+        "baseline": "characteristics[treatment] = pLac-lipid for the 2020_01_20_WTcontrolLac files"
+      }
+    },
+    {
+      "id": "enrichment-total",
+      "location": "characteristics[enrichment process] rows 1-27, 55-81, 109-126",
+      "value": "not applicable",
+      "source_ids": [
+        "si"
+      ],
+      "evidence": "The FT (flow-through) runs are the total-protein pool: the unbound peptides of the Ti(IV)-IMAC step were kept for total protein analysis, so no PTM enrichment was performed on them.",
+      "locators": {
+        "si": "Phosphoproteomics, lines 347-348 (Unbound peptides were kept as flow through for total protein analysis)"
+      }
+    },
+    {
+      "id": "enrichment-phospho",
+      "location": "characteristics[enrichment process] rows 28-54, 82-108, 127-144",
+      "value": "enrichment of phosphorylated protein",
+      "source_ids": [
+        "si"
+      ],
+      "evidence": "The Phos runs are the Ti(IV)-IMAC eluates, i.e. a phosphopeptide enrichment of the same labelled mix.",
+      "locators": {
+        "si": "Phosphoproteomics, lines 346-349 (combined prior to phosphopeptide enrichment; Ti(IV)-IMAC beads, eluted)"
+      }
+    },
+    {
+      "id": "age",
+      "location": "characteristics[age] rows 1-144",
+      "value": "1Y",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus gives the THP-1 donor as a 1-year-old; the paper reports no donor demographics.",
+      "locators": {
+        "cellosaurus": "CVCL_0006: Age 1Y"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-144",
+      "value": "male",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus gives the THP-1 donor as male.",
+      "locators": {
+        "cellosaurus": "CVCL_0006: Sex Male"
+      }
+    },
+    {
+      "id": "cell-line",
+      "location": "characteristics[cell line] rows 1-144",
+      "value": "THP-1",
+      "source_ids": [
+        "si",
+        "paper",
+        "ols"
+      ],
+      "evidence": "The cells are THP-1 (ATCC TIB-202) and its CRISPR derivatives; EFO:0001253 names the line THP-1.",
+      "locators": {
+        "si": "Cell culture, line 192 (THP-1 cells (ATCC, TIB-202) and genetic derivatives)",
+        "ols": "EFO:0001253 THP-1"
+      }
+    },
+    {
+      "id": "cellosaurus-accession",
+      "location": "characteristics[cellosaurus accession] rows 1-144",
+      "value": "CVCL_0006",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus CVCL_0006 is the THP-1 cell line.",
+      "locators": {
+        "cellosaurus": "https://api.cellosaurus.org/cell-line/CVCL_0006"
+      }
+    },
+    {
+      "id": "cellosaurus-name",
+      "location": "characteristics[cellosaurus name] rows 1-144",
+      "value": "THP-1",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus names CVCL_0006 THP-1.",
+      "locators": {
+        "cellosaurus": "CVCL_0006 ID: THP-1"
+      }
+    },
+    {
+      "id": "sampling-site",
+      "location": "characteristics[sampling site] rows 1-144",
+      "value": "blood",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus: the line was established from peripheral blood.",
+      "locators": {
+        "cellosaurus": "CVCL_0006 DeriveFromSite: Peripheral blood"
+      }
+    },
+    {
+      "id": "culture-medium",
+      "location": "characteristics[culture medium] rows 1-144",
+      "value": "Roswell Park Memorial Institute 1640 Medium",
+      "source_ids": [
+        "si",
+        "ols"
+      ],
+      "evidence": "THP-1 cells were cultured in RPMI-1640 with 10% FBS and 50 uM beta-mercaptoethanol; NCIT:C178973 is the RPMI-1640 medium term.",
+      "locators": {
+        "si": "Cell culture, lines 192-193 (RPMI-1640 supplemented with 10% FBS and 50 uM beta-mercaptoethanol)",
+        "ols": "NCIT:C178973 Roswell Park Memorial Institute 1640 Medium"
+      }
+    },
+    {
+      "id": "genotype-cmas-ko",
+      "location": "characteristics[genotype] rows 1-54 and rows 55-108",
+      "value": "CMAS knockout",
+      "source_ids": [
+        "paper",
+        "si"
+      ],
+      "evidence": "The resting and activated experiments used the constitutively hyposialylated CMAS CRISPR knockout THP-1 line.",
+      "locators": {
+        "paper": "Results, lines 204-208 (hyposialylated THP-1 cell line by CRISPR knockout of CMAS)",
+        "si": "Phosphoproteomics, line 328 (CMAS KO THP-1 macrophages were cultured)"
+      }
+    },
+    {
+      "id": "genotype-wild-type",
+      "location": "characteristics[genotype] rows 109-144",
+      "value": "wild type",
+      "source_ids": [
+        "files",
+        "baseline"
+      ],
+      "evidence": "The deposited raw file names of the pLac control experiment start with 'WTcontrolLac'; neither the paper nor the SI names the genotype of that experiment, so the value rests on the file names.",
+      "locators": {
+        "files": "2020_01_20_WTcontrolLac_FT1..3.raw, 2020_01_20_WTcontrolLac_Phos1..3.raw",
+        "baseline": "characteristics[genotype] = wild type for the LPS_pLac_* sources"
+      }
+    },
+    {
+      "id": "stimulation-unstimulated",
+      "location": "characteristics[stimulation] rows 1-54",
+      "value": "unstimulated",
+      "source_ids": [
+        "si",
+        "paper"
+      ],
+      "evidence": "The resting experiment collected lysates without LPS stimulation.",
+      "locators": {
+        "si": "Phosphoproteomics, lines 328-329 (media and either vehicle or LPS were added and cells were stimulated for 5 min)",
+        "paper": "Results, line 261 (Minimal changes were observed in resting macrophages)"
+      }
+    },
+    {
+      "id": "stimulation-lps",
+      "location": "characteristics[stimulation] rows 55-144",
+      "value": "LPS",
+      "source_ids": [
+        "si",
+        "paper",
+        "files"
+      ],
+      "evidence": "The activated and pLac experiments are the LPS-stimulated arms: cells were stimulated with LPS at 100 pg/mL for 5 min. The pLac control files carry no 'LPS' in their names; their LPS stimulation is inferred from the Fig. 5 statement that the pLac-lipid comparison was made in LPS-stimulated cells.",
+      "locators": {
+        "si": "Phosphoproteomics, lines 328-329 (LPS 100 pg/mL, 5 min)",
+        "paper": "Results, line 261 (LPS-stimulated cells pretreated with ... pLac-lipid); Fig. 5 legend, line 614",
+        "files": "2019_11_11_LPS_FT/Phos_1..3.raw carry LPS in the name; 2020_01_20_WTcontrolLac_* do not"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-144",
+      "value": "raw file stem (18 values)",
+      "source_ids": [
+        "files",
+        "spec"
+      ],
+      "evidence": "Each assay name is the base name of one deposited raw file, i.e. one injection of one TMT mix.",
+      "locators": {
+        "files": "the 18 raw file names",
+        "spec": "README.adoc: assay name is a unique identifier for an MS run/data file"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-144",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "pride",
+        "spec"
+      ],
+      "evidence": "The record's experiment type is shotgun proteomics by LC-MS/MS.",
+      "locators": {
+        "pride": "experimentTypes: PRIDE:0000429 Shotgun proteomics"
+      }
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate] rows 1-144",
+      "value": "1; 2; 3",
+      "source_ids": [
+        "si"
+      ],
+      "evidence": "Each TMT pool was injected three times; the injection index is the technical replicate and is constant within a raw file.",
+      "locators": {
+        "si": "Phosphoproteomics, line 363 (Triplicate injections were collected for all samples)"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-144",
+      "value": "18 raw file names",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "The 18 raw files of the deposit, in the order LPS_FT_1..3, LPS_Phos_1..3, Vehicle_FT_1..3, Vehicle_Phos_1..3, WTcontrolLac_FT1..3, WTcontrolLac_Phos1..3.",
+      "locators": {
+        "files": "evidence/files.json: 18 files with fileName ending .raw"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-144",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "si",
+        "pride"
+      ],
+      "evidence": "Data-dependent MS/MS with a 2 s cycle time; MaxQuant experiment type Reporter ion MS2.",
+      "locators": {
+        "si": "Phosphoproteomics, line 379 (precursors of z = 2-5 were selected for data-dependent MS/MS scans for 2 second of cycle time)",
+        "pride": "dataProcessingProtocol: The experiment type for both Group0 and Group1 was set to Reporter ion MS2"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-144",
+      "value": "NT=Orbitrap Fusion;AC=MS:1002416",
+      "source_ids": [
+        "si",
+        "pride"
+      ],
+      "evidence": "The SI names the Orbitrap Fusion Tribrid MS system and PRIDE records MS:1002416 Orbitrap Fusion.",
+      "locators": {
+        "si": "Phosphoproteomics, lines 373-374 (analyzed on an Orbitrap Fusion Tribrid MS system)",
+        "pride": "instruments: MS:1002416 Orbitrap Fusion"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-144",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "si",
+        "pride"
+      ],
+      "evidence": "Digestion was with trypsin (Promega) at a 20:1 protein:protease ratio; MaxQuant used the Trypsin/P specificity, which is a search parameter and not a different enzyme.",
+      "locators": {
+        "si": "Phosphoproteomics, lines 339-340 (trypsin (Promega) ... 20:1 protein:protease ratio for 90 minutes at 47 C)",
+        "pride": "dataProcessingProtocol: Group0 had cleavage specificity set to Trypsin/P"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "si",
+            "locator": "Phosphoproteomics, line 339",
+            "value": "trypsin"
+          },
+          {
+            "source_id": "pride",
+            "locator": "dataProcessingProtocol",
+            "value": "Trypsin/P"
+          }
+        ],
+        "chosen": "NT=Trypsin;AC=MS:1001251",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Trypsin/P"
+          }
+        ],
+        "rule": "preparation",
+        "status": "resolved",
+        "note": "Trypsin/P is a MaxQuant cleavage specificity (trypsin allowing proline), not a different protease; the SDRF has no missed-cleavage/specificity column, so the enzyme itself is annotated."
+      }
+    },
+    {
+      "id": "label-vehicle",
+      "location": "comment[label] TMT126/TMT127C/TMT128C in the resting, activated and pLac experiments",
+      "value": "NT=TMT126;AC=PRIDE:0000516; NT=TMT127C;AC=PRIDE:0000518; NT=TMT128C;AC=PRIDE:0000521",
+      "source_ids": [
+        "si",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Vehicle replicates occupy channels 126C, 127C and 128C in all three experiments.",
+      "locators": {
+        "si": "Phosphoproteomics, lines 341-345 (vehicle replicates in channels 126C, 127C, and 128C)",
+        "pride": "sampleProcessingProtocol: same labeling scheme",
+        "ols": "PRIDE:0000516 TMT126, PRIDE:0000518 TMT127C, PRIDE:0000521 TMT128C"
+      }
+    },
+    {
+      "id": "label-pS9L-sol",
+      "location": "comment[label] TMT127N/TMT128N/TMT129N in the resting and activated experiments",
+      "value": "NT=TMT127N;AC=PRIDE:0000519; NT=TMT128N;AC=PRIDE:0000522; NT=TMT129N;AC=PRIDE:0000525",
+      "source_ids": [
+        "si",
+        "ols"
+      ],
+      "evidence": "pS9L-sol replicates occupy channels 127N, 128N and 129N.",
+      "locators": {
+        "si": "Phosphoproteomics, lines 342-343",
+        "ols": "PRIDE:0000519 TMT127N, PRIDE:0000522 TMT128N, PRIDE:0000525 TMT129N"
+      }
+    },
+    {
+      "id": "label-pS9L-lipid",
+      "location": "comment[label] TMT130N/TMT130C/TMT131N in the resting and activated experiments",
+      "value": "NT=TMT130N;AC=PRIDE:0000528; NT=TMT130C;AC=PRIDE:0000527; NT=TMT131N;AC=PRIDE:0000580",
+      "source_ids": [
+        "si",
+        "ols"
+      ],
+      "evidence": "pS9L-lipid replicates occupy channels 130N, 130C and 131N.",
+      "locators": {
+        "si": "Phosphoproteomics, line 343",
+        "ols": "PRIDE:0000528 TMT130N, PRIDE:0000527 TMT130C, PRIDE:0000580 TMT131N"
+      }
+    },
+    {
+      "id": "label-pLac",
+      "location": "comment[label] rows 109-144",
+      "value": "NT=TMT128N;AC=PRIDE:0000522; NT=TMT130N;AC=PRIDE:0000528; NT=TMT131N;AC=PRIDE:0000580 (pLac-lipid); NT=TMT126/TMT127C/TMT128C (vehicle)",
+      "source_ids": [
+        "si",
+        "ols"
+      ],
+      "evidence": "In the pLac control experiment the ligand replicates occupy 128N, 130N and 131N and two channels of the 10-plex set (127N, 129N) are unused, so those runs carry 6 rows.",
+      "locators": {
+        "si": "Phosphoproteomics, line 345 (pLac replicates in 128N, 130N, and 131N); line 396 (only TMT channels used were selected)",
+        "ols": "PRIDE:0000522 TMT128N, PRIDE:0000528 TMT130N, PRIDE:0000580 TMT131N"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-144",
+      "value": "1",
+      "source_ids": [
+        "si"
+      ],
+      "evidence": "No offline fractionation: each pool was analysed in single-shot triplicate injections.",
+      "locators": {
+        "si": "Phosphoproteomics, lines 362-364 (resuspended and injected; triplicate injections)"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-144",
+      "value": "NT=HCD;AC=MS:1000422",
+      "source_ids": [
+        "si",
+        "spec"
+      ],
+      "evidence": "MS/MS scans were collected using HCD at 30 NCE; PSI-MS MS:1000422 is beam-type CID, the dissociation HCD performs, and carries HCD as a synonym.",
+      "locators": {
+        "si": "Phosphoproteomics, lines 381-382 (MS/MS scans were collected using HCD at 30 normalized collision energy)",
+        "spec": "README.adoc example: NT=beam-type collision-induced dissociation;AC=MS:1000422"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-144",
+      "value": "30 NCE",
+      "source_ids": [
+        "si"
+      ],
+      "evidence": "HCD was performed at 30 normalized collision energy.",
+      "locators": {
+        "si": "Phosphoproteomics, line 381"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-144",
+      "value": "4.5 ppm",
+      "source_ids": [
+        "si",
+        "pride"
+      ],
+      "evidence": "MaxQuant main search MS1 tolerance 4.5 ppm (first search 20 ppm).",
+      "locators": {
+        "si": "Phosphoproteomic data analysis, lines 398-400",
+        "pride": "dataProcessingProtocol: 4.5 ppm main search tolerance"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-144",
+      "value": "20 ppm",
+      "source_ids": [
+        "si",
+        "pride"
+      ],
+      "evidence": "MS2 product ion tolerance 20 ppm.",
+      "locators": {
+        "si": "Phosphoproteomic data analysis, lines 398-400",
+        "pride": "dataProcessingProtocol: 20 ppm MS2 product ion tolerance"
+      }
+    },
+    {
+      "id": "ms2-analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-144",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "si",
+        "ols"
+      ],
+      "evidence": "MS/MS mass analysis was performed in the Orbitrap at 60,000 resolution.",
+      "locators": {
+        "si": "Phosphoproteomics, line 383 (Mass analysis was performed in the Orbitrap)",
+        "ols": "MS:1000484 orbitrap"
+      }
+    },
+    {
+      "id": "chromatography-duration",
+      "location": "comment[chromatography duration] rows 1-144",
+      "value": "10800 s",
+      "source_ids": [
+        "si"
+      ],
+      "evidence": "The gradient including re-equilibration runs for a total analysis time of 180 minutes.",
+      "locators": {
+        "si": "Phosphoproteomics, line 373 (total analysis time of 180 minutes)"
+      }
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent] rows 1-144",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": [
+        "si",
+        "pride",
+        "ols"
+      ],
+      "evidence": "The paper's Methods reduce with 5 mM DTT for 10 min at 95 C; the PRIDE sample protocol instead says 20 mM TCEP. The paper was followed.",
+      "locators": {
+        "si": "Phosphoproteomics, lines 335-336 (reduced with 5 mM DTT for 10 minutes at 95 C)",
+        "pride": "sampleProcessingProtocol: reduced and alkylated with 20 mM TCEP and 30 mM iodoacetamide",
+        "ols": "PRIDE:0000608 Dithiothreitol (DTT)"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "sampleProcessingProtocol",
+            "value": "Tris(2-carboxyethyl)phosphine (TCEP)"
+          },
+          {
+            "source_id": "si",
+            "locator": "Phosphoproteomics, line 335",
+            "value": "Dithiothreitol (DTT)"
+          }
+        ],
+        "chosen": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Tris(2-carboxyethyl)phosphine (TCEP)"
+          }
+        ],
+        "rule": "preparation",
+        "status": "resolved",
+        "note": "The published Methods describe the procedure actually performed and outrank the archive's protocol text, which the submitter wrote separately."
+      }
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-144",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "si",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Cysteines were alkylated with 30 mM iodoacetamide; the PRIDE protocol agrees.",
+      "locators": {
+        "si": "Phosphoproteomics, lines 336-337 (alkylated using 30 mM iodoacetamide for 45 minutes)",
+        "pride": "sampleProcessingProtocol: 30 mM iodoacetamide",
+        "ols": "PRIDE:0000599 Iodoacetamide (IAA)"
+      }
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] column 1 rows 1-144",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "si",
+        "ols"
+      ],
+      "evidence": "Iodoacetamide alkylation of cysteine is MaxQuant's fixed Carbamidomethyl modification.",
+      "locators": {
+        "si": "Phosphoproteomics, lines 336-337",
+        "ols": "UNIMOD:4 Carbamidomethyl"
+      }
+    },
+    {
+      "id": "mod-tmt-lysine",
+      "location": "comment[modification parameters] column 2 rows 1-144",
+      "value": "NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Fixed",
+      "source_ids": [
+        "si",
+        "ols"
+      ],
+      "evidence": "10-plex TMT labels lysines; UNIMOD:737 is the TMT tag mass shared by TMT6plex/10plex/11plex reagents, so the name follows the UNIMOD label.",
+      "locators": {
+        "si": "Phosphoproteomics, lines 340-341 (labeled with 10-plex TMT)",
+        "ols": "UNIMOD:737 TMT6plex (same tag mass for TMT10plex)"
+      }
+    },
+    {
+      "id": "mod-tmt-nterm",
+      "location": "comment[modification parameters] column 3 rows 1-144",
+      "value": "NT=TMT6plex;AC=UNIMOD:737;PP=Any N-term;MT=Fixed",
+      "source_ids": [
+        "si",
+        "ols"
+      ],
+      "evidence": "TMT also labels peptide N-termini (MaxQuant applies the same reagent to K and the N-terminus).",
+      "locators": {
+        "si": "Phosphoproteomics, lines 340-341",
+        "ols": "UNIMOD:737"
+      }
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] column 4 rows 1-144",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "si",
+        "ols"
+      ],
+      "evidence": "Variable oxidation of methionine was searched in both MaxQuant parameter groups.",
+      "locators": {
+        "si": "Phosphoproteomic data analysis, lines 393-396",
+        "ols": "UNIMOD:35 Oxidation"
+      }
+    },
+    {
+      "id": "mod-acetyl",
+      "location": "comment[modification parameters] column 5 rows 1-144",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "si",
+        "ols"
+      ],
+      "evidence": "Variable acetylation of the protein N-terminus was searched in both parameter groups.",
+      "locators": {
+        "si": "Phosphoproteomic data analysis, lines 393-396",
+        "ols": "UNIMOD:1 Acetyl"
+      }
+    },
+    {
+      "id": "mod-phospho",
+      "location": "comment[modification parameters] column 6 rows 28-54, 82-108, 127-144, not applicable in rows 1-27, 55-81, 109-126",
+      "value": "NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable",
+      "source_ids": [
+        "si",
+        "ols"
+      ],
+      "evidence": "Phosphorylation of Ser/Thr/Tyr was variable in the phosphopeptide (Group1) search only; the total-protein runs (Group0) did not search phospho, so their column is not applicable.",
+      "locators": {
+        "si": "Phosphoproteomic data analysis, lines 394-396 (Group1 ... phosphorylation on serine/threonine/tyrosine)",
+        "ols": "UNIMOD:21 Phospho"
+      }
+    },
+    {
+      "id": "factor-values",
+      "location": "factor value[stimulation], factor value[treatment] rows 1-144",
+      "value": "mirror of characteristics[stimulation] and characteristics[treatment]",
+      "source_ids": [
+        "si",
+        "paper"
+      ],
+      "evidence": "The two variables the paper compares are the glycopolypeptide pretreatment (Drug Vehicle, pS9L-sol, pS9L-lipid, pLac-lipid) and LPS stimulation (unstimulated vs LPS 5 min); each factor column repeats its characteristic row by row. Genotype is a property of the cell line used per experiment, not a variable the paper compares within this deposit, so it stays a characteristic.",
+      "locators": {
+        "si": "Phosphoproteomics, lines 328-329",
+        "paper": "Results, lines 261-263"
+      }
+    }
+  ],
+  "limitations": [
+    "The ms-proteomics 2.0.0 templates have no column for missed cleavages or enzyme specificity: the SI reports MaxQuant Trypsin/P with 2 missed cleavages for the total-protein group and 3 for the phosphopeptide group, and that difference between the two search branches cannot be annotated.",
+    "Only 9 of the 10 TMT channels of the resting and activated experiments carry a sample (TMT129C is unused, SI labeling scheme) and only 6 of the pLac experiment (127N, 129C, 129N, 130C unused). No row is written for an unused channel, so those raw files carry 9 and 6 rows instead of 10.",
+    "The deposited search output proteinGroups_Resting.txt carries reporter-intensity columns only for the phospho (Group1) parameter sets; the total-protein (Group0) reporter columns are absent from the deposit, so the total-protein quantitation cannot be re-checked from the deposited files.",
+    "Glycopolypeptide dose (500 nM, 3 h) and LPS dose and duration (100 pg/mL, 5 min) have no column in the ms-proteomics 2.0.0 contract; the SI Fig. S11 legend gives 200 nM where the Methods give 500 nM.",
+    "'sdrf-tools check' reports the nine comment[label] values as being from the 'wrong ontology': its built-in column map (tools/column_ontology_map.py, used when no TERMS.tsv is passed) expects PSI-MS for that column, while the spec's TERMS.tsv row for 'label' gives values = PRIDE (line 116) and the 2.0.0 contract asks for the PRIDE reagent accession, so PRIDE is the correct ontology here. Every accession was resolved in OLS (PRIDE:0000516 = TMT126 ... PRIDE:0000580 = TMT131N; MS:1000422 = beam-type CID, synonym HCD), so none was removed; this mismatch is what lowers sdrf-tools qc's ontology.valid to 0.667 and makes its validation metric FAIL. Passing --spec <TERMS.tsv> to 'sdrf-tools check' instead validates whole free-text columns as ontology terms and reports the bespoke glycopolypeptide names as hallucinated, so the default run is the meaningful one.",
+    "The PRIDE sample protocol lists TCEP as the reducing agent while the published Methods list DTT; the paper was followed and the conflict is recorded on the comment[reduction reagent] claim.",
+    "No retained-exposure, LC batch or acquisition-date metadata was deposited for the 18 raw files, so comment[acquisition date] is absent rather than guessed from the file names.",
+    "characteristics[passage number] is 'not available': neither the paper, the supplement nor the Cellosaurus record gives a passage number or range for the THP-1 cells used here (the SI gives only the maintenance density and splitting schedule).",
+    "characteristics[ancestry category] is 'not available': no source states the ancestry of the THP-1 donor (the paper reports no donor demographics; Cellosaurus gives only age, sex and disease) and HANCESTRO serves no term for an unknown ancestry."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[genotype]",
+      "reason": "The wild-type genotype of the pLac control experiment rests on the deposited file names ('2020_01_20_WTcontrolLac_*'); the SI Methods describe CMAS KO cells for the phosphoproteomics experiments and do not mention a separate wild-type line.",
+      "candidate_sources": [
+        "files",
+        "Authors (raw files or MaxQuant mqpar.xml)"
+      ]
+    },
+    {
+      "column": "characteristics[stimulation]",
+      "reason": "The pLac control raw file names carry no 'LPS'; LPS stimulation of those runs is inferred from the Fig. 5 statement that pLac-lipid was compared in LPS-stimulated cells.",
+      "candidate_sources": [
+        "paper",
+        "files"
+      ]
+    },
+    {
+      "column": "characteristics[treatment]",
+      "reason": "The SI calls the control glycopolypeptide 'pLac'; the lipid conjugation of that control comes from the paper's 'pLac-lipid' and the baseline annotation.",
+      "candidate_sources": [
+        "si",
+        "paper",
+        "baseline"
+      ]
+    },
+    {
+      "column": "characteristics[sample type]",
+      "reason": "All channels are annotated as study samples; no source states explicitly that no channel was a reference or pool, the SI labeling scheme simply assigns every used channel to a vehicle or ligand condition.",
+      "candidate_sources": [
+        "si",
+        "pride"
+      ]
+    }
+  ]
+}

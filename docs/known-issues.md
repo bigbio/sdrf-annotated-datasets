@@ -267,6 +267,25 @@ the publication. No source states how the two compound numbers relate.
 
 Resolution: the submitters confirm the compound applied in the nine runs.
 
+## Major: two runs whose replicate assignment is unresolved
+
+Category: `unresolved-run-assignment`. The deposited file name and the sample description
+inside the raw archive name different replicates. The SDRF follows the file name. A
+pipeline should leave out only the runs listed here until this is resolved.
+
+| Dataset | Runs | SDRF says | Raw archive says | What is at risk |
+|---|---|---|---|---|
+| PXD048053 (`PXD048053-preTAILS.sdrf.tsv`) | 2: `CMA_Human_cartilage_preTAILS1_Fr7.d.7z`, `CMA_Human_cartilage_preTAILS1_Fr8.d.7z` (4 rows) | CMA1 pre-TAILS replicate 1, fractions 2 and 4 | pre-TAILS3, fractions 2 and 4 | If the archive is right, fractions of two digests are combined and replicate 1 lacks fractions 2 and 4 |
+
+How this was checked: `SampleInfo.xml` was read from the eight CMA1 pre-TAILS1 `.d.7z`
+archives. The other six descriptions say pre-TAILS1. Peptide overlap between the deposited
+search results cannot tell the two readings apart. The two runs were acquired from vial
+positions `Slot2:28` and `Slot2:29`, not from those of the pre-TAILS3 fractions 2 and 4
+(`Slot2:15` and `Slot2:17`), which does not show which digest they hold. A typing error in
+the description is likely (replicate 1 has no other fraction 2 or 4), but no source says so.
+
+Resolution: the submitters confirm the acquisition sample key.
+
 ## Major: one fraction split over two files that share the MS1 survey
 
 Category: `split-acquisition`. One LC-MALDI fraction is deposited as two files, each with

@@ -5,7 +5,7 @@ Unblock: a channel-to-sample table (channel, condition, replicate) from the subm
 
 The whole accession is incomplete and held in sandbox.
 
-The AP-MS SDRFs (PXD026725-apms, PXD026725-apms-rnase) are UNREVIEWED drafts. Their biological replicate numbers are INFERRED from two files per condition plus the article's statement of two or three biological replicates; no source states them for these runs.
+The AP-MS SDRFs (PXD026725-apms, PXD026725-apms-rnase) are UNREVIEWED drafts. Biological replicate is 'not available' in them: no source assigns replicate numbers, and none is inferred.
 
 Checked:
 - PRIDE record and file list: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD026725

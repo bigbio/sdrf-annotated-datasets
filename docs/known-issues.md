@@ -27,11 +27,15 @@ megabytes to gigabytes.
 | PXD024365 | `P8_1_.raw` | 2,236 B | PRIDE submission metadata (MTD) text | `PEPTIDES.TXT`, `PROTEIN_GROUP.TXT` |
 | PXD038474 | `DWJ_20210318_Rpb3.raw` | 3,707 B | PRIDE submission metadata (MTD) text | `DWJ_20210318_Rpb3_GG_M.xlsx` |
 | PXD043396 | `peptides2.raw` | 14,333 B | Excel workbook (`.xlsx`) renamed to `.raw` | `proteins.xlsx` |
+| PXD021469 | `F9265LQ_Con_02_Slot2-42_1_1104.d.zip` | 9,206 B | PRIDE submission metadata (MTD) text | 11 other `.d.zip` runs, `txt.zip` |
 
 How this was checked: file sizes come from the PRIDE Archive file listing
 (`/pride/ws/archive/v3/projects/<PXD>/files/all`). The first bytes of each file were read
 over HTTP from the PRIDE FTP mirror. None of these deposits contains another raw or
 peak-list file that the SDRF could point to instead.
+PXD021469 is different: only this one of its 12 runs is affected, and a pipeline should skip only
+this run. The complete file was read. The zip directories of the other 11 archives were read, and
+they list `analysis.tdf` and `analysis.tdf_bin`. The deposited MaxQuant search used all 12 runs.
 
 Resolution: the submitters re-deposit the instrument files.
 

@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "datasets/PXD011049/PXD011049.sdrf.tsv",
- "artifact_sha256": "10bfbf81a32d7e7232ea0c2680aa8e930be994067e2e5fb05eba211ad63122e4",
+ "artifact_sha256": "011c1f97d09c381f417bafbb292fe6e57a558b3d5421a25d6a538dbd32bce631",
  "dataset": "PXD011049",
  "sources": [
   {
@@ -38,18 +38,38 @@
    "id": "ms",
    "kind": "ontology",
    "location": "MS / PRIDE / UBERON / CL / UNIMOD terms via OLS"
+  },
+  {
+   "id": "zsupp",
+   "kind": "supplementary",
+   "location": "https://ars.els-cdn.com/content/image/1-s2.0-S0044848620311534-mmc1.docx"
+  },
+  {
+   "id": "ssupp1",
+   "kind": "supplementary",
+   "location": "https://ars.els-cdn.com/content/image/1-s2.0-S1874391919301320-mmc2.docx"
+  },
+  {
+   "id": "ssupp4",
+   "kind": "supplementary",
+   "location": "https://ars.els-cdn.com/content/image/1-s2.0-S1874391919301320-mmc4.docx"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/04/PXD011049/ (the 113 deposited .zip archives)"
   }
  ],
  "claims": [
   {
    "id": "src",
    "location": "source name rows 1-119",
-   "value": "PXD011049-spermatozoa; PXD011049-seminal-plasma",
+   "value": "PXD011049-spermatozoa; PXD011049-spermatozoa-phospho; PXD011049-spermatozoa-oxy; PXD011049-seminal-plasma",
    "source_ids": [
     "files",
     "pride"
    ],
-   "evidence": "Curator identifiers, one per compartment. The compartment is read from the deposited file name prefix (SPERMATOZOA_, SEMINAL_PLASMA_/seminalplasma_); PHOSPHO_ and OXY_ files are assigned to spermatozoa because the description states that phosphorylation and oxidation changes were analysed for spermatozoa proteins."
+   "evidence": "Curator identifiers, one per deposited spot set, read from the file name prefix (SPERMATOZOA_, PHOSPHO_, OXY_, SEMINAL_PLASMA_/seminalplasma_); PHOSPHO_ and OXY_ sets are assigned to spermatozoa because the description states that phosphorylation and oxidation changes were analysed for spermatozoa proteins. Separate names are used because no source states that the three spermatozoa spot sets come from the same material; they are not a statement that the material differs."
   },
   {
    "id": "org",
@@ -107,18 +127,21 @@
    "value": "male",
    "source_ids": [
     "pride",
-    "zpaper"
+    "zsupp",
+    "ssupp1"
    ],
-   "evidence": "Both groups are males (n=10 control, n=10 stimulated)."
+   "evidence": "PRIDE description and Table S1 of each paper: control and hormonally stimulated males."
   },
   {
    "id": "pool",
-   "location": "characteristics[pooled sample] rows 1-119",
+   "location": "characteristics[pooled sample] rows 1-61 and 83-119",
    "value": "pooled",
    "source_ids": [
-    "pride"
+    "pride",
+    "zsupp",
+    "ssupp1"
    ],
-   "evidence": "Sample-processing protocol: after CyDye labelling the appropriate samples were combined for each gel, so gel spots derive from more than one sample. The composition of the gel each spot was cut from is not stated."
+   "evidence": "Each DIGE gel holds a Cy2 pooled internal standard plus one control and one Ovopel-stimulated male (spermatozoa Table S1, n=6 per group, standard pooled from all 12; seminal plasma Table S1, n=6 per group). The SPERMATOZOA_ and seminal plasma spots are read as picked from these gels and therefore derived from several males. Which gel each spot was picked from, or whether a separate preparative gel was used, is not stated in the sources read."
   },
   {
    "id": "assay",
@@ -127,7 +150,7 @@
    "source_ids": [
     "files"
    ],
-   "evidence": "One assay per deposited spot archive."
+   "evidence": "One assay per deposited spot archive, named by the file stem."
   },
   {
    "id": "tech",
@@ -216,11 +239,14 @@
   {
    "id": "frac",
    "location": "comment[fraction identifier] rows 1-119",
-   "value": "1..82 spermatozoa; 1..37 seminal plasma",
+   "value": "spot number from the file name for SPERMATOZOA_, PHOSPHO_ and seminal plasma rows; running index 1..6 for OXY_ rows",
    "source_ids": [
-    "files"
+    "files",
+    "zsupp",
+    "ssupp4",
+    "dat"
    ],
-   "evidence": "Running index of gel-spot files within each source, ordered by file name (SPERMATOZOA, then PHOSPHO, then OXY). It is not the spot number in the gel image."
+   "evidence": "The file numbers follow the spot numbering of the papers' tables: spermatozoa Table S3 (61 spots; 60 numbers shared, table has 35 where the deposit has 68), spermatozoa Table S4 (phosphorylation spots 1-15, all shared) and seminal plasma Table S4 (mmc4; all 37 deposited numbers listed, table spot 5 not deposited). Peptide masses or top protein in the same-numbered .dat agree for 48 of 60, 14 of 15 and 32 of 37 spots; the others are not confirmed by this comparison. OXY_ file numbers appear in none of these tables, so those rows carry a running index ordered by file name."
   },
   {
    "id": "fm",
@@ -307,22 +333,24 @@
   }
  ],
  "limitations": [
-  "Both linked papers (seminal plasma: J Proteomics 2019; spermatozoa: Aquaculture 2020) are closed access; only their abstracts were read, so gel loading and spot picking methods are unknown.",
-  "The deposit does not say which gel (or pool) each spot was excised from. A spot cannot be assigned to the control or the hormone-stimulated group, so characteristics[treatment] is not available and no factor value is given. The group comparison was measured on gel images, not in the deposited MS data.",
+  "The main texts of both papers (J Proteomics 2019; Aquaculture 2020) are closed access; their abstracts (J Proteomics only) and publisher supplements were read, so spot picking methods are unknown.",
+  "The supplements give the DIGE gel composition (pooled internal standard, one control and one Ovopel-stimulated male per gel; n=6 per group, whereas the PRIDE text states n=10 per group), but not which gel each spot was excised from. A spot is therefore not assigned to a treatment group: characteristics[treatment] is not available and no factor value is given.",
   "Biological and technical replicate numbers are not stated and are omitted. Developmental stage, strain, age and disease status are not stated per sample.",
-  "PHOSPHO_ and OXY_ files are read as the spermatozoa phosphorylation and oxidation (carbonylation) spot sets; this rests on the file prefixes and the record description. Whether they come from the same sperm preparations as the SPERMATOZOA_ spots is not stated.",
+  "PHOSPHO_ and OXY_ files are read as the spermatozoa phosphorylation and oxidation (carbonylation) spot sets; this rests on the file prefixes and the record description. Whether they come from the same sperm preparations or gels as the SPERMATOZOA_ spots, or as each other, is not stated, so each set has its own source name; this does not establish that they are distinct biological samples.",
   "Search database differs between files: SPERMATOZOA_02.dat used an NCBI bony fishes database (20170411), the other 118 NCBIprot_20180429; the record states NCBInr of 2017-11-09 and a bony fishes database.",
   "The sample-processing text mentions 40 spermatozoa and 18 cryopreservation supernatant spots, which does not match the 119 deposited spot files and appears to be carried over from another study.",
-  "Only one raw archive (OXY_67.zip) was opened; the content of the other archives was not checked.",
-  "The community corpus lookup (sdrf-tools curated) failed because the GitHub listing was truncated; a local checkout of the repository holds no PXD011049."
+  "The community corpus lookup (sdrf-tools curated) failed because the GitHub listing was truncated; a local checkout of the repository holds no PXD011049.",
+  "characteristics[pooled sample] is not available for the PHOSPHO_ and OXY_ rows: the gel composition tables concern the abundance analysis, and no source read describes the gels used for the phosphorylation and oxidation analyses.",
+  "comment[dissociation method] is omitted: the zip archives show Bruker LIFT TOF/TOF methods, for which no source read names a fragmentation mechanism that maps to a controlled-vocabulary term.",
+  "Some archives hold two MALDI target positions (SPERMATOZOA_20, 31, 34, 38, 47, 69; PHOSPHO_11; SEMINAL_PLASMA_25, 41, 43), and seminalplasma_29 carries a 2015 acquisition date while the other zip archives read are from 2017-2018. The .rar archives were not opened and some members of the zip archives could not be read."
  ],
  "unavailable": [
   {
-   "location": "https://doi.org/10.1016/j.jprot.2019.04.019",
+   "location": "https://doi.org/10.1016/j.jprot.2019.04.019 (main text)",
    "reason": "paywall"
   },
   {
-   "location": "https://doi.org/10.1016/j.aquaculture.2020.735791",
+   "location": "https://doi.org/10.1016/j.aquaculture.2020.735791 (main text)",
    "reason": "paywall"
   },
   {

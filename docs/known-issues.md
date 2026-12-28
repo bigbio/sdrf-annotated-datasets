@@ -27,33 +27,101 @@ megabytes to gigabytes.
 | PXD024365 | `P8_1_.raw` | 2,236 B | PRIDE submission metadata (MTD) text | `PEPTIDES.TXT`, `PROTEIN_GROUP.TXT` |
 | PXD038474 | `DWJ_20210318_Rpb3.raw` | 3,707 B | PRIDE submission metadata (MTD) text | `DWJ_20210318_Rpb3_GG_M.xlsx` |
 | PXD043396 | `peptides2.raw` | 14,333 B | Excel workbook (`.xlsx`) renamed to `.raw` | `proteins.xlsx` |
+| PXD021469 | `F9265LQ_Con_02_Slot2-42_1_1104.d.zip` | 9,206 B | PRIDE submission metadata (MTD) text | 11 other `.d.zip` runs, `txt.zip` |
 
 How this was checked: file sizes come from the PRIDE Archive file listing
 (`/pride/ws/archive/v3/projects/<PXD>/files/all`). The first bytes of each file were read
 over HTTP from the PRIDE FTP mirror. None of these deposits contains another raw or
 peak-list file that the SDRF could point to instead.
+PXD021469 is different: only this one of its 12 runs is affected, and a pipeline should skip only
+this run. The complete file was read. The zip directories of the other 11 archives were read, and
+they list `analysis.tdf` and `analysis.tdf_bin`. The deposited MaxQuant search used all 12 runs.
 
 Resolution: the submitters re-deposit the instrument files.
 
 ## Critical: some raw files of the deposit are damaged
 
 Category: `damaged-raw-file`. Some of the referenced `.raw` files have a normal size but
-no Thermo file signature, so they cannot be opened. The SDRF keeps their rows. The other
-runs of the same SDRF have a valid signature. A pipeline should skip only the runs listed
-here, not the dataset, and should not treat the design as complete.
+no Thermo file signature, so they cannot be opened. One file (PXD021022) has a valid
+signature, but it is truncated. The SDRF keeps their rows. The other runs of the same SDRF
+have a valid signature. A pipeline should skip only the runs listed here, not the dataset,
+and should not treat the design as complete. The same applies to a Bruker `.d.7z` archive
+that is not complete and cannot be unpacked in the normal way.
 
 | Dataset | Damaged runs | Intact runs in the SDRF | What is lost | Evidence |
 |---|---|---|---|---|
 | PXD054693 | 12: `Capan2_12H_010124_R1.raw` to `_R3.raw`, `H6c7_12H_010124_R1.raw` to `_R3.raw`, `PANC1_12H_311223_R1.raw` to `_R3.raw`, `hTERT_12H_010124_R1.raw` to `_R3.raw` | 36 (0, 6 and 18 h) | The whole 12 h time point of all four cell lines | The first 4 kB hold only `0xFF` bytes; at eight positions across each file 94 to 100 % of the bytes are `0xFF`. The submitters' MaxQuant output (`12H_txt.zip`) reports 0 MS and 0 MS/MS spectra for `hTERT_12H_010124_R1` |
 | PXD070325 (`PXD070325-phospho.sdrf.tsv`) | 2: `MIAPaCa2_Phosphoproteomics_siRNA1_1.raw`, `MIAPaCa2_Phosphoproteomics_siRNA2_3.raw` | 7 | One of three replicates in each of the two siRNA groups | No Thermo signature at the start of the file. Size and checksum equal the submitters' own checksum list, so the files were damaged before the upload |
+| PXD057999 | 1: `ErSO230531_ClapIL6_8_J15_CALPRO_A50802_RD8_1_10863.d.7z` (`PXD057999-Sample-30`) | 36 | One of eight runs of the day 15 calprotectin group | The 7z start header gives an end header with offset 0 and size 0, so the archive has no file list. The size is 7,255,060,674 bytes, against 14,931,261,384 bytes for run 9 of the same group. The submitters' DIA-NN log (`report.log.txt`) shows that the search used this run, so the original data were readable |
+| PXD021022 | 1: `P16186-10.raw` | 19 | SCX fraction 10 of 20 for all eight iTRAQ samples | The file ends after 1,014,892 bytes; the other 19 files have 448 to 608 MB. It starts with a valid Thermo signature, but only the first part of the run is there. The deposited search file (`.msf`) records 465,513 kB for the same file, so the search used the complete file |
+| PXD020164 | 2: `BRAVE_FF_Saliva_211_P_16Nov19_Merry_19-09-02.raw`, `BRAVE_FF_Saliva_213_P_16Nov19_Merry_19-09-02.raw` | 20 | The post-exercise run of donors 11 and 13, so two of 11 pre/post pairs | Both files start with a valid Thermo signature, but the end is missing. They have 223,724,557 and 110,903,296 bytes, against 600 to 653 MB for the other 20 files. The run header address in the file is after the end of the file (573,636,928 and 596,491,664). The deposited `msms.txt` has matches over the full gradient of both runs, so the search used complete files |
+| PXD036068 | 1: `QE_02858_20210219_RQ026_2021_HUVEC_COVID120hN2_precolumn_002.raw` | 22 | The second injection of one sample (SARS-CoV-2 exposure, 120 h, replicate N2). The first injection of the same vial is intact | The file starts with a valid Thermo signature and has a complete instrument method. The data end at byte 317,456,383. After that, all blocks that were read hold only zero bytes. The file has 21,891,249,376 bytes, against 1.1 to 1.5 GB for the other 22 files. The deposited MaxQuant table (`MQ_proteinGroups_120h.txt`) has 8,966 MS/MS counts for this run, near the 9,034 of the first injection, so the search used an intact file |
+| PXD012794 | 1: `P3536_CIS24hrG_1_2_1_1_01_9811.d.zip` (`PXD012794-Sample-26`) | 29 | Nothing, if the archive is unpacked from its local headers. Usual zip programs refuse it, and then one of three replicates of the CIS-/-, G-CSF, 24 h group is lost | The file ends after the last member, and the zip central directory is missing. All members that were unpacked have a correct CRC. The size of `analysis.baf` in its data descriptor agrees with `BAFSize` in `analysis.sqlite` (5,922,294,315 bytes, modulo 2^32); the CRC of this member was not checked. The deposited MaxQuant search used the run |
+| PXD041595 | 1: `esf4_0486_siHUWE1-969_Slot1-10_1_672.d.zip` (`PXD041595-Sample-10`) | 20 | One of three runs with the HUWE1 siRNA 969 | The archive is cut off. It has the size of 2,893,708,928 bytes that PRIDE lists, but no zip central directory. `analysis.tdf` is complete. The method folder and the end of `analysis.tdf_bin` are missing. The deposited DIA-NN table has 88,299 precursors for this run, so the search used an intact file |
 
 How this was checked: the first 4 kB and eight 16 kB blocks spread over each `.raw` file
 were read over HTTP from the PRIDE FTP mirror, for all 48 runs of PXD054693 and all 9 runs
 of `PXD070325-phospho.sdrf.tsv`. The files were not read in full. Neither deposit contains
-a peak-list file of the damaged runs.
+a peak-list file of the damaged runs. For PXD057999, the 7z start headers were read over
+HTTP from the PRIDE FTP mirror, and the acquisition metadata were read from the other 36
+archives. The archives were not read in full.
+For PXD021022, the sizes of all 20 `.raw` files on the PRIDE FTP mirror were compared, and
+the truncated file was read in full.
+For PXD020164, the first 60 kB of all 22 `.raw` files were read over HTTP, and the run header
+address was compared with the file size. The files were not read in full.
+For PXD036068, 17 blocks of 2 MB between byte 600,000,000 and the end of the damaged file were
+read over HTTP, and the end of the data was found with a binary search. For each of the other 22
+files, blocks at 30, 60 and 99 % of the file hold normal data. The files were not read in full.
+For PXD012794, the first 40 MB and the last 24 MB of the damaged archive were read over HTTP, and
+the members were unpacked from their local headers. The zip directories of the other 29 archives
+were read and are complete. This run can still be recovered, for example with a streaming unzip tool.
+For PXD041595, the damaged archive was read over HTTP and unpacked from its local headers. The frames up
+to 3083 s of the 3602 s run could be unpacked with such a method, but not with normal zip tools. The zip
+directories of the other 20 archives were read and are complete. The other archives were not read in full.
 
 Resolution: the submitters re-deposit the damaged files. Until then these runs cannot be
 reprocessed.
+
+## Critical: data archive lacks the peak data
+
+Category: `damaged-raw-file`. Some referenced Bruker `.d.zip` files open, but do not list a
+peak data file (`analysis.tdf_bin`). In its place is `analysis.tdf_bin_Error.txt` ("This
+file cannot be downloaded"). The SDRF keeps the rows, which still describe the deposited
+result tables. A pipeline should skip the runs listed here. The two intact runs of
+PXD063384 are both vehicle (DMSO) controls, so no treatment contrast of the design can be reprocessed from raw
+data.
+In PXD010379 the format is an older one: the peak data file is `analysis.baf` in a `.d.7z` archive.
+
+| Dataset | Damaged runs | Intact runs in the SDRF | What is lost | Evidence |
+|---|---|---|---|---|
+| PXD063384 | 18: `AD_MS_052_DMSO_C_S3-H3_1_7943.d.zip`, `AD_MS_052_DMSO_D_S3-H8_1_7950.d.zip`, `AD_MS_052_NP_A_S3-B9_1_7935.d.zip`, `AD_MS_052_NP_B_S3-H2_1_7942.d.zip`, `AD_MS_052_NP_C_S3-H7_1_7948.d.zip`, `AD_MS_052_NP_D_S3-H12_1_7955.d.zip`, `AD_MS_052_OB-b3_A_S3-B6_1_7931.d.zip`, `AD_MS_052_OB-b3_B_S3-B11_1_7938.d.zip`, `AD_MS_052_OB-b3_C_S3-H4_1_7944.d.zip`, `AD_MS_052_OB-b3_D_S3-H9_1_7951.d.zip`, `AD_MS_052_OP1_A_S3-B8_1_7934.d.zip`, `AD_MS_052_OP1_B_S3-H1_1_7940.d.zip`, `AD_MS_052_OP1_C_S3-H6_1_7947.d.zip`, `AD_MS_052_OP1_D_S3-H11_1_7954.d.zip`, `AD_MS_052_PP2_A_S3-B7_1_7932.d.zip`, `AD_MS_052_PP2_B_S3-B12_1_7939.d.zip`, `AD_MS_052_PP2_C_S3-H5_1_7946.d.zip`, `AD_MS_052_PP2_D_S3-H10_1_7952.d.zip` | 2: `AD_MS_052_DMSO_A_S3-B5_1_7930.d.zip`, `AD_MS_052_DMSO_B_S3-B10_1_7936.d.zip` | All four treatments (NP, OB-b3, OP-1, PP-2) and DMSO replicates C and D | No listed `analysis.tdf_bin`. Some of these zips hold truncated, unlisted bytes of it, which normal unzipping does not extract; no complete copy was found. `OP1_D` also lists no `analysis.tdf` |
+| PXD010379 | 1: `20170531_PX_E01_Ana_iRAS_02b_2-D4_01_10271.d.7z` (`PXD010379-Sample-4`, second injection) | 11 | The raw spectra of one of two injections of one iRAS sample. The first injection is intact | The archive unpacks without an error, but has no `analysis.baf`. It has 55,854,112 bytes, against 448 to 587 MB for the other 11 archives. The peak list `ProteinAnalysisResults.mgf` in the same archive has 32,327 MS/MS spectra. The deposited MaxQuant `summary.txt` lists 2,146 MS and 32,333 MS/MS spectra for this run, so the search used the complete run |
+
+How this was checked: the zip listings of all 20 runs were read by byte range from the
+PRIDE FTP mirror. The archives were not downloaded in full, and the contents of the two
+listed `analysis.tdf_bin` files were not checksummed.
+For PXD010379, the damaged `.d.7z` archive was downloaded and unpacked in full. The member lists of the other 11
+archives were read over HTTP, and all list an `analysis.baf` of 0.9 to 1.3 GB. This run can still be searched
+with its peak list.
+
+Resolution: the submitters re-deposit the 19 archives. Until then these runs cannot be
+reprocessed from raw data.
+
+## Critical: `.wiff` file without its `.wiff.scan` file
+
+Category: `damaged-raw-file`. A SCIEX run has two files: `.wiff` holds the method and the
+index, and `.wiff.scan` holds the spectra. For the runs listed here only the `.wiff` file is
+in the deposit. The SDRF keeps the rows, which still describe the deposited result table. A
+pipeline should skip only these runs.
+
+| Dataset | Runs without spectra | Intact runs of the project | What is lost | Evidence |
+|---|---|---|---|---|
+| PXD019357 | 7: `sajict_L140618_SW_T1.wiff` to `_T3.wiff`, `sajict_L140618_SW_Fp1.wiff` to `_Fp3.wiff` (`PXD019357-DIA.sdrf.tsv`), `sajict_L140618_IDA_mix.wiff` (`PXD019357-DDA.sdrf.tsv`) | 89 (`.zip` files) | The complete intratumor test: three total and three depleted extracts of one tumor, and their mix | The PRIDE file list has no `.wiff.scan` file. The seven `.wiff` files have 6.9 to 8.6 MB. The `.zip` files of the other runs hold a `.wiff` and a `.wiff.scan` file |
+
+How this was checked: the complete PRIDE file list was read. All 96 `.wiff` files were read
+over HTTP from the PRIDE FTP mirror. The spectra files of the other runs were not read in full.
+
+Resolution: the submitters deposit the seven `.wiff.scan` files.
 
 ## Critical: run without MS2 spectra
 
@@ -71,6 +139,23 @@ the PRIDE FTP mirror; of the `.raw` file only the first 4 kB were read. No other
 `summary.txt` has 0 MS/MS spectra.
 
 Resolution: none expected; the run has to be left out of identification and quantification.
+
+## Major: fraction run that mostly repeats the preceding fraction
+
+Category: `suspected-carry-over`. The run is assigned its fraction by vial position, but it
+has few identifications and most of them are shared with the run of the fraction before it.
+The SDRF keeps the rows. A pipeline should not use the listed run as a measurement of that
+fraction.
+
+| Dataset | Run | SDRF says | What the search results show |
+|---|---|---|---|
+| PXD011653 (`PXD011653-fractionated.sdrf.tsv`) | `a09586.raw` (6 rows) | IT-MS3 method, fraction 4 | 468 peptides, against 4,800 to 5,300 in the runs of the neighbouring fractions; 340 of them are also in `a09585.raw` (fraction 3) |
+
+How this was checked: peptides with rank 1 and `passThreshold="true"` were compared between
+the deposited mzIdentML files of `a09584` to `a09587`. That this is carry-over after a
+failed injection is an inference; no source says so.
+
+Resolution: the submitters confirm what was injected.
 
 ## Major: labelled experiment annotated as a single label-free sample
 
@@ -141,6 +226,70 @@ file names.
 
 Resolution: re-annotate with one row per channel from the channel-to-sample map.
 
+## Major: unresolved sample-identity conflict between raw header and deposit
+
+Category: `sample-identity-conflict`. The original instrument acquisition path recorded
+in the Thermo `.raw` file header names a different patient or tissue-source code from
+the deposited file name and clinical/repository metadata, without independent genotype
+or chain-of-custody verification. The SDRF retains the deposited identifiers for
+traceability and flags the affected runs with
+`comment[exclude from patient-level analysis] = yes`. A pipeline performing
+patient-level clinical or genomic integration should exclude the listed runs until
+sample identity is independently resolved.
+
+| Dataset | Affected runs | Intact runs in the SDRF | Conflict | Exclusion flag & evidence |
+|---|---|---|---|---|
+| MSV000079166 | 45 (3 samples × 15 fractions): `TCGA-AG-3580-01A-22_W_VU_20121224_A0218_8C_R_FR01.raw`–`TCGA-AG-3580-01A-22_W_VU_20121225_A0218_8C_R_FR15.raw` (15), `TCGA-AG-A01W-01A-23_W_VU_20121115_A0218_6C_R_FR01.raw`–`TCGA-AG-A01W-01A-23_W_VU_20121116_A0218_6C_R_FR15.raw` (15), `TCGA-A6-3807-01A-22_W_VU_20121019_A0218_4I_R_FR01.raw`–`TCGA-A6-3807-01A-22_W_VU_20121020_A0218_4I_R_FR15.raw` (15) | 1,380 (87 cases, 92 aliquots) | Deposited names and PDC000111 assign `TCGA-AG-3580-01A`, `TCGA-AG-A01W-01A`, and `TCGA-A6-3807-01A`, whereas internal Thermo `.raw` sequence paths carry `A0218_8C-AG-A01J-01A-22_...` (cohort participant `TCGA-AG-A01J`), `A0218_6C-AG-A01N-01A-23_...` (cohort participant `TCGA-AG-A01N`), and `A0218_4I-AG-3807-01A-22_...` (tissue-source code `AG-3807`). | `comment[exclude from patient-level analysis] = yes` on all 45 conflicting rows (`no` on the other 1,380). Originating CPTAC study integrates proteomics with patient-matched TCGA genomics (DOI `10.1038/sdata.2015.22`); no independent acquisition tracking or genotype concordance check is available in MassIVE or PDC000111 to confirm which patient was measured. |
+
+How this was checked: the original acquisition path stored in the Thermo `.raw` header
+(`comment[original raw file name]`) was compared against the deposited MassIVE file name
+(`comment[data file]`) and PDC000111 biospecimen/aliquot mapping across all 1,425 runs
+of MSV000079166 (90 cases, 95 aliquots). All other 1,380 runs match on participant code.
+
+Resolution: confirm sample identity from originating laboratory acquisition/preparation
+records or proteogenomic genotype concordance; until then, exclude rows with
+`comment[exclude from patient-level analysis] = yes` from patient-level clinical or
+genomic analyses.
+
+## Major: unresolved compound-identity conflict between design sheet and publication
+
+Category: `compound-identity-conflict`. A deposited design file names a different compound
+from the PRIDE title and protocol and the publication. The SDRF follows the title and the
+publication. A compound-specific analysis should not use the listed runs until the
+submitters confirm which molecule was applied.
+
+| Dataset | Affected runs | Other runs in the SDRF | Conflict |
+|---|---|---|---|
+| PXD071931 | 9: `250327_Disha_BV2_1TAD1.raw` to `_1TAD3.raw`, `250327_Disha_BV2_3TAD1.raw` to `_3TAD3.raw`, `250327_Disha_BV2_U3TAD1.raw` to `_U3TAD3.raw` | 6 (DMSO, crizotinib) | `characteristics[compound]` and `factor value[compound]` say `compound 32` (PRIDE title and sample processing protocol; publication, kinome profiling results). The `drug treatment` column of the deposited `KinomeMetadata.xlsx` says `compound 22`. |
+
+How this was checked: the deposited workbook was read and compared with the PRIDE record and
+the publication. No source states how the two compound numbers relate.
+
+Resolution: the submitters confirm the compound applied in the nine runs.
+
+## Major: one fraction split over two files that share the MS1 survey
+
+Category: `split-acquisition`. One LC-MALDI fraction is deposited as two files, each with
+its own MS/MS acquisition and both with the same MS1 survey. The SDRF gives both the same
+fraction and replicate numbers, so the two rows of each label channel differ only in
+`comment[data file]` and `comment[run identifier]`. `parse_sdrf convert-openms` does not use
+`comment[run identifier]`: it gives both files the same fraction group, fraction and label.
+A pipeline should treat the two files as one fraction and handle the shared MS1 spectra
+explicitly (count them once), or leave both files out where it cannot represent this. They
+are not two fractions or two replicates.
+
+| Dataset | Files | Fraction | MS/MS job run | Shared MS1 |
+|---|---|---|---|---|
+| PXD002693 (`PXD002693-lysate.sdrf.tsv`) | `Spombe_try_i_P2F3R3_1_a.mzML`, `Spombe_try_i_P2F3R3_1_b.mzML` | 3 | a: 50 (spots 984 to 1097), b: 51 (spots 1097 to 1461) | job run 47, 490 spectra (spots 981 to 1470) in each file |
+
+How this was checked: the spectrum ids (`jobRun`, `spotLabel`) and peak arrays of both
+mzML files from the PRIDE FTP mirror were compared, and the SDRF was converted with
+`parse_sdrf convert-openms`. The deposited search result `Spombe_try_i_P2F3R3_1.xml` lists
+both MS/MS job runs.
+
+Resolution: the fraction number needs nothing from the submitters; a pipeline has to handle
+the two files together.
+
 ## Moderate: PRIDE instrument field contradicts the raw file
 
 Category: `repository-instrument-mismatch`. PRIDE's project-level instrument names a
@@ -152,6 +301,7 @@ SDRF records the model in the header.
 | PXD044136 | Q Exactive HF | Q Exactive Plus | `P20180400209_PP.raw` | Header states the full model field (`Q Exactive Plus - Orbitrap MS`) |
 | PXD047407 | Q Exactive HF | Q Exactive Plus | `21082002_YYM_LASV-Z.raw` | Header states the full model field (`Q Exactive Plus - Orbitrap MS`) |
 | PXD051024 | Q Exactive HF | Orbitrap Fusion Lumos | `20220810_ZKhan_sample_C.raw.raw` | The paper also states Q Exactive HF; needs confirmation by the submitter |
+| PXD020164 | Q Exactive HF | Q Exactive Plus | all 22 `.raw` files | Header states the full model field (`Q Exactive Plus - Orbitrap MS`); the paper says only Q-Exactive |
 
 How this was checked: the first 256 KB of each `.raw` file was read over HTTP from the
 PRIDE FTP mirror and decoded as UTF-16-LE. The instrument model is written in the
@@ -187,6 +337,26 @@ How this was checked: every `.wiff.scan` in the PRIDE Archive file listing
 name, without the `.scan` suffix.
 
 Resolution: the submitters deposit the missing `.wiff` files.
+
+## Moderate: raw file of one run is missing and another run has its name
+
+Category: `wrong-raw-file`. The deposit has a `.raw` file with the code of the run, but the
+content is another run. The SDRF does not list this `.raw` file, so the replicate has no row.
+A pipeline can use all rows of the SDRF, but should not add the listed `.raw` file.
+
+| Dataset | Replicate without a row | Raw file that is not listed | Runs in the SDRF | Evidence |
+|---|---|---|---|---|
+| PXD024759 | 5_1_3 (missed abortion, 4% SDS, replicate 3 of 3) | `070218PNA_18_5_1_3.raw` (60,857,246 B) | 42 | The `.raw` header gives the original name `070218PNA_18.raw` and the date 2018-02-23. The file has 20,552 MS1 scans and no MS2 scan. The titles in the deposited peak list `191218PNA18_5_1_3.mgf` name `191218PNA18.raw`, which is not in the deposit. The MS1 scans of the `.raw` file contain the MS2 precursors of the peak list only at the level of chance (7.1%, control 8.1%) |
+| PXD032918 | second injection of the succinyl-enriched TMT sample | `PTM_Lopit_rep2_Succinyl2.raw` (1,951,112,966 B) | 21 | The file is a copy of `PTM_Lopit_rep2_Succinyl1.raw`: the PRIDE checksum list gives the MD5 `8de84e03be25ef3aa652816773744a1f` for both, the sizes are equal, and the header of both gives the original name `PTM_Lopit_rep2_Succinyl1.raw`. The input table in the deposited search `PTM_Lopit_Succinyl_rerun_2022.msf` lists another `PTM_Lopit_rep2_Succinyl2.raw` (1,902,142,284 B, created on 2019-08-27) |
+
+How this was checked: the `.raw` file was read in full from the PRIDE FTP mirror. The original
+names in the headers of all raw files, and the first and last spectrum titles of all 44 peak
+lists, were compared with the deposited file names. For PXD032918, the MD5 checksums from
+PRIDE, the file sizes, the names in the headers and the input tables of the two deposited `.msf`
+files were compared.
+
+Resolution: the submitters deposit `191218PNA18.raw` (PXD024759) and the original
+`PTM_Lopit_rep2_Succinyl2.raw` (PXD032918).
 
 ## Moderate: deposited SDRF is internally inconsistent
 

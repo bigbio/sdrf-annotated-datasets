@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "artifact": "refined/PXD008228.sdrf.tsv",
+  "artifact_sha256": "2428ac5a03baedf06e506207ef710c3f57a8e0991a6d3d7e790aee1fe471b79d",
+  "dataset": "PXD008228",
+  "sources": [
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://europepmc.org/articles/PMC5841238",
+      "sha256": "248574c901995144e3ba62020b2599a0aa471c228540c21c1c9f97dcde8e4da5"
+    },
+    {
+      "id": "supplement",
+      "kind": "supplementary",
+      "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5841238/supplementaryFiles",
+      "sha256": "c9873170539830eaaacee7f7ac0168441018b3358a6ea92b07cf6f8a2879223b"
+    },
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD008228",
+      "sha256": "741471ce03beb1d42af036fc54c7395cba609c93c6b5e74b94ad962243b214fb"
+    },
+    {
+      "id": "file-list",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/10/PXD008228/",
+      "sha256": "63c47868783f3df5d99e9f93c66d34dbd5d6f3fcaccd9320c53898d3e1f520b3"
+    },
+    {
+      "id": "msf-unstimulated",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/10/PXD008228/7_NICO_WT_C1.msf",
+      "sha256": "eea9bdf9386ccc13da2d44d2b2ee99b3caa205554657c35bf6ab0c893647b165"
+    },
+    {
+      "id": "msf-stimulated",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/10/PXD008228/10_NICO_WT_Bb1.msf"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata (spec/sdrf-proteomics)"
+    },
+    {
+      "id": "templates",
+      "kind": "specification",
+      "location": "spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/api/search"
+    },
+    {
+      "id": "annotator",
+      "kind": "specification",
+      "location": "sdrf-tools build (sdrf-agentic-annotator v0.1.0dev)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-name",
+      "location": "source name rows 1-6",
+      "value": "PXD008228-Sample-1 ... PXD008228-Sample-6",
+      "source_ids": ["file-list", "annotator"],
+      "evidence": "One source per deposited raw file: 7_NICO_WT_C1, 8_NICO_WT_C2, 9_NICO_WT_C3, 10_NICO_WT_Bb1, 11_NICO_WT_bb2, 12_NICO_WT_Bb3. The identifiers are minted by the annotator (kept from the existing annotation) because the deposit ships no sample sheet; each raw file is a separate BMM preparation, so each is its own biological sample.",
+      "locators": {"file-list": "evidence/files.json files[]", "annotator": "sdrf-tools build --samples samples.tsv"}
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-6",
+      "value": "study sample",
+      "source_ids": ["paper", "spec"],
+      "evidence": "The six runs are the study's own BMM samples (no blank, pool, standard or QC runs); 'study sample' is the permitted value of the PRIDE sample-type vocabulary.",
+      "locators": {"paper": "Results > The proteome of BMMs shows a distinct profile upon stimulation of BMMs with B. burgdorferi", "spec": "spec/sdrf-proteomics/TERMS.tsv: sample type"}
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-6",
+      "value": "Mus musculus",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "BMMs were generated from C57Bl/6 mice; the record's sample organism also lists NEWT:10090 Mus musculus. The record's second organism, Borrelia sp. BC7, is the stimulus added to the culture, not the organism the cells come from.",
+      "locators": {"paper": "Methods > Cell culture: 'Bone marrow-derived macrophages (BMMs) were generated from 8-12-week-old C57Bl/6 (B6) mice'", "pride": "sampleAttributes organism = NEWT:10090 Mus musculus", "ols": "NCBITaxon:10090 Mus musculus"}
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-6",
+      "value": "bone marrow",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "The tissue of origin is bone marrow: bone marrow cells were flushed from the femoral shafts and differentiated into macrophages for 8 days. The record's sampleAttributes calls the organism part 'macrophage' (CL:0000235), which is the cell type, not an anatomical part.",
+      "locators": {"paper": "Methods > Cell culture: 'Bone marrow cells were collected from the femoral shafts'", "pride": "sampleAttributes EFO:0000635 organism part = CL:0000235 macrophage", "ols": "UBERON:0002371 bone marrow"},
+      "conflict": {
+        "observations": [
+          {"source_id": "paper", "locator": "Methods > Cell culture", "value": "bone marrow"},
+          {"source_id": "pride", "locator": "sampleAttributes, key 'organism part'", "value": "macrophage"}
+        ],
+        "chosen": "bone marrow",
+        "rejected": [{"source_id": "pride", "value": "macrophage"}],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The paper (and the cell-type column) outrank the record's submitter dropdown, which put a cell type in the organism-part field."
+      }
+    },
+    {
+      "id": "cell-type",
+      "location": "characteristics[cell type] rows 1-6",
+      "value": "macrophage",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "The cells analysed are bone marrow-derived macrophages; the record's structured organism-part field gives CL:0000235 macrophage.",
+      "locators": {"paper": "Methods > Cell culture: BMMs differentiated with 30 ng/ml M-CSF", "pride": "sampleAttributes EFO:0000635 = CL:0000235 macrophage", "ols": "CL:0000235 macrophage"}
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-6",
+      "value": "1,2,3 (rows 1-3 unstimulated) and 1,2,3 (rows 4-6 B. burgdorferi-stimulated)",
+      "source_ids": ["paper", "file-list"],
+      "evidence": "Three independent mice per condition: 'Total protein from B. burgdorferi-stimulated and unstimulated BMMs (from three independent mice)'. The replicate index is the trailing digit of the deposit file name (C1-C3, Bb1-Bb3); only the index within a condition is recoverable, not which unstimulated and stimulated preparation came from the same mouse.",
+      "locators": {"paper": "Methods > Label-free (LF) mass spectrometry proteomics analysis", "file-list": "evidence/files.json files[]"}
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-6",
+      "value": "not applicable",
+      "source_ids": ["paper", "pride"],
+      "evidence": "The samples are primary macrophages of healthy C57Bl/6 mice stimulated in vitro with B. burgdorferi; no animal was infected, so no disease state applies to the sample. The record's project-level disease, DOID:11729 Lyme disease, describes the infection being modelled, not the donor animals.",
+      "locators": {"paper": "Methods > Mice (animal approval, C57Bl/6 bred at CIC bioGUNE) and Methods > Cell culture (in vitro stimulation)", "pride": "diseases = DOID:11729 Lyme disease"},
+      "conflict": {
+        "observations": [
+          {"source_id": "paper", "locator": "Methods > Cell culture: cells from healthy mice, stimulated in vitro", "value": "not applicable"},
+          {"source_id": "pride", "locator": "project diseases field", "value": "Lyme disease"}
+        ],
+        "chosen": "not applicable",
+        "rejected": [{"source_id": "pride", "value": "Lyme disease"}],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "A project-level disease must not be broadcast onto every row; these are uninfected donor cells."
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-6",
+      "value": "cell",
+      "source_ids": ["paper", "spec"],
+      "evidence": "Primary cells kept in culture before lysis (adherent macrophages scraped from dishes), so the material is 'cell'; the permitted values of this fixed column include 'cell'.",
+      "locators": {"paper": "Methods > Cell culture: adherent macrophages were scraped and seeded in 6-well plates", "spec": "spec/sdrf-proteomics/TERMS.tsv: material type"}
+    },
+    {
+      "id": "developmental-stage",
+      "location": "characteristics[developmental stage] rows 1-6",
+      "value": "adult",
+      "source_ids": ["paper", "ols"],
+      "evidence": "The mice were 8-12 weeks old, which is post-pubertal adult age for Mus musculus; EFO:0001272 'adult'. Inferred from the stated age, not stated verbatim.",
+      "locators": {"paper": "Methods > Cell culture: '8-12-week-old C57Bl/6 (B6) mice'", "ols": "EFO:0001272 adult"}
+    },
+    {
+      "id": "strain",
+      "location": "characteristics[strain or breed] rows 1-6",
+      "value": "C57Bl/6",
+      "source_ids": ["paper"],
+      "evidence": "The paper names the mouse strain as C57Bl/6 (B6), purchased from Charles River and bred at CIC bioGUNE; the spelling follows the paper.",
+      "locators": {"paper": "Methods > Mice and Methods > Cell culture"}
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-6",
+      "value": "not available",
+      "source_ids": ["paper", "pride"],
+      "evidence": "Neither the paper nor the record states the sex of the mice or a sex distribution for the BMM donors; the GEO companion series (GSE103483) describes the same BMMs and was not found to add it either. 'not available' is permitted for this recommended column.",
+      "locators": {"paper": "Methods > Mice; Methods > Cell culture", "pride": "project record, no sex attribute"}
+    },
+    {
+      "id": "age",
+      "location": "characteristics[age] rows 1-6",
+      "value": "8W-12W",
+      "source_ids": ["paper"],
+      "evidence": "The paper gives the age of the BMM donors as a range, 8-12-week-old C57Bl/6 mice; the per-sample age is not given, so the cohort range is written in weeks.",
+      "locators": {"paper": "Methods > Cell culture: 'BMMs were generated from 8-12-week-old C57Bl/6 (B6) mice'"}
+    },
+    {
+      "id": "stimulus",
+      "location": "characteristics[stimulus] rows 1-6",
+      "value": "unstimulated (rows 1-3, 7_NICO_WT_C1, 8_NICO_WT_C2, 9_NICO_WT_C3) / B. burgdorferi (rows 4-6, 10_NICO_WT_Bb1, 11_NICO_WT_bb2, 12_NICO_WT_Bb3)",
+      "source_ids": ["paper", "file-list"],
+      "evidence": "The study compares unstimulated with B. burgdorferi-stimulated BMMs (16 h). The group of every run is recoverable from its file name: '_C1..C3' files are the unstimulated controls, '_Bb1..Bb3' the spirochete-stimulated samples.",
+      "locators": {"paper": "Methods > Bacteria: 'All stimulations were performed for a period of 16 h'; Results > The proteome of BMMs ...", "file-list": "evidence/files.json files[]"}
+    },
+    {
+      "id": "factor-stimulus",
+      "location": "factor value[stimulus] rows 1-6",
+      "value": "unstimulated (rows 1-3) / B. burgdorferi (rows 4-6)",
+      "source_ids": ["paper", "file-list"],
+      "evidence": "Stimulation with B. burgdorferi is the only variable the study compares in the proteomics arm; the factor restates characteristics[stimulus] row by row, so the compared groups are explicit. Genotype is not a factor: all six deposited runs are wild-type BMMs (the Cd180/Clec4e silencing experiments in RAW264.7 cells are not part of this deposit).",
+      "locators": {"paper": "Abstract; Results > The proteome of BMMs ...", "file-list": "evidence/files.json: all six files carry the '_WT_' tag"}
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-6",
+      "value": "7_NICO_WT_C1 ... 12_NICO_WT_Bb3 (raw file stem)",
+      "source_ids": ["file-list", "annotator"],
+      "evidence": "One assay per deposited raw file; the assay name is the file stem, assigned by sdrf-tools build.",
+      "locators": {"file-list": "evidence/files.json files[]", "annotator": "sdrf-tools build"}
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-6",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["paper", "spec"],
+      "evidence": "Bottom-up LC-MS/MS of tryptic peptides; the value is the template's fixed technology type for ms-proteomics.",
+      "locators": {"paper": "Methods > Label-free (LF) mass spectrometry proteomics analysis", "spec": "ms-proteomics template, technology type"}
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate] rows 1-6",
+      "value": "1",
+      "source_ids": ["paper", "file-list"],
+      "evidence": "Each BMM preparation was analysed in a single LC-MS run: six samples, six raw files, and the Progenesis workflow aligned those six runs against one reference run. No re-injection is documented, so the single injection of each sample is technical replicate 1.",
+      "locators": {"paper": "Methods > LF mass spectrometry proteomics analysis: 'One of the runs was used as the reference to which the precursor masses in all other samples were aligned'", "file-list": "evidence/files.json: 6 raw files, 6 samples"}
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-6",
+      "value": "7_NICO_WT_C1.raw, 8_NICO_WT_C2.raw, 9_NICO_WT_C3.raw, 10_NICO_WT_Bb1.raw, 11_NICO_WT_bb2.raw, 12_NICO_WT_Bb3.raw",
+      "source_ids": ["file-list"],
+      "evidence": "The six deposited raw files, spelled exactly as in the deposit (including the lower-case 'bb2').",
+      "locators": {"file-list": "evidence/files.json files[]"}
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-6",
+      "value": "v2.0.0",
+      "source_ids": ["spec"],
+      "evidence": "SDRF-Proteomics specification version 2.0.0; the existing annotation declared v1.1.0, a pre-release number that was never released.",
+      "locators": {"spec": "spec/sdrf-proteomics/README.adoc :spec-version:"}
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-6",
+      "value": "NT=ms-proteomics;VV=v2.0.0 and NT=vertebrates;VV=v1.1.0",
+      "source_ids": ["templates", "spec"],
+      "evidence": "MS-based bottom-up proteomics selects ms-proteomics (core, now at 2.0.0); the sample organism is a mouse, which selects vertebrates, whose latest released version is 1.1.0. No cell-line template: the cells are primary BMMs, not a cell line. No clinical/oncology, DIA, single-cell, crosslinking, immunopeptidomics, top-down or targeted template applies.",
+      "locators": {"templates": "spec/sdrf-proteomics/sdrf-templates/templates.yaml: ms-proteomics latest 2.0.0, vertebrates latest 1.1.0"}
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-6",
+      "value": "NT=sdrf-agentic-annotator;VV=v0.1.0dev",
+      "source_ids": ["annotator"],
+      "evidence": "The file was written by sdrf-tools build driven by the sdrf-agentic-annotator workflow v0.1.0dev (value kept from the existing annotation).",
+      "locators": {"annotator": "sdrf-tools build (sdrf-agentic-annotator v0.1.0dev)"}
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-6",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "'The mass spectrometer automatically switched between MS and MS/MS acquisition in DDA mode'; the record classifies the project as shotgun proteomics.",
+      "locators": {"paper": "Methods > LF mass spectrometry proteomics analysis", "pride": "experimentTypes PRIDE:0000429 Shotgun proteomics", "ols": "PRIDE:0000627 Data-dependent acquisition"}
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-6",
+      "value": "NT=LTQ Orbitrap XL;AC=MS:1000556",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "Both the paper and the record's own sample-processing protocol name an LTQ Orbitrap XL (Thermo Fisher) coupled to a nanoACQUITY UPLC. The record's structured instrument field only says 'LTQ Orbitrap' (MS:1000449), the parent term.",
+      "locators": {"paper": "Methods > LF mass spectrometry proteomics analysis: 'connected on-line to an LTQ Orbitrap XL mass spectrometer'", "pride": "instruments = MS:1000449 LTQ Orbitrap; sampleProcessingProtocol names the LTQ Orbitrap XL", "ols": "MS:1000556 LTQ Orbitrap XL"},
+      "conflict": {
+        "observations": [
+          {"source_id": "paper", "locator": "Methods > LF mass spectrometry proteomics analysis", "value": "LTQ Orbitrap XL"},
+          {"source_id": "pride", "locator": "instruments (structured field)", "value": "LTQ Orbitrap"}
+        ],
+        "chosen": "NT=LTQ Orbitrap XL;AC=MS:1000556",
+        "rejected": [{"source_id": "pride", "value": "LTQ Orbitrap"}],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Acquisition settings come from the paper first; the record's dropdown holds the instrument family, and the record's own protocol prose also says LTQ Orbitrap XL."
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-6",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["paper", "msf-unstimulated", "msf-stimulated", "ols"],
+      "evidence": "FASP digestion with trypsin at a trypsin:protein ratio of 1:10; the deposited search output of both an unstimulated and a stimulated run reports enzyme Trypsin.",
+      "locators": {"paper": "Methods > LF mass spectrometry proteomics analysis", "msf-unstimulated": "7_NICO_WT_C1.msf (sdrf-tools search-params)", "msf-stimulated": "10_NICO_WT_Bb1.msf (sdrf-tools search-params)", "ols": "MS:1001251 Trypsin"}
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-6",
+      "value": "label free sample",
+      "source_ids": ["paper", "pride"],
+      "evidence": "The paper describes LC-MS label-free analysis quantified with Progenesis LC-MS; no isobaric or metabolic reagent is named anywhere, and the deposited search output of two runs carries no reporter or SILAC label. The record's quantification method is a gel-free (label-free) method.",
+      "locators": {"paper": "Methods > LF mass spectrometry proteomics analysis and Data analysis", "pride": "quantificationMethods = PRIDE:0000309 Gel-free quantification method"}
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-6",
+      "value": "1",
+      "source_ids": ["paper", "file-list"],
+      "evidence": "No fractionation is described: each sample was loaded on a trap column and separated in one 120-min gradient, and the deposit holds exactly one raw file per sample.",
+      "locators": {"paper": "Methods > LF mass spectrometry proteomics analysis", "file-list": "evidence/files.json: 6 raw files for 6 samples"}
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-6",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": ["paper", "ols"],
+      "evidence": "The six most intense ions were 'sequentially subjected to collision-induced dissociation (CID) in the linear ion trap'.",
+      "locators": {"paper": "Methods > LF mass spectrometry proteomics analysis", "ols": "MS:1000133 collision-induced dissociation"}
+    },
+    {
+      "id": "ms2-analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-6",
+      "value": "NT=linear ion trap;AC=MS:1000291",
+      "source_ids": ["paper", "ols"],
+      "evidence": "MS/MS was acquired in the linear ion trap of the LTQ Orbitrap XL ('subjected to collision-induced dissociation (CID) in the linear ion trap'), while the survey scans were acquired in the orbitrap.",
+      "locators": {"paper": "Methods > LF mass spectrometry proteomics analysis", "ols": "MS:1000291 linear ion trap"}
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-6",
+      "value": "10 ppm",
+      "source_ids": ["msf-unstimulated", "msf-stimulated"],
+      "evidence": "The peptide search tolerance recorded in the deposited Proteome Discoverer results: precursor mass tolerance 10 ppm, identical in an unstimulated (7_NICO_WT_C1) and a stimulated (10_NICO_WT_Bb1) run. The paper does not state search tolerances.",
+      "locators": {"msf-unstimulated": "7_NICO_WT_C1.msf, protein/peptide search settings", "msf-stimulated": "10_NICO_WT_Bb1.msf, protein/peptide search settings"}
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-6",
+      "value": "0.5 Da",
+      "source_ids": ["msf-unstimulated", "msf-stimulated"],
+      "evidence": "Fragment mass tolerance 0.5 Da in the deposited search settings, consistent with CID in the ion trap; identical for the unstimulated and the stimulated run read.",
+      "locators": {"msf-unstimulated": "7_NICO_WT_C1.msf", "msf-stimulated": "10_NICO_WT_Bb1.msf"}
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] rows 1-6",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": ["msf-unstimulated", "msf-stimulated", "ols"],
+      "evidence": "The deposited search settings list carbamidomethyl on cysteine as a fixed modification and oxidation on methionine as a variable modification; the proteomics Methods (FASP, urea/thiourea/CHAPS) do not name the alkylating agent, so only the modification actually searched is recorded.",
+      "locators": {"msf-unstimulated": "7_NICO_WT_C1.msf, modification list", "msf-stimulated": "10_NICO_WT_Bb1.msf, modification list", "ols": "UNIMOD:35 Oxidation; UNIMOD:4 Carbamidomethyl"}
+    },
+    {
+      "id": "charge-state",
+      "location": "comment[ms min charge], comment[ms max charge] rows 1-6",
+      "value": "2 and 3",
+      "source_ids": ["paper"],
+      "evidence": "'Precursors with charge states of 2 and 3 were specifically selected for CID'; the Progenesis analysis also kept only 2+ and 3+ features.",
+      "locators": {"paper": "Methods > LF mass spectrometry proteomics analysis; Methods > Data analysis"}
+    },
+    {
+      "id": "ms1-scan-range",
+      "location": "comment[ms1 scan range] rows 1-6",
+      "value": "400m/z-2000m/z",
+      "source_ids": ["paper"],
+      "evidence": "'Full MS scan survey spectra (m/z 400-2000) were acquired in the orbitrap with mass resolution of 30000 at m/z 400'.",
+      "locators": {"paper": "Methods > LF mass spectrometry proteomics analysis"}
+    }
+  ],
+  "limitations": [
+    "Search settings (tolerances, fixed/variable modifications, enzyme) come from the deposited Proteome Discoverer .msf results, not from the paper, and were read from two of the six runs (7_NICO_WT_C1.msf and 10_NICO_WT_Bb1.msf). The other four .msf files were not read; the identical workflow makes it likely but not proven that they agree.",
+    "The paper states the age of the BMM donors only as a cohort range (8-12-week-old mice); no per-sample age exists, so characteristics[age] holds the range 8W-12W. sdrf-tools score rates that format as non-standard because its pattern accepts only single integer+unit ages, although the annotation convention permits a range.",
+    "No source gives the sex of the mice; characteristics[sex] is 'not available'.",
+    "Whether unstimulated replicate n and stimulated replicate n came from the same mouse cannot be recovered: the deposit has no sample sheet and the file names only carry within-condition indices. Six separate source names are used, one per raw file.",
+    "The community repository listing (Step 0.5) could not be enumerated because GitHub truncates the bigbio/sdrf-annotated-datasets listing; a direct contents lookup of datasets/PXD008228 returned 404, so no community SDRF is known to exist for this accession and the existing annotation audited here is the task's baseline file.",
+    "characteristics[age] and characteristics[stimulus] are not columns of the ms-proteomics/vertebrates union; they are added as extra characteristic columns (age is defined for the human template only, stimulus pairs with the baseline's factor value[stimulus]).",
+    "The alkylation reagent behind the fixed carbamidomethyl modification is not stated by the paper or the deposit, so comment[alkylation reagent] is left out rather than inferred."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[age]",
+      "reason": "Cohort range 8W-12W from the Methods; sdrf-tools score flags ranges as non-standard (AGE_PATTERN accepts one unit group only).",
+      "candidate_sources": ["paper"]
+    },
+    {
+      "column": "characteristics[stimulus]",
+      "reason": "Non-template column name, kept from the baseline's factor value[stimulus]; a curator may prefer the contract's characteristics[treatment].",
+      "candidate_sources": ["spec"]
+    },
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "Replicate index read from the trailing digit of the deposited file names; the mouse-to-preparation pairing across conditions is unknown.",
+      "candidate_sources": ["file-list", "paper"]
+    }
+  ]
+}

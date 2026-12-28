@@ -143,6 +143,10 @@ class TestInstrumentVendorCheck:
         ("timsTOF Pro", ["a.d.raw", "b.d.RAW"], 0),        # archived .d deposited as .d.raw
         ("timsTOF Pro", ["a.d.rar.RAW"], 0),
         ("Q Exactive", ["a.d.rar.RAW"], 1),
+        ("timsTOF Pro", ["ctr1.raw.zip"], 0),              # .d folder in an archive named .raw.zip
+        ("Q Exactive", ["a.raw.zip"], 0),
+        ("TripleTOF 6600", ["a.raw.zip"], 1),
+        ("timsTOF Pro", ["a.raw.zip", "b.raw"], 1),        # a plain .raw still counts
         ("timsTOF Pro", ["a.d.raw", "b.raw"], 1),          # a plain .raw still counts
         ("Q Exactive", ["rep.D.raw"], 0),                  # Thermo run whose stem ends in .D
         ("TripleTOF 6600", ["a.d.raw"], 1),

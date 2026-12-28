@@ -1,0 +1,7 @@
+# PXD034135 blocked
+
+Reason: no-channel-map. No source states which TMT/TMTpro reporter channel holds which sample, for any of the five pooled experiments (hAEC cell-type sort, hAEC ciliated-cell infection, Calu-3 48 h, Calu-3 clone 28 at 8 h and 24 h). Checked: PRIDE record and file list; the paper (methods, results, legends; no channel is named); figshare collection 6029810 (Table S1 names sample columns but no channels; schematics of Figures 2 and 5 show no channel labels); PEAKS mzIdentML exports (label modification only). Europe PMC lists no supplement and the paper links no code repository. Matching Table S1 sample columns to reporter intensities in deposited MGF peak lists was tried on one to two fractions of four experiments and did not resolve the assignment: the peak lists keep only part of the reporter ions in the quantification spectra, and their link to identified spectra is not recorded. The hAEC infection mzIdentML holds only SARS-CoV-2 proteins.
+
+Unblock: Submitter supplies the reporter channel of every sample column of Table S1 for each of the five pooled experiments (or a curator reconstructs it from reporter ions in the RAW files against Table S1).
+
+Notes for a later run: raw files were not read (no raw reader installed; unattended run installs nothing). Files: HBECTest F01-F12, hAEC 72 h F01-F10 and F12 (no F11 deposited), Calu-3 48 h F01-F24, 8 h F01-F24, 24 h F01-F24. Sample columns are in sheets HBEC.celltype, HBEC.ciliated.CoV2 and CaLu.08.24.48 of Table S1. Search: PEAKS 10.6, MMTS (methylthio C) fixed, 10 ppm / 0.6 Da.

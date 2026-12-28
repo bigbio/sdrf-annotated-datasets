@@ -34,7 +34,8 @@ and use descriptive suffixes (see existing examples).
 If an accession is **not yet valid** (for example it fails `parse_sdrf
 validate-sdrf`, or the file is an empty placeholder), keep it under **`sandbox/`**
 instead of `datasets/` until it is fixed. See [`sandbox/README.md`](sandbox/README.md).
-CI only blocks merges on validation failures under **`datasets/`**.
+CI validates SDRF files only under **`datasets/`**. A new `sandbox/` folder needs an evidence
+manifest with `blockers` that say why it is there.
 
 ## Pull request workflow
 

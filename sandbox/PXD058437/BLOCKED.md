@@ -1,0 +1,2 @@
+Reason: spec-limitation - each run combines two samples labelled with isobaric iqPIR cross-linkers (RH/SH), and SDRF has no channel label for them; also no-channel-map for the 041723_Rnase1, 12152023_DIA and 20240920 oligomycin runs (32 of 164).
+Unblock: curator defines iqPIR RH/SH labels (or a convention) in the specification; submitter provides a per-run table of sample, condition, cell line and biological replicate for each iqPIR form.

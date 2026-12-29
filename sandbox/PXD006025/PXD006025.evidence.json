@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD006025.sdrf.tsv",
- "artifact_sha256": "d3e1c5e2055210bab95835b36b9f2a55b7ffab7ffcc9ef52120fc4cf63119f3b",
+ "artifact_sha256": "be2fa47c1327af94a1710fe0b2b7c6affe906cfe960cf25fd9772b6c31706009",
  "dataset": "PXD006025",
  "sources": [
   {
@@ -21,6 +21,12 @@
    "kind": "publication",
    "location": "https://doi.org/10.3389/fpls.2017.00676 (PMC5406401)",
    "sha256": "6e96ec55fbae29b58c23dfd551bd05e5dfb5200ffe7deabf9c2138b0c84a521f"
+  },
+  {
+   "id": "fig1",
+   "kind": "publication",
+   "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5406401.1/fpls-08-00676-g001.jpg (Figure 1)",
+   "sha256": "0d4d62e9b054f96c03c5dd0274b2b03bcc8bd24a0d63e8fa4ad97c288794b501"
   },
   {
    "id": "ts1",
@@ -139,22 +145,23 @@
    "location": "comment[label]; source name; characteristics[sampling time]; factor value[sampling time]; characteristics[sample material] rows of TMT128 and TMT129",
    "value": "TMT128 = D0 control, TMT129 = D7 graft union",
    "source_ids": [
+    "fig1",
     "raw",
     "mq",
-    "ts1",
-    "paper"
+    "ts1"
    ],
-   "evidence": "Only TMT128 (m/z 128.1344) and TMT129 (129.1315) carry reporter signal in the 1178 MS2 spectra read from 16.raw (both in 1178 of 1178; every other channel in at most 10, below 0.02% of the summed intensity). MaxQuant quantified exactly two channels, Reporter intensity 0 and 1; for 118 single-scan identifications log2(ch1/ch0) equals log2(129/128) of the same scans (r = 0.995). Across 1939 protein groups log2(ch1/ch0) (groups with at least two peptides and signal in both channels) agrees with the D7/D0 ratio of Table S1 (r = 0.92). Of 259 matched groups with a more than 1.5-fold published change 257 have the same direction; the two exceptions, CS_90438_c0_orf1 and CS_93569_c0_orf1, have a reporter ratio near zero.",
+   "evidence": "Figure 1A of the paper prints the map: 0 D sample, 128 label; 7 D sample, 129 label; mixed 1 : 1. Cross-check with the data: only TMT128 (m/z 128.1344) and TMT129 (129.1315) carry reporter signal in the 1178 MS2 spectra read from 16.raw (both in 1178 of 1178; every other channel in at most 10, below 0.02% of the summed intensity). MaxQuant quantified exactly two channels, Reporter intensity 0 and 1; for 118 single-scan identifications log2(ch1/ch0) equals log2(129/128) of the same scans (r = 0.995). Across 1939 protein groups log2(ch1/ch0) (groups with at least two peptides and signal in both channels) agrees with the D7/D0 ratio of Table S1 (r = 0.92). Of the 226 of these groups with a more than 1.5-fold published change 225 have the same direction; the exception, CS_90438_c0_orf1, has a log2 reporter ratio of -0.03.",
    "id": "channel-map"
   },
   {
    "location": "characteristics[sample type]; source name rows of TMT126, TMT127, TMT130 and TMT131",
    "value": "empty",
    "source_ids": [
+    "fig1",
     "raw",
     "mq"
    ],
-   "evidence": "inferred empty from the same spectra and from the two-channel MaxQuant setup; the paper names a 6-plex kit and does not say that channels were unused"
+   "evidence": "Figure 1A draws two labels only, 128 and 129; the same spectra carry no signal in the other four channels and MaxQuant was set up with two. The paper names a 6-plex kit and does not say in words that channels were unused"
   },
   {
    "location": "characteristics[sample type] rows of TMT128 and TMT129",
@@ -229,34 +236,36 @@
   },
   {
    "location": "comment[precursor mass tolerance] all rows",
-   "value": "0.02 Da",
+   "value": "10 ppm",
    "source_ids": [
-    "paper",
-    "pride"
+    "pride",
+    "fig1",
+    "paper"
    ],
-   "evidence": "the Mascot search of the paper; the deposited MaxQuant files do not hold the main-search tolerance",
+   "evidence": "The record gives 10 ppm for the precursor and 0.02 Da for the fragments. Figure 1C plots the mass delta of the matched peptides with a few matches beyond +0.02 Da, up to about 0.029 Da, which a 0.02 Da precursor window would have excluded and 10 ppm allows for large peptides. The deposited MaxQuant files do not hold the main-search tolerance",
    "conflict": {
     "observations": [
-     {
-      "source_id": "paper",
-      "locator": "Methods, database search",
-      "value": "0.02 Da"
-     },
      {
       "source_id": "pride",
       "locator": "dataProcessingProtocol",
       "value": "10 ppm"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Methods, database search",
+      "value": "0.02 Da"
      }
     ],
-    "chosen": "0.02 Da",
+    "chosen": "10 ppm",
     "rejected": [
      {
-      "source_id": "pride",
-      "value": "10 ppm"
+      "source_id": "paper",
+      "value": "0.02 Da"
      }
     ],
     "rule": "search",
-    "status": "resolved"
+    "status": "unresolved",
+    "note": "Figure 1C of the paper shows matches beyond 0.02 Da, so its 0.02 Da was not the precursor window that was used."
    }
   },
   {
@@ -313,6 +322,13 @@
  ],
  "uncertainties": [
   {
+   "column": "characteristics[pooled sample]",
+   "reason": "D7 channel (TMT129 rows): pooled is inferred; no source says that the three extracts were pooled before labelling.",
+   "candidate_sources": [
+    "paper"
+   ]
+  },
+  {
    "column": "characteristics[biological replicate]",
    "reason": "D7 channel: pool of the three extractions, or one of them.",
    "candidate_sources": [
@@ -321,30 +337,27 @@
   },
   {
    "column": "comment[precursor mass tolerance]",
-   "reason": "Paper 0.02 Da, PRIDE record 10 ppm; the deposited files do not settle it.",
+   "reason": "Paper 0.02 Da, PRIDE record 10 ppm. Figure 1C excludes 0.02 Da; no deposited search file confirms 10 ppm.",
    "candidate_sources": [
+    "pride",
     "paper",
-    "pride"
+    "fig1"
    ]
   }
  ],
  "limitations": [
-  "The paper does not give the channel assignment; it was established by matching deposited raw reporter ions, the deposited MaxQuant output and the published D7/D0 table (claim channel-map).",
-  "The four channels without signal are annotated as empty by inference.",
+  "The channel assignment is given only in Figure 1A, not in the text.",
   "How the three biological replicates of the Figure 1 legend relate to the two TMT channels is not stated; the D7 channel is annotated as pooled by inference.",
   "Reporter ions were read in 16.raw only; the other files are fractions of the same plex.",
   "Tables S2-S6 and Fig. S3 were opened and hold no sample or channel information.",
   "Methods says 80 fractions were combined to 18; the legend of Fig. S2 says 61. Both give 18 final fractions.",
-  "The deposited search is MaxQuant 1.4.1.2; the paper reports a Mascot 2.3.0 search.",
-  "Open review finding: comment[precursor mass tolerance] (important): 0.02 Da follows Methods, but Figure 1C of the paper shows peptide matches beyond +0.02 Da (up to about 0.029 Da), so that window was not used as stated; the record says 10 ppm. Correction: `10 ppm` or `not available`, with an unresolved conflict that cites Figure 1C.",
-  "Open review finding: Manifest claims on the channel map (important, the SDRF values are right): Figure 1A of the paper prints the map (0 D: 128 label, 7 D: 129 label, mixed 1:1). Correction: cite Figure 1A as the source and keep the reporter-ion match as a cross-check; remove the statement that the paper does not give the assignment.",
-  "Open review finding: Manifest claim channel-map (minor): the count 257 of 259 belongs to another filter than the one stated (225 of 226 with at least two peptides)."
+  "The deposited search is MaxQuant 1.4.1.2; the paper reports a Mascot 2.3.0 search."
  ],
  "blockers": [
   {
    "reason": "failed-review",
-   "detail": "Two independent reviews did not pass; the findings of the first are repaired, those of the second are open: 2 important. The sample map and the file mapping were confirmed.",
-   "unblock": "Apply the corrections listed as open review findings under limitations, then a new independent review.",
+   "detail": "Three independent reviews did not pass. The third found no wrong value in the SDRF; its two findings concern the manifest only (status of the conflict on the precursor mass tolerance, missing uncertainty for the pooled D7 channel) and are corrected. The corrected version has not been reviewed.",
+   "unblock": "A new independent review that passes, then move the folder to datasets/.",
    "unblock_by": "curator"
   }
  ]

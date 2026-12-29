@@ -41,4 +41,4 @@ All 28 runs are Agilent 6520 Q-TOF MS/MS runs (CID) with the method Peptide80ACN
 ## Checked
 - PRIDE record, file list, the 28 result XML files, headers of all 28 mzData files, four mzTab/MGF pairs (no raw file reference).
 - Paper full text (PMC4336528). Its supplement (Supplemental Tables 1 and 2: collection dates and subject data per mother) was not read: PMC served a browser challenge (not bypassed) and Europe PMC reports the article is not open access. The supplement was not sought elsewhere.
-- Local copy of the community datasets: no SDRF for PXD001079 and none naming these run files. The online curated lookup failed (GitHub truncated the listing); open pull requests were not checked.
+- Local copy of the community datasets: no SDRF for PXD001079 and none naming these run files. The online curated lookup failed (GitHub truncated the listing); the changed files of all 169 open pull requests were checked on 2026-12-29 and only this pull request touches PXD001079.

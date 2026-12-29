@@ -1,0 +1,139 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD023792.sdrf.tsv",
+ "dataset": "PXD023792",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD023792",
+   "sha256": "878a38de3136d941cf04f3222189ce0f1f19c3a293314cfe8eeec58724913eca"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "https://europepmc.org/articles/PMC11046918",
+   "sha256": "37a881568af8f24067bb8ab474d8b3654fd73dfd9c09c69d181ccc7c9e885fda"
+  },
+  {
+   "id": "xlsx",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/05/PXD023792/2876_NONORM_3sets_0mc_SNquan_CorrFactOn_Fusion_180514_32_101.xlsx",
+   "sha256": "533b26eae1b621d9216562be3cd8106bc8de799f2c7ed26e98b8df8dada4a4db"
+  },
+  {
+   "id": "msf",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/05/PXD023792/2876_3sets_0mc_Fusion_180514_32_101.msf"
+  },
+  {
+   "id": "raw",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/05/PXD023792/"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name / comment[label] all channels (no SDRF built)",
+   "value": "3 TMT10 sets, 30 channels; see the channel map",
+   "source_ids": [
+    "xlsx",
+    "msf",
+    "pride"
+   ],
+   "evidence": "The result table headers give set, channel and sample label for all 30 channels; the msf study definition holds the same labels; the PRIDE data processing text names PDX 1-4 at 128C/129N (set 1), 128C (set 2), 128C (set 3)."
+  },
+  {
+   "location": "comment[data file] / comment[fraction identifier] (no SDRF built)",
+   "value": "set 1: runs 32-51, set 2: 57-76, set 3: 82-101, fractions 1-20 ascending",
+   "source_ids": [
+    "raw",
+    "msf"
+   ],
+   "evidence": "Raw header sample names read \"2876 TMT Set N Fr NN\"; the msf file sets list the same 60 files.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "locator": "header sample name of Fusion_180514_32.raw",
+      "value": "set 1: runs 32-51, set 2: 57-76, set 3: 82-101, fractions 1-20 ascending"
+     },
+     {
+      "source_id": "msf",
+      "locator": "AnalysisDefinitionXML, File FractionNumber (run 51 = 1)",
+      "value": "fraction numbers descending with run number"
+     }
+    ],
+    "chosen": "set 1: runs 32-51, set 2: 57-76, set 3: 82-101, fractions 1-20 ascending",
+    "rejected": [
+     {
+      "source_id": "msf",
+      "value": "fraction numbers descending with run number"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The sample name written at acquisition is the record of the fraction; the Proteome Discoverer number follows the order in which the files were added."
+   }
+  },
+  {
+   "location": "characteristics[biological replicate] PDX rows (no SDRF built)",
+   "value": "4 scaffolds from different mice, same PDX model",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Discussion: proteins were reproducibly quantified in all decellularized scaffolds generated from different mice with tumors from the same PDX model; four MLS scaffold replicates."
+  },
+  {
+   "location": "comment[modification parameters] and tolerances (no SDRF built)",
+   "value": "Trypsin, 0 missed cleavages; Methylthio C, TMT6plex K and peptide N-term fixed; Oxidation M variable; 5 ppm; 0.6 Da",
+   "source_ids": [
+    "msf",
+    "pride"
+   ],
+   "evidence": "msf Mascot node parameters; PSM DeltaMassInPPM in the first 300 target PSMs lies within about -5 to +5; PRIDE data processing text agrees."
+  }
+ ],
+ "limitations": [
+  "Only the 4 PDX channels are described. Material, disease and anatomical origin of the Col, Ova, BR and Ref channels, and the content of channel 131 (NA), are stated in no source read.",
+  "The article supplementary files (Additional files 1-6) could not be downloaded.",
+  "Runs 52-56 and 77-81 are washes, blanks and HeLa digest QC by their raw headers and are not part of the search.",
+  "The msf (14.4 GB) was read in part by HTTP range requests; raw files were read only in their headers."
+ ],
+ "unavailable": [
+  {
+   "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11046918/supplementaryFiles",
+   "reason": "server-error",
+   "http_status": 500,
+   "note": "Also answered with an upstream HTTP 429 on an earlier attempt.",
+   "fallback": "xlsx"
+  },
+  {
+   "location": "https://static-content.springer.com/esm/art%3A10.1186%2Fs12967-024-05211-w/MediaObjects/",
+   "reason": "server-error",
+   "http_status": 503,
+   "fallback": "xlsx"
+  }
+ ],
+ "blockers": [
+  {
+   "reason": "metadata-missing",
+   "detail": "The TMT sets co-multiplex the 4 myxoid liposarcoma PDX scaffolds with 22 other samples labelled Col1/3/4/5, Ova1-5, BR*-17/18 and Ref1-3 (channel 131 is labelled NA). No source states their material, disease or organism part, so characteristics[organism part] would be \"not available\" on those rows, which the corpus rules block. Reading BR/Col/Ova as breast/colon/ovary would be an inference from labels.",
+   "unblock": "Submitter states, for every channel of the three sets, the material and tissue of origin and disease (including what Ref1-3 contain and whether channel 131 is empty).",
+   "unblock_by": "submitter"
+  }
+ ],
+ "blocked_note": [
+  "Reason: metadata-missing. 22 of the 30 TMT channels (Col, Ova, BR, Ref samples; 131 = NA) have no stated material, disease or organism part, so organism part would be \"not available\" on most rows.",
+  "Unblock: the submitter (or a curator with a citable source) gives material, tissue of origin and disease for every channel of TMT sets 1-3, including the content of Ref1-3 and of channel 131.",
+  "",
+  "The sample-to-channel and run-to-fraction maps ARE established; only sample metadata is missing.",
+  "",
+  "- Channel map (all 30): evidence/channel_map.tsv, from https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/05/PXD023792/2876_NONORM_3sets_0mc_SNquan_CorrFactOn_Fusion_180514_32_101.xlsx and the study definition in 2876_3sets_0mc_Fusion_180514_32_101.msf. PDX1-4 agree with the PRIDE record.",
+  "- Run map: evidence/run_map.tsv, from raw headers. Set 1 = runs 32-51, set 2 = 57-76, set 3 = 82-101 (Fr 01-20). Runs 52-56 and 77-81 are wash, blank and HeLa QC. The msf FractionNumber runs in the reverse order.",
+  "- Search: Proteome Discoverer 2.2 / Mascot; trypsin, 0 missed cleavages; Methylthio (C), TMT6plex (K, N-term) fixed; Oxidation (M) variable; 5 ppm; 0.6 Da. Orbitrap Fusion, SPS-MS3 (CID identification, HCD quantification).",
+  "",
+  "Sources checked: PRIDE record and file list; the article (PMC11046918); the result table; the msf (partial, by range requests); raw headers; Europe PMC searches for the sample labels and related scaffold studies; the related breast cancer deposits PXD018367 and PXD042671 (different raw files) and their articles (PMC7327418, PMC11194446 with supplement), none of which names these labels; PRIDE keyword searches. The supplement of PMC11046918 could not be downloaded (Europe PMC 500/429, publisher 503).",
+  ""
+ ]
+}

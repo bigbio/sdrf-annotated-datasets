@@ -202,8 +202,9 @@ def instrument_vendor_check(instruments, data_files):
     legitimately match any of them, so a file only counts when NO declared instrument
     could have written it.
     """
-    vendors = {v for v in (_vendor_of(i) for i in instruments) if v}
-    if not vendors or not data_files:
+    vendors = {_vendor_of(i) for i in instruments}
+    # A model that is not recognised could have written any of the files.
+    if not vendors or None in vendors or not data_files:
         return 0
     allowed = set(NEUTRAL_EXT)
     for v in vendors:

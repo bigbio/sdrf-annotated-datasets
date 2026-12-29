@@ -160,6 +160,11 @@ class TestInstrumentVendorCheck:
         assert gate.instrument_vendor_check({"Q Exactive", "timsTOF Pro"},
                                             ["a.raw", "b.d.zip"]) == 0
 
+    def test_unrecognised_model_among_several_is_silent(self, gate):
+        # An Agilent Q-TOF writes .d folders, but its model name is not in the vendor list.
+        assert gate.instrument_vendor_check({"Q Exactive Plus", "6550A iFunnel Q-TOF LC/MS"},
+                                            ["a.raw", "b.d.zip"]) == 0
+
     def test_no_files_is_silent(self, gate):
         assert gate.instrument_vendor_check({"Q Exactive"}, []) == 0
 

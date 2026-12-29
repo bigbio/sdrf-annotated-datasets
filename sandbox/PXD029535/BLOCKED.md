@@ -2,7 +2,7 @@
 
 ## Reason
 
-- `other`: The deposit has DIA study runs and 12 DDA library runs in one draft. DIA and DDA runs cannot share one SDRF file. To unblock: annotate the DIA and the DDA runs in separate SDRF files of the same accession, then review both.
+- `other`: The draft covers the 50 DIA runs only. The 12 DDA library runs (DDA-LS174T-L1.wiff to DDA-LS174T-L12.wiff) have no SDRF, and their sample and fractions do not fully agree with the library described in the methods. To unblock: annotate the 12 DDA library runs in a separate SDRF file of the same accession, settle their sample and fraction numbers, then review both files.
 
 ## Files
 

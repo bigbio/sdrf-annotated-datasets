@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD028047-dda.sdrf.tsv",
-  "artifact_sha256": "94ba8c347c77d6dbccd38357d570dc00bf5ee97a7b74f311d1f82663272c0a39",
+  "artifact_sha256": "5d924a6a4503035797310771706f9c67b12a5f259d5e7f7b1d3b726d7cbde32f",
   "dataset": "PXD028047",
   "sources": [
     {
@@ -64,17 +64,6 @@
         "zips"
       ],
       "evidence": "The deposit holds the runs only inside four ZIP archives; the member lists name each .wiff file."
-    },
-    {
-      "id": "organism",
-      "location": "characteristics[organism] all rows",
-      "value": "Dickeya solani IPO 2222",
-      "source_ids": [
-        "paper",
-        "supp",
-        "ols"
-      ],
-      "evidence": "Methods 4.1: D. solani IPO2222 is the strain used, also the parent of the dsbA mutant; NCBITaxon:1225786. The PRIDE record names the species only."
     },
     {
       "id": "sample-material",
@@ -217,6 +206,27 @@
       "evidence": "Tool used to build the file."
     },
     {
+      "id": "organism",
+      "location": "characteristics[organism] rows proteome_library, prot_wt, secr_wt, secr_dsbA",
+      "value": "Dickeya solani IPO 2222",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "Methods 4.1: D. solani IPO2222 is the wild type and the parent of the dsbA mutant; NCBITaxon:1225786."
+    },
+    {
+      "id": "organism-2",
+      "location": "characteristics[organism] rows prot_degS, secr_degS, prot_secr_x6",
+      "value": "Dickeya solani",
+      "source_ids": [
+        "wiff",
+        "pride",
+        "ols"
+      ],
+      "evidence": "The acquisition folder is named Proteome_secretome_D_solani and PRIDE gives the species; NCBITaxon:1089444. No source names the parent strain of degS, and the mixture contains degS samples if x6 means all six."
+    },
+    {
       "id": "source-name",
       "location": "source name all rows",
       "value": "proteome_library; prot_degS, prot_secr_x6, prot_wt, secr_degS, secr_dsbA, secr_wt",
@@ -256,31 +266,76 @@
     },
     {
       "id": "pooled-sample",
-      "location": "characteristics[pooled sample] secretome-library rows",
-      "value": "prot_secr_x6 pooled, others not pooled",
+      "location": "characteristics[pooled sample] row prot_secr_x6",
+      "value": "pooled",
       "source_ids": [
         "wiff"
       ],
-      "evidence": "The name prot_secr_x6 joins both materials and the number of samples (3 strains x 2 materials); the other five names give one strain and one material each."
+      "evidence": "The name prot_secr_x6 joins both materials and the number of samples (3 strains x 2 materials). For the other rows no source says if the vial holds one culture or a pool of the five cultures per strain (Methods 4.8.1), so they are not available."
     },
     {
       "id": "technical-replicate",
-      "location": "comment[technical replicate] all rows",
-      "value": "1-3 for proteome_library, 1 for the others",
+      "location": "comment[technical replicate] rows of proteome_library",
+      "value": "1-3",
       "source_ids": [
-        "wiff"
+        "wiff",
+        "paper",
+        "pride"
       ],
-      "evidence": "The headers of the proteome library runs give the same vial (2); the six secretome library runs come from six vials (19 to 24), one injection each."
+      "evidence": "The headers of lib1 to lib3 give the same vial (2) and one batch: three injections of one sample.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "wiff",
+            "locator": "vial and run name (biblioteka_1 to _3) in the headers of lib1 to lib3",
+            "value": "three injections of vial 2"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods 4.8.3",
+            "value": "all samples analyzed once"
+          },
+          {
+            "source_id": "pride",
+            "locator": "sample processing protocol",
+            "value": "all samples analysed once"
+          }
+        ],
+        "chosen": "1-3",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "all samples analyzed once"
+          },
+          {
+            "source_id": "pride",
+            "value": "all samples analysed once"
+          }
+        ],
+        "rule": "design",
+        "status": "unresolved",
+        "note": "The headers of the three deposited runs record vial 2 for each of them, with the run names biblioteka_1 to biblioteka_3."
+      }
+    },
+    {
+      "id": "technical-replicate-2",
+      "location": "comment[technical replicate] rows of the secretome library",
+      "value": "1",
+      "source_ids": [
+        "wiff",
+        "paper"
+      ],
+      "evidence": "The six runs come from six vials (19 to 24), one injection each, as the Methods say."
     },
     {
       "id": "culture-medium",
-      "location": "characteristics[culture medium] rows prot_wt, secr_wt, secr_dsbA",
+      "location": "characteristics[culture medium] rows proteome_library, prot_wt, secr_wt, secr_dsbA",
       "value": "M63Y minimal medium",
       "source_ids": [
         "paper",
         "pride"
       ],
-      "evidence": "Methods 4.8.1 for the wild type and the dsbA mutant. Not stated for degS, the mixture and the proteome library."
+      "evidence": "Methods 4.8.1: the wild type and dsbA cultures were grown in M63Y, and 4.8.3: the library was made from these samples. Not stated for degS and the mixture."
     },
     {
       "id": "fv-sample-material",
@@ -334,12 +389,11 @@
   "limitations": [
     "The runs are only available inside ZIP archives. comment[file uri] gives the archive; comment[data file] gives the member. Each .wiff file needs its .wiff.scan file from the same archive.",
     "The .wiff.scan files have no column of their own in this SDRF.",
+    "No source says if the library vials hold cultures with or without H2O2 treatment, so characteristics[treatment] is not available.",
+    "The deposited searches used the ProteinPilot instrument preset QSTAR Elite ESI. The instrument column follows the logs of the nine .wiff files (TripleTOF 5600+).",
     "secretome-library.zip also holds whole-cell samples and samples labelled degS. The paper mentions neither.",
     "ProteinPilot (Paragon) searches with 244 modification features and their probabilities. Only those with a probability of 0.1 or more are listed.",
-    "The biological replicate column is left out: no source says which cultures are in a vial.",
-    "Open minor review finding: the strain IPO 2222 is inferred for the degS samples; no source names their parent strain.",
-    "Open minor review finding: the medium of the proteome library sample is 'not available', although Methods 4.8.1 and 4.8.3 suggest M63Y.",
-    "Open minor review finding: the paper says that all samples were analyzed once for the library, but the headers show three injections of the proteome library vial. The headers are followed."
+    "The biological replicate column is left out: no source says which cultures are in a vial."
   ],
   "uncertainties": [
     {
@@ -350,44 +404,18 @@
       ]
     },
     {
+      "column": "comment[technical replicate]",
+      "reason": "The paper says that all samples were analyzed once for the library; the headers show three injections of the proteome library vial. The headers are followed.",
+      "candidate_sources": [
+        "authors"
+      ]
+    },
+    {
       "column": "characteristics[pooled sample]",
-      "reason": "The composition of the proteome library sample is not stated. The reading of \"x6\" as a mixture of six samples is an inference.",
+      "reason": "No source says if a vial holds one culture or a pool of the cultures of a strain, and the composition of the proteome library sample is not stated. The reading of \"x6\" as a mixture of six samples is an inference.",
       "candidate_sources": [
         "authors"
       ]
     }
-  ],
-  "blockers": [
-    {
-      "reason": "failed-review",
-      "detail": "The independent review failed twice. Open important finding: characteristics[pooled sample] is 'not pooled' for prot_degS, prot_wt, secr_degS, secr_dsbA and secr_wt (secretome-library lib1, lib3, lib4, lib5, lib6), but no source says if a vial holds one culture or a pool of the five cultures per strain.",
-      "unblock": "Set the five cells to 'not available', correct the pooled-sample claim and uncertainty in this manifest, and have the file reviewed again. The answer of the authors would settle the value itself.",
-      "unblock_by": "curator",
-      "source_ids": [
-        "wiff",
-        "paper"
-      ],
-      "files": [
-        "PXD028047-dda.sdrf.tsv"
-      ]
-    }
-  ],
-  "blocked_note": [
-    "# PXD028047: library (DDA) runs",
-    "",
-    "The SWATH runs of this deposit are in `datasets/PXD028047/PXD028047-dia.sdrf.tsv`. This folder holds the",
-    "draft for the nine DDA runs that made the spectral libraries. It is valid SDRF, but it failed the",
-    "independent review twice.",
-    "",
-    "**Open important finding.** `characteristics[pooled sample]` says `not pooled` for five samples",
-    "(`prot_degS`, `prot_wt`, `secr_degS`, `secr_dsbA`, `secr_wt`). The Methods describe five cultures per strain,",
-    "and the `.wiff` headers show one vial per strain and material. No source says if a vial holds one culture or a pool.",
-    "",
-    "**To unblock.** Write `not available` in these five cells, correct the matching claim in the evidence",
-    "manifest, and review the file again.",
-    "",
-    "**Open minor findings.** See `limitations` in the evidence manifest: the strain of the `degS` samples, the",
-    "medium of the proteome library sample, and the number of library injections.",
-    ""
   ]
 }

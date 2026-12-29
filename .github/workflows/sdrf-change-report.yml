@@ -19,18 +19,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          # Only .github at first: the corpus is several GB. The changed folders follow below.
+          sparse-checkout: .github
+          filter: blob:none
+          # On a pull request HEAD is the merge commit: HEAD^1 is the base branch, HEAD^2 the PR.
+          fetch-depth: 2
+
+      - name: Check out the changed dataset folders
+        run: |
+          git rev-parse --verify --quiet HEAD^2 > /dev/null  # HEAD must be the PR's merge commit
+          python3 .github/scripts/sparse_add_changed.py HEAD^1
 
       - name: Collect changed SDRF files
         id: changed
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
-          # Three-dot diff: only what the PR introduces relative to the merge-base.
+          # What merging the PR changes on the base branch.
           git -c core.quotepath=off diff --name-status --no-renames --diff-filter=AMD \
-            "$BASE...$HEAD" > name-status.txt
+            HEAD^1 HEAD > name-status.txt
           count=$(grep -cE $'^[AMD]\tdatasets/.+\\.sdrf(\\.tsv)?$' name-status.txt || true)
           echo "count=$count" >> "$GITHUB_OUTPUT"
           echo "Dataset SDRF files changed: $count"
@@ -50,7 +56,7 @@ jobs:
       - name: Snapshot base versions of modified and deleted files
         if: steps.changed.outputs.count != '0'
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
+          BASE: HEAD^1
         run: |
           set -euo pipefail
           while IFS=$'\t' read -r status path; do

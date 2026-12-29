@@ -1,2 +1,0 @@
-Reason: replicates-unknown (failed second review). Biological replicates 1-3 of the six 256-092 runs rest only on file-name suffixes; the source study (Zhang et al., PMC9814530) states no replicates. The partial SDRF and both review records are included.
-Unblock: submitter states whether the _1 to _3 runs are independent biological replicates or repeated injections. The reviewer's minor points (cite Zhang et al., dissociation method, "none" as bait value) should be fixed at the same time.

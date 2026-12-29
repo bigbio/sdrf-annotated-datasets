@@ -16,6 +16,6 @@ Unblock: the submitter provides a run-to-sample table (material, treatment or sh
 
 - 18 rows; unknown values are written as "not available". It does not pass validation: biological replicate is unknown for most runs.
 - `sdrf-tools rules` reports organism-part blockers for the in vitro fibronectin runs and the mouse runs.
-- Source names are the facility sample IDs. HF and List_HF runs with the same ID are assumed to be the same sample (technical replicate 1 and 2).
+- Source names carry the facility sample ID. No source states that the HF and List_HF runs of one ID are the same sample, so each run has its own source name and no technical replication is asserted.
 - HF search settings were read from Seq72626_HF-2.msf only and applied to all HF and List_HF rows; check them against each result file.
 - The human fibronectin runs, the mouse runs and the HASMC runs are separate analyses and should become separate SDRF files once unblocked.

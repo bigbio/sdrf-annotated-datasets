@@ -1,0 +1,432 @@
+{
+  "schema_version": 1,
+  "artifact": "refined/PXD061922.sdrf.tsv",
+  "artifact_sha256": "f7d206067f403670e6cf0b7e86204690f14706925d6194d625a35c93a58966b9",
+  "dataset": "PXD061922",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD061922 (saved: evidence/pride.json)",
+      "sha256": "f5f5ebad5878f41b2d9b30c643b368471899373708a1656a6c7017649eaa1f90"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD061922/files (saved: evidence/files.json)",
+      "sha256": "a05930fb31c8a0948ba57fa6c557dd739988bc5a45dfd5416692c277989ca41d"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "Wright J, Jiang H, Bandau S, Di Sanzo S, Davidson L, Voelker-Albert M, Lamond A, Alabert C. 'Chromatin assembly at replication forks enables differentiation of human iPSCs'. bioRxiv 2026, DOI 10.64898/2026.01.20.700317, Europe PMC PPR1225877; full text https://www.ebi.ac.uk/europepmc/webservices/rest/PPR1225877/fullTextXML (saved: evidence/biorxiv_jats.xml)",
+      "sha256": "5020a12c6c4c965c9529905f7facc03cca91f6746665ca207a4e0190d5235eb9"
+    },
+    {
+      "id": "datanormbr",
+      "kind": "data-repository",
+      "location": "PRIDE file PXD061922/Input_datanormbr.tsv (saved: evidence/Input_datanormbr.tsv)",
+      "sha256": "d0b7d5218de394e79c9c64edcb489d7096d6f34e654f7e074888d8ce2394459d"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "data-repository",
+      "location": "https://www.cellosaurus.org/CVCL_RM97 (Cellosaurus API https://api.cellosaurus.org/cell-line/CVCL_RM97, release read 2026-12-28)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/api (UBERON, CL, BTO, HANCESTRO, MS, UNIMOD lookups; verified with `sdrf-tools verify`)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (TERMS.tsv, templates ms-proteomics v2.0.0, human v1.1.0, cell-lines v1.1.0)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-name",
+      "location": "source name rows 1-24",
+      "value": "PXD061922-Sample-1 .. PXD061922-Sample-24",
+      "source_ids": ["files"],
+      "evidence": "One internal sample identifier per deposited raw file, in the file order of the deposit (Exp2 block, then Exp3 block); the same identifiers as the baseline SDRF, so a row stays traceable between the two files. The names carry no biological meaning of their own - every property of a row is stated in its characteristics columns.",
+      "locators": {"files": "evidence/files.json, 24 .raw entries"}
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-24",
+      "value": "study sample",
+      "source_ids": ["files", "paper"],
+      "evidence": "All 24 runs are experimental samples: 2 experiments x 3 differentiation states x (nascent, 3 h chase, 11 h chase, whole cell extract). The deposit holds no blank, wash or QC injection, only per-sample .raw files.",
+      "locators": {"files": "evidence/files.json", "paper": "Methods, 'Sample preparation for histone modification analysis by MS'"}
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-24",
+      "value": "Homo sapiens",
+      "source_ids": ["pride", "cellosaurus", "paper"],
+      "evidence": "PRIDE organisms: NEWT:9606 'Homo sapiens (human)'; Cellosaurus CVCL_RM97 is a human iPS cell line; the paper studies human iPSCs (ChiPSC4).",
+      "locators": {"pride": "organisms", "cellosaurus": "CVCL_RM97 species: Homo sapiens", "paper": "Methods, cell culture"}
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-24",
+      "value": "skin of prepuce of penis",
+      "source_ids": ["cellosaurus", "pride", "paper"],
+      "evidence": "ChiPSC4 (CVCL_RM97) is a foreskin-fibroblast-derived iPS line: Cellosaurus gives site of origin 'Foreskin, skin' (UBERON:0001471 'skin of prepuce of penis', checked in OLS). The corpus rule (sdrf-annotate reference reconcile.md) is that a declared cell line's organism part is its tissue of origin. The record's organism part values 'cell culture' (BTO:0000214), 'cell suspension culture' (BTO:0000221) and 'embryonic stem cell' (CL:0002322) are not anatomical parts, and 'cell culture' is a blocked value in the corpus curation rules. The in-vitro presomitic-mesoderm differentiation of rows 5-12 and 17-24 is stated instead in characteristics[cell state] and characteristics[cell type]; the paper says these cells were differentiated in culture and were never part of an embryo, so 'presomitic mesoderm' would be an anatomical identity without an anatomical source.",
+      "locators": {"cellosaurus": "CVCL_RM97: Site of origin 'Foreskin, skin'", "pride": "organismParts / sampleAttributes organism part", "paper": "Methods, 'Sample preparation for histone modification analysis by MS'"},
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "locator": "organismParts; sampleAttributes organism part (EFO:0000635)", "value": "cell culture; cell suspension culture; embryonic stem cell"},
+          {"source_id": "cellosaurus", "locator": "CVCL_RM97, Site of origin", "value": "Foreskin, skin"}
+        ],
+        "chosen": "skin of prepuce of penis",
+        "rejected": [{"source_id": "pride", "value": "cell culture; cell suspension culture; embryonic stem cell"}],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "Sample-metadata class: the curated cell-line database outranks the archive's project-level sample attributes, which here hold non-anatomical material classes rather than a tissue. 'cell culture' and 'cell suspension culture' are blocked organism-part values in the corpus rules."
+      }
+    },
+    {
+      "id": "cell-type-ipsc",
+      "location": "characteristics[cell type] rows 1-4 and 13-16",
+      "value": "hiPSC cell",
+      "source_ids": ["paper", "cellosaurus", "ols", "pride"],
+      "evidence": "BTO:0006081 'hiPSC cell' (synonym 'human induced pluripotent stem cell'), verified in OLS. The paper's iPSC arm is the undifferentiated ChiPSC4 line; Cellosaurus CVCL_RM97 is an induced pluripotent stem cell line.",
+      "locators": {"paper": "Methods, cell culture; Figure 1", "cellosaurus": "CVCL_RM97 category: Induced pluripotent stem cell", "ols": "BTO:0006081", "pride": "projectDescription ('human induced pluripotent stem (iPS) cells')"},
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "locator": "organismParts; sampleAttributes (CL:0002322)", "value": "Embryonic stem cell"},
+          {"source_id": "cellosaurus", "locator": "CVCL_RM97 category", "value": "Induced pluripotent stem cell"}
+        ],
+        "chosen": "hiPSC cell",
+        "rejected": [{"source_id": "pride", "value": "Embryonic stem cell"}],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The deposited sample attributes name an embryonic stem cell, but the line is an induced pluripotent line (ChiPSC4, Cellosaurus CVCL_RM97) and the paper calls the cells human iPS cells; the record's value is a mis-pick of the CL vocabulary."
+      }
+    },
+    {
+      "id": "cell-type-psm",
+      "location": "characteristics[cell type] rows 5-12 and 17-24",
+      "value": "paraxial cell",
+      "source_ids": ["paper", "ols"],
+      "evidence": "CL:0011007 'paraxial cell', whose synonyms are 'paraxial mesoderm cell', 'presomitic mesoderm cell' and 'somatic mesoderm cell', verified in OLS; CL has no term literally labelled 'presomitic mesoderm cell'. The paper differentiates the iPSCs for 24 h or 48 h along the presomitic mesoderm (PSM) pathway; PSM is the unsegmented paraxial mesoderm (UBERON:0003059).",
+      "locators": {"paper": "Methods, 'Sample preparation for histone modification analysis by MS'; Results on PSM differentiation", "ols": "CL:0011007; UBERON:0003059 presomitic mesoderm"}
+    },
+    {
+      "id": "cell-line",
+      "location": "characteristics[cell line] rows 1-24",
+      "value": "ChiPSC4",
+      "source_ids": ["paper", "cellosaurus", "ols"],
+      "evidence": "The paper names the line 'ChiPSC4 (Cellartis human iPS Cell Line 4)'; Cellosaurus CVCL_RM97 has the official name ChiPSC4. The value is the Cellosaurus name, so `sdrf-tools check` reports it as 'Cellosaurus only' (a cell-line name, not an ontology term in CLO/BTO/EFO) - that is expected for a cell-line name and the accession column carries CVCL_RM97.",
+      "locators": {"paper": "Methods, cell culture", "cellosaurus": "CVCL_RM97 name", "ols": "checked: no CLO/BTO/EFO term 'ChiPSC4'"}
+    },
+    {
+      "id": "cellosaurus-accession",
+      "location": "characteristics[cellosaurus accession] rows 1-24",
+      "value": "CVCL_RM97",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus API record for ChiPSC4: accession CVCL_RM97, category 'Induced pluripotent stem cell', sex Male, age at sampling '<1M', population Caucasian, derived from CCD-1112Sk (CVCL_2769), BioSamples SAMEA4305459, hPSCreg UODi001-A. The accession is not in OLS (Cellosaurus is not served by OLS) and not in the bundled offline cell-line table, so `sdrf-tools check` lists the name under 'Cellosaurus only' and `sdrf-tools cellline lookup CVCL_RM97` returns 'not found in database'; the live Cellosaurus record is the lookup that settles it.",
+      "locators": {"cellosaurus": "https://api.cellosaurus.org/cell-line/CVCL_RM97"}
+    },
+    {
+      "id": "cellosaurus-name",
+      "location": "characteristics[cellosaurus name] rows 1-24",
+      "value": "ChiPSC4",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Official Cellosaurus name of CVCL_RM97.",
+      "locators": {"cellosaurus": "CVCL_RM97 name"}
+    },
+    {
+      "id": "biological-replicate-exp2",
+      "location": "characteristics[biological replicate] rows 1-12",
+      "value": "2",
+      "source_ids": ["files", "paper"],
+      "evidence": "The 12 runs whose file name carries 'Exp2' are the second independent experiment; the value reproduces the authors' own experiment numbering (the quantities in the deposited Input_datanormbr.tsv are labelled Exp1/Exp2/Exp3). It numbers the experiment rather than counting the 2 deposited replicates, and the Exp1 raw files are not part of this deposit.",
+      "locators": {"files": "evidence/files.json, 12 'Exp2' .raw entries", "paper": "Figure legends state n = 3 independent experiments"}
+    },
+    {
+      "id": "biological-replicate-exp3",
+      "location": "characteristics[biological replicate] rows 13-24",
+      "value": "3",
+      "source_ids": ["files", "paper"],
+      "evidence": "The 12 runs whose file name carries 'Exp3' are the third independent experiment, matching the authors' numbering in the deposited Input_datanormbr.tsv (columns ...Exp3...).",
+      "locators": {"files": "evidence/files.json, 12 'Exp3' .raw entries", "paper": "Figure legends state n = 3 independent experiments"}
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-24",
+      "value": "disease free",
+      "source_ids": ["pride", "cellosaurus", "paper"],
+      "evidence": "PRIDE diseases: DOID:0000018 'Disease free'; Cellosaurus CVCL_RM97 is derived from normal foreskin fibroblasts (CCD-1112Sk) with no disease annotation; the paper works with a healthy donor iPS line. The lowercase form is the corpus convention for this value.",
+      "locators": {"pride": "diseases; sampleAttributes disease (EFO:0000408)", "cellosaurus": "CVCL_RM97 (no disease)", "paper": "Methods, cell culture"}
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-24",
+      "value": "cell",
+      "source_ids": ["paper", "cellosaurus"],
+      "evidence": "Every sample is a preparation of cultured cells (adherent iPSCs or PSM-differentiated cells) or of material captured from them; none is a tissue section or a body fluid.",
+      "locators": {"paper": "Methods, cell culture and iPOND", "cellosaurus": "CVCL_RM97 (cell line)"}
+    },
+    {
+      "id": "ancestry",
+      "location": "characteristics[ancestry category] rows 1-24",
+      "value": "European ancestry",
+      "source_ids": ["cellosaurus", "ols"],
+      "evidence": "Cellosaurus CVCL_RM97 records 'Population: Caucasian'; HANCESTRO:0005 'European ancestry' is the term for that population (its description lists 'Caucasian, European, white' and the CEU/FIN/GBR/IBS/TSI reference populations), verified in OLS.",
+      "locators": {"cellosaurus": "CVCL_RM97: Population Caucasian", "ols": "HANCESTRO:0005"}
+    },
+    {
+      "id": "age",
+      "location": "characteristics[age] rows 1-24",
+      "value": "1M",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus CVCL_RM97 gives the donor 'Age at sampling: <1M' (a neonate). The SDRF age value is an integer plus unit (NY/NM/NW), which cannot express a strict inequality; '1M' is the upper bound of the stated interval. See the uncertainties entry for this column.",
+      "locators": {"cellosaurus": "CVCL_RM97: Age at sampling '<1M'"}
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-24",
+      "value": "male",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus CVCL_RM97: 'Sex: Male'. The paper does not state the donor sex.",
+      "locators": {"cellosaurus": "CVCL_RM97: Sex Male"}
+    },
+    {
+      "id": "storage-temperature",
+      "location": "characteristics[sample storage temperature] rows 1-24",
+      "value": "-20 °C",
+      "source_ids": ["pride", "paper"],
+      "evidence": "The record's sampleProcessingProtocol ends '... MS injection-ready samples were stored at -20°C', and the paper's Methods say the same; the analysed peptide samples were therefore held at -20 °C before injection.",
+      "locators": {"pride": "sampleProcessingProtocol, last sentence", "paper": "Methods, 'Sample preparation for histone modification analysis by MS', last sentence"}
+    },
+    {
+      "id": "cell-state-ipsc",
+      "location": "characteristics[cell state] rows 1-4 and 13-16",
+      "value": "induced pluripotent stem cell",
+      "source_ids": ["pride", "paper", "files"],
+      "evidence": "The record's sampleProcessingProtocol: 'iPS cells were grown for 72h either kept as iPS cells or differentiated for 24h or 48h to Presomitic Mesoderm (PSM) cells'; the paper's iPSC arm. The 8 runs named ..._iPS_... are this arm.",
+      "locators": {"pride": "sampleProcessingProtocol, first sentence", "paper": "Methods, cell culture and differentiation", "files": "runs Exp2/Exp3_iPS_* and Input_iPS"}
+    },
+    {
+      "id": "cell-state-psm24",
+      "location": "characteristics[cell state] rows 5-8 and 17-20",
+      "value": "presomitic mesoderm 24h",
+      "source_ids": ["pride", "paper", "files"],
+      "evidence": "Cells differentiated for 24 h along the PSM pathway (record: 'differentiated for 24h or 48h to Presomitic Mesoderm (PSM) cells'; paper: DMEM/F12 + ITS with 3 uM CHIR99021 and 0.5 uM LDN193189 for 24 h or 48 h). The 8 runs named ..._24h_PSM_... are this arm; the appended '24h' keeps the differentiation time that the paper compares and that the baseline SDRF used.",
+      "locators": {"pride": "sampleProcessingProtocol", "paper": "Methods, PSM differentiation", "files": "runs Exp2/Exp3_24h_PSM_* and Input_24h"}
+    },
+    {
+      "id": "cell-state-psm48",
+      "location": "characteristics[cell state] rows 9-12 and 21-24",
+      "value": "presomitic mesoderm 48h",
+      "source_ids": ["pride", "paper", "files"],
+      "evidence": "Cells differentiated for 48 h along the PSM pathway (same sources as the 24 h arm). The 8 runs named ..._48h_PSM_... are this arm.",
+      "locators": {"pride": "sampleProcessingProtocol", "paper": "Methods, PSM differentiation", "files": "runs Exp2/Exp3_48h_PSM_* and Input_48h"}
+    },
+    {
+      "id": "chromatin-fraction-nascent",
+      "location": "characteristics[chromatin fraction] rows 1, 5, 9, 13, 17, 21",
+      "value": "nascent chromatin",
+      "source_ids": ["pride", "paper", "files"],
+      "evidence": "Cells were labelled with EdU for 20 min and harvested immediately ('these are the Nascent [Nas] samples'), biotin-conjugated by click chemistry and captured on streptavidin beads - nascent chromatin. The runs named ..._Nas.raw are these samples.",
+      "locators": {"pride": "sampleProcessingProtocol, second sentence", "paper": "Methods, iPOND; Figure 1", "files": "6 '..._Nas.raw' entries"}
+    },
+    {
+      "id": "chromatin-fraction-3h",
+      "location": "characteristics[chromatin fraction] rows 2, 6, 10, 14, 18, 22",
+      "value": "3h chased chromatin",
+      "source_ids": ["pride", "paper", "files"],
+      "evidence": "After the 20 min EdU pulse the label was washed off and the cells grown in thymidine-containing medium for an additional 3 h before the iPOND capture - mature (chased) chromatin at 3 h. The runs named ..._3h.raw are these samples.",
+      "locators": {"pride": "sampleProcessingProtocol, second sentence", "paper": "Methods, iPOND", "files": "6 '..._3h.raw' entries"}
+    },
+    {
+      "id": "chromatin-fraction-11h",
+      "location": "characteristics[chromatin fraction] rows 3, 7, 11, 15, 19, 23",
+      "value": "11h chased chromatin",
+      "source_ids": ["pride", "paper", "files"],
+      "evidence": "Same chase design with an 11 h chase before capture; the paper states that this histone analysis added an additional 11 h mature-chromatin time point. The runs named ..._11h.raw are these samples.",
+      "locators": {"pride": "sampleProcessingProtocol", "paper": "Methods, 'Sample preparation for histone modification analysis by MS' ('There was an additional mature chromatin timepoint of 11 hours')", "files": "6 '..._11h.raw' entries"}
+    },
+    {
+      "id": "chromatin-fraction-wce",
+      "location": "characteristics[chromatin fraction] rows 4, 8, 12, 16, 20, 24",
+      "value": "input whole cell extract",
+      "source_ids": ["pride", "paper", "datanormbr", "files"],
+      "evidence": "The 6 runs named Input_* are the whole cell extract (WCE) samples, not an iPOND input chromatin fraction: the paper separates 'For whole cell extracts, iPSCs and cells differentiated along PSM pathway for 24 or 48 hours, were harvested ... cell pellets flash frozen' from the streptavidin-bead (iPOND) samples, and the record notes that for bead-provided samples 'the protocol started from the protein propionylation' whereas WCE samples went through the SP3 protocol from cell pellets. The deposited quantitation table Input_datanormbr.tsv holds only the WCE Input channels (iPS_Input, 24h_PSM_Input, 48h_PSM_Input x Exp1-3), i.e. the authors treat these as the total-histone reference. The runs have no chase time, which is consistent with a WCE. Only the Input part of the value is from the run names; 'whole cell extract' is the paper's term for them.",
+      "locators": {"paper": "Methods, 'Sample preparation for histone modification analysis by MS'", "pride": "sampleProcessingProtocol", "datanormbr": "header row: iPS_Input, 24h_PSM_Input, 48h_PSM_Input columns", "files": "6 'Input_*.raw' entries"}
+    },
+    {
+      "id": "factor-cell-state",
+      "location": "factor value[cell state] rows 1-24",
+      "value": "induced pluripotent stem cell; presomitic mesoderm 24h; presomitic mesoderm 48h",
+      "source_ids": ["paper", "pride"],
+      "evidence": "The paper's central comparison is pluripotency exit: iPSCs versus cells differentiated along the PSM pathway for 24 h and 48 h (Figures 1-4, PSM marker staining and chromatin composition). The factor repeats the characteristic value of each row, giving a 3-level design variable with 8 runs per level.",
+      "locators": {"paper": "Results, PSM differentiation time course", "pride": "projectDescription"}
+    },
+    {
+      "id": "factor-chromatin-fraction",
+      "location": "factor value[chromatin fraction] rows 1-24",
+      "value": "nascent chromatin; 3h chased chromatin; 11h chased chromatin; input whole cell extract",
+      "source_ids": ["paper", "pride"],
+      "evidence": "The second compared variable is the age of the replicated chromatin (nascent versus 3 h and 11 h chased) plus the whole cell extract reference; the paper compares histone modification levels between these fractions within each differentiation state. The factor repeats the characteristic value of each row (6 runs per level).",
+      "locators": {"paper": "Figures on histone modification on nascent vs mature chromatin", "pride": "sampleProcessingProtocol"}
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-24",
+      "value": "one assay per deposited .raw file, named after the file stem",
+      "source_ids": ["files", "spec"],
+      "evidence": "Each run is a single injection measured once, so assay name equals the data-file stem (UnivDundee_20240905_Alabert_Exp2_iPS_Nas, ...); no file holds several assays and no assay spans several files.",
+      "locators": {"files": "evidence/files.json", "spec": "TERMS.tsv 'assay name'"}
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-24",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["paper", "pride"],
+      "evidence": "Peptides from acid-extracted histones were separated on a C18 column and sprayed into an Orbitrap Exploris 240; histone N-terminal peptides were quantified from MS1 extracted ion chromatograms in Skyline.",
+      "locators": {"paper": "Methods, 'LC-MS analysis of histone modifications'", "pride": "dataProcessingProtocol"}
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-24",
+      "value": "UnivDundee_20240905_Alabert_Exp{2,3}_<condition>_<fraction>.raw",
+      "source_ids": ["files"],
+      "evidence": "The 24 raw files of the deposit, one per row; the deposit holds no other raw files (the only non-raw file is Input_datanormbr.tsv, a quantitation table). File names encode experiment (Exp2/Exp3), differentiation state (iPS, 24h_PSM, 48h_PSM) and fraction (Nas, 3h, 11h, Input).",
+      "locators": {"files": "evidence/files.json"}
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-24",
+      "value": "v2.0.0",
+      "source_ids": ["spec"],
+      "evidence": "SDRF 2.0.0 as required by the current ms-proteomics template; the baseline declared v1.1.0 with the 1.x forms.",
+      "locators": {"spec": "spec/sdrf-proteomics/TERMS.tsv 'sdrf version'"}
+    },
+    {
+      "id": "sdrf-templates",
+      "location": "comment[sdrf template] rows 1-24",
+      "value": "NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0 | NT=cell-lines;VV=v1.1.0",
+      "source_ids": ["spec"],
+      "evidence": "ms-proteomics (latest, v2.0.0) plus the human and cell-lines sample templates. cell-lines is declared because the samples are a named cell line with a Cellosaurus accession; it adds the required characteristics[cell line] and characteristics[cellosaurus accession].",
+      "locators": {"spec": "templates manifest, versions"}
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-24",
+      "value": "NT=sdrf-agentic-annotator;VV=v0.1.0dev",
+      "source_ids": ["spec"],
+      "evidence": "The tool that produced this table (sdrf-annotate skill, sdrf-tools build); the baseline's comment[tool metadata] column was migrated to this 2.0.0 term.",
+      "locators": {"spec": "TERMS.tsv 'sdrf annotation tool'"}
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-24",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": ["pride", "paper"],
+      "evidence": "PRIDE experimentTypes: PRIDE:0000627 'Data-dependent acquisition'. The paper describes full-scan MS1 (m/z 250-1600, R 60,000 at m/z 400, AGC 3e6) and quantification of MS2 fragment ions of co-eluting isobaric histone peptides in Skyline, which is consistent with a data-dependent MS2 acquisition of the targeted histone peptides but does not name the acquisition mode explicitly. See the uncertainties entry.",
+      "locators": {"pride": "experimentTypes", "paper": "Methods, 'LC-MS analysis of histone modifications'"},
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "locator": "experimentTypes", "value": "Data-dependent acquisition (PRIDE:0000627)"},
+          {"source_id": "paper", "locator": "Methods, 'LC-MS analysis of histone modifications'", "value": "operated in full-scan mode to identify and quantify specific fragment ions of N-terminal peptides (no acquisition mode named)"}
+        ],
+        "chosen": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+        "rejected": [{"source_id": "paper", "value": "operated in full-scan mode to identify and quantify specific fragment ions of N-terminal peptides (no acquisition mode named)"}],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Acquisition class: the deposited experiment type outranks a Methods sentence that describes the scan settings without naming the acquisition mode. The paper's wording is about the targeted quantification of fragment ions, not a statement of PRM, so nothing contradicts DDA for the deposit as a whole."
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-24",
+      "value": "NT=Orbitrap Exploris 240;AC=MS:1003094",
+      "source_ids": ["pride", "paper", "ols"],
+      "evidence": "PRIDE instruments: MS:1003094 'Orbitrap Exploris 240'; the paper: samples 'directly sprayed into a Exploris 240 mass spectrometer'. MS:1003094 verified in OLS with that exact label.",
+      "locators": {"pride": "instruments", "paper": "Methods, 'LC-MS analysis of histone modifications'", "ols": "MS:1003094"}
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-24",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["pride", "paper", "datanormbr", "ols"],
+      "evidence": "The record and the paper describe the digest ('Upon 3 hours digestion at 37 C and 1,000 rpm') without naming the enzyme, which is why `sdrf-tools reconcile` reports cleavage_agent_unsupported (MINOR). Trypsin is supported by the peptides that are actually quantified: every precursor in the deposited quantitation table is a tryptic histone peptide ending in Arg or Lys (H3_K4 -> ARTKQTAR, H3_K9_K14, H3.1_K27_K36, H3_K56, H3_K79, H4 4-17, the H3 41-49 peptide YRPGTVALR that the paper names, KLPFQR), which is the peptide set a trypsin digest of propionylated histones yields. MS:1001251 verified in OLS ('Trypsin'). This matches the baseline value.",
+      "locators": {"pride": "sampleProcessingProtocol (digest, enzyme unnamed)", "paper": "Methods, 'Sample preparation for histone modification analysis by MS'", "datanormbr": "rows 2-79 (peptide names)", "ols": "MS:1001251"}
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-24",
+      "value": "label free sample",
+      "source_ids": ["pride", "paper", "files"],
+      "evidence": "The record's quantificationMethods are PRIDE:0000652 'Relative quantification' and PRIDE:0000323 'TIC'; the quantified values in Input_datanormbr.tsv are MS1 total-area integrals, one value per sample and peptide, with no reporter-channel dimension; the paper quantifies 'Total Area MS1' in Skyline. Nothing in the deposit or the files indicates TMT, iTRAQ or SILAC labelling of the samples: the heavy 13C6/15N4-arginine spiketides the paper mentions are synthetic internal standards spiked into every sample at the same concentration for retention-time confirmation and signal normalisation, not metabolic or chemical labelling of the sample peptides, so the samples themselves are label free. `sdrf-tools rules` finds no label contradiction.",
+      "locators": {"pride": "quantificationMethods", "paper": "Methods, 'Quantification of histone modifications'", "files": "24 .raw entries, no mqpar.xml or isobaric parameter file in the deposit"}
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-24",
+      "value": "1",
+      "source_ids": ["paper", "files"],
+      "evidence": "Each sample was analysed in a single 35-min single-shot LC-MS run (200 ng peptides, 5-25% B over 35 min); the deposit holds one raw file per sample and no fractionation is described for this dataset, so every run is fraction 1. (The 24 high-pH fractions belong to the paper's TMT dataset on an Orbitrap Fusion, which is a different deposit.)",
+      "locators": {"paper": "Methods, 'LC-MS analysis of histone modifications'", "files": "evidence/files.json"}
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] rows 1-24 (4 columns)",
+      "value": "NT=Acetyl;AC=UNIMOD:1;TA=K;MT=Variable | NT=Methyl;AC=UNIMOD:34;TA=K;MT=Variable | NT=Dimethyl;AC=UNIMOD:36;TA=K;MT=Variable | NT=Trimethyl;AC=UNIMOD:37;TA=K;MT=Variable",
+      "source_ids": ["datanormbr", "pride", "paper", "ols"],
+      "evidence": "The deposited quantitation table lists the histone peptides quantified: H3_K4ac, H3_K9ac, H3_K14ac, H3_K18ac, H3_K23ac, H3.1_K27ac, H3.1_K36ac and H3_K4me1/me2/me3, H3_K9me1/me2/me3, H3.1_K27me1/me2/me3, H3.1_K36me1/me2/me3 - i.e. acetylation and mono-, di- and tri-methylation of lysine, all read as separate variable modifications of the same peptide. The record's identifiedPTMStrings name only acetylated (MOD:00394) and monomethylated (MOD:00599) residues, a subset of what the file quantifies. UNIMOD:1 Acetyl, UNIMOD:34 Methyl, UNIMOD:36 Dimethyl and UNIMOD:37 Trimethyl on K, all verified in OLS/UNIMOD; methyl/dimethyl/trimethyl here are histone methylation, not the dimethyl labelling reagent (sdrf-tools rules confirms it does not read them as a label).",
+      "locators": {"datanormbr": "row names, e.g. H3_K4me3_precursor, H3_K9ac_K14_precursor, H3.1_K27me3_K36me3_precursor", "pride": "identifiedPTMStrings", "paper": "Methods, 'Quantification of histone modifications'", "ols": "UNIMOD:1, UNIMOD:34, UNIMOD:36, UNIMOD:37"}
+    }
+  ],
+  "limitations": [
+    "No publication is linked in the PRIDE record (references is empty, doi empty). The paper was identified from the submitter/lab, the title of the record and the file names as Wright et al., bioRxiv 2026, DOI 10.64898/2026.01.20.700317 (Europe PMC PPR1225877), which describes this Exploris 240 histone dataset; the paper's other mass-spectrometry dataset (iPOND/WCE TMT11plex on an Orbitrap Fusion, MaxQuant, 24 high-pH fractions) is a different deposit and was not used for any value here.",
+    "characteristics[passage number] is `not available`: neither the paper nor the record gives the passage number of the ChiPSC4 cells at labelling.",
+    "characteristics[individual] is `not available`: Cellosaurus gives one de-identified donor for CVCL_RM97 (hPSCreg UODi001-A, BioSamples SAMEA4305459) but no individual identifier this dataset can name.",
+    "comment[dissociation method], comment[precursor mass tolerance] and comment[fragment mass tolerance] are `not available`: the paper gives the MS1 settings (m/z 250-1600, R 60,000, AGC 3e6, 1.9 kV) but no activation method or tolerances, and the deposit holds no Skyline document or search-parameter file. `parse_sdrf convert-openms -t2` therefore stops with 'Cannot read precursor mass tolerance: not available' (see refined/PXD061922.validation.txt); the values were not invented to satisfy the converter.",
+    "The 24 raw files are not accompanied by any search-parameter file (no mqpar.xml, no Skyline .sky document, no mzTab); the analysis was manual peak integration in Skyline 23.1, so no search settings beyond the modifications can be verified from the deposit.",
+    "The sample preparation is propionylated before digestion (record: 'the protocol started from the protein propionylation'; paper: acid-extracted histones, SP3 with MOLEQLAR histone-specific steps, propionylation, 3 h digestion). No propionyl modification is declared, because neither the record's identifiedPTMStrings nor the deposited peptide names mark it as a searched modification; it is noted here rather than written as an unverified Fixed modification.",
+    "The heavy 13C6/15N4-arginine spiketides used for retention-time confirmation and normalisation are not encoded (no characteristics[spiked compound] column): the paper does not name the spiked peptides or their amount, and the deposit holds no design file for them.",
+    "Only 2 of the 3 independent experiments are deposited (Exp2 and Exp3 raw files), while the deposited quantitation table has Exp1, Exp2 and Exp3 columns. characteristics[biological replicate] keeps the authors' numbering (2 and 3), so the values do not start at 1.",
+    "`sdrf-tools reconcile` reports MAJOR organism_part_from_cultured_material for characteristics[organism part]. The rule fires on the record's title/description alone (it matches 'induced pluripotent'), for any value of the column: it was reproduced with the value 'skin of prepuce of penis', with 'presomitic mesoderm' and with the baseline's values. The skill's reference (reconcile.md) states that iPSC/ES-derived material is flagged by design. The annotated value is the line's tissue of origin per Cellosaurus and is therefore an anatomical source, not an inferred in-vivo identity.",
+    "`sdrf-tools check` reports 'Cellosaurus only' for characteristics[cell line] `ChiPSC4`: the cell-line name is a Cellosaurus name, not a CLO/BTO/EFO ontology term, and CVCL_RM97 is absent from the bundled offline cell-line table (`sdrf-tools cellline lookup CVCL_RM97` -> not found) and from OLS. The live Cellosaurus API record (category induced pluripotent stem cell, foreskin, male, <1M, Caucasian) is the lookup that settles the accession.",
+    "characteristics[culture medium] and comment[technical replicate] are absent, so `sdrf-tools score` deducts completeness points (98/100). The culture media are known (TESR + 30 ng/ml FGF2 + 10 ng/ml noggin for iPSCs; DMEM/F12 + ITS + 3 uM CHIR99021 + 0.5 uM LDN193189 for PSM induction) but the column's value form is an NCIT ontology term, which no free-text medium name satisfies; there are no technical replicates to declare, so the column is omitted rather than filled with a placeholder '1' (SDRF 2.0.0).",
+    "The PSM induction treatment (3 uM CHIR99021, 0.5 uM LDN193189) is not written as characteristics[treatment]: it is the protocol that creates the differentiation state that characteristics[cell state] and factor value[cell state] already carry as the compared variable, and the column's value form is an NCIT/EFO term that a two-compound dose string does not satisfy."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[age]",
+      "reason": "Cellosaurus gives the donor age as '<1M' (less than one month). The SDRF age pattern (integer + Y/M/W/D) cannot express the inequality, so '1M' is written as the stated upper bound; the true age at sampling is somewhere in the first month of life.",
+      "candidate_sources": ["cellosaurus", "hPSCreg UODi001-A donor record", "the authors (Cellartis ChiPSC4 certificate of analysis)"]
+    },
+    {
+      "column": "comment[cleavage agent details]",
+      "reason": "The enzyme is named nowhere in the deposit; Trypsin is inferred from the quantified peptides being tryptic (all precursors in Input_datanormbr.tsv end in Arg or Lys, including the H3 41-49 peptide YRPGTVALR the paper names) and from the baseline SDRF.",
+      "candidate_sources": ["paper", "datanormbr", "a Skyline document or search-parameter file from the authors"]
+    },
+    {
+      "column": "comment[proteomics data acquisition method]",
+      "reason": "The record declares data-dependent acquisition; the paper only says the instrument was 'operated in full-scan mode to identify and quantify specific fragment ions of N-terminal peptides', which could also describe a targeted (PRM) acquisition of the histone peptides. Nothing in the deposit distinguishes the two.",
+      "candidate_sources": ["raw-file headers of the 24 .raw files (Thermo method name and scan filters)", "the authors' Skyline document"]
+    },
+    {
+      "column": "characteristics[cell type]",
+      "reason": "For rows 5-12 and 17-24 the value `paraxial cell` (CL:0011007) is chosen because its synonyms include 'presomitic mesoderm cell'; CL has no term labelled exactly 'presomitic mesoderm cell', so this is the closest existing term rather than the authors' own wording.",
+      "candidate_sources": ["ols", "paper"]
+    },
+    {
+      "column": "characteristics[organism part]",
+      "reason": "The column carries the ChiPSC4 line's tissue of origin (skin of prepuce of penis) for every row, including the PSM-differentiated rows, whose in-vitro differentiation state is instead in characteristics[cell state] and characteristics[cell type]. A curator who prefers an in-vitro anatomical identity for iPSC-derived cells would write `presomitic mesoderm` (UBERON:0003059) for rows 5-12 and 17-24; the corpus rule and `sdrf-tools reconcile` argue against it for iPSC-derived material.",
+      "candidate_sources": ["cellosaurus", "paper", "the corpus curation rules in sdrf-annotate/references/reconcile.md"]
+    },
+    {
+      "column": "characteristics[sample storage temperature]",
+      "reason": "-20 °C is the storage temperature of the MS injection-ready peptide samples (record and paper: 'MS injection-ready samples were stored at -20 °C'); the cell pellets were flash-frozen and no freezer temperature is given for them.",
+      "candidate_sources": ["pride", "paper"]
+    }
+  ]
+}

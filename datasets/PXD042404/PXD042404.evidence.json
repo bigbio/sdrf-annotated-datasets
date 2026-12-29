@@ -1,0 +1,841 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD042404.sdrf.tsv",
+ "artifact_sha256": "84ebaca46226ca726c0ff3324d4d4c208d962843bde82e8102a43a2cd0dd9db9",
+ "dataset": "PXD042404",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD042404"
+  },
+  {
+   "id": "pride-files",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD042404/files"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "PMC11885535 (PMID 40050266, doi:10.1038/s41467-025-57521-2), full text https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11885535/fullTextXML"
+  },
+  {
+   "id": "pdresult",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/12/PXD042404/ID71687_01_FSN20357_6049_081122.pdResult"
+  },
+  {
+   "id": "cellosaurus-bxpc3",
+   "kind": "ontology",
+   "location": "https://www.cellosaurus.org/CVCL_0186"
+  },
+  {
+   "id": "cellosaurus-panc1",
+   "kind": "ontology",
+   "location": "https://www.cellosaurus.org/CVCL_0480"
+  },
+  {
+   "id": "cellosaurus-cfpac1",
+   "kind": "ontology",
+   "location": "https://www.cellosaurus.org/CVCL_1119"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4/api"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics/TERMS.tsv and templates (local copy of https://github.com/bigbio/sdrf-proteomics)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "source-name-labels",
+   "location": "source name rows 1-21",
+   "value": "PXD042404-BXPC3-Tumor-nDox-1/-2/-3, -BXPC3-Tumor-pDox-1/-2/-3, -Panc-Tumor-nDox-1/-2/-3, -Panc-Tumor-pDox-1/-2/-3, -CFPac-Tumor-nDox-1/-2/-3, -CFPac-Tumor-pDox-1/-2/-3, PXD042404-SPQC",
+   "source_ids": [
+    "pdresult",
+    "pride"
+   ],
+   "evidence": "Every run maps to exactly one deposited treatment arm: the Protein Discoverer study definition's factor 'Treatment' has the options BXPC3_Tumor_nDox, BXPC3_Tumor_pDox, Panc_Tumor_nDox, Panc_Tumor_pDox, CFPac_Tumor_nDox, CFPac_Tumor_pDox and SPQC, and each sample 71687-71716/71717 carries one of them. The source-name strings are this annotation's own labels built from cell line + tumour + arm + replicate ordinal; the deposited sample id is kept verbatim in characteristics[individual]. PRIDE's sampleProcessingProtocol states the same 3-lines x Cell/Tumor x +/-Dox design.",
+   "locators": {
+    "pdresult": "factor 'Treatment' FactorOption values and per-sample FactorValues; factor 'BiologicalReplicate' (Value = sample id) in evidence/pdresult_studydefinition.xml (SQLite page of the deposited .pdResult, fetched with an HTTP Range request); summarised in evidence/pdresult_factor_map.tsv",
+    "pride": "sampleProcessingProtocol, first sentence: '18 samples (3 of each BXPC3 Cell and Tumor +/-Dox, Panc Cell and Tumor +/-Dox, CFPac Cell and Tumor +/-Dox)'"
+   }
+  },
+  {
+   "id": "sample-type",
+   "location": "characteristics[sample type] rows 1-21",
+   "value": "study sample (rows 1-18); quality control sample (rows 19-21)",
+   "source_ids": [
+    "paper",
+    "pdresult",
+    "pride"
+   ],
+   "evidence": "Rows 19-21 are three injections of the single deposited sample 71717, whose treatment option is 'SPQC'. The paper calls these 'replicate Serum Pooled Quality Control sample injections' and reports the average %CV of all proteins across them (10.0%), so they are a processing/technical quality-control pool, not a study condition. Rows 1-18 are the 18 tumour samples the paper quantifies.",
+   "locators": {
+    "paper": "Methods, PD search and quantitation paragraph (full-text line 217): 'we calculated %CV across replicate Serum Pooled Quality Control sample injections ... The average %CV of all proteins across the replicate SPQC injections was 10.0%'",
+    "pdresult": "Factor 'Treatment' option value 'SPQC' assigned to sample 71717 in evidence/pdresult_studydefinition.xml (SQLite page of the deposited .pdResult, fetched with an HTTP Range request); summarised in evidence/pdresult_factor_map.tsv",
+    "pride": "projectDescription: 'label free quantitative proteomics on membrane enriched samples from tumors +/- AP2 complex'"
+   }
+  },
+  {
+   "id": "organism",
+   "location": "characteristics[organism] rows 1-21",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper",
+    "cellosaurus-bxpc3",
+    "cellosaurus-panc1",
+    "cellosaurus-cfpac1"
+   ],
+   "evidence": "The three cell lines whose tumours were profiled are human pancreatic ductal adenocarcinoma lines (Cellosaurus lists Homo sapiens for CVCL_0186, CVCL_0480 and CVCL_1119), and the MS/MS were searched against the SwissProt H. sapiens database plus a contaminant database that also holds bovine albumin, bovine casein and yeast ADH. PRIDE's structured organisms field is NEWT:9606 Homo sapiens. The mouse host of the xenografts contributes no annotated sample: the deposited runs are the human tumour material. `sdrf-tools reconcile` nevertheless reports BLOCKER organism_contradicted ('the record names only Bos taurus'); the only species word outside the structured field is the spike-in reagent 'undigested bovine casein' in sampleProcessingProtocol, which the tool's reagent strip-list does not cover, so the finding is a false positive and Homo sapiens stands (conflict block below).",
+   "locators": {
+    "paper": "Methods, PD search paragraph (line 217): 'searched against the SwissProt H. sapiens database'",
+    "cellosaurus-bxpc3": "CVCL_0186 'Organism: Homo sapiens'",
+    "cellosaurus-panc1": "CVCL_0480 'Organism: Homo sapiens'",
+    "cellosaurus-cfpac1": "CVCL_1119 'Organism: Homo sapiens'",
+    "pride": "organisms: NEWT:9606 Homo sapiens (human); sampleProcessingProtocol: 'spiked with undigested bovine casein'; `sdrf-tools reconcile revised/PXD042404.sdrf.tsv --record evidence/pride.json --accession PXD042404` -> BLOCKER organism_contradicted (adjudicated false positive)"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "organisms: NEWT:9606 'Homo sapiens (human)' (structured field); sampleProcessingProtocol: 'Samples were normalized ... and spiked with undigested bovine casein'",
+      "value": "Homo sapiens"
+     },
+     {
+      "source_id": "pride",
+      "locator": "sampleProcessingProtocol / Methods, proteomics sample preparation: 'spiked with undigested bovine casein ...' plus the contaminant database (bovine albumin, bovine casein, yeast ADH); read by `sdrf-tools reconcile` as the record's only species word",
+      "value": "Bos taurus (reagent only: bovine casein)"
+     }
+    ],
+    "chosen": "Homo sapiens",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Bos taurus (reagent only: bovine casein)"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The 'bovine' in the record is a spike-in reagent, not a sample organism: the record's own structured organisms field is NEWT:9606 Homo sapiens, the paper describes human PDAC lines grown as xenografts and searched against the human SwissProt database, and the bovine-casein amount is a group-level QC spike (100 or 200 fmol/ug). `sdrf-tools reconcile` flags it because its reagent strip-list does not contain casein; no SDRF value changes, and Homo sapiens stays on all 21 rows."
+   }
+  },
+  {
+   "id": "organism-part-tumours",
+   "location": "characteristics[organism part] rows 1-18",
+   "value": "pancreas",
+   "source_ids": [
+    "paper",
+    "cellosaurus-bxpc3",
+    "cellosaurus-panc1",
+    "cellosaurus-cfpac1",
+    "ols",
+    "pride"
+   ],
+   "evidence": "Organism part is the tissue of origin of the material in the run. The 18 runs are tumours grown subcutaneously from BXPC-3, PANC-1 and CFPAC-1 cells; Cellosaurus gives 'Site of origin: pancreas' (Pancreatic ductal adenocarcinoma) for all three lines, and UBERON:0001264 'pancreas' is the matching ontology term. PRIDE's structured organism-part field says 'Cell culture' (BTO:0000214) because the same submission also contains cell-culture samples ('BXPC3 Cell and Tumor'), but no cell-culture run is deposited here: the .pdResult factor options are all '*_Tumor_*'.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "locator": "Methods, cell/tumour proteomics (line 187) and Fig. 4A legend: tumour samples from BXPC-3, PANC-1, CFPAC-1 xenografts",
+      "value": "tumour samples from pancreatic cancer cell lines (no tissue name in the text)"
+     },
+     {
+      "source_id": "cellosaurus-bxpc3",
+      "locator": "CVCL_0186, 'Site of origin'",
+      "value": "pancreas"
+     },
+     {
+      "source_id": "cellosaurus-panc1",
+      "locator": "CVCL_0480, 'Site of origin'",
+      "value": "pancreas"
+     },
+     {
+      "source_id": "cellosaurus-cfpac1",
+      "locator": "CVCL_1119, 'Site of origin'",
+      "value": "pancreas"
+     },
+     {
+      "source_id": "pride",
+      "locator": "organismParts / sampleAttributes key EFO:0000635",
+      "value": "Cell culture"
+     }
+    ],
+    "chosen": "pancreas",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Cell culture"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "In the sample class the paper and Cellosaurus outrank PRIDE's free-text organismParts field, which cannot express 'tumour in a pancreas-derived line' and is contradicted by the deposit's own factor names. 'Cell culture' is also not an organism part."
+   },
+   "locators": {
+    "paper": "Methods (line 187): '30-50 mg tumor samples were snap frozen ... processed using Minute Plasma Membrane Protein Isolation and Cell Fractionation Kit'; Fig. 4A legend (n = 3 tumours per arm)",
+    "cellosaurus-bxpc3": "CVCL_0186: Site of origin = pancreas; Disease = pancreatic ductal adenocarcinoma",
+    "cellosaurus-panc1": "CVCL_0480: Site of origin = pancreas; Disease = pancreatic ductal adenocarcinoma",
+    "cellosaurus-cfpac1": "CVCL_1119: Site of origin = pancreas; Disease = pancreatic ductal adenocarcinoma",
+    "ols": "UBERON:0001264 pancreas (https://www.ebi.ac.uk/ols4/api/search?q=pancreas&ontology=uberon)",
+    "pride": "organismParts: BTO:0000214 'Cell culture'"
+   }
+  },
+  {
+   "id": "organism-part-serum-qc",
+   "location": "characteristics[organism part] rows 19-21",
+   "value": "blood serum",
+   "source_ids": [
+    "paper",
+    "ols",
+    "pride"
+   ],
+   "evidence": "The three QC injections are the paper's 'Serum Pooled Quality Control' sample, i.e. a serum pool; UBERON:0001977 'blood serum' is the matching ontology term. PRIDE's organism-part field says 'Cell culture', which describes the cell-culture half of the submission and not this pool.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "locator": "Methods, PD search paragraph (line 217): 'replicate Serum Pooled Quality Control sample injections'",
+      "value": "serum"
+     },
+     {
+      "source_id": "pride",
+      "locator": "organismParts / sampleAttributes key EFO:0000635",
+      "value": "Cell culture"
+     }
+    ],
+    "chosen": "blood serum",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Cell culture"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The paper names the material ('serum') and outranks the repository's free-text field in the sample class; 'Cell culture' is not an organism part and does not describe a serum pool."
+   },
+   "locators": {
+    "paper": "Methods, PD search paragraph (line 217): 'Serum Pooled Quality Control', 'SPQC'",
+    "ols": "UBERON:0001977 blood serum (https://www.ebi.ac.uk/ols4/api/search?q=blood%20serum&ontology=uberon)",
+    "pride": "organismParts: BTO:0000214 'Cell culture'"
+   }
+  },
+  {
+   "id": "cell-type-tumours",
+   "location": "characteristics[cell type] rows 1-18",
+   "value": "BxPC-3 cell (rows 1-6), PANC-1 cell (rows 7-12), CFPAC-1 cell (rows 13-18)",
+   "source_ids": [
+    "paper",
+    "cellosaurus-bxpc3",
+    "cellosaurus-panc1",
+    "cellosaurus-cfpac1"
+   ],
+   "evidence": "Each tumour group descends from one of the three PDAC lines. Rows 1-6 are BXPC-3 tumours and rows 16-18 CFPAC-1 tumours per the deposit's factor names; the paper names the same three lines (Methods, cell culture) and Fig. 4A groups the xenografts by line. CLO cell-line terms keep the column in the listed ontology (cl;bto;clo), which a bare line name does not.",
+   "locators": {
+    "paper": "Methods, cell lines (line 112): BXPC-3, PANC-1, CFPAC-1; Fig. 4A xenograft panels",
+    "cellosaurus-bxpc3": "CVCL_0186 (BxPC-3), CLO:0002065 BxPC-3 cell",
+    "cellosaurus-panc1": "CVCL_0480 (PANC-1), CLO:0008381 PANC-1 cell",
+    "cellosaurus-cfpac1": "CVCL_1119 (CFPAC-1), CLO:0002395 CFPAC-1 cell"
+   }
+  },
+  {
+   "id": "cell-type-serum-qc",
+   "location": "characteristics[cell type] rows 19-21",
+   "value": "not available",
+   "source_ids": [
+    "paper",
+    "spec"
+   ],
+   "evidence": "No cell line applies to a serum pool. `not applicable` is not an allowed value in characteristics[cell type] (TERMS.tsv: allow_not_available=true, allow_not_applicable=false), so the column is filled with the other reserved word. The baseline left no cell-line column at all; this column was added because the compared variable is the cell line (see factor value[cell type]).",
+   "locators": {
+    "paper": "Methods (line 217): the SPQC is a pooled serum sample, not a cultured line",
+    "spec": "spec/sdrf-proteomics/TERMS.tsv, characteristics[cell type]"
+   }
+  },
+  {
+   "id": "biological-replicate",
+   "location": "characteristics[biological replicate] rows 1-21",
+   "value": "1, 2, 3 within each of the six tumour arms (rows 1-18); 1 for the three serum-pool injections (rows 19-21)",
+   "source_ids": [
+    "pdresult",
+    "paper"
+   ],
+   "evidence": "The deposit holds three tumours per arm (18 = 6 arms x 3), and the paper analyses n = 3 per group (Fig. 4A) with imputation rules written for 'the group of three'. The three SPQC rows are repeat injections of one pooled sample, so they share one biological unit.",
+   "locators": {
+    "pdresult": "factor 'BiologicalReplicate' Value = sample id (71687-71716, 71717) in evidence/pdresult_studydefinition.xml (SQLite page of the deposited .pdResult, fetched with an HTTP Range request); summarised in evidence/pdresult_factor_map.tsv",
+    "paper": "Methods, PD quantitation (line 217): 'within the group of three'; Fig. 4A legend n = 3"
+   }
+  },
+  {
+   "id": "pooled-sample",
+   "location": "characteristics[pooled sample] rows 1-21",
+   "value": "not pooled (rows 1-18); pooled (rows 19-21)",
+   "source_ids": [
+    "paper",
+    "pdresult"
+   ],
+   "evidence": "The 18 tumour samples were processed individually (each has its own deposited sample id and its own Protein Discoverer file set). The three QC rows are three injections of one pooled serum sample, declared by the paper as the 'Serum Pooled Quality Control'.",
+   "locators": {
+    "paper": "Methods (line 217): 'Serum Pooled Quality Control sample injections'",
+    "pdresult": "one sample (71717) with three file sets ID71717_01/_02/_03 in evidence/pdresult_studydefinition.xml (SQLite page of the deposited .pdResult, fetched with an HTTP Range request); summarised in evidence/pdresult_factor_map.tsv"
+   }
+  },
+  {
+   "id": "disease",
+   "location": "characteristics[disease] rows 1-18",
+   "value": "pancreatic ductal adenocarcinoma",
+   "source_ids": [
+    "paper",
+    "cellosaurus-bxpc3",
+    "cellosaurus-panc1",
+    "cellosaurus-cfpac1",
+    "ols"
+   ],
+   "evidence": "The tumours derive from three pancreatic ductal adenocarcinoma lines; Cellosaurus gives 'Disease: pancreatic ductal adenocarcinoma' for CVCL_0186, CVCL_0480 and CVCL_1119, and the paper's introduction describes PDAC throughout. MONDO:0005184 names the disease. Rows 19-21 carry `not applicable` because the serum pool is a QC sample with no disease state.",
+   "locators": {
+    "paper": "Introduction/Results: PDAC cell lines and xenografts",
+    "cellosaurus-bxpc3": "CVCL_0186 Disease = pancreatic ductal adenocarcinoma",
+    "cellosaurus-panc1": "CVCL_0480 Disease = pancreatic ductal adenocarcinoma",
+    "cellosaurus-cfpac1": "CVCL_1119 Disease = pancreatic ductal adenocarcinoma",
+    "ols": "MONDO:0005184 pancreatic ductal adenocarcinoma"
+   }
+  },
+  {
+   "id": "material-type",
+   "location": "characteristics[material type] rows 1-21",
+   "value": "tissue (rows 1-18); organism part (rows 19-21)",
+   "source_ids": [
+    "paper",
+    "spec"
+   ],
+   "evidence": "Rows 1-18 are solid tumours (30-50 mg pieces of xenograft tumour were lysed), which is `tissue` in the material-type vocabulary; rows 19-21 are a body fluid (serum), for which the vocabulary's `organism part` value applies. Both are taken from the closed list in TERMS.tsv.",
+   "locators": {
+    "paper": "Methods (line 187): '30-50 mg tumor samples were snap frozen'; (line 217) serum pool",
+    "spec": "spec/sdrf-proteomics/TERMS.tsv, characteristics[material type]"
+   }
+  },
+  {
+   "id": "treatment-doxycycline",
+   "location": "characteristics[treatment] rows 1-21",
+   "value": "doxycycline (rows 4-6, 10-12, 16-18); not applicable (rows 1-3, 7-9, 13-15, 19-21)",
+   "source_ids": [
+    "paper",
+    "pdresult",
+    "ols"
+   ],
+   "evidence": "The compared variable is doxycycline-inducible shRNA: the paper transduced the lines with pTRIPZ lentivirus and induced with 1 µg/ml doxycycline ('Cells transduced with pTRIPZ lentivirus ... were plated and transduced with 1 µg/ml doxycycline'); the deposit encodes the two arms as *_pDox vs *_nDox. Half of the tumours are pDox, half nDox. Doxycycline is CHEBI:50845.",
+   "locators": {
+    "paper": "Methods, shRNA induction (e.g. line 160 'transduced with 1 µg/ml doxycycline'); Results on doxycycline-inducible shAP2M1 xenografts (Fig. 4)",
+    "pdresult": "factor 'Treatment' options BXPC3_Tumor_pDox / _nDox, Panc_Tumor_pDox / _nDox, CFPac_Tumor_pDox / _nDox in evidence/pdresult_studydefinition.xml (SQLite page of the deposited .pdResult, fetched with an HTTP Range request); summarised in evidence/pdresult_factor_map.tsv",
+    "ols": "CHEBI:50845 doxycycline"
+   }
+  },
+  {
+   "id": "enrichment-process",
+   "location": "characteristics[enrichment process] rows 1-21",
+   "value": "sample enrichment",
+   "source_ids": [
+    "paper",
+    "ols",
+    "pride"
+   ],
+   "evidence": "All samples were enriched for plasma membrane proteins with the Minute Plasma Membrane Protein Isolation and Cell Fractionation Kit before digestion (the paper's tumor samples explicitly; the same kit is named in the shared protocol). EFO:0009106 'sample enrichment' is the only child of EFO:0009090 'enrichment process' that fits a chromatographic/affinity enrichment whose target is not DNA or a phosphoprotein; no plasma-membrane-specific term exists in EFO or PRIDE.",
+   "locators": {
+    "paper": "Methods (line 187): 'processed using Minute Plasma Membrane Protein Isolation and Cell Fractionation Kit'; (line 193) 'Tumor cell membrane proteins were enriched by Minute Plasma Membrane Protein Isolation and Cell Fractionation Kit'",
+    "ols": "EFO:0009106 sample enrichment, child of EFO:0009090 enrichment process",
+    "pride": "title: 'Plasma membrane proteomics of tumors +/- AP2'; keywords: 'Membrane'"
+   }
+  },
+  {
+   "id": "age-cell-line-donors",
+   "location": "characteristics[age] rows 1-18",
+   "value": "61Y (rows 1-6), 56Y (rows 7-12), 26Y (rows 13-18)",
+   "source_ids": [
+    "cellosaurus-bxpc3",
+    "cellosaurus-panc1",
+    "cellosaurus-cfpac1"
+   ],
+   "evidence": "Ages are the donors' ages of the three cell lines, the only age figure any source gives for this material. Cellosaurus: BxPC-3 61-year-old female, PANC-1 56-year-old male, CFPAC-1 26-year-old male. The mice that carried the xenografts are given only as 6-8 weeks old and are not the annotated sample. Rows 19-21 carry `not available` (no donor information for the serum pool).",
+   "locators": {
+    "cellosaurus-bxpc3": "CVCL_0186: Age = 61 years, Sex = female",
+    "cellosaurus-panc1": "CVCL_0480: Age = 56 years, Sex = male",
+    "cellosaurus-cfpac1": "CVCL_1119: Age = 26 years, Sex = male"
+   }
+  },
+  {
+   "id": "sex-cell-line-donors",
+   "location": "characteristics[sex] rows 1-18",
+   "value": "female (rows 1-6); male (rows 7-18)",
+   "source_ids": [
+    "cellosaurus-bxpc3",
+    "cellosaurus-panc1",
+    "cellosaurus-cfpac1"
+   ],
+   "evidence": "Donor sex of the cell lines, from Cellosaurus: BxPC-3 female, PANC-1 male, CFPAC-1 male. Rows 19-21 carry `not available`.",
+   "locators": {
+    "cellosaurus-bxpc3": "CVCL_0186: Sex = female",
+    "cellosaurus-panc1": "CVCL_0480: Sex = male",
+    "cellosaurus-cfpac1": "CVCL_1119: Sex = male"
+   }
+  },
+  {
+   "id": "individual",
+   "location": "characteristics[individual] rows 1-21",
+   "value": "the deposited Protein Discoverer sample id of the row: 71687-71692, 71699-71704, 71711-71716, 71717",
+   "source_ids": [
+    "pdresult"
+   ],
+   "evidence": "The study definition names each sample by a 5-digit id that appears in the raw file names and in the sample names ('ID71687_01_FSN20357_6049_081122'). The id is the only per-animal/per-sample identifier the deposit carries, so it is written verbatim; the three SPQC injections share id 71717 because they are one sample.",
+   "locators": {
+    "pdresult": "<Sample Name='ID71687_01_FSN20357_6049_081122'> ... each sample's factor 'BiologicalReplicate' Value in evidence/pdresult_studydefinition.xml (SQLite page of the deposited .pdResult, fetched with an HTTP Range request); summarised in evidence/pdresult_factor_map.tsv"
+   }
+  },
+  {
+   "id": "assay-name",
+   "location": "assay name rows 1-21",
+   "value": "the stem of the row's deposited raw file (e.g. ID71687_01_FSN20357_6049_081122)",
+   "source_ids": [
+    "pride-files",
+    "spec"
+   ],
+   "evidence": "One assay per injected sample; the raw-file stem is unique per run and is what the deposit uses to identify it. comment[data file] carries the same name with the .raw suffix.",
+   "locators": {
+    "pride-files": "the 21 .raw files listed for PXD042404",
+    "spec": "spec/sdrf-proteomics, ms-proteomics template: assay name = sample/library identifier"
+   }
+  },
+  {
+   "id": "technology-type",
+   "location": "technology type rows 1-21",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec",
+    "pride"
+   ],
+   "evidence": "Template constant of the ms-proteomics/base template for a bottom-up LC-MS/MS experiment; PRIDE classifies the project as PRIDE:0000429 Shotgun proteomics.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics templates.yaml, ms-proteomics template",
+    "pride": "experimentTypes: PRIDE:0000429 Shotgun proteomics"
+   }
+  },
+  {
+   "id": "technical-replicate",
+   "location": "comment[technical replicate] rows 1-21",
+   "value": "1 for rows 1-18; 1, 2, 3 for rows 19-21",
+   "source_ids": [
+    "pride-files",
+    "pdresult"
+   ],
+   "evidence": "Exactly one .raw file was deposited per tumour sample. The only repeated injections are the three files of sample 71717 (ID71717_01/_02/_03), which the paper calls replicate injections of the serum pool; they are numbered 1-3 in file order.",
+   "locators": {
+    "pride-files": "21 .raw files: one per tumour id, three for 71717",
+    "pdresult": "three file sets ID71717_01/_02/_03 attached to sample 71717 in evidence/pdresult_studydefinition.xml (SQLite page of the deposited .pdResult, fetched with an HTTP Range request); summarised in evidence/pdresult_factor_map.tsv"
+   }
+  },
+  {
+   "id": "data-file",
+   "location": "comment[data file] rows 1-21",
+   "value": "ID71687_01, ID71688_01, ID71689_01, ID71690_01, ID71691_01, ID71692_01, ID71699_01, ID71700_01, ID71701_01, ID71702_01, ID71703_01, ID71704_01, ID71711_01, ID71712_01, ID71713_01, ID71714_01, ID71715_01, ID71716_01, ID71717_01, ID71717_02, ID71717_03 (all *_FSN20357_6049_081122.raw)",
+   "source_ids": [
+    "pride-files",
+    "pdresult"
+   ],
+   "evidence": "The deposit contains exactly these 21 .raw files plus one .pdResult; each row names one of them verbatim, so the table covers every deposited run and nothing else.",
+   "locators": {
+    "pride-files": "file list of PXD042404 (evidence/files.json)",
+    "pdresult": "FileSet/File FileName entries in evidence/pdresult_studydefinition.xml (SQLite page of the deposited .pdResult, fetched with an HTTP Range request); summarised in evidence/pdresult_factor_map.tsv"
+   }
+  },
+  {
+   "id": "sdrf-version",
+   "location": "comment[sdrf version] rows 1-21",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The table is written in SDRF 2.0.0 form: 2.0.0 core templates (base, sample-metadata, ms-proteomics) and the 2.0.0 column names. The baseline declared v1.1.0, which the 2.0.0 templates no longer accept.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics (SDRF 2.0.0); references/templates.md 'Legacy forms'"
+   }
+  },
+  {
+   "id": "sdrf-template",
+   "location": "comment[sdrf template] rows 1-21",
+   "value": "NT=base;VV=v2.0.0 | NT=sample-metadata;VV=v2.0.0 | NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "base, sample-metadata and ms-proteomics are 2.0.0 core templates; the species template human has no 2.0.0 release, so it keeps v1.1.0. cell-lines was not declared because its required characteristics[cell line] admits neither reserved word and the three SPQC rows have no cell line.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics templates.yaml; sdrf-tools structure reports the declaration consistent"
+   }
+  },
+  {
+   "id": "annotation-tool",
+   "location": "comment[sdrf annotation tool] rows 1-21",
+   "value": "NT=sdrf-tools;VV=v0.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The table was built with sdrf-tools 0.1.0 (sdrf-skills tool bundle), which is the tool and version that produced this file; the column pattern requires vX.Y.Z, which the baseline's 'v0.1.0dev' does not satisfy.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/TERMS.tsv, comment[sdrf annotation tool] pattern 'NT=name;VV=vX.Y.Z'"
+   }
+  },
+  {
+   "id": "acquisition-method",
+   "location": "comment[proteomics data acquisition method] rows 1-21",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "paper",
+    "pride",
+    "pdresult"
+   ],
+   "evidence": "The paper describes 'a data-dependent acquisition (DDA) mode of acquisition' within each FAIMS compensation voltage; PRIDE classifies the project as shotgun proteomics and the deposited workflow searches DDA spectra with Sequest HT.",
+   "locators": {
+    "paper": "Methods, LC-MS/MS (line 191): 'a data-dependent acquisition (DDA) mode of acquisition'",
+    "pride": "experimentTypes: PRIDE:0000429 Shotgun proteomics",
+    "pdresult": "evidence/pdresult_workflow.xml, evidence/pdresult_workflow_params.tsv (SQLite page of the deposited .pdResult) (Sequest HT node)"
+   }
+  },
+  {
+   "id": "instrument",
+   "location": "comment[instrument] rows 1-21",
+   "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+   "source_ids": [
+    "paper",
+    "pride",
+    "pdresult"
+   ],
+   "evidence": "All three sources name the Orbitrap Fusion Lumos; the deposited raw-file index in the .pdResult also records 'Orbitrap Fusion Lumos' for every file.",
+   "locators": {
+    "paper": "Methods, LC-MS/MS (line 191): 'an Orbitrap Fusion Lumos high resolution accurate mass tandem mass spectrometer'",
+    "pride": "instruments: MS:1002732 Orbitrap Fusion Lumos",
+    "pdresult": "'Orbitrap Fusion Lumos' in the raw-file metadata records of evidence/pdresult_run_metadata.tsv"
+   }
+  },
+  {
+   "id": "cleavage-agent",
+   "location": "comment[cleavage agent details] rows 1-21",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "paper",
+    "pdresult",
+    "pride"
+   ],
+   "evidence": "Digestion with sequencing-grade trypsin; the paper searched with 'full trypsin enzyme rules' and the deposited workflow's enzyme is 'Trypsin (Full)'. Both describe trypsin, so the enzyme node is Trypsin.",
+   "locators": {
+    "paper": "Methods (line 189) 'digested using 20 ng/ul sequencing grade trypsin (Promega)'; (line 217) 'with full trypsin enzyme rules'",
+    "pdresult": "node '1. Input Data' -> 'Enzyme Name' = 'Trypsin (Full)' in evidence/pdresult_workflow.xml, evidence/pdresult_workflow_params.tsv (SQLite page of the deposited .pdResult)",
+    "pride": "sampleProcessingProtocol: 'digested using 20 ng/uL sequencing grade trypsin (Promega)'"
+   }
+  },
+  {
+   "id": "label",
+   "location": "comment[label] rows 1-21",
+   "value": "label free sample",
+   "source_ids": [
+    "pride",
+    "paper",
+    "pdresult"
+   ],
+   "evidence": "One .raw file per sample with no reporter channels: PRIDE's project description says 'label free quantitative proteomics' and its keywords include 'Label free'; the paper quantifies by summed peptide intensities and reports a %CV across replicate injections, and the deposited PD workflow has no isobaric-labelling node. No TMT/iTRAQ/SILAC channel exists to annotate.",
+   "locators": {
+    "pride": "projectDescription: 'label free quantitative proteomics'; keywords: 'Label free'",
+    "paper": "Methods, PD quantitation (line 217): intensities summed per protein, normalised, %CV across replicate SPQC injections",
+    "pdresult": "workflow nodes list, no isobaric labels (evidence/pdresult_workflow.xml, evidence/pdresult_workflow_params.tsv (SQLite page of the deposited .pdResult))"
+   }
+  },
+  {
+   "id": "fraction",
+   "location": "comment[fraction identifier] rows 1-21",
+   "value": "1",
+   "source_ids": [
+    "pdresult",
+    "pride-files"
+   ],
+   "evidence": "Each sample was injected once and no off-line fractionation is described; the deposited file sets carry FractionNumber = 1 and there is one .raw file per sample.",
+   "locators": {
+    "pdresult": "File element FractionNumber='1' for every file in evidence/pdresult_studydefinition.xml (SQLite page of the deposited .pdResult, fetched with an HTTP Range request); summarised in evidence/pdresult_factor_map.tsv",
+    "pride-files": "one .raw file per sample"
+   }
+  },
+  {
+   "id": "dissociation-method",
+   "location": "comment[dissociation method] rows 1-21",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "pdresult",
+    "paper"
+   ],
+   "evidence": "The deposited Protein Discoverer workflow records 'Start searching spectra (HCD (High Energy Collision Dissociation))' for every searched file, i.e. beam-type CID (MS:1000422), and its ion-series settings list 'CID: by; HCD: by'. The paper states only that MS/MS were acquired in the ion trap in Rapid mode and names no activation type, so it neither confirms nor contradicts HCD; no source gives another activation method. This settles the activation type from the deposit itself.",
+   "locators": {
+    "pdresult": "'Start searching spectra (HCD (High Energy Collision Dissociation))' log lines for all 21 files in evidence/pdresult_workflow.xml, evidence/pdresult_workflow_params.tsv (SQLite page of the deposited .pdResult)",
+    "paper": "Methods, LC-MS/MS (line 191): 'MS/MS scans were acquired in the ion trap in Rapid mode'"
+   }
+  },
+  {
+   "id": "collision-energy",
+   "location": "comment[collision energy] rows 1-21",
+   "value": "28% NCE",
+   "source_ids": [
+    "pdresult"
+   ],
+   "evidence": "The deposited PD workflow's Collision Energy field is 28 (node 'General' -> 'Collision Energy', IsValueSet=True, not a default; the '3. Scan Event Filters' min/max fields 0/1000 are scan-event filters, not the method energy). The paper gives no collision energy. Protein Discoverer stores the HCD energy as a normalized collision energy and the SDRF contract's value form is '{value} {unit}', so it is written '28% NCE'. No other source gives a different energy.",
+   "locators": {
+    "pdresult": "node 'General' -> 'Collision Energy' = 28 in the workflow embedded in the deposited .pdResult (evidence/pdresult_workflow_params.tsv extract of an earlier run)"
+   }
+  },
+  {
+   "id": "precursor-tolerance",
+   "location": "comment[precursor mass tolerance] rows 1-21",
+   "value": "2 ppm",
+   "source_ids": [
+    "paper",
+    "pdresult"
+   ],
+   "evidence": "The paper states '2 ppm precursor' and the Sequest HT node of the deposited workflow (the search engine the paper names) sets 2 ppm. A second, unused search node in the same workflow (MS Amanda) carries 5 ppm; it did not produce the deposited result.",
+   "locators": {
+    "paper": "Methods, PD search (line 217): 'Search tolerances were 2 ppm precursor and 0.8 Da product ion'",
+    "pdresult": "node '2. Tolerances' -> 'Precursor Mass Tolerance' = 2 ppm in evidence/pdresult_workflow.xml, evidence/pdresult_workflow_params.tsv (SQLite page of the deposited .pdResult)"
+   }
+  },
+  {
+   "id": "fragment-tolerance",
+   "location": "comment[fragment mass tolerance] rows 1-21",
+   "value": "0.8 Da",
+   "source_ids": [
+    "paper",
+    "pdresult"
+   ],
+   "evidence": "Both the paper and the deposited Sequest HT node give 0.8 Da for product ions, consistent with ion-trap MS/MS at low resolution.",
+   "locators": {
+    "paper": "Methods, PD search (line 217): '0.8 Da product ion'",
+    "pdresult": "node '2. Tolerances' -> 'Fragment Mass Tolerance' = 0.8 Da in evidence/pdresult_workflow.xml, evidence/pdresult_workflow_params.tsv (SQLite page of the deposited .pdResult)"
+   }
+  },
+  {
+   "id": "reduction-reagent",
+   "location": "comment[reduction reagent] rows 1-21",
+   "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "The paper and PRIDE's sample protocol both state reduction with 10 mM dithiothreitol for 45 min at 32 C before alkylation.",
+   "locators": {
+    "paper": "Methods (line 189): 'reduced with 10 mM dithiothreitol for 45 minutes at 32 C'",
+    "pride": "sampleProcessingProtocol: 'reduced with 10 mM dithiolthreitol for 45 min at 32C'"
+   }
+  },
+  {
+   "id": "alkylation-reagent",
+   "location": "comment[alkylation reagent] rows 1-21",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "paper",
+    "pride",
+    "pdresult"
+   ],
+   "evidence": "The paper and PRIDE's sample protocol state alkylation with 20 mM iodoacetamide; the deposited search fixes carbamidomethyl on Cys, which is the iodoacetamide product.",
+   "locators": {
+    "paper": "Methods (line 189): 'alkylated with 20 mM iodoacetamide for 30 minutes at room temperature'",
+    "pride": "sampleProcessingProtocol: 'alkylated with 20 mM iodoacetamide for 30 min'; identifiedPTMStrings: MOD:00397 iodoacetamide derivatized residue",
+    "pdresult": "static modification Carbamidomethyl / +57.021 (C) in evidence/pdresult_workflow.xml, evidence/pdresult_workflow_params.tsv (SQLite page of the deposited .pdResult)"
+   }
+  },
+  {
+   "id": "modification-carbamidomethyl",
+   "location": "comment[modification parameters] (first of the two columns) rows 1-21",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+   "source_ids": [
+    "paper",
+    "pdresult",
+    "pride"
+   ],
+   "evidence": "Fixed carbamidomethyl on cysteine is stated by the paper, set as the static modification in the deposited workflow, and matches PRIDE's iodoacetamide-derivatised-residue PTM annotation.",
+   "locators": {
+    "paper": "Methods, PD search (line 217): 'fixed modification on Cys (carbamidomethyl)'",
+    "pdresult": "node '7. Static Modifications': Carbamidomethyl / +57.021 (C), all sites in evidence/pdresult_workflow.xml, evidence/pdresult_workflow_params.tsv (SQLite page of the deposited .pdResult)",
+    "pride": "identifiedPTMStrings: MOD:00397 iodoacetamide derivatized residue"
+   }
+  },
+  {
+   "id": "modification-oxidation",
+   "location": "comment[modification parameters] (second of the two columns) rows 1-21",
+   "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "paper",
+    "pdresult"
+   ],
+   "evidence": "Variable oxidation of methionine is stated by the paper and set as a dynamic modification (max 4 per peptide) in the deposited Sequest HT node.",
+   "locators": {
+    "paper": "Methods, PD search (line 217): 'variable modification on Met (oxidation)'",
+    "pdresult": "node '4. Dynamic Modifications': Oxidation / +15.995 (M), max 4 per peptide in evidence/pdresult_workflow.xml, evidence/pdresult_workflow_params.tsv (SQLite page of the deposited .pdResult)"
+   }
+  },
+  {
+   "id": "ms2-mass-analyzer",
+   "location": "comment[ms2 mass analyzer] rows 1-21",
+   "value": "NT=ion trap;AC=MS:1000264",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "The paper and PRIDE's data-processing protocol both say MS/MS scans were acquired in the ion trap in Rapid mode; this also explains the 0.8 Da fragment tolerance.",
+   "locators": {
+    "paper": "Methods, LC-MS/MS (line 191): 'MS/MS scans were acquired in the ion trap in Rapid mode'",
+    "pride": "dataProcessingProtocol: 'MS/MS scans were acquired in the ion trap in Rapid mode'"
+   }
+  },
+  {
+   "id": "acquisition-date",
+   "location": "comment[acquisition date] rows 1-21",
+   "value": "2022-08-12 (rows 15, 19); 2022-08-13 (rows 1, 2, 4, 6, 7, 10, 11, 12, 16, 18, 20); 2022-08-14 (rows 3, 5, 8, 9, 13, 14, 17, 21)",
+   "source_ids": [
+    "pdresult"
+   ],
+   "evidence": "The .pdResult stores each raw file's Xcalibur metadata (start timestamp) and its file-set write time. The date written is the acquisition start date. For ID71713 the run started 2022-08-12 22:29 and the file was written 2022-08-13 00:24, so the start date is used; for ID71717_02 and _03 (start timestamp beyond the fetched page) the write time gives the day, since a run lasts about 2 h. The dates also order the machine's sequence monotonically across the three days. The per-run values with both timestamps are in evidence/pdresult_run_metadata.tsv.",
+   "locators": {
+    "pdresult": "'XcaliburRawfile' acquisition start and 'FileSet/File FileTime' per file, tabulated in evidence/pdresult_run_metadata.tsv (from evidence/pdresult_studydefinition.xml (SQLite page of the deposited .pdResult, fetched with an HTTP Range request); summarised in evidence/pdresult_factor_map.tsv)"
+   }
+  },
+  {
+   "id": "ms1-scan-range",
+   "location": "comment[ms1 scan range] rows 1-21",
+   "value": "197.0777m/z-1500m/z",
+   "source_ids": [
+    "pdresult",
+    "paper",
+    "pride"
+   ],
+   "evidence": "comment[ms1 scan range] is an acquisition setting, so the observed scan filter recorded in the deposited Protein Discoverer result settles it. The instrument method exposed in the first MiB of ID71687_01_FSN20357_6049_081122.pdResult reads 'FTMS + p NSI cv=-40.00 Full ms [197.0777-1500.0000]' (126 occurrences = 42 scan filters for each of the three FAIMS compensation voltages -40.00/-60.00/-80.00, a single instrument method for the study); not one filter starts at m/z 375. The paper's Methods and PRIDE's dataProcessingProtocol both say 'full MS scan from m/z 375-1500', i.e. the intended setting in prose, which the acquired spectra contradict. The observed range is written (conflict block below).",
+   "locators": {
+    "pdresult": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/12/PXD042404/ID71687_01_FSN20357_6049_081122.pdResult - HTTP range read of bytes 0-1048575 (the file is 47.4 GB); copy kept at revised/downloads/ID71687_01_FSN20357_6049_081122.pdResult.first1MB.bin",
+    "paper": "Methods, LC-MS/MS (line 191): 'full MS scan from m/z 375-1500'",
+    "pride": "dataProcessingProtocol: 'full MS scan from m/z 375 - 1500'"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pdresult",
+      "locator": "instrument method / scan filters in the first MiB of the deposited .pdResult: 'Full ms [197.0777-1500.0000]', 126 of 126 MS1 filters, for cv=-40.00/-60.00/-80.00",
+      "value": "197.0777-1500 (scan filter)"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Methods, LC-MS/MS (line 191): 'full MS scan from m/z 375-1500'",
+      "value": "375m/z-1500m/z"
+     },
+     {
+      "source_id": "pride",
+      "locator": "dataProcessingProtocol: 'full MS scan from m/z 375 - 1500'",
+      "value": "375m/z-1500m/z"
+     }
+    ],
+    "chosen": "197.0777m/z-1500m/z",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "375m/z-1500m/z"
+     },
+     {
+      "source_id": "pride",
+      "value": "375m/z-1500m/z"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "For an acquisition setting an observed scan record outranks the paper's and the record's prose: 0 of the 126 MS1 scan filters start at 375, all start at 197.0777. The rounded form 197m/z would lose the recorded lower bound, so it is written out in full."
+   }
+  },
+  {
+   "id": "factor-cell-type",
+   "location": "factor value[cell type] rows 1-18",
+   "value": "same as characteristics[cell type]: BxPC-3 cell (rows 1-6), PANC-1 cell (rows 7-12), CFPAC-1 cell (rows 13-18)",
+   "source_ids": [
+    "paper",
+    "pdresult",
+    "cellosaurus-bxpc3"
+   ],
+   "evidence": "The paper's proteomics comparison contrasts the three PDAC lines (each with its dox-inducible shRNA), and the deposit separates them in the treatment-arm names. The cell line is therefore one of the compared variables and is declared as a factor with the same values as its characteristic. Rows 19-21 are QC injections and carry no cell-type factor value (`not available`).",
+   "locators": {
+    "paper": "Results, xenograft proteomics (Fig. 4A) - one panel per cell line",
+    "pdresult": "factor 'Treatment' options BXPC3_Tumor_*, Panc_Tumor_*, CFPac_Tumor_* in evidence/pdresult_studydefinition.xml (SQLite page of the deposited .pdResult, fetched with an HTTP Range request); summarised in evidence/pdresult_factor_map.tsv",
+    "cellosaurus-bxpc3": "CVCL_0186 BxPC-3"
+   }
+  },
+  {
+   "id": "factor-treatment",
+   "location": "factor value[treatment] rows 1-18",
+   "value": "same as characteristics[treatment]: doxycycline (rows 4-6, 10-12, 16-18); not applicable (rows 1-3, 7-9, 13-15)",
+   "source_ids": [
+    "paper",
+    "pdresult"
+   ],
+   "evidence": "The paper's compared variable is doxycycline-inducible shAP2M1 vs shCTRL: tumours with and without doxycycline are compared. Declared as a factor with the same values as its characteristic; the SPQC rows carry `not applicable`.",
+   "locators": {
+    "paper": "Results and Fig. 4: +/- doxycycline xenograft proteomics",
+    "pdresult": "factor 'Treatment' pDox vs nDox options in evidence/pdresult_studydefinition.xml (SQLite page of the deposited .pdResult, fetched with an HTTP Range request); summarised in evidence/pdresult_factor_map.tsv"
+   }
+  }
+ ],
+ "limitations": [
+  "characteristics[xenograft] was not declared. The omission is not forced by the vocabulary - TERMS.tsv lists xenograft (EFO:0003942) as free text with both allow_not_available and allow_not_applicable true - but by the active template set: the column is not part of human v1.1.0 and the specimen class is already carried by characteristics[material type] ('tissue' on the 18 tumour rows, 'organism part' on the 3 serum-pool rows) and characteristics[sample type]. What the table must not hide is the specimen nature: the 18 'tumour' rows are xenografts (5 x 10^6 BXPC-3/PANC-1/CFPAC-1 cells transplanted into the flank of Fox Chase SCID/Beige mice, 6-8 weeks old, paper Methods 'Xenograft transplant'), so characteristics[organism] 'Homo sapiens', [age] and [sex] describe the human cell-line donor and not the mouse host, which contributes the growth environment only and no annotated sample. Rows 19-21 are a human serum pool, not a xenograft.",
+  "characteristics[spiked compound] was not declared even though the samples were spiked: the paper gives undigested bovine casein at 100 or 200 fmol/ug protein, PRIDE's sample protocol gives 'either 1 or 2 pmol', and no per-run amount is deposited, so no per-run value could be written.",
+  "The species of the serum pool behind sample 71717 is stated by no source (paper, PRIDE record, study definition); `Homo sapiens` is written for all 21 rows, which is certain for the 18 tumour rows only.",
+  "No result table of the deposited search (the 47 GB .pdResult's peptide/protein tables, or an export) was downloaded; the run-to-group mapping comes from the .pdResult's own study definition and factor map, which is the deposit's primary metadata.",
+  "The paper has no supplementary table that could be read (Supplementary Data 4 was unreachable: Springer returned 503, Europe PMC 520 and the OA API 404), so the per-run design rests on the deposited .pdResult rather than on the authors' sample sheet.",
+  "comment[dissociation method], comment[collision energy] and comment[precursor mass tolerance] rest on the deposited Protein Discoverer workflow. That workflow contains a second search node (MS Amanda) with a 5 ppm precursor tolerance that did not produce the deposited result; the Sequest HT node named by the paper carries 2 ppm / 0.8 Da, and those are the values written.",
+  "PRIDE's structured organism-part field (BTO:0000214 'Cell culture') describes the whole submission, which also contains cell-culture samples ('BXPC3 Cell and Tumor'); only the 18 tumour runs and the 3 serum-pool injections are deposited, so the field does not describe these runs.",
+  "The three SPQC rows are `not available` in characteristics[cell type] because TERMS.tsv forbids `not applicable` there; the column was required to carry the cell-line factors of the 18 tumour rows.",
+  "ftp.pride.ebi.ac.uk was unreachable from the repair context (HTTPS probe 000), so the deposited .pdResult could not be re-read: comment[ms1 scan range] rests on the first 1 MiB of the result that an earlier run range-read (kept at revised/downloads/ID71687_01_FSN20357_6049_081122.pdResult.first1MB.bin) and that the reviewer independently re-read (126 x 'Full ms [197.0777-1500.0000]', three FAIMS CVs). That header exposes one instrument method; the 21 runs are written with that one value because the paper describes a single LC-MS/MS method and every run was acquired on the same instrument.",
+  "`sdrf-tools reconcile` still exits 1 on this SDRF with BLOCKER organism_contradicted ('the record names only Bos taurus'): the only non-human species word in the deposit is the spike-in reagent 'undigested bovine casein', which the tool's reagent strip-list does not cover. The adjudication is recorded as a conflict on the 'organism' claim and no SDRF value was changed for it; the finding is a false positive of the tool, not a defect of the file."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[biological replicate]",
+   "reason": "The deposit names the tumours of a treatment arm only by Protein Discoverer sample id (PD factor 'BiologicalReplicate' = 71687, 71688, ...); the ordinals 1-3 written here are assigned in ascending sample-id order within each arm and are not stated by a source. Each tumour is an independent transplant, so they are distinct biological samples regardless of the ordinal.",
+   "candidate_sources": [
+    "the authors' sample sheet (Supplementary Data 4, unreachable)"
+   ]
+  },
+  {
+   "column": "characteristics[organism]",
+   "reason": "Homo sapiens is certain for the 18 tumour rows (human cell lines and human search database) but no source states the species of the pooled serum used for the 3 SPQC runs.",
+   "candidate_sources": [
+    "the .raw file sample information",
+    "the submitting laboratory's SOP"
+   ]
+  },
+  {
+   "column": "characteristics[age]",
+   "reason": "61Y (rows 1-6), 56Y (rows 7-12) and 26Y (rows 13-18) are the cell-line donors' ages from Cellosaurus (CVCL_0186/CVCL_0480/CVCL_1119). They describe the donor of the line, not the 6-8 week old Fox Chase SCID/Beige xenograft host the tumours grew in, and no source gives the age of the material itself. The column is kept because the sample that enters the SDRF is the human tumour material (see the xenograft limitation).",
+   "candidate_sources": [
+    "Cellosaurus CVCL_0186/CVCL_0480/CVCL_1119 (used)",
+    "the authors' sample sheet"
+   ]
+  },
+  {
+   "column": "characteristics[sex]",
+   "reason": "female (rows 1-6) and male (rows 7-18) are the cell-line donors' sexes from Cellosaurus (CVCL_0186 female, CVCL_0480/CVCL_1119 male), not the sex of the xenograft mice; the paper says both male and female mice were used and does not say which host carried which tumour. Sourced from the line, not the host, as for characteristics[age].",
+   "candidate_sources": [
+    "Cellosaurus CVCL_0186/CVCL_0480/CVCL_1119 (used)"
+   ]
+  },
+  {
+   "column": "characteristics[organism part]",
+   "reason": "For rows 19-21 the paper says only 'Serum Pooled Quality Control'; `blood serum` (UBERON:0001977) is the closest the vocabulary offers and assumes the pool is serum and not plasma.",
+   "candidate_sources": [
+    "the paper's Supplementary Data 4",
+    "the .raw file sample information"
+   ]
+  }
+ ]
+}

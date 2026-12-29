@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD052642.sdrf.tsv",
- "artifact_sha256": "a434474e92e2102c3702e985466e43d6acb8ea82ec1d3f1188b802e35cb51e3e",
+ "artifact_sha256": "a3daeb87e7623465067f258e92ba70b3b476b4c25db2beef32a2de3394f62627",
  "dataset": "PXD052642",
  "sources": [
   {
@@ -39,6 +39,12 @@
    "kind": "supplementary",
    "location": "NIHMS2006751-supplement-1.pdf: supplemental figures (saved as evidence/suppl/s1.pdf)",
    "sha256": "14bfd9007bbf66d3f7a45db173f13ba7c44123da209ab9a7d6e258d6aaa32ee2"
+  },
+  {
+   "id": "peptides",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/12/PXD052642/identifiedPeptides.Data (saved as evidence/identifiedPeptides.Data)",
+   "sha256": "e15fdf00692f6b85a12c427d7845d55ca9fccbdff98f6eb113b5682998b54431"
   },
   {
    "id": "raw",
@@ -204,9 +210,10 @@
    "location": "characteristics[disease] rows 1-12",
    "value": "triple-negative breast carcinoma",
    "source_ids": [
-    "paper"
+    "paper",
+    "jax"
    ],
-   "evidence": "Every mouse carries the TNBC PDX; vehicle marks the treatment, not a healthy control."
+   "evidence": "The paper calls TM01278 a TNBC PDX; the model page gives the histology, invasive ductal carcinoma of the breast. Every mouse carries the TNBC PDX; vehicle marks the treatment, not a healthy control."
   },
   {
    "id": "characteristics-material-type",
@@ -311,8 +318,8 @@
    "evidence": "Patient, Sex: Female."
   },
   {
-   "id": "characteristics-host-animal",
-   "location": "characteristics[host animal] rows 1-12",
+   "id": "characteristics-host-subject-id",
+   "location": "characteristics[host subject id] rows 1-12",
    "value": "617-653",
    "source_ids": [
     "files",
@@ -504,9 +511,43 @@
    "location": "comment[analyzer] rows 1-12",
    "value": "time-of-flight",
    "source_ids": [
-    "raw"
+    "raw",
+    "paper",
+    "pride"
    ],
-   "evidence": "Analyzer of the timsTOF fleX; the FT-ICR of the paper did not produce these files."
+   "evidence": "Analyzer of the timsTOF fleX, which wrote all 12 runs.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "locator": "GlobalMetadata InstrumentName and AcquisitionSoftware, 12 of 12 runs",
+      "value": "time-of-flight"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Mass spectrometry imaging via MALDI FT-ICR",
+      "value": "Fourier transform ion cyclotron resonance"
+     },
+     {
+      "source_id": "pride",
+      "locator": "sampleProcessingProtocol",
+      "value": "Fourier transform-ion cyclotron resonance (ICR)"
+     }
+    ],
+    "chosen": "time-of-flight",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "Fourier transform ion cyclotron resonance"
+     },
+     {
+      "source_id": "pride",
+      "value": "Fourier transform-ion cyclotron resonance (ICR)"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   }
   },
   {
    "id": "comment-linescan-sequence",
@@ -615,14 +656,14 @@
    "evidence": "'Carnoys solution (three times for three minutes each)'; xylene, ethanol series and buffer rinses surround it."
   },
   {
-   "id": "comment-on-tissue-digestion-enzyme",
-   "location": "comment[on-tissue digestion enzyme] rows 1-12",
-   "value": "collagenase type III",
+   "id": "comment-cleavage-agent-details",
+   "location": "comment[cleavage agent details] rows 1-12",
+   "value": "NT=collagenase type III",
    "source_ids": [
     "paper",
     "pride"
    ],
-   "evidence": "Free text: the imaging template has no enzyme column and the ontologies have no term for this enzyme."
+   "evidence": "'Collagenase type III was sprayed' on the sections (Methods); PRIDE: 'collagenase type III application'. PSI-MS has no collagenase term, so no accession is given; NCIT:C17559 is the wider term Collagenase."
   },
   {
    "id": "factor-value-treatment",
@@ -637,12 +678,12 @@
  ],
  "limitations": [
   "The deposited raw files are timsTOF fleX runs. The paper and the PRIDE protocol describe a scimaX FT-ICR; those files are not in this deposit. Instrument, analyzer, m/z range and laser shots follow the raw files.",
-  "The LC-MS/MS runs of the paper (Orbitrap Fusion Lumos) are in MSV000094776, not here.",
+  "The LC-MS/MS runs of the paper (Orbitrap Fusion Lumos) are not in this deposit. The paper names MSV000094776 as its second deposit.",
   "sdrf-tools reconcile reports disease_on_control_runs for the Vehicle runs. This is a false positive: vehicle-treated mice carry the same TNBC PDX tumor.",
   "The sections also hold mouse stroma. The host species is given in characteristics[xenograft]; PRIDE lists Mus musculus as the organism.",
   "Age and sex are those of the patient of the PDX model, not of the mice.",
-  "Section thickness and slide type are not given for the imaging sections.",
-  "identifiedPeptides.Data (18 MB, category SEARCH) is also deposited. It is a search result, not a run, and was not used."
+  "The deposit also holds identifiedPeptides.Data (18 MB, category SEARCH). It is a binary peptide list, not a run. It was opened and holds peptide sequences but no run or sample names, so it supports no SDRF value.",
+  "Section thickness and slide type are not given for the imaging sections."
  ],
  "uncertainties": [
   {
@@ -653,7 +694,7 @@
    ]
   },
   {
-   "column": "characteristics[host animal]",
+   "column": "characteristics[host subject id]",
    "reason": "The number is read from file and column names; no source calls it an animal number.",
    "candidate_sources": [
     "data-s4",
@@ -673,40 +714,13 @@
    "location": "sdrf-tools curated (GitHub listing of the community repository)",
    "reason": "other",
    "note": "the listing was truncated by GitHub",
-   "fallback": "local checkout of main: no folder for this accession in datasets/ or sandbox/"
-  }
- ],
- "blockers": [
+   "fallback": "local checkout of main: only the earlier draft of this file, in sandbox/"
+  },
   {
-   "reason": "failed-review",
-   "detail": "The draft SDRF failed two independent review rounds. Open findings of round 2: (1) characteristics[host animal] and (2) comment[on-tissue digestion enzyme] are not registered column names; (3) the analyzer claim records the FT-ICR against time-of-flight disagreement only in prose; (4) the deposited identifiedPeptides.Data is not mentioned. The reviewer found the values in the two columns supported.",
-   "unblock": "Rename the first column to characteristics[host subject id] (PRIDE:0000680), move the enzyme to comment[cleavage agent details] or keep it only in the manifest, complete the manifest, then get a new independent review.",
-   "unblock_by": "curator",
-   "source_ids": [
-    "raw",
-    "paper"
-   ]
+   "location": "MassIVE MSV000094776 file list (sdrf-tools massive-files)",
+   "reason": "other",
+   "note": "connection refused from the annotation environment",
+   "fallback": "data-s4"
   }
- ],
- "blocked_note": [
-  "# PXD052642: draft, review not passed",
-  "",
-  "MALDI mass spectrometry imaging of 12 sections of the human triple-negative breast cancer xenograft TM01278",
-  "(vehicle, doxorubicin, LXG6403, combination; 3 tumors each).",
-  "",
-  "The draft passes `parse_sdrf validate-sdrf`, but failed two independent review rounds. Round 1 asked for the age and",
-  "sex of the patient (now filled in from the model page). Round 2 left two findings on the SDRF:",
-  "",
-  "- `characteristics[host animal]` is not a registered column. Suggested: `characteristics[host subject id]` (PRIDE:0000680), same values.",
-  "- `comment[on-tissue digestion enzyme]` is not a registered column. Suggested: `comment[cleavage agent details]`, or drop it.",
-  "  PSI-MS has no term for collagenase type III.",
-  "",
-  "Two smaller findings concern the evidence manifest (`conflict` for the analyzer, mention of `identifiedPeptides.Data`).",
-  "The reviewer found the sample map, the groups and the acquisition values supported.",
-  "",
-  "Note for reuse: the paper and PRIDE describe a scimaX FT-ICR. All 12 deposited raw files were written by a timsTOF fleX.",
-  "",
-  "To unblock: rename the two columns, complete the manifest, get a new independent review, move the folder to `datasets/`.",
-  ""
  ]
 }

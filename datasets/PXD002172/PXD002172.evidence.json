@@ -1,24 +1,656 @@
 {
   "schema_version": 1,
-  "artifact": "PXD002172.sdrf.tsv",
+  "artifact": "datasets/PXD002172/PXD002172.sdrf.tsv",
   "dataset": "PXD002172",
   "sources": [
     {
-      "id": "sdrf-templates-ms-proteomics-2.0.0",
+      "id": "massive",
+      "kind": "repository",
+      "location": "https://massive.ucsd.edu/ProteoSAFe/proxi/v0.1/datasets/MSV000080762"
+    },
+    {
+      "id": "massive_params",
+      "kind": "repository",
+      "location": "https://massive.ucsd.edu/ProteoSAFe/DownloadResultFile?file=f.MSV000080762/ccms_parameters/params.xml&forceDownload=true"
+    },
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD002172"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1038/ncomms12436"
+    },
+    {
+      "id": "supp",
+      "kind": "supplementary",
+      "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4990699/supplementaryFiles"
+    },
+    {
+      "id": "design",
+      "kind": "data-repository",
+      "location": "https://doi.org/10.6084/m9.figshare.4888139"
+    },
+    {
+      "id": "mq",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/08/PXD002172/MaxQuantOutput.tar.gz"
+    },
+    {
+      "id": "raw_enrich",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/08/PXD002172/20131226_QE5_UPLC10_RJC_COLLAB_AU_pEnrich_R01_E01_01.raw"
+    },
+    {
+      "id": "raw_prot",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/08/PXD002172/20131226_QE5_UPLC10_RJC_COLLAB_AU_pProt_R03_E02.raw"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "https://www.cellosaurus.org/CVCL_0291"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/"
+    },
+    {
+      "id": "spec",
       "kind": "specification",
-      "location": "https://github.com/bigbio/sdrf-templates/tree/main/ms-proteomics/2.0.0"
+      "location": "https://github.com/bigbio/proteomics-metadata-standard"
     }
   ],
   "claims": [
     {
-      "id": "template-2.0.0",
-      "location": "comment[sdrf version], comment[sdrf template]",
+      "location": "source name rows 1-72",
+      "value": "Scr#1-3_mixE01, Scr#1-3_mixE02, mir625#7-9, mir625+Ox#4-6, mir625+Ox#10-12, Scr+Ox#13-15",
+      "source_ids": [
+        "design",
+        "spec"
+      ],
+      "evidence": "Culture identifiers from the Light/Medium/Heavy columns of Figshare experimentalDesign.txt (15 cultures). Each Scr#n culture is the shared SILAC light reference across both parallel mixtures E01 and E02 of replicate n, so it takes one source name per mixture (Scr#n_mixE01 / Scr#n_mixE02; 18 source names) while characteristics[culture identifier] (Scr#1..3) and characteristics[biological replicate] (1..3) link the two entries to one biological culture. Revalidation of merged Scr#n source names confirmed an irreconcilable structural invariant conflict: (1) keeping technical replicate 1/2 fails sdrf-tools structure (exit 1, duplicate-row-coordinate on 12 rows), refuses sdrf-tools build, and causes parse_sdrf convert-openms to overwrite SILAC mixture E02 with E01 in MSstats_Condition; (2) assigning technical replicate 3/4 on E02 Light rows fails both sdrf-tools structure (exit 1, technical-replicate-varies-within-file on 12 files) and parse_sdrf convert-openms (exit 1); (3) omitting comment[technical replicate] fails both sdrf-tools structure (exit 1, duplicate-row-coordinate on 27 rows) and parse_sdrf convert-openms (exit 1). Therefore the shared-reference per-mixture source-name convention (sdrf-annotate validation.md and tools/structure.py check_one_technical_replicate_per_file) is required."
+    },
+    {
+      "location": "characteristics[organism] rows 1-72",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "massive",
+        "pride",
+        "paper",
+        "cellosaurus"
+      ],
+      "evidence": "Human colorectal cancer cell line HCT116 (NCBITaxon:9606)."
+    },
+    {
+      "location": "characteristics[organism part] rows 1-72",
+      "value": "colon",
+      "source_ids": [
+        "cellosaurus",
+        "paper",
+        "pride"
+      ],
+      "evidence": "HCT 116 (CVCL_0291) is derived from colon (UBERON:0001155); the PRIDE deposit dropdown 'Cell culture' is not an organism part.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "value": "Cell culture"
+          },
+          {
+            "source_id": "cellosaurus",
+            "value": "colon"
+          }
+        ],
+        "chosen": "colon",
+        "status": "resolved",
+        "rule": "sample",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Cell culture"
+          }
+        ],
+        "note": "Corpus rule: tissue of origin of the cell line."
+      }
+    },
+    {
+      "location": "characteristics[cell type] rows 1-72",
+      "value": "epithelial cell",
+      "source_ids": [
+        "cellosaurus",
+        "ols"
+      ],
+      "evidence": "Cellosaurus CVCL_0291 cross-references CLO:0003665 ('HCT 116 cell'), whose OLS definition states: 'immortal human epithelial cell line cell that was derived from some colon epithelial cell from a human patient with the disease colon carcinoma'. Mapped to CL:0000066 ('epithelial cell')."
+    },
+    {
+      "location": "characteristics[ancestry category] rows 1-72",
+      "value": "European ancestry",
+      "source_ids": [
+        "cellosaurus",
+        "ols"
+      ],
+      "evidence": "Cellosaurus CVCL_0291 donor registry records Population: 'Caucasian', which is an exact synonym of HANCESTRO:0005 (OLS canonical label 'European ancestry')."
+    },
+    {
+      "location": "characteristics[sampling site] rows 1-72",
+      "value": "colon",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus sampling site of CVCL_0291 (UBERON:0001155) as returned by sdrf-tools cellline lookup."
+    },
+    {
+      "location": "characteristics[disease] rows 1-72",
+      "value": "colon carcinoma",
+      "source_ids": [
+        "cellosaurus",
+        "paper",
+        "ols"
+      ],
+      "evidence": "Cellosaurus disease of CVCL_0291; MONDO:0002032. The paper title uses the broader phrase 'colorectal adenocarcinoma cells' for its cell line panel.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "value": "colorectal adenocarcinoma"
+          },
+          {
+            "source_id": "cellosaurus",
+            "value": "colon carcinoma"
+          }
+        ],
+        "chosen": "colon carcinoma",
+        "status": "resolved",
+        "rule": "sample",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "colorectal adenocarcinoma"
+          }
+        ],
+        "note": "Line-specific Cellosaurus disease is used over the study title."
+      }
+    },
+    {
+      "location": "characteristics[material type] rows 1-72",
+      "value": "cell line",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "All MS samples are HCT116 cell cultures."
+    },
+    {
+      "location": "characteristics[cell line] rows 1-72",
+      "value": "HCT 116 cell",
+      "source_ids": [
+        "paper",
+        "cellosaurus",
+        "ols"
+      ],
+      "evidence": "Methods: SILAC cells are HCT116.625 and HCT116.ctrl derived from HCT 116 (CVCL_0291); Cellosaurus CVCL_0291 cross-references CLO:0003665 whose OLS canonical label is 'HCT 116 cell'."
+    },
+    {
+      "location": "characteristics[cellosaurus name] rows 1-72",
+      "value": "HCT 116",
+      "source_ids": [
+        "paper",
+        "cellosaurus"
+      ],
+      "evidence": "Methods: SILAC cells are HCT116.625 and HCT116.ctrl; Cellosaurus recommended identifier is 'HCT 116'."
+    },
+    {
+      "location": "characteristics[cellosaurus accession] rows 1-72",
+      "value": "CVCL_0291",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Exact Cellosaurus accession for HCT 116."
+    },
+    {
+      "location": "characteristics[age] rows 1-72",
+      "value": "48Y",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Donor age recorded by Cellosaurus for CVCL_0291."
+    },
+    {
+      "location": "characteristics[sex] rows 1-72",
+      "value": "male",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Donor sex recorded by Cellosaurus for CVCL_0291."
+    },
+    {
+      "location": "characteristics[developmental stage] rows 1-72",
+      "value": "adult",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Inferred from donor age 48Y."
+    },
+    {
+      "location": "characteristics[cell line authentication] rows 1-72",
+      "value": "STR profiling",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods: 'The cell lines were authenticated by our in-house STR analysis'."
+    },
+    {
+      "location": "characteristics[culture medium] rows 1-72",
+      "value": "Roswell Park Memorial Institute 1640 Medium",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Methods: SILAC RPMI 1640 medium (PAA, Cat. #E15-087) with 10% dialysed FBS."
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-72",
+      "value": "1-6",
+      "source_ids": [
+        "design",
+        "paper"
+      ],
+      "evidence": "Separately labelled cultures numbered within each genotype x treatment group: Scr#1-3 -> 1-3; mir625#7-9 -> 1-3; mir625+Ox#4-6 -> 1-3 and mir625+Ox#10-12 -> 4-6 (same condition, separate cultures in heavy vs medium label); Scr+Ox#13-15 -> 1-3. Paper: each experimental condition done in triplicate. Scr#n_mixE01 and Scr#n_mixE02 carry the same number n because they are one biological culture."
+    },
+    {
+      "location": "characteristics[pooled sample] rows 1-72",
+      "value": "not pooled",
+      "source_ids": [
+        "design"
+      ],
+      "evidence": "Each SILAC channel holds one culture."
+    },
+    {
+      "location": "characteristics[genotype] rows 1-72",
+      "value": "miR-625-3p overexpression (HCT116.625) / scrambled shRNA control (HCT116.ctrl)",
+      "source_ids": [
+        "paper",
+        "design"
+      ],
+      "evidence": "'mir625' channels are HCT116.625 and 'Scr' channels are HCT116.ctrl (scramble shRNA) populations from the pSBInducer vector."
+    },
+    {
+      "location": "factor value[genotype] rows 1-72",
+      "value": "miR-625-3p overexpression (HCT116.625) / scrambled shRNA control (HCT116.ctrl)",
+      "source_ids": [
+        "paper",
+        "design"
+      ],
+      "evidence": "'mir625' channels are HCT116.625 and 'Scr' channels are HCT116.ctrl (scramble shRNA) populations from the pSBInducer vector."
+    },
+    {
+      "location": "characteristics[treatment] rows 1-72",
+      "value": "oxaliplatin / untreated control",
+      "source_ids": [
+        "paper",
+        "design"
+      ],
+      "evidence": "'+Ox' cultures were exposed to oxaliplatin; the others received no drug (all were doxycycline induced)."
+    },
+    {
+      "location": "factor value[treatment] rows 1-72",
+      "value": "oxaliplatin / untreated control",
+      "source_ids": [
+        "paper",
+        "design"
+      ],
+      "evidence": "'+Ox' cultures were exposed to oxaliplatin; the others received no drug (all were doxycycline induced)."
+    },
+    {
+      "location": "characteristics[compound] '+Ox' rows",
+      "value": "oxaliplatin",
+      "source_ids": [
+        "paper",
+        "design"
+      ],
+      "evidence": "Oxaliplatin on '+Ox' cultures; not applicable otherwise."
+    },
+    {
+      "location": "characteristics[dose] '+Ox' rows",
+      "value": "16 uM",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods: SILAC triplicates exposed to 16 uM oxPt."
+    },
+    {
+      "location": "characteristics[exposure duration] '+Ox' rows",
+      "value": "30 minute",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Results and Figure 8: phosphoproteome response after 30 min of 16 uM oxPt."
+    },
+    {
+      "location": "characteristics[gene induction] rows 1-72",
+      "value": "doxycycline hyclate 50 ng/ml for 48 h",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods: cells induced with 50 ng/ml doxycycline hyclate for 48 or 72 h before oxPt; Results: phosphoproteome after 48 h of increased miR-625-3p. Applied to control and overexpressing cultures."
+    },
+    {
+      "location": "characteristics[enrichment process] pEnrich rows 1-54 (not applicable on pProt rows)",
+      "value": "enrichment of phosphorylated protein",
+      "source_ids": [
+        "design",
+        "paper"
+      ],
+      "evidence": "pEnrich runs are TiO2 phosphopeptide-enriched (EFO:0010806, the available PRIDE/EFO child term); pProt runs are unenriched whole proteome."
+    },
+    {
+      "location": "factor value[enrichment process] pEnrich rows 1-54 (not applicable on pProt rows)",
+      "value": "enrichment of phosphorylated protein",
+      "source_ids": [
+        "design",
+        "paper"
+      ],
+      "evidence": "pEnrich runs are TiO2 phosphopeptide-enriched (EFO:0010806, the available PRIDE/EFO child term); pProt runs are unenriched whole proteome."
+    },
+    {
+      "location": "characteristics[culture identifier] rows 1-72",
+      "value": "15 culture identifiers (Scr#1-3, mir625#7-9, mir625+Ox#4-6, mir625+Ox#10-12, Scr+Ox#13-15)",
+      "source_ids": [
+        "design"
+      ],
+      "evidence": "Verbatim culture identifiers from the Light/Medium/Heavy columns of Figshare experimentalDesign.txt; links Scr#n_mixE01 and Scr#n_mixE02 as the same Scr#n reference culture."
+    },
+    {
+      "location": "characteristics[sample group] rows 1-72",
+      "value": "SILAC mixture E01 / SILAC mixture E02",
+      "source_ids": [
+        "design",
+        "paper"
+      ],
+      "evidence": "Experiment column of experimentalDesign.txt (1 = E01, 2 = E02, matching the file names). Paper Figure 6a describes two parallel triple-SILAC setups (EXP1, EXP2). This is the mixture (blocking) variable, not a biological treatment."
+    },
+    {
+      "location": "factor value[sample group] rows 1-72",
+      "value": "SILAC mixture E01 / SILAC mixture E02",
+      "source_ids": [
+        "design",
+        "paper"
+      ],
+      "evidence": "Experiment column of experimentalDesign.txt (1 = E01, 2 = E02, matching the file names). Paper Figure 6a describes two parallel triple-SILAC setups (EXP1, EXP2). This is the mixture (blocking) variable, not a biological treatment."
+    },
+    {
+      "location": "assay name rows 1-72",
+      "value": "24 .raw file stems",
+      "source_ids": [
+        "pride",
+        "massive_params",
+        "design"
+      ],
+      "evidence": "24 RAW files in PXD002172; MassIVE params.xml imports the same 24 files; experimentalDesign.txt lists all 24."
+    },
+    {
+      "location": "comment[data file] rows 1-72",
+      "value": "24 .raw file stems",
+      "source_ids": [
+        "pride",
+        "massive_params",
+        "design"
+      ],
+      "evidence": "24 RAW files in PXD002172; MassIVE params.xml imports the same 24 files; experimentalDesign.txt lists all 24."
+    },
+    {
+      "location": "technology type rows 1-72",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Fixed by the ms-proteomics template."
+    },
+    {
+      "location": "comment[label] rows 1-72",
+      "value": "SILAC light / SILAC medium / SILAC heavy",
+      "source_ids": [
+        "design",
+        "paper",
+        "mq"
+      ],
+      "evidence": "Figshare experimentalDesign.txt gives culture per channel per file; MaxQuantOutput/summary.txt (extracted from PXD002172 MaxQuantOutput.tar.gz compressed byte range 123,000,000-132,000,000, 14,671 bytes) reports Multiplicity=3, Max. labeled AAs=3, Labels0=(empty), Labels1=Arg6;Lys4, Labels2=Arg10;Lys8 on all 24/24 RAW file rows."
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-72 (pProt rows carry 1; pEnrich rows carry 1-3)",
+      "value": "proteome run is unfractionated (1)",
+      "source_ids": [
+        "design",
+        "paper",
+        "mq"
+      ],
+      "evidence": "Three sequential TiO2 enrichments of each mix are fractions 1-3 (design column Phosphoenrichment; evidence.txt Fraction 1-3). Whole-proteome runs are single-shot.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "mq",
+            "value": "proteome run is fraction 4 of experiment R<n>-E<m>"
+          },
+          {
+            "source_id": "design",
+            "value": "proteome run is unfractionated (1)"
+          }
+        ],
+        "chosen": "proteome run is unfractionated (1)",
+        "status": "resolved",
+        "rule": "design",
+        "rejected": [
+          {
+            "source_id": "mq",
+            "value": "proteome run is fraction 4 of experiment R<n>-E<m>"
+          }
+        ],
+        "note": "The MaxQuant run grouped pProt as fraction 4 of the same experiment; physically it is a separate unenriched preparation and is kept apart to avoid merging proteome and phosphopeptide quantities."
+      }
+    },
+    {
+      "location": "comment[technical replicate] rows 1-72",
+      "value": "1-2",
+      "source_ids": [
+        "design",
+        "spec"
+      ],
+      "evidence": "Measurement series within one source name: 1 = phosphopeptide-enriched runs, 2 = whole-proteome run. Constant within each raw file and contiguous within each source name. The numbers keep the two preparations apart in the row coordinate; they are not re-injections of one preparation."
+    },
+    {
+      "location": "comment[instrument] rows 1-72",
+      "value": "NT=Q Exactive;AC=MS:1001911",
+      "source_ids": [
+        "raw_enrich",
+        "raw_prot",
+        "paper",
+        "pride",
+        "mq"
+      ],
+      "evidence": "Raw headers report Q Exactive - Orbitrap MS; MaxQuantOutput/summary.txt reports Instrument='Q Exactive' on all 24/24 RAW file rows; Methods and PRIDE record agree."
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-72",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "raw_enrich",
+        "raw_prot",
+        "paper"
+      ],
+      "evidence": "Full MS / dd-MS2 TopN methods (Top10 enriched, Top12 proteome)."
+    },
+    {
+      "location": "comment[dissociation method] rows 1-72",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw_enrich",
+        "raw_prot",
+        "paper"
+      ],
+      "evidence": "Q Exactive HCD with NCE settings in the method."
+    },
+    {
+      "location": "comment[collision energy] pEnrich rows 1-54",
+      "value": "28% NCE",
+      "source_ids": [
+        "raw_enrich",
+        "paper"
+      ],
+      "evidence": "Embedded method NCE 28 (inspected enriched RAW headers); Methods state NCE 28 for all phosphopeptide-enriched samples."
+    },
+    {
+      "location": "comment[collision energy] pProt rows 55-72",
+      "value": "25% NCE",
+      "source_ids": [
+        "raw_prot",
+        "paper"
+      ],
+      "evidence": "Embedded method NCE 25 (inspected proteome RAW headers); Methods state NCE 25 for all proteome samples."
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-72",
+      "value": "Lys-C + Trypsin",
+      "source_ids": [
+        "paper",
+        "pride",
+        "mq"
+      ],
+      "evidence": "Methods and PRIDE sampleProcessingProtocol: LysC pre-digestion (1:100 w/w, 3 h) followed by overnight trypsin (1:100 w/w). MaxQuantOutput/summary.txt (bytes 123-132 MB of MaxQuantOutput.tar.gz) records search enzyme 'D.P;Trypsin/P' (Specific, max missed cleavages 3) across all 24/24 RAW file rows.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "value": "Lys-C + Trypsin"
+          },
+          {
+            "source_id": "mq",
+            "value": "D.P;Trypsin/P search specificity"
+          }
+        ],
+        "chosen": "Lys-C + Trypsin",
+        "status": "resolved",
+        "rule": "preparation",
+        "rejected": [
+          {
+            "source_id": "mq",
+            "value": "D.P;Trypsin/P search specificity"
+          }
+        ],
+        "note": "The column records the physical digestion reagents used; the MaxQuant search rule (D.P;Trypsin/P) is reported in limitations."
+      }
+    },
+    {
+      "location": "comment[fragment mass tolerance] rows 1-72",
+      "value": "20 ppm",
+      "source_ids": [
+        "mq"
+      ],
+      "evidence": "MaxQuantOutput/parameters.txt (1,784 bytes, extracted from PXD002172 MaxQuantOutput.tar.gz at compressed byte range 231,000,000-236,000,000 and verified via sdrf-tools search-params and dual-zdict byte-invariance check): verbatim lines 'MS/MS tol. (FTMS)\\t20 ppm', 'MS/MS tol. (ITMS)\\t0.5 Da', 'MS/MS tol. (TOF)\\t0.1 Da', 'MS/MS tol. (Unknown)\\t0.5 Da' (MaxQuant v1.4.1.4; Fasta file 'E:\\Fasta\\HUMAN.fasta'). Q Exactive acquires MS2 spectra in the Orbitrap (FTMS), confirming 20 ppm across all 24 runs."
+    },
+    {
+      "location": "comment[reduction reagent] rows 1-72",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods: reduced in 1 mM dithiothreitol."
+    },
+    {
+      "location": "comment[alkylation reagent] rows 1-72",
+      "value": "NT=Chloroacetamide (ClAA);AC=PRIDE:0000600",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods: alkylation with 5 mM chloroacetamide."
+    },
+    {
+      "location": "comment[modification parameters] rows 1-72 (Carbamidomethyl, Oxidation, Acetyl, Gln->pyro-Glu, SILAC labels)",
+      "value": "Fixed: Carbamidomethyl (C); Variable: Oxidation (M), Acetyl (Protein N-term), Gln->pyro-Glu (Q, Any N-term), Label:2H(4) (K), Label:13C(6) (R), Label:13C(6)15N(2) (K), Label:13C(6)15N(4) (R)",
+      "source_ids": [
+        "mq",
+        "paper",
+        "spec"
+      ],
+      "evidence": "Verified directly from PXD002172 MaxQuantOutput.tar.gz via dual-zdict byte-invariant extraction: (1) MaxQuantOutput/parameters.txt (compressed range 231,000,000-236,000,000, 1,784 bytes): 'Fixed modifications\\tCarbamidomethyl (C)', 'Modifications included in protein quantification\\tAcetyl (Protein N-term);Gln->pyro-Glu;Oxidation (M)'; (2) MaxQuantOutput/summary.txt (compressed range 123,000,000-132,000,000, 14,671 bytes): all 24/24 RAW file rows (18 pEnrich + 6 pProt) report 'Variable modifications\\tAcetyl (Protein N-term);Gln->pyro-Glu;Oxidation (M);Phospho (STY)', 'Multiplicity\\t3', 'Max. labeled AAs\\t3', 'Labels0\\t' (empty), 'Labels1\\tArg6;Lys4', 'Labels2\\tArg10;Lys8'. Per SDRF-Proteomics v2.0.0 (silac-label-mods pattern and sdrf-tools search-params MaxQuant SILAC parser), SILAC isotope labels Arg6 (UNIMOD:188), Lys4 (UNIMOD:481), Arg10 (UNIMOD:267), and Lys8 (UNIMOD:259) carry MT=Variable on every row of multiplexed SILAC runs because light, medium, and heavy states coexist in each raw file."
+    },
+    {
+      "location": "comment[modification parameters] rows 1-72 (Phospho S,T,Y)",
+      "value": "Phospho (STY) searched on all 24 runs",
+      "source_ids": [
+        "mq",
+        "paper"
+      ],
+      "evidence": "MaxQuantOutput/summary.txt (compressed range 123,000,000-132,000,000 of PXD002172 MaxQuantOutput.tar.gz, 14,671 bytes, verified dual-zdict invariant across all 24/24 RAW file rows — 18 pEnrich and 6 pProt) lists verbatim 'Variable modifications\\tAcetyl (Protein N-term);Gln->pyro-Glu;Oxidation (M);Phospho (STY)' on every run including all 6 pProt runs; MaxQuantOutput/parameters.txt lists 'Site tables\\tOxidation (M)Sites.txt;Phospho (STY)Sites.txt'.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "value": "Phospho (STY) only for phosphoproteome data"
+          },
+          {
+            "source_id": "mq",
+            "value": "Phospho (STY) searched on all 24 runs"
+          }
+        ],
+        "chosen": "Phospho (STY) searched on all 24 runs",
+        "status": "resolved",
+        "rule": "search",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "Phospho (STY) only for phosphoproteome data"
+          }
+        ],
+        "note": "Deposited MaxQuantOutput/summary.txt confirms Phospho (STY) in Variable modifications on all 24/24 RAW files (18 pEnrich + 6 pProt) and outranks Methods/PRIDE prose under rule: search."
+      }
+    },
+    {
+      "location": "comment[sdrf version] rows 1-72",
       "value": "v2.0.0",
       "source_ids": [
-        "sdrf-templates-ms-proteomics-2.0.0"
+        "spec"
       ],
-      "evidence": "The current add-on templates extend sample-metadata and ms-proteomics 2.0.0; the SDRF declares spec version v2.0.0 and ms-proteomics v2.0.0. Other templates keep their declared versions."
+      "evidence": "SDRF-Proteomics specification 2.0.0."
+    },
+    {
+      "location": "comment[sdrf template] rows 1-72",
+      "value": "ms-proteomics v2.0.0, human v1.1.0, cell-lines v1.1.0, oncology-metadata v1.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Human colorectal cancer cell line DDA MS study."
+    },
+    {
+      "location": "comment[sdrf annotation tool] rows 1-72",
+      "value": "NT=sdrf-skills;VV=v0.3.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Annotation tool and plugin version."
     }
   ],
-  "artifact_sha256": "489893b7e0941343c12aea39a4a871e1e20a7040f8867031723fb0a5b7c1fcb3"
+  "limitations": [
+    "Canonical ProteomeXchange accession PXD002172 (MassIVE mirror alias MSV000080762). This annotation updates datasets/PXD002172/PXD002172.sdrf.tsv in place (21 -> 62 columns) rather than adding a duplicate MSV000080762 directory; MSV000080762 is retained as the MassIVE alias.",
+    "MSV000080762 is the MassIVE import of PXD002172. MassIVE lists converted mzML under ccms_peak; comment[data file] names the original 24 RAW files, which are downloadable from PRIDE PXD002172.",
+    "Each Scr#n light reference culture appears under two source names (Scr#n_mixE01, Scr#n_mixE02) carrying the same biological replicate (1-3) and characteristics[culture identifier] (Scr#1-3), following the shared-reference conversion convention (sdrf-annotate validation.md and tools/structure.py check_one_technical_replicate_per_file). Merging Scr#n across E01 and E02 into 15 source names fails sdrf-tools structure (duplicate-row-coordinate on 12 rows when technical replicate is 1/2, or technical-replicate-varies-within-file on 12 files + convert-openms exit 1 when E02 Light technical replicate is 3/4, or duplicate-row-coordinate on 27 rows + convert-openms exit 1 when technical replicate is omitted) and causes convert-openms to lose SILAC mixture E02 from Sample 1-3 conditions. Group by characteristics[culture identifier] when counting the 15 biological cultures.",
+    "factor value[sample group] (SILAC mixture) is a blocking variable added to separate the two parallel triple-SILAC mixtures (EXP1/E01, EXP2/E02). Tools that build conditions from all factor values will treat the mixtures separately, including the two sets of three oxaliplatin-treated miR-625-3p cultures (mir625+Ox#4-6 and #10-12); drop this factor to pool them.",
+    "comment[precursor mass tolerance] is not available: no mqpar.xml is deposited and MaxQuantOutput/parameters.txt and MaxQuantOutput/summary.txt (MaxQuant v1.4.1.4) do not record main-search precursor mass tolerance. parse_sdrf convert-openms stops on this sentinel; a temporary copy with a test-only value converted cleanly, and that test value is not in the SDRF.",
+    "The deposited MaxQuant search (MaxQuantOutput/summary.txt, bytes 123-132 MB; MaxQuantOutput/parameters.txt, bytes 231-236 MB of MaxQuantOutput.tar.gz) used enzyme rules 'D.P;Trypsin/P' with up to 3 missed cleavages against 'E:\\Fasta\\HUMAN.fasta' (paper: UniProt human, April 2012) and enabled Phospho (STY) across all 24/24 runs.",
+    "Exposure duration 30 minute and dose 16 uM come from the paper's description of the SILAC phosphoproteome; the Figshare design file marks treatment only as '+Ox'. The whole-proteome runs are of the same mixes.",
+    "Doxycycline induction time for the SILAC cultures is taken as 48 h (Methods allow 48 or 72 h; Results state 48 h for the phosphoproteome).",
+    "Instrument, DDA mode, HCD, and NCE (28 enriched, 25 proteome) were verified from embedded RAW headers (10 enriched and 2 proteome headers) and Methods; MaxQuantOutput/summary.txt confirms Q Exactive across all 24/24 RAW files.",
+    "pEnrich_R03_E02_02 has far fewer identifications (2,338 MS/MS identified, 925 peptide sequences in summary.txt) than other enriched runs; the paper reports no exclusion, so it is kept.",
+    "characteristics[cell line] uses the CLO:0003665 canonical label 'HCT 116 cell' (cross-referenced by Cellosaurus CVCL_0291); characteristics[cellosaurus name] retains the Cellosaurus recommended identifier 'HCT 116'."
+  ],
+  "unavailable": [
+    {
+      "location": "ftp://massive-ftp.ucsd.edu/x01/MSV000080762/",
+      "reason": "timeout",
+      "fallback": "pride"
+    }
+  ],
+  "artifact_sha256": "8d07728f9d53ea67c605f09d0599393cb2585a65928c9fa78a7d646797d2f4ce"
 }

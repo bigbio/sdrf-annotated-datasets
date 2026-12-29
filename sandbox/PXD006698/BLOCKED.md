@@ -17,5 +17,6 @@ What the draft SDRF rests on (80 rows, 78 baits and 2 controls):
 Not assigned: 39497.RAW, 48166.raw, 49369.raw, 50440.raw, 51990.raw. Baits of Table S2 without a run: DUSP12, DUSP21, TPTE2.
 
 Checked without finding a run list: PRIDE record, paper, Supporting Information (PDF and all eight Excel files), SEQUEST archives, headers of all 85 raw files.
+The 85 `_dta.tgz` archives (peak lists of the same spectra) were not opened, apart from the start of two.
 
 Note for reuse: the headers name four instruments (Orbitrap Elite, Velos Pro, LTQ Velos, Orbitrap Velos Pro), against LTQ Orbitrap Velos in PRIDE.

@@ -1,0 +1,5 @@
+# PXD025488 — source contradiction prevents a reliable SDRF
+
+The deposited file list has five `.wiff` raw files named for NT, SS, AAS, LeuS, and AllS. The linked [article](https://doi.org/10.3389/fvets.2021.685548) maps those groups and says that three biological replicates were pooled per group (Methods, “Phosphoproteomics Profiling”). However, the paper reports a Q Exactive HF instrument and describes an unlabeled analysis; PRIDE's project record registers a Q TRAP and iTRAQ. Q Exactive HF cannot produce `.wiff`, and iTRAQ requires a per-run channel map that neither the deposit nor paper provides. An SDRF that selects either account without resolving this discrepancy would be unsafe. Request the original acquisition method and any iTRAQ channel-to-sample key from the submitters.
+
+Sources: PRIDE project `https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD025488`; deposited files `https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD025488/files`; article DOI `10.3389/fvets.2021.685548`.

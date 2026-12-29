@@ -1,0 +1,7 @@
+Reason: no-channel-map. The TMTpro 16-plex channel-to-sample assignment for the 10 deposited raw files is not published or deposited, nor is the relation of the 10 files to plexes or biological replicates.
+Unblock: the submitter provides, for each raw file, the sample in each TMTpro channel (bacterial growth condition, days post infiltration, plant replicate, or the pooled common channel).
+
+Checked:
+- PRIDE record and file list: 10 raw files (s20-041-JGM_Nick_TMT_Sample1-10) and MaxQuant .ser tables; no design, sample sheet or annotation file. summary.ser lists the raw files and search settings; no sample names were seen in it, parameters.ser or the strings of proteinGroups.ser.
+- Paper (PMC11258984, full text): 15 individual samples plus one common (pooled) channel per 16-plex; factors are shake flask or bioreactor and 0, 1, 3, 7 dpi, with eight plant replicates per condition. No channel table. The meaning of "TMT_Sample1..10" is not stated, and 10 plexes of 15 samples would not match 2 x 4 x 8 = 64 samples without an unstated re-injection, fractionation or other scheme.
+- Supplements (Europe PMC supplementaryFiles): the download repeatedly failed or was cut off; only the Figure S1 document was read. The captions in the full text name Figure S1, Figure S2, Table S1 (defence response proteins) and Table S2 (apoplastic proteases); none is described as a sample or channel map. The publisher page refused the request (HTTP 403).

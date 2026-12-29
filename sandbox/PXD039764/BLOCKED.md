@@ -1,0 +1,14 @@
+# PXD039764 annotation blocked
+
+PXD039764 (RL95-2 endometrial cell extracellular vesicles under hormone treatment, Biomolecules 2023, doi 10.3390/biom13020279, PMID 36830648, PMC9953153) is a label-free DDA study on a Q Exactive Plus. PRIDE holds 25 files (13 RAW, 12 MaxQuant outputs); the 13 RAW files are `211126_NN_Orbi3_KN_SER_G60_T85_Hart_<k>_1ug_iRT_50pg.raw` with k = 1-6, 8, 10-15 (`211129_01_..._MS_..._Hart_6` was run on another day). Hart_7 and Hart_9 are not deposited (submission type PARTIAL).
+
+The run -> sample (group) key is not available:
+- **Paper:** the Methods describe four groups (cyclodextrin control, E2 10 nM, P4 10 nM, E2P4 10 nM + 100 nM, 24 h) and "triplicates on 3 different days", but give no table, figure or sentence linking any `Hart_<k>` run or file name to a group. The paper also states elsewhere that the data was "not yet" deposited, and never names the raw files. The Fig. 4 "3 biological + 3 technical replicates" refers to NTA, not MS injections. Fig. 2 covers control EVs vs control conditioned media only. Whether the 15 numbered runs are 4 groups x 3 EV samples plus 3 conditioned-medium (or other) samples is a guess.
+- **PRIDE record:** sample/data protocols and `sampleAttributes` give only organism (human) and "cell culture"; no per-run sample table. The file list has no sample-metadata file (only MaxQuant `parameters.txt`, `summary.txt`, `evidence.txt`, `proteinGroups.txt`, etc.).
+- **MaxQuant outputs:** `Hart_<k>` numbering and injection order (file prefix `_03`, `_05`, ...) do not by themselves encode group; the FTP folder (`ftp.pride.ebi.ac.uk`, `ftp.ebi.ac.uk/pride-archive`) and the PRIDE file viewer timed out repeatedly, so `evidence.txt`/`proteinGroups.txt` headers (Experiment names) could not be read. Even if they were readable, MaxQuant experiment names normally repeat the raw file names and would not supply the group.
+
+Conflicts noted for any future attempt: PX/PRIDE instrument is Orbitrap Fusion (MS:1002416) but the paper and protocol say Q Exactive Plus; the raw header was not checked. The paper's modifications (Ox, deamidation N/Q, protein N-term acetyl variable; carbamidomethyl fixed) are consistent with the PX `modifications` list, but `parameters.txt` was not read.
+
+**Evidence checked:** PX PROXI record (`resultType=full`); PRIDE v3 `projects/PXD039764` and `files/all` (all entries carry PXD039764); PRIDE file-list page (25 files, RAW 13 / SEARCH 12); Europe PMC search on the accession (single hit, PMC9953153) and the PMC full text (Methods 2.1-2.9, Results, Data Availability).
+
+**To unblock:** the `Hart_<k>` -> group (control / E2 / P4 / E2P4, EV vs conditioned medium, replicate) key from the authors or a deposited sample sheet, or a readable `evidence.txt`/`parameters.txt` that carries it (e.g. an experiment design/ group column), plus the raw-file header to settle the instrument.

@@ -1,0 +1,1144 @@
+{
+ "schema_version": 1,
+ "artifact": "revised/PXD016218.sdrf.tsv",
+ "artifact_sha256": "5d96b6f9c1d2a033fcef16cf3e42205207eaeb83027324ae0334c899324bd90a",
+ "dataset": "PXD016218",
+ "sources": [
+  {
+   "id": "pride-record",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD016218"
+  },
+  {
+   "id": "pride-files",
+   "kind": "repository",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/11/PXD016218/ (directory index) and .../README.txt (the deposit's own file list; local copy revised/downloads/README.txt, file list reconstructed in revised/downloads/files.json)"
+  },
+  {
+   "id": "pride-search-output",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/11/PXD016218/<stem>.csv -- the 14 deposited X!Tandem result tables (local copies revised/downloads/csv/<stem>.csv)"
+  },
+  {
+   "id": "pride-mzxml",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/11/PXD016218/<stem>.mzXML, first 262144 bytes of each of the 14 files (local copies revised/downloads/mzxml_heads/<stem>.xml)"
+  },
+  {
+   "id": "uniprot",
+   "kind": "data-repository",
+   "location": "https://rest.uniprot.org/uniprotkb/<acc>.fasta for Q86TI0, O60343, P31749, O00141, Q96BR1, Q9H4A3 (local copies revised/downloads/uniprot/<acc>.fasta)"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:31816312 -- Arch Biochem Biophys 2020;679:108223, doi:10.1016/j.abb.2019.108223 (PMID 31816312); isOpenAccess=N, hasSuppl=N, no PMCID, so only the abstract is available (local copy revised/downloads/epmc.json)"
+  },
+  {
+   "id": "sdrf-spec",
+   "kind": "specification",
+   "location": "https://github.com/bigbio/sdrf-proteomics (specification, TERMS.tsv, templates ms-proteomics@v2.0.0 and human@v1.1.0, example examples/PXD042173/PXD042173.sdrf.tsv)"
+  },
+  {
+   "id": "annotator",
+   "kind": "code-repository",
+   "location": "sdrf-agentic-annotator v0.1.0dev, the pipeline run that produced this file (skills/sdrf-annotate)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "source-name",
+   "location": "source name rows 1-14",
+   "value": "PXD016218-Sample-1 .. PXD016218-Sample-14",
+   "source_ids": [
+    "annotator",
+    "pride-files"
+   ],
+   "evidence": "One source per deposited LC-MS run, named after the baseline's sample numbering. The deposit has no sample sheet, so the names are bookkeeping labels only; sample identity is carried by characteristics[kinase], characteristics[substrate] and characteristics[run series], which records the run series each file belongs to.",
+   "locators": {
+    "pride-files": "files.json: 14 entries in files[]"
+   }
+  },
+  {
+   "id": "organism",
+   "location": "characteristics[organism] rows 1-14",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride-record",
+    "uniprot",
+    "pride-search-output"
+   ],
+   "evidence": "The record lists organism NEWT:9606 Homo sapiens; every peptide of every deposited X!Tandem table matches a Homo sapiens UniProt entry (TBC1D1 Q86TI0, TBC1D4 O60343, AKT1 P31749, SGK1 O00141, SGK3 Q96BR1, WNK1 Q9H4A3): re-checked, e.g. TBCD1_AKT1_S1 has 37 of 107 unique sequences in Q86TI0.",
+   "scope": {
+    "column": "characteristics[organism]",
+    "all_rows": true,
+    "expected_rows": 14,
+    "basis": "direct"
+   },
+   "locators": {
+    "pride-record": "organisms[] = NEWT:9606",
+    "uniprot": "FASTA headers 'OS=Homo sapiens OX=9606'",
+    "pride-search-output": "e.g. csv/TBCD1_AKT1_S1.csv: 365 peptides of the dominant entry are substrings of Q86TI0"
+   }
+  },
+  {
+   "id": "organism-part",
+   "location": "characteristics[organism part] rows 1-14",
+   "value": "not applicable",
+   "source_ids": [
+    "pride-record",
+    "pride-search-output",
+    "sdrf-spec"
+   ],
+   "evidence": "The samples are cell-free in vitro kinase reactions of purified recombinant human proteins: each of the 14 search tables contains only the substrate and the kinase (2 proteins, plus a handful of cross-hits), which is incompatible with a tissue or cell-line proteome. A sample with no anatomical origin takes the reserved word 'not applicable' (material type 'synthetic'), the same form the specification's PXD042173 example uses for a non-tissue sample.",
+   "scope": {
+    "column": "characteristics[organism part]",
+    "all_rows": true,
+    "expected_rows": 14,
+    "basis": "inferred"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride-record",
+      "locator": "organismParts[]",
+      "value": "Cell culture (BTO:0000214); Embryonic stem cell (CL:0002322)"
+     },
+     {
+      "source_id": "pride-search-output",
+      "locator": "all 14 <stem>.csv, <stem>.pro column",
+      "value": "only the kinase and the substrate are identified; no cell-line proteome"
+     }
+    ],
+    "chosen": "not applicable",
+    "rule": "sample",
+    "status": "resolved",
+    "rejected": [
+     {
+      "source_id": "pride-record",
+      "value": "Cell culture (BTO:0000214); Embryonic stem cell (CL:0002322)"
+     }
+    ],
+    "note": "record.organismParts holds submitter dropdown values, which rank below the deposit's own protocol and result files; the project description and sampleProcessingProtocol describe in vitro kinase assays of recombinant proteins, and the search outputs confirm only those two proteins are present."
+   },
+   "locators": {
+    "sdrf-spec": "examples/PXD042173/PXD042173.sdrf.tsv: characteristics[organism part] = not applicable with characteristics[material type] = synthetic"
+   }
+  },
+  {
+   "id": "material-type",
+   "location": "characteristics[material type] rows 1-14",
+   "value": "synthetic",
+   "source_ids": [
+    "pride-search-output",
+    "sdrf-spec",
+    "pride-record"
+   ],
+   "evidence": "Cell-free reaction of purified recombinant proteins, i.e. a sample prepared in vitro, not tissue, cells or a cell line: each run's search table identifies only the substrate and the kinase (e.g. TBCD4_WNK1_S4: 358 peptides of TBC1D4 O60343 + 241 of WNK1 Q9H4A3).",
+   "scope": {
+    "column": "characteristics[material type]",
+    "all_rows": true,
+    "expected_rows": 14,
+    "basis": "inferred"
+   },
+   "locators": {
+    "sdrf-spec": "TERMS.tsv: characteristics[material type] fixed values tissue|cell|cell line|organism part|whole organism|synthetic"
+   }
+  },
+  {
+   "id": "cell-type",
+   "location": "characteristics[cell type] rows 1-14",
+   "value": "not applicable",
+   "source_ids": [
+    "pride-search-output",
+    "pride-record"
+   ],
+   "evidence": "Cell-free assay of recombinant proteins; no cells are part of the sample (only the substrate and kinase are identified in every run)."
+  },
+  {
+   "id": "sample-type",
+   "location": "characteristics[sample type] rows 1-14",
+   "value": "study sample",
+   "source_ids": [
+    "pride-record",
+    "pride-files"
+   ],
+   "evidence": "All 14 runs are study samples of the project; the deposit holds no blanks, washes or QC runs (14 mzXML files, each with its own X!Tandem table)."
+  },
+  {
+   "id": "disease",
+   "location": "characteristics[disease] rows 1-14",
+   "value": "not applicable",
+   "source_ids": [
+    "pride-search-output",
+    "pride-record"
+   ],
+   "evidence": "No donor, patient or disease in the sample: the deposit identifies only recombinant proteins, and the record lists no disease."
+  },
+  {
+   "id": "ancestry",
+   "location": "characteristics[ancestry category] rows 1-14",
+   "value": "not applicable",
+   "source_ids": [
+    "pride-search-output"
+   ],
+   "evidence": "No human donor, so no ancestry: the samples are recombinant proteins in a cell-free reaction."
+  },
+  {
+   "id": "age",
+   "location": "characteristics[age] rows 1-14",
+   "value": "not available",
+   "source_ids": [
+    "paper",
+    "pride-record"
+   ],
+   "evidence": "Neither the abstract (the only open part of the paper) nor the PRIDE record gives an age, and there is no donor of which to ask."
+  },
+  {
+   "id": "sex",
+   "location": "characteristics[sex] rows 1-14",
+   "value": "not applicable",
+   "source_ids": [
+    "pride-search-output",
+    "pride-record"
+   ],
+   "evidence": "No donor: the samples are purified recombinant proteins; neither the record nor the abstract reports a sex."
+  },
+  {
+   "id": "individual",
+   "location": "characteristics[individual] rows 1-14",
+   "value": "not applicable",
+   "source_ids": [
+    "pride-search-output"
+   ],
+   "evidence": "No donor individual: the sample material is recombinant protein, and the deposit names no subject."
+  },
+  {
+   "id": "kinase-AKT1",
+   "location": "characteristics[kinase] rows 1, 2, 8",
+   "value": "AKT1",
+   "source_ids": [
+    "pride-search-output",
+    "uniprot",
+    "pride-files"
+   ],
+   "evidence": "File names share the token AKT1, and each of the three runs' search table has AKT1 (P31749) as its second protein: TBCD1_AKT1_RS1 81 peptides, TBCD1_AKT1_S1 162, TBCD4_AKT1_phos_1 5.",
+   "scope": {
+    "column": "characteristics[kinase]",
+    "runs": [
+     {
+      "data_file": "TBCD1_AKT1_RS1.mzXML"
+     },
+     {
+      "data_file": "TBCD1_AKT1_S1.mzXML"
+     },
+     {
+      "data_file": "TBCD4_AKT1_phos_1.mzXML"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "kinase-SGK1",
+   "location": "characteristics[kinase] rows 3, 9",
+   "value": "SGK1",
+   "source_ids": [
+    "pride-search-output",
+    "uniprot",
+    "pride-files"
+   ],
+   "evidence": "File names share the token SGK1; SGK1 (O00141) peptides: TBCD1_SGK1_S5 163, TBCD4_SGK1_S6 176.",
+   "scope": {
+    "column": "characteristics[kinase]",
+    "runs": [
+     {
+      "data_file": "TBCD1_SGK1_S5.mzXML"
+     },
+     {
+      "data_file": "TBCD4_SGK1_S6.mzXML"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "kinase-SGK3",
+   "location": "characteristics[kinase] rows 4, 10",
+   "value": "SGK3",
+   "source_ids": [
+    "pride-search-output",
+    "uniprot",
+    "pride-files"
+   ],
+   "evidence": "File names share the token SGK3; SGK3 (Q96BR1) peptides: TBCD1_SGK3_S7 118, TBCD4_SGK3_S8 139.",
+   "scope": {
+    "column": "characteristics[kinase]",
+    "runs": [
+     {
+      "data_file": "TBCD1_SGK3_S7.mzXML"
+     },
+     {
+      "data_file": "TBCD4_SGK3_S8.mzXML"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "kinase-WNK1",
+   "location": "characteristics[kinase] rows 5-7, 11-14",
+   "value": "WNK1",
+   "source_ids": [
+    "pride-search-output",
+    "uniprot",
+    "pride-files"
+   ],
+   "evidence": "File names share the token WNK1; WNK1 (Q9H4A3) peptides per run: TBCD1_WNK1_3 34, TBCD1_WNK1_S3 222, TBCD1_WNK1_phos_3 9, TBCD4_WNK1_2 28, TBCD4_WNK1_4 58, TBCD4_WNK1_S4 241, TBCD4_WNK1_phos_2 9.",
+   "scope": {
+    "column": "characteristics[kinase]",
+    "runs": [
+     {
+      "data_file": "TBCD1_WNK1_3.mzXML"
+     },
+     {
+      "data_file": "TBCD1_WNK1_S3.mzXML"
+     },
+     {
+      "data_file": "TBCD1_WNK1_phos_3.mzXML"
+     },
+     {
+      "data_file": "TBCD4_WNK1_2.mzXML"
+     },
+     {
+      "data_file": "TBCD4_WNK1_4.mzXML"
+     },
+     {
+      "data_file": "TBCD4_WNK1_S4.mzXML"
+     },
+     {
+      "data_file": "TBCD4_WNK1_phos_2.mzXML"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "substrate-TBC1D1",
+   "location": "characteristics[substrate] rows 1-7",
+   "value": "TBC1D1",
+   "source_ids": [
+    "pride-search-output",
+    "uniprot",
+    "pride-files"
+   ],
+   "evidence": "File names use the submitter spelling TBCD1; the dominant protein of these seven runs is TBC1D1 (Q86TI0), e.g. TBCD1_AKT1_S1 365 matching peptides, TBCD1_SGK3_S7 319, TBCD1_WNK1_phos_3 71.",
+   "scope": {
+    "column": "characteristics[substrate]",
+    "runs": [
+     {
+      "data_file": "TBCD1_AKT1_RS1.mzXML"
+     },
+     {
+      "data_file": "TBCD1_AKT1_S1.mzXML"
+     },
+     {
+      "data_file": "TBCD1_SGK1_S5.mzXML"
+     },
+     {
+      "data_file": "TBCD1_SGK3_S7.mzXML"
+     },
+     {
+      "data_file": "TBCD1_WNK1_3.mzXML"
+     },
+     {
+      "data_file": "TBCD1_WNK1_S3.mzXML"
+     },
+     {
+      "data_file": "TBCD1_WNK1_phos_3.mzXML"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "substrate-TBC1D4",
+   "location": "characteristics[substrate] rows 8-14",
+   "value": "TBC1D4",
+   "source_ids": [
+    "pride-search-output",
+    "uniprot",
+    "pride-files"
+   ],
+   "evidence": "File names use the submitter spelling TBCD4; the dominant protein of these seven runs is TBC1D4 (O60343), e.g. TBCD4_SGK3_S8 404 matching peptides, TBCD4_WNK1_2 111, TBCD4_WNK1_phos_2 95.",
+   "scope": {
+    "column": "characteristics[substrate]",
+    "runs": [
+     {
+      "data_file": "TBCD4_AKT1_phos_1.mzXML"
+     },
+     {
+      "data_file": "TBCD4_SGK1_S6.mzXML"
+     },
+     {
+      "data_file": "TBCD4_SGK3_S8.mzXML"
+     },
+     {
+      "data_file": "TBCD4_WNK1_2.mzXML"
+     },
+     {
+      "data_file": "TBCD4_WNK1_4.mzXML"
+     },
+     {
+      "data_file": "TBCD4_WNK1_S4.mzXML"
+     },
+     {
+      "data_file": "TBCD4_WNK1_phos_2.mzXML"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "run-series-1",
+   "location": "characteristics[run series] rows of TBCD1_AKT1_S1, TBCD1_SGK1_S5, TBCD1_SGK3_S7, TBCD1_WNK1_S3, TBCD4_SGK1_S6, TBCD4_SGK3_S8, TBCD4_WNK1_S4",
+   "value": "S series",
+   "source_ids": [
+    "pride-mzxml",
+    "pride-search-output"
+   ],
+   "evidence": "Three run series are visible in each mzXML's parentFile and in the X!Tandem table's column prefix: the seven files whose parentFile is S1/S3/S4/S5/S6/S7/S8.RAW (S series), the four whose parentFile is 1_Rune_S1/2_Rune_2/3_Rune_3/4_Rune_4.RAW (Rune series) and the three whose parentFile is 1_Runephos_1/2_Runephos_2/3_Runephos_3.RAW (Runephos series). The series is written as a characteristic, not as a factor value, because the deposit has no sample sheet, the record does not describe the series as a compared condition, and it is not established which runs repeat one preparation.",
+   "scope": {
+    "column": "characteristics[run series]",
+    "runs": [
+     {
+      "data_file": "TBCD1_AKT1_S1.mzXML"
+     },
+     {
+      "data_file": "TBCD1_SGK1_S5.mzXML"
+     },
+     {
+      "data_file": "TBCD1_SGK3_S7.mzXML"
+     },
+     {
+      "data_file": "TBCD1_WNK1_S3.mzXML"
+     },
+     {
+      "data_file": "TBCD4_SGK1_S6.mzXML"
+     },
+     {
+      "data_file": "TBCD4_SGK3_S8.mzXML"
+     },
+     {
+      "data_file": "TBCD4_WNK1_S4.mzXML"
+     }
+    ],
+    "basis": "direct"
+   },
+   "locators": {
+    "pride-mzxml": "parentFile fileName in each of the 14 heads, e.g. TBCD1_AKT1_RS1 = 1_Rune_S1.RAW, TBCD1_WNK1_phos_3 = 3_Runephos_3.RAW",
+    "pride-search-output": "column prefix of each table, e.g. csv/TBCD1_AKT1_S1.csv = S1_2, csv/TBCD1_AKT1_RS1.csv = X1_Rune_S1_2, csv/TBCD4_WNK1_phos_2.csv = X2_Runephos_2_2"
+   }
+  },
+  {
+   "id": "run-series-2",
+   "location": "characteristics[run series] rows of TBCD1_AKT1_RS1, TBCD1_WNK1_3, TBCD4_WNK1_2, TBCD4_WNK1_4",
+   "value": "Rune series",
+   "source_ids": [
+    "pride-mzxml",
+    "pride-search-output"
+   ],
+   "evidence": "Three run series are visible in each mzXML's parentFile and in the X!Tandem table's column prefix: the seven files whose parentFile is S1/S3/S4/S5/S6/S7/S8.RAW (S series), the four whose parentFile is 1_Rune_S1/2_Rune_2/3_Rune_3/4_Rune_4.RAW (Rune series) and the three whose parentFile is 1_Runephos_1/2_Runephos_2/3_Runephos_3.RAW (Runephos series). The series is written as a characteristic, not as a factor value, because the deposit has no sample sheet, the record does not describe the series as a compared condition, and it is not established which runs repeat one preparation.",
+   "scope": {
+    "column": "characteristics[run series]",
+    "runs": [
+     {
+      "data_file": "TBCD1_AKT1_RS1.mzXML"
+     },
+     {
+      "data_file": "TBCD1_WNK1_3.mzXML"
+     },
+     {
+      "data_file": "TBCD4_WNK1_2.mzXML"
+     },
+     {
+      "data_file": "TBCD4_WNK1_4.mzXML"
+     }
+    ],
+    "basis": "direct"
+   },
+   "locators": {
+    "pride-mzxml": "parentFile fileName in each of the 14 heads, e.g. TBCD1_AKT1_RS1 = 1_Rune_S1.RAW, TBCD1_WNK1_phos_3 = 3_Runephos_3.RAW",
+    "pride-search-output": "column prefix of each table, e.g. csv/TBCD1_AKT1_S1.csv = S1_2, csv/TBCD1_AKT1_RS1.csv = X1_Rune_S1_2, csv/TBCD4_WNK1_phos_2.csv = X2_Runephos_2_2"
+   }
+  },
+  {
+   "id": "run-series-3",
+   "location": "characteristics[run series] rows of TBCD1_WNK1_phos_3, TBCD4_AKT1_phos_1, TBCD4_WNK1_phos_2",
+   "value": "Runephos series",
+   "source_ids": [
+    "pride-mzxml",
+    "pride-search-output"
+   ],
+   "evidence": "Three run series are visible in each mzXML's parentFile and in the X!Tandem table's column prefix: the seven files whose parentFile is S1/S3/S4/S5/S6/S7/S8.RAW (S series), the four whose parentFile is 1_Rune_S1/2_Rune_2/3_Rune_3/4_Rune_4.RAW (Rune series) and the three whose parentFile is 1_Runephos_1/2_Runephos_2/3_Runephos_3.RAW (Runephos series). The series is written as a characteristic, not as a factor value, because the deposit has no sample sheet, the record does not describe the series as a compared condition, and it is not established which runs repeat one preparation.",
+   "scope": {
+    "column": "characteristics[run series]",
+    "runs": [
+     {
+      "data_file": "TBCD1_WNK1_phos_3.mzXML"
+     },
+     {
+      "data_file": "TBCD4_AKT1_phos_1.mzXML"
+     },
+     {
+      "data_file": "TBCD4_WNK1_phos_2.mzXML"
+     }
+    ],
+    "basis": "direct"
+   },
+   "locators": {
+    "pride-mzxml": "parentFile fileName in each of the 14 heads, e.g. TBCD1_AKT1_RS1 = 1_Rune_S1.RAW, TBCD1_WNK1_phos_3 = 3_Runephos_3.RAW",
+    "pride-search-output": "column prefix of each table, e.g. csv/TBCD1_AKT1_S1.csv = S1_2, csv/TBCD1_AKT1_RS1.csv = X1_Rune_S1_2, csv/TBCD4_WNK1_phos_2.csv = X2_Runephos_2_2"
+   }
+  },
+  {
+   "id": "assay-name",
+   "location": "assay name rows 1-14",
+   "value": "file stem (e.g. TBCD1_AKT1_RS1)",
+   "source_ids": [
+    "annotator",
+    "pride-files"
+   ],
+   "evidence": "One assay per deposited run, named after its data file so the run is traceable to the deposit."
+  },
+  {
+   "id": "technology-type",
+   "location": "technology type rows 1-14",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "sdrf-spec",
+    "pride-record"
+   ],
+   "evidence": "Fixed value of the ms-proteomics template; the record is a bottom-up LC-MS/MS phosphoproteomics study (experimentTypes, softwares X!Tandem)."
+  },
+  {
+   "id": "tech-rep",
+   "location": "comment[technical replicate] rows 1-14",
+   "value": "1",
+   "source_ids": [
+    "pride-files",
+    "pride-mzxml"
+   ],
+   "evidence": "Each sample was measured in a single LC-MS run: the deposit holds one mzXML per file name and no second acquisition of the same sample is documented.",
+   "scope": {
+    "column": "comment[technical replicate]",
+    "all_rows": true,
+    "expected_rows": 14,
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "data-file",
+   "location": "comment[data file] rows 1-14",
+   "value": "TBCD1_AKT1_RS1.mzXML, TBCD1_AKT1_S1.mzXML, TBCD1_SGK1_S5.mzXML, TBCD1_SGK3_S7.mzXML, TBCD1_WNK1_3.mzXML, TBCD1_WNK1_S3.mzXML, TBCD1_WNK1_phos_3.mzXML, TBCD4_AKT1_phos_1.mzXML, TBCD4_SGK1_S6.mzXML, TBCD4_SGK3_S8.mzXML, TBCD4_WNK1_2.mzXML, TBCD4_WNK1_4.mzXML, TBCD4_WNK1_S4.mzXML, TBCD4_WNK1_phos_2.mzXML",
+   "source_ids": [
+    "pride-files"
+   ],
+   "evidence": "Exactly the 14 mzXML files of the deposit, one row each, in deposit order.",
+   "locators": {
+    "pride-files": "files.json: files[]"
+   }
+  },
+  {
+   "id": "sdrf-version",
+   "location": "comment[sdrf version] rows 1-14",
+   "value": "v2.0.0",
+   "source_ids": [
+    "sdrf-spec",
+    "annotator"
+   ],
+   "evidence": "Current released version of the specification; the baseline's v1.1.0 is a pre-release draft that the 2.0.0 validator scores as outdated."
+  },
+  {
+   "id": "sdrf-template",
+   "location": "comment[sdrf template] rows 1-14",
+   "value": "NT=ms-proteomics;VV=v2.0.0 and NT=human;VV=v1.1.0",
+   "source_ids": [
+    "sdrf-spec"
+   ],
+   "evidence": "ms-proteomics is the core bottom-up MS template, declared at its released version 2.0.0; human@v1.1.0 adds the donor-level sample columns (age, sex, ancestry, disease, individual) for a Homo sapiens sample."
+  },
+  {
+   "id": "annotation-tool",
+   "location": "comment[sdrf annotation tool] rows 1-14",
+   "value": "NT=sdrf-agentic-annotator;VV=v0.1.0dev",
+   "source_ids": [
+    "annotator"
+   ],
+   "evidence": "Self-description of the tool that wrote the file; the baseline's 'comment[tool metadata]' is the 1.x column name for the same fact."
+  },
+  {
+   "id": "acquisition-method",
+   "location": "comment[proteomics data acquisition method] rows 1-14",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "pride-mzxml",
+    "pride-record"
+   ],
+   "evidence": "The mzXML headers carry datastructures that hold sequential MS2 scans per precursor (msLevel 1/2 records), and the deposit's identification pipeline is a database search of those MS2 spectra (X!Tandem); neither the record nor the files mention DIA.",
+   "scope": {
+    "column": "comment[proteomics data acquisition method]",
+    "all_rows": true,
+    "expected_rows": 14,
+    "basis": "inferred"
+   }
+  },
+  {
+   "id": "instrument",
+   "location": "comment[instrument] rows 1-14",
+   "value": "NT=LTQ Orbitrap XL;AC=MS:1000556",
+   "source_ids": [
+    "pride-mzxml",
+    "pride-record"
+   ],
+   "evidence": "All 14 mzXML headers report msModel=\"LTQ Orbitrap XL\" (Thermo Scientific), and the record's sample/data-processing protocol names the LTQ Orbitrap XL.",
+   "scope": {
+    "column": "comment[instrument]",
+    "all_rows": true,
+    "expected_rows": 14,
+    "basis": "direct"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride-record",
+      "locator": "instruments[] (submitter dropdown)",
+      "value": "LTQ Orbitrap (MS:1000449)"
+     },
+     {
+      "source_id": "pride-mzxml",
+      "locator": "msInstrument/msModel in all 14 files, e.g. TBCD1_AKT1_S1.mzXML",
+      "value": "LTQ Orbitrap XL"
+     }
+    ],
+    "chosen": "NT=LTQ Orbitrap XL;AC=MS:1000556",
+    "rule": "acquisition",
+    "status": "resolved",
+    "rejected": [
+     {
+      "source_id": "pride-record",
+      "value": "LTQ Orbitrap (MS:1000449)"
+     }
+    ],
+    "note": "the acquisition-class order puts the raw files and the protocol prose above the submitter's instrument dropdown; MS:1000556 is the LTQ Orbitrap XL term, MS:1000449 the plain LTQ Orbitrap."
+   },
+   "locators": {
+    "pride-mzxml": "revised/downloads/mzxml_heads/*.xml: <msModel>LTQ Orbitrap XL</msModel>"
+   }
+  },
+  {
+   "id": "cleavage-agent",
+   "location": "comment[cleavage agent details] rows 1-14",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "pride-record",
+    "pride-search-output"
+   ],
+   "evidence": "dataProcessingProtocol: 'cleavage specificity was set to trypsin'; the identified peptides of all 14 runs end in K or R as a trypsin digest requires. The archive sampleProcessingProtocol also names enteropeptidase digests, which cannot be assigned to individual files (conflict, unresolved; see limitations).",
+   "scope": {
+    "column": "comment[cleavage agent details]",
+    "all_rows": true,
+    "expected_rows": 14,
+    "basis": "direct"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride-record",
+      "locator": "sampleProcessingProtocol",
+      "value": "Duplicates were incubated with either trypsin (cuts after arginine or lysine) or enteropeptidase (cuts only after lysine) and digested overnight"
+     },
+     {
+      "source_id": "pride-search-output",
+      "locator": "all 14 <stem>.csv, peptide sequences (modifications stripped)",
+      "value": "both K- and R-terminal peptides in every run (e.g. TBCD1_WNK1_S3: 34 K vs 23 R of 97 unique sequences; highest K share 46% in TBCD1_WNK1_phos_3 with only 25 sequences); no lysine-only pattern"
+     }
+    ],
+    "chosen": "NT=Trypsin;AC=MS:1001251",
+    "rule": "preparation",
+    "status": "unresolved",
+    "note": "The archive sample protocol outranks the search output for the preparation class, but it states an either/or digest that the deposit never maps to an individual file, so it cannot settle the per-file enzyme; the value records the trypsin specificity documented in dataProcessingProtocol ('cleavage specificity was set to trypsin') and is cross-checked against the identified termini. Listed under uncertainties."
+   }
+  },
+  {
+   "id": "label",
+   "location": "comment[label] rows 1-14",
+   "value": "label free sample",
+   "source_ids": [
+    "pride-search-output",
+    "pride-record"
+   ],
+   "evidence": "No multiplexing: the record's quantificationMethods is empty, the protocol describes no labelling, and the search tables contain one spectrum per peptide with no reporter-ion or SILAC (Intensity L/H, Labeling state) columns and no heavy-labelled residues in the sequences.",
+   "locators": {
+    "pride-search-output": "csv/*.csv header: <stem>.pro, .seq, .score ... only; no reporter intensity columns",
+    "pride-record": "quantificationMethods[] empty"
+   }
+  },
+  {
+   "id": "fraction",
+   "location": "comment[fraction identifier] rows 1-14",
+   "value": "1",
+   "source_ids": [
+    "pride-record",
+    "pride-files"
+   ],
+   "evidence": "No fractionation: the record describes a single LC-MS/MS analysis per sample and the deposit holds one mzXML per sample rather than a fraction series.",
+   "scope": {
+    "column": "comment[fraction identifier]",
+    "all_rows": true,
+    "expected_rows": 14,
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "dissociation",
+   "location": "comment[dissociation method] rows 1-14",
+   "value": "NT=collision-induced dissociation;AC=MS:1000133",
+   "source_ids": [
+    "pride-mzxml",
+    "pride-record"
+   ],
+   "evidence": "The first 262144 bytes of 11 of the 14 mzXML files carry MS2 records (1-5 each) and every one of them declares activationMethod=\"CID\"; the record's first search assumed CID fragmentation. The heads of TBCD1_WNK1_3, TBCD1_WNK1_phos_3 and TBCD4_WNK1_2 hold MS1 scans only, so their activation method is not readable in the sampled bytes and their CID value rests on the record (see limitations).",
+   "scope": {
+    "column": "comment[dissociation method]",
+    "runs": [
+     {
+      "data_file": "TBCD1_AKT1_RS1.mzXML"
+     },
+     {
+      "data_file": "TBCD1_AKT1_S1.mzXML"
+     },
+     {
+      "data_file": "TBCD1_SGK1_S5.mzXML"
+     },
+     {
+      "data_file": "TBCD1_SGK3_S7.mzXML"
+     },
+     {
+      "data_file": "TBCD1_WNK1_S3.mzXML"
+     },
+     {
+      "data_file": "TBCD4_AKT1_phos_1.mzXML"
+     },
+     {
+      "data_file": "TBCD4_SGK1_S6.mzXML"
+     },
+     {
+      "data_file": "TBCD4_SGK3_S8.mzXML"
+     },
+     {
+      "data_file": "TBCD4_WNK1_4.mzXML"
+     },
+     {
+      "data_file": "TBCD4_WNK1_S4.mzXML"
+     },
+     {
+      "data_file": "TBCD4_WNK1_phos_2.mzXML"
+     }
+    ],
+    "basis": "direct"
+   },
+   "locators": {
+    "pride-mzxml": "revised/downloads/mzxml_heads/*.xml: activationMethod=\"CID\""
+   }
+  },
+  {
+   "id": "precursor-tolerance",
+   "location": "comment[precursor mass tolerance] rows 1-14",
+   "value": "10 ppm",
+   "source_ids": [
+    "pride-record"
+   ],
+   "evidence": "dataProcessingProtocol: 'a parent ion tolerance of 10 ppm'; the same for both search branches.",
+   "scope": {
+    "column": "comment[precursor mass tolerance]",
+    "all_rows": true,
+    "expected_rows": 14,
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "fragment-tolerance",
+   "location": "comment[fragment mass tolerance] rows 1-14",
+   "value": "0.5 Da",
+   "source_ids": [
+    "pride-record"
+   ],
+   "evidence": "dataProcessingProtocol: 'a fragment ion mass tolerance of 0.5 Da'.",
+   "scope": {
+    "column": "comment[fragment mass tolerance]",
+    "all_rows": true,
+    "expected_rows": 14,
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "mod-carbamidomethyl",
+   "location": "comment[modification parameters] (Carbamidomethyl) rows 1-14",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+   "source_ids": [
+    "pride-record"
+   ],
+   "evidence": "dataProcessingProtocol: 'Carbamidomethyl of cysteine was specified ... as a fixed modification'."
+  },
+  {
+   "id": "mod-acetyl",
+   "location": "comment[modification parameters] (Acetyl) rows 1-14",
+   "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+   "source_ids": [
+    "pride-record",
+    "pride-search-output"
+   ],
+   "evidence": "dataProcessingProtocol: 'Acetyl of protein N-terminus was specified as a variable modification'; the search tables carry it as the N-terminal protein modification token '1-n_proAcetyl' (e.g. peptide MEPITFTARK, TBCD1_SGK1_S5) and never as a residue modification, so the position goes in PP, not TA.",
+   "locators": {
+    "pride-search-output": "csv/*.csv <stem>.seq: '... 1-n_proAcetyl'"
+   }
+  },
+  {
+   "id": "mod-oxidation",
+   "location": "comment[modification parameters] (Oxidation) rows 1-14",
+   "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "pride-record",
+    "pride-search-output"
+   ],
+   "evidence": "dataProcessingProtocol: 'Oxidation of methionine was specified as a variable modification'; the search tables carry 'Oxidation' tokens on M.",
+   "locators": {
+    "pride-search-output": "csv/*.csv <stem>.seq: M<n>_Oxidation tokens"
+   }
+  },
+  {
+   "id": "mod-phospho",
+   "location": "comment[modification parameters] (Phospho) rows 1-14",
+   "value": "NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable",
+   "source_ids": [
+    "pride-record",
+    "pride-search-output"
+   ],
+   "evidence": "dataProcessingProtocol: 'Phosphorylation of serine, threonine and tyrosine was specified as a variable modification'; the search tables carry Phospho tokens on S/T (and two on Y) in every run, and phosphopeptides are the point of the study.",
+   "locators": {
+    "pride-search-output": "csv/*.csv <stem>.seq: S/T/Y<n>_Phospho tokens"
+   }
+  },
+  {
+   "id": "factor-kinase-AKT1",
+   "location": "factor value[kinase] rows 1, 2, 8",
+   "value": "AKT1",
+   "source_ids": [
+    "pride-search-output",
+    "uniprot"
+   ],
+   "evidence": "The compared variable of the experiment is which kinase was incubated with the substrate; these rows repeat characteristics[kinase] = AKT1, which the run's search table supports (AKT1 peptides are found in every one of these runs).",
+   "scope": {
+    "column": "factor value[kinase]",
+    "runs": [
+     {
+      "data_file": "TBCD1_AKT1_RS1.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD1_AKT1_RS1"
+     },
+     {
+      "data_file": "TBCD1_AKT1_S1.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD1_AKT1_S1"
+     },
+     {
+      "data_file": "TBCD4_AKT1_phos_1.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD4_AKT1_phos_1"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "factor-kinase-SGK1",
+   "location": "factor value[kinase] rows 3, 9",
+   "value": "SGK1",
+   "source_ids": [
+    "pride-search-output",
+    "uniprot"
+   ],
+   "evidence": "The compared variable of the experiment is which kinase was incubated with the substrate; these rows repeat characteristics[kinase] = SGK1, which the run's search table supports (SGK1 peptides are found in every one of these runs).",
+   "scope": {
+    "column": "factor value[kinase]",
+    "runs": [
+     {
+      "data_file": "TBCD1_SGK1_S5.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD1_SGK1_S5"
+     },
+     {
+      "data_file": "TBCD4_SGK1_S6.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD4_SGK1_S6"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "factor-kinase-SGK3",
+   "location": "factor value[kinase] rows 4, 10",
+   "value": "SGK3",
+   "source_ids": [
+    "pride-search-output",
+    "uniprot"
+   ],
+   "evidence": "The compared variable of the experiment is which kinase was incubated with the substrate; these rows repeat characteristics[kinase] = SGK3, which the run's search table supports (SGK3 peptides are found in every one of these runs).",
+   "scope": {
+    "column": "factor value[kinase]",
+    "runs": [
+     {
+      "data_file": "TBCD1_SGK3_S7.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD1_SGK3_S7"
+     },
+     {
+      "data_file": "TBCD4_SGK3_S8.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD4_SGK3_S8"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "factor-kinase-WNK1",
+   "location": "factor value[kinase] rows 5-7, 11-14",
+   "value": "WNK1",
+   "source_ids": [
+    "pride-search-output",
+    "uniprot"
+   ],
+   "evidence": "The compared variable of the experiment is which kinase was incubated with the substrate; these rows repeat characteristics[kinase] = WNK1, which the run's search table supports (WNK1 peptides are found in every one of these runs).",
+   "scope": {
+    "column": "factor value[kinase]",
+    "runs": [
+     {
+      "data_file": "TBCD1_WNK1_3.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD1_WNK1_3"
+     },
+     {
+      "data_file": "TBCD1_WNK1_S3.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD1_WNK1_S3"
+     },
+     {
+      "data_file": "TBCD1_WNK1_phos_3.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD1_WNK1_phos_3"
+     },
+     {
+      "data_file": "TBCD4_WNK1_2.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD4_WNK1_2"
+     },
+     {
+      "data_file": "TBCD4_WNK1_4.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD4_WNK1_4"
+     },
+     {
+      "data_file": "TBCD4_WNK1_S4.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD4_WNK1_S4"
+     },
+     {
+      "data_file": "TBCD4_WNK1_phos_2.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD4_WNK1_phos_2"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "factor-substrate-TBC1D1",
+   "location": "factor value[substrate] rows 1-7",
+   "value": "TBC1D1",
+   "source_ids": [
+    "pride-search-output",
+    "uniprot"
+   ],
+   "evidence": "The second compared variable is the substrate; these rows repeat characteristics[substrate] = TBC1D1 (TBC1D1 is the dominant protein of every one of these runs).",
+   "scope": {
+    "column": "factor value[substrate]",
+    "runs": [
+     {
+      "data_file": "TBCD1_AKT1_RS1.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD1_AKT1_RS1"
+     },
+     {
+      "data_file": "TBCD1_AKT1_S1.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD1_AKT1_S1"
+     },
+     {
+      "data_file": "TBCD1_SGK1_S5.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD1_SGK1_S5"
+     },
+     {
+      "data_file": "TBCD1_SGK3_S7.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD1_SGK3_S7"
+     },
+     {
+      "data_file": "TBCD1_WNK1_3.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD1_WNK1_3"
+     },
+     {
+      "data_file": "TBCD1_WNK1_S3.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD1_WNK1_S3"
+     },
+     {
+      "data_file": "TBCD1_WNK1_phos_3.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD1_WNK1_phos_3"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "factor-substrate-TBC1D4",
+   "location": "factor value[substrate] rows 8-14",
+   "value": "TBC1D4",
+   "source_ids": [
+    "pride-search-output",
+    "uniprot"
+   ],
+   "evidence": "The second compared variable is the substrate; these rows repeat characteristics[substrate] = TBC1D4 (TBC1D4 is the dominant protein of every one of these runs).",
+   "scope": {
+    "column": "factor value[substrate]",
+    "runs": [
+     {
+      "data_file": "TBCD4_AKT1_phos_1.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD4_AKT1_phos_1"
+     },
+     {
+      "data_file": "TBCD4_SGK1_S6.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD4_SGK1_S6"
+     },
+     {
+      "data_file": "TBCD4_SGK3_S8.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD4_SGK3_S8"
+     },
+     {
+      "data_file": "TBCD4_WNK1_2.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD4_WNK1_2"
+     },
+     {
+      "data_file": "TBCD4_WNK1_4.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD4_WNK1_4"
+     },
+     {
+      "data_file": "TBCD4_WNK1_S4.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD4_WNK1_S4"
+     },
+     {
+      "data_file": "TBCD4_WNK1_phos_2.mzXML",
+      "label": "label free sample",
+      "assay_name": "TBCD4_WNK1_phos_2"
+     }
+    ],
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "bio-rep",
+   "location": "characteristics[biological replicate] rows 1-14",
+   "value": "1",
+   "source_ids": [
+    "pride-files",
+    "pride-mzxml"
+   ],
+   "evidence": "Every source name holds exactly one deposited LC-MS run (one mzXML per file name and no second acquisition of the same sample in the deposit), so the replicate index within a source is 1; no index above 1 is asserted. The deposit documents no per-run replicate identity: the record's sampleProcessingProtocol says the reactions were made 'in duplicate' but does not say which files are the duplicates, and the numbers in the file names index runs within three run series (see characteristics[run series]), not replicates.",
+   "scope": {
+    "column": "characteristics[biological replicate]",
+    "all_rows": true,
+    "expected_rows": 14,
+    "basis": "direct"
+   },
+   "locators": {
+    "pride-files": "revised/downloads/README.txt: 14 .mzXML entries, one per stem",
+    "pride-mzxml": "each of the 14 mzXML files names exactly one parentFile"
+   }
+  }
+ ],
+ "limitations": [
+  "The paper (Arch Biochem Biophys 2020;679:108223, PMID 31816312) is not open access: Europe PMC reports isOpenAccess=N, hasSuppl=N and no PMCID, and serves only the abstract; the submitted version in the Nova repository (http://hdl.handle.net/10362/155151) still answers automated requests with a bot check. Everything below the abstract therefore rests on the PRIDE record's protocols, the deposit's README, the X!Tandem tables, the mzXML headers and UniProt sequences.",
+  "The record's sampleProcessingProtocol says the assays were made 'in duplicate' and that the duplicates were digested with either trypsin or with enteropeptidase, but the deposit has no sample sheet: neither the digest nor the replicate structure can be assigned to an individual file. characteristics[biological replicate] is therefore 1 on every row (one run per source name) and the digest is the search-level trypsin specificity (see the cleavage-agent conflict).",
+  "The only deposited data files are mzXML peak lists; the vendor RAW files are not in the deposit, so format-rules' preference for RAW could not be followed.",
+  "The record's data-processing protocol mentions a second search that assumed ETD fragmentation, but the first 262144 bytes of the three files TBCD1_WNK1_3, TBCD1_WNK1_phos_3 and TBCD4_WNK1_2 contain no MS2 scan at all, so their activation method could not be read from the file; in the other eleven heads every MS2 record declares CID. The CID value of those three rows rests on the record, and the ETD branch is not represented.",
+  "The three 'Runephos' runs (TBCD1_WNK1_phos_3, TBCD4_AKT1_phos_1, TBCD4_WNK1_phos_2) have the highest phosphopeptide share of the deposit and the fewest identifications: 6/25 (24.0%), 8/25 (32.0%) and 7/25 (28.0%) of their unique sequences carry a Phospho token, with 25 unique sequences each, against 1.0-17.9% and 35-116 unique sequences for the other eleven runs. That fits a phosphopeptide-enriched aliquot, but the deposit never states an enrichment or a 'phos' definition, so no enrichment value and no factor value are written; the token is kept visible in characteristics[run series] (Runephos series) and listed under uncertainties.",
+  "There is no search-parameter file in the deposit (no mqpar.xml, tandem params or Comet params): tolerances, enzyme specificity and modifications come from the record's prose data-processing protocol.",
+  "The mzXML files carry no acquisition date, so comment[acquisition date] is not provided.",
+  "The deposit holds three run series (S, Rune, Runephos) but no sample sheet, so it cannot be told which runs are repeat injections of one digest and which are separate reactions; every run is therefore its own source name, with the series in characteristics[run series]."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[biological replicate]",
+   "reason": "1 on every row because each source name holds exactly one deposited run; no index above 1 is asserted, because the record's 'in duplicate' cannot be mapped to files and the numbers in the file names index runs within the three run series, not replicates. Which runs repeat one preparation is therefore unresolved.",
+   "candidate_sources": [
+    "the paper's Methods (not open access)",
+    "a sample sheet from the submitting lab",
+    "the vendors' RAW files named in each mzXML parentFile"
+   ]
+  },
+  {
+   "column": "characteristics[run series]",
+   "reason": "The S/Rune/Runephos grouping is read from each mzXML's parentFile and from the X!Tandem table's column prefix; the deposit documents neither the series nor what 'phos' means. The three Runephos runs identify only 25 unique sequences each, of which 24-32% are phosphopeptides, against 35-116 sequences and 1.0-17.9% phosphopeptides elsewhere, which fits a phospho-enriched aliquot; because that is an inference, no enrichment characteristic or factor value was written.",
+   "candidate_sources": [
+    "the paper's Methods and table S1 (not open access)",
+    "a sample sheet",
+    "the vendor RAW files"
+   ]
+  },
+  {
+   "column": "characteristics[organism part]",
+   "reason": "'not applicable' with characteristics[material type] = synthetic, because the samples are cell-free reactions of recombinant proteins. If a curator prefers to keep the human origin visible instead, 'multicellular organism' (UBERON:0000468) is the alternative form the 2.0.0 rules accept.",
+   "candidate_sources": [
+    "the paper's Methods",
+    "the record's sampleAttributes"
+   ]
+  },
+  {
+   "column": "comment[cleavage agent details]",
+   "reason": "Trypsin is the search setting; the record's sample processing also names enteropeptidase digests, which cannot be assigned to files (recorded as an unresolved conflict on the claim).",
+   "candidate_sources": [
+    "the paper's Methods",
+    "a sample sheet"
+   ]
+  },
+  {
+   "column": "comment[dissociation method]",
+   "reason": "CID per the MS2 headers of 11 of the 14 files; the heads of TBCD1_WNK1_3, TBCD1_WNK1_phos_3 and TBCD4_WNK1_2 hold no MS2 scan, and the record also describes an ETD-assumption search that no sampled spectrum supports.",
+   "candidate_sources": [
+    "the vendor RAW files",
+    "the paper's Methods"
+   ]
+  }
+ ]
+}

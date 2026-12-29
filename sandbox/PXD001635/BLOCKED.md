@@ -1,3 +1,0 @@
-Reason: replicates-unknown (failed review). Biological replicates 1 and 2 are just the two SILAC label-swap directions; nothing read establishes independent cultures or preparations. The partial SDRF (16 rows) and the review record are included.
-Unblock: submitter or the publication states whether the two label directions are independent cultures.
-Minor review points: the cited Cellosaurus entry does not give "connective tissue"; nuclear extract versus cell lysate is not recorded as a conflict. The paper page was behind a browser challenge and was not fetched elsewhere; raw headers were not read.

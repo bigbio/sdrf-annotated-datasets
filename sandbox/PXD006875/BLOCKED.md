@@ -1,0 +1,2 @@
+Reason: no-channel-map. TMT 6-plex of 3 CD8a+ and 3 CD8a- splenic dendritic cell samples (mouse), but no source read assigns the six reporter channels to samples. Looked at: PRIDE record and file list, author manuscript (PMC6292204), one pepXML header, headers of t01/t10/pho1 raw files, NetBID GitHub repository. Publisher supplements returned HTTP 503 (not retrieved).
+Unblock: Submitter states which of TMT126-131 holds which of the six samples (cell type and replicate).

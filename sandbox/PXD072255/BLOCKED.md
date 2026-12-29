@@ -1,2 +1,0 @@
-Reason: not-ms-proteomics. PXD072255 is targeted small-molecule metabolomics with [U-13C6]-glucose flux (80% methanol extracts, FAH-knockdown SNU-182 cells and controls); no peptide or protein analysis. Looked at: PRIDE record, file list, mzML names in de.zip, result workbook (metabolite isotopologues), raw names in the metablomic.zip directory.
-Unblock: Nothing for SDRF-Proteomics; annotate with a metabolomics standard instead.

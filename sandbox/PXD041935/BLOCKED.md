@@ -1,2 +1,0 @@
-Reason: failed-review. Second independent review FAIL on one point: the 14 rows of EThcD files list only EThcD although HCD scans were also acquired, and the collision energy given is the HCD value. The partial SDRF (28 rows) and both review records are included.
-Unblock: a curator lists both dissociation methods on those rows and requests a new independent review. The other fields checked are supported.

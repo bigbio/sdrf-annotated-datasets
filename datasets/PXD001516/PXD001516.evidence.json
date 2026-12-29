@@ -17,22 +17,17 @@
   {
    "id": "paper",
    "kind": "publication",
-   "location": "https://europepmc.org/articles/PMC4390271 (doi:10.1074/mcp.M114.044479)"
+   "location": "https://europepmc.org/articles/PMC4390271"
   },
   {
    "id": "supp-xls",
    "kind": "supplementary",
-   "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4390271/supplementaryFiles (supp_M114.044479_mcp.M114.044479-2.xls, sheet \"Log2 + Batch Corrected Data\")"
+   "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4390271/supplementaryFiles"
   },
   {
    "id": "search",
    "kind": "search-output",
-   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/06/PXD001516/GEiTRAQ3PBMCCLLCEXX15260213.xml (ProteinPilot 4.2 group XML; 22 byte ranges of 60 MB and the last 3 MB read)"
-  },
-  {
-   "id": "fit",
-   "kind": "search-output",
-   "location": "evidence/channel_map_fit.txt (computed from the reporter peak areas of the search XML against the supplementary table; script evidence/verify.py, evidence/assign.py)"
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/06/PXD001516/GEiTRAQ3PBMCCLLCEXX15260213.xml"
   },
   {
    "id": "uniprot",
@@ -92,9 +87,9 @@
     "paper",
     "supp-xls",
     "search",
-    "fit"
+    "uniprot"
    ],
-   "evidence": "INFERRED. The paper states each 8plex holds three M-CLL, three UM-CLL, one replicate sample and a common pool of all 18 samples, but not the tags. Protein co-missingness in the supplementary table groups M7-M9 with UM7-UM9. Reporter ratios against 121 computed from the iTRAQ3 search XML correlate best, for each of channels 113-119, with exactly one published column (e.g. r=0.84, 0.74, 0.61, 0.77, 0.83, 0.70, 0.77 for proteins with >=10 spectra; next best lower by 0.09 or more). 121 as denominator gives mean r 0.74 against 0.50 for 119, so 121 is the pool and 119 the replicate (of UM7). The assignment search over all channel subsets selects the same map (479 of 500 bootstrap resamples); the other two sample groups fit worse."
+   "evidence": "INFERRED: the authors do not publish which iTRAQ tag carries which sample. The paper states that each 8plex holds three M-CLL, three UM-CLL, one replicate sample and a common pool of all 18 samples. INPUTS. (a) Deposited ProteinPilot group XML (source search): 22 byte ranges of 60,000,000 bytes, starting at these offsets in units of 100,000,000 bytes: 1,3,5,7,9,11,13,15,17,20,23,25,27,30,34,37,42,46,50,54,58,66. (b) File supp_M114.044479_mcp.M114.044479-2.xls in the supplement zip (source supp-xls), sheet \"Log2 + Batch Corrected Data\", accession column and columns M1-M9, UM1-UM9 (file sha256 9e71e3eb69de5cf4d2711e3d57e5823135b82959b4f08871fb6876147c90bd1b). (c) Reviewed human UniProtKB FASTA (source uniprot), release 2026_04. PREPROCESSING. In each range split the text at \"<SPECTRUM \" and keep pieces containing \"</SPECTRUM>\". The 8 rows of ITRAQPEAKS are channels 113,114,115,116,117,118,119,121; use the second column (peak area). Take the MATCH with the highest confidence; keep the spectrum if that confidence is >=0.95, all 8 areas are >0 and their sum is >=100 (16607 spectra). Replace I by L in peptides and protein sequences and keep a peptide only if it occurs in exactly one UniProt entry. STATISTIC. For proteins with >=10 such spectra that are in the sheet (323 proteins): sum each channel's areas over the protein's spectra, take log2(channel/121), then subtract from each channel its median over proteins. For each channel compute Pearson r with each of the 18 sheet columns, over proteins with a value in that column. RESULT (best, second best). 113: M7 0.841, UM3 0.734. 114: M8 0.732, UM2 0.331. 115: M9 0.591, M7 0.270. 116: UM7 0.763, UM2 0.380. 117: UM8 0.825, UM5 0.625. 118: UM9 0.689, UM4 0.459. 119: UM7 0.766, UM2 0.432. The best column is the same for every channel with a minimum of 3 spectra per protein (1003 proteins) and with a minimum of 20 spectra and area sum >=500 (126 proteins). The smallest margin is on 113 (0.107 over UM3, a sample outside this experiment's group). The six samples found are the group M7-M9/UM7-UM9, which the sheet also separates by protein presence (189 proteins have values only for these six). 121 is taken as the pool: it is the one channel left, and with 121 as denominator the mean r of channels 113-118 with their samples is 0.74, against 0.50 with 119 as denominator. 119 is therefore the replicate, and it matches UM7."
   },
   {
    "id": "st",
@@ -102,7 +97,7 @@
    "value": "study sample; reference sample (121)",
    "source_ids": [
     "paper",
-    "fit"
+    "search"
    ],
    "evidence": "Common reference sample pooled from all 18 samples; other channels are patient samples."
   },
@@ -141,7 +136,7 @@
    "source_ids": [
     "paper",
     "supp-xls",
-    "fit"
+    "search"
    ],
    "evidence": "M = IGHV-mutated, UM = IGHV-unmutated (2% cutoff); the pool mixes both."
   },
@@ -303,7 +298,7 @@
   }
  ],
  "limitations": [
-  "The iTRAQ tag to sample map is not published; it is reconstructed by correlating reporter ratios from the deposited search output with the authors' per-sample protein table (about 1.3 GB of the 8.5 GB XML sampled). A reviewer or the submitter should confirm it.",
+  "The iTRAQ tag to sample map is not published; it is inferred from reporter areas in part of the deposited search XML (22 ranges, about 1.3 GB of 8.5 GB) and the authors' per-sample protein table, as described in claim map. A reviewer or the submitter should confirm it.",
   "Channel 119 is assigned as the replicate of UM7 from the same fit; whether it is a separate preparation of UM7 is not stated, so technical replicate is left out.",
   "Paragon searched the whole biological modification set; only frequently identified modifications are listed (Delta:H(2)C(2) and rarer ones are omitted).",
   "The paper and PRIDE give 10 ppm tolerances; the search XML records 0.05 Da and 0.1 Da, which are used.",

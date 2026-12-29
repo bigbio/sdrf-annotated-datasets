@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "annotations/PXD053134.sdrf.tsv",
- "artifact_sha256": "8ca0511c2282700ba1ad724cf2c149446be4fbc163801ed1c2a29456399aa3bf",
+ "artifact_sha256": "c526d846e1ccacedd8d6733340a2672ad918c1ddcbe98f4489bf01bc7b1ebe0c",
  "dataset": "PXD053134",
  "sources": [
   {
@@ -87,6 +87,15 @@
  ],
  "claims": [
   {
+   "location": "source name rows 13-20",
+   "value": "four SUM1315 samples of two runs each (hypoxia and normoxia, rep1 and rep2)",
+   "source_ids": [
+    "mzids",
+    "files"
+   ],
+   "evidence": "The four QEHFx exports pair the runs: H_Abonly F061656 + H_All F061657 (sample 1315+H+8hr), N_Abonly F061658 + N_All F061659 (1315+N+8hr), H_ab F061975 + H_all F061976 (1315+H), N_ab F061977 + N_all F061978 (1315+N)."
+  },
+  {
    "location": "characteristics[sample type] rows 1-14, 17-18",
    "value": "study sample",
    "source_ids": [
@@ -99,15 +108,39 @@
   },
   {
    "location": "characteristics[sample type] rows 15-16, 19-20",
-   "value": "negative control",
+   "value": "study sample",
    "source_ids": [
     "files",
+    "mzids",
     "pride",
-    "paper",
     "ols",
     "spec"
    ],
-   "evidence": "The four SUM1315 raw files named H_Abonly, N_Abonly, H_ab and N_ab are antibody-only control reactions paired with the HIF1A IP samples; the PRIDE dataProcessingProtocol states proteins bound to isotype controls were excluded. Classified as negative control (PRIDE:0000905)."
+   "evidence": "The four Abonly/ab runs are the second run of the same Scaffold sample as the All/all runs, so they are read as part of the HIF1A IP study samples, not as controls. The file names could also mean antibody-only controls; see the conflict.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "files",
+      "locator": "raw file names ending H_Abonly, N_Abonly, H_ab, N_ab; the abbreviation is not defined by the authors",
+      "value": "negative control"
+     },
+     {
+      "source_id": "mzids",
+      "locator": "SourceFile and Sample entries of the four QEHFx exports: one sample per Abonly/ab + All/all pair",
+      "value": "study sample"
+     }
+    ],
+    "chosen": "study sample",
+    "rejected": [
+     {
+      "source_id": "files",
+      "value": "negative control"
+     }
+    ],
+    "rule": "design",
+    "status": "unresolved",
+    "note": "Each QEHFx Scaffold export in this deposit (SourceFiles F061656+F061657, F061658+F061659, F061975+F061976, F061977+F061978) sums the Abonly/ab run with its All/all run under one sample; a control would not be summed with the IP it controls. NPM1, reported in the paper as a HIF1A partner, is found at probability >=0.95 only in the Abonly/ab runs, although PRIDE says proteins bound to isotype controls were excluded. No source defines Abonly/ab, so the authors have to confirm."
+   }
   },
   {
    "location": "characteristics[organism] rows 1-20",
@@ -199,7 +232,7 @@
     "paper",
     "pride"
    ],
-   "evidence": "The paper's Statistics section says 'All in vitro assays were performed in at least two separate biological replicates'. SUM1315 has two complete IP series (hypoxia and normoxia, HIF1A IP and antibody-only control) run two months apart; this series, file prefix 06172022, is numbered replicate 1. The numbering is by date and arbitrary."
+   "evidence": "The paper's Statistics section says 'All in vitro assays were performed in at least two separate biological replicates'. SUM1315 has two complete IP series (hypoxia and normoxia, two runs each) run two months apart; this series, file prefix 06172022, is numbered replicate 1. The numbering is by date and arbitrary."
   },
   {
    "location": "characteristics[biological replicate] rows 17-20",
@@ -209,7 +242,7 @@
     "paper",
     "pride"
    ],
-   "evidence": "The paper's Statistics section says 'All in vitro assays were performed in at least two separate biological replicates'. SUM1315 has two complete IP series (hypoxia and normoxia, HIF1A IP and antibody-only control) run two months apart; this series, file prefix 08242022, is numbered replicate 2. The numbering is by date and arbitrary."
+   "evidence": "The paper's Statistics section says 'All in vitro assays were performed in at least two separate biological replicates'. SUM1315 has two complete IP series (hypoxia and normoxia, two runs each) run two months apart; this series, file prefix 08242022, is numbered replicate 2. The numbering is by date and arbitrary."
   },
   {
    "location": "characteristics[disease] rows 1-20",
@@ -436,16 +469,42 @@
     "files",
     "mzids"
    ],
-   "evidence": "Paper Results/Methods: immunoprecipitated HIF1A from the nucleolar fraction (IP-MS); PRIDE sampleProcessingProtocol: nucleoli resuspended in RIPA, 1 mg protein incubated with 3 ug HIF1A antibody coupled beads; T47D files named HIF1aIP and SUM1315 All/all files are the HIF1A IP samples paired with Abonly/ab controls."
+   "evidence": "Paper Results/Methods: immunoprecipitated HIF1A from the nucleolar fraction (IP-MS); PRIDE sampleProcessingProtocol: nucleoli resuspended in RIPA, 1 mg protein incubated with 3 ug HIF1A antibody coupled beads; T47D files named HIF1aIP and SUM1315 files are named 1315HIF1a."
   },
   {
    "location": "characteristics[immunoprecipitation] rows 15-16, 19-20",
-   "value": "antibody-only control",
+   "value": "HIF1A immunoprecipitation",
    "source_ids": [
     "files",
-    "pride"
+    "mzids",
+    "pride",
+    "paper"
    ],
-   "evidence": "PRIDE file list contains SUM1315 raw files named H_Abonly, N_Abonly, H_ab, N_ab alongside H_All/N_All and H_all/N_all; interpreted as antibody-only negative controls; PRIDE dataProcessingProtocol says isotype control-bound proteins were excluded. Abbreviation definition is not in the paper; recorded under uncertainties."
+   "evidence": "Each of the four QEHFx mzIdentML exports holds one Scaffold MudPIT sample with two SourceFiles, the Abonly/ab run and its All/all run. The protein content fits two gel portions, though not cleanly. Counting matches at probability >=0.95, vimentin (54 kDa) is mostly in the ab run of all four pairs (63/0, 125/8, 249/61 and 217/63 ab/all) and NPM1 only in the ab runs (15 against 0); in the 08242022 pairs lamin A/C (74 kDa) is almost only in the all run (9/122 and 0/67) and small ribosomal proteins mostly in the ab run (52/21 and 21/2). HIF1A itself (93 kDa) has 2/19 in the 08242022 hypoxia pair, which either reading would explain. The 06172022 pairs show no clear lamin A/C split (0/3 and 3/0), histone H4 (11 kDa) is mostly in the all runs, and over all matches the size bins differ only weakly. They are therefore read as two gel portions of one HIF1A IP, an inference.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "files",
+      "locator": "raw file names ending H_Abonly, N_Abonly, H_ab, N_ab; the abbreviation is not defined by the authors",
+      "value": "antibody-only control"
+     },
+     {
+      "source_id": "mzids",
+      "locator": "SourceFile and Sample entries of the four QEHFx exports: one sample per Abonly/ab + All/all pair",
+      "value": "HIF1A immunoprecipitation"
+     }
+    ],
+    "chosen": "HIF1A immunoprecipitation",
+    "rejected": [
+     {
+      "source_id": "files",
+      "value": "antibody-only control"
+     }
+    ],
+    "rule": "design",
+    "status": "unresolved",
+    "note": "Each QEHFx Scaffold export in this deposit (SourceFiles F061656+F061657, F061658+F061659, F061975+F061976, F061977+F061978) sums the Abonly/ab run with its All/all run under one sample; a control would not be summed with the IP it controls. NPM1, reported in the paper as a HIF1A partner, is found at probability >=0.95 only in the Abonly/ab runs, although PRIDE says proteins bound to isotype controls were excluded. No source defines Abonly/ab, so the authors have to confirm."
+   }
   },
   {
    "id": "sample-material-nucleolar-fraction",
@@ -455,7 +514,7 @@
     "pride",
     "paper"
    ],
-   "evidence": "PRIDE sampleProcessingProtocol: SUM1315 and T47D cells were processed for nucleolar fractionation followed by immunoprecipitation; purified nucleoli were resuspended in RIPA and 1 mg of total nucleolar protein was incubated with 3 ug HIF1A antibody; PRIDE title 'Novel binding partners of nucleolar HIF1A in hypoxic breast cancer cells'; paper Results: immunoprecipitated HIF1A from the nucleolar fraction (IP-MS), and Fig. 5G outlines nucleolar fractionation, immunoprecipitation and LC-MS in SUM1315 and T47D. The antibody-only control rows are assumed to share the deposited nucleolar-fraction input; an uncertainty records that the paper/protocol do not describe control material separately."
+   "evidence": "PRIDE sampleProcessingProtocol: SUM1315 and T47D cells were processed for nucleolar fractionation followed by immunoprecipitation; purified nucleoli were resuspended in RIPA and 1 mg of total nucleolar protein was incubated with 3 ug HIF1A antibody; PRIDE title 'Novel binding partners of nucleolar HIF1A in hypoxic breast cancer cells'; paper Results: immunoprecipitated HIF1A from the nucleolar fraction (IP-MS), and Fig. 5G outlines nucleolar fractionation, immunoprecipitation and LC-MS in SUM1315 and T47D."
   },
   {
    "location": "characteristics[oxygen condition] rows 1-6, 13, 15, 17, 19",
@@ -463,9 +522,10 @@
    "source_ids": [
     "paper",
     "pride",
-    "files"
+    "files",
+    "mzids"
    ],
-   "evidence": "Paper Methods/PRIDE protocol: cells subjected to hypoxic (1% O2) or normoxic conditions for 8 h; T47D files named T47DHypo, SUM1315 files have H and are in the 8h hypoxia IP folders/sample names; hypoxia assigned to Hypo/H rows including paired Abonly/ab controls (filename-derived for controls, recorded under uncertainties)."
+   "evidence": "PRIDE sampleProcessingProtocol: SUM1315 and T47D cells were subjected to hypoxic or normoxic conditions for 8 hours before nucleolar fractionation and IP; paper Methods Cell lines: hypoxic cultures were kept in a chamber with 1% O2. T47D files are named T47DHypo; SUM1315 files have H, and the exports name the samples 1315+H+8hr (folder hypoxia) and 1315+H."
   },
   {
    "location": "characteristics[oxygen condition] rows 7-12, 14, 16, 18, 20",
@@ -473,29 +533,20 @@
    "source_ids": [
     "paper",
     "pride",
-    "files"
+    "files",
+    "mzids"
    ],
-   "evidence": "Paper Methods/PRIDE protocol: cells subjected to normoxic conditions for 8 h; T47D files named T47DNorm, SUM1315 files have N and mzid sample names 1315+N/1315 N 8hr; normoxia assigned to Norm/N rows including paired Abonly/ab controls (filename-derived for controls, recorded under uncertainties)."
+   "evidence": "PRIDE sampleProcessingProtocol: cells were subjected to hypoxic or normoxic conditions for 8 hours. T47D files are named T47DNorm; SUM1315 files have N, and the exports name the samples 1315+N+8hr (folder normoxia) and 1315+N."
   },
   {
-   "location": "factor value[immunoprecipitation] rows 1-14, 17-18",
-   "value": "HIF1A immunoprecipitation",
+   "location": "characteristics[exposure duration] rows 1-20",
+   "value": "8 hour",
    "source_ids": [
-    "paper",
     "pride",
     "files",
     "mzids"
    ],
-   "evidence": "Mirrors characteristics[immunoprecipitation] HIF1A immunoprecipitation for the study IP samples."
-  },
-  {
-   "location": "factor value[immunoprecipitation] rows 15-16, 19-20",
-   "value": "antibody-only control",
-   "source_ids": [
-    "files",
-    "pride"
-   ],
-   "evidence": "Mirrors characteristics[immunoprecipitation] antibody-only control for the Abonly/ab negative-control rows."
+   "evidence": "PRIDE sampleProcessingProtocol: SUM1315 and T47D cells were subjected to either hypoxic or normoxic conditions for 8 hours. The 06172022 file names (P8h) and export sample names (8hr) agree."
   },
   {
    "location": "factor value[oxygen condition] rows 1-6, 13, 15, 17, 19",
@@ -633,9 +684,10 @@
     "files",
     "paper",
     "pride",
-    "spec"
+    "spec",
+    "mzids"
    ],
-   "evidence": "T47D 6 fractions per condition are fractions of one sample and share technical replicate 1; each SUM1315 raw file is a single injection per sample/control; no repeated injections documented."
+   "evidence": "The six T47D runs per condition and the two SUM1315 runs per IP sample are fractions of one sample and share technical replicate 1; no repeated injections are documented."
   },
   {
    "location": "comment[fraction identifier] rows 1-12",
@@ -650,14 +702,13 @@
   },
   {
    "location": "comment[fraction identifier] rows 13-20",
-   "value": "1",
+   "value": "1 for the All/all run and 2 for the Abonly/ab run of each sample",
    "source_ids": [
+    "mzids",
     "files",
-    "paper",
-    "pride",
-    "mzids"
+    "pride"
    ],
-   "evidence": "Each SUM1315 condition/control was acquired as a single raw file (no fraction series in file list or mzid SourceFiles); annotated unfractionated fraction 1; PRIDE 6-fraction gel protocol names Orbitrap Velos Pro (T47D Orbi runs); recorded under uncertainties."
+   "evidence": "Each QEHFx export lists two SourceFiles for its one sample, one Abonly/ab and one All/all run. The protein content fits two gel portions, though not cleanly. Counting matches at probability >=0.95, vimentin (54 kDa) is mostly in the ab run of all four pairs (63/0, 125/8, 249/61 and 217/63 ab/all) and NPM1 only in the ab runs (15 against 0); in the 08242022 pairs lamin A/C (74 kDa) is almost only in the all run (9/122 and 0/67) and small ribosomal proteins mostly in the ab run (52/21 and 21/2). HIF1A itself (93 kDa) has 2/19 in the 08242022 hypoxia pair, which either reading would explain. The 06172022 pairs show no clear lamin A/C split (0/3 and 3/0), histone H4 (11 kDa) is mostly in the all runs, and over all matches the size bins differ only weakly. The order 1, 2 is arbitrary. That the ab run is the gel portion around the antibody bands is an inference from the name; recorded under uncertainties."
   },
   {
    "location": "comment[dissociation method] rows 1-12",
@@ -685,7 +736,17 @@
     "paper",
     "ols"
    ],
-   "evidence": "PRIDE sampleProcessingProtocol: sample resolved using 10% Bis-Tris gel and stained with Colloidal Coomassie, each lane digested with trypsin overnight in 6 fractions; OLS PRIDE:0000568 SDS PAGE (child of PRIDE:0000550 Fractionation method) verified. Only rows 1-12 (T47D Orbitrap Velos Pro 6-fraction series) carry this value; rows 13-20 (SUM1315 QEHFx single raw files) hold 'not applicable', not SDS PAGE."
+   "evidence": "PRIDE sampleProcessingProtocol: sample resolved using 10% Bis-Tris gel and stained with Colloidal Coomassie, each lane digested with trypsin overnight in 6 fractions; OLS PRIDE:0000568 SDS PAGE (child of PRIDE:0000550 Fractionation method) verified."
+  },
+  {
+   "location": "comment[fractionation method] rows 13-20",
+   "value": "NT=SDS PAGE;AC=PRIDE:0000568",
+   "source_ids": [
+    "pride",
+    "mzids",
+    "ols"
+   ],
+   "evidence": "PRIDE sampleProcessingProtocol describes the IP of SUM1315 and T47D together: the eluate was resolved on a 10% Bis-Tris gel and the lane digested with trypsin. The exports give two runs per SUM1315 sample, read as two portions of its lane. The six fractions of the protocol fit the T47D runs only."
   },
   {
    "location": "comment[collision energy] rows 1-20",
@@ -697,43 +758,163 @@
   },
   {
    "location": "comment[precursor mass tolerance] rows 1-6",
-   "value": "0.025 Da",
+   "value": "20 ppm",
    "source_ids": [
     "mzids"
    ],
-   "evidence": "T47D Hypoxia Scaffold mzIdentML export (covering SourceFiles _1.._6) SpectrumIdentificationProtocol ParentTolerance 0.025 Da (plus and minus)."
+   "evidence": "No source states the tolerance. The T47D Hypoxia Scaffold export (SourceFiles _1.._6) gives ParentTolerance 0.025 Da, but the experimental against calculated m/z of its 7,237 Sequest matches (isotope offsets removed) runs up to 20 ppm and stops there: 99.9th percentile 20.05 ppm, 2,004 matches above 10.1 ppm, 1 above 20.2 ppm. The limit is in ppm, so the Da value is a conversion by Scaffold.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "mzids",
+      "locator": "T47D Hypoxia export, ParentTolerance",
+      "value": "0.025 Da"
+     },
+     {
+      "source_id": "mzids",
+      "locator": "T47D Hypoxia export, limit of the experimental against calculated m/z of the matches",
+      "value": "20 ppm"
+     }
+    ],
+    "chosen": "20 ppm",
+    "rejected": [
+     {
+      "source_id": "mzids",
+      "value": "0.025 Da"
+     }
+    ],
+    "rule": "search",
+    "status": "unresolved",
+    "note": "The matches in the same export reach 20 ppm and stop there, so the exported ParentTolerance cannot be the searched limit. No source states the searched value."
+   }
   },
   {
    "location": "comment[precursor mass tolerance] rows 7-12",
-   "value": "0.0228 Da",
+   "value": "20 ppm",
    "source_ids": [
     "mzids"
    ],
-   "evidence": "T47D Normoxia Scaffold mzIdentML export (covering SourceFiles _1.._6) SpectrumIdentificationProtocol ParentTolerance 0.0228 Da (plus and minus)."
+   "evidence": "No source states the tolerance. The T47D Normoxia Scaffold export (SourceFiles _1.._6) gives ParentTolerance 0.0228 Da, but the experimental against calculated m/z of its 7,029 Sequest matches (isotope offsets removed) runs up to 20 ppm and stops there: 99.9th percentile 19.92 ppm, 2,057 matches above 10.1 ppm, none above 20.2 ppm. The limit is in ppm, so the Da value is a conversion by Scaffold.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "mzids",
+      "locator": "T47D Normoxia export, ParentTolerance",
+      "value": "0.0228 Da"
+     },
+     {
+      "source_id": "mzids",
+      "locator": "T47D Normoxia export, limit of the experimental against calculated m/z of the matches",
+      "value": "20 ppm"
+     }
+    ],
+    "chosen": "20 ppm",
+    "rejected": [
+     {
+      "source_id": "mzids",
+      "value": "0.0228 Da"
+     }
+    ],
+    "rule": "search",
+    "status": "unresolved",
+    "note": "The matches in the same export reach 20 ppm and stop there, so the exported ParentTolerance cannot be the searched limit. No source states the searched value."
+   }
   },
   {
    "location": "comment[precursor mass tolerance] rows 13-20",
-   "value": "10 ppm",
+   "value": "20 ppm",
    "source_ids": [
     "mzids"
    ],
-   "evidence": "All four QEHFx Scaffold mzIdentML exports (06172022 H/N Abonly and 08242022 H/N ab; each covering Abonly+All source files) SpectrumIdentificationProtocol ParentTolerance 10.0 ppm (plus and minus)."
+   "evidence": "No source states the tolerance. All four QEHFx Scaffold exports give ParentTolerance 10.0 ppm, but the experimental against calculated m/z of their Mascot matches (isotope offsets removed) runs up to 20 ppm and stops there: 99.9th percentile 20.07-20.08 ppm, 8,610-13,895 matches per file above 10.1 ppm, at most 4 above 20.2 ppm. Scaffold's mzIdentML export writes half of the searched tolerance.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "mzids",
+      "locator": "four QEHFx exports, ParentTolerance",
+      "value": "10 ppm"
+     },
+     {
+      "source_id": "mzids",
+      "locator": "four QEHFx exports, limit of the experimental against calculated m/z of the matches",
+      "value": "20 ppm"
+     }
+    ],
+    "chosen": "20 ppm",
+    "rejected": [
+     {
+      "source_id": "mzids",
+      "value": "10 ppm"
+     }
+    ],
+    "rule": "search",
+    "status": "unresolved",
+    "note": "The matches in the same export reach 20 ppm and stop there, so the exported ParentTolerance cannot be the searched limit. No source states the searched value."
+   }
   },
   {
    "location": "comment[fragment mass tolerance] rows 1-12",
-   "value": "0.25 Da",
+   "value": "0.5 Da",
    "source_ids": [
     "mzids"
    ],
-   "evidence": "Both T47D Scaffold mzIdentML exports FragmentTolerance 0.25 Da (plus and minus)."
+   "evidence": "Inferred: both T47D Scaffold exports give FragmentTolerance 0.25 Da, and Scaffold's mzIdentML export writes half of the searched fragment tolerance, so the searched value is taken as 0.5 Da. Two other Scaffold deposits show the same factor of two for the fragment tolerance: PXD029258 (Sequest) exports 0.3 Da and its paper and PRIDE record state 0.60 Da; PXD053787 (Mascot) exports 0.25 Da and its PRIDE record states 0.5 Da. Neither the paper nor PRIDE states a fragment tolerance for this dataset.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "mzids",
+      "locator": "both T47D exports, FragmentTolerance",
+      "value": "0.25 Da"
+     },
+     {
+      "source_id": "mzids",
+      "locator": "both T47D exports, FragmentTolerance doubled (inferred, not a stated value)",
+      "value": "0.5 Da"
+     }
+    ],
+    "chosen": "0.5 Da",
+    "rejected": [
+     {
+      "source_id": "mzids",
+      "value": "0.25 Da"
+     }
+    ],
+    "rule": "search",
+    "status": "unresolved",
+    "note": "Checked on the MGF files deposited with the two exports: for matches with peptide probability up to 0.3, b/y ions of the reported peptides hit a peak more often than those of shuffled sequences between +0.26 and +0.46 Da, beyond the exported 0.25 Da (1.1 to 1.2 times with all peaks, 1.8 to 2.4 times with the 20 strongest peaks per spectrum), and less so between +0.5 and +0.7 Da (1.0 to 1.05 and 1.2 to 1.75 times). This ion-trap Sequest data shows no sharp limit, so it supports 0.5 Da but does not prove it. The search parameter file or the authors would settle it."
+   }
   },
   {
    "location": "comment[fragment mass tolerance] rows 13-20",
-   "value": "0.4 Da",
+   "value": "0.8 Da",
    "source_ids": [
     "mzids"
    ],
-   "evidence": "All four QEHFx Scaffold mzIdentML exports FragmentTolerance 0.4 Da (plus and minus)."
+   "evidence": "All four QEHFx Scaffold exports give FragmentTolerance 0.4 Da. In the MGF files deposited with them the fragment matches run up to 0.8 Da: for matches with peptide probability up to 0.3 and the six strongest peaks per 100 Da, b/y ions of the reported peptides hit a peak 1.9 to 2.5 times as often as those of shuffled sequences at +0.78 to +0.79 Da and 0.9 to 1.1 times as often at +0.82 to +0.85 Da. The export writes half of the searched value, as for the precursor tolerance (10.0 ppm exported, matches up to 20 ppm). Neither the paper nor PRIDE states a fragment tolerance.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "mzids",
+      "locator": "four QEHFx exports, FragmentTolerance",
+      "value": "0.4 Da"
+     },
+     {
+      "source_id": "mzids",
+      "locator": "four QEHFx exports, FragmentTolerance doubled; agrees with the limit of the fragment matches",
+      "value": "0.8 Da"
+     }
+    ],
+    "chosen": "0.8 Da",
+    "rejected": [
+     {
+      "source_id": "mzids",
+      "value": "0.4 Da"
+     }
+    ],
+    "rule": "search",
+    "status": "unresolved",
+    "note": "Both tolerances of the QEHFx exports are half of what the matches show. Two other Scaffold deposits show the same factor of two for the fragment tolerance: PXD029258 (Sequest) exports 0.3 Da and its paper and PRIDE record state 0.60 Da; PXD053787 (Mascot) exports 0.25 Da and its PRIDE record states 0.5 Da. No source states the searched value, so the conflict stays open."
+   }
   },
   {
    "location": "comment[modification parameters] rows 1-20 (two repeated columns)",
@@ -790,10 +971,10 @@
  ],
  "limitations": [
   "Supplementary access: Europe PMC supplementaryFiles for PMC12391393 returned HTTP 500; all 10 supplementary files were obtained from BioStudies S-EPMC12391393/PMC OA S3 (MOESM1-10) and read, including every sheet of Supplementary Data 1-5 and Source Data 1-2 (137 sheets total) and all PDFs. They contain no proteomics sample/channel table, replicate layout or search parameter export.",
-  "No author sample sheet, channel/design table or deposited search configuration (mqpar.xml, parameters.txt, etc.) exists beyond the six Scaffold mzIdentML exports and raw files. IP-MS sample-to-run mapping and condition/control labels come from PRIDE file names, PRIDE protocol and Scaffold mzID sample/SourceFile names; the two SUM1315 date-prefixed batches (06172022, 08242022) are taken as biological replicates 1 and 2, in line with the paper's statement that all in vitro assays were performed in at least two separate biological replicates; no replicate count is given for the IP-MS itself.",
-  "Abonly/ab vs All/all meaning is inferred from filenames and the PRIDE dataProcessingProtocol mention of isotype controls; the paper does not define these abbreviations. The four antibody-only control rows inherit SUM1315 cell-line metadata (template requires characteristics[cell line]) and are assumed to share the deposited nucleolar-fraction protocol; the paper does not describe the control material separately.",
+  "No author sample sheet, channel/design table or deposited search configuration (mqpar.xml, parameters.txt, etc.) exists beyond the six Scaffold mzIdentML exports and raw files. IP-MS sample-to-run mapping and condition labels come from PRIDE file names, PRIDE protocol and Scaffold mzID sample/SourceFile names; the two SUM1315 date-prefixed batches (06172022, 08242022) are taken as biological replicates 1 and 2, in line with the paper's statement that all in vitro assays were performed in at least two separate biological replicates; no replicate count is given for the IP-MS itself.",
+  "characteristics[sample type] and characteristics[immunoprecipitation]: the authors do not define Abonly/ab and All/all. The name suggests an antibody-only control, but each Scaffold export sums the Abonly/ab run with its All/all run as one sample, so the SDRF reads the two runs as gel portions of one HIF1A IP. The isotype controls mentioned in the PRIDE dataProcessingProtocol are not identifiable among the deposited files.",
   "PRIDE structured instrument field lists LTQ Orbitrap Velos (and protocol prose names Orbitrap Velos Pro) while the QEHFx raw headers name Q Exactive HF-X; raw headers were used per acquisition precedence and conflicts recorded. T47D raw headers name Orbitrap Velos Pro (MS:1003096), not the structured LTQ Orbitrap Velos (MS:1001742).",
-  "Search settings come from Scaffold 5.3.3 mzIdentML exports: T47D used Sequest 27 rev 12 (max 5 missed cleavages; precursor 0.025 Da Hypo / 0.0228 Da Norm; fragment 0.25 Da) and QEHFx used Mascot 2.2.07 (max 3 missed cleavages; precursor 10 ppm; fragment 0.4 Da). Search software and missed-cleavage counts have no SDRF columns and are recorded here. Both mods are reported variable in the Scaffold exports; T47D also has a fixed unknown modification entry on residue X (massDelta 1000002.06, MS:1001460) that is non-physical and was excluded.",
+  "Search settings come from Scaffold 5.3.3 mzIdentML exports: T47D used Sequest 27 rev 12 (max 5 missed cleavages; exported precursor tolerance 0.025 Da Hypo / 0.0228 Da Norm; fragment 0.25 Da) and QEHFx used Mascot 2.2.07 (max 3 missed cleavages; exported precursor tolerance 10 ppm; fragment 0.4 Da). The exports do not give the searched tolerances: the QEHFx values and the T47D fragment value are taken as half of them, and the T47D precursor values are in Da although the matches are limited in ppm. The SDRF therefore gives 20 ppm (from the mass errors of the reported matches) and 0.5 or 0.8 Da (exported value doubled). Search software and missed-cleavage counts have no SDRF columns and are recorded here. Both mods are reported variable in the Scaffold exports; T47D also has a fixed unknown modification entry on residue X (massDelta 1000002.06, MS:1001460) that is non-physical and was excluded.",
   "PRIDE identifiedPTMStrings says No PTMs are included in the dataset, contradicting all mzIdentML exports (Oxidation M variable and Carbamidomethyl C variable); the deposited search output was chosen and the conflict recorded.",
   "Reduction and alkylation reagents are not named in the paper or PRIDE protocol (protocol says reduced/denatured); comment[reduction reagent] and comment[alkylation reagent] are not available. Carbamidomethyl in the search space indicates alkylation occurred, so not available rather than not applicable.",
   "characteristics[culture medium] for SUM1315 is the paper label DMEM-F12 (Thermo Fisher Cat # 11330032) because OLS4 NCIT searches ('DMEM F-12', 'DMEM/F12', 'Dulbecco's Modified Eagle Medium F-12', 'Ham's F-12', 'Nutrient Mixture F-12') found no exact DMEM/F-12 term; NCIT:C185409 Dulbecco's Modified Eagle Medium is DMEM alone without F-12 and was not used as a substitute. parse_sdrf emits a documented ncit warning for the retained paper label; T47D RPMI medium is mapped to NCIT:C178973 Roswell Park Memorial Institute 1640 Medium.",
@@ -801,30 +982,31 @@
   "characteristics[age] and characteristics[ancestry category] are not available for SUM1315 (Cellosaurus age Age unspecified and no population annotation). T47D ancestry is mapped from Cellosaurus comment Population: Caucasian to HANCESTRO:0005 European ancestry; T47D age 54Y from Cellosaurus. The bundled sdrf-tools cellline lookup printed SUM1315 sex not available, but the live Cellosaurus CVCL_5589 REST record states Female; live record used.",
   "comment[acquisition date] was not included because no raw acquisition timestamp was extracted; filenames only carry date prefixes (06172022, 08242022, 20230329) and a filename prefix cannot establish acquisition day.",
   "No paired ENA/BioSamples record for these runs was found in PRIDE files or the paper; BioSamples accessions are not annotated.",
-  "comment[fractionation method] is NT=SDS PAGE;AC=PRIDE:0000568 on rows 1-12 only; rows 13-20 (SUM1315 QEHFx single raw files) hold 'not applicable' (8 sentinel cells), not SDS PAGE. The manifest claim covers rows 1-12 and manifest-scope reports comment[fractionation method] text_only 12, sentinel 8. QEHFx SUM1315 runs are single raw files annotated comment[fraction identifier] 1; the PRIDE sampleProcessingProtocol 6-fraction gel digestion paragraph names Orbitrap Velos Pro (the T47D Orbitrap runs)."
+  "comment[fraction identifier] and comment[fractionation method] on rows 13-20 (SUM1315): the two runs per sample are numbered 1 (All/all) and 2 (Abonly/ab) in arbitrary order, as portions of one SDS-PAGE lane. The PRIDE sampleProcessingProtocol describes six fractions per lane and names the Orbitrap Velos Pro, which fits the T47D runs only; no source says how the SUM1315 lanes were cut.",
+  "The hypoxia level, 1% O2 (paper Methods, Cell lines), has no SDRF column that fits and is recorded here; the 8 hour exposure is in characteristics[exposure duration]. The oxygen level of the normoxic IP-MS cultures is not stated."
  ],
  "uncertainties": [
   {
    "column": "characteristics[immunoprecipitation]",
-   "reason": "Abonly/ab files are interpreted as antibody-only negative controls from file names and the PRIDE mention of isotype controls; the paper/PRIDE record does not define All/all vs Abonly/ab.",
+   "reason": "Open question for the authors: are the Abonly/ab runs (rows 15-16, 19-20) antibody-only controls, as the file names suggest, or a gel portion of the HIF1A IP? The SDRF follows the Scaffold exports, which sum each Abonly/ab run with its All/all run as one sample; the protein content supports two gel portions, but only partly.",
    "candidate_sources": [
+    "mzids",
     "files",
-    "pride",
     "authors design/sample sheet"
    ]
   },
   {
-   "column": "factor value[immunoprecipitation]",
-   "reason": "Mirrors characteristics[immunoprecipitation]; antibody-only control vs HIF1A IP classification rests on file names.",
+   "column": "characteristics[sample type]",
+   "reason": "Rows 15-16 and 19-20 are study sample only if the Abonly/ab runs belong to the HIF1A IP; they would be negative control if the file names mean antibody-only. See characteristics[immunoprecipitation].",
    "candidate_sources": [
+    "mzids",
     "files",
-    "pride",
     "authors design/sample sheet"
    ]
   },
   {
    "column": "characteristics[oxygen condition]",
-   "reason": "H/N labels for the four Abonly/ab control rows are taken from file names (control reactions may not contain cells); study All/all rows are supported by paper 8 h hypoxia/normoxia and file/mzid names.",
+   "reason": "H and N in the SUM1315 file names are read as hypoxia and normoxia. For the 06172022 runs the folder names in the exports (hypoxia, normoxia) confirm it; the 08242022 exports only say 1315+H and 1315+N.",
    "candidate_sources": [
     "files",
     "mzids",
@@ -834,7 +1016,7 @@
   },
   {
    "column": "factor value[oxygen condition]",
-   "reason": "Mirrors characteristics[oxygen condition]; H/N labels for Abonly/ab controls are filename-derived.",
+   "reason": "Mirrors characteristics[oxygen condition].",
    "candidate_sources": [
     "files",
     "mzids",
@@ -853,11 +1035,20 @@
   },
   {
    "column": "comment[fraction identifier]",
-   "reason": "T47D fractions 1-6 follow raw file suffix _1.._6 and mzID SourceFiles, but PRIDE protocol gives no explicit fraction list; SUM1315 QEHFx runs are single raw files annotated fraction 1 even though protocol prose describes 6-fraction gel digestion in context of Orbitrap Velos Pro.",
+   "reason": "T47D fractions 1-6 follow the raw file suffix _1.._6 and the mzid SourceFiles; the PRIDE protocol gives no fraction list. SUM1315: the two runs per sample are read as two gel portions from the Scaffold exports; that ab means the portion around the antibody bands is an inference, and the numbers 1 and 2 are arbitrary.",
    "candidate_sources": [
     "files",
     "mzids",
     "pride",
+    "authors design/sample sheet"
+   ]
+  },
+  {
+   "column": "comment[fractionation method]",
+   "reason": "SDS PAGE on the SUM1315 rows rests on the PRIDE protocol, which runs all eluates on a gel, and on two runs per sample in the exports; no source describes how these lanes were cut.",
+   "candidate_sources": [
+    "pride",
+    "mzids",
     "authors design/sample sheet"
    ]
   },
@@ -869,12 +1060,19 @@
    ]
   },
   {
-   "column": "characteristics[sample material]",
-   "reason": "All 20 rows are annotated nucleolar fraction because the PRIDE sampleProcessingProtocol describes nucleolar fractionation before immunoprecipitation for the deposited samples; the four antibody-only control rows (15-16, 19-20) are assumed to use the same nucleolar-fraction input, but the paper/protocol do not describe control material separately.",
+   "column": "comment[fragment mass tolerance]",
+   "reason": "No source states the searched fragment tolerance. 0.8 Da (QEHFx) is twice the exported value and agrees with the limit of the fragment matches. 0.5 Da (T47D) is twice the exported value; it is supported by other Scaffold deposits and by the fragment matches, but these show no sharp limit.",
    "candidate_sources": [
-    "paper",
-    "pride",
-    "authors design/sample sheet"
+    "mzids",
+    "authors search parameters"
+   ]
+  },
+  {
+   "column": "comment[precursor mass tolerance]",
+   "reason": "No source states the searched precursor tolerance. 20 ppm is read from the limit of the mass errors of the reported matches, which contradicts the exported ParentTolerance (0.025 Da, 0.0228 Da, 10 ppm).",
+   "candidate_sources": [
+    "mzids",
+    "authors search parameters"
    ]
   }
  ]

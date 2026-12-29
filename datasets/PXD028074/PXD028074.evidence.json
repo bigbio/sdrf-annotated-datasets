@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
- "artifact": "sandbox/PXD028074/PXD028074.sdrf.tsv",
- "artifact_sha256": "8c49effe9fdb109533a74b9bc9acf010c9c74c168a42fbd92a6602a3f79a8ed2",
+ "artifact": "datasets/PXD028074/PXD028074.sdrf.tsv",
+ "artifact_sha256": "e868855dde69426e27ec715389e64de6e1972fc02408dc95fbb9f19161bed218",
  "dataset": "PXD028074",
  "sources": [
   {
@@ -89,6 +89,27 @@
     "rule": "sample",
     "status": "resolved"
    }
+  },
+  {
+   "id": "genotype",
+   "location": "characteristics[genotype] rows 1-20",
+   "value": "EGFP-expressing",
+   "source_ids": [
+    "mzid2e",
+    "raw",
+    "paper"
+   ],
+   "evidence": "The deposited search holds 22 distinct GFP peptides of at least 7 residues, e.g. FSVSGEGEGDATYGK (Mascot score 101), GIDFKEDGNILGHK (86) and SAMPEGYVQER (75), with scores of 40 or more in 19 of the 20 runs and in all five conditions (none in run 017). The header sample names begin with 2xE; the paper describes stable MDCK lines with 2xEGFP, 2xEGFP-NES and 2xEGFP-NLS."
+  },
+  {
+   "id": "disease",
+   "location": "characteristics[disease] rows 1-24",
+   "value": "normal",
+   "source_ids": [
+    "cellosaurus",
+    "pride"
+   ],
+   "evidence": "Cellosaurus CVCL_0422 lists no disease; PRIDE lists no disease."
   },
   {
    "id": "map",
@@ -234,6 +255,30 @@
    "source_ids": [
     "mzid"
    ],
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "mzid",
+      "locator": "ParentTolerance and FragmentTolerance",
+      "value": "+-5 ppm; +-0.01 Da"
+     },
+     {
+      "source_id": "mzid",
+      "locator": "precursor errors of the reported matches",
+      "value": "up to 10 ppm"
+     }
+    ],
+    "chosen": "10 ppm; 0.02 Da",
+    "rejected": [
+     {
+      "source_id": "mzid",
+      "value": "+-5 ppm; +-0.01 Da"
+     }
+    ],
+    "rule": "search",
+    "status": "unresolved",
+    "note": "10 ppm is supported by the matches; 0.02 Da is inferred from the same factor of two."
+   },
    "evidence": "ParentTolerance +-5 ppm and FragmentTolerance +-0.01 Da of search F066073, doubled. The matches in both deposited mzIdentML files have precursor errors up to 10 ppm with a sharp end there (2E file: 9741 matches between 6 and 10 ppm among 198830; KapB1 file: 733 among 32018), so the window searched was +-10 ppm and the Scaffold export writes half of it. The same factor links the exported 0.3 Da to the 0.6 Da of the paper for rows 1-20."
   },
   {
@@ -285,14 +330,14 @@
  ],
  "limitations": [
   "Five deposited PRM runs are left out: 005 to 009_JK-KapB1_PRM_C21.raw. Their header sample names are Dil1 to Dil5 (a dilution series); neither the paper nor the record says what was diluted or by how much.",
-  "The sample names of rows 1-20 start with \"2xE\" and the deposited search holds GFP peptides in 19 of these 20 runs, so the cells express an EGFP construct. The paper describes MDCK lines with 2xEGFP, 2xEGFP-NES and 2xEGFP-NLS; no source says which one was used. The draft has no genotype column yet (see blockers).",
+  "Which EGFP construct the cells of rows 1-20 carry (2xEGFP, 2xEGFP-NES or 2xEGFP-NLS) is not stated anywhere. For rows 21-24 the genotype is not available: GFP peptides are only seen in the undeposited DDA runs 001 and 003_JK-KapB1_DDA of the same experiment.",
   "The amount of control siRNA is not stated; dose is not available for rows 5-8.",
   "The deposited KapB1 mzIdentML file mainly holds two DDA runs (001 and 003_JK-KapB1_DDA) that are not deposited as raw files.",
   "The mass tolerances of the PRM runs are those of the deposited Mascot search, with the exported half windows doubled (claim tol-prm). The PRM quantification itself used SpectroDive with default settings, which are not listed.",
   "The search for assay generation also allowed Lys8 and Arg10 as variable modifications for the heavy reference peptides; they are not listed in comment[modification parameters], because the samples are not labeled.",
   "The targeted-proteomics template is not used: only two reference peptides were spiked and no panel is named.",
   "PRIDE names Lumos and Q Exactive HF without saying which runs belong to which; the raw headers settle it.",
-  "characteristics[compound] and characteristics[dose] are columns outside the declared templates."
+  "characteristics[genotype], characteristics[compound] and characteristics[dose] are columns outside the declared templates."
  ],
  "uncertainties": [
   {
@@ -328,61 +373,5 @@
     "raw"
    ]
   }
- ],
- "blockers": [
-  {
-   "reason": "failed-review",
-   "detail": "Two independent reviews failed. Open important finding: the draft presents plain MDCK cells, but the deposited search 2EsiRNA_MGF__F058370_.mzid.gz identifies GFP peptides (e.g. FSVSGEGEGDATYGK, GIDFKEDGNILGHK) in 19 of the 20 DDA runs and in all five conditions. The cells express an EGFP construct, which has to be stated.",
-   "unblock": "A curator adds characteristics[genotype] for rows 1-20 (EGFP construct; whether 2xEGFP, 2xEGFP-NES or 2xEGFP-NLS is not known), applies the minor findings in BLOCKED.md, and has the file reviewed again. The authors could name the cell line.",
-   "unblock_by": "curator",
-   "source_ids": [
-    "mzid2e",
-    "raw",
-    "paper"
-   ],
-   "files": [
-    "001_2E-siRNA_D19.raw",
-    "002_2E-siRNA_D19.raw",
-    "003_2E-siRNA_D19.raw",
-    "004_2E-siRNA_D19.raw",
-    "005_2E-siRNA_D19.raw",
-    "006_2E-siRNA_D19.raw",
-    "007_2E-siRNA_D19.raw",
-    "008_2E-siRNA_D19.raw",
-    "009_2E-siRNA_D19.raw",
-    "010_2E-siRNA_D19.raw",
-    "011_2E-siRNA_D19.raw",
-    "012_2E-siRNA_D19.raw",
-    "013_2E-siRNA_D19.raw",
-    "014_2E-siRNA_D19.raw",
-    "015_2E-siRNA_D19.raw",
-    "016_2E-siRNA_D19.raw",
-    "017_2E-siRNA_D19.raw",
-    "018_2E-siRNA_D19.raw",
-    "019_2E-siRNA_D19.raw",
-    "020_2E-siRNA_D19.raw"
-   ]
-  }
- ],
- "blocked_note": [
-  "# PXD028074: draft, review not passed",
-  "",
-  "Kapb1 silencing in MDCK cells, 20 DDA runs and 4 PRM runs. The sample behind each run comes from the sample name in",
-  "the raw file headers and was confirmed, as were the acquisition values, but two independent reviews failed.",
-  "",
-  "**Open important finding**",
-  "",
-  "- Genotype is missing. The deposited search (`2EsiRNA_MGF__F058370_.mzid.gz`) identifies GFP peptides in 19 of the 20 DDA",
-  "  runs, so the cells express an EGFP construct. The header names start with \"2xE\"; the paper has lines with 2xEGFP,",
-  "  2xEGFP-NES and 2xEGFP-NLS, and no source says which one was used.",
-  "",
-  "**Open minor findings**",
-  "",
-  "- PRM runs: the deposited file gives +-5 ppm and +-0.01 Da, the draft 10 ppm and 0.02 Da. Matches up to 10 ppm support",
-  "  the first value; 0.02 Da is inferred by analogy and needs an `unresolved` conflict.",
-  "- `characteristics[disease]`: `normal` may fit better than `not available`.",
-  "",
-  "**Left out:** 005 to 009_JK-KapB1_PRM_C21.raw (Dil1 to Dil5), a dilution series that no source describes.",
-  ""
  ]
 }

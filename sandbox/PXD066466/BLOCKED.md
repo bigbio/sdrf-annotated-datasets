@@ -4,4 +4,4 @@ Reason: no-sample-map - No source states which participant each run holds. The m
 
 Unblock: Submitter confirms that run numbers are the ID_index of their participant table; then add sex and age and review again.
 
-The partial draft SDRF, evidence and provenance record are kept here. The draft has not been independently reviewed.
+The partial draft SDRF, evidence and provenance record are kept here. An independent review failed the draft (missing sex and age); its verdict is in the provenance record.

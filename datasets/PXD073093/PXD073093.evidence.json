@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD073093.sdrf.tsv",
-  "artifact_sha256": "e8d7c95945a58277dfa8337d941595c609305ae3c7e8070987984286821e86b4",
+  "artifact_sha256": "d2d5f8691c09a6dc5f19c6f9257c864281a797e41700c4b5d3192fd154827287",
   "dataset": "PXD073093",
   "sources": [
     {
@@ -104,7 +104,7 @@
     {
       "id": "map-run-to-sample",
       "location": "source name, assay name, comment[data file], comment[fraction identifier], comment[technical replicate] rows 1-64",
-      "value": "64 deposited raw files mapped one row each: 60 study-sample files (10 diets x 6 males; original sample IDs 1.07-10.12, with diet 5 replicate 5 / 5.11 retained as Diet5_Rep5 on Sample_24 although excluded from the authors' analysis) and 4 pooled QC files (one source Pooled_QC, technical replicates 1-4); fraction identifier 1 for every run",
+      "value": "64 deposited raw files mapped one row each: 60 study-sample files (10 diets x 6 males; original sample IDs 1.07-10.12, with diet 5 replicate 5 / 5.11 retained as Diet5_Rep5 on Sample_24 although excluded from the authors' analysis) and 4 pooled QC files (sources Pooled_QC_1..4, one per file); fraction identifier 1 for every run",
       "source_ids": [
         "pride-files",
         "supp-s4-xlsx",
@@ -122,13 +122,13 @@
     {
       "id": "technical-replicates",
       "location": "comment[technical replicate] rows 1-64",
-      "value": "1 for each of 60 single-injection study samples; 1,2,3,4 for the four Pooled_QC injections",
+      "value": "1 for all 64 runs",
       "source_ids": [
         "pride-files",
         "report-matrix",
         "supp-s4-xlsx"
       ],
-      "evidence": "Each study sample has exactly one deposited raw file (one injection) in the 64-file list; the four Pooled_1..4 files share one pooled source and are numbered 1-4 as analytical/technical replicates (pool origin not stated; see uncertainties).",
+      "evidence": "Each study sample has exactly one deposited raw file (one injection) in the 64-file list. The deposit does not say whether Pooled_1..4 are injections of one pool or different pools, so each file has its own source name (Pooled_QC_1..4) and no technical replication across files is asserted.",
       "locators": {
         "pride-files": "files[] 60 *Sample_N.raw + 4 *Pooled_N.raw",
         "report-matrix": "64 raw-file matrix columns; four Pooled_N columns excluded from S4 analysis",
@@ -399,14 +399,14 @@
     },
     {
       "id": "pooled-qc-identity",
-      "location": "source name, assay name, comment[data file], comment[technical replicate] rows for Pooled_QC (20250312_Exploris_Capflow_LS_Pooled_1.raw .. Pooled_4.raw)",
-      "value": "one pooled QC source name Pooled_QC with four assays/runs and technical replicates 1-4",
+      "location": "source name, assay name, comment[data file], comment[technical replicate] rows for Pooled_QC_1..4 (20250312_Exploris_Capflow_LS_Pooled_1.raw .. Pooled_4.raw)",
+      "value": "four source names Pooled_QC_1..Pooled_QC_4, one run each, technical replicate 1",
       "source_ids": [
         "pride-files",
         "report-matrix",
         "supp-docx"
       ],
-      "evidence": "Four deposited files are named 20250312_Exploris_Capflow_LS_Pooled_1.raw .. Pooled_4.raw; they appear in the DIA-NN unique-genes matrix but not among the 59 S4 analyzed sample columns. Pairwise Pearson correlations among the four pooled columns in report.unique_genes_matrix.tsv are 0.9928-0.9950 (log10 intensities), and no pooled description is present in the accessible supplements/protocol; represented as one pooled QC source with four technical replicate injections. Whether they are one pool or several is uncertain (see uncertainties).",
+      "evidence": "Four deposited files are named 20250312_Exploris_Capflow_LS_Pooled_1.raw .. Pooled_4.raw; they appear in the DIA-NN unique-genes matrix but not among the 59 S4 analyzed sample columns. Pairwise Pearson correlations among the four pooled columns in report.unique_genes_matrix.tsv are 0.9928-0.9950 (log10 intensities), and no pooled description is present in the accessible supplements/protocol. The deposit does not say whether Pooled_1..4 are injections of one pool or different pools, so each file has its own source name (Pooled_QC_1..4) and no technical replication across files is asserted. Profile similarity does not establish a shared pool.",
       "locators": {
         "pride-files": "files[] Pooled_1..4",
         "report-matrix": "columns 1-4 (Pooled_1..4); pairwise correlations computed in scripts/derive_sample_mapping.py support file",
@@ -1483,7 +1483,7 @@
       ],
       "evidence": "One raw file per sample/source row; no peptide fractionation is described (digested peptides are StageTip cleaned, not fractionated) and no fraction numbers appear in filenames; fraction identifier 1 by build default.",
       "locators": {
-        "pride-files": "files[] exactly one raw per sample/pooled replicate",
+        "pride-files": "files[] exactly one raw per study sample and per pooled QC file",
         "pride-record": "sampleProcessingProtocol: single StageTip cleanup, no fractionation section"
       },
       "scope": {
@@ -1825,7 +1825,7 @@
         "pride-record",
         "pride-files"
       ],
-      "evidence": "No peptide fractionation is described: the sample processing protocol digests peptides and cleans them on SDB-RPS StageTips, then resuspends for single injection; exactly one raw file exists per sample/pooled replicate and no fraction identifiers appear. Fractionation method is not applicable.",
+      "evidence": "No peptide fractionation is described: the sample processing protocol digests peptides and cleans them on SDB-RPS StageTips, then resuspends for single injection; exactly one raw file exists per study sample and per pooled QC file and no fraction identifiers appear. Fractionation method is not applicable.",
       "locators": {
         "pride-record": "sampleProcessingProtocol StageTip cleanup and storage before MS; no fractionation section",
         "pride-files": "files[] one raw per sample; no fraction names"
@@ -1846,7 +1846,7 @@
     "comment[chromatography duration] is 'not available': the observed max-min finite spectrum retention-time span across all MS levels was not computed from the 1-GB raw files (prideQC unavailable; bounded headers only contain the programmed 52.5 min method). The programmed 52.5 min gradient/method and MS2-only DIA-NN RT values were deliberately not substituted.",
     "comment[isolation window width] is 'not available': the raw-file method Mass List Table defines 20 DIA isolation windows spanning 350-1650 m/z with variable widths (44, 31, 29, 27, 27, 26, 27, 27, 27, 28, 29, 31, 32, 34, 35, 40, 44, 52, 67, 104 m/z; the listed ranges overlap by 1 m/z at each boundary). A single scalar would misrepresent the method; the full measured table is preserved here.",
     "Sample-to-raw-file mapping: 59 of 60 study-sample raw files were matched to the authors' S4 diet/replicate columns by exact non-missing protein counts (matching Table S2 for all 59) and Pearson correlation on 599 shared genes against report.unique_genes_matrix.tsv (minimum best r = 0.9999999999999991; maximum second-best r = 0.9932898895431049). Sample_24 was assigned by elimination to diet 5 replicate 5 (original ID 5.11); no deposited file directly states the raw-name-to-sample-ID map.",
-    "Pooled files: Pooled_1..4 are not in the authors' S4 analyzed matrix; they are annotated as one pooled QC source with technical replicates 1-4 based on their names and high pairwise similarity. Whether they are aliquots of one pool or four pools is not stated in the deposit.",
+    "Pooled files: Pooled_1..4 are not in the authors' S4 analyzed matrix; they are annotated as pooled QC samples. The deposit does not say whether Pooled_1..4 are injections of one pool or different pools, so each file has its own source name (Pooled_QC_1..4) and no technical replication across files is asserted.",
     "Replicate label conflict: rspb20260535_si_005.xlsx row 2 labels the 5.12 column 'Rep 5', while Table S2 lists diet 5 replicates 1,2,3,4,6, the S4 sample ID is 5.12 (second number = replicate ID 12), and the S4 column's 552 non-missing proteins exactly equal Table S2 replicate 6 (552). The 5.12 column is therefore annotated as biological replicate 6, and excluded Sample_24 as replicate 5 (5.11).",
     "Reconcile emits the minor advisory cleavage_agent_unsupported for comment[cleavage agent details] even though evidence/pride.json sampleProcessingProtocol explicitly states 'Trypsin (Sigma-Adrich) and LysC (Novachem) were added in a 1:50 protease: protein concentration' and a 16 h digest; the preparation-based Trypsin + Lys-C annotations are retained. The DIA-NN search used --cut K*,R* (a trypsin-like search specificity that also allows cleavage before proline), which is a search-rule variant recorded in the claim/report rather than substituted into the preparation column.",
     "comment[acquisition date] is omitted rather than inferred: the raw filenames share prefix 20250312, but the raw headers' embedded method/injection metadata carry 2025-02-24 timestamps and no acquisition timestamp was verified from the data.",
@@ -1951,7 +1951,7 @@
     },
     {
       "column": "source name",
-      "reason": "the deposit does not state whether Pooled_1..4 are four aliquots/technical replicates of one pooled QC material or four different pools; annotated as one source Pooled_QC with technical replicates 1-4 based on consecutive filenames and near-identical profiles (pairwise Pearson r 0.9928-0.9950), not on a deposited pool map",
+      "reason": "The deposit does not say whether Pooled_1..4 are injections of one pool or different pools, so each file has its own source name (Pooled_QC_1..4) and no technical replication across files is asserted. A pooling sheet from the authors would settle whether they share one source.",
       "candidate_sources": [
         "full publication Methods (publisher full text inaccessible)",
         "author sample/pooling sheet"

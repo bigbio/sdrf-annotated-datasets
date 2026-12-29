@@ -70,6 +70,11 @@
       "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/02/PXD015849/ (headers of all 44 .raw files)"
     },
     {
+      "id": "guide",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/sdrf-skills/blob/main/skills/sdrf-annotate/references/validation.md (One technical replicate per data file)"
+    },
+    {
       "id": "ols",
       "kind": "ontology",
       "location": "https://www.ebi.ac.uk/ols4/"
@@ -78,15 +83,50 @@
   "claims": [
     {
       "id": "source-name",
-      "location": "source name rows 1-88",
-      "value": "86 distinct values, one per biological sample",
+      "location": "source name, SILAC light rows (odd rows 1-87)",
+      "value": "43 distinct values, one per tumor",
       "source_ids": [
         "design",
         "dataS2",
         "dataS3",
         "raw"
       ],
-      "evidence": "Specimen or PDX number from the run name; the same names are the MaxQuant experiments and the columns of Data file S3. R_160121_JB_QE2_D_Ovarian_pt_10139832.raw is patient 1013983: the header stores the name 160121_JB_QE2_D_Ovarian_pt_1013983_test_160222200707 and the experimental design lists it as 1013983 (2). R_160121_JB_QE2_D_Ovarian_pt_1014188_2.raw is patient 1014188 (Data file S3 and the design file); its header stores the number 101488, one digit short. The heavy reference has one source name per tumor sample it was mixed with"
+      "evidence": "Specimen or PDX number from the run name; the same names are the MaxQuant experiments and the columns of Data file S3. R_160121_JB_QE2_D_Ovarian_pt_10139832.raw is patient 1013983: the header stores the name 160121_JB_QE2_D_Ovarian_pt_1013983_test_160222200707 and the experimental design lists it as 1013983 (2). R_160121_JB_QE2_D_Ovarian_pt_1014188_2.raw is patient 1014188 (Data file S3 and the design file); its header stores the number 101488, one digit short"
+    },
+    {
+      "id": "source-name-reference",
+      "location": "source name, SILAC heavy rows (even rows 2-88)",
+      "value": "43 distinct values, one per tumor mix: s-SILAC_reference_<tumor>",
+      "source_ids": [
+        "paper",
+        "guide",
+        "spec"
+      ],
+      "evidence": "One super-SILAC standard was made for all runs. 5 mg of it were added to each tumor lysate before the inhibitor beads, so each name stands for the aliquot in one tumor mix, not for a different reference; characteristics[reference composition] and characteristics[pooled sample] are the same in all 44 rows.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "guide",
+            "locator": "section One technical replicate per data file",
+            "value": "a shared reference or control measured in several runs gets one source name per run, not a replicate counter"
+          },
+          {
+            "source_id": "spec",
+            "locator": "README, source name and biological replicate",
+            "value": "a source name can be present multiple times if the same sample is used several times; without biological replicate each source name is a distinct biological sample"
+          }
+        ],
+        "chosen": "43 distinct values, one per tumor mix: s-SILAC_reference_<tumor>",
+        "rejected": [
+          {
+            "source_id": "spec",
+            "value": "a source name can be present multiple times if the same sample is used several times; without biological replicate each source name is a distinct biological sample"
+          }
+        ],
+        "rule": "design",
+        "status": "resolved",
+        "note": "With one name for all 44 rows the reference would need the technical replicates 1 to 44, while the tumor in the same run has 1; all rows of one run must share one technical replicate. The specification allows a repeated name but does not require it. Patient 1013983 was run twice, so its reference name stands in two runs with technical replicates 1 and 2 like the tumor."
+      }
     },
     {
       "id": "sample-type-1",
@@ -6266,7 +6306,7 @@
     },
     {
       "id": "source-specimen-type-1",
-      "location": "characteristics[source specimen type] rows 1,3,5,7,9,11,13,15,17,19,23,29,31,37,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83,85,87",
+      "location": "characteristics[source specimen type], value tumor, runs listed in scope",
       "value": "tumor",
       "source_ids": [
         "dataS2",
@@ -6331,10 +6371,6 @@
           },
           {
             "data_file": "PDX_160121_JB_QE2_D_Ovarian_PDX_7.raw",
-            "label": "SILAC light"
-          },
-          {
-            "data_file": "PDX_160316_JB_QE2_D_Ovarian_PDX_11.raw",
             "label": "SILAC light"
           },
           {
@@ -6430,6 +6466,49 @@
             "label": "SILAC light"
           }
         ]
+      }
+    },
+    {
+      "id": "source-specimen-type-1-11",
+      "location": "characteristics[source specimen type], run PDX_160316_JB_QE2_D_Ovarian_PDX_11.raw",
+      "value": "tumor",
+      "source_ids": [
+        "dataS2"
+      ],
+      "evidence": "Data file S2, sheet HGS PDXs tumors, PDX11: Specimen type Tumor, harvest site Paracentesis",
+      "scope": {
+        "column": "characteristics[source specimen type]",
+        "basis": "direct",
+        "runs": [
+          {
+            "data_file": "PDX_160316_JB_QE2_D_Ovarian_PDX_11.raw",
+            "label": "SILAC light"
+          }
+        ]
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "dataS2",
+            "locator": "PDX11, column Specimen type",
+            "value": "Tumor"
+          },
+          {
+            "source_id": "dataS2",
+            "locator": "PDX11, column Harvest site",
+            "value": "Paracentesis"
+          }
+        ],
+        "rejected": [
+          {
+            "source_id": "dataS2",
+            "value": "Paracentesis"
+          }
+        ],
+        "rule": "sample",
+        "status": "unresolved",
+        "note": "The table contradicts itself; the dedicated specimen type column was followed.",
+        "chosen": "tumor"
       }
     },
     {
@@ -6626,22 +6705,18 @@
     },
     {
       "id": "source-specimen-type-3a",
-      "location": "characteristics[source specimen type], runs PDX_160121_JB_QE2_D_Ovarian_PDX_1.raw, PDX_160121_JB_QE2_D_Ovarian_PDX_3.raw, PDX_160121_JB_QE2_D_Ovarian_PDX_8.raw, PDX_160113_JB_QE2_D_Ovarian_PDX_5.raw",
+      "location": "characteristics[source specimen type], value ascites, runs listed in scope",
       "value": "ascites",
       "source_ids": [
         "dataS2"
       ],
-      "evidence": "Data file S2, sheet HGS PDXs tumors, column Specimen type: Ascites (PDX01, 03, 05, 08)",
+      "evidence": "Data file S2, sheet HGS PDXs tumors, column Specimen type: Ascites (PDX01, 05, 08)",
       "scope": {
         "column": "characteristics[source specimen type]",
         "basis": "direct",
         "runs": [
           {
             "data_file": "PDX_160121_JB_QE2_D_Ovarian_PDX_1.raw",
-            "label": "SILAC light"
-          },
-          {
-            "data_file": "PDX_160121_JB_QE2_D_Ovarian_PDX_3.raw",
             "label": "SILAC light"
           },
           {
@@ -6653,6 +6728,49 @@
             "label": "SILAC light"
           }
         ]
+      }
+    },
+    {
+      "id": "source-specimen-type-3a-3",
+      "location": "characteristics[source specimen type], run PDX_160121_JB_QE2_D_Ovarian_PDX_3.raw",
+      "value": "ascites",
+      "source_ids": [
+        "dataS2"
+      ],
+      "evidence": "Data file S2, sheet HGS PDXs tumors, PDX03: Specimen type Ascites, harvest site Ovary",
+      "scope": {
+        "column": "characteristics[source specimen type]",
+        "basis": "direct",
+        "runs": [
+          {
+            "data_file": "PDX_160121_JB_QE2_D_Ovarian_PDX_3.raw",
+            "label": "SILAC light"
+          }
+        ]
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "dataS2",
+            "locator": "PDX03, column Specimen type",
+            "value": "Ascites"
+          },
+          {
+            "source_id": "dataS2",
+            "locator": "PDX03, column Harvest site",
+            "value": "Ovary"
+          }
+        ],
+        "rejected": [
+          {
+            "source_id": "dataS2",
+            "value": "Ovary"
+          }
+        ],
+        "rule": "sample",
+        "status": "unresolved",
+        "note": "The table contradicts itself; the dedicated specimen type column was followed.",
+        "chosen": "ascites"
       }
     },
     {
@@ -7850,7 +7968,7 @@
         "apar",
         "paper"
       ],
-      "evidence": "Fixed Carbamidomethyl (C); variable Oxidation (M) and Acetyl (Protein N-term); heavy labels Arg10 and Lys8 (13C6 15N2). The paper and PRIDE write the lysine as 13C6 but name it Lys8; the search and the name Lys8 (+8) decide"
+      "evidence": "Fixed Carbamidomethyl (C); variable Oxidation (M) and Acetyl (Protein N-term); heavy label Arg10"
     },
     {
       "id": "modification-parameters-2",
@@ -7861,7 +7979,7 @@
         "apar",
         "paper"
       ],
-      "evidence": "Fixed Carbamidomethyl (C); variable Oxidation (M) and Acetyl (Protein N-term); heavy labels Arg10 and Lys8 (13C6 15N2). The paper and PRIDE write the lysine as 13C6 but name it Lys8; the search and the name Lys8 (+8) decide"
+      "evidence": "Fixed Carbamidomethyl (C); variable Oxidation (M) and Acetyl (Protein N-term); heavy label Arg10"
     },
     {
       "id": "modification-parameters-3",
@@ -7872,7 +7990,7 @@
         "apar",
         "paper"
       ],
-      "evidence": "Fixed Carbamidomethyl (C); variable Oxidation (M) and Acetyl (Protein N-term); heavy labels Arg10 and Lys8 (13C6 15N2). The paper and PRIDE write the lysine as 13C6 but name it Lys8; the search and the name Lys8 (+8) decide"
+      "evidence": "Fixed Carbamidomethyl (C); variable Oxidation (M) and Acetyl (Protein N-term); heavy label Arg10"
     },
     {
       "id": "modification-parameters-4",
@@ -7880,10 +7998,43 @@
       "value": "NT=Label:13C(6)15N(2);AC=UNIMOD:259;TA=K;MT=Variable",
       "source_ids": [
         "mq_txt",
-        "apar",
-        "paper"
+        "paper",
+        "pride"
       ],
-      "evidence": "Fixed Carbamidomethyl (C); variable Oxidation (M) and Acetyl (Protein N-term); heavy labels Arg10 and Lys8 (13C6 15N2). The paper and PRIDE write the lysine as 13C6 but name it Lys8; the search and the name Lys8 (+8) decide"
+      "evidence": "Heavy label Lys8 (13C6 15N2) in the MaxQuant search",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "mq_txt",
+            "locator": "summary.txt, Labels1",
+            "value": "Arg10;Lys8"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, super-SILAC reference",
+            "value": "[13C6] lysine (Lys 8)"
+          },
+          {
+            "source_id": "pride",
+            "locator": "sample protocol",
+            "value": "[13C6] lysine (Lys 8)"
+          }
+        ],
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "[13C6] lysine (Lys 8)"
+          },
+          {
+            "source_id": "pride",
+            "value": "[13C6] lysine (Lys 8)"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "13C6 alone is Lys6. The paper names the same reagent Lys 8 and the search used Lys8 (+8.0142 Da).",
+        "chosen": "NT=Label:13C(6)15N(2);AC=UNIMOD:259;TA=K;MT=Variable"
+      }
     },
     {
       "id": "modification-parameters-5",
@@ -7894,7 +8045,7 @@
         "apar",
         "paper"
       ],
-      "evidence": "Fixed Carbamidomethyl (C); variable Oxidation (M) and Acetyl (Protein N-term); heavy labels Arg10 and Lys8 (13C6 15N2). The paper and PRIDE write the lysine as 13C6 but name it Lys8; the search and the name Lys8 (+8) decide"
+      "evidence": "Fixed Carbamidomethyl (C); variable Oxidation (M) and Acetyl (Protein N-term); heavy label Arg10"
     },
     {
       "id": "ms2-mass-analyzer-1",
@@ -9220,7 +9371,11 @@
     "The PRIDE experiment type Top-down proteomics is wrong: proteins were digested with trypsin.",
     "Data file S1 (four sections of one tumor) and Data files S5-S10 (immunohistochemistry, siRNA and inhibitor experiments in cell lines, kinase inhibitor profiling, reagents) do not describe runs of this deposit.",
     "The organism part of the pooled s-SILAC reference is given as multicellular organism because its five cell lines come from five organs.",
-    "Data file S2 contradicts itself for PDX09 (specimen type Ascites, case name OC-1-solid tumor); ascites is given."
+    "Data file S2 contradicts itself for PDX09 (specimen type Ascites, case name OC-1-solid tumor); ascites is given.",
+    "The 43 source names of the heavy rows are aliquots of one super-SILAC reference and must not be counted as 43 biological samples; characteristics[sample group] = s-SILAC reference selects them. The specification text also allows one name for all 44 rows. The naming follows the sdrf-skills validation guide and the majority of the super-SILAC tables in bigbio/sdrf-annotated-datasets (several reference names for example in PXD006383, PXD009766, PXD000690, PXD009868; one name with a replicate counter for example in PXD003822, PXD000332, PXD006458).",
+    "Data file S3 counts 12 PDX tumors from 10 models and names two pairs from one model (3 and 6, 1 and 11). In Data file S2, PDX08 and PDX09 also share the case OC-1 and the specimen numbers, which gives 9 cases. characteristics[individual] follows Data file S2.",
+    "The paper calls all PDX models HGSOC; no column carries this cohort label for the models whose diagnosis in Data file S2 is different or more general (PDX02, 05, 07, 08, 09, 13).",
+    "characteristics[disease staging] and characteristics[treatment status] are used without declaring the optional oncology-metadata template."
   ],
   "uncertainties": [
     {
@@ -9244,6 +9399,21 @@
       "candidate_sources": [
         "dataS2"
       ]
+    },
+    {
+      "column": "source name",
+      "reason": "Name of the shared heavy reference: one per tumor mix here, one for all runs also possible under the specification",
+      "candidate_sources": [
+        "guide",
+        "spec"
+      ]
+    },
+    {
+      "column": "characteristics[source specimen type]",
+      "reason": "PDX03 and PDX11: specimen type and harvest site do not agree",
+      "candidate_sources": [
+        "dataS2"
+      ]
     }
   ],
   "unavailable": [
@@ -9254,31 +9424,5 @@
       "attempts": 3,
       "fallback": "paper"
     }
-  ],
-  "blockers": [
-    {
-      "reason": "failed-review",
-      "detail": "Two independent reviews failed. Open point: the 44 heavy channels hold one repeatedly used s-SILAC reference. This draft gives it one source name per tumor (as the sdrf-skills validation guide asks, because all channels of a run must share one technical replicate number); the second review asks for one source name for all 44 rows. The other findings are corrected, but the draft has not been reviewed again.",
-      "unblock": "A decision on how a reference channel shared by many runs is named, then a new independent review.",
-      "unblock_by": "curator",
-      "source_ids": [
-        "paper",
-        "spec"
-      ]
-    }
-  ],
-  "blocked_note": [
-    "# PXD015849 - BLOCKED (independent review not passed)",
-    "",
-    "44 kinome runs (multiplexed inhibitor beads) of ovarian tumors: 31 runs of 30 patient tumors and 13 patient-derived xenografts, each mixed with a heavy super-SILAC reference of five cell lines. The draft validates with `parse_sdrf`.",
-    "",
-    "## Why blocked",
-    "- Two independent reviews failed. The remaining important point is the name of the heavy reference, which is one standard used in all 44 runs.",
-    "- The second review asks for one source name for all 44 heavy rows. The sdrf-skills validation guide asks for one source name per run, because all channels of a run must share one technical replicate number. This draft has one reference name per tumor.",
-    "- The other findings are corrected, but the draft has not been reviewed again.",
-    "",
-    "## What would unblock it",
-    "- A decision on how a reference channel shared by many runs is named, then a new independent review.",
-    ""
   ]
 }

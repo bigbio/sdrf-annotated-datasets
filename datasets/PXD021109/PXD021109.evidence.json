@@ -1,0 +1,460 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD021109.sdrf.tsv",
+ "artifact_sha256": "62f1d2c948b1154edf05bea929d76be273bf791461559118db526445dab9f8b0",
+ "dataset": "PXD021109",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json (PRIDE project PXD021109, https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD021109)",
+   "sha256": "1489e78540bca0df5a9896f0de444db8e511e604c324f3addbd72981723e7667"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json (PRIDE file list of PXD021109)",
+   "sha256": "a39c13352a8dd83add6776eb70ec24f3483192629f78b379ffc990551643d2cf"
+  },
+  {
+   "id": "readme",
+   "kind": "supplementary",
+   "location": "evidence/deposit/readme.txt (README of the PXD021109 deposit, https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/03/PXD021109/readme.txt)",
+   "sha256": "cac18d369d8e5e0fc51b854b3195e7e31f86de5c50d9cfad1d1c8a0a82e7eb19"
+  },
+  {
+   "id": "design",
+   "kind": "search-output",
+   "location": "evidence/deposit/experimentalDesignTemplate.txt (MaxQuant experimental design of the deposit: Name / Fraction / Experiment / PTM)",
+   "sha256": "17cc0cbbb07105798b657e13bf78e146ded4f72f6f530e41a8699dbe524696d7"
+  },
+  {
+   "id": "parameters",
+   "kind": "search-output",
+   "location": "evidence/deposit/parameters.txt (MaxQuant 1.6.2.10 parameters.txt of the deposit)",
+   "sha256": "0453e38dac9b2ffa82887b06582c9f7526d2173790b3ebe3031f707b00671109"
+  },
+  {
+   "id": "manuscript",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt (Dokladal L et al., Mol Cell 2021, PMID 33743194, doi 10.1016/j.molcel.2021.02.037; abstract only - no open full text)",
+   "sha256": "5c2a0e36f324db73b844b0f9526aabe844ede971301ec9e3c41f29301ab560be"
+  },
+  {
+   "id": "prefill",
+   "kind": "raw-file",
+   "location": "PXD021109.prefill.json (instrument method embedded in the deposited RAW files 20190923_MS_PP19_07_D3r_P6.raw and 20190823_MS_PP1907_E3_FT7.raw, basis 'raw')",
+   "sha256": "8b5899d7c087d0455a76300581c7cae6b9f321f8c3aa18884f1cfd566ae880fb"
+  },
+  {
+   "id": "spec",
+   "kind": "repository",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics (SDRF-Proteomics specification; README.adoc :spec-version:, sdrf-templates/templates.yaml)",
+   "sha256": "bb5256ef7c16656b881fd9146a893f0e87b1b9fd2586fdcd6ce2f0fe8a7051a3"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, all 552 data rows (46 source names)",
+   "value": "PXD021109_<experiment>_<phospho|flowthrough>_<SILAC channel>",
+   "source_ids": [
+    "design",
+    "readme"
+   ],
+   "evidence": "Source names are minted from three documented facts: the MaxQuant Experiment of each run (B1-B3, D1-D3, E1-E3 in experimentalDesignTemplate.txt), the preparation of the run (P = phosphopeptide-enriched, FT = flow-through non-phosphopeptide, readme: 'phosphorylation events (132 raw files labeled \"P\")' and 'protein abundance (108 raw files labeled \"FT\")'), and the SILAC channel of the row (readme: 'double and triple labeling'). One source name is one channel of one preparation of one SILAC mix; the light/medium/heavy to cell-state assignment is not stated by the deposit and is therefore not in the name.",
+   "locators": {
+    "design": "columns Experiment and Name, rows 2-241",
+    "readme": "paragraphs 2-3"
+   }
+  },
+  {
+   "location": "comment[data file], all 552 data rows",
+   "value": "each deposited run file (240 distinct .raw names), listed once per SILAC channel",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Every value is a file name of the PRIDE file list of PXD021109; all 240 deposited runs are claimed exactly once per channel (216 rows for the 72 files of the triple-SILAC B experiments, 336 rows for the 168 files of the double-SILAC D and E experiments).",
+   "locators": {
+    "files": "key 'files', 240 entries"
+   }
+  },
+  {
+   "location": "comment[fraction identifier], all 552 data rows",
+   "value": "1-12 (the HpH fraction number of the run)",
+   "source_ids": [
+    "design",
+    "pride"
+   ],
+   "evidence": "experimentalDesignTemplate.txt gives the MaxQuant fraction of every run; the 12 fractions of each preparation carry 1-12 in file order. PRIDE sampleProcessingProtocol: 'peptides were fractionated by HpH reversed phase chromatography'.",
+   "locators": {
+    "design": "column Fraction",
+    "pride": "sampleProcessingProtocol"
+   }
+  },
+  {
+   "location": "comment[technical replicate], all 552 data rows (1, or 2 for the 24 D3r and 24 E3r rows)",
+   "value": "1 (primary injection) / 2 (re-injection)",
+   "source_ids": [
+    "readme",
+    "design"
+   ],
+   "evidence": "readme: 'D: three double SILAC experiments comparing GCN2 ko cells plus/minus rapamycin (one experiment has a technical replicate)' and the same for E; experimentalDesignTemplate.txt assigns the re-injected runs 20190923_MS_PP19_07_D3r_P1..P12 to experiment D3 (fractions 1-12) and 20190923_MS_PP19_07_E3r_P1..P12 to experiment E3, i.e. a second injection of the same phosphopeptide sample; those rows therefore keep the D3/E3 source name and get technical replicate 2. No other run has a replicate.",
+   "locators": {
+    "readme": "paragraphs 'Following SILAC experiments were performed' B/D/E",
+    "design": "rows for D3r and E3r, column Experiment"
+   }
+  },
+  {
+   "location": "characteristics[organism], all 552 data rows",
+   "value": "Saccharomyces cerevisiae",
+   "source_ids": [
+    "pride",
+    "readme"
+   ],
+   "evidence": "pride.json organisms: NEWT:4932 'Saccharomyces cerevisiae (baker's yeast)'; readme: 'different yeast strains'.",
+   "locators": {
+    "pride": "key organisms",
+    "readme": "paragraph 1"
+   }
+  },
+  {
+   "location": "characteristics[organism part], all 552 data rows",
+   "value": "not applicable (whole single cells of a unicellular organism; the deposit states no organ or tissue)",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Reserved word: the deposit describes yeast cell pellets only, so no anatomical part exists to name.",
+   "locators": {
+    "pride": "sampleProcessingProtocol"
+   }
+  },
+  {
+   "location": "characteristics[cell type], all 552 data rows",
+   "value": "not available",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "No source names a yeast cell type.",
+   "locators": {
+    "pride": "sampleProcessingProtocol"
+   }
+  },
+  {
+   "location": "characteristics[material type], all 552 data rows",
+   "value": "cell",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE sampleProcessingProtocol: 'the dried TCA-treated cell pellets ... of each labeling were mixed, proteins extracted and digested'; the analyzed material is yeast cells.",
+   "locators": {
+    "pride": "sampleProcessingProtocol"
+   }
+  },
+  {
+   "location": "characteristics[disease], all 552 data rows",
+   "value": "not applicable",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Reserved word: a wild-type/mutant yeast comparison is not a disease study; pride.json diseases is empty.",
+   "locators": {
+    "pride": "key diseases (empty)"
+   }
+  },
+  {
+   "location": "characteristics[biological replicate], all 552 data rows",
+   "value": "1, 2 or 3 (replicate index of the SILAC experiment)",
+   "source_ids": [
+    "readme",
+    "design"
+   ],
+   "evidence": "readme: three B experiments, three D experiments, three E experiments; experimentalDesignTemplate.txt names them B1-B3, D1-D3, E1-E3, so the trailing digit is the biological replicate within each comparison (D3r and E3r belong to D3 and E3).",
+   "locators": {
+    "readme": "paragraph 'Following SILAC experiments were performed'",
+    "design": "column Experiment"
+   }
+  },
+  {
+   "location": "characteristics[genotype], all 552 data rows",
+   "value": "GCN2 knockout (D rows, 168), SUI2 S52A mutant (E rows, 168), not available (B rows, 216)",
+   "source_ids": [
+    "readme"
+   ],
+   "evidence": "readme: 'D: three double SILAC experiments comparing GCN2 ko cells plus/minus rapamycin' -> both channels of a D run are GCN2 knockout cells; 'E: ... comparing SUI2_S52A mutant cells plus/minus rapamycin' -> both channels of an E run are the SUI2 S52A mutant; 'B: three triple SILAC experiments comparing WT cells, GCN2 ko cells, and SUI2_S52A mutant cells' -> the three channels of a B run are three different genotypes and the deposit does not say which channel is which, so the per-channel value is the reserved word.",
+   "locators": {
+    "readme": "paragraphs B, D, E of 'Following SILAC experiments were performed'"
+   }
+  },
+  {
+   "location": "characteristics[treatment], all 552 data rows",
+   "value": "Sirolimus (B rows, 216; NCIT:C1212, synonym rapamycin), not available (D and E rows, 336)",
+   "source_ids": [
+    "readme",
+    "pride"
+   ],
+   "evidence": "readme: B experiments compare 'WT cells, GCN2 ko cells, and SUI2_S52A mutant cells all treated with rapamycin' -> every B channel is rapamycin-treated; PRIDE sampleProcessingProtocol: 'Cells were treated or not with 200 ng/mL rapamycin for 30 min'. For D and E the deposit says the comparison is 'plus/minus rapamycin' but not which channel is treated, so the per-channel value is the reserved word. 'Sirolimus' is the NCIT label of rapamycin.",
+   "locators": {
+    "readme": "paragraphs B, D, E",
+    "pride": "sampleProcessingProtocol"
+   }
+  },
+  {
+   "location": "characteristics[enrichment process], all 552 data rows",
+   "value": "enrichment of phosphorylated protein (P runs, 276 rows), not applicable (FT runs, 276 rows)",
+   "source_ids": [
+    "pride",
+    "readme"
+   ],
+   "evidence": "PRIDE sampleProcessingProtocol: 'Phosphopeptides were enriched by TiO2 beads (GL Sciences). The tip flow-through was stored at -80 degrees C for non-phosphopeptide analysis'; readme: the 'P' raw files are the phosphorylation experiments and the 'FT' raw files the protein-abundance (flow-through) experiments, which were not phospho-enriched.",
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "readme": "paragraphs 2-3"
+   }
+  },
+  {
+   "location": "characteristics[sample type], all 552 data rows",
+   "value": "study sample",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Child of PRIDE:0000895; the deposit describes a laboratory comparison of cultured yeast strains (no control/blank/calibration/single-cell/environmental sample is declared), so the default 'study sample' applies.",
+   "locators": {
+    "pride": "projectDescription"
+   }
+  },
+  {
+   "location": "assay name, all 552 data rows",
+   "value": "file stem of comment[data file] (for example 20190319_MS_PP19_07_FT_B01), shared by the channels of a run",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Assigned by `sdrf-tools build` from the run name; one assay per injected run, so the channels of a multiplexed run share it.",
+   "locators": {
+    "files": "key 'files'"
+   }
+  },
+  {
+   "location": "technology type, all 552 data rows",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec",
+    "pride"
+   ],
+   "evidence": "Fixed value of the ms-proteomics template; pride.json experimentTypes 'Shotgun proteomics'.",
+   "locators": {
+    "spec": "sdrf-templates/ms-proteomics/2.0.0",
+    "pride": "key experimentTypes"
+   }
+  },
+  {
+   "location": "comment[instrument], all 552 data rows",
+   "value": "NT=Q Exactive;AC=MS:1001911",
+   "source_ids": [
+    "pride",
+    "prefill"
+   ],
+   "evidence": "pride.json instruments: MS:1001911 'Q Exactive'; the prefill states the same from the PRIDE record. The deposit states no other instrument and no RAW header contradicts it.",
+   "locators": {
+    "pride": "key instruments",
+    "prefill": "key instrument"
+   }
+  },
+  {
+   "location": "comment[cleavage agent details] (two columns), all 552 data rows",
+   "value": "NT=Lys-C;AC=MS:1001309 and NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "pride",
+    "parameters"
+   ],
+   "evidence": "PRIDE sampleProcessingProtocol: 'proteins extracted and digested by Lys-C (Lysyl Endopeptidase, WAKO) for 4 h ... before overnight trypsin digestion (Promega)'; PRIDE dataProcessingProtocol: 'three missed cleavages were allowed using trypsin/P as enzyme specificity'. The co-digestion needs one column per enzyme.",
+   "locators": {
+    "pride": "sampleProcessingProtocol, dataProcessingProtocol"
+   }
+  },
+  {
+   "location": "comment[label], all 552 data rows",
+   "value": "SILAC light / SILAC medium / SILAC heavy",
+   "source_ids": [
+    "readme",
+    "pride"
+   ],
+   "evidence": "readme: 'in vivo SILAC analyses (double and triple labeling) were performed'; the B experiments are triple SILAC (216 rows, three channels) and the D and E experiments double SILAC (336 rows, two channels). pride.json quantificationMethods: PRIDE:0000315 'SILAC'. The channels are not assigned to genotypes/treatments because the deposit does not state the assignment.",
+   "locators": {
+    "readme": "paragraphs 2-3 and B/D/E",
+    "pride": "key quantificationMethods"
+   }
+  },
+  {
+   "location": "comment[proteomics data acquisition method], all 552 data rows",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "parameters",
+    "prefill"
+   ],
+   "evidence": "Inferred, not stated verbatim by the deposit: the search is MaxQuant 1.6.2.10 on Q Exactive HCD data with a 20 ppm FTMS MS/MS tolerance (parameters.txt) and no DIA library or DIA scoring is present (search-params reports nothing else); a data-independent method would need its own library workflow which the deposit does not contain. Alternatives considered: PRIDE:0000658 'Data-independent acquisition' (no evidence in the deposit).",
+   "locators": {
+    "parameters": "rows 'MS/MS tol. (FTMS) 20 ppm', 'Version 1.6.2.10'",
+    "prefill": "key dissociation_method (raw instrument method)"
+   }
+  },
+  {
+   "location": "comment[dissociation method], all 552 data rows",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "prefill",
+    "parameters"
+   ],
+   "evidence": "The instrument method embedded in the deposited RAW files 20190923_MS_PP19_07_D3r_P6.raw and 20190823_MS_PP1907_E3_FT7.raw reads '<Fragmentation_HCD FullInternalName=\"decimal?\" EnergyType=\"normalized\">28</Fragmentation_HCD>' and '...>25</Fragmentation_HCD>' (prefill basis 'raw', confidence high, not ambiguous). HCD is beam-type CID; the parameters.txt 'MS/MS tol. (FTMS) 20 ppm' agrees with HCD fragmentation on a Q Exactive. The publication full text is not available.",
+   "locators": {
+    "prefill": "key dissociation_method, evidence",
+    "parameters": "row 'MS/MS tol. (FTMS)'"
+   }
+  },
+  {
+   "location": "comment[fractionation method], all 552 data rows",
+   "value": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564",
+   "source_ids": [
+    "pride",
+    "design"
+   ],
+   "evidence": "PRIDE sampleProcessingProtocol: 'peptides were fractionated by HpH reversed phase chromatography'; the design gives 12 fractions per preparation.",
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "design": "column Fraction"
+   }
+  },
+  {
+   "location": "comment[collision energy], rows of 20190923_MS_PP19_07_D3r_P6.raw (3 rows: SILAC light, medium, heavy) and 20190823_MS_PP1907_E3_FT7.raw (2 rows)",
+   "value": "28 NCE and 25 NCE",
+   "source_ids": [
+    "prefill"
+   ],
+   "evidence": "The instrument method embedded in those two RAW files states normalized HCD energy 28 and 25 respectively ('<Fragmentation_HCD FullInternalName=\"decimal?\" EnergyType=\"normalized\">28</Fragmentation_HCD>'). No energy is stated for the other 238 runs, so their cells carry the reserved word.",
+   "locators": {
+    "prefill": "key dissociation_method, evidence"
+   }
+  },
+  {
+   "location": "comment[precursor mass tolerance], all 552 data rows",
+   "value": "not available",
+   "source_ids": [
+    "parameters",
+    "pride"
+   ],
+   "evidence": "Reserved word: neither parameters.txt of the MaxQuant search (which lists only MS/MS tolerances per analyzer type) nor the PRIDE dataProcessingProtocol (which states 'The MS/MS tolerance was set to 20 ppm') nor the available publication text states an MS1 tolerance. MaxQuant's built-in first-search/main-search values are not a source.",
+   "locators": {
+    "parameters": "section 'MS/MS tol. ...' (no MS1 tolerance given)",
+    "pride": "dataProcessingProtocol"
+   }
+  },
+  {
+   "location": "comment[fragment mass tolerance], all 552 data rows",
+   "value": "20 ppm",
+   "source_ids": [
+    "parameters",
+    "pride"
+   ],
+   "evidence": "parameters.txt: 'MS/MS tol. (FTMS) 20 ppm' for the Orbitrap MS/MS analyzer of the Q Exactive; PRIDE dataProcessingProtocol: 'The MS/MS tolerance was set to 20 ppm'.",
+   "locators": {
+    "parameters": "row 'MS/MS tol. (FTMS)'",
+    "pride": "dataProcessingProtocol"
+   }
+  },
+  {
+   "location": "comment[ms2 mass analyzer], all 552 data rows",
+   "value": "NT=orbitrap;AC=MS:1000484",
+   "source_ids": [
+    "parameters",
+    "pride"
+   ],
+   "evidence": "The search sets the MS/MS tolerance for the FTMS analyzer (parameters.txt 'MS/MS tol. (FTMS) 20 ppm'); the instrument is a Q Exactive (pride.json), whose MS/MS detection is an Orbitrap. Inferred from those two facts, not stated verbatim.",
+   "locators": {
+    "parameters": "row 'MS/MS tol. (FTMS)'",
+    "pride": "key instruments"
+   }
+  },
+  {
+   "location": "comment[modification parameters] (four columns), all 552 data rows",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable | NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "pride",
+    "parameters"
+   ],
+   "evidence": "PRIDE dataProcessingProtocol: 'Carbamidomethylcysteine was set as fixed modification and protein amino-terminal acetylation, serine-, threonine- and tyrosine- phosphorylation, and oxidation of methionine were set as variable modifications'. parameters.txt confirms the same search: 'Modifications included in protein quantification Oxidation (M);Acetyl (Protein N-term)' and 'Site tables Oxidation (M)Sites.txt;Phospho (STY)Sites.txt'; the deposit also holds PhosphoSTYSites.txt. parameters.txt carries no fixed/variable modification block (readme of sdrf-tools search-params: MaxQuant 2.x writes none; this file was written by 1.6.2.10 without it), so the PTM list is taken from the PRIDE protocol.",
+   "locators": {
+    "pride": "dataProcessingProtocol",
+    "parameters": "rows 'Modifications included in protein quantification', 'Site tables'"
+   }
+  },
+  {
+   "location": "comment[sdrf version], all 552 data rows",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The specification version of SDRF-Proteomics (':spec-version:' of spec/sdrf-proteomics/README.adoc); the file is a new annotation.",
+   "locators": {
+    "spec": "README.adoc ':spec-version:'"
+   }
+  },
+  {
+   "location": "comment[sdrf template], all 552 data rows",
+   "value": "NT=ms-proteomics;VV=v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "templates.yaml: ms-proteomics latest 2.0.0; one template suffices (MS-based shotgun proteomics of a non-human, non-model organism; no DIA, cell-line, single-cell, crosslinking, immunopeptidomics or clinical layer applies).",
+   "locators": {
+    "spec": "sdrf-templates/templates.yaml, ms-proteomics: latest 2.0.0"
+   }
+  },
+  {
+   "location": "comment[sdrf annotation tool], all 552 data rows",
+   "value": "manual curation",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The values were curated by hand from the deposit record, the deposit README, the MaxQuant design and parameter files and the PRIDE protocols; `sdrf-tools build` only serialized samples.tsv and technical.tsv.",
+   "locators": {
+    "spec": "sdrf-templates/ms-proteomics/2.0.0"
+   }
+  },
+  {
+   "location": "characteristics[sample group] and factor value[sample group], all 552 data rows",
+   "value": "'WT, GCN2 knockout and SUI2 S52A (all rapamycin-treated)' (B rows, 216) | 'GCN2 knockout, with and without rapamycin' (D rows, 168) | 'SUI2 S52A mutant, with and without rapamycin' (E rows, 168)",
+   "source_ids": [
+    "readme"
+   ],
+   "evidence": "readme: 'B: three triple SILAC experiments comparing WT cells, GCN2 ko cells, and SUI2_S52A mutant cells all treated with rapamycin'; 'D: three double SILAC experiments comparing GCN2 ko cells plus/minus rapamycin'; 'E: three double SILAC experiments comparing SUI2_S52A mutant cells plus/minus rapamycin'. These three comparisons are the experimental variable the runs differ in; the per-channel genotype and treatment of a mix are not stated by the deposit (see characteristics[genotype] and characteristics[treatment]). The same value is carried once as a sample property (characteristics[sample group]) and once as the compared variable (factor value[sample group]), the pairing the specification asks for.",
+   "locators": {
+    "readme": "paragraphs B, D, E after 'Following SILAC experiments were performed'"
+   }
+  }
+ ],
+ "limitations": [
+  "No open full text of the publication (Dokladal L et al., Mol Cell 2021, PMID 33743194) is available: evidence/manuscript.txt holds only the abstract, and Europe PMC reports isOpenAccess=N, inEPMC=N with a subscription-only DOI link. The methods are therefore taken from the PRIDE sampleProcessingProtocol/dataProcessingProtocol and the deposit README; a method stated only in the paper could not be checked.",
+  "The SILAC channel-to-cell-state map is not stated anywhere in the deposit: the README says which strains and treatments were mixed in each experiment but not which channel (light/medium/heavy) held which strain, and whether the rapamycin-treated or the untreated cells of the D and E experiments were the light channel. characteristics[genotype] (B rows) and characteristics[treatment] (D and E rows) are therefore 'not available', and comment[label] is not tied to a genotype. MaxQuant mqpar.xml (which would record the label definitions) is not deposited.",
+  "The SILAC label isotopes (lysine/arginine variants, e.g. Lys8/Arg10 heavy, Lys4/Arg6 medium) are not stated: parameters.txt of this MaxQuant search contains no Label/fixed/variable-modification section, the PRIDE protocol says only 'labeled lysine and arginine variants', and no mqpar.xml is deposited. No Label: modification is declared for the medium/heavy channels, so a reanalysis must confirm the isotope variants before quantifying.",
+  "comment[precursor mass tolerance] is 'not available': no source states an MS1 tolerance for the MaxQuant search. For this reason `parse_sdrf convert-openms -t2` refuses the file ('Cannot read precursor mass tolerance: not available') even though it validates cleanly; the value was not invented.",
+  "comment[proteomics data acquisition method] 'Data-dependent acquisition' is inferred (MaxQuant HCD search of Q Exactive data, no DIA workflow or library deposited); the deposit does not state it in words.",
+  "Collision energy is known from the embedded instrument method for only 2 of the 240 runs (28 NCE and 25 NCE); the other runs carry 'not available' in comment[collision energy].",
+  "The community-repository check (sdrf-tools curated PXD021109) failed with 'HTTP Error 403: rate limit exceeded', so no existing SDRF of this dataset could be compared or audited."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[label]",
+   "reason": "The deposit states the composition of every SILAC mix (B: WT + GCN2 knockout + SUI2 S52A; D: GCN2 knockout +/- rapamycin; E: SUI2 S52A +/- rapamycin) but not which channel is light, medium or heavy, so the channel of each cell state is unresolved.",
+   "candidate_sources": "paper Methods/Figure 1 scheme (Mol Cell 2021, subscription only) or the MaxQuant mqpar.xml of the search, which is not deposited"
+  },
+  {
+   "column": "comment[modification parameters]",
+   "reason": "The isotope variants of the SILAC labels are unknown, so no Label: modification can be declared for the medium and heavy channels.",
+   "candidate_sources": "the search's mqpar.xml (not deposited) or parameters.txt of a MaxQuant run that writes the Labels section"
+  },
+  {
+   "column": "comment[proteomics data acquisition method]",
+   "reason": "Data-dependent acquisition is inferred from the MaxQuant/HCD/Q Exactive setup; the deposit does not state the acquisition method.",
+   "candidate_sources": "the RAW file instrument method (acquisition type) or the paper Methods"
+  }
+ ]
+}

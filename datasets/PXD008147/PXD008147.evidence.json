@@ -1,0 +1,572 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD008147.sdrf.tsv",
+  "dataset": "PXD008147",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD008147 (local copy evidence/pride.json)"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/11/PXD008147/ (local copy evidence/files.json: 25 .raw runs, samplemapping.xlsx, MaxQuantOutput.zip)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "Delcourt V et al., Mol Cell Proteomics 2018, doi 10.1074/mcp.RA118.000593, PMC6283296 (local full text evidence/manuscript.txt)"
+    },
+    {
+      "id": "sheet",
+      "kind": "publication",
+      "location": "PXD008147.sheet.md (Methods excerpt and raw-file QC table built from the manuscript and the deposited raw files)"
+    },
+    {
+      "id": "samplemap",
+      "kind": "search-output",
+      "location": "evidence/samplemapping.txt, extracted from the deposited MaxQuantOutput.zip (https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/11/PXD008147/MaxQuantOutput.zip), table 'File / Description'"
+    },
+    {
+      "id": "mqparams",
+      "kind": "search-output",
+      "location": "evidence/parameters.txt, MaxQuant 1.5.5.1 parameter export inside the deposited MaxQuantOutput.zip"
+    },
+    {
+      "id": "prefill",
+      "kind": "raw-file",
+      "location": "PXD008147.prefill.json, field dissociation_method, basis 'raw': instrument method embedded in 293Vivian_Hela2.raw and 298Vivian_Hela_p25.raw"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "https://www.cellosaurus.org/ via 'sdrf-tools cellline lookup HeLa' (CVCL_0030) and 'sdrf-tools cellline lookup HEK293' (CVCL_0045)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "OLS term lookup via 'sdrf-tools ols' (UBERON:0000002 uterine cervix, UBERON:0002113 kidney, UBERON:0001155 colon, MONDO:0005153 cervical adenocarcinoma, PATO:0000461 normal, MS:1001911, MS:1002038, MS:1000422, PRIDE:0000627, PRIDE:0000629, PRIDE:0000608, PRIDE:0000599, UNIMOD:1/4/35)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "row_identity",
+      "location": "source name; assay name; comment[data file]; comment[technical replicate] rows 1-25",
+      "value": "one row per run: 25 .raw files, 13 source names",
+      "source_ids": [
+        "files",
+        "samplemap",
+        "paper"
+      ],
+      "evidence": "evidence/files.json lists exactly the 25 raw runs annotated here (276MNFvivian.raw ... 319Vivian_C91p44.raw) and no others. evidence/samplemapping.txt gives the description of every run, which fixes the run-to-sample and run-to-arm assignment; the paper's Experimental Design paragraph states 'three biological replicates each' for the two cell lines and for the two CRISPR knockouts and 'three technical replicates' for the colon tissue. Technical replicates share one source name (293Vivian_Hela1/Hela2 -> HeLa_WCL_CV; 293Vivian_Mito1/Mito2 -> HeLa_mito_CV; the three colon runs -> Colon_tissue_AQUA), independent biological replicates get distinct source names.",
+      "locators": {
+        "files": "evidence/files.json files[]",
+        "samplemap": "evidence/samplemapping.txt, column 'Description', one line per raw file"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-25",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "paper",
+        "cellosaurus"
+      ],
+      "evidence": "PRIDE organisms: 'Homo sapiens (human)' (NEWT:9606). The paper works on human MIEF1 (UniProt Q9NQG6) in HeLa, HEK 293 and human colon tissue. Cellosaurus gives Homo sapiens for both cell lines.",
+      "locators": {
+        "pride": "pride.json organisms[]",
+        "paper": "manuscript.txt, RESULTS: 'We evaluated the ability of MiD51 and altMiD51 to generate proteotypic peptides after trypsin digestion.'"
+      }
+    },
+    {
+      "id": "organism_part_cell_lines",
+      "location": "characteristics[organism part] rows 1-13 and 20-25 (HeLa)",
+      "value": "uterine cervix",
+      "source_ids": [
+        "cellosaurus",
+        "ols",
+        "paper",
+        "pride"
+      ],
+      "evidence": "HeLa is a cell line, so its organism part is its tissue of origin: 'sdrf-tools cellline lookup HeLa' returns Cellosaurus CVCL_0030 'Tissue: Cervix' (UBERON:0000002, exact label 'uterine cervix'). 'cervix' is only a non-exact synonym of UBERON:0000002, so the exact label is written. The paper calls HeLa one of 'two human cells lines'; the PRIDE organismParts field gives the submitter dropdown value 'Cell culture' (BTO:0000214), which is not an organism part and is rejected.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "pride.json organismParts[] and sampleAttributes[EFO:0000635]",
+            "value": "cell culture (BTO:0000214)"
+          },
+          {
+            "source_id": "cellosaurus",
+            "locator": "cellline lookup: Tissue",
+            "value": "Cervix (HeLa) / Kidney (HEK293)"
+          }
+        ],
+        "chosen": "uterine cervix",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "cell culture (BTO:0000214)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The PRIDE organismPart is a submitter dropdown value; 'cell culture' is not an anatomical part. For a cell line the organism part is the tissue of origin (Cellosaurus), as the annotation brief requires."
+      }
+    },
+    {
+      "id": "organism_part_hek293",
+      "location": "characteristics[organism part] rows 14-16 (HEK293)",
+      "value": "kidney",
+      "source_ids": [
+        "cellosaurus",
+        "ols",
+        "paper",
+        "pride"
+      ],
+      "evidence": "HEK293 is a cell line, so its organism part is its tissue of origin: 'sdrf-tools cellline lookup HEK293' returns Cellosaurus CVCL_0045 'Tissue: Kidney' (UBERON:0002113). The paper uses HEK 293 as the second 'human cells line'; the PRIDE dropdown value 'Cell culture' (BTO:0000214) is not an organism part and is rejected.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "pride.json organismParts[] and sampleAttributes[EFO:0000635]",
+            "value": "cell culture (BTO:0000214)"
+          },
+          {
+            "source_id": "cellosaurus",
+            "locator": "cellline lookup HEK293: Tissue",
+            "value": "Kidney (HEK293)"
+          }
+        ],
+        "chosen": "kidney",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "cell culture (BTO:0000214)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The PRIDE organismPart is a submitter dropdown value; 'cell culture' is not an anatomical part. For a cell line the organism part is the tissue of origin (Cellosaurus), as the annotation brief requires."
+      }
+    },
+    {
+      "id": "organism_part_colon",
+      "location": "characteristics[organism part] rows 17-19",
+      "value": "colon",
+      "source_ids": [
+        "paper",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Paper, Tissue Collection and Ethics: 'Normal human colon tissue sample was obtained from the Biobanque des maladies digestives du CRCHUS ... following resection for colorectal cancer, the colon was washed thoroughly and normal tissue sampling was performed at more than 10 cm of the tumor'. PRIDE organismParts also lists 'Colon' (BTO:0000269). UBERON:0001155 colon.",
+      "locators": {
+        "paper": "manuscript.txt, METHODS (Tissue Collection): 'Normal human colon tissue sample was obtained from the Biobanque des maladies digestives du CRCHUS.'"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-16 and 20-25 (HeLa/HEK293), rows 17-19 (colon)",
+      "value": "cervical adenocarcinoma (HeLa rows); not available (HEK293 rows); normal (colon rows)",
+      "source_ids": [
+        "cellosaurus",
+        "paper",
+        "ols"
+      ],
+      "evidence": "Cellosaurus CVCL_0030 HeLa: 'Disease: Human papillomavirus-related cervical adenocarcinoma' (MONDO:0005153 cervical adenocarcinoma). Cellosaurus CVCL_0045 HEK293: 'Disease: not available'. The colon sample is non-tumoral tissue resected >10 cm from the tumour and 'confirmed by a pathologist to be uninvolved by tumor cells', i.e. normal (PATO:0000461), so the project-level colorectal-cancer wording of the sampling context is not asserted on those rows.",
+      "locators": {
+        "cellosaurus": "cellline lookup: Disease",
+        "paper": "manuscript.txt, METHODS: 'within a region confirmed by a pathologist to be uninvolved by tumor cells (H&E staining)'"
+      }
+    },
+    {
+      "id": "cell_line_and_cellosaurus",
+      "location": "characteristics[cell line]; characteristics[cellosaurus accession]; characteristics[cellosaurus name]; characteristics[cell type] rows 1-16 and 20-25",
+      "value": "HeLa / CVCL_0030 / HeLa / epithelial cell; HEK293 / CVCL_0045 / HEK293 / not available",
+      "source_ids": [
+        "cellosaurus",
+        "paper"
+      ],
+      "evidence": "'sdrf-tools cellline lookup HeLa': Cellosaurus HeLa CVCL_0030, Cell type epithelial. 'sdrf-tools cellline lookup HEK293': HEK293 CVCL_0045, Cell type not available. The paper names both lines (HeLa; HEK 293). The three colon tissue runs have no cell line: characteristics[cell line] carries 'not applicable' there (see limitations) and characteristics[cellosaurus accession] / [cellosaurus name] 'not available'.",
+      "locators": {
+        "cellosaurus": "cellline lookup output: Cellosaurus / Cell type lines"
+      }
+    },
+    {
+      "id": "colon_biorepository",
+      "location": "characteristics[biorepository] rows 17-19",
+      "value": "Biobanque des maladies digestives du CRCHUS",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "'Normal human colon tissue sample was obtained from the Biobanque des maladies digestives du CRCHUS.' The cell-line rows carry 'not applicable'.",
+      "locators": {
+        "paper": "manuscript.txt, METHODS (Tissue Collection and Ethics)"
+      }
+    },
+    {
+      "id": "sex_age",
+      "location": "characteristics[sex]; characteristics[age] rows 1-16 and 20-25; rows 17-19",
+      "value": "female (HeLa and HEK293 donor, Cellosaurus); not available (age, all rows; sex, colon rows)",
+      "source_ids": [
+        "cellosaurus",
+        "paper"
+      ],
+      "evidence": "Cellosaurus gives Sex: Female for both CVCL_0030 and CVCL_0045; the HeLa donor age it states is '30Y6M', which is the donor's age and not a property of the cultured sample in a single unit, so characteristics[age] is 'not available' on every row. The colon donor's age and sex are not stated anywhere in the paper or in the record.",
+      "locators": {
+        "cellosaurus": "cellline lookup: Age / Sex lines"
+      }
+    },
+    {
+      "id": "material_type",
+      "location": "characteristics[material type] rows 1-25",
+      "value": "cell line (HeLa/HEK293 rows); tissue (colon rows)",
+      "source_ids": [
+        "paper",
+        "cellosaurus"
+      ],
+      "evidence": "The HeLa and HEK 293 samples are cultured cell lines ('Cells were grown in Dulbecco's Modified Eagle Medium (DMEM ...)'); the colon sample is resected tissue ('Fresh sample was flash frozen in liquid nitrogen within 30 min of surgical resection').",
+      "locators": {
+        "paper": "manuscript.txt, METHODS (Cell Culture; Tissue Collection)"
+      }
+    },
+    {
+      "id": "genotype",
+      "location": "characteristics[genotype]; factor value[genotype] rows 1-19 (wild type) and 20-25 (knockout)",
+      "value": "wild type; MiD51 knockout (rows 20-22); altMiD51 knockout (rows 23-25)",
+      "source_ids": [
+        "samplemap",
+        "paper"
+      ],
+      "evidence": "evidence/samplemapping.txt: 319Vivian_C22p25/C22p26/C22p28 = 'PRM - Absolute quantification in Cas9 MiD51-edited HeLa'; 319Vivian_C22p42/C22p43/C22p44 = 'PRM - Absolute quantification in Cas9 altMiD51-edited HeLa' (deposited file names are 319Vivian_C91p42/43/44.raw, see uncertainties). All other runs are non-edited HeLa/HEK293/colon. Paper: 'CRISPR-Cas9-mediated MiD51 and altMiD51 KO HeLa cells were generated'.",
+      "locators": {
+        "samplemap": "evidence/samplemapping.txt, 6 lines starting 319Vivian_"
+      }
+    },
+    {
+      "id": "sample_group",
+      "location": "characteristics[sample group]; factor value[sample group] rows 1-25",
+      "value": "13 experiment arms (AP-MS altMiD51-GFP; AP-MS MiD51-LAP; PRM endogenous/overexpression mitochondrial extract; PRM mock-treated/CIP-treated mitochondrial extract; PRM CV analysis HeLa whole-cell lysate / mitochondrial extract; AQUA absolute quantification HeLa / HEK293 / colon tissue / MiD51-knockout HeLa / altMiD51-knockout HeLa)",
+      "source_ids": [
+        "samplemap",
+        "paper"
+      ],
+      "evidence": "Each value is the deposited description of the run in evidence/samplemapping.txt (e.g. 'PRM - Mock treated mitochondrial extract for dephosphorylation analysis', 'PRM - CIP treated mitochondrial extract for dephosphorylation analysis', 'PRM - CV analysis of endogenous altMiD51 and MiD51 in HeLa cells', 'PRM - Absolute quantification in HEK293 cells'), cross-checked with the paper sections Preliminary AP-MS, PRM Method Refinement, High Sensitivity PRM Sample Analysis and Fig. 4 (quantification in Colon tissue, HEK 293, HeLa and the two CRISPR knockouts).",
+      "locators": {
+        "samplemap": "evidence/samplemapping.txt, column 'Description'"
+      }
+    },
+    {
+      "id": "biological_replicate",
+      "location": "characteristics[biological replicate] rows 1-25",
+      "value": "1-3 for the three biological replicates of HeLa (11-13), HEK293 (14-16), MiD51-KO (20-22) and altMiD51-KO (23-25); 1 for the single-sample arms",
+      "source_ids": [
+        "paper",
+        "samplemap"
+      ],
+      "evidence": "Experimental Design: 'Absolute quantification experiments were then conducted in two cell lines (three biological replicates each) and colon tissue (three technical replicates), in MiD51 knockout HeLa cells and altMiD51 knockout HeLa cells (three biological replicates each).' The replicate number of each file is not stated; the files are numbered in the order the deposit lists them.",
+      "locators": {
+        "paper": "manuscript.txt, METHODS (Experimental Design and Statistical Rationale)"
+      }
+    },
+    {
+      "id": "sample_type",
+      "location": "characteristics[sample type] rows 1-25",
+      "value": "study sample",
+      "source_ids": [
+        "pride",
+        "samplemap"
+      ],
+      "evidence": "Every run is a study sample of the MIEF1 quantification study; the deposit and the paper mention no control, blank, calibration or multiplexed sample class. The mock/CIP pair and the knockout arms are study samples of the compared conditions, not control-sample classes.",
+      "locators": {
+        "pride": "pride.json projectTags ['Biological']"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-25",
+      "value": "NT=Q Exactive;AC=MS:1001911",
+      "source_ids": [
+        "pride",
+        "paper",
+        "sheet",
+        "prefill"
+      ],
+      "evidence": "PRIDE instruments: Q Exactive (MS:1001911). Paper: 'Peptides were sprayed using an EASYSpray source ... coupled to a quadrupole-Orbitrap (QExactive, Thermo Fisher Scientific) mass spectrometer.' The RAW headers report the same model, spelled 'Q Exactive Orbitrap' (raw-file QC in PXD008147.sheet.md: instrument model 'Q Exactive Orbitrap', observed in 25/25 runs). The three sources agree on the model; MS:1001911 is the PSI-MS term for it.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "sheet",
+            "locator": "PXD008147.sheet.md, raw-file QC table, row 'instrument model'",
+            "value": "Q Exactive Orbitrap"
+          },
+          {
+            "source_id": "pride",
+            "locator": "pride.json instruments[]",
+            "value": "Q Exactive"
+          },
+          {
+            "source_id": "paper",
+            "locator": "manuscript.txt, METHODS (nanoLC-MS/MS Analysis)",
+            "value": "QExactive"
+          }
+        ],
+        "chosen": "NT=Q Exactive;AC=MS:1001911",
+        "rejected": [
+          {
+            "source_id": "sheet",
+            "value": "Q Exactive Orbitrap"
+          },
+          {
+            "source_id": "paper",
+            "value": "QExactive"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The three strings name the same Thermo model; the raw header (highest source for acquisition) is a descriptive spelling of MS:1001911 'Q Exactive', so the controlled term is written."
+      },
+      "locators": {
+        "pride": "pride.json instruments[0]",
+        "paper": "manuscript.txt, METHODS (Instrument Setup section text)"
+      }
+    },
+    {
+      "id": "acquisition_method",
+      "location": "comment[proteomics data acquisition method] rows 1-2 (AP-MS, DDA) and rows 3-25 (PRM)",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627 (rows 1-2); NT=Parallel reaction monitoring;AC=PRIDE:0000629 (rows 3-25)",
+      "source_ids": [
+        "paper",
+        "samplemap",
+        "sheet",
+        "pride"
+      ],
+      "evidence": "Rows 1-2 (276vivian_ALG.raw, 276vivian_MLG.raw): paper 'For preliminary AP-MS of GFP-tagged constructs, the mass spectrometer was used in data dependent acquisition mode (DDA)'; samplemapping 'AP-MS experiment of altMiD51-GFP' / 'AP-MS experiment of MiD51-LAP(GFP)'; raw-file QC infers Data-dependent acquisition. Rows 3-25: every samplemapping description begins 'PRM -' and the paper describes parallel reaction monitoring with an 'unscheduled targeted MS2 method'; PRIDE experimentTypes gives SRM/MRM (PRIDE:0000311).",
+      "locators": {
+        "paper": "manuscript.txt, METHODS (Affinity Purification and MS Analysis (AP-MS); High Sensitivity PRM)",
+        "samplemap": "evidence/samplemapping.txt, column 'Description'"
+      }
+    },
+    {
+      "id": "dissociation",
+      "location": "comment[dissociation method] rows 1-25",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "prefill",
+        "paper",
+        "sheet"
+      ],
+      "evidence": "Read from the instrument method embedded in the deposited RAW files (293Vivian_Hela2.raw, 298Vivian_Hela_p25.raw): '<Fragmentation_HCD FullInternalName=\"decimal?\">27</Fragmentation_HCD>', i.e. HCD / beam-type CID, not ambiguous. Raw-file QC reports beam-type collision-induced dissociation (MS:1000422) observed in 25/25 runs. Consistent with the paper's 'normalized collision energy (NCE) of 25' (DDA) and 'NCE of 27' (PRM) methods, which are HCD energies.",
+      "locators": {
+        "prefill": "PXD008147.prefill.json dissociation_method[0].evidence",
+        "sheet": "PXD008147.sheet.md, raw-file QC table, row 'dissociation'"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-25",
+      "value": "NT=label free sample;AC=MS:1002038",
+      "source_ids": [
+        "paper",
+        "sheet",
+        "pride"
+      ],
+      "evidence": "The samples themselves are unlabelled: the paper describes label-free PRM and AP-MS and the only isotopically labelled material is the AQUA internal-standard peptides spiked into the digest ('two synthetic stable isotope-labeled peptides for absolute quantification (AQUA) ... were spiked into the protein sample after trypsin digestion'). Raw-file QC finds no reporter-ion signal for TMT6/10/11/TMTpro in any run, so the runs are not multiplexed. PRIDE quantificationMethods names AQUA, a spike-in standard, not a sample label.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "pride.json quantificationMethods[]",
+            "value": "AQUA (PRIDE:0000320)"
+          },
+          {
+            "source_id": "paper",
+            "locator": "manuscript.txt, RESULTS (Absolute Amounts) / METHODS (PRM Experiments)",
+            "value": "AQUA peptides spiked into the digest; no metabolic or chemical labelling of the samples"
+          }
+        ],
+        "chosen": "NT=label free sample;AC=MS:1002038",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "AQUA (PRIDE:0000320)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "AQUA is an internal-standard spike-in, not a label of the sample; the sample label set of comment[label] has no AQUA child and the endogenous peptides measured are light. The standards are recorded through comment[targeted technique] and comment[panel name]."
+      }
+    },
+    {
+      "id": "enzyme",
+      "location": "comment[cleavage agent details] rows 1-25",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Paper, Data-dependent Protein Identification: 'Trypsin/P was set as digestion mode with a maximum of two missed cleavages per peptides.' The same sentence is in the PRIDE dataProcessingProtocol. Sample preparation digests with trypsin throughout ('Digestion was performed on beads by adding 1 μg of trypsin (Promega)'; 'digested overnight at 37 °C with 1 μg of trypsin (Gold, Promega)'). One enzyme, so one column; 'Trypsin/P' is the cleavage specificity of the search, the agent is trypsin (MS:1001251). The exported MaxQuant parameters.txt in the deposit does not repeat the enzyme setting, so the paper and the PRIDE protocol are the sources.",
+      "locators": {
+        "paper": "manuscript.txt line 93 (Data-dependent Protein Identification of AP-MS Samples)",
+        "pride": "pride.json dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] rows 1-25 (three columns)",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "paper",
+        "mqparams"
+      ],
+      "evidence": "Paper: 'Oxidation of methionine and acetylation of N-terminal were set as variable modifications. Carbamidomethylation of cysteine was set as fixed modification.' MaxQuant parameters.txt: 'Fixed modifications: Carbamidomethyl (C)'; 'Modifications included in protein quantification: Oxidation (M);Acetyl (Protein N-term)'. That is the complete modification set of the search; no other modification appears in the parameter file.",
+      "locators": {
+        "paper": "manuscript.txt, METHODS (Data-dependent Protein Identification of AP-MS Samples)",
+        "mqparams": "evidence/parameters.txt rows 'Fixed modifications' and 'Modifications included in protein quantification'"
+      }
+    },
+    {
+      "id": "tolerances_dda",
+      "location": "comment[precursor mass tolerance]; comment[fragment mass tolerance] rows 1-2 (276vivian_ALG.raw, 276vivian_MLG.raw)",
+      "value": "4.5 ppm precursor and 20 ppm fragment",
+      "source_ids": [
+        "paper",
+        "mqparams"
+      ],
+      "evidence": "Paper: 'Precursor and fragment tolerances were set at 4.5 and 20 ppm respectively (defaults settings)' for the Andromeda/MaxQuant search of the DDA files. MaxQuant parameters.txt: 'MS/MS tol. (FTMS) 20 ppm' (the fragment tolerance; the precursor main-search tolerance is the 4.5 ppm the paper states). Kept in the paper's order: precursor first, fragment second.",
+      "locators": {
+        "paper": "manuscript.txt, METHODS (Data-dependent Protein Identification of AP-MS Samples)",
+        "mqparams": "evidence/parameters.txt row 'MS/MS tol. (FTMS)'"
+      }
+    },
+    {
+      "id": "tolerances_prm",
+      "location": "comment[precursor mass tolerance]; comment[fragment mass tolerance] rows 3-25",
+      "value": "3 ppm precursor and 3 ppm fragment",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The PRM runs were not searched against a database (no MaxQuant file for them in the deposit); they were quantified in Xcalibur/Skyline 'by measuring area of each peptide monoisotopic transitions within a 3 ppm mass precision window' and 'five precursor-to-fragment transitions starting from N terminus within a mass deviation of 3 ppm'. 3 ppm is the only mass window a source states for these runs; no 10/20 ppm default is used.",
+      "locators": {
+        "paper": "manuscript.txt, METHODS (High Sensitivity PRM Sample Analysis): 'measuring area of each peptide monoisotopic transitions within a 3 ppm mass precision window'"
+      }
+    },
+    {
+      "id": "reduction_alkylation",
+      "location": "comment[reduction reagent]; comment[alkylation reagent] rows 3-25 (not applicable on the two AP-MS rows 1-2)",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608 and NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Paper, Mass Spectrometry Sample Preparation (PRM experiments): 'A total of 100 μg of protein and 1 μg of recombinant Glutathione S-transferase (GST, Schistosoma japonicum) were reduced by adding dithiothreitol to a final concentration of 50 mm and incubated 15 min at 55 °C ... samples were diluted with 200 μl of 50 mm iodoacetamide in 8 m urea and left at room temperature in the dark for 30 min.' Same text in the PRIDE sampleProcessingProtocol. The AP-MS protocol (GFP-Trap beads, on-bead trypsin digest) states no reduction or alkylation step, so rows 1-2 carry 'not available'.",
+      "locators": {
+        "paper": "manuscript.txt line 85 (Mass Spectrometry Sample Preparation)",
+        "pride": "pride.json sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "ms2_analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-25",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "paper",
+        "mqparams"
+      ],
+      "evidence": "Both MS2 methods fragment into the Orbitrap: DDA 'Fragmentation (MS/MS) of the top ten ions ... at 17,500 resolution' and the high-sensitivity PRM 'targeted MS2 method ... resolution of 70,000'. MaxQuant parameter file carries FTMS MS/MS settings (MS/MS tol. (FTMS) 20 ppm), i.e. an FT analyzer.",
+      "locators": {
+        "paper": "manuscript.txt, METHODS (Affinity Purification and MS Analysis; High Sensitivity PRM)"
+      }
+    },
+    {
+      "id": "targeted_panel",
+      "location": "comment[targeted technique]; comment[panel name] rows 11-25 (AQUA runs); 'not available' on rows 1-10",
+      "value": "AQUA; AQUA peptide standards EAVLSLYR (altMiD51) and AISAPTSPTR (MiD51)",
+      "source_ids": [
+        "paper",
+        "samplemap",
+        "pride"
+      ],
+      "evidence": "Paper: 'Two synthetic stable isotope-labeled peptides for absolute quantification (AQUA) ... EAVLSLYR and AISAPTSPTR, were spiked into the protein sample after trypsin digestion'; PRIDE quantificationMethods: AQUA (PRIDE:0000320). evidence/samplemapping.txt gives the per-run amounts: HeLa 50/15 fmol, HEK293 5/15 or 200/200 fmol, colon 5/15 or 200/200 fmol, both knockout arms 75/75 fmol. The AQUA standards are single purchased peptides, not a commercial panel, so the panel name is descriptive; rows 1-10 are AP-MS or method-development PRM runs where no absolute-quantification panel was used.",
+      "locators": {
+        "paper": "manuscript.txt, RESULTS (Absolute Amounts and Ratio of altMiD51 to MiD51)",
+        "samplemap": "evidence/samplemapping.txt, the 17 'Absolute quantification' lines"
+      }
+    },
+    {
+      "id": "fractionation",
+      "location": "comment[fraction identifier] rows 1-25",
+      "value": "1",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "No fractionation is described: each sample is a single 4 h nanoLC-MS/MS injection ('total gradient duration of 4 h'), and evidence/files.json contains exactly one raw file per sample/arm (no fraction series in the run names).",
+      "locators": {
+        "paper": "manuscript.txt, METHODS (nanoLC-MS/MS Analysis): 'a 0-35% gradient (0-215 min) ... for a total gradient duration of 4 h'"
+      }
+    },
+    {
+      "id": "sdrf_metadata",
+      "location": "comment[sdrf version]; comment[sdrf template]; comment[sdrf annotation tool]; technology type; assay name rows 1-25",
+      "value": "v2.0.0; NT=ms-proteomics;VV=v2.0.0 / NT=human;VV=v1.1.0 / NT=targeted-proteomics;VV=v1.0.0; NT=sdrf-tools;VV=v0.1.0; proteomic profiling by mass spectrometry; file stem",
+      "source_ids": [
+        "ols"
+      ],
+      "evidence": "Declared per the SDRF-Proteomics 2.0.0 specification: comment[sdrf version] v2.0.0, the core templates (base, sample-metadata, ms-proteomics) at their released 2.0.0 version, the other templates at their released versions (human v1.1.0, targeted-proteomics v1.0.0 from spec/sdrf-proteomics/sdrf-templates/templates.yaml). The file was produced by sdrf-tools build, so the tool is recorded in comment[sdrf annotation tool]; assay name is the file stem and technology type is set by build.",
+      "locators": {
+        "ols": "sdrf-tools contract -t ms-proteomics@2.0.0 -t human@1.1.0 -t targeted-proteomics@1.0.0 header"
+      }
+    }
+  ],
+  "limitations": [
+    "Supplementary files not read: Europe PMC lists no supplementary files for PMC6283296 and the publisher's PDF/supplement is not retrievable from this host, so supplemental Data S1-S3 and Figs S1-S14 (peptide lists, absolute amounts, CV plots) were not inspected; the run design was taken from the deposited samplemapping.txt instead.",
+    "comment[collision energy] is not written: the RAW instrument methods give 27 eV on 19 of 25 runs and 25 eV on 6, while the Methods state NCE 25 for the AP-MS DDA method and NCE 27 for the PRM methods, and no per-run list of the six 25 eV runs was available.",
+    "Per-compound AQUA spike amounts are not in the SDRF: the targeted-proteomics template states that the SDRF holds the panel name, not the spiked-in amounts, and a repeated characteristics[spiked compound] would have left empty cells for the runs without a standard. The amounts (50/15, 5/15, 200/200, 75/75 fmol) stay in evidence/samplemapping.txt and in the targeted_panel claim.",
+    "characteristics[cell line] carries 'not applicable' on the three colon tissue runs. The column permits neither reserved word and the cell-lines template would require an actual cell line on every row, so the template is not declared; 'not applicable' is factually right for a tissue sample, it keeps parse_sdrf clean and the quantms conversion working (empty cells break it), but 'sdrf-tools structure' reports reserved-word-not-allowed for that column.",
+    "The deposit holds no mqpar.xml and the MaxQuant parameters were read from the exported parameters.txt (version 1.5.5.1) inside MaxQuantOutput.zip, so the search settings come from that export plus the Methods, not from the search input file itself."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "which of 309Vivian_HEK8.raw, 309Vivian_HEK10.raw and 314Vivian_HEK7.raw is HEK293 biological replicate 1, 2 and 3 is not stated; the numbers were assigned in the order the runs appear in evidence/files.json",
+      "candidate_sources": [
+        "evidence/samplemapping.txt",
+        "supplemental Data S2 (not retrievable)"
+      ]
+    },
+    {
+      "column": "characteristics[genotype]",
+      "reason": "evidence/samplemapping.txt names the altMiD51-edited runs 319Vivian_C22p42/C22p43/C22p44 while the deposited files are 319Vivian_C91p42/C91p43/C91p44.raw; the three files were assigned to the altMiD51-knockout arm by position, which the fourth/fifth/sixth 'Cas9 altMiD51-edited HeLa' entries of the mapping support but a typo in either name cannot be excluded",
+      "candidate_sources": [
+        "evidence/samplemapping.txt",
+        "supplemental Data S2"
+      ]
+    },
+    {
+      "column": "comment[precursor mass tolerance]",
+      "reason": "the PRM runs were not database-searched; 3 ppm is the Xcalibur/Skyline quantification window the Methods state for the precursor-to-fragment transitions, applied here to both tolerance columns because no separate search tolerance exists for these runs",
+      "candidate_sources": [
+        "paper (High Sensitivity PRM Sample Analysis)"
+      ]
+    },
+    {
+      "column": "characteristics[age]",
+      "reason": "Cellosaurus states the HeLa donor age as 30Y6M; the samples are cultured cell lines and no age of the sample itself is stated, so the column is 'not available' rather than a rounded donor age",
+      "candidate_sources": [
+        "cellosaurus lookup",
+        "paper"
+      ]
+    },
+    {
+      "column": "comment[panel name]",
+      "reason": "the AQUA standards are individual purchased peptides (pepoTec Ultimate), not a named commercial panel, so the panel name is a descriptive label built from the two peptide sequences",
+      "candidate_sources": [
+        "paper",
+        "pride quantificationMethods"
+      ]
+    }
+  ]
+}

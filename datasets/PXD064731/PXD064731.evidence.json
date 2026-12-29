@@ -1,0 +1,656 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD064731.sdrf.tsv",
+  "dataset": "PXD064731",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json (PRIDE project record PXD064731, https://www.ebi.ac.uk/pride/archive/projects/PXD064731)",
+      "sha256": "ff924417dd7644bb97e260c55d4c89e9728a153627cf272eaf6b316ea451f08b"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "evidence/files.json (PRIDE file list, https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/12/PXD064731/)",
+      "sha256": "01b3632023751e3ea648613ce3d0516c234c27691ec55fde718654a0b2cc3f17"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1093/plphys/kiaf638 (PMID 41364675); abstract only in evidence/manuscript.txt - Europe PMC has no open full text, Unpaywall oa_status=closed"
+    },
+    {
+      "id": "sample-sheet",
+      "kind": "supplementary",
+      "location": "evidence/15N-Sample_List.xlsx (deposited sample list, https://www.ebi.ac.uk/pride/data/archive/2025/12/PXD064731/15N-Sample_List.xlsx), Sheet1",
+      "sha256": "b80c1c2c7267ca6a1e4f9ab8fa56bea88579628181e3e243217599431c9d9121"
+    },
+    {
+      "id": "pepxml",
+      "kind": "search-output",
+      "location": "evidence/pepxml-search-parameters.txt - MSFragger <search_summary> read from the deposited interact-*.pep.xml files (https://www.ebi.ac.uk/pride/data/archive/2025/12/PXD064731/interact-WT_T0.pep.xml and 3 more)",
+      "sha256": "45a40d5108dc17d91e2d67081194d5e8937c0ea2b7f84d21ecdda488259b0356"
+    },
+    {
+      "id": "prideqc",
+      "kind": "raw-file",
+      "location": "PXD064731.sheet.md sections 'Raw-file QC (prideQC)' and 'Experimental design hints' - values read from the headers of the 30 deposited .raw files"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (SDRF-Proteomics v2.0.0; templates.yaml: ms-proteomics 2.0.0, plants 1.1.0)"
+    },
+    {
+      "id": "toolchain",
+      "kind": "specification",
+      "location": "sdrf-tools build / parse_sdrf (sdrf-pipelines 2.0.0) in /opt/venv, fed by samples.tsv, technical.tsv, runs.tsv"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "OLS4 https://www.ebi.ac.uk/ols4 plus UNIMOD/PSI-MS/PRIDE CV, queried with sdrf-tools ols / sdrf-tools verify"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-name",
+      "location": "source name rows 1-30",
+      "value": "the 30 deposit sample names WT_T0_1, WT_T0_2, WT_T0_3, WT_T1_1 ... tap38-1_T3_3",
+      "source_ids": [
+        "sample-sheet"
+      ],
+      "evidence": "Sheet1 column A 'Sample name' lists exactly these 30 identifiers (one per raw file of the 15N chase time course).",
+      "locators": {
+        "sample-sheet": "Sheet1!A2:A31"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-30",
+      "value": "study sample",
+      "source_ids": [
+        "sample-sheet",
+        "pride"
+      ],
+      "evidence": "The sample list holds only the 30 study samples of the time course (three genotypes x chase time). Neither the deposit nor the abstract assigns a control, reference, blank, single-cell or multiplex role to any run, so the default child of PRIDE:0000895 applies.",
+      "locators": {
+        "sample-sheet": "Sheet1!A2:B31",
+        "pride": "title and projectDescription"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-30",
+      "value": "Arabidopsis thaliana",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "pride.json organisms: NEWT:3702 'Arabidopsis thaliana (mouse-ear cress)'. Abstract: 'stn7-1 and tap38-1 Arabidopsis (Arabidopsis thaliana) mutants'.",
+      "locators": {
+        "pride": "organisms",
+        "paper": "abstract sentence 2"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-30",
+      "value": "shoot",
+      "source_ids": [
+        "pride",
+        "paper",
+        "ols"
+      ],
+      "evidence": "pride.json organismParts gives Shoot (BTO:0001243) as the submitter's organism part. The measured material is the thylakoid membrane fraction (title 'Thylakoid protein turnover rate measurement ...', abstract 'thylakoid protein turnover'), but GO:0009579 thylakoid is not in UBERON/BTO/PO, the ontologies this column requires (parse_sdrf: 'Term: thylakoid ... is not found in the given ontology list uberon;bto;po'), so the record's ontology-backed part is written.",
+      "locators": {
+        "pride": "organismParts",
+        "paper": "title; abstract",
+        "ols": "GO:0009579 = thylakoid (go only)"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "organismParts[0]",
+            "value": "Shoot (BTO:0001243)"
+          },
+          {
+            "source_id": "paper",
+            "locator": "title and abstract",
+            "value": "thylakoid (membrane fraction measured, GO:0009579 - not a UBERON/BTO/PO term)"
+          }
+        ],
+        "chosen": "shoot",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "thylakoid (membrane fraction measured, GO:0009579 - not a UBERON/BTO/PO term)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "Archive sample attributes are the lowest source, but here they are the only UBERON/BTO-backed part: the paper's part (thylakoid) is a GO cellular component and is rejected by the organism-part ontology check. The full text (closed access) would show whether the rosette leaf (BTO:0000713) is the right tissue; see uncertainties."
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-30",
+      "value": "1, 2, 3",
+      "source_ids": [
+        "sample-sheet",
+        "pride-files"
+      ],
+      "evidence": "Each sample name ends in the replicate index 1-3 for its genotype and chase time (WT_T1_1..3, stn7-1_T1_1..3, ...), matching the raw-file name digit (e.g. ..._WT_1_T1.raw). WT_T0 was run as three separate samples (WT_T0_1/2/3) on the three acquisition dates.",
+      "locators": {
+        "sample-sheet": "Sheet1!A2:D31",
+        "pride-files": "files[]"
+      }
+    },
+    {
+      "id": "strain-or-breed",
+      "location": "characteristics[strain or breed] rows 1-30",
+      "value": "Col-0 (rows with WT), stn7-1, tap38-1",
+      "source_ids": [
+        "sample-sheet",
+        "pride"
+      ],
+      "evidence": "Sheet1 column B 'Lines' gives Col-0, stn7-1, tap38-1; the project title names 'Col-0, stn7-1 and tap38-1'. The wild type is the Col-0 ecotype.",
+      "locators": {
+        "sample-sheet": "Sheet1!B2:B31",
+        "pride": "title"
+      }
+    },
+    {
+      "id": "sampling-time",
+      "location": "characteristics[sampling time] rows 1-30",
+      "value": "0 day, 1 day, 2 day, 3 day",
+      "source_ids": [
+        "sample-sheet"
+      ],
+      "evidence": "Sheet1 column C 'Label times(D)' gives 0, 1, 2, 3 days for the T0/T1/T2/T3 groups (the 15N labelling time of each harvest).",
+      "locators": {
+        "sample-sheet": "Sheet1!C2:C31"
+      }
+    },
+    {
+      "id": "growth-condition",
+      "location": "characteristics[growth condition] rows 1-30",
+      "value": "15N metabolic labelling",
+      "source_ids": [
+        "pride",
+        "sample-sheet",
+        "paper"
+      ],
+      "evidence": "Title: '... turnover rate measurement in Col-0, stn7-1 and tap38-1 by 15N labelling'; all 30 raw-file names carry '15N'; Sheet1 column C is 'Label times(D)'. The sources read do not state whether the plants were grown in 15N and chased into 14N or the reverse, so no direction is claimed.",
+      "locators": {
+        "pride": "title",
+        "sample-sheet": "Sheet1!C1",
+        "paper": "abstract"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-30",
+      "value": "the 30 deposited .raw file names (20230308/20230310/20230312_LYY_AT_240_15N_*.raw)",
+      "source_ids": [
+        "pride-files",
+        "sample-sheet"
+      ],
+      "evidence": "Every value is one of the 30 run files of evidence/files.json; Sheet1 column D 'MS raw data' maps each sample to its run file one-to-one.",
+      "locators": {
+        "pride-files": "files[]",
+        "sample-sheet": "Sheet1!D2:D31"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-30",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The specification's :spec-version: is v2.0.0; every new SDRF declares it.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc :spec-version:"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-30",
+      "value": "NT=ms-proteomics;VV=v2.0.0 and NT=plants;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "templates.yaml latest: ms-proteomics 2.0.0 (core template, 2.0.0), plants 1.1.0 (released version of a non-core template). ms-proteomics for LC-MS/MS proteomics, plants for Arabidopsis thaliana.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-30",
+      "value": "NT=sdrf-tools;VV=v2.0.0",
+      "source_ids": [
+        "toolchain"
+      ],
+      "evidence": "The SDRF was written by sdrf-tools build from samples.tsv / technical.tsv / runs.tsv with the installed sdrf-pipelines 2.0.0; values were curated from the deposit.",
+      "locators": {
+        "toolchain": "sdrf-tools build -t ms-proteomics@2.0.0 -t plants@1.1.0"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-30",
+      "value": "the run file stem (e.g. 20230308_LYY_AT_240_15N_WT_T0)",
+      "source_ids": [
+        "toolchain",
+        "pride-files"
+      ],
+      "evidence": "One assay per injected sample; build names the assay after its data file stem, since each sample was injected once.",
+      "locators": {
+        "pride-files": "files[]",
+        "toolchain": "sdrf-tools build (assay name default)"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-30",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Fixed by the ms-proteomics template for LC-MS/MS proteomics data.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml (ms-proteomics)"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-30",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "pride",
+        "pepxml",
+        "prideqc"
+      ],
+      "evidence": "pride.json experimentTypes: Data-dependent acquisition (PRIDE:0000627). The deposited MSFragger parameter dump has data_type=0 (DDA), fragment ion series b,y, precursor_mass_mode=SELECTED, an isotope_error 0/1/2 closed search and Peptide/ProteinProphet validation - no DIA library or DIA scoring. prideQC infers data-dependent acquisition for 30/30 raw files. The evidence sheet's 'acquisition: DIA (confirm)' pattern matched the substring 'DIA-NN' in the FragPipe software list; the search is a closed DDA search, so DIA is rejected.",
+      "locators": {
+        "pride": "experimentTypes",
+        "pepxml": "<search_summary> parameter data_type=0",
+        "prideqc": "Experimental design hints, Acquisition method (inferred)"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-30",
+      "value": "NT=Orbitrap Exploris 240;AC=MS:1003094",
+      "source_ids": [
+        "pride",
+        "paper",
+        "prideqc"
+      ],
+      "evidence": "pride.json instruments: MS:1003094 Orbitrap Exploris 240. PRIDE sampleProcessingProtocol: 'The LC-MS/MS for 15N labelled samples was performed using a Dionex Ultimate 3000 nano-HPLC system in conjunction with an Orbitrap Exploris 240 mass spectrometer (Thermo Fisher Scientific).' prideQC reads Orbitrap Exploris 240 from the headers of all 30 raw files, and the '240' token in every file name agrees. Record, raw header and protocol agree - no disagreement to record.",
+      "locators": {
+        "pride": "instruments; sampleProcessingProtocol",
+        "paper": "abstract (no instrument)",
+        "prideqc": "Raw-file QC, instrument model (observed, 30/30)"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-30",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pride",
+        "pepxml"
+      ],
+      "evidence": "PRIDE sampleProcessingProtocol: 'Protein digestion was performed by the addition of sequencing grade-modified trypsin from Promega (Madison, WI, USA) with a ratio 1:25 and incubation at 37 C for 16 h'. The deposited MSFragger parameters use search_enzyme_name=stricttrypsin, cut after K/R (search_enzyme_cut_1=KR, sense C, num_enzyme_termini=2) with allowed_missed_cleavage_1=2. No second protease is described, so a single cleavage-agent column is written.",
+      "locators": {
+        "pride": "sampleProcessingProtocol",
+        "pepxml": "<sample_enzyme name=\"stricttrypsin\">; parameter search_enzyme_cut_1=KR, allowed_missed_cleavage_1=2"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-30",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "pepxml",
+        "prideqc"
+      ],
+      "evidence": "No labelling reagent is used in the LC-MS measurement: the MSFragger search has only UNIMOD:4 (fixed C), UNIMOD:35 (variable M) and UNIMOD:1 (variable protein N-term) and no isobaric/SILAC modification; prideQC finds no TMT/iTRAQ reporter ions in 30/30 runs and a SILAC-type signature in only 1/30 runs; PRIDE quantification method is TIC (PRIDE:0000323). The 15N in the sample names and title is metabolic labelling of the plant material (the turnover experiment), not an MS label.",
+      "locators": {
+        "pride": "quantificationMethods (TIC); title (15N labelling)",
+        "pepxml": "aminoacid_modification / terminal_modification entries",
+        "prideqc": "Isobaric reporter ions; Isotopic-label signatures"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "title, projectDescription and sampleProcessingProtocol describe 15N labelling",
+            "value": "15N labelled samples (metabolic label)"
+          },
+          {
+            "source_id": "pepxml",
+            "locator": "<search_summary> modification entries",
+            "value": "no isobaric or SILAC modification in the search; label free"
+          },
+          {
+            "source_id": "prideqc",
+            "locator": "Isobaric reporter ions / Isotopic-label signatures",
+            "value": "no reporter ions (30/30); SILAC signature in 1/30 runs - label free"
+          }
+        ],
+        "chosen": "label free sample",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "15N labelled samples (metabolic label)"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "comment[label] describes the labelling of the LC-MS measurement, and none was applied: PRIDE quantification is TIC and the search carries no labelling modification. sdrf-tools reconcile still reports 'labelled_annotated_as_label_free (comment[label]): the protocol describes isotope or isobaric labelling [15N label]'; that is the metabolic 15N labelling of the plant material, recorded in characteristics[growth condition], not an MS label."
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-30",
+      "value": "1",
+      "source_ids": [
+        "sample-sheet",
+        "pride-files"
+      ],
+      "evidence": "No fractionation is described (no prefractionation step in the protocols); each sample maps to exactly one raw file and files.json holds exactly the 30 runs, so every sample is a single, unfractionated injection.",
+      "locators": {
+        "sample-sheet": "Sheet1!D2:D31",
+        "pride-files": "files[] (30 entries)"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-30",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "prideqc"
+      ],
+      "evidence": "prideQC reads beam-type collision-induced dissociation (MS:1000422) from the instrument method embedded in all 30 deposited raw files; the observed 30 eV collision energy is consistent with beam-type CID in an Orbitrap Exploris 240. No source states another method (the protocols do not name a dissociation method).",
+      "locators": {
+        "prideqc": "Raw-file QC, dissociation (observed, 30/30)"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-30",
+      "value": "30 eV",
+      "source_ids": [
+        "prideqc"
+      ],
+      "evidence": "prideQC reads a collision energy of 30 eV from the instrument method of all 30 raw files.",
+      "locators": {
+        "prideqc": "Raw-file QC, collision energy (observed, 30/30)"
+      }
+    },
+    {
+      "id": "ms2-analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-30",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "prideqc",
+        "pride"
+      ],
+      "evidence": "prideQC reports high-resolution MS2 for 30/30 runs; the only mass spectrometer is an Orbitrap Exploris 240 (MS:1003094), whose DDA MS2 spectra are acquired in the orbitrap. Inferred from the instrument model plus the observed high-resolution MS2.",
+      "locators": {
+        "prideqc": "Experimental design hints, MS2 resolution: high-resolution (30 runs)",
+        "pride": "instruments (MS:1003094)"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-30",
+      "value": "20 ppm",
+      "source_ids": [
+        "pepxml",
+        "pride"
+      ],
+      "evidence": "Deposited MSFragger parameter dump: precursor_true_tolerance=20.0 with precursor_true_units=1 (ppm) and calibrate_mass=2, i.e. the tolerance applied to the reported, mass-calibrated peptides; the first, uncalibrated pass uses precursor_mass_lower/upper=-3.0/3.0 with precursor_mass_units=1 (ppm). The PRIDE data-processing protocol instead says 'precursor and fragment mass tolerances were both specified at 10 ppm'.",
+      "locators": {
+        "pepxml": "<parameter name=\"precursor_true_tolerance\" value=\"20.0\">, precursor_mass_lower/upper",
+        "pride": "dataProcessingProtocol"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pepxml",
+            "locator": "<search_summary> parameters precursor_true_tolerance=20.0 ppm (precursor_mass_units=1)",
+            "value": "20 ppm"
+          },
+          {
+            "source_id": "pride",
+            "locator": "dataProcessingProtocol: 'For MSFragger settings, precursor and fragment mass tolerances were both specified at 10 ppm'",
+            "value": "10 ppm"
+          }
+        ],
+        "chosen": "20 ppm",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "10 ppm"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "For search settings the deposited parameter file outranks the archive data-processing protocol. The deposited file carries two precursor tolerances (first pass -3.0/3.0 ppm, true tolerance 20.0 ppm); the true tolerance is the one MSFragger applies after mass calibration to the accepted peptides, and the measured precursor mass errors (median 21.3 ppm, prideQC) fit 20 ppm, not 3 ppm. Recorded as an uncertainty."
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-30",
+      "value": "15 ppm",
+      "source_ids": [
+        "pepxml",
+        "pride"
+      ],
+      "evidence": "Deposited MSFragger parameter dump: fragment_mass_tolerance=15.0 with fragment_mass_units=1 (ppm). The PRIDE data-processing protocol instead says both tolerances were 10 ppm.",
+      "locators": {
+        "pepxml": "<parameter name=\"fragment_mass_tolerance\" value=\"15.0\">, fragment_mass_units=1",
+        "pride": "dataProcessingProtocol"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pepxml",
+            "locator": "<search_summary> parameter fragment_mass_tolerance=15.0 ppm",
+            "value": "15 ppm"
+          },
+          {
+            "source_id": "pride",
+            "locator": "dataProcessingProtocol: 'precursor and fragment mass tolerances were both specified at 10 ppm'",
+            "value": "10 ppm"
+          }
+        ],
+        "chosen": "15 ppm",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "10 ppm"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "Deposited parameter file outranks the protocol prose for search settings; the same 15 ppm value is in all four pepXML files read."
+      }
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent] rows 1-30",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "PRIDE sampleProcessingProtocol: 'Protein samples were reduced with 10 mM tris(2-carboxyethyl) phosphine'. PRIDE:0000609 verified as 'Tris(2-carboxyethyl)phosphine (TCEP)'.",
+      "locators": {
+        "pride": "sampleProcessingProtocol",
+        "ols": "sdrf-tools verify PRIDE:0000609"
+      }
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-30",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "PRIDE sampleProcessingProtocol: '... and alkylated with 25 mM iodoacetamide'. PRIDE:0000599 verified as 'Iodoacetamide (IAA)'.",
+      "locators": {
+        "pride": "sampleProcessingProtocol",
+        "ols": "sdrf-tools verify PRIDE:0000599"
+      }
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] (fixed modification column) rows 1-30",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "pepxml",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Deposited MSFragger parameters: <aminoacid_modification aminoacid=\"C\" massdiff=\"57.02146\" variable=\"N\"/> and add_C_cysteine=57.02146, i.e. fixed carbamidomethyl on cysteine - the iodoacetamide alkylation of the protocol ('alkylated with 25 mM iodoacetamide'). UNIMOD:4 verified as Carbamidomethyl.",
+      "locators": {
+        "pepxml": "aminoacid_modification aminoacid=\"C\" variable=\"N\"; add_C_cysteine",
+        "pride": "sampleProcessingProtocol",
+        "ols": "sdrf-tools verify UNIMOD:4"
+      }
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] (variable modification column) rows 1-30",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "pepxml",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Deposited MSFragger parameters: variable_mod_01 = '15.9949 M 3' and <aminoacid_modification aminoacid=\"M\" massdiff=\"15.9949\" variable=\"Y\"/>; the protocol's dataProcessingProtocol names 'methionine oxidation'. UNIMOD:35 verified as Oxidation.",
+      "locators": {
+        "pepxml": "variable_mod_01; aminoacid_modification aminoacid=\"M\"",
+        "pride": "dataProcessingProtocol",
+        "ols": "sdrf-tools verify UNIMOD:35"
+      }
+    },
+    {
+      "id": "mod-acetyl",
+      "location": "comment[modification parameters] (variable N-term modification column) rows 1-30",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "pepxml",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Deposited MSFragger parameters: variable_mod_02 = '42.0106 [^ 1' and <terminal_modification massdiff=\"42.0106\" protein_terminus=\"Y\" terminus=\"N\" variable=\"Y\"/>, i.e. variable acetylation of the protein N-terminus; the protocol's dataProcessingProtocol names 'N-terminal acetylation'. UNIMOD:1 verified as Acetyl.",
+      "locators": {
+        "pepxml": "variable_mod_02; terminal_modification terminus=N protein_terminus=Y",
+        "pride": "dataProcessingProtocol",
+        "ols": "sdrf-tools verify UNIMOD:1"
+      }
+    },
+    {
+      "id": "acquisition-date",
+      "location": "comment[acquisition date] rows 1-30",
+      "value": "2023-03-08, 2023-03-10, 2023-03-12",
+      "source_ids": [
+        "pride-files",
+        "sample-sheet"
+      ],
+      "evidence": "Each raw file name starts with the acquisition date of its instrument day (20230308, 20230310, 20230312); the sample list groups the 30 runs into exactly these three batches (T2 on 20230308, T3 on 20230310, T1 plus a T0 sample on 20230312).",
+      "locators": {
+        "pride-files": "files[] name prefixes",
+        "sample-sheet": "Sheet1!A2:D31"
+      }
+    },
+    {
+      "id": "factor-sampling-time",
+      "location": "factor value[sampling time] rows 1-30",
+      "value": "0 day, 1 day, 2 day, 3 day",
+      "source_ids": [
+        "sample-sheet"
+      ],
+      "evidence": "The design variable of the 15N chase is the labelling time in Sheet1 column C 'Label times(D)' (0-3 d); it mirrors characteristics[sampling time].",
+      "locators": {
+        "sample-sheet": "Sheet1!C2:C31"
+      }
+    },
+    {
+      "id": "factor-strain-or-breed",
+      "location": "factor value[strain or breed] rows 1-30",
+      "value": "Col-0, stn7-1, tap38-1",
+      "source_ids": [
+        "sample-sheet",
+        "pride"
+      ],
+      "evidence": "The second design variable is the genotype line compared by the study (wild-type Col-0 vs the stn7-1 and tap38-1 mutants; the abstract compares the mutants with wild type); it mirrors characteristics[strain or breed] from Sheet1 column B 'Lines'.",
+      "locators": {
+        "sample-sheet": "Sheet1!B2:B31",
+        "pride": "title; projectDescription"
+      }
+    }
+  ],
+  "limitations": [
+    "Paper full text unavailable: 10.1093/plphys/kiaf638 is closed access (Unpaywall oa_status=closed, Europe PMC abstract only, no PMC record). Methods, figure legends and any supplementary tables of the publication could not be read; only the abstract (evidence/manuscript.txt) was available, and the PRIDE protocols supplied the preparation and search prose.",
+    "Not written in the SDRF because no SDRF column covers them: the database used in the deposited search is Araport11 (search_database .../Araport11_pep_20220914_representative_gene_model.fas) although the deposit ships TAIR10.fasta, and the pepXML reports MSFragger-3.8 while the protocol says MSFragger 4.1 / FragPipe v22.0; both are recorded here rather than in the table.",
+    "sdrf-tools reconcile reports one BLOCKER, labelled_annotated_as_label_free (comment[label]): the 15N in the title, the file names and the protocols is metabolic labelling of the plant material, not an MS labelling reagent; the search has no labelling modification, PRIDE quantification is TIC and prideQC finds no reporter ions. comment[label] is therefore label free sample and the labelling is carried by characteristics[growth condition].",
+    "The direction of the 15N labelling (grown in 15N and chased into 14N, or the reverse) is not stated in any source read; characteristics[growth condition] says only '15N metabolic labelling'.",
+    "comment[acquisition date] is inferred from the date prefix of the raw file names (20230308/20230310/20230312); no acquisition log was deposited.",
+    "sdrf-tools curated could not be run for this accession (HTTP 403 rate limit in the prefetch, evidence/curated.txt); the audit used sdrf-tools check and rules instead, both clean.",
+    "No existing SDRF for PXD064731 was found in bigbio/sdrf-annotated-datasets (datasets/PXD064731/PXD064731.sdrf.tsv returns 404); the request states reannotate, so this file was built from the deposit."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[organism part]",
+      "reason": "The written value is the record's BTO term 'shoot' (BTO:0001243) because the material the paper measures - isolated thylakoid membranes (GO:0009579) - is not in UBERON/BTO/PO and fails the organism-part ontology check. The plant tissue itself (rosette leaf, BTO:0000713) is not stated in any source that could be read; the closed-access full text would settle it.",
+      "candidate_sources": [
+        "paper (full text, Methods - plant growth and thylakoid isolation)",
+        "pride (organismParts)"
+      ]
+    },
+    {
+      "column": "comment[precursor mass tolerance]",
+      "reason": "The deposited MSFragger dump carries two precursor tolerances: -3.0/3.0 ppm for the first, uncalibrated pass and precursor_true_tolerance=20.0 ppm for the calibrated pass; 20 ppm was written. The protocol's 10 ppm differs from both.",
+      "candidate_sources": [
+        "pepxml (search_summary parameters)",
+        "pride (dataProcessingProtocol)"
+      ]
+    },
+    {
+      "column": "comment[fragment mass tolerance]",
+      "reason": "The deposited parameter dump says 15 ppm, the protocol says 10 ppm; the deposited file was taken per the search-settings precedence.",
+      "candidate_sources": [
+        "pepxml (search_summary parameters)",
+        "pride (dataProcessingProtocol)"
+      ]
+    },
+    {
+      "column": "comment[acquisition date]",
+      "reason": "Dates come from the raw-file name prefix, not from an acquisition log.",
+      "candidate_sources": [
+        "pride-files (raw file names)",
+        "raw-file headers"
+      ]
+    },
+    {
+      "column": "characteristics[organism part]",
+      "reason": "Would a thylakoid-enriched fraction deserve its own characteristic (e.g. characteristics[cell type] or an enrichment column) rather than only the organism part? The preparation is described as a thylakoid membrane fraction in the title/abstract but no enrichment column was written.",
+      "candidate_sources": [
+        "paper (Methods)",
+        "pride (sampleProcessingProtocol)"
+      ]
+    }
+  ]
+}

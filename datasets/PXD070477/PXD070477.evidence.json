@@ -1,0 +1,778 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD070477.sdrf.tsv",
+  "artifact_sha256": "dca986661be007e3a08f80cbb1019469a28116c17052e2a9b32d3d92878092b7",
+  "dataset": "PXD070477",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json"
+    },
+    {
+      "id": "filelist",
+      "kind": "repository",
+      "location": "evidence/files.json"
+    },
+    {
+      "id": "samples-description",
+      "kind": "repository",
+      "location": "evidence/samples_description.txt"
+    },
+    {
+      "id": "rawqc",
+      "kind": "raw-file",
+      "location": "evidence/PXD070477.sheet.md (Raw-file QC and experimental-design sections, read from the 26 deposited RAW headers by prideQC)"
+    },
+    {
+      "id": "prefill",
+      "kind": "repository",
+      "location": "evidence/PXD070477.prefill.json"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "sdrf-tools cellline lookup U-87-MG -> Cellosaurus CVCL_0022 (https://www.ebi.ac.uk/ols4/ontologies/clo, Cellosaurus release via sdrf-tools)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "OLS4 lookups: EFO:0005237 (U-87 MG), EFO:0010806 (enrichment of phosphorylated protein), MONDO:0018177 (glioblastoma), UBERON:0000955 (brain), MS:1000422, MS:1003028, MS:1001251, MS:1001309, PRIDE:0000627, PRIDE:0000311, PRIDE:0000609, PRIDE:0000599, UNIMOD:4/21/35"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "${SDRF_SKILLS_ROOT}/spec/sdrf-proteomics (SDRF-Proteomics v2.0.0, templates sample-metadata 2.0.0, ms-proteomics 2.0.0, human 1.1.0, cell-lines 1.1.0)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-26",
+      "value": "study sample",
+      "source_ids": [
+        "pride",
+        "samples-description"
+      ],
+      "evidence": "The deposit is a study of ten U87 cell samples with and without EMX2 induction; neither the record nor the deposited sample table names a control, calibration, blank, single-cell, multiplex or environmental sample, so the default child of PRIDE:0000895 is used.",
+      "locators": {
+        "pride": "projectDescription: 'we used an EMX2-inducible U87 cells ... expressing EMX2 or not'",
+        "samples-description": "table rows 1-10 (CTL 1-5, Test 1-5)"
+      },
+      "scope": {
+        "column": "characteristics[sample type]",
+        "all_rows": true,
+        "expected_rows": 26,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-26",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "cellosaurus"
+      ],
+      "evidence": "PRIDE organism NEWT:9606 Homo sapiens (human); Cellosaurus CVCL_0022 organism Homo sapiens.",
+      "locators": {
+        "pride": "organisms[0] = NEWT:9606 Homo sapiens (human)",
+        "cellosaurus": "cellline lookup line 'Organism: Homo Sapiens'"
+      },
+      "scope": {
+        "column": "characteristics[organism]",
+        "all_rows": true,
+        "expected_rows": 26,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-26",
+      "value": "brain",
+      "source_ids": [
+        "cellosaurus",
+        "pride",
+        "ols"
+      ],
+      "evidence": "The samples are the glioblastoma cell line U-87MG, so the organism part is its tissue of origin: Cellosaurus gives 'Tissue: Brain' (UBERON:0000955). The PRIDE organism-part dropdown value (CL:0000002 permanent cell line cell) is a cell type, not an organism part, and is rejected.",
+      "locators": {
+        "cellosaurus": "cellline lookup line 'Tissue: Brain'",
+        "pride": "organismParts[0] = CL:0000002 Permanent cell line cell",
+        "ols": "UBERON:0000955 brain"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "cellosaurus",
+            "locator": "cellline lookup 'Tissue: Brain'",
+            "value": "brain"
+          },
+          {
+            "source_id": "pride",
+            "locator": "organismParts[0]",
+            "value": "Permanent cell line cell"
+          }
+        ],
+        "chosen": "brain",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Permanent cell line cell"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The archive's organism-part field is a submitter dropdown holding a cell-type term; the cell line's tissue of origin (Cellosaurus) is the organism part."
+      },
+      "scope": {
+        "column": "characteristics[organism part]",
+        "all_rows": true,
+        "expected_rows": 26,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-26",
+      "value": "1-5 within each condition (CTL 1-5 = non-induced replicates 1-5; Test 1-5 = 8-day induced replicates 1-5)",
+      "source_ids": [
+        "samples-description",
+        "filelist"
+      ],
+      "evidence": "The deposited sample table numbers the samples 1-10: '1 CTL 1 non induced EMX2 replicate 1' ... '10 Test 5 8 days induced EMX2 replicate 5'; the run names carry the same numbers (220315_RBB_01 ... 220315_RBB_10 for the proteome, 220315_RBB_phos_01 ... _10 for the phosphoproteome).",
+      "locators": {
+        "samples-description": "table rows 1-10",
+        "filelist": "files[0]-files[25]"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-26",
+      "value": "glioblastoma",
+      "source_ids": [
+        "cellosaurus",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Cellosaurus CVCL_0022 disease 'Glioblastoma'; PRIDE disease DOID:3073 'Brain glioblastoma multiforme'; keywords include Glioblastoma. The SDRF carries the MONDO label glioblastoma (MONDO:0018177).",
+      "locators": {
+        "cellosaurus": "cellline lookup line 'Disease: Glioblastoma'",
+        "pride": "diseases[0] = DOID:3073 Brain glioblastoma multiforme",
+        "ols": "MONDO:0018177 glioblastoma"
+      },
+      "scope": {
+        "column": "characteristics[disease]",
+        "all_rows": true,
+        "expected_rows": 26,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-26",
+      "value": "cell line",
+      "source_ids": [
+        "pride",
+        "cellosaurus"
+      ],
+      "evidence": "The study uses U87 cells, an established glioblastoma cell line (Cellosaurus CVCL_0022); PRIDE organism part dropdown 'Permanent cell line cell'.",
+      "locators": {
+        "pride": "projectDescription 'EMX2-inducible U87 cells'"
+      },
+      "scope": {
+        "column": "characteristics[material type]",
+        "all_rows": true,
+        "expected_rows": 26,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "treatment",
+      "location": "characteristics[treatment] rows 1-26",
+      "value": "EMX2 non-induced (rows 1-14 CTL1-CTL5 and their phosphoproteome runs) / EMX2 induced 8 days (rows 15-26 Test1-Test5 and their phosphoproteome runs)",
+      "source_ids": [
+        "samples-description"
+      ],
+      "evidence": "Deposited sample table: 'CTL 1-5 non induced EMX2 replicate 1-5' and 'Test 1-5 8 days induced EMX2 replicate 1-5'. In the SDRF the CTL 1-5 samples are 220315_RBB_01-05 and 220315_RBB_phos_01-05, Test 1-5 are 220315_RBB_06-10 and 220315_RBB_phos_06-10.",
+      "locators": {
+        "samples-description": "table rows 1-10, column 'vol. Description'"
+      }
+    },
+    {
+      "id": "enrichment-process",
+      "location": "characteristics[enrichment process] rows 1-26",
+      "value": "enrichment of phosphorylated protein (220315_RBB_phos_* runs); not applicable (220315_RBB_01-10 proteome runs)",
+      "source_ids": [
+        "pride",
+        "filelist",
+        "ols"
+      ],
+      "evidence": "PRIDE sample processing protocol: 'Phosphopeptides purification was performed with 2 mm x 4 cm column packed with TiO2 (Titansphere TiO 5 um, GL Science, Japan)'. The runs whose names carry 'phos' are the TiO2-enriched phosphoproteome; the runs numbered 01-10 without 'phos' are the total proteome and were not enriched.",
+      "locators": {
+        "pride": "sampleProcessingProtocol, subsection 'Phosphopeptide enrichment'",
+        "filelist": "files 220315_RBB_phos_01 ... 220315_RBB_phos_10",
+        "ols": "EFO:0010806 enrichment of phosphorylated protein"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-26",
+      "value": "male",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus CVCL_0022 (U-87MG ATCC) was derived from a male patient: cellline lookup line 'Age: not available, Sex: Male'.",
+      "locators": {
+        "cellosaurus": "cellline lookup line 'Sex: Male'"
+      },
+      "scope": {
+        "column": "characteristics[sex]",
+        "all_rows": true,
+        "expected_rows": 26,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cell-line",
+      "location": "characteristics[cell line] rows 1-26",
+      "value": "U-87 MG",
+      "source_ids": [
+        "cellosaurus",
+        "ols",
+        "pride"
+      ],
+      "evidence": "PRIDE and the project description name the cells 'U87'; sdrf-tools cellline lookup resolves U87 to Cellosaurus U-87MG ATCC (CVCL_0022), whose EFO label is 'U-87 MG' (EFO:0005237).",
+      "locators": {
+        "cellosaurus": "cellline lookup 'Cellosaurus: U-87MG ATCC (CVCL_0022)'",
+        "ols": "EFO:0005237 U-87 MG",
+        "pride": "projectDescription 'EMX2-inducible U87 cells'"
+      },
+      "scope": {
+        "column": "characteristics[cell line]",
+        "all_rows": true,
+        "expected_rows": 26,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cellosaurus-accession",
+      "location": "characteristics[cellosaurus accession] rows 1-26",
+      "value": "CVCL_0022",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "sdrf-tools cellline lookup U-87-MG -> Cellosaurus U-87MG ATCC (CVCL_0022).",
+      "locators": {
+        "cellosaurus": "cellline lookup line 'Cellosaurus: U-87MG ATCC (CVCL_0022)'"
+      },
+      "scope": {
+        "column": "characteristics[cellosaurus accession]",
+        "all_rows": true,
+        "expected_rows": 26,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cellosaurus-name",
+      "location": "characteristics[cellosaurus name] rows 1-26",
+      "value": "U-87MG ATCC",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus preferred name for CVCL_0022 is 'U-87MG ATCC'.",
+      "locators": {
+        "cellosaurus": "cellline lookup line 'Cellosaurus: U-87MG ATCC (CVCL_0022)'"
+      },
+      "scope": {
+        "column": "characteristics[cellosaurus name]",
+        "all_rows": true,
+        "expected_rows": 26,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-26",
+      "value": "file stem of the run (220315_RBB_01 ... 220315_RBB_phos_10)",
+      "source_ids": [
+        "filelist",
+        "spec"
+      ],
+      "evidence": "The deposit names no assay; sdrf-tools build derives assay name from the raw file stem, which is unique per injection and shared by all channels of a run.",
+      "locators": {
+        "filelist": "files[]"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-26",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec",
+        "pride"
+      ],
+      "evidence": "Filled by sdrf-tools build from the ms-proteomics template; the deposit is LC-MS/MS proteomics (Orbitrap, nano-RSLC).",
+      "locators": {
+        "spec": "ms-proteomics 2.0.0 template, technology type"
+      }
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate] rows 1-26",
+      "value": "1; 2 and 3 where the deposit holds a repeated injection of the same sample (220315_RBB_03_rep2/_rep3, 220315_RBB_06_rep2/_rep3, 220315_RBB_phos_01bis/_01ter)",
+      "source_ids": [
+        "filelist",
+        "pride"
+      ],
+      "evidence": "PRIDE protocol: 'Each sample was analyzed in triplicate.' The repeated injections of one sample are the file names with the suffixes _rep2/_rep3 and bis/ter; they share the sample number and hence the source name.",
+      "locators": {
+        "pride": "sampleProcessingProtocol 'Each sample was analyzed in triplicate'",
+        "filelist": "files 220315_RBB_03_rep2.raw, 220315_RBB_03_rep3.raw, 220315_RBB_06_rep2.raw, 220315_RBB_06_rep3.raw, 220315_RBB_phos_01bis.raw, 220315_RBB_phos_01ter.raw"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-26",
+      "value": "the 26 deposited RAW file names of evidence/files.json",
+      "source_ids": [
+        "filelist"
+      ],
+      "evidence": "Every raw file of the deposit is claimed by exactly one row; the 25 Proteome Discoverer .msf result files and samples_description.txt are not raw runs and are not listed.",
+      "locators": {
+        "filelist": "files[] (26 entries)"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-26",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "New SDRF written against the SDRF-Proteomics specification 2.0.0; the core templates base, sample-metadata and ms-proteomics are used at their latest 2.0.0; human stays at 1.1.0 and cell-lines at 1.1.0.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc :spec-version:; templates.yaml"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-26",
+      "value": "NT=sample-metadata;VV=v2.0.0 | NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0 | NT=cell-lines;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Templates chosen: ms-proteomics (LC-MS/MS), sample-metadata (core), human (Homo sapiens), cell-lines (U-87MG); versions are the released 'latest' in templates.yaml, with the core templates at 2.0.0.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+      }
+    },
+    {
+      "id": "sdrf-annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-26",
+      "value": "NT=sdrf-tools;VV=v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The SDRF was written by the sdrf-annotate workflow with sdrf-tools build (sdrf-pipelines 2.0.0).",
+      "locators": {
+        "spec": "sdrf-tools build, invoked in this work directory"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-26",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "pride",
+        "rawqc"
+      ],
+      "evidence": "PRIDE experimentTypes = PRIDE:0000627 Data-dependent acquisition; the RAW headers of all 26 runs are consistent with Data-dependent acquisition (inferred by prideQC); the PRIDE protocol says 'Top 20 CID data-dependent mass spectrometry'.",
+      "locators": {
+        "pride": "experimentTypes[0]; sampleProcessingProtocol 'Top 20 CID ... data-dependent mass spectrometry'",
+        "rawqc": "sheet section 'Experimental design hints from the raw files': Acquisition method (inferred) Data-dependent acquisition (26 runs)"
+      },
+      "scope": {
+        "column": "comment[proteomics data acquisition method]",
+        "all_rows": true,
+        "expected_rows": 26,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-26",
+      "value": "NT=Orbitrap Exploris 480;AC=MS:1003028",
+      "source_ids": [
+        "rawqc",
+        "pride",
+        "prefill"
+      ],
+      "evidence": "The instrument model read from the RAW headers of all 26 runs is Orbitrap Exploris 480 (observed), and the PRIDE record's instruments field is also MS:1003028 Orbitrap Exploris 480. The PRIDE sample-processing protocol prose still says 'Orbitrap ELITE', which contradicts the raw files and the record and is rejected.",
+      "locators": {
+        "rawqc": "sheet section 'Raw-file QC (prideQC)': instrument model Orbitrap Exploris 480, 26/26, observed",
+        "pride": "instruments[0] = MS:1003028 Orbitrap Exploris 480; sampleProcessingProtocol '... coupled in line with an Orbitrap ELITE (...)'",
+        "prefill": "instrument from the PRIDE dropdown"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "rawqc",
+            "locator": "RAW headers, 26/26 runs",
+            "value": "Orbitrap Exploris 480"
+          },
+          {
+            "source_id": "pride",
+            "locator": "instruments[0]",
+            "value": "Orbitrap Exploris 480"
+          },
+          {
+            "source_id": "pride",
+            "locator": "sampleProcessingProtocol, Mass spectrometry paragraph",
+            "value": "Orbitrap ELITE"
+          }
+        ],
+        "chosen": "NT=Orbitrap Exploris 480;AC=MS:1003028",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Orbitrap ELITE"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The RAW header outranks the protocol prose and the dropdown; here the header and the record's instruments field agree, and the 'Orbitrap ELITE' sentence in the protocol text is the only dissenting source (a different Thermo instrument)."
+      },
+      "scope": {
+        "column": "comment[instrument]",
+        "all_rows": true,
+        "expected_rows": 26,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cleavage-agent-trypsin",
+      "location": "comment[cleavage agent details] (first column) rows 1-26",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "PRIDE sample processing protocol: 'Double digestion was performed with endoproteinase Lys-C (Wako) at a ratio 1/1000 ... followed by a dilution to 2 M urea and an overnight trypsin digestion (Promega) at a ratio 1/100'; data processing: 'Trypsin was set as enzyme'.",
+      "locators": {
+        "pride": "sampleProcessingProtocol 'Trypsin digestion' paragraph; dataProcessingProtocol",
+        "ols": "MS:1001251 Trypsin"
+      },
+      "scope": {
+        "column": "comment[cleavage agent details]",
+        "all_rows": true,
+        "expected_rows": 26,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cleavage-agent-lysc",
+      "location": "comment[cleavage agent details] (second column) rows 1-26",
+      "value": "NT=Lys-C;AC=MS:1001309",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "The same paragraph describes a co-digestion: 'Double digestion was performed with endoproteinase Lys-C (Wako) at a ratio 1/1000 (enzyme/proteins) in 8 M urea for 6h, followed by ... an overnight trypsin digestion'; one cleavage-agent column per enzyme is written.",
+      "locators": {
+        "pride": "sampleProcessingProtocol 'Trypsin digestion' paragraph",
+        "ols": "MS:1001309 Lys-C"
+      },
+      "scope": {
+        "column": "comment[cleavage agent details]",
+        "all_rows": true,
+        "expected_rows": 26,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-26",
+      "value": "label free sample (PRIDE:0000311)",
+      "source_ids": [
+        "rawqc",
+        "pride"
+      ],
+      "evidence": "PRIDE quantitation is 'Relative quantification' by XIC (Proteome Discoverer Precursor Ions Quantifier / Perseus) with no labelling reagent in the sample processing; the raw files show no isobaric reporter-ion signal in any of the 26 runs.",
+      "locators": {
+        "pride": "quantificationMethods PRIDE:0000652; dataProcessingProtocol 'quantitative values were obtained from Extracted Ion Chromatogram (XIC)'",
+        "rawqc": "sheet section 'Isobaric reporter ions': no reporter-ion signal in any of 26 runs"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-26",
+      "value": "1",
+      "source_ids": [
+        "filelist",
+        "pride"
+      ],
+      "evidence": "Each sample was injected once per preparation arm (proteome or phosphoproteome); the deposit holds one raw file per injection and describes no pre-fractionation, so every run is fraction 1.",
+      "locators": {
+        "filelist": "files[]: one raw file per sample per arm",
+        "pride": "sampleProcessingProtocol: Sep Pak/C18 desalting, no fractionation before LC-MS"
+      },
+      "scope": {
+        "column": "comment[fraction identifier]",
+        "all_rows": true,
+        "expected_rows": 26,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-26",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "rawqc",
+        "pride"
+      ],
+      "evidence": "The activation type in the instrument method embedded in the RAW headers of all 26 runs is beam-type collision-induced dissociation (observed, MS:1000422). The PRIDE protocol prose only says 'Top 20 CID (Collision-induced dissociation)', which does not distinguish ion-trap CID (MS:1000133) from beam-type CID; the raw header decides.",
+      "locators": {
+        "rawqc": "sheet section 'Raw-file QC (prideQC)': dissociation beam-type collision-induced dissociation (MS:1000422), 26/26 runs, observed",
+        "pride": "sampleProcessingProtocol 'analyzed in a Top 20 CID (Collision-induced dissociation) data-dependent mass spectrometry'"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "rawqc",
+            "locator": "RAW headers (instrument method), 26/26 runs",
+            "value": "beam-type collision-induced dissociation (MS:1000422)"
+          },
+          {
+            "source_id": "pride",
+            "locator": "sampleProcessingProtocol, Mass spectrometry paragraph",
+            "value": "Top 20 CID"
+          }
+        ],
+        "chosen": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Top 20 CID"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The dissociation method is read from the instrument method in the deposited RAW files, which outranks the protocol prose; 'CID' in the prose is generic and the Orbitrap Exploris 480 activates in the HCD cell (beam-type CID)."
+      },
+      "scope": {
+        "column": "comment[dissociation method]",
+        "all_rows": true,
+        "expected_rows": 26,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-26",
+      "value": "30 eV",
+      "source_ids": [
+        "rawqc"
+      ],
+      "evidence": "The collision energy in the instrument method embedded in the RAW headers is 30 eV for all 26 runs (observed).",
+      "locators": {
+        "rawqc": "sheet section 'Raw-file QC (prideQC)': collision energy 30 eV, 26/26 runs, observed"
+      },
+      "scope": {
+        "column": "comment[collision energy]",
+        "all_rows": true,
+        "expected_rows": 26,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-26",
+      "value": "10 ppm",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PRIDE data processing protocol: 'Precursor and fragment mass tolerance were set at 10 ppm and 0.6 Da respectively.' The first value belongs to the precursor tolerance.",
+      "locators": {
+        "pride": "dataProcessingProtocol, 'Data processing.' paragraph"
+      },
+      "scope": {
+        "column": "comment[precursor mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 26,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-26",
+      "value": "0.6 Da",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PRIDE data processing protocol: 'Precursor and fragment mass tolerance were set at 10 ppm and 0.6 Da respectively.' The second value belongs to the fragment tolerance.",
+      "locators": {
+        "pride": "dataProcessingProtocol, 'Data processing.' paragraph"
+      },
+      "scope": {
+        "column": "comment[fragment mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 26,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent] rows 1-26",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "PRIDE sample processing protocol: 'reduced with 5 mM TCEP for 30 minutes'.",
+      "locators": {
+        "pride": "sampleProcessingProtocol 'Trypsin digestion.' paragraph",
+        "ols": "PRIDE:0000609 Tris(2-carboxyethyl)phosphine (TCEP)"
+      },
+      "scope": {
+        "column": "comment[reduction reagent]",
+        "all_rows": true,
+        "expected_rows": 26,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-26",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "PRIDE sample processing protocol: 'alkylated with 10 mM iodoacetamide for 30 minutes in the dark'.",
+      "locators": {
+        "pride": "sampleProcessingProtocol 'Trypsin digestion.' paragraph",
+        "ols": "PRIDE:0000599 Iodoacetamide (IAA)"
+      },
+      "scope": {
+        "column": "comment[alkylation reagent]",
+        "all_rows": true,
+        "expected_rows": 26,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] (first column) rows 1-26",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "PRIDE data processing protocol: 'Carbamidomethylation (C) as fixed modification'; the sample processing protocol describes the iodoacetamide alkylation of cysteines.",
+      "locators": {
+        "pride": "dataProcessingProtocol, 'Data processing.' paragraph",
+        "ols": "UNIMOD:4 Carbamidomethyl"
+      },
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 26,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] (second column) rows 1-26",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "PRIDE data processing protocol: 'Oxidation (M, +15.995) ... were set as variable modification'.",
+      "locators": {
+        "pride": "dataProcessingProtocol, 'Data processing.' paragraph",
+        "ols": "UNIMOD:35 Oxidation"
+      },
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 26,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "mod-phospho",
+      "location": "comment[modification parameters] (third column) rows 1-26",
+      "value": "NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "PRIDE data processing protocol: 'Phospho (S/T/Y, +79.966) were set as variable modification'; PRIDE identifiedPTMStrings MOD:00696 phosphorylated residue.",
+      "locators": {
+        "pride": "dataProcessingProtocol; identifiedPTMStrings",
+        "ols": "UNIMOD:21 Phospho"
+      },
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 26,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "factor-treatment",
+      "location": "factor value[treatment] rows 1-26",
+      "value": "EMX2 non-induced / EMX2 induced 8 days",
+      "source_ids": [
+        "samples-description",
+        "pride"
+      ],
+      "evidence": "The compared variable of the study is EMX2 expression: PRIDE projectDescription 'U87 cells expressing EMX2 or not in a timely delineated manner' and the deposited sample table 'non induced EMX2 replicate 1-5' versus '8 days induced EMX2 replicate 1-5'.",
+      "locators": {
+        "samples-description": "table rows 1-10",
+        "pride": "projectDescription"
+      }
+    },
+    {
+      "id": "factor-enrichment",
+      "location": "factor value[enrichment process] rows 1-26",
+      "value": "enrichment of phosphorylated protein (220315_RBB_phos_* runs) / not applicable (220315_RBB_01-10 proteome runs)",
+      "source_ids": [
+        "pride",
+        "filelist"
+      ],
+      "evidence": "The deposit holds two measurement arms per sample, total proteome and TiO2-enriched phosphoproteome; the arm is stated by the run names and by the 'Phosphopeptide enrichment' subsection of the PRIDE sample processing protocol, and is carried as a factor so the contrast is not hidden in the source names.",
+      "locators": {
+        "pride": "sampleProcessingProtocol 'Phosphopeptide enrichment'",
+        "filelist": "files 220315_RBB_phos_01 ... 220315_RBB_phos_10"
+      }
+    }
+  ],
+  "limitations": [
+    "No publication could be read: evidence/pride.json has an empty references list and an empty doi, no manuscript.txt was fetched, and a Europe PMC search for the project title ('Phosphoproteomic analysis for the detection of the EMX2-EGFR signaling network controlling glioblastoma progression') returned no matching article. No citation (DOI/PubMed ID) is therefore recorded, and the PRIDE sample-processing and data-processing protocols are the only method text.",
+    "The 25 deposited Proteome Discoverer .msf result files (each > 1 GB) were not read; the search settings (tolerances, enzyme, missed cleavages, modifications) come from the PRIDE data-processing protocol, which names both Proteome Discoverer 2.2 and MaxQuant.",
+    "characteristics[treatment] values ('EMX2 non-induced', 'EMX2 induced 8 days') are free text: no NCIT or EFO term describes inducible EMX2 expression, so parse_sdrf validate-sdrf returns a not-found-in-ontology warning for them.",
+    "Passage number, culture medium, cell-line authentication, induction agent (e.g. doxycycline concentration) and culture conditions are not stated in any source read; the corresponding optional/recommended columns are left out rather than filled with a guess.",
+    "The phosphoproteome runs are written as separate source names (CTL1_phospho, ...) because sdrf-tools build refuses two rows that share source name, biological and technical replicate and fraction; the biological sample is identified by characteristics[biological replicate] together with the run-number mapping from evidence/samples_description.txt."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[collision energy]",
+      "reason": "The value '30 eV' comes from the RAW-header QC export (prideQC) only; the source text does not state whether the instrument method used normalized collision energy (NCE 30%) or 30 eV, and the HCD collision-energy field of a Thermo Exploris method is normally given as NCE.",
+      "candidate_sources": "RAW headers (instrument method of any of the 26 raw files; rawqc section of evidence/PXD070477.sheet.md) or a deposited MaxQuant mqpar.xml / Proteome Discoverer parameters file, none of which is in the deposit"
+    },
+    {
+      "column": "characteristics[enrichment process]",
+      "reason": "EFO:0010806 'enrichment of phosphorylated protein' is the closest released term for the TiO2 phosphopeptide purification described in the PRIDE protocol; the template asks for a child of EFO:0009090 and the exact TiO2/IMAC method term was not verified against the EFO hierarchy.",
+      "candidate_sources": "OLS4 EFO hierarchy for EFO:0009090; the PRIDE CV 'Enrichment method' (PRIDE:0000586)"
+    },
+    {
+      "column": "characteristics[organism part]",
+      "reason": "The tissue of origin (brain, UBERON:0000955) is taken from Cellosaurus for the cell line U-87MG; the publication, which could state the parental tumour, is not available.",
+      "candidate_sources": "the EMX2-EGFR glioblastoma paper cited in the project title, once identified in Europe PMC/PubMed"
+    }
+  ]
+}

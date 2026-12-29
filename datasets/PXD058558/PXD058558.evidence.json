@@ -1,0 +1,662 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD058558.sdrf.tsv",
+ "artifact_sha256": "0b579dde8ddd60e280f040035a77316b7e9e5eda06be2318976fa028a7c9590f",
+ "dataset": "PXD058558",
+ "sources": [
+  {
+   "id": "pride-record",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "pride-protocols",
+   "kind": "repository",
+   "location": "evidence/pride.json"
+  },
+  {
+   "id": "publication",
+   "kind": "publication",
+   "location": "https://doi.org/10.1038/s41467-025-66427-y"
+  },
+  {
+   "id": "pride-files",
+   "kind": "repository",
+   "location": "evidence/files.json"
+  },
+  {
+   "id": "raw-files",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/12/PXD058558/"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "https://github.com/bigbio/proteomics-sample-metadata/tree/master/sdrf-proteomics"
+  },
+  {
+   "id": "sdrf-tools",
+   "kind": "code-repository",
+   "location": "sdrf-pipelines==2.0.0"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4"
+  },
+  {
+   "id": "unimod",
+   "kind": "ontology",
+   "location": "https://www.unimod.org/obo/unimod.obo"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "ontology",
+   "location": "https://api.cellosaurus.org/search/cell-line"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-9",
+   "value": "DE001LQ_Si_NC_2, DE001LQ_Si_NC_4, DE001LQ_Si_NC_6, DE001LQ_Si_F18_2, DE001LQ_Si_F18_4, DE001LQ_Si_F18_6, DE001LQ_Si_2D1_4, DE001LQ_Si_2D1_5, DE001LQ_Si_2D1_6",
+   "source_ids": [
+    "raw-files",
+    "pride-files"
+   ],
+   "evidence": "Each deposited .d.zip holds exactly one Bruker .d; its SampleInfo.xml gives SampleID 'DE001LQ_Si_<group>_<n>' and NumOfSamples=1, and the file name repeats the same SampleID, so every run is one biological sample and one source. Nine files, nine distinct SampleIDs, no shared sample.",
+   "locators": {
+    "raw-files": "evidence/raw/<run>/SampleInfo.xml; each .d.zip central directory lists one .d",
+    "pride-files": "urls{}: 9 *.d.zip entries, sizes[]"
+   }
+  },
+  {
+   "location": "characteristics[sample type] rows 1-9",
+   "value": "study sample",
+   "source_ids": [
+    "pride-record",
+    "publication"
+   ],
+   "evidence": "The nine samples are cultured MA-C cells of a bottom-up LC-MS/MS study; the record declares experimentTypes Bottom-up proteomics + Data-dependent acquisition and no single-cell, environmental or synthetic sample type, so the PRIDE sample type is the ordinary study sample.",
+   "locators": {
+    "pride-record": "experimentTypes[]",
+    "publication": "Methods, cell culture"
+   }
+  },
+  {
+   "location": "characteristics[organism] rows 1-9",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride-record",
+    "publication",
+    "ols"
+   ],
+   "evidence": "The record's organisms[0] is NEWT:10090 'Mus musculus (mouse)' (NCBITaxon:10090); the publication describes the samples as mouse astrocyte cells (MA-C). Both agree, so the mouse organism is used and not the human cell lines that the paper uses elsewhere (A549, HEK293, SVGP12).",
+   "locators": {
+    "pride-record": "organisms[0]",
+    "publication": "Methods: 'Mouse astrocyte cells (MA-C) were purchased from Shanghai Qingqi biological company'",
+    "ols": "NCBITaxon:10090 = Mus musculus"
+   }
+  },
+  {
+   "location": "characteristics[organism part] rows 1-9",
+   "value": "brain",
+   "source_ids": [
+    "pride-record",
+    "publication",
+    "ols"
+   ],
+   "evidence": "MA-C is a mouse astrocyte line (publication) and astrocytes are a brain-resident glial cell type, so the sampled material's tissue of origin is brain (UBERON:0000955). The value is therefore derived from the cell type, not stated verbatim by any source: the record's organism-part field holds 'Cell culture' (BTO:0000214), which the curation rules reject as an organism part, and neither the paper nor the record names a tissue for MA-C.",
+   "locators": {
+    "pride-record": "organismParts[0] = Cell culture (BTO:0000214); sampleAttributes EFO:0000635",
+    "publication": "Methods: 'Mouse astrocyte cells (MA-C)' validated with GFAP",
+    "ols": "UBERON:0000955 = brain; CL:0000127 = astrocyte"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride-record",
+      "locator": "organismParts[0], sampleAttributes[EFO:0000635]",
+      "value": "Cell culture (BTO:0000214)"
+     },
+     {
+      "source_id": "publication",
+      "locator": "Methods, cell culture: 'Mouse astrocyte cells (MA-C)'",
+      "value": "brain (tissue of origin of the MA-C astrocyte line)"
+     }
+    ],
+    "chosen": "brain",
+    "rejected": [
+     {
+      "source_id": "pride-record",
+      "value": "Cell culture (BTO:0000214)"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "Sample-class order is paper > archive structured fields. 'Cell culture' is the value PRIDE stores for every cell-line sample and is explicitly not an organism part under the curation rules (sdrf-tools rules); the paper's cell type fixes the tissue of origin as brain."
+   }
+  },
+  {
+   "location": "characteristics[cell type] rows 1-9",
+   "value": "astrocyte",
+   "source_ids": [
+    "publication",
+    "ols"
+   ],
+   "evidence": "The publication states the samples are 'Mouse astrocyte cells (MA-C) ... validated with GFAP (a cell-specific marker of astrocytes)'; CL:0000127 is the matching cell type.",
+   "locators": {
+    "publication": "Methods, cell culture (line 72 of evidence/manuscript.txt)",
+    "ols": "CL:0000127 = astrocyte"
+   }
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-3, 4-6, 7-9",
+   "value": "1, 2, 3 within each siRNA group",
+   "source_ids": [
+    "pride-files",
+    "raw-files"
+   ],
+   "evidence": "The deposit holds three separate samples per siRNA group (NC: SampleIDs DE001LQ_Si_NC_2/4/6, F18: _2/4/6, 2D1: 4/5/6), each its own .d and its own SampleInfo record, so they are independent biological replicates rather than injections of one sample. The replicate index 1-3 is assigned in the order of the deposit's sample tokens (2,4,6 / 2,4,6 / 4,5,6, kept in source name); no technical re-injections exist, so comment[technical replicate] is not written.",
+   "locators": {
+    "pride-files": "urls{} run list",
+    "raw-files": "SampleInfo.xml SampleID + Position (Slot1:5..Slot1:13)"
+   }
+  },
+  {
+   "location": "characteristics[disease] rows 1-9",
+   "value": "normal",
+   "source_ids": [
+    "publication",
+    "pride-record",
+    "spec",
+    "ols"
+   ],
+   "evidence": "With characteristics[cell line] declared, cell-lines 1.1.0 defines characteristics[disease] as the disease of the donor tissue the line was established from and requires 'normal' (PATO:0000461) for a non-disease-derived line. MA-C is a normal mouse astrocyte line: the paper says only \"Mouse astrocyte cells (MA-C) were purchased from Shanghai Qingqi biological company and was validated with GFAP\", the record's diseases[] is empty, and no source gives a donor disease. The experimental RABV CVS-11 infection is a perturbation applied to every sample and is now written in characteristics[treatment] instead (an earlier revision carried 'rabies' here; external review finding 1).",
+   "locators": {
+    "publication": "evidence/manuscript.txt line 72, Methods cell-line paragraph (MA-C purchased from Shanghai Qingqi, validated with GFAP; no donor disease)",
+    "pride-record": "evidence/pride.json, diseases[] empty",
+    "spec": "spec/sdrf-proteomics/sdrf-templates/cell-lines/1.1.0/cell-lines.yaml characteristics[disease] (use normal for non-disease-derived lines); TERMS.tsv disease (use normal from PATO for healthy samples)",
+    "ols": "PATO:0000461 = normal"
+   }
+  },
+  {
+   "location": "characteristics[material type] rows 1-9",
+   "value": "cell line",
+   "source_ids": [
+    "publication"
+   ],
+   "evidence": "The paper describes MA-C as a purchased, GFAP-validated mouse astrocyte line maintained in DMEM + 10% FBS, i.e. an immortalised/cultured cell line rather than dissected tissue or primary cells (primary astrocytes are a separate material in the paper and are not in this dataset).",
+   "locators": {
+    "publication": "Methods, cell culture (line 72): purchased from Shanghai Qingqi biological company"
+   }
+  },
+  {
+   "location": "characteristics[treatment] rows 1-9",
+   "value": "negative control siRNA + rabies virus CVS-11 infection at MOI 1 for 24 h (rows 1-3); FBXL18 siRNA + rabies virus CVS-11 infection at MOI 1 for 24 h (rows 4-6); siRNA 2D1 + rabies virus CVS-11 infection at MOI 1 for 24 h (rows 7-9)",
+   "source_ids": [
+    "pride-protocols",
+    "publication",
+    "pride-files"
+   ],
+   "evidence": "Every sample received both perturbations. The record's sampleProcessingProtocol says 'MA-C cells transfected with siRNA against FBXL18 or negative control for 24 h were infected with CVS-11 (MOI=1) for 24 h'; the paper's Fig. 1 legend gives MOI = 1 for MA-C and the Methods give the CVS-11 strain (GenBank LT839616) and a 24 h infection. The siRNA arm differs between runs and is carried by the file-name/SampleID tokens Si_NC, Si_F18 and Si_2D1; the infection is constant across the nine samples, so it is written into the same treatment value and adds no factor arm (external review finding 1).",
+   "locators": {
+    "pride-protocols": "evidence/pride.json, sampleProcessingProtocol",
+    "publication": "evidence/manuscript.txt line 72 (CVS-11 strain), line 100 Fig. 1 legend (MA-C, MOI = 1, 24 h), line 104 (siRNA transfection then CVS-11 for 24 h)",
+    "pride-files": "evidence/files.json, file names DE001LQ_Si_{NC,F18,2D1}_*"
+   }
+  },
+  {
+   "location": "characteristics[cell line] rows 1-9",
+   "value": "MA-C",
+   "source_ids": [
+    "publication",
+    "cellosaurus",
+    "sdrf-tools"
+   ],
+   "evidence": "The publication names the line 'Mouse astrocyte cells (MA-C)', purchased from Shanghai Qingqi biological company and validated with GFAP; that is the only name any source gives. Cellosaurus has no cell line named MA-C (name search returns an empty cell-line-list), so the free-text name is kept. Note: `sdrf-tools check` reports \"Row(s) [1..9]: 'MA-C' in characteristics[cell line]\" as hallucinated - that is the checker failing to resolve a real, paper-documented cell-line name (no CLO/BTO/EFO entry exists), not evidence that the value is wrong; the value is kept deliberately.",
+   "locators": {
+    "publication": "Methods, cell culture (line 72)",
+    "cellosaurus": "/search/cell-line?q=name:MA-C -> empty cell-line-list",
+    "sdrf-tools": "sdrf-tools check PXD058558.sdrf.tsv: hallucinated 'MA-C'"
+   }
+  },
+  {
+   "location": "characteristics[cellosaurus accession] rows 1-9",
+   "value": "not available",
+   "source_ids": [
+    "cellosaurus",
+    "sdrf-tools"
+   ],
+   "evidence": "No Cellosaurus entry exists for MA-C: the Cellosaurus name search returns an empty cell-line-list, and `sdrf-tools cellline lookup MA-C` returns only a fuzzy match (confidence 0.86) to MMAc / CVCL_5951, which is a human melanoma line and therefore a different cell line - rejected. No accession can be written without inventing one.",
+   "locators": {
+    "cellosaurus": "/search/cell-line?q=name:MA-C",
+    "sdrf-tools": "cellline lookup MA-C -> 'Match: fuzzy (confidence: 0.86) ... Cellosaurus: MMAc (CVCL_5951), Organism: Homo Sapiens, Disease: Melanoma'"
+   }
+  },
+  {
+   "location": "characteristics[culture medium] rows 1-9",
+   "value": "Dulbecco's Modified Eagle Medium",
+   "source_ids": [
+    "publication",
+    "ols"
+   ],
+   "evidence": "The paper's Methods state 'These cells were cultured in DMEM (Corning, cat#10-013-CVRC), all mediums were supplemented with 10% fetal bovine serum (FBS...)'; DMEM is NCIT:C185409 'Dulbecco's Modified Eagle Medium'.",
+   "locators": {
+    "publication": "Methods, cell culture (line 72)",
+    "ols": "NCIT:C185409 = Dulbecco's Modified Eagle Medium"
+   }
+  },
+  {
+   "location": "characteristics[developmental stage] rows 1-9",
+   "value": "not available",
+   "source_ids": [
+    "publication",
+    "pride-record"
+   ],
+   "evidence": "Neither the publication nor the record states a donor age or developmental stage for the MA-C line; the paper only reports a sex/age for the C57BL/6 mice used in the separate in vivo experiments, which are not these samples.",
+   "locators": {
+    "publication": "Methods, cell culture",
+    "pride-record": "sampleAttributes[] holds only organism part"
+   }
+  },
+  {
+   "location": "characteristics[strain or breed] rows 1-9",
+   "value": "not available",
+   "source_ids": [
+    "publication",
+    "pride-record"
+   ],
+   "evidence": "No mouse strain is given for the MA-C cell line (it is a purchased line); 'C57BL/6' in the paper belongs to the in vivo infection experiments, not to these cultured samples.",
+   "locators": {
+    "publication": "Methods, cell culture vs. in vivo infection (line 100: 'Six-weeks old C57BL/6 mice')",
+    "pride-record": "no strain field"
+   }
+  },
+  {
+   "location": "characteristics[sex] rows 1-9",
+   "value": "not available",
+   "source_ids": [
+    "publication",
+    "pride-record"
+   ],
+   "evidence": "No donor sex is stated for the MA-C cell line in the publication or the record.",
+   "locators": {
+    "publication": "Methods, cell culture",
+    "pride-record": "no sex field"
+   }
+  },
+  {
+   "location": "assay name rows 1-9",
+   "value": "one assay per run, named from the data-file stem (e.g. DE001LQ_Si_NC_2_Slot1-5_1_8596.d)",
+   "source_ids": [
+    "sdrf-tools",
+    "pride-files"
+   ],
+   "evidence": "`sdrf-tools build` derives assay name from the file stem; since every run is a separate sample with one file and one label, one assay per source is correct and nothing is multiplexed.",
+   "locators": {
+    "sdrf-tools": "sdrf-tools build (assay name from file stem)",
+    "pride-files": "one file per sample"
+   }
+  },
+  {
+   "location": "technology type rows 1-9",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec",
+    "pride-record"
+   ],
+   "evidence": "The value is the technology type the ms-proteomics template defines for bottom-up LC-MS/MS data; the record's experimentTypes name Bottom-up proteomics (PRIDE:0000428) and Data-dependent acquisition (PRIDE:0000627).",
+   "locators": {
+    "spec": "sdrf-templates/ms-proteomics/ms-proteomics.yaml (technology type)",
+    "pride-record": "experimentTypes[]"
+   }
+  },
+  {
+   "location": "comment[data file] rows 1-9",
+   "value": "DE001LQ_Si_<group>_<n>_Slot1-<slot>_1_<run>.d.zip",
+   "source_ids": [
+    "pride-files",
+    "raw-files"
+   ],
+   "evidence": "The nine names are exactly the run files the deposit lists (files.json urls{}); the tenth deposited file, DE001LQ.zip, is the archive of the whole set (files.json other_files) and is not a run. Each .d.zip contains one Bruker .d whose SampleInfo.xml DataPath names the same run (e.g. DE001LQ_Si_NC_2_Slot1-5_1_8596.d), so the deposited .zip name is the run identifier used here.",
+   "locators": {
+    "pride-files": "urls{} (9 *.d.zip), other_files (DE001LQ.zip)",
+    "raw-files": "SampleInfo.xml DataPath, all 9 runs"
+   }
+  },
+  {
+   "location": "comment[sdrf version] rows 1-9",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The SDRF-Proteomics specification version declared by the spec is 2.0.0 (':spec-version: 2.0.0'), so the file declares v2.0.0 and not a template version.",
+   "locators": {
+    "spec": "README.adoc line 12 ':spec-version: 2.0.0'"
+   }
+  },
+  {
+   "location": "comment[sdrf template] rows 1-9 (ms-proteomics)",
+   "value": "NT=ms-proteomics;VV=v2.0.0",
+   "source_ids": [
+    "spec",
+    "sdrf-tools"
+   ],
+   "evidence": "ms-proteomics is declared at v2.0.0: the spec's templates.yaml lists it as the released version (ms-proteomics 2.0.0 is the current core version; vertebrates and cell-lines are released at 1.1.0), and `sdrf-tools build` stamped the pins passed with -t. The union (technology + non-human vertebrate + cell line) matches mouse cell-line samples.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml",
+    "sdrf-tools": "build -t ms-proteomics@2.0.0"
+   }
+  },
+  {
+   "location": "comment[sdrf template] rows 1-9 (vertebrates)",
+   "value": "NT=vertebrates;VV=v1.1.0",
+   "source_ids": [
+    "spec",
+    "sdrf-tools"
+   ],
+   "evidence": "vertebrates is declared at v1.1.0: the spec's templates.yaml lists it as the released version (ms-proteomics 2.0.0 is the current core version; vertebrates and cell-lines are released at 1.1.0), and `sdrf-tools build` stamped the pins passed with -t. The union (technology + non-human vertebrate + cell line) matches mouse cell-line samples.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml",
+    "sdrf-tools": "build -t vertebrates@1.1.0"
+   }
+  },
+  {
+   "location": "comment[sdrf template] rows 1-9 (cell-lines)",
+   "value": "NT=cell-lines;VV=v1.1.0",
+   "source_ids": [
+    "spec",
+    "sdrf-tools"
+   ],
+   "evidence": "cell-lines is declared at v1.1.0: the spec's templates.yaml lists it as the released version (ms-proteomics 2.0.0 is the current core version; vertebrates and cell-lines are released at 1.1.0), and `sdrf-tools build` stamped the pins passed with -t. The union (technology + non-human vertebrate + cell line) matches mouse cell-line samples.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml",
+    "sdrf-tools": "build -t cell-lines@1.1.0"
+   }
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-9",
+   "value": "sdrf-tools v2.0.0",
+   "source_ids": [
+    "sdrf-tools"
+   ],
+   "evidence": "The file was produced by `sdrf-tools build` from samples.tsv/technical.tsv/runs.tsv; the installed package reports sdrf-pipelines 2.0.0.",
+   "locators": {
+    "sdrf-tools": "python -c 'importlib.metadata.version(\"sdrf-pipelines\")' -> 2.0.0"
+   }
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-9",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "pride-record",
+    "pride-protocols"
+   ],
+   "evidence": "The record's experimentTypes include PRIDE:0000627 Data-dependent acquisition, and the dataProcessingProtocol describes PASEF ('The timsTOF Pro was operated in parallel accumulation serial fragmentation (PASEF) mode. Precursors with charge states 0 to 5 were selected for fragmentation, and 10 PASEF-MS/MS scans were acquired per cycle'), which is DDA precursor selection, not DIA/PRM/SRM.",
+   "locators": {
+    "pride-record": "experimentTypes[1] = PRIDE:0000627",
+    "pride-protocols": "dataProcessingProtocol, LC-MS/MS Analysis"
+   }
+  },
+  {
+   "location": "comment[instrument] rows 1-9",
+   "value": "NT=timsTOF Pro;AC=MS:1003005",
+   "source_ids": [
+    "raw-files",
+    "publication",
+    "pride-record"
+   ],
+   "evidence": "All three sources agree, in the order RAW header > Methods > record: the acquisition method inside every .d (8596.m/..., otofControl 6.2.1.2, 2022-01-17) declares configuration 'timsTOF_Pro'; the publication says 'analyzed in timsTOF Pro (Bruker Daltonics) mass spectrometry'; the record's instruments[0] is MS:1003005 timsTOF Pro. No source names timsTOF Pro 2 / timsTOF HT, so the model stays MS:1003005.",
+   "locators": {
+    "raw-files": "evidence/raw/<run>/*.m__microTOFQImpacTemAcquisition.method: configuration timsTOF_Pro (identical in all 9 runs)",
+    "publication": "dataProcessingProtocol/LC-MS/MS Analysis (record) and paper Methods",
+    "pride-record": "instruments[0]"
+   }
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-9",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "pride-protocols"
+   ],
+   "evidence": "The digest is trypsin: 'trypsin was added at 1:50 trypsin-to-protein mass ratio for the first digestion overnight and 1:100 trypsin-to-protein mass ratio for a second 4 h-digestion' (sampleProcessingProtocol). The same record's Database Search section says 'Trypsin/P was specified as cleavage enzyme' - that is the search specificity variant of the same enzyme and is recorded in the report as a search setting, not written into the column (a search-rule variant is not a source conflict). `sdrf-tools reconcile` had flagged the earlier Trypsin/P value as cleavage_agent_contradicted plus cleavage_agent_incomplete (missing Trypsin); the column now carries the enzyme. No Lys-C or other protease is described, so there is one cleavage agent.",
+   "locators": {
+    "pride-protocols": "sampleProcessingProtocol, Trypsin Digestion; dataProcessingProtocol, Database Search"
+   }
+  },
+  {
+   "location": "comment[label] rows 1-9",
+   "value": "NT=label free sample;AC=MS:1002038",
+   "source_ids": [
+    "pride-protocols",
+    "pride-record",
+    "pride-files"
+   ],
+   "evidence": "Label-free by absence: nothing in the record describes SILAC labelling, TMT/iTRAQ reagents or a labelling step (the sample protocol goes from lysis to reduction/alkylation, trypsin digestion and C18 desalting), the search modifications in the dataProcessingProtocol contain no isobaric or heavy-isotope reagent on Lys/Arg/peptides, the experimentTypes name only Bottom-up proteomics + DDA, and there is exactly one .d per sample (9 files, 9 samples) rather than one file with several channels.",
+   "locators": {
+    "pride-protocols": "sampleProcessingProtocol (no labelling step); dataProcessingProtocol (search modifications)",
+    "pride-record": "experimentTypes[], quantificationMethods[] empty",
+    "pride-files": "9 runs, 9 SampleIDs"
+   }
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-9",
+   "value": "1",
+   "source_ids": [
+    "pride-files",
+    "pride-protocols"
+   ],
+   "evidence": "Every sample is one unfractionated injection: the deposit lists exactly one .d per SampleID (9 files for 9 samples) and the sample protocol ends with C18 desolting/desalting and no SCX/high-pH fractionation, so each run is fraction 1 of its sample.",
+   "locators": {
+    "pride-files": "urls{}: one file per SampleID",
+    "pride-protocols": "sampleProcessingProtocol: 'the peptides were desalted by C18 SPE column'"
+   }
+  },
+  {
+   "location": "comment[dissociation method] rows 1-9",
+   "value": "NT=collision-induced dissociation;AC=MS:1000133",
+   "source_ids": [
+    "raw-files",
+    "pride-protocols"
+   ],
+   "evidence": "No source names the activation. The .d acquisition method (all 9 runs) fragments in the collision cell with a ramped collision energy (Energy_Ramping_Collision_Energy_StartEnd 20 -> 59 eV over Energy_Ramping_Mobility_StartEnd 0.6 -> 1.6 1/K0, MSMSAuto_FragmentationMode 0, MSMS_Pasef_TofResolution 45000), which on a timsTOF Pro is CID; the record's dataProcessingProtocol describes PASEF only. Inferring the PSI-MS activation from the method parameters gives CID (MS:1000133); beam-type CID (MS:1000422) cannot be ruled out from the method file, which is why this column is also listed in uncertainties.",
+   "locators": {
+    "raw-files": "evidence/raw/<run>/*Acquisition.method: Energy_Ramping_Collision_Energy_StartEnd, Energy_Ramping_Mobility_StartEnd, MSMSAuto_FragmentationMode",
+    "pride-protocols": "dataProcessingProtocol: PASEF description, no activation named"
+   }
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows 1-9",
+   "value": "5 ppm",
+   "source_ids": [
+    "pride-protocols"
+   ],
+   "evidence": "The record's dataProcessingProtocol states 'The mass tolerance for precursor ions was set as 20 ppm in first search and 5 ppm in main search'. The main-search tolerance (5 ppm) is the value written, because the first search is MaxQuant's coarse pre-search; the 20 ppm first-search value is noted here and in the report. No tolerance is invented and no default is used.",
+   "locators": {
+    "pride-protocols": "dataProcessingProtocol, Database Search"
+   }
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows 1-9",
+   "value": "0.02 Da",
+   "source_ids": [
+    "pride-protocols"
+   ],
+   "evidence": "The same sentence states 'the mass tolerance for fragment ions was set as 0.02 Da'; the fragment value is kept separate from the precursor value and matches the TOF analyser.",
+   "locators": {
+    "pride-protocols": "dataProcessingProtocol, Database Search"
+   }
+  },
+  {
+   "location": "comment[modification parameters] rows 1-9 (three columns)",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+   "source_ids": [
+    "pride-protocols",
+    "pride-record",
+    "unimod"
+   ],
+   "evidence": "The search settings state 'Carbamidomethyl on Cys was specified as fixed modification, and acetylation on protein N-terminal and oxidation on Met were specified as variable modifications' - all three are listed, one column each, with the protein N-terminus written as PP=Protein N-term (not TA). The fixed carbamidomethyl matches the sample protocol's alkylation with 11 mM iodoacetamide. UNIMOD:4 Carbamidomethyl, UNIMOD:35 Oxidation, UNIMOD:1 Acetyl (not UNIMOD:21 Phospho). No other modification is described, and no MaxQuant mqpar.xml is deposited, so this text is the only parameter source.",
+   "locators": {
+    "pride-protocols": "dataProcessingProtocol, Database Search; sampleProcessingProtocol, Trypsin Digestion (iodoacetamide)",
+    "unimod": "UNIMOD:4, UNIMOD:35, UNIMOD:1"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride-record",
+      "locator": "identifiedPTMStrings[0]",
+      "value": "No PTMs are included in the dataset (MS:1002864)"
+     },
+     {
+      "source_id": "pride-protocols",
+      "locator": "dataProcessingProtocol, Database Search",
+      "value": "Carbamidomethyl on Cys fixed; acetylation on protein N-terminal and oxidation on Met variable"
+     }
+    ],
+    "chosen": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+    "rejected": [
+     {
+      "source_id": "pride-record",
+      "value": "No PTMs are included in the dataset (MS:1002864)"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "The record's PTM field is the submitter's project-level statement that no PTM was studied/enriched; the search section of the same record names the modifications the MaxQuant search actually applied, and those are what comment[modification parameters] must list. A proteomics search always has at least the fixed alkylation modification, so 'no PTMs' cannot describe the search."
+   }
+  },
+  {
+   "location": "comment[ms2 mass analyzer] rows 1-9",
+   "value": "NT=time-of-flight;AC=MS:1000084",
+   "source_ids": [
+    "pride-protocols",
+    "pride-record"
+   ],
+   "evidence": "The dataProcessingProtocol says 'both the peptide precursor ion and fragments were detected and analyzed at the TOF detector', so the fragment analyser is a time-of-flight analyser (MS:1000084); this also agrees with the 0.02 Da fragment tolerance and with the record's timsTOF Pro instrument.",
+   "locators": {
+    "pride-protocols": "dataProcessingProtocol, LC-MS/MS Analysis",
+    "pride-record": "instruments[0] = timsTOF Pro"
+   }
+  },
+  {
+   "location": "comment[acquisition date] rows 1-3",
+   "value": "2022-01-17",
+   "source_ids": [
+    "raw-files"
+   ],
+   "evidence": "Taken from the acquisition timestamp each .d records: SampleInfo.xml AnalysisHeader CreationDateTime = 2022-01-17T18:25:58+08:00 for DE001LQ_Si_NC_2 (8596), 2022-01-17T20:10:23+08:00 for DE001LQ_Si_NC_4 (8597) and 2022-01-17T21:54:55+08:00 for DE001LQ_Si_NC_6 (8598). The timestamps are ~1 h 45 min apart and increase with the autosampler slot (Slot1:5, 6, 7), i.e. they are acquisition times of this run queue, not file-copy times.",
+   "locators": {
+    "raw-files": "evidence/raw/DE001LQ_Si_NC_{2,4,6}_*/SampleInfo.xml"
+   }
+  },
+  {
+   "location": "comment[acquisition date] rows 4-9",
+   "value": "2022-01-18",
+   "source_ids": [
+    "raw-files"
+   ],
+   "evidence": "From the same AnalysisHeader CreationDateTime fields: F18_2 (8600) 2022-01-18T00:04:28, F18_4 (8601) 01:48:49, F18_6 (8602) 03:33:11, 2D1_4 (8604) 05:42:39, 2D1_5 (8605) 07:27:09, 2D1_6 (8609) 12:51:14 (all +08:00). Each value is in the run's own SampleInfo.xml; no value is inferred from a file name or from the submission date.",
+   "locators": {
+    "raw-files": "evidence/raw/DE001LQ_Si_{F18_2,F18_4,F18_6,2D1_4,2D1_5,2D1_6}_*/SampleInfo.xml"
+   }
+  },
+  {
+   "location": "comment[chromatography duration] rows 1-9",
+   "value": "per run: 8596 5400.8 s; 8597 5400.9 s; 8598 5401.8 s; 8600 5401.3 s; 8601 5401.1 s; 8602 5401.9 s; 8604 5401.1 s; 8605 5401.4 s; 8609 5401.1 s",
+   "source_ids": [
+    "raw-files",
+    "spec"
+   ],
+   "evidence": "TERMS.tsv (MS:4000053) and ms-proteomics 2.0.0 define this column as the observed raw-run retention-time span, the maximum minus the minimum finite spectrum retention time across all MS levels, explicitly not the programmed gradient length. The nine .d.zip archives are 2.5-2.9 GB each (above the download limit), so for every run the single member analysis.tdf was extracted by HTTP range requests (about 56 MB of compressed data each) and the span computed as max(Frames.Time) - min(Frames.Time) over all frames, MS1 (MsMsType=0) and MS2 (MsMsType=8), all finite: 8596: min 0.3527 s, max 5401.1920 s, 50937 frames -> 5400.8 s; 8597: min 0.3202 s, max 5401.2214 s, 50937 frames -> 5400.9 s; 8598: min 0.2715 s, max 5402.0731 s, 50946 frames -> 5401.8 s; 8600: min 0.4369 s, max 5401.7703 s, 50942 frames -> 5401.3 s; 8601: min 0.3341 s, max 5401.4092 s, 50941 frames -> 5401.1 s; 8602: min 0.2708 s, max 5402.2151 s, 50948 frames -> 5401.9 s; 8604: min 0.2830 s, max 5401.3898 s, 50940 frames -> 5401.1 s; 8605: min 0.2333 s, max 5401.6071 s, 50944 frames -> 5401.4 s; 8609: min 0.2824 s, max 5401.4136 s, 50935 frames -> 5401.1 s. An earlier revision carried the programmed 90-min gradient (5400 s) here; external review finding 2.",
+   "locators": {
+    "raw-files": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/12/PXD058558/DE001LQ_Si_<group>_<n>_Slot1-<slot>_1_<run>.d.zip, member analysis.tdf, table Frames (columns Id, Time, MsMsType); one archive per run: 8596, 8597, 8598, 8600, 8601, 8602, 8604, 8605, 8609",
+    "spec": "spec/sdrf-proteomics/TERMS.tsv chromatography duration (observed raw-run retention-time span, not the planned gradient length); ms-proteomics/2.0.0/ms-proteomics.yaml"
+   }
+  },
+  {
+   "location": "factor value[treatment] rows 1-9",
+   "value": "negative control siRNA + rabies virus CVS-11 infection at MOI 1 for 24 h (rows 1-3); FBXL18 siRNA + rabies virus CVS-11 infection at MOI 1 for 24 h (rows 4-6); siRNA 2D1 + rabies virus CVS-11 infection at MOI 1 for 24 h (rows 7-9)",
+   "source_ids": [
+    "pride-protocols",
+    "publication",
+    "pride-files"
+   ],
+   "evidence": "One factor, the siRNA arm (negative control / FBXL18 / 2D1), mirrored from characteristics[treatment] row by row, including the constant CVS-11 infection that the review asked to keep with the treatment; three biological replicates per arm (rows 1-3, 4-6, 7-9). No other variable splits the runs.",
+   "locators": {
+    "pride-protocols": "sampleProcessingProtocol, Protein Extraction, sentence 1",
+    "publication": "Results, quantitative proteomic analysis paragraph"
+   }
+  },
+  {
+   "location": "characteristics[biorepository] rows 1-9",
+   "value": "Shanghai Qingqi biological company",
+   "source_ids": [
+    "publication"
+   ],
+   "evidence": "The paper's cell-line paragraph names the vendor of the MA-C line: \"Mouse astrocyte cells (MA-C) were purchased from Shanghai Qingqi biological company\". cell-lines 1.1.0 lists biorepository (NCIT:C48800, free text) as an optional column; the review asked for it to be filled (external review finding 5).",
+   "locators": {
+    "publication": "evidence/manuscript.txt line 72"
+   }
+  },
+  {
+   "location": "characteristics[cell line authentication] rows 1-9",
+   "value": "GFAP expression (astrocyte-specific marker)",
+   "source_ids": [
+    "publication"
+   ],
+   "evidence": "The paper states that the line \"was validated with GFAP (a cell-specific marker of astrocytes)\"; GFAP detection is the identity check reported for MA-C. cell-lines 1.1.0 lists cell line authentication (PRIDE:0000955, free text) as an optional column; the review asked for it to be filled (external review finding 5).",
+   "locators": {
+    "publication": "evidence/manuscript.txt line 72"
+   }
+  }
+ ],
+ "limitations": [
+  "The publication has no proteomics Methods section: LC-MS/MS and database-search settings exist only in the record's sampleProcessingProtocol/dataProcessingProtocol, which is therefore the single source for tolerances, modifications, chromatography duration and the search enzyme specificity (the paper's Methods describe cell biology and the virus work only).",
+  "The record's dataProcessingProtocol says the spectra were searched 'against the human SwissProt database (20422 entries)', although the samples are mouse - either a copy-paste error in the record or a genuinely mismatched search database; it cannot be settled from the deposit (no mqpar.xml, no result tables). The SDRF records no database column, but a reanalysis should search a mouse (or mouse+human+CVS-11) database. The same text gives MaxQuant 1.6.15.0, Trypsin/P with <=2 missed cleavages and FDR < 1%, which are not SDRF columns and are reported in PXD058558.report.md.",
+  "The Supplementary Information PDF (MOESM1) and the article HTML could not be retrieved: nature.com and static-content.springer.com returned HTTP 503, the NCBI OA service returned 404 for PMC12722208, and the Europe PMC supplementary archive arrived truncated (no EOCD; members could not be decompressed). Any supplementary description of the proteomics design - in particular Table S1 (siRNA sequences) and the figure legends - was therefore not read.",
+  "No MaxQuant parameter file or result table (mqpar.xml, txt/, combined/txt) is deposited, so the search settings could not be cross-checked against a parameter export; the MaxQuant version (1.6.15.0) and all search settings come from the record's dataProcessingProtocol text.",
+  "The identity of the third siRNA group ('2D1') is not stated by any accessible source; the SDRF keeps the deposit token (see uncertainties).",
+  "No donor sex, strain or developmental stage is given for the MA-C cell line (a purchased line, Shanghai Qingqi biological company); those three columns are 'not available'.",
+  "parse_sdrf convert-openms warns 'no TA= specified' for the protein N-terminal acetylation: that modification is correctly written as PP=Protein N-term in SDRF 2.0.0, and the converter's older parser cannot read PP.",
+  "comment[chromatography duration] is the observed retention-time span read from each run's analysis.tdf (Frames.Time). The .d.zip archives are 2.5-2.9 GB, above the download limit, so only that member was fetched, by HTTP range requests; the extracted 143 MB sqlite databases were deleted after the query and the archive URLs are the recorded source locations.",
+  "`sdrf-tools check` still reports 'MA-C' in characteristics[cell line] as hallucinated. The value is the publication's own cell-line name and cannot be replaced by a reserved word (cell-lines forbids 'not available' here). Looked up rather than assumed: `sdrf-tools cellline lookup MA-C` returns only the fuzzy human melanoma MMAc/CVCL_5951; the Cellosaurus API query q=MA-C returns Ma-Mel-* lines, MA-Balb (CVCL_5795, mouse mammary tumour) and unrelated hESC lines; a name:MA-C AND ox:mouse query returns no hit. No CLO/BTO/EFO term and no Cellosaurus entry describes a mouse astrocyte line MA-C, so the documented name is kept and the residual ontology gap needs curator input.",
+  "The three characteristics[treatment] values are deposit tokens extended with the infection ('negative control siRNA + rabies virus CVS-11 infection at MOI 1 for 24 h', 'FBXL18 siRNA + ...', 'siRNA 2D1 + ...'), so validate-sdrf warns that they resolve in neither NCIT nor EFO. No NCIT/EFO term names the FBXL18 knockdown or the unspecified '2D1' siRNA, and replacing the group labels with a generic term would drop the contrast the study compares (external review finding 4, kept as a known residual).",
+  "The 'Si_2D1' arm identity remains open (see uncertainties): until Table S1 is obtained the deposit token is kept, and the same token is used in factor value[treatment].",
+  "comment[technical replicate] stays absent: each source has a single run and the template forbids a placeholder 1, so validate-sdrf and convert-openms keep warning that the replicate structure is unknown."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[treatment]",
+   "reason": "The third group is labelled 'Si_2D1' in the file names and SampleInfo SampleIDs, but neither the record nor the publication says what '2D1' targets. The naming pattern is suggestive rather than probative: FBXL18 appears as 'F18' and UBE2D1 - one of the seven E3-ligase hits the paper reports - contains the string '2D1', so the third arm may be a UBE2D1 knockdown; the deposit token is kept until a source confirms it.",
+   "candidate_sources": [
+    "publication (Table S1, siRNA sequences - not obtained)",
+    "pride-record",
+    "the authors' sample sheet / plate map",
+    "PXD058432, the linked other-omics record (otherOmicsLinks)"
+   ]
+  },
+  {
+   "column": "comment[dissociation method]",
+   "reason": "No source names the activation: the paper and record describe PASEF only, and the Bruker method file carries collision-energy ramping in the collision cell (20 -> 59 eV over 0.6 -> 1.6 1/K0) with MSMSAuto_FragmentationMode=0 but no activation-name parameter. CID (MS:1000133) is inferred from that; beam-type CID (MS:1000422) cannot be excluded from the method file alone.",
+   "candidate_sources": [
+    "raw-files (analysis.tdf property table / spectra)",
+    "the authors' instrument method description"
+   ]
+  },
+  {
+   "column": "characteristics[organism part]",
+   "reason": "No source states an organism part for these samples: the record stores 'Cell culture' (BTO:0000214), which is not an organism part, and the paper names no tissue for the MA-C line. 'brain' is derived from the cell type (mouse astrocyte, CL:0000127) as its tissue of origin; confirm with the cell-line datasheet if the exact tissue matters.",
+   "candidate_sources": [
+    "the MA-C vendor datasheet (Shanghai Qingqi biological company)",
+    "publication"
+   ]
+  },
+  {
+   "column": "comment[precursor mass tolerance]",
+   "reason": "The record gives two precursor tolerances in one sentence (20 ppm first search, 5 ppm main search). The main-search value is written; a reanalysis that reproduces MaxQuant's first search should also use 20 ppm.",
+   "candidate_sources": [
+    "pride-protocols"
+   ]
+  }
+ ]
+}

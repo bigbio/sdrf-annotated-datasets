@@ -1,0 +1,460 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD054300.sdrf.tsv",
+  "artifact_sha256": "2cdc5bdc6611c83ad193e4352cfbf6e6306ae64d9b42fd67b99026d5af27ae01",
+  "dataset": "PXD054300",
+  "sources": [
+    {
+      "id": "pride-record",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD054300 (local copy: evidence/pride.json)"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD054300/files (local copy: evidence/files.json, evidence/files_raw.json)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "PMC11460945 / PMID 39260367 / doi:10.1016/j.molcel.2024.08.023 (Mol Cell 2024; full text via NCBI efetch db=pmc; local copy: evidence/manuscript.txt, evidence/manuscript.xml)"
+    },
+    {
+      "id": "mqpar",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/09/PXD054300/mqpar.xml (local copy: evidence/mqpar.xml; MaxQuant 2.4.2.0 parameter file)"
+    },
+    {
+      "id": "raw-headers",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/09/PXD054300/{L36-1-elu,L36-2-elu,L36-3-elu,S17-1-elu,S17-2-elu,S17-3-elu}.raw, Thermo header block read by HTTP Range 0-400000 (local: evidence/raw-headers.txt)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "https://api.cellosaurus.org/cell-line/CVCL_C320 (Cellosaurus entry ES-E14)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/api/search (UBERON:0000087 inner cell mass, CL:0002322 embryonic stem cell) and https://www.ebi.ac.uk/ols4/api/ontologies/ms (MS:1001910, MS:1000133, MS:1000264, MS:1001251, MS:1001309, PRIDE:0000627)"
+    },
+    {
+      "id": "sdrf-spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/TERMS.tsv and sdrf-tools contract for ms-proteomics@2.0.0 + vertebrates@1.1.0 + cell-lines@1.1.0"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sample_type_study_sample",
+      "location": "characteristics[sample type] rows 1-6",
+      "value": "study sample",
+      "source_ids": ["pride-record", "sdrf-spec"],
+      "evidence": "The PRIDE record annotates six runs of one RAPIDASH experiment and marks no sample as pooled, quality-control or reference material; 'study sample' is the default child of PRIDE:0000895 for every sample that is not one of those.",
+      "locators": {
+        "pride-record": "evidence/pride.json: title, sampleAnnotations (only 'organism part' CL:0002322), no pooled/QC annotation",
+        "sdrf-spec": "TERMS.tsv: 'sample type' fixed value list, default 'study sample'"
+      }
+    },
+    {
+      "id": "organism_mouse",
+      "location": "characteristics[organism] rows 1-6",
+      "value": "Mus musculus",
+      "source_ids": ["pride-record", "paper"],
+      "evidence": "The record's keywords list 'Mouse'; the paper describes the samples as mouse embryonic stem cells (E14 mESCs) and the search database is the Mus musculus SwissProt proteome.",
+      "locators": {
+        "pride-record": "evidence/pride.json: keywords ['Mouse'], organisms field",
+        "paper": "evidence/manuscript.txt lines 723, 1082, 6489"
+      }
+    },
+    {
+      "id": "organism_part_inner_cell_mass",
+      "location": "characteristics[organism part] rows 1-6",
+      "value": "inner cell mass",
+      "source_ids": ["pride-record", "cellosaurus", "ols", "paper"],
+      "evidence": "The samples are the E14 embryonic stem cell line, whose tissue of origin is the inner cell mass of the mouse blastocyst (SAMPLE-GUIDELINES: a cell line carries its tissue of origin, e.g. cervix for HeLa). Cellosaurus CVCL_C320 gives cell type CL:0002322 embryonic stem cell and donor age 'Blastocyst stage'; CL:0002322 develops from UBERON:0000087 inner cell mass. The paper states only the cell type, never an organ part.",
+      "locators": {
+        "pride-record": "evidence/pride.json: sampleAnnotations 'organism part' = CL:0002322 embryonic stem cell (a cell type, not an organ part)",
+        "cellosaurus": "CVCL_C320: Age 'Blastocyst stage', Cell type CL:0002322",
+        "ols": "UBERON:0000087 label 'inner cell mass'; CL:0002322 'embryonic stem cell'",
+        "paper": "evidence/manuscript.txt line 723 'Wild-type E14 mouse embryonic stem cells (XY) (mESCs) were a gift from Barbara Panning's lab (UCSF).'"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "pride-record", "locator": "sampleAnnotations, field 'organism part'", "value": "CL:0002322 embryonic stem cell"},
+          {"source_id": "paper", "locator": "evidence/manuscript.txt line 723, key resources table line 6489", "value": "E14 mouse embryonic stem cells (no organism part stated)"}
+        ],
+        "chosen": "inner cell mass",
+        "rejected": [
+          {"source_id": "pride-record", "value": "CL:0002322 embryonic stem cell"}
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "Neither source states an organ part: the archive's dropdown value is the cell type, which belongs in characteristics[cell type], not characteristics[organism part]. The organ part is taken from the line's origin (Cellosaurus CVCL_C320, blastocyst-stage donor; CL:0002322 derives from the inner cell mass), which the SAMPLE-GUIDELINES sanction for a cell line. sdrf-tools reconcile reports this as MAJOR 'organism_part_from_cultured_material' because the deposit title says 'E14 mESCs'; that flag states the archive does not name the source, not that the value is wrong."
+      }
+    },
+    {
+      "id": "cell_type_esc",
+      "location": "characteristics[cell type] rows 1-6",
+      "value": "embryonic stem cell",
+      "source_ids": ["pride-record", "paper", "ols"],
+      "evidence": "The archive's own sample annotation is CL:0002322 embryonic stem cell; the paper calls every sample E14 mESC (mouse embryonic stem cell).",
+      "locators": {
+        "pride-record": "sampleAnnotations 'organism part' = CL:0002322 embryonic stem cell",
+        "paper": "evidence/manuscript.txt lines 723, 6489",
+        "ols": "CL:0002322 'embryonic stem cell'"
+      }
+    },
+    {
+      "id": "biological_replicate_three_per_line",
+      "location": "characteristics[biological replicate] rows 1-3 (1,2,3) and rows 4-6 (1,2,3)",
+      "value": "1, 2, 3",
+      "source_ids": ["paper", "pride-files", "mqpar"],
+      "evidence": "The paper states three biological replicates of RAPIDASH per cell line and that proteins found in at least three of six RAPIDASH samples were compared; the deposit holds exactly three runs per line (L36-1/2/3, S17-1/2/3) and mqpar.xml maps them to experiments 1-3 and 4-6.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 5659 'Three biological replicates of RAPIDASH were performed for each of the same cell lines and analyzed by LC-MS/MS.'; line 1009ff Results 'in at least three out of six RAPIDASH samples'",
+        "pride-files": "evidence/files.json: files L36-1-elu.raw, L36-2-elu.raw, L36-3-elu.raw, S17-1-elu.raw, S17-2-elu.raw, S17-3-elu.raw",
+        "mqpar": "evidence/mqpar.xml: experiment 1-3 = L36-*, 4-6 = S17-* (file map read by sdrf-tools search-params)"
+      }
+    },
+    {
+      "id": "disease_normal",
+      "location": "characteristics[disease] rows 1-6",
+      "value": "normal",
+      "source_ids": ["paper", "cellosaurus"],
+      "evidence": "The parental line is described as wild-type E14 mESC and Cellosaurus CVCL_C320 lists no disease; the FLAG knock-in lines are derived from it, and no disease model is described for these samples.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 723 'Wild-type E14 mouse embryonic stem cells (XY)'",
+        "cellosaurus": "CVCL_C320: no disease annotation (category 'Embryonic stem cell')"
+      }
+    },
+    {
+      "id": "material_type_cell_line",
+      "location": "characteristics[material type] rows 1-6",
+      "value": "cell line",
+      "source_ids": ["paper", "cellosaurus"],
+      "evidence": "Both samples are stable FLAG knock-in derivatives of the established E14 embryonic stem cell line, grown in culture; the paper calls them 'E14-mESC' lines and Cellosaurus catalogues E14 (CVCL_C320).",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 723, key resources table lines 6489-6492 ('Mouse: E14 embryonic stem cells (E14-mESC)', 'Rpl36-FLAG E14-mESC', 'Rps17-FLAG E14-mESC')",
+        "cellosaurus": "CVCL_C320: category 'Embryonic stem cell'"
+      }
+    },
+    {
+      "id": "strain_129P2_Ola",
+      "location": "characteristics[strain or breed] rows 1-6",
+      "value": "129P2/Ola",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus CVCL_C320 gives the breed/strain of the E14 line as 129P2/Ola; the paper does not state the strain.",
+      "locators": {
+        "cellosaurus": "CVCL_C320: Breed/substrain '129P2/Ola'"
+      }
+    },
+    {
+      "id": "sex_male",
+      "location": "characteristics[sex] rows 1-6",
+      "value": "male",
+      "source_ids": ["paper", "cellosaurus"],
+      "evidence": "The paper gives the parental E14 line as XY; Cellosaurus CVCL_C320 records Sex 'Male'.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 723 'Wild-type E14 mouse embryonic stem cells (XY)'",
+        "cellosaurus": "CVCL_C320: Sex 'Male'"
+      }
+    },
+    {
+      "id": "cell_line_E14",
+      "location": "characteristics[cell line] rows 1-6",
+      "value": "E14",
+      "source_ids": ["paper", "cellosaurus"],
+      "evidence": "Both samples are the E14 mouse embryonic stem cell line (the paper's 'E14-mESC', from which the Rpl36-FLAG and Rps17-FLAG lines were derived); 'E14' is the Cellosaurus synonym of CVCL_C320. The FLAG knock-in genotype that distinguishes the two lines is carried in characteristics[genotype].",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 723 'Wild-type E14 mouse embryonic stem cells (XY) (mESCs) were a gift from Barbara Panning's lab (UCSF). The Rpl36-FLAG mESC and Rps17-FLAG mESC lines were as described previously'; line 6470 deposit description 'label-free MS RAPIDASH of L36-FLAG and S17-FLAG E14 mESCs'",
+        "cellosaurus": "CVCL_C320: Name 'ES-E14', Synonyms 'E14; E-14; ES (E14)'"
+      }
+    },
+    {
+      "id": "genotype_flag_knockin",
+      "location": "characteristics[genotype] rows 1-3 and rows 4-6",
+      "value": "Rpl36-FLAG knock-in (rows 1-3); Rps17-FLAG knock-in (rows 4-6)",
+      "source_ids": ["paper", "pride-record", "pride-files"],
+      "evidence": "The experiment compares two E14-derived knock-in lines that carry an N-terminally FLAG-tagged ribosomal protein gene: Rpl36-FLAG (runs L36-*) and Rps17-FLAG (runs S17-*). The deposit title and description name them 'L36-FLAG and S17-FLAG E14 mESCs'; the paper's key resources table lists 'Rpl36-FLAG E14-mESC' and 'Rps17-FLAG E14-mESC'.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 723 'The Rpl36-FLAG mESC and Rps17-FLAG mESC lines were as described previously'; key resources table lines 6492-6494; deposit row line 6470",
+        "pride-record": "evidence/pride.json title '... label-free MS RAPIDASH of L36-FLAG and S17-FLAG E14 mESCs'",
+        "pride-files": "evidence/files.json: run names L36-{1,2,3}-elu.raw and S17-{1,2,3}-elu.raw"
+      }
+    },
+    {
+      "id": "cellosaurus_accession",
+      "location": "characteristics[cellosaurus accession] rows 1-6",
+      "value": "CVCL_C320",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus CVCL_C320 is ES-E14, the Mus musculus embryonic stem cell line known as E14 (synonyms E14, E-14, ES (E14)). A different Cellosaurus entry, CVCL_B4P5 'E14', is a human lung carcinoma line and does not match.",
+      "locators": {
+        "cellosaurus": "https://api.cellosaurus.org/cell-line/CVCL_C320: Name 'ES-E14', Species 'Mus musculus', Category 'Embryonic stem cell', Synonyms 'E14; E-14; ES (E14)'"
+      }
+    },
+    {
+      "id": "cellosaurus_name",
+      "location": "characteristics[cellosaurus name] rows 1-6",
+      "value": "ES-E14",
+      "source_ids": ["cellosaurus"],
+      "evidence": "ES-E14 is the Cellosaurus primary name of accession CVCL_C320.",
+      "locators": {
+        "cellosaurus": "https://api.cellosaurus.org/cell-line/CVCL_C320: 'ID CVCL_C320; AC CVCL_C320; AS ES-E14'"
+      }
+    },
+    {
+      "id": "data_file_links",
+      "location": "comment[data file] rows 1-6",
+      "value": "L36-1-elu.raw, L36-2-elu.raw, L36-3-elu.raw, S17-1-elu.raw, S17-2-elu.raw, S17-3-elu.raw",
+      "source_ids": ["pride-files"],
+      "evidence": "The deposit's file list holds exactly six Thermo RAW files, the six run files of this experiment; no run is deposited as an archive, so each comment[data file] is a single vendor RAW name. The other 43 deposited files (mqpar.xml, proteinGroups.txt, the fasta, mzTab_reformatted.mzTab.gz and 39 allSpectra.*.apl peak files) are search input or output, not runs.",
+      "locators": {
+        "pride-files": "evidence/files.json: files = the six *.raw; other_files = 39 allSpectra.*.apl, mqpar.xml, mzTab_reformatted.mzTab.gz, proteinGroups.txt, uniprotkb_AND_model_organism_10090_AND_2024_06_07.fasta"
+      }
+    },
+    {
+      "id": "assay_name_from_run",
+      "location": "assay name rows 1-6",
+      "value": "L36-1-elu ... S17-3-elu",
+      "source_ids": ["pride-files", "sdrf-spec"],
+      "evidence": "One assay per deposited run: the assay name is the run's own name (the RAW file stem), which keeps it unique and traceable to comment[data file] while source name carries the biological sample.",
+      "locators": {
+        "pride-files": "evidence/files.json file names",
+        "sdrf-spec": "sdrf-tools build: assay name defaults to the data file stem when samples.tsv gives no assay name"
+      }
+    },
+    {
+      "id": "technology_type",
+      "location": "technology type rows 1-6",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["sdrf-spec", "pride-record"],
+      "evidence": "Fixed value of the ms-proteomics template; the archive classifies the experiment as bottom-up MS (PRIDE:0000428) and the paper analyses the samples by LC-MS/MS.",
+      "locators": {
+        "sdrf-spec": "TERMS.tsv 'technology type' fixed value",
+        "pride-record": "evidence/pride.json experimentTypes PRIDE:0000428 Bottom-up"
+      }
+    },
+    {
+      "id": "sdrf_version_and_templates",
+      "location": "comment[sdrf version] rows 1-6; comment[sdrf template] rows 1-6 (three columns)",
+      "value": "v2.0.0; ms-proteomics v2.0.0, vertebrates v1.1.0, cell-lines v1.1.0",
+      "source_ids": ["sdrf-spec"],
+      "evidence": "The SDRF declares SDRF 2.0.0; the core templates (ms-proteomics) are used at the 2.0.0 release that ships with SDRF 2.0.0, the annotation templates at their released versions. The cell-lines template is declared because characteristics[cell line] and the Cellosaurus columns are used, vertebrates because the sample is a mouse cell line.",
+      "locators": {
+        "sdrf-spec": "sdrf-tools compile-templates/contract: base 2.0.0, sample-metadata 2.0.0, ms-proteomics 2.0.0, vertebrates 1.1.0, cell-lines 1.1.0"
+      }
+    },
+    {
+      "id": "annotation_tool",
+      "location": "comment[sdrf annotation tool] rows 1-6",
+      "value": "sdrf-tools v0.1.0",
+      "source_ids": ["sdrf-spec"],
+      "evidence": "The file was written by sdrf-tools build v0.1.0 from samples.tsv and technical.tsv; the tool column records the generator, not a dataset fact.",
+      "locators": {
+        "sdrf-spec": "TERMS.tsv 'sdrf annotation tool' pattern 'name vX.Y.Z'; sdrf-skills-tools 0.1.0 (pyproject.toml)"
+      }
+    },
+    {
+      "id": "acquisition_dda",
+      "location": "comment[proteomics data acquisition method] rows 1-6",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": ["raw-headers", "paper", "pride-record"],
+      "evidence": "Every run's instrument method is a data-dependent top-15 method: scan event 1 is an FTMS survey scan and scan event 2 an MS/MS scan of the most intense ion from (1), repeated for the top 15 peaks. The paper says the instrument was 'operated in a data-dependent mode ... for the top 15 most abundant precursor ions', and the archive records DDA (PRIDE:0000627).",
+      "locators": {
+        "raw-headers": "evidence/raw-headers.txt, all six files: '1:  FTMS + p norm o(400.0-1600.0)'; '2:  ITMS + c norm Dep MS/MS Most intense ion from (1)'; 'Scan Event 2 repeated for top 15 peaks.'",
+        "paper": "evidence/manuscript.txt line 1009",
+        "pride-record": "evidence/pride.json experimentTypes PRIDE:0000627 Data-dependent acquisition"
+      }
+    },
+    {
+      "id": "instrument_orbitrap_elite",
+      "location": "comment[instrument] rows 1-6",
+      "value": "NT=Orbitrap Elite;AC=MS:1001910",
+      "source_ids": ["raw-headers", "paper", "pride-record"],
+      "evidence": "The Thermo header of all six RAW files names the instrument 'Orbitrap Elite MS' (MS:1001910, whose label is 'Orbitrap Elite'; 'LTQ Orbitrap Elite' is one of its exact synonyms). The paper's LC-MS/MS section names an Orbitrap Elite and the archive lists MS:1001910. All three sources agree on the model.",
+      "locators": {
+        "raw-headers": "evidence/raw-headers.txt, all six files: 'Orbitrap Elite MS'",
+        "paper": "evidence/manuscript.txt line 1008 'coupled online to an Orbitrap Elite mass spectrometer (Thermo Fisher Scientific)'",
+        "pride-record": "evidence/pride.json instruments 'MS:1001910 LTQ Orbitrap Elite'; keywords 'Orbitrap elite'"
+      }
+    },
+    {
+      "id": "dissociation_cid",
+      "location": "comment[dissociation method] rows 1-6",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": ["raw-headers", "paper"],
+      "evidence": "The active method of all six runs is 'TS_CID_top15_120min.meth' and its MS/MS scan event is 'ITMS + c norm Dep MS/MS', Xcalibur's notation for collision-induced dissociation with a normalized collision energy. The paper states CID. The archive's 39 derived peak files are named allSpectra.CID.ITMS.*, i.e. the same fragmentation.",
+      "locators": {
+        "raw-headers": "evidence/raw-headers.txt, all six files: method 'C:\\Xcalibur\\methods\\TS_CID_top15_120min.meth'; '2:  ITMS + c norm Dep MS/MS Most intense ion from (1)'",
+        "paper": "evidence/manuscript.txt line 1009 'Collision-induced dissociation (CID) MS/MS scans were recorded after each MS1 scan ... for the top 15 most abundant precursor ions'; evidence/files.json other_files allSpectra.CID.ITMS.*.apl"
+      }
+    },
+    {
+      "id": "collision_energy_35nce",
+      "location": "comment[collision energy] rows 1-6",
+      "value": "35% NCE",
+      "source_ids": ["paper", "raw-headers"],
+      "evidence": "The paper gives 'the normalized collision energy was 35%' for the CID method of this LC-MS/MS section. The RAW header confirms that a normalized collision energy is in use ('c norm' in the MS/MS scan event; 'Stepped collision energy not enabled'), but does not print the value, so the number comes from the paper.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 1009 'The isolation width was 1.8 m/z, the normalized collision energy was 35%, and the activation time was 10 milliseconds.'",
+        "raw-headers": "evidence/raw-headers.txt: '2:  ITMS + c norm Dep MS/MS'"
+      }
+    },
+    {
+      "id": "ms2_analyzer_ion_trap",
+      "location": "comment[ms2 mass analyzer] rows 1-6",
+      "value": "NT=ion trap;AC=MS:1000264",
+      "source_ids": ["raw-headers", "paper", "pride-files"],
+      "evidence": "The MS/MS scan event of all six runs is an ITMS scan ('2:  ITMS + c norm Dep MS/MS Most intense ion from (1)'), i.e. product ions are analysed in the linear ion trap, while MS1 is an FTMS scan in the Orbitrap (R = 120,000). The archive's derived peak files are named allSpectra.CID.ITMS.*. The paper's sentence places the MS/MS scans 'in the Orbitrap', which the raw header contradicts.",
+      "locators": {
+        "raw-headers": "evidence/raw-headers.txt, all six files: '1:  FTMS + p norm o(400.0-1600.0)'; '2:  ITMS + c norm Dep MS/MS Most intense ion from (1)'",
+        "paper": "evidence/manuscript.txt line 1009 'Collision-induced dissociation (CID) MS/MS scans were recorded after each MS1 scan (R = 120,000) for the top 15 most abundant precursor ions in the Orbitrap.'",
+        "pride-files": "evidence/files.json other_files: allSpectra.CID.ITMS.*.apl"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "raw-headers", "locator": "scan event list, all six RAW files", "value": "2:  ITMS + c norm Dep MS/MS (ion trap)"},
+          {"source_id": "paper", "locator": "evidence/manuscript.txt line 1009", "value": "MS/MS scans recorded in the Orbitrap"}
+        ],
+        "chosen": "NT=ion trap;AC=MS:1000264",
+        "rejected": [
+          {"source_id": "paper", "value": "MS/MS scans recorded in the Orbitrap"}
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "For acquisition settings the raw-file header outranks the paper Methods. The deposited peak-list names (allSpectra.CID.ITMS.*) and the mqpar analyzer table (an ITMS entry alongside FTMS) independently show that the product-ion spectra were ion-trap spectra; the paper's 'in the Orbitrap' applies to the MS1 scans it mentions in the same sentence."
+      }
+    },
+    {
+      "id": "ms1_scan_range",
+      "location": "comment[ms1 scan range] rows 1-6",
+      "value": "400m/z-1600m/z",
+      "source_ids": ["raw-headers"],
+      "evidence": "The survey scan of every run scans m/z 400-1600: '1:  FTMS + p norm o(400.0-1600.0)'.",
+      "locators": {
+        "raw-headers": "evidence/raw-headers.txt, all six files: '1:  FTMS + p norm o(400.0-1600.0)'"
+      }
+    },
+    {
+      "id": "precursor_tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-6",
+      "value": "4.5 ppm",
+      "source_ids": ["mqpar", "paper"],
+      "evidence": "The deposited MaxQuant 2.4.2.0 parameter file sets the main search (precursor) tolerance to 4.5 with searchTolInPpm True; the paper states 'main search mass tolerance of 4.5 ppm' for the same search. The first search tolerance (20 ppm) is the internal recalibration step, not the main search.",
+      "locators": {
+        "mqpar": "evidence/mqpar.xml lines 285-287: <firstSearchTol>20</firstSearchTol>, <mainSearchTol>4.5</mainSearchTol>, <searchTolInPpm>True</searchTolInPpm>",
+        "paper": "evidence/manuscript.txt line 1082 'first search mass tolerance of 20 ppm, main search mass tolerance of 4.5 ppm, and MS/MS match tolerance of 20 ppm'"
+      }
+    },
+    {
+      "id": "fragment_tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-6",
+      "value": "0.5 Da",
+      "source_ids": ["mqpar", "raw-headers", "paper"],
+      "evidence": "MaxQuant keeps one MS/MS match tolerance per MS/MS analyzer: the FTMS entry is 20 (ppm) and the ITMS entry is 0.5 (Da, MatchToleranceInPpm False). The MS/MS scans of these runs are ITMS scans, so the search applied the ITMS row, 0.5 Da. The paper's 'MS/MS match tolerance of 20 ppm' is the FTMS row of the same table, which applies to Orbitrap MS/MS and not to these ion-trap spectra.",
+      "locators": {
+        "mqpar": "evidence/mqpar.xml lines 431-455: msmsParams FTMS MatchTolerance 20 MatchToleranceInPpm True; msmsParams ITMS MatchTolerance 0.5 MatchToleranceInPpm False",
+        "raw-headers": "evidence/raw-headers.txt: '2:  ITMS + c norm Dep MS/MS'",
+        "paper": "evidence/manuscript.txt line 1082 'and MS/MS match tolerance of 20 ppm'"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "mqpar", "locator": "msmsParamsArray: ITMS MatchTolerance 0.5, MatchToleranceInPpm False", "value": "0.5 Da"},
+          {"source_id": "paper", "locator": "evidence/manuscript.txt line 1082", "value": "20 ppm"}
+        ],
+        "chosen": "0.5 Da",
+        "rejected": [
+          {"source_id": "paper", "value": "20 ppm"}
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "For search settings the deposited parameter file outranks the paper Methods. The 20 ppm the paper quotes is the FTMS row of the analyzer table; the spectra searched are ITMS (raw header scan event 2, and the deposited peak lists are allSpectra.CID.ITMS.*), so MaxQuant used the ITMS row, 0.5 Da. sdrf-tools search-params reports the same per-analyzer table and directs that the value of the instrument's MS2 analyzer be used."
+      }
+    },
+    {
+      "id": "cleavage_trypsin_lysc",
+      "location": "comment[cleavage agent details] rows 1-6 (two columns)",
+      "value": "NT=Trypsin;AC=MS:1001251 and NT=Lys-C;AC=MS:1001309",
+      "source_ids": ["paper", "mqpar"],
+      "evidence": "The digestion described for these samples is a Trypsin/Lys-C co-digestion: a Trypsin/Lys-C stock (Promega V5073) at 1:50 for 4 h (Lys-C), then sixfold dilution and 12 h more (trypsin). The deposited search uses the Trypsin/P specificity, which cannot cut before proline; that search rule is recorded here and not written into the column, which names the enzymes that digested the samples.",
+      "locators": {
+        "paper": "evidence/manuscript.txt lines 991-1004 'Trypsin/Lys-C digestion ... A 0.2 μg/μL Trypsin/Lys-C stock solution in Resuspension Buffer (Promega, V5073) was subsequently added ... for the initial digestion by Lys-C ... to allow trypsin to refold. The samples were then incubated for another 12 hours'",
+        "mqpar": "evidence/mqpar.xml lines 257-259 <enzymes><string>Trypsin/P</string></enzymes>"
+      }
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] rows 1-6, four columns",
+      "value": "Carbamidomethyl C fixed (UNIMOD:4); Oxidation M variable (UNIMOD:35); Acetyl protein N-term variable (UNIMOD:1); Deamidated NQ variable (UNIMOD:7)",
+      "source_ids": ["mqpar", "paper"],
+      "evidence": "The deposited parameter file and the paper agree on the four-modification set: carbamidomethyl (C) fixed (from iodoacetamide alkylation after DTT reduction) and deamidation (NQ), oxidation (M) and N-terminal acetylation variable. No TMT/iTRAQ or SILAC label is set in the parameter file.",
+      "locators": {
+        "mqpar": "evidence/mqpar.xml: fixedModifications Carbamidomethyl C; variableModifications Oxidation M, Acetyl Protein N-term, Deamidated NQ (read by sdrf-tools search-params); <isobaricLabels> empty",
+        "paper": "evidence/manuscript.txt line 1082 'Deamidation (NQ), oxidation (M), and N-terminal acetylation were searched as variable modifications, and carbamidomethyl (C) was searched as a fixed modification'; alkylation line 1000"
+      }
+    },
+    {
+      "id": "label_free",
+      "location": "comment[label] rows 1-6",
+      "value": "label free sample",
+      "source_ids": ["pride-record", "mqpar", "paper"],
+      "evidence": "The six runs are label-free: the archive lists TIC as the quantification method and no labelling method, the MaxQuant parameter file has an empty isobaricLabels list and only fixed/variable modifications (no label reagent), and the paper and the deposit title describe the experiment as label-free MS RAPIDASH.",
+      "locators": {
+        "pride-record": "evidence/pride.json quantificationMethods 'PRIDE:0000323 TIC'; title '... label-free MS RAPIDASH ...'",
+        "mqpar": "evidence/mqpar.xml <isobaricLabels> empty",
+        "paper": "evidence/manuscript.txt line 6470 'label-free MS RAPIDASH of L36-FLAG and S17-FLAG E14 mESCs'"
+      }
+    },
+    {
+      "id": "single_fraction",
+      "location": "comment[fraction identifier] rows 1-6",
+      "value": "1",
+      "source_ids": ["paper", "pride-files"],
+      "evidence": "Each sample was analysed in a single LC-MS/MS run (single-shot, no peptide prefractionation is described; the two-hour top-15 method and the six RAW files, one per sample, match that). Every row is therefore fraction 1.",
+      "locators": {
+        "paper": "evidence/manuscript.txt lines 1008-1009: one 90+20+10 min gradient, 'For each sample, 2 μL was loaded'",
+        "pride-files": "evidence/files.json: exactly one RAW file per sample"
+      }
+    },
+    {
+      "id": "factor_genotype",
+      "location": "factor value[genotype] rows 1-6",
+      "value": "Rpl36-FLAG knock-in (rows 1-3); Rps17-FLAG knock-in (rows 4-6)",
+      "source_ids": ["paper", "pride-record"],
+      "evidence": "The experiment compares RAPIDASH on two FLAG knock-in E14 lines; the compared variable is which ribosomal protein gene carries the FLAG tag, which the design assigns by run name (L36-*/S17-*) and which the paper's key resources table names.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 6470 'label-free MS RAPIDASH of L36-FLAG and S17-FLAG E14 mESCs'; key resources table 'Rpl36-FLAG E14-mESC', 'Rps17-FLAG E14-mESC'",
+        "pride-record": "evidence/pride.json title '... RAPIDASH of L36-FLAG and S17-FLAG E14 mESCs'"
+      }
+    }
+  ],
+  "limitations": [
+    "The full text of the paper is not open access through Europe PMC (fullTextXML returns HTTP 500; the PMC HTML is behind a captcha), so the text was retrieved from NCBI eutils efetch db=pmc id=11460945. It is the same article (title 'RAPIDASH: Tag-free enrichment of ribosome-associated proteins reveals composition dynamics in embryonic stem cells and brain'), so no fact is weakened, but the citation is not the Europe PMC copy the manifest normally cites.",
+    "'PXD054300.prefill.json' holds only an error entry (Europe PMC HTTP 500) and no facts; 'PXD054300.sheet.md' says the PRIDE record could not be fetched but carries a prideQC raw-file table. Everything in the SDRF was therefore confirmed against the primary sources (PRIDE record, paper, mqpar.xml, RAW headers); the sheet's inferred values (precursor 1.89 ppm, fragment 0.527 Da) were not used.",
+    "characteristics[organism part]: the deposit names only the cell type (CL:0002322). The organ part is the E14 line's tissue of origin (inner cell mass) taken from Cellosaurus CVCL_C320 and the CL:0002322 lineage; sdrf-tools reconcile reports MAJOR 'organism_part_from_cultured_material' for this row set, which is recorded in the claim's conflict rather than removed.",
+    "comment[fragment mass tolerance]: the paper says 20 ppm, the deposited MaxQuant parameter file applies 0.5 Da to the ITMS analyzer that acquired the MS/MS spectra. The mqpar value is written and the disagreement is recorded on the claim.",
+    "characteristics[developmental stage] is 'not available': neither the paper nor the record states a developmental stage for the cells, and EFO has no blastocyst-stage term. Cellosaurus gives the donor's age as 'Blastocyst stage', which is the organ part's provenance, not a stage of the cultured cells.",
+    "comment[sdrf annotation tool] names sdrf-tools v0.1.0, the generator. The tool column is metadata about the file, not evidence about the dataset.",
+    "No reduction/alkylation reagent columns were written: DTT (5 mM) and iodoacetamide (15 mM) are described in the paper, but no PRIDE accession for either reagent was found, so an accession-structured value could not be given. The alkylation is reflected in the fixed carbamidomethyl modification.",
+    "The samples are RAPIDASH ribosome eluates (FLAG-peptide elution), i.e. affinity-enriched material, not whole-cell lysates; SDRF 2.0.0 has no enrichment column in this template set, so this is captured in the source names and the report only."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[strain or breed]",
+      "reason": "Only Cellosaurus (CVCL_C320, breed '129P2/Ola') states the strain; the paper says nothing about the background of the E14 line, and NCBITaxon has no term for this mouse strain, so validators report it as an unmatched free-text value.",
+      "candidate_sources": ["paper", "cellosaurus"]
+    },
+    {
+      "column": "characteristics[genotype]",
+      "reason": "The knock-in allele names are the authors' own ('Rpl36-FLAG', 'Rps17-FLAG'); the zygosity and the exact tagged allele are not stated in the paper or the deposit, so the value is written as a knock-in designation rather than a full genotype.",
+      "candidate_sources": ["paper", "pride-record"]
+    },
+    {
+      "column": "comment[collision energy]",
+      "reason": "35% NCE comes from the paper's LC-MS/MS section. The RAW header shows a normalized collision energy method ('c norm') but does not print the value, and mqpar.xml does not carry it either, so a raw-file check cannot confirm the number.",
+      "candidate_sources": ["paper", "raw-headers"]
+    }
+  ]
+}

@@ -1,0 +1,781 @@
+{
+  "schema_version": 1,
+  "artifact": "revised/PXD010002.sdrf.tsv",
+  "artifact_sha256": "16c66699933c0f76e914fba1e29d2f73f797cd08b2b58ceda23caa8db4c5311f",
+  "dataset": "PXD010002",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD010002",
+      "sha256": "0015613b562c19c4cd0dc64a78db4f45e92fba5f11bdbbf221d35fbe0894f7a7"
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "location": "doi:10.1038/s41467-018-06953-0 (PMID 30361475)",
+      "sha256": "70327db01e547c1a76a4a0dda78bce6bcbb78440eb07a5dc151efdb89556f5b5"
+    },
+    {
+      "id": "deposit-files",
+      "kind": "repository-file-list",
+      "location": "PRIDE PXD010002 file list (evidence/files.json)",
+      "sha256": "a85420f571e3999cccbf2f3a9d1c2008e8e96245b9767eb80f7a9d7c9c21878a"
+    },
+    {
+      "id": "tables",
+      "kind": "supplementary",
+      "location": "PXD010002 supplementary xlsx result tables Table S1-S11 (PRIDE other_files, local copies in scratch/)"
+    },
+    {
+      "id": "raw-header",
+      "kind": "raw-file",
+      "location": "Thermo RAW method headers of F1711_sailerc_016.raw / F1711_sailerc_030.raw (activation type), extracted in PXD010002.prefill.json"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (SDRF-Proteomics 2.0.0, ms-proteomics@2.0.0, human@1.1.0, crosslinking@1.0.0)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-name-rows",
+      "location": "source name rows 1-192",
+      "value": "18 biological samples: 12 label-free source names (E6AP-R1..R3, E6AP-E6-R1..R3, E6AP-E6L50E-R1..R3, E6AP-E6-p53-R1..R3) and 6 SILAC source names (SILAC-E6AP-R1..R3, SILAC-E6AP-E6-R1..R3); the light and heavy channels of a SILAC sample share its one source name",
+      "source_ids": [
+        "publication",
+        "tables"
+      ],
+      "evidence": "One source name per biological sample: 'Crosslinked samples were prepared in biological triplicates (i.e., separately expressed and purified batches of proteins) for all investigated samples' gives the 12 label-free and 6 SILAC samples; for SILAC 'the two GST/E6AP preparations were mixed in a 1:1 ratio ... and the samples were subsequently crosslinked and measured', so the light and heavy proteoforms of one replicate are one and the same crosslinked sample and share its source name (the channels stay apart in comment[label] and in the channel-suffixed assay name). Previously the two channels carried separate source names (SILAC-<group>-<rep>-light/-heavy), which modelled 18 samples as 24; that is the finding this revision fixes.",
+      "locators": {
+        "publication": "Methods, 'Complexes were crosslinked and measured essentially as described' paragraph (biological triplicates); Results, SILAC-XL-MS section ('Light and heavy E6AP preparations were mixed in a 1:1 ratio')",
+        "tables": "Table S1/S2/S3/S11 titles (label-free samples) and Table S9/S10 titles (SILAC samples), one table per condition and biological replicate"
+      }
+    },
+    {
+      "id": "assay-name-rows",
+      "location": "assay name rows 1-192",
+      "value": "the data-file stem on the 96 label-free rows; the data-file stem with the channel suffix -light or -heavy on the 96 SILAC channel rows (e.g. F1706_sailerc_22-light / F1706_sailerc_22-heavy)",
+      "source_ids": [
+        "deposit-files",
+        "spec"
+      ],
+      "evidence": "An assay is one sample measured once; for a SILAC file the two channels are two assays of one source, so the channel suffix keeps (source name, assay name) unique as the SDRF-Proteomics row-identity rule asks, while (source name, assay name, comment[label]) identifies every row. The file stem is the deposited run name, so the assay name still resolves to the data file.",
+      "locators": {
+        "deposit-files": "files list of PXD010002 (144 RAW files)",
+        "spec": "spec/sdrf-proteomics README.adoc, row-identity rule; skills/sdrf-annotate/references/patterns/pulsed-silac-source.md"
+      }
+    },
+    {
+      "location": "characteristics[sample type] rows 1-192",
+      "value": "study sample",
+      "source_ids": [
+        "tables",
+        "pride"
+      ],
+      "evidence": "All 144 runs belong to the 18 crosslinked protein samples of the study; the deposit contains no control, reference or QC sample that would take another child of PRIDE:0000895.",
+      "id": "all-rows-01-sample_type",
+      "scope": {
+        "column": "characteristics[sample type]",
+        "basis": "inferred",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "characteristics[organism] rows 1-192",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "The deposit lists Homo sapiens (NCBITaxon:9606) and Human papillomavirus type 16 (NCBITaxon:333760); E6AP and p53 are the human proteins of every sample and characteristics[organism] is single-valued in 2.0.0, so the human term is written and the HPV16 E6 protein is named in characteristics[sample group] (see limitations).",
+      "locators": {
+        "pride": "organisms: [\"Homo sapiens\",\"Human papillomavirus type 16\"]"
+      },
+      "id": "all-rows-02-organism",
+      "scope": {
+        "column": "characteristics[organism]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "characteristics[organism part] rows 1-192",
+      "value": "not applicable",
+      "source_ids": [
+        "publication"
+      ],
+      "evidence": "Every sample is a purified recombinant protein complex crosslinked in vitro; no tissue or anatomical part exists for these samples.",
+      "locators": {
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph"
+      },
+      "id": "all-rows-03-organism_part",
+      "scope": {
+        "column": "characteristics[organism part]",
+        "basis": "inferred",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "characteristics[material type] rows 1-192",
+      "value": "not applicable",
+      "source_ids": [
+        "publication"
+      ],
+      "evidence": "Recombinant purified proteins (E6AP expressed in E. coli Rosetta DE3, E6/GST and p53 purified), not tissue, cells or a cell line.",
+      "locators": {
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph"
+      },
+      "id": "all-rows-04-material_type",
+      "scope": {
+        "column": "characteristics[material type]",
+        "basis": "inferred",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "characteristics[disease] rows 1-192",
+      "value": "not applicable",
+      "source_ids": [
+        "publication",
+        "pride"
+      ],
+      "evidence": "The project-level disease is cervical cancer (DOID:4362) because HPV16 E6 is the viral oncoprotein studied, but no row is patient-derived material; no control arm exists whose disease value would have to be preserved.",
+      "locators": {
+        "pride": "diseases: [\"Cervical cancer\"]"
+      },
+      "id": "all-rows-05-disease",
+      "scope": {
+        "column": "characteristics[disease]",
+        "basis": "inferred",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "characteristics[enrichment process] rows 1-192",
+      "value": "enrichment of cross-linked peptides",
+      "source_ids": [
+        "publication"
+      ],
+      "evidence": "Digested peptides \"were then separated by size exclusion chromatography prior to liquid chromatography (LC)-MS/MS analysis\"; SEC is the step that separates crosslinked peptides from linear peptides, and the crosslinking template asks for the enrichment process of the crosslinked peptides.",
+      "locators": {
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph"
+      },
+      "id": "all-rows-06-enrichment_process",
+      "scope": {
+        "column": "characteristics[enrichment process]",
+        "basis": "inferred",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "characteristics[age] rows 1-192",
+      "value": "not available",
+      "source_ids": [
+        "publication",
+        "pride"
+      ],
+      "evidence": "No age exists for recombinant proteins and the deposit holds no donor metadata.",
+      "locators": {
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph"
+      },
+      "id": "all-rows-07-age",
+      "scope": {
+        "column": "characteristics[age]",
+        "basis": "inferred",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "characteristics[sex] rows 1-192",
+      "value": "not applicable",
+      "source_ids": [
+        "publication"
+      ],
+      "evidence": "Recombinant proteins expressed in E. coli; no donor sex applies.",
+      "locators": {
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph"
+      },
+      "id": "all-rows-08-sex",
+      "scope": {
+        "column": "characteristics[sex]",
+        "basis": "inferred",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-192 (1, 2, 3 in the order of the deposit text)",
+      "value": "1, 2, 3",
+      "source_ids": [
+        "publication"
+      ],
+      "evidence": "\"Crosslinked samples were prepared in biological triplicates (i.e., separately expressed and purified batches of proteins) for all investigated samples\" - three separately expressed/purified batches per condition, numbered I-III in the deposited tables.",
+      "locators": {
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph"
+      }
+    },
+    {
+      "location": "characteristics[sample group] and factor value[sample group], 48 rows: E6AP-R1/R2/R3 (24 static) and SILAC-E6AP-R1/R2/R3 (24 SILAC runs as 2 channel rows each = 48 SILAC rows)",
+      "value": "E6AP",
+      "source_ids": [
+        "tables",
+        "publication"
+      ],
+      "evidence": "Table S1 lists the E6AP-alone static crosslinking experiments (F1711_sailerc_016-023, 026-033, 036-043); Table S9 lists the SILAC E6AP-alone runs (F1706_sailerc_22-29, 32-39; F1709_sailerc_011-014, 059-062).",
+      "locators": {
+        "tables": "Table S1, Table S9, sheet 1, column Spectrum",
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph"
+      }
+    },
+    {
+      "location": "characteristics[sample group] and factor value[sample group], 46+48 rows",
+      "value": "E6AP + GST-E6 (HPV16 wt)",
+      "source_ids": [
+        "tables",
+        "publication"
+      ],
+      "evidence": "Table S2 lists E6AP + wild-type GST-E6 (F1711_sailerc_046-053, 056-063, 066-073) and Table S10 the SILAC version (F1706_sailerc_42-49, 52-59; F1709_sailerc_001-008); wild-type E6 or the E6_L50E mutant were added in a molar ratio of 1:1 prior to crosslinking.",
+      "locators": {
+        "tables": "Table S2, Table S10, sheet 1, column Spectrum",
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph"
+      }
+    },
+    {
+      "location": "characteristics[sample group] and factor value[sample group], 50 rows (E6AP-E6L50E-R1/R2/R3)",
+      "value": "E6AP + GST-E6_L50E (HPV16)",
+      "source_ids": [
+        "tables",
+        "publication"
+      ],
+      "evidence": "Table S3 lists E6AP + GST-E6_L50E (F1711_sailerc_079-086 including 264, 089-096, 099-106).",
+      "locators": {
+        "tables": "Table S3, sheet 1, column Spectrum",
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph"
+      }
+    },
+    {
+      "location": "characteristics[sample group] and factor value[sample group], 48 rows (E6AP-E6-p53-R1/R2/R3)",
+      "value": "E6AP + GST-E6 (HPV16 wt) + p53",
+      "source_ids": [
+        "tables",
+        "publication"
+      ],
+      "evidence": "Table S11 lists E6AP + E6 + p53 (F1801_sailerc_057-064, 067-074, 077-084); p53 was added as the third partner before crosslinking.",
+      "locators": {
+        "tables": "Table S11, sheet 1, column Spectrum",
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph"
+      }
+    },
+    {
+      "location": "characteristics[crosslinking reaction time] rows 1-192",
+      "value": "30 min",
+      "source_ids": [
+        "publication"
+      ],
+      "evidence": "Crosslinking was done \"for 30 min at 37 degC shaking at 650 rpm in a Thermomixer\".",
+      "locators": {
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph"
+      },
+      "id": "all-rows-14-crosslinking_reaction_time",
+      "scope": {
+        "column": "characteristics[crosslinking reaction time]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "characteristics[crosslinking temperature] rows 1-192",
+      "value": "37 °C",
+      "source_ids": [
+        "publication"
+      ],
+      "evidence": "Crosslinking was done \"for 30 min at 37 degC shaking at 650 rpm in a Thermomixer\".",
+      "locators": {
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph"
+      },
+      "id": "all-rows-15-crosslinking_temperature",
+      "scope": {
+        "column": "characteristics[crosslinking temperature]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "comment[instrument] rows 1-192",
+      "value": "NT=Orbitrap Fusion;AC=MS:1002416",
+      "source_ids": [
+        "pride",
+        "publication"
+      ],
+      "evidence": "The deposit records the Orbitrap Fusion and the methods state \"LC-MS/MS analysis on an Orbitrap Fusion Tribrid mass spectrometer (Thermo Scientific)\"; no RAW-header instrument contradicts it.",
+      "locators": {
+        "pride": "instruments: [\"Orbitrap Fusion\"]"
+      },
+      "id": "all-rows-16-instrument",
+      "scope": {
+        "column": "comment[instrument]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-192",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "publication",
+        "raw-header"
+      ],
+      "evidence": "The record does not name the acquisition mode; \"Data were searched using xQuest in ion-tag mode\" on precursor-selected MS2 spectra is data-dependent acquisition, and the RAW method headers carry a CID MS2 activation for the same runs. Nothing in the sources describes DIA.",
+      "locators": {
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph",
+        "raw-header": "activation type CID for MS2, no DIA method"
+      },
+      "id": "all-rows-17-proteomics_data_acquisition_method",
+      "scope": {
+        "column": "comment[proteomics data acquisition method]",
+        "basis": "inferred",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-192",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "publication",
+        "pride"
+      ],
+      "evidence": "\"samples were reduced, alkylated, and digested with trypsin\"; the deposit sampleProcessingProtocol likewise names trypsin, and no second enzyme is described (single comment[cleavage agent details], no co-digestion).",
+      "locators": {
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph",
+        "pride": "sampleProcessingProtocol: \"digested with trypsin\""
+      },
+      "id": "all-rows-18-cleavage_agent_details",
+      "scope": {
+        "column": "comment[cleavage agent details]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "comment[dissociation method] rows 1-192",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": [
+        "raw-header",
+        "publication"
+      ],
+      "evidence": "The Thermo RAW method headers of the deposited runs report activation type CID (prefill header extraction, ambiguous=false); the manuscript names no other fragmentation method (no HCD/ETD statement).",
+      "locators": {
+        "raw-header": "ActivationType = CID"
+      },
+      "id": "all-rows-19-dissociation_method",
+      "scope": {
+        "column": "comment[dissociation method]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "comment[precursor mass tolerance] rows 1-192",
+      "value": "10 ppm",
+      "source_ids": [
+        "publication"
+      ],
+      "evidence": "\"Data were searched using xQuest in ion-tag mode with a precursor mass tolerance of 10 ppm.\"",
+      "locators": {
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph"
+      },
+      "id": "all-rows-20-precursor_mass_tolerance",
+      "scope": {
+        "column": "comment[precursor mass tolerance]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "comment[fragment mass tolerance] rows 1-192",
+      "value": "0.2 Da",
+      "source_ids": [
+        "publication"
+      ],
+      "evidence": "\"For matching of fragment ions, tolerances of 0.2 Da for common ions and 0.3 Da for crosslink ions were applied.\" The 0.2 Da common-ion tolerance is written; the 0.3 Da crosslink-ion tolerance cannot be expressed in the single-valued column (see limitations).",
+      "locators": {
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph"
+      },
+      "id": "all-rows-21-fragment_mass_tolerance",
+      "scope": {
+        "column": "comment[fragment mass tolerance]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "comment[reduction reagent] rows 1-192",
+      "value": "not available",
+      "source_ids": [
+        "publication"
+      ],
+      "evidence": "The digest step is described only as \"samples were reduced, alkylated, and digested with trypsin\"; the reducing agent is not named (DTT appears only in purification/storage buffers, before crosslinking), so no reagent is asserted.",
+      "locators": {
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph"
+      },
+      "id": "all-rows-22-reduction_reagent",
+      "scope": {
+        "column": "comment[reduction reagent]",
+        "basis": "inferred",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "comment[alkylation reagent] rows 1-192",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "pride",
+        "publication"
+      ],
+      "evidence": "The deposit identifiedPTMStrings list \"iodoacetamide derivatized residue\" (carbamidomethylation), matching the \"alkylated\" step of the methods; the search fixes carbamidomethyl cysteine.",
+      "locators": {
+        "pride": "identifiedPTMStrings: [\"iodoacetamide derivatized residue\"]"
+      },
+      "id": "all-rows-23-alkylation_reagent",
+      "scope": {
+        "column": "comment[alkylation reagent]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "comment[modification parameters] (first column) rows 1-192",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Carbamidomethyl cysteine is the only modification in the deposit identifiedPTMStrings and the only fixed modification of the xQuest search; the two further comment[modification parameters] columns hold the SILAC heavy labels of the SILAC runs and \"not applicable\" on the label-free runs.",
+      "locators": {
+        "pride": "identifiedPTMStrings: [\"iodoacetamide derivatized residue\"]"
+      },
+      "id": "all-rows-24-modification_parameters",
+      "scope": {
+        "column": "comment[modification parameters]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "comment[modification parameters] (second and third columns) of the 48 SILAC runs (96 channel rows); \"not applicable\" on the 96 label-free rows",
+      "value": "NT=Label:2H(4);AC=UNIMOD:481;TA=K;MT=Variable | NT=Label:13C(6)15N(4);AC=UNIMOD:267;TA=R;MT=Variable",
+      "source_ids": [
+        "publication",
+        "tables"
+      ],
+      "evidence": "\"an E. coli strain auxotrophic for arginine and lysine was used to incorporate 4,4,5,5-deuterated lysine (K + 4.025108 Da) and 13C6/15N4-labeled arginine (R + 10.00826 Da)\"; K+4.025108 Da = 2H(4) on K (UNIMOD:481) and R+10.00826 Da = 13C(6)15N(4) on R (UNIMOD:267), the heavy channel of the six SILAC samples (Tables S9/S10).",
+      "locators": {
+        "publication": "SILAC paragraph of the methods"
+      }
+    },
+    {
+      "location": "comment[label] of the 96 rows whose data files start with F1711 or F1801",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "tables"
+      ],
+      "evidence": "The deposit quantificationMethods say label free and Tables S1/S2/S3/S11 (static q-XL-MS and structural sets) come from unlabelled samples; the label-free runs are those of samples E6AP-R1..R3, E6AP-E6-R1..R3, E6AP-E6L50E-R1..R3 and E6AP-E6-p53-R1..R3.",
+      "locators": {
+        "pride": "quantificationMethods: [\"Label free\"]"
+      }
+    },
+    {
+      "location": "comment[label] of the 48 light rows of the F1706/F1709 data files",
+      "value": "SILAC light",
+      "source_ids": [
+        "publication",
+        "tables"
+      ],
+      "evidence": "The six SILAC samples (Tables S9/S10) are 1:1 mixtures of light and heavy E6AP proteoforms, so each SILAC run carries one light-channel row per data file; both channels of a file belong to the one source name of that sample and are told apart by comment[label] and by the assay name.",
+      "locators": {
+        "publication": "SILAC paragraph; \"light lysine/arginine\""
+      }
+    },
+    {
+      "location": "comment[label] of the 48 heavy rows of the F1706/F1709 data files",
+      "value": "SILAC heavy",
+      "source_ids": [
+        "publication",
+        "tables"
+      ],
+      "evidence": "The heavy channel of the same 1:1 SILAC mixtures; heavy lysine/arginine were incorporated into one of the two proteoforms mixed before crosslinking. The heavy row shares the source name of its light row (one sample per biological replicate), the channel being carried by comment[label] and the assay name.",
+      "locators": {
+        "publication": "SILAC paragraph"
+      }
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-192",
+      "value": "1, 1, 2, 2, 3, 3, 4, 4 (fraction 1-4 per sample)",
+      "source_ids": [
+        "publication",
+        "deposit-files",
+        "tables"
+      ],
+      "evidence": "Each sample has eight runs and the methods state only that the digest was separated by SEC 'prior to LC-MS/MS' without a fraction count. The four-fraction/duplicate reading is confirmed on the deposited xQuest tables: within every sample the eight runs form four consecutive pairs whose per-file spectrum counts are close and whose neighbours are far apart (e.g. Table S1 replicate III: 7, 5, 21, 35, 99, 131, 161, 173 spectra for F1711_sailerc_036-043; Table S2 replicate III: 9, 9, 21, 33, 139, 153, 271, 255; Table S3 replicate III: 7, 5, 49, 39, 109, 179, 231, 231). Which pair is fraction 1 cannot be told from the deposit, so the pairs are numbered in ascending run order.",
+      "locators": {
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph",
+        "tables": "per-file spectrum counts of Tables S1-S3, S9-S11 (Spectrum column of all 18 deposited xlsx tables)"
+      }
+    },
+    {
+      "location": "comment[technical replicate] rows 1-192",
+      "value": "1, 2 (3 for F1711_sailerc_264)",
+      "source_ids": [
+        "publication",
+        "deposit-files",
+        "tables"
+      ],
+      "evidence": "'each of these was measured with technical duplicates' - the two runs of a fraction pair are technical replicates 1 and 2 in ascending run number; which run of a pair is 1 is not stated by any source. F1711_sailerc_264.raw is confirmed by Table S3 (E6AP-E6L50E biological replicate I, which lists F1711_sailerc_079, 080, 081, 083, 084, 085, 086 and 264) as the run of that sample outside the regular numbering; it is annotated as a third injection of fraction 1. F1711_sailerc_268.raw appears in none of the 18 deposited xlsx tables and is placed at technical replicate 2 of fraction 2 of the same sample from its day and numbering only (see limitations).",
+      "locators": {
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph",
+        "tables": "Table S3 (xlsx) Spectrum column; absence checked in all 18 deposited xlsx tables"
+      }
+    },
+    {
+      "location": "comment[fractionation method] rows 1-192",
+      "value": "NT=Size-exclusion chromatography (SEC);AC=PRIDE:0000557",
+      "source_ids": [
+        "publication"
+      ],
+      "evidence": "\"Digested peptides were separated from the solution and retained by a solid phase extraction system (SepPak, Waters), and then separated by size exclusion chromatography prior to liquid chromatography (LC)-MS/MS analysis\"; the methods also speak of \"the chromatographic peaks ... for each fraction\".",
+      "locators": {
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph"
+      },
+      "id": "all-rows-31-fractionation_method",
+      "scope": {
+        "column": "comment[fractionation method]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "comment[chemical cross-linking coupled with ms] rows 1-192",
+      "value": "cross-linking mass spectrometry",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "The deposit lists the experiment type \"Chemical cross-linking coupled with mass spectrometry proteomics\" (PRIDE:0000430) and every run is a crosslinked sample.",
+      "locators": {
+        "pride": "experimentTypes: [\"Chemical cross-linking coupled with mass spectrometry proteomics\"]"
+      },
+      "id": "all-rows-32-chemical_cross-linking_coupled_with_ms",
+      "scope": {
+        "column": "comment[chemical cross-linking coupled with ms]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "comment[cross-linker] rows 1-192",
+      "value": "NT=DSS;AC=XLMOD:02001",
+      "source_ids": [
+        "publication"
+      ],
+      "evidence": "\"~100 ug of E6AP were crosslinked by addition of H12/D12 DSS (Creative Molecules)\"; the isotopically coded H12/D12 mixture is the DSS reagent (light DSS, XLMOD:02001, and DSS-d12, XLMOD:02003); the single-valued column carries DSS.",
+      "locators": {
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph"
+      },
+      "id": "all-rows-33-cross-linker",
+      "scope": {
+        "column": "comment[cross-linker]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "comment[crosslinker to protein ratio] rows 1-192",
+      "value": "150:1",
+      "source_ids": [
+        "publication"
+      ],
+      "evidence": "The methods give the reagent dose \"a ratio of 1.5 nmol/1 ug protein\". E6AP is a ~100 kDa protein, so 1 ug is ~10 pmol and 1.5 nmol/10 pmol is a ~150-fold molar excess; comment[crosslinker to protein ratio] only accepts an integer ratio of the form X:Y, so 150:1 is the derived molar ratio and 1.5 nmol/ug is the stated dose.",
+      "locators": {
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph"
+      },
+      "id": "all-rows-34-crosslinker_to_protein_ratio",
+      "scope": {
+        "column": "comment[crosslinker to protein ratio]",
+        "basis": "inferred",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "comment[crosslink enrichment method] rows 1-192",
+      "value": "NT=size-exclusion chromatography;AC=MS:1003580",
+      "source_ids": [
+        "publication"
+      ],
+      "evidence": "The crosslinked peptides were separated from the linear peptides by the SEC step described before LC-MS/MS; no affinity or SCX enrichment is described.",
+      "locators": {
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph"
+      },
+      "id": "all-rows-35-crosslink_enrichment_method",
+      "scope": {
+        "column": "comment[crosslink enrichment method]",
+        "basis": "inferred",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "comment[quenching reagent] rows 1-192",
+      "value": "ammonium bicarbonate",
+      "source_ids": [
+        "publication"
+      ],
+      "evidence": "\"After quenching by addition of ammonium bicarbonate to a final concentration of 50 mM, samples were reduced, alkylated, and digested with trypsin.\"",
+      "locators": {
+        "publication": "Methods, \"Complexes were crosslinked and measured essentially as described\" paragraph"
+      },
+      "id": "all-rows-36-quenching_reagent",
+      "scope": {
+        "column": "comment[quenching reagent]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 192
+      }
+    },
+    {
+      "location": "comment[sdrf version] rows 1-192",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "SDRF-Proteomics specification version 2.0.0: the file validates against the 2.0.0 templates and declares v2.0.0.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc :spec-version:"
+      }
+    },
+    {
+      "location": "comment[sdrf annotation tool] rows 1-192",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The SDRF was generated by sdrf-tools 0.1.0 from samples.tsv/technical.tsv/runs.tsv (sdrf-tools build) with the templates pinned to ms-proteomics@2.0.0, human@1.1.0, crosslinking@1.0.0.",
+      "locators": {
+        "spec": "tools.__version__ = 0.1.0"
+      }
+    },
+    {
+      "location": "comment[sdrf template] rows 1-192",
+      "value": "NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0 | NT=crosslinking;VV=v1.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Template pins taken from spec/sdrf-proteomics/sdrf-templates/templates.yaml (latest released versions: base 2.0.0, sample-metadata 2.0.0, ms-proteomics 2.0.0, human 1.1.0, crosslinking 1.0.0).",
+      "locators": {
+        "spec": "templates.yaml"
+      }
+    },
+    {
+      "location": "comment[data file] rows 1-192",
+      "value": "one deposited run per row (144 distinct RAW files)",
+      "source_ids": [
+        "deposit-files",
+        "tables"
+      ],
+      "evidence": "Every row names one RAW file of the deposit file list; the 144 deposited RAW files are each claimed (96 label-free rows, 48 SILAC files as two channel rows); the deposited tables name the same files in their Spectrum column.",
+      "locators": {
+        "deposit-files": "files list of PXD010002",
+        "tables": "Spectrum column of Tables S1-S11"
+      }
+    }
+  ],
+  "limitations": [
+    "characteristics[organism] is single-valued (sample-metadata 2.0.0, no multiple values): the six E6-containing samples (E6AP-E6-R1..R3, E6AP-E6L50E-R1..R3, E6AP-E6-p53-R1..R3, SILAC-E6AP-E6-R1..R3) also contain Human papillomavirus type 16 E6 (NCBITaxon:333760), which the deposit lists; it is named in characteristics[sample group] instead, and Homo sapiens is written because E6AP and p53 are the human proteins of every sample.",
+    "The reducing agent of the digest step is not stated (\"samples were reduced, alkylated, and digested with trypsin\"); DTT appears only in purification and storage buffers, so comment[reduction reagent] is \"not available\".",
+    "The number of SEC fractions is never stated. comment[fraction identifier] and comment[technical replicate] are inferred from the eight-run structure of every sample, from RAW file sizes measured for all 144 files, and from the per-file crosslink counts of the deposited xQuest tables.",
+    "F1711_sailerc_069.raw (E6AP-E6 rep II) and F1711_sailerc_082.raw (E6AP-E6L50E rep I) appear in the deposited xQuest tables but are not deposited; the two fractions they would fill therefore have a single deposited run.",
+    "F1711_sailerc_264.raw and F1711_sailerc_268.raw lie outside the regular run numbering. 264 is listed in Table S3 (E6AP-E6L50E rep I) and is annotated as a third technical replicate of fraction 1; 268 appears in no deposited result table and is annotated as technical replicate 2 of fraction 2 of the same sample purely from its day and numbering.",
+    "comment[collision energy] is omitted: neither the record, the manuscript nor the prefill header extraction gives an NCE or eV value for the CID MS2 method.",
+    "The search uses 0.2 Da for common ions and 0.3 Da for crosslink ions; only the common-ion tolerance fits the single-valued comment[fragment mass tolerance] cell.",
+    "The deposit quantificationMethods say \"Label free\" while six of the eighteen samples are SILAC (light/heavy 1:1) experiments; comment[label] therefore holds label free sample, SILAC light and SILAC heavy on different rows, and parse_sdrf convert-openms refuses the mixed file (quantms requires one labeling method per SDRF).",
+    "comment[crosslinker concentration] is omitted: the DSS stock concentration is not given in the record or the manuscript.",
+    "Crosslinker labelling: the samples were crosslinked with the H12/D12 (equimolar light/dark) DSS mixture; the single comment[cross-linker] cell carries DSS (XLMOD:02001).",
+    "The light and heavy channels of each SILAC sample now share one source name (SILAC-<group>-R<n>) and are told apart by comment[label] and by the channel-suffixed assay name; the pipeline's channel message 'duplicate modification: 96 row(s) carry the same modification in two columns' does not hold on the cells: the two SILAC label modifications are distinct (UNIMOD:481 on K, UNIMOD:267 on R) and each is declared once, as the silac-label-mods pattern requires.",
+    "parse_sdrf convert-openms exits 1 on this file by design of the tool ('Convert SILAC and other labeling methods in separate SDRF files'): the deposit really contains 96 label-free and 96 SILAC channel rows, and quantms requires one labelling method per SDRF. Not an annotation error; the label-free rows convert."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[fraction identifier]",
+      "status": "checked",
+      "reason": "The methods never state how many SEC fractions were collected; the four-fraction reading is inferred from RAW file sizes that pair on consecutive run numbers and from per-file crosslink counts that pair the same way.",
+      "resolution": "Re-checked against all 18 deposited xlsx result tables in this revision: inside every sample the eight runs form four consecutive pairs with close per-file spectrum counts and clearly separated neighbours, so the four-fraction x two-injection structure holds. Which pair is fraction 1 and which is fraction 4 is still not stated, so the pairs keep the ascending run order.",
+      "candidate_sources": [
+        "evidence/manuscript.txt methods paragraph",
+        "deposited xlsx result tables Table S1-S3, S9-S11 (Spectrum column per file)",
+        "evidence/files.json (RAW file sizes)"
+      ]
+    },
+    {
+      "column": "comment[technical replicate]",
+      "status": "open",
+      "reason": "Which run of a fraction pair is replicate 1 and which is 2 cannot be told from the deposit; ascending run number was used.",
+      "resolution": "Not resolvable from the evidence available: no source gives acquisition order, and the RAW files were not downloaded. Left as inferred.",
+      "candidate_sources": [
+        "deposited xQuest/xTract files (raw_file column)",
+        "Thermo RAW acquisition timestamps"
+      ]
+    },
+    {
+      "column": "comment[technical replicate]",
+      "status": "checked",
+      "reason": "F1711_sailerc_264.raw and F1711_sailerc_268.raw have no fraction/replicate statement anywhere in the deposit; 264 is assigned to fraction 1 (size and crosslink count match) and 268 to fraction 2 of the E6AP-E6L50E rep I sample.",
+      "resolution": "264 is confirmed: it is listed in the E6AP-E6L50E biological replicate I table (Table S3, with F1711_sailerc_079-086), as a run of a sample that otherwise numbers 079-106. 268 is listed in none of the 18 deposited xlsx tables, so its fraction/technical-replicate placement stays inferred from its day and numbering and is recorded as a limitation.",
+      "candidate_sources": [
+        "deposited xlsx result tables Table S3 (Spectrum column)",
+        "evidence/files.json",
+        "Thermo RAW acquisition timestamps"
+      ]
+    },
+    {
+      "column": "comment[crosslinker to protein ratio]",
+      "status": "open",
+      "reason": "The methods state the dose 1.5 nmol/1 ug protein, not a molar ratio; 150:1 assumes the ~100 kDa E6AP concentration implied by \"1 ug protein\" and the column only accepts integer X:Y values.",
+      "resolution": "Checked and kept: 1 ug of a 100 kDa protein is ~10 pmol, so 1.5 nmol/10 pmol = 150:1; the assumption is E6AP's mass (852 aa, UniProt Q05086) and is stated in the claim. No source states a molar ratio, so the value stays inferred.",
+      "candidate_sources": [
+        "evidence/manuscript.txt crosslinking sentence",
+        "E6AP molecular weight (UniProt Q05086)"
+      ]
+    },
+    {
+      "column": "comment[proteomics data acquisition method]",
+      "status": "open",
+      "reason": "Data-dependent acquisition is not stated in the record or the manuscript; it is inferred from the xQuest ion-tag MS2 workflow and the CID MS2 method in the RAW headers.",
+      "resolution": "Not resolvable from the text sources available in this revision: the manuscript names no acquisition mode and no RAW header is part of the evidence directory. The value stays inferred and is listed as a limitation.",
+      "candidate_sources": [
+        "evidence/manuscript.txt xQuest sentence",
+        "Thermo RAW method headers"
+      ]
+    }
+  ]
+}

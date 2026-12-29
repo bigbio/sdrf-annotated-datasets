@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD047647.sdrf.tsv",
+  "artifact_sha256": "579f9b2aad1b018ea33216a37f446ea9411093256d981128af5e8e873e5d8b08",
+  "dataset": "PXD047647",
+  "sources": [
+    {
+      "id": "pride-record",
+      "kind": "repository",
+      "location": "evidence/pride.json (PRIDE project PXD047647, https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD047647)",
+      "sha256": "bd4fefc584dc66dfb8929b8f32f02791c1e11b3d8118e8ba261574ede87410b1"
+    },
+    {
+      "id": "file-list",
+      "kind": "repository",
+      "location": "evidence/files.json (PRIDE file list of PXD047647)",
+      "sha256": "35e9c49e984ec59592d2f0f10b4874775ba1cbc37f6f48161c18ec7f3d6d8326"
+    },
+    {
+      "id": "design-file",
+      "kind": "supplementary",
+      "location": "evidence/Samples.xlsx (deposited PRIDE file https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/04/PXD047647/Samples.xlsx, sheet 'Sheet1')",
+      "sha256": "00dffcc5c640fcd659557ea3cb8435c7c85388c461971f27f3e58df1dc08bbfa"
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt (Europe PMC abstract of DOI 10.1016/j.vetpar.2024.110188, PMID 38653059; abstract only, no open full text)",
+      "sha256": "70cc66fce59d1b7b1868311fa93092d11b1f9ca039810bdeda32a0b9a218fb4c"
+    },
+    {
+      "id": "sdrf-spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc line 12 (:spec-version: 2.0.0) and spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+    },
+    {
+      "id": "sdrf-tools",
+      "kind": "annotation-tool",
+      "location": "/opt/sdrf-skills/tools/__init__.py (__version__ = \"0.1.0\")"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name, rows 1-40",
+      "value": "egzosomi_1 ... egzosomi_29: one source name per dog, each with its two SEC-fraction runs",
+      "source_ids": [
+        "design-file",
+        "file-list"
+      ],
+      "evidence": "Samples.xlsx 'Sample name ' lists the sample stems egzosomi_<dog>_<2|3> in two blocks (20 healthy-group runs, 20 Babesia-group runs); every deposited run file is named after one of those stems, so the fraction-2 and fraction-3 runs of a dog share one source name.",
+      "id": "source-names",
+      "locators": {
+        "design-file": "Sheet1, column 'Sample name '",
+        "file-list": "files[] (40 .raw names)"
+      }
+    },
+    {
+      "location": "characteristics[sample type], rows 1-40",
+      "value": "study sample",
+      "source_ids": [
+        "pride-record",
+        "design-file"
+      ],
+      "evidence": "The 40 runs are the serum-EV samples the study compares (projectDescription: '15 healthy dogs and 15 dogs naturally infected with B. canis'); the deposit names no control, reference, carrier, calibration, pooled or blank role for them, so all rows are study samples.",
+      "id": "sample-type",
+      "locators": {
+        "pride-record": "projectDescription",
+        "design-file": "Sheet1 'Sample group' (Healthy | Babesia canis)"
+      }
+    },
+    {
+      "location": "characteristics[organism], rows 1-40",
+      "value": "Canis lupus familiaris",
+      "source_ids": [
+        "pride-record",
+        "file-list"
+      ],
+      "evidence": "pride.json organisms: NEWT:9615 'Canis familiaris (dog) (canis lupus familiaris)'; the deposit's FASTA is 'Canis lupus familiaris'. The SDRF carries the exact NCBITaxon label 'Canis lupus familiaris' (same accession, NCBITaxon:9615) because parse_sdrf validate-sdrf rejects the synonym 'Canis familiaris' given in the prefill; the accession is unchanged.",
+      "id": "organism",
+      "locators": {
+        "pride-record": "organisms[0]; dataProcessingProtocol 'database search against Canis lupus familiaris'"
+      }
+    },
+    {
+      "location": "characteristics[organism part], rows 1-40",
+      "value": "blood serum",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "sampleProcessingProtocol: 'EVs isolated from 10 serum samples per group'; sampleAttributes organism part = BTO:0000133 blood serum (and GO:1903561 extracellular vesicle). The anatomical source of the analysed material, blood serum, is written; the EV nature is recorded by comment[fractionation method] and in uncertainties.",
+      "id": "organism-part",
+      "locators": {
+        "pride-record": "sampleAttributes organism part; sampleProcessingProtocol sentence 1"
+      }
+    },
+    {
+      "location": "characteristics[biological replicate], rows 1-40",
+      "value": "1-10 within each disease group",
+      "source_ids": [
+        "design-file"
+      ],
+      "evidence": "Samples.xlsx lists the dogs of each group in a fixed order (Healthy: egzosomi_1,2,3,4,5,6,7,15,17,18; Babesia canis: egzosomi_8,9,10,12,24,25,26,27,28,29). The integer is the dog's position within its group, so the 10 dogs of a group carry 1-10 and no source name carries two values.",
+      "id": "biological-replicate",
+      "locators": {
+        "design-file": "Sheet1 'Sample group' blocks, top to bottom"
+      }
+    },
+    {
+      "location": "characteristics[disease], rows 1-40",
+      "value": "normal (rows 1-20); babesiosis (rows 21-40)",
+      "source_ids": [
+        "design-file",
+        "pride-record"
+      ],
+      "evidence": "Samples.xlsx assigns each sample stem to group 'Healthy' or 'Babesia canis'; rows 1-20 are the Healthy stems (egzosomi_1..18 subset) and rows 21-40 the infected stems (egzosomi_8..29). pride.json diseases: babesiosis (DOID:9643). The healthy arm carries the reserved word 'normal' (PATO:0000461).",
+      "id": "disease",
+      "locators": {
+        "design-file": "Sheet1 'Sample group': Healthy -> egzosomi_1_2 ... egzosomi_18_3; Babesia canis -> egzosomi_8_2 ... egzosomi_29_3",
+        "pride-record": "diseases[0] DOID:9643 babesiosis"
+      }
+    },
+    {
+      "location": "factor value[disease], rows 1-40",
+      "value": "normal (rows 1-20); babesiosis (rows 21-40)",
+      "source_ids": [
+        "design-file",
+        "pride-record"
+      ],
+      "evidence": "Mirrors characteristics[disease]. The compared variable of the study is the disease status (healthy vs B. canis-infected dogs); projectDescription: 'we hypothesized that there will be a difference in ... profiles of luminal proteins between the two experimental groups'. convert-openms reports 2 conditions with 20 files each.",
+      "id": "factor-disease",
+      "locators": {
+        "design-file": "Sheet1 'Sample group'",
+        "pride-record": "projectDescription"
+      }
+    },
+    {
+      "location": "assay name, rows 1-40",
+      "value": "egzosomi_<dog>_<fraction> (the run file stem)",
+      "source_ids": [
+        "file-list"
+      ],
+      "evidence": "sdrf-tools build derives assay name from the data-file stem; each run file is its own assay and the two fractions of a dog have distinct assay names while sharing the source name.",
+      "id": "assay-name",
+      "locators": {
+        "file-list": "files[]"
+      }
+    },
+    {
+      "location": "technology type, rows 1-40",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "pride-record",
+        "sdrf-spec"
+      ],
+      "evidence": "The template supplies the value. pride.json experimentTypes: PRIDE:0000428 Bottom-up proteomics; sampleProcessingProtocol describes nano-LC-MS/MS on a Q Exactive Plus.",
+      "id": "technology-type",
+      "locators": {
+        "pride-record": "experimentTypes[0]; sampleProcessingProtocol"
+      }
+    },
+    {
+      "location": "comment[data file], rows 1-40",
+      "value": "the 40 deposited .raw names (egzosomi_<dog>_<fraction>.raw, and egzosomi_292.raw / egzosomi_293.raw for dog 29)",
+      "source_ids": [
+        "file-list",
+        "design-file"
+      ],
+      "evidence": "files.json files[] holds exactly the 40 vendor RAW names and every one is claimed once. The design file names dog 29's runs egzosomi_29_2 / egzosomi_29_3 while the deposited RAW files are egzosomi_292.raw / egzosomi_293.raw (the same runs, named without the second underscore; their PD exports are still called egzosomi_29_2_*.txt / egzosomi_29_3_*.txt). No peak-list file (.mgf) is written.",
+      "id": "data-file",
+      "locators": {
+        "file-list": "files[]; other_files[] contains egzosomi_29_2_PeptideGroups.txt",
+        "design-file": "Sheet1 last two rows: egzosomi_29_2, egzosomi_29_3"
+      }
+    },
+    {
+      "location": "comment[sdrf version], rows 1-40",
+      "value": "v2.0.0",
+      "source_ids": [
+        "sdrf-spec"
+      ],
+      "evidence": "spec/sdrf-proteomics/README.adoc line 12: ':spec-version: 2.0.0'.",
+      "id": "sdrf-version",
+      "locators": {
+        "sdrf-spec": "README.adoc:12"
+      }
+    },
+    {
+      "location": "comment[sdrf template], rows 1-40",
+      "value": "NT=ms-proteomics;VV=v2.0.0 | NT=sample-metadata;VV=v2.0.0 | NT=vertebrates;VV=v1.1.0",
+      "source_ids": [
+        "sdrf-spec"
+      ],
+      "evidence": "Templates passed to sdrf-tools build and pinned to their released 'latest' in spec/sdrf-proteomics/sdrf-templates/templates.yaml: ms-proteomics 2.0.0, sample-metadata 2.0.0 (core), vertebrates 1.1.0 (non-human vertebrate sample template, the dog is a non-human mammal).",
+      "id": "sdrf-template",
+      "locators": {
+        "sdrf-spec": "templates.yaml: ms-proteomics latest 2.0.0, sample-metadata latest 2.0.0, vertebrates latest 1.1.0"
+      }
+    },
+    {
+      "location": "comment[sdrf annotation tool], rows 1-40",
+      "value": "sdrf-tools v0.1.0",
+      "source_ids": [
+        "sdrf-tools"
+      ],
+      "evidence": "The tables samples.tsv/technical.tsv were written from the evidence and sdrf-tools build (version 0.1.0) produced the SDRF.",
+      "id": "annotation-tool",
+      "locators": {
+        "sdrf-tools": "tools/__init__.py:3"
+      }
+    },
+    {
+      "location": "comment[proteomics data acquisition method], rows 1-40",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "sampleProcessingProtocol: 'Peptide concentrating (trapping) and desalting, nano-LC-MS/MS analysis and Top8 data-dependent acquisition (DDA) in a positive ion mode were performed.' The sheet's pattern match 'data-dependent' is confirmed by that sentence.",
+      "id": "acquisition",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol, sentence starting 'Peptide concentrating (trapping)'"
+      }
+    },
+    {
+      "location": "comment[instrument], rows 1-40",
+      "value": "NT=Q Exactive Plus;AC=MS:1002634",
+      "source_ids": [
+        "pride-record",
+        "publication"
+      ],
+      "evidence": "sampleProcessingProtocol: 'UltiMate 3000 RSLCnano system ... coupled to the high resolution Q Exactive Plus Hybrid Quadrupole-Orbitrap mass spectrometer (Thermo Fisher Scientific, Bremen, Germany) was used.' DISAGREEMENT: the project's instrument dropdown (pride.json instruments[0]) says 'Q Exactive HF' (MS:1002523) and the prefill repeated it. The RAW header could not be read: egzosomi_1_2.raw is 788736488 bytes (HTTP Content-Length), over the 524288000-byte download limit, so per the precedence rule the record's own protocol prose (Q Exactive Plus) was used and the dropdown disagreement is recorded here and in uncertainties.",
+      "id": "instrument",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol vs instruments[0]",
+        "publication": "title/abstract (instrument not stated in the abstract)"
+      }
+    },
+    {
+      "location": "comment[cleavage agent details], rows 1-40",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "sampleProcessingProtocol: 'Trypsin solution (Promega, Madison, WI, USA, enzyme-to-protein ratio 1:35, v/v) was added. Digestion was overnight at 37 C.' dataProcessingProtocol: 'Two trypsin missed cleavage sites were permitted'. Single enzyme, no co-digestion is described; the sheet's pattern match is confirmed.",
+      "id": "cleavage-agent",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol (trypsin); dataProcessingProtocol (missed cleavages)"
+      }
+    },
+    {
+      "location": "comment[label], rows 1-40",
+      "value": "label free sample",
+      "source_ids": [
+        "pride-record",
+        "file-list"
+      ],
+      "evidence": "Neither the protocols nor the title name TMT, iTRAQ or SILAC, and no channel map exists; the per-run Proteome Discoverer exports (one PeptideGroups.txt per raw file) and the plain intensity comparison also indicate label-free data. 'label free sample' is the permitted value of comment[label] for an unlabelled run (PSI-MS MS:1002038).",
+      "id": "label",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol / dataProcessingProtocol (no labelling reagent); identifiedPTMStrings has no reporter-ion modification",
+        "file-list": "other_files[]: one PeptideGroups.txt per raw file"
+      }
+    },
+    {
+      "location": "comment[fraction identifier], rows 1-40",
+      "value": "2 (fraction-2 runs) and 3 (fraction-3 runs)",
+      "source_ids": [
+        "pride-record",
+        "design-file"
+      ],
+      "evidence": "sampleProcessingProtocol: 'For each sample we have collected 2 SEC fractions (2 and 3) following the protocol from Izon.' The trailing token of each run name / Samples.xlsx stem (_2, _3) is the SEC fraction, so the nominal fraction is 2 or 3, not a row counter.",
+      "id": "fraction-identifier",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol sentence 2",
+        "design-file": "Sheet1 stems egzosomi_*_2 / egzosomi_*_3"
+      }
+    },
+    {
+      "location": "comment[dissociation method], rows 1-40",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422 (HCD)",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "sampleProcessingProtocol: 'HCD fragmentation was completed at a step collision energy (29% and 35% NCE) with a resolution of 17,500 and AGC target: 2x10^5.' HCD is beam-type collision-induced dissociation; the prefill carried no dissociation method, so it is taken from this sentence. The MS accession is used because sdrf-tools check requires an MS term for this column (PRIDE:0000590 'HCD' is reported as a wrong-ontology term).",
+      "id": "dissociation-method",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol, sentence starting 'HCD fragmentation'"
+      }
+    },
+    {
+      "location": "comment[fractionation method], rows 1-40",
+      "value": "NT=Size-exclusion chromatography (SEC);AC=PRIDE:0000557",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "projectDescription: 'isolated small EVs (< 200 nm) from the serum of ... dogs ... using size-exclusion chromatography (fraction 2 and 3 per each sample)'; samples were separated by SEC before LC-MS/MS.",
+      "id": "fractionation-method",
+      "locators": {
+        "pride-record": "projectDescription; sampleProcessingProtocol sentence 2"
+      }
+    },
+    {
+      "location": "comment[precursor mass tolerance], rows 1-40",
+      "value": "10 ppm",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "dataProcessingProtocol: 'Two trypsin missed cleavage sites were permitted; precursor and fragment mass tolerances were fixed to be 10 ppm and 0.02 Da, respectively.' The first value of the 'X and Y, respectively' pair belongs to the precursor.",
+      "id": "precursor-tolerance",
+      "locators": {
+        "pride-record": "dataProcessingProtocol"
+      }
+    },
+    {
+      "location": "comment[fragment mass tolerance], rows 1-40",
+      "value": "0.02 Da",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "Same sentence: 'precursor and fragment mass tolerances were fixed to be 10 ppm and 0.02 Da, respectively' - the second value (0.02 Da) is the fragment tolerance. The sheet's pattern match reported '10 ppm' for the fragment, which is the precursor value of that sentence and is therefore not used here.",
+      "id": "fragment-tolerance",
+      "locators": {
+        "pride-record": "dataProcessingProtocol"
+      }
+    },
+    {
+      "location": "comment[modification parameters] (3 columns), rows 1-40",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Deamidated;AC=UNIMOD:7;TA=N,Q;MT=Variable",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "dataProcessingProtocol: 'Carbamidomethyl (C) was selected as fixed peptide modification, and oxidation (M) and deamidation (N and Q) as dynamic modifications.' The sample processing protocol confirms the chemistry (iodoacetamide alkylation, DTT reduction). These are the search modifications; the PRIDE identifiedPTMStrings (monohydroxylated/deamidated/iodoacetamide derivatized residue) are the same three chemistries in PSI-MOD spelling.",
+      "id": "modifications",
+      "locators": {
+        "pride-record": "dataProcessingProtocol; sampleProcessingProtocol (DTT, iodoacetamide)"
+      }
+    },
+    {
+      "location": "comment[ms2 mass analyzer], rows 1-40",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "sampleProcessingProtocol: 'HCD fragmentation was completed at a step collision energy ... with a resolution of 17,500' - an Orbitrap (MS2) resolution on the Q Exactive Plus, i.e. the fragments were measured in the orbitrap.",
+      "id": "ms2-analyzer",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol, HCD sentence"
+      }
+    },
+    {
+      "location": "comment[ms1 scan range], rows 1-40",
+      "value": "350.0m/z-1800.0m/z",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "sampleProcessingProtocol: 'The mass spectrometer operated in a full MS scan mode (m/z range 350.0 - 1800.0) with a mass resolution 70,000'.",
+      "id": "ms1-scan-range",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol, full MS scan sentence"
+      }
+    }
+  ],
+  "limitations": [
+    "No RAW file was downloaded: egzosomi_1_2.raw is 788736488 bytes (HTTP Content-Length), above the 524288000-byte limit, so the instrument was not confirmed from a RAW header.",
+    "The publication full text is not open (Europe PMC abstract only, DOI 10.1016/j.vetpar.2024.110188, PMID 38653059); every method value comes from the PRIDE sample-processing and data-processing protocols, which the submitter wrote.",
+    "No search-parameter file (mqpar.xml / fragger.params / PD .pdResult / .msf) is deposited - only per-run Proteome Discoverer exports (.mgf, _Peptides.txt, _PeptideGroups.txt, _ProteinGroups.txt) - so the search settings were taken from dataProcessingProtocol prose, not from a parameter export.",
+    "comment[collision energy] is omitted: the runs used a stepped collision energy of 29% and 35% NCE, and the single-valued column cannot hold two values.",
+    "comment[technical replicate] is omitted (SDRF 2.0.0: no placeholder 1). The two runs of a dog are its SEC fractions 2 and 3, not repeated injections, so no technical replicate exists; parse_sdrf and convert-openms emit the corresponding advisory warning.",
+    "characteristics[developmental stage] and characteristics[sex] are 'not available': the deposit and the abstract give no per-dog age or sex.",
+    "The 40 runs cover 20 of the 30 dogs mentioned in the project description ('15 healthy dogs and 15 dogs naturally infected'); the deposit states 'EVs isolated from 10 serum samples per group were used for EV characterization and proteomics', which matches the 20 x 2 runs.",
+    "Tables under evidence/ (pride.json, files.json, manuscript.txt, curated.txt) were prefetched; 'sdrf-tools curated' failed with HTTP 403 (rate limit), so no community-repository (existing annotation) comparison was possible."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[instrument]",
+      "reason": "The PRIDE instrument dropdown says 'Q Exactive HF' (MS:1002523) while the deposit's sample-processing protocol and the sheet's term match say 'Q Exactive Plus' (MS:1002634); the RAW header was not read (file over the download limit), which would settle it.",
+      "candidate_sources": "a deposited .raw header (egzosomi_1_2.raw, 788736488 bytes) or the full text of DOI 10.1016/j.vetpar.2024.110188 (Methods)"
+    },
+    {
+      "column": "characteristics[organism part]",
+      "reason": "The deposit lists two organism-part values, BTO:0000133 blood serum and GO:1903561 extracellular vesicle; only the anatomical source (blood serum) is written, the EV preparation being described by comment[fractionation method].",
+      "candidate_sources": "pride.json sampleAttributes / organismParts; projectDescription ('isolated small EVs from the serum')"
+    },
+    {
+      "column": "comment[chromatography duration]",
+      "reason": "The protocol gives a 120 min gradient plus 2 + 2 min and a 20 min re-equilibration but never states a total run time, so the optional column is left out.",
+      "candidate_sources": "pride.json sampleProcessingProtocol (gradient description); a RAW header would give the run time"
+    }
+  ]
+}

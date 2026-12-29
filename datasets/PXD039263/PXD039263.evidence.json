@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD039263.sdrf.tsv",
+  "dataset": "PXD039263",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD039263 (copy: evidence/pride.json)",
+      "sha256": "355186b5f6315e2dfd87e705355d00cb0420b6ec6579038219f9a6b0c4e48fae"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/11/PXD039263/ (file list: evidence/files.json)",
+      "sha256": "3fa032a34dfb28a35353efa16c83581dc0d07fa6f192aa431ae0ca15a8c7d7a3"
+    },
+    {
+      "id": "mqpar",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/11/PXD039263/mqpar.xml (copy: evidence/mqpar.xml)",
+      "sha256": "eec43aa0ebf5e21871a6f3352ac8154ed5d0a07853973cf439983f4a136e784d"
+    },
+    {
+      "id": "preprint",
+      "kind": "publication",
+      "location": "bioRxiv 10.1101/2023.04.03.535356 'Endosome dysfunction leads to gain-of-function TLR7 and human lupus' (PDF: evidence/biorxiv_2023.04.03.535356.pdf, text: evidence/biorxiv.txt)",
+      "sha256": "a3abbc1c34486fb5ac0f9a0e47d6cdc26f17a762dcda8d9d7c6f404f11d9177f"
+    },
+    {
+      "id": "europepmc",
+      "kind": "publication",
+      "location": "Europe PMC record for the preprint (PPR640465, doi 10.1101/2023.04.03.535356) and its published version (PMID 38207015, doi 10.1126/sciimmunol.adi9575)"
+    },
+    {
+      "id": "prefill",
+      "kind": "raw-file",
+      "location": "instrument method embedded in the deposited RAW files (Thermo header), as captured by the pipeline prefill: evidence/prefill.json",
+      "sha256": "073a1e1e30393efe83c7a666cbcd13acdf7f7665ae6a1c07b010d999453b7dfa"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4 and https://www.unimod.org/obo/unimod.obo via sdrf-tools ols/check (UBERON:0002371, CL:0000235, NCBITaxon:10090, MS:1002523, MS:1000422, MS:1001309, MS:1001251, PRIDE:0000312, PRIDE:0000627, PRIDE:0000561, PRIDE:0000609, PRIDE:0000600, UNIMOD:1/4/35)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "sdrf-skills spec/sdrf-proteomics (README.adoc spec version v2.0.0, sdrf-templates/templates.yaml: base/sample-metadata/ms-proteomics latest 2.0.0, vertebrates latest 1.1.0)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-name",
+      "location": "source name rows 1-80",
+      "value": "16 source names, 2105_Borcs7_Mph_1 ... 2405_Vector_Mph_4",
+      "source_ids": ["mqpar", "files"],
+      "evidence": "mqpar.xml <experiments> lists exactly 16 MaxQuant experiment names (8 Borcs7: 2105_1-4 and 2405_1-4; 8 Vector: 2105_1-4 and 2405_1-4) and maps each of the 80 deposited raw files to one of them; the experiment names are the stems of the deposited file names, so each source name is one biological sample.",
+      "locators": {"mqpar": "mqpar.xml <experiments>/<fractions>/<filePaths>, 80 entries"}
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-80",
+      "value": "the 80 deposited .raw names",
+      "source_ids": ["files"],
+      "evidence": "files.json lists 80 .raw files; every row names one of them and every file is claimed exactly once (sdrf-tools build --files evidence/files.json).",
+      "locators": {"files": "files.json files[0..79]"}
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-80",
+      "value": "file stem of comment[data file]",
+      "source_ids": ["files"],
+      "evidence": "sdrf-tools build default: assay name is the deposited file stem; one assay per raw file (5 fractions per biological sample).",
+      "locators": {"files": "files.json files[0..79]"}
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-80",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["pride", "spec"],
+      "evidence": "PRIDE experimentTypes = 'Shotgun proteomics' (PRIDE:0000429) and the ms-proteomics@2.0.0 template sets technology type for MS-based proteomics.",
+      "locators": {"pride": "pride.json experimentTypes", "spec": "sdrf-templates/templates.yaml ms-proteomics 2.0.0"}
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-80",
+      "value": "study sample",
+      "source_ids": ["pride", "preprint"],
+      "evidence": "Neither the deposit nor the preprint calls any of the 16 samples a control, calibration, QC, blank or single-cell sample: both arms (Borcs7 knockout and vector control cells) are experimental study samples, so the default child of PRIDE:0000895 'study sample' applies.",
+      "locators": {"pride": "pride.json title and sampleAttributes", "preprint": "biorxiv.txt line 131 'in mouse macrophages derived from Hoxb8-immortalized myeloid progenitor cells'"}
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-80",
+      "value": "Mus musculus",
+      "source_ids": ["pride", "preprint", "mqpar"],
+      "evidence": "PRIDE organisms = Mus musculus (NEWT:10090); the preprint generates the macrophages from mouse bone marrow (biorxiv.txt line 989 'mouse bone marrow was flushed and cultured'); mqpar.xml searches the mouse UniProt FASTA (Mus_musculus v8 3_2021.fasta).",
+      "locators": {"pride": "pride.json organisms", "preprint": "biorxiv.txt lines 987-996 'Generation and differentiation of Hoxb8 macrophages'", "mqpar": "mqpar.xml <fastaFilePath>"}
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-80",
+      "value": "bone marrow",
+      "source_ids": ["pride", "preprint", "ols"],
+      "evidence": "The samples are immortalized Hoxb8 macrophages derived from mouse bone marrow: biorxiv.txt lines 987-996 'for the generation of Hoxb8 progenitors, mouse bone marrow was flushed and cultured for 2 days in stem cell medium'. Bone marrow = UBERON:0002371. The PRIDE organismParts dropdown says 'Macrophage' (CL:0000235), which is a cell type, not an organism part; it is carried in characteristics[cell type] instead.",
+      "locators": {"preprint": "biorxiv.txt lines 987-996", "pride": "pride.json organismParts / sampleAttributes", "ols": "UBERON:0002371 bone marrow"},
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "locator": "pride.json organismParts[0]", "value": "Macrophage"},
+          {"source_id": "preprint", "locator": "biorxiv.txt lines 987-996", "value": "bone marrow"}
+        ],
+        "chosen": "bone marrow",
+        "rejected": [{"source_id": "pride", "value": "Macrophage"}],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The PRIDE structured field is a submitter dropdown; the preprint's Methods state the tissue of origin. 'Macrophage' is the cell type (CL:0000235) and is annotated in characteristics[cell type], not as an organism part."
+      }
+    },
+    {
+      "id": "cell-type",
+      "location": "characteristics[cell type] rows 1-80",
+      "value": "macrophage",
+      "source_ids": ["pride", "preprint", "ols"],
+      "evidence": "PRIDE organismParts/sampleAttributes carry macrophage (CL:0000235); the preprint calls the samples 'Hoxb8 macrophages' (biorxiv.txt line 131-132).",
+      "locators": {"pride": "pride.json sampleAttributes EFO:0000635 = CL:0000235 macrophage", "preprint": "biorxiv.txt lines 131-132", "ols": "CL:0000235 macrophage"}
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-80",
+      "value": "cell line",
+      "source_ids": ["preprint"],
+      "evidence": "The samples are cultured, immortalized lines: biorxiv.txt line 131 'macrophages derived from Hoxb8-immortalized myeloid progenitor cells' and lines 987-996 describe differentiation of the immortalized progenitors into macrophages. Cellosaurus has no entry for this line (sdrf-tools cellline lookup Hoxb8: not found), so no cell line name/accession is asserted.",
+      "locators": {"preprint": "biorxiv.txt lines 131-132 and 987-996"}
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-80",
+      "value": "normal",
+      "source_ids": ["pride", "preprint"],
+      "evidence": "PRIDE diseases is empty; the samples are cultured mouse macrophages from bone marrow with an engineered Borcs7 knockout or an empty vector, not diseased tissue. The lupus case described in the project description is a patient studied elsewhere in the paper and is not the source of any of these 80 runs.",
+      "locators": {"pride": "pride.json diseases = [] and sampleProcessingProtocol", "preprint": "biorxiv.txt lines 987-996"}
+    },
+    {
+      "id": "genotype",
+      "location": "characteristics[genotype] and factor value[genotype] rows 1-80",
+      "value": "Borcs7 knockout | vector control",
+      "source_ids": ["pride", "files"],
+      "evidence": "PRIDE sampleProcessingProtocol: 'Eight biological replicates of Borcs7-/- and vector control cells (2 million per sample)'; the project title is 'Proteome analysis of ctrl and Borcs7 Hoxb8 macrophages'; the run names carry Borcs7 vs Vector.",
+      "locators": {"pride": "pride.json sampleProcessingProtocol sentence 1; title", "files": "files.json files[] name token 1 (Borcs7/Vector)"}
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-80",
+      "value": "1-8 within each genotype (2105_*_1-4 -> 1-4, 2405_*_1-4 -> 5-8)",
+      "source_ids": ["pride", "mqpar"],
+      "evidence": "PRIDE sampleProcessingProtocol: 'Eight biological replicates of Borcs7-/- and vector control cells'; mqpar.xml groups the 80 files into 16 experiments, 8 per genotype (4 with the 2105 prefix and 4 with the 2405 prefix). Each experiment is one biological sample; the two batches are numbered consecutively 1-4 and 5-8.",
+      "locators": {"pride": "pride.json sampleProcessingProtocol sentence 1", "mqpar": "mqpar.xml <experiments>"}
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-80",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": ["pride", "mqpar", "prefill"],
+      "evidence": "PRIDE sampleProcessingProtocol: 'A cycle of one full Fourier transformation scan ... was followed by 12 data-dependent MS/MS scans (resolution of 30,000 ...) with a normalized collision energy of 25 eV'; mqpar.xml msmsParams Topx = 12 (12 MS/MS per cycle). The prefill's pattern match 'data-dependent' (basis text) is confirmed by this sentence.",
+      "locators": {"pride": "pride.json sampleProcessingProtocol, LC-MS/MS paragraph", "mqpar": "mqpar.xml <msmsParamsArray>/FTMS/Topx = 12"}
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-80",
+      "value": "NT=Q Exactive HF;AC=MS:1002523",
+      "source_ids": ["prefill", "pride", "ols"],
+      "evidence": "The instrument method embedded in the deposited RAW files names the model 'Q Exactive HF Orbitrap' (prefill, basis raw, 80/80 runs); the PRIDE record's instrument dropdown is Q Exactive HF (MS:1002523) and the PRIDE protocol says 'coupled online to a Q-Exactive HF Orbitrap mass spectrometer'. The three agree on the model; only the wording differs ('Orbitrap' suffix in the raw header and the protocol). MS:1002523 is the PSI-MS term whose name is 'Q Exactive HF'.",
+      "locators": {"prefill": "prefill.json instrument[0] and raw-header instrument model", "pride": "pride.json instruments[0]; sampleProcessingProtocol LC-MS/MS paragraph", "ols": "MS:1002523 Q Exactive HF"},
+      "conflict": {
+        "observations": [
+          {"source_id": "prefill", "locator": "RAW header instrument model, 80/80 runs", "value": "Q Exactive HF Orbitrap"},
+          {"source_id": "pride", "locator": "pride.json instruments[0] (dropdown)", "value": "Q Exactive HF"}
+        ],
+        "chosen": "NT=Q Exactive HF;AC=MS:1002523",
+        "rejected": [{"source_id": "pride", "value": "Q Exactive HF"}],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Only the wording differs: the raw header and the PRIDE protocol add the analyzer family ('Orbitrap') to the same model. The accession written is the PSI-MS term for that model (MS:1002523, name 'Q Exactive HF'); no other instrument model is claimed by any source."
+      }
+    },
+    {
+      "id": "cleavage-lys-c",
+      "location": "comment[cleavage agent details] (first of the two repeated columns) rows 1-80",
+      "value": "NT=Lys-C;AC=MS:1001309",
+      "source_ids": ["pride", "ols"],
+      "evidence": "PRIDE sampleProcessingProtocol: 'proteins were digested with LysC (Roche, Basel, Switzerland; enzyme to protein ratio 1:50, MS-grade) shaking at 700 rpm at 37\u00b0C for 2.5 hours'.",
+      "locators": {"pride": "pride.json sampleProcessingProtocol, digestion sentences", "ols": "MS:1001309 Lys-C"}
+    },
+    {
+      "id": "cleavage-trypsin",
+      "location": "comment[cleavage agent details] (second of the two repeated columns) rows 1-80",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["pride", "mqpar", "ols"],
+      "evidence": "PRIDE sampleProcessingProtocol: 'followed by a tryptic digestion (Roche, enzyme to protein ratio 1:50, MS-grade) and incubation at 37\u00b0C overnight'; the record's data processing protocol says 'A maximum of two missed cleavages was allowed for the tryptic digest'. The co-digestion therefore needs one cleavage agent column per enzyme. The database search used the more permissive Trypsin/P specificity (mqpar.xml <enzymes>Trypsin/P</enzymes>, maxMissedCleavages 2), which is noted in the report, not in this column.",
+      "locators": {"pride": "pride.json sampleProcessingProtocol and dataProcessingProtocol", "mqpar": "mqpar.xml <parameterGroups>/<enzymes> = Trypsin/P, <maxMissedCleavages> = 2", "ols": "MS:1001251 Trypsin"}
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-80",
+      "value": "NT=label free sample;AC=PRIDE:0000312",
+      "source_ids": ["pride", "mqpar"],
+      "evidence": "PRIDE quantificationMethods = 'Label free' (PRIDE:0000312); mqpar.xml has empty <isobaricLabels>, multiplicity 1 and lfqMode 1 (MaxQuant LFQ), and neither the preprint nor the protocols name TMT/iTRAQ/SILAC reagents.",
+      "locators": {"pride": "pride.json quantificationMethods", "mqpar": "mqpar.xml <isobaricLabels> empty, <multiplicity>1</multiplicity>"}
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-80",
+      "value": "1,3,4,5,6 per biological sample",
+      "source_ids": ["mqpar", "pride"],
+      "evidence": "mqpar.xml <fractions> assigns each raw file of an experiment a MaxQuant fraction number: *_1D = 1, *_SCX_3 = 3, *_SCX_4 = 4, *_SCX_5 = 5, *_SCX_X = 6. The PRIDE protocol states the samples were 'further separated into four fractions by strong cation exchange chromatography (SCX)'; the four SCX files (3,4,5,X) are those fractions and the *_1D run is the unfractionated (1D) injection recorded as fraction 1.",
+      "locators": {"mqpar": "mqpar.xml <fractions> and <filePaths> (80 entries)", "pride": "pride.json sampleProcessingProtocol, SCX sentence"}
+    },
+    {
+      "id": "dissociation",
+      "location": "comment[dissociation method] rows 1-80",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": ["prefill", "pride", "ols"],
+      "evidence": "The instrument method embedded in the deposited RAW files (80/80 runs) declares HCD fragmentation: '<Fragmentation_HCD FullInternalName=\"decimal?\" EnergyType=\"normalized\">25</Fragmentation_HCD>', i.e. beam-type collision-induced dissociation (MS:1000422). The PRIDE protocol's 'normalized collision energy of 25 eV' with 12 data-dependent MS/MS scans is the same HCD setting; no source names a second activation type, so the prefill's 'ambiguous: false' holds.",
+      "locators": {"prefill": "prefill.json dissociation_method[0] (basis raw, evidence strings from 2405_Vector_Mph_3_1D.raw and 2405_Borcs7_Mph_2_SCX_4.raw)", "pride": "pride.json sampleProcessingProtocol LC-MS/MS paragraph", "ols": "MS:1000422 beam-type collision-induced dissociation"}
+    },
+    {
+      "id": "fractionation-method",
+      "location": "comment[fractionation method] rows 1-80",
+      "value": "NT=Strong cation-exchange chromatography (SCX);AC=PRIDE:0000561",
+      "source_ids": ["pride", "ols"],
+      "evidence": "PRIDE sampleProcessingProtocol: 'Desalted peptides were reconstituted in 0.1% formic acid in water and further separated into four fractions by strong cation exchange chromatography (SCX, 3M Purification, Meriden, CT)'.",
+      "locators": {"pride": "pride.json sampleProcessingProtocol, SCX sentence", "ols": "PRIDE:0000561 Strong cation-exchange chromatography (SCX)"}
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-80",
+      "value": "25 NCE",
+      "source_ids": ["pride", "prefill"],
+      "evidence": "PRIDE sampleProcessingProtocol: 'with a normalized collision energy of 25 eV'; the raw instrument method gives EnergyType=\"normalized\" 25, i.e. 25 NCE (normalized collision energy).",
+      "locators": {"pride": "pride.json sampleProcessingProtocol LC-MS/MS paragraph", "prefill": "prefill.json dissociation_method[0].evidence"}
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-80",
+      "value": "4.5 ppm",
+      "source_ids": ["pride", "mqpar"],
+      "evidence": "PRIDE dataProcessingProtocol: 'a first search mass tolerance for peptides of 20 ppm and a main search tolerance of 4.5 ppm'; mqpar.xml <firstSearchTol>20</firstSearchTol> and <mainSearchTol>4.5</mainSearchTol>. The main search tolerance (4.5 ppm) is the precursor tolerance of the reported search; 20 ppm is MaxQuant's recalibration first pass and is not written.",
+      "locators": {"pride": "pride.json dataProcessingProtocol", "mqpar": "mqpar.xml parameterGroups[0]: <firstSearchTol>, <mainSearchTol>"},
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "locator": "dataProcessingProtocol: first search mass tolerance", "value": "20 ppm"},
+          {"source_id": "pride", "locator": "dataProcessingProtocol: main search tolerance", "value": "4.5 ppm"}
+        ],
+        "chosen": "4.5 ppm",
+        "rejected": [{"source_id": "pride", "value": "20 ppm"}],
+        "rule": "search",
+        "status": "resolved",
+        "note": "Two search stages are named in the same sentence; SDRF comment[precursor mass tolerance] is the main-search precursor tolerance (4.5 ppm). The 20 ppm first-search value is recorded here rather than written as the column value."
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-80",
+      "value": "20 ppm",
+      "source_ids": ["mqpar", "prefill"],
+      "evidence": "The deposited search parameter file sets the MS/MS match tolerance for FTMS spectra (the MS2 analyzer of this Orbitrap instrument) to 20 ppm: mqpar.xml <msmsParamsArray>/<msmsParams><Name>FTMS</Name><MatchTolerance>20</MatchTolerance><MatchToleranceInPpm>True</MatchToleranceInPpm>. Neither the PRIDE protocol nor the preprint states a fragment tolerance. 20 ppm is read from the parameter file, not assumed, and is not the raw-file mass-error estimate.",
+      "locators": {"mqpar": "mqpar.xml <msmsParamsArray> FTMS MatchTolerance/MatchToleranceInPpm", "prefill": "prefill.json instrument[0] (Q Exactive HF Orbitrap)"}
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent] rows 1-80",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+      "source_ids": ["pride", "ols"],
+      "evidence": "PRIDE sampleProcessingProtocol: 'a buffer containing 3 M guanidinium chloride (GdmCl), 10 mM tris(2-carboxyethyl)phosphine (TCEP), 40 mM chloroacetamide and 100 mM Tris-HCl pH 8.5'.",
+      "locators": {"pride": "pride.json sampleProcessingProtocol, lysis buffer sentence", "ols": "PRIDE:0000609 Tris(2-carboxyethyl)phosphine (TCEP)"}
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-80",
+      "value": "NT=Chloroacetamide (ClAA);AC=PRIDE:0000600",
+      "source_ids": ["pride", "ols"],
+      "evidence": "PRIDE sampleProcessingProtocol: '40 mM chloroacetamide' in the lysis buffer, i.e. the alkylating reagent is chloroacetamide (PRIDE:0000600). The record's identifiedPTMStrings entry 'iodoacetamide derivatized residue' (MOD:00397) is the submitter's PTM-row choice; both reagents give the same carbamidomethyl +57.021 Da mass (UNIMOD:4), which is what the search used (mqpar.xml fixedModifications 'Carbamidomethyl (C)'), so the annotation is unaffected.",
+      "locators": {"pride": "pride.json sampleProcessingProtocol lysis buffer sentence; identifiedPTMStrings[0]", "ols": "PRIDE:0000600 Chloroacetamide (ClAA), UNIMOD:4 Carbamidomethyl"},
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "locator": "sampleProcessingProtocol: lysis buffer", "value": "chloroacetamide"},
+          {"source_id": "pride", "locator": "pride.json identifiedPTMStrings[0]", "value": "iodoacetamide derivatized residue"}
+        ],
+        "chosen": "NT=Chloroacetamide (ClAA);AC=PRIDE:0000600",
+        "rejected": [{"source_id": "pride", "value": "iodoacetamide derivatized residue"}],
+        "rule": "preparation",
+        "status": "resolved",
+        "note": "The wet-lab protocol prose outranks the submitter's controlled-vocabulary PTM string (a dropdown choice, and MOD:00397 is the generic 'iodoacetamide derivatized residue' used for carbamidomethyl in PRIDE). Both reagents alkylate cysteine to the same modified residue searched here (UNIMOD:4)."
+      }
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] (Carbamidomethyl) rows 1-80",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": ["pride", "mqpar", "ols"],
+      "evidence": "PRIDE dataProcessingProtocol: 'Cysteine carbamidomethylation was set as fixed modification'; mqpar.xml <fixedModifications><string>Carbamidomethyl (C)</string>.",
+      "locators": {"pride": "pride.json dataProcessingProtocol last sentence", "mqpar": "mqpar.xml parameterGroups[0]/fixedModifications", "ols": "UNIMOD:4 Carbamidomethyl"}
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] (Oxidation) rows 1-80",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": ["pride", "mqpar", "ols"],
+      "evidence": "PRIDE dataProcessingProtocol: 'N-terminal acetylation and methionine oxidation were set as variable modifications'; mqpar.xml <variableModifications><string>Oxidation (M)</string>.",
+      "locators": {"pride": "pride.json dataProcessingProtocol last sentence", "mqpar": "mqpar.xml parameterGroups[0]/variableModifications", "ols": "UNIMOD:35 Oxidation"}
+    },
+    {
+      "id": "mod-acetyl",
+      "location": "comment[modification parameters] (Acetyl) rows 1-80",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": ["pride", "mqpar", "ols"],
+      "evidence": "PRIDE dataProcessingProtocol: 'N-terminal acetylation and methionine oxidation were set as variable modifications'; mqpar.xml <variableModifications><string>Acetyl (Protein N-term)</string> fixes the site to the protein N-terminus.",
+      "locators": {"pride": "pride.json dataProcessingProtocol last sentence", "mqpar": "mqpar.xml parameterGroups[0]/variableModifications", "ols": "UNIMOD:1 Acetyl"}
+    },
+    {
+      "id": "sample-prep-batch",
+      "location": "comment[sample preparation batch] rows 1-80",
+      "value": "2105 | 2405",
+      "source_ids": ["mqpar", "files"],
+      "evidence": "Every experiment name and every deposited raw file name starts with the token 2105 or 2405 (4 biological replicates per genotype under each), and mqpar.xml keeps them as separate experiment prefixes. The token is treated as the preparation/acquisition batch; its exact meaning (a date 21.05/24.05 or a notebook number) is not stated in any source.",
+      "locators": {"mqpar": "mqpar.xml <experiments> and <filePaths>", "files": "files.json files[] name token 0"}
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-80",
+      "value": "v2.0.0",
+      "source_ids": ["spec"],
+      "evidence": "SDRF-Proteomics specification version of the released spec (README.adoc :spec-version: v2.0.0); every new SDRF declares v2.0.0.",
+      "locators": {"spec": "spec/sdrf-proteomics/README.adoc :spec-version:"}
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] (two repeated columns) rows 1-80",
+      "value": "NT=ms-proteomics;VV=v2.0.0 | NT=vertebrates;VV=v1.1.0",
+      "source_ids": ["spec", "pride"],
+      "evidence": "ms-proteomics is the technology template (MS-based shotgun proteomics) at its released latest version 2.0.0; vertebrates is the organism template for Mus musculus at its released latest version 1.1.0 (templates.yaml). No DIA, cell-lines, single-cell, crosslinking, immunopeptidomics, top-down or clinical/oncology layer applies.",
+      "locators": {"spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml (ms-proteomics latest 2.0.0, vertebrates latest 1.1.0)", "pride": "pride.json experimentTypes, organisms"}
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-80",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": ["spec"],
+      "evidence": "The SDRF was written by sdrf-tools build (sdrf-skills-tools 0.1.0) from samples.tsv, technical.tsv and runs.tsv; the version is the installed sdrf-skills-tools version.",
+      "locators": {"spec": "comment[sdrf annotation tool] value pattern (NT=name;VV=vX.Y.Z)"}
+    }
+  ],
+  "limitations": [
+    "The published version of the paper (Sci Immunol 2024, doi 10.1126/sciimmunol.adi9575, PMID 38207015) is not open access: the science.org PDF returned HTTP 403 and Europe PMC has no full text for it (500). The manuscript evidence used is the open bioRxiv preprint (10.1101/2023.04.03.535356, evidence/biorxiv_2023.04.03.535356.pdf); its supplementary material was not read.",
+    "The deposited experimentalDesignTemplate.txt could not be downloaded (HTTP 000 on every attempt from this host; mqpar.xml from the same directory downloaded fine), so the run-to-sample grouping was taken from mqpar.xml <experiments>/<fractions> and the file names instead.",
+    "Sex and age of the mice from which the Hoxb8 progenitors were derived are not stated in any read source, so characteristics[sex] is omitted and characteristics[developmental stage] is 'not available'.",
+    "No technical replicates are documented (each of the 80 runs is one fraction of one biological sample), so comment[technical replicate] is omitted rather than filled with a placeholder 1.",
+    "The meaning of the run-name prefixes 2105 and 2405 (two preparation/acquisition batches of four replicates per genotype) is not explained by the deposit; they are written as comment[sample preparation batch] with the file names as the only evidence.",
+    "The existing-annotation audit (Step 0.5) was partial: the GitHub API was rate limited (HTTP 403) and the guessed paths datasets/PXD039263/PXD039263.sdrf.tsv and annotated-projects/PXD039263/... returned 404, so no community SDRF could be inspected; the request already specified reannotate."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[sample preparation batch]",
+      "reason": "The values 2105 and 2405 are read from the run-name prefixes; the deposit does not say whether they are preparation dates, notebook numbers or two cell-line batches.",
+      "candidate_sources": "the supplementary methods of the published paper (Sci Immunol 2024, doi 10.1126/sciimmunol.adi9575) or the submitter"
+    },
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "The eight replicates per genotype are numbered 1-4 (2105 batch) and 5-8 (2405 batch) by inference from the experiment names; the paper states only 'eight biological replicates'.",
+      "candidate_sources": "the published Methods or the submitter's sample records"
+    },
+    {
+      "column": "comment[fragment mass tolerance]",
+      "reason": "20 ppm comes from the FTMS MS/MS match tolerance in mqpar.xml; no source states a fragment tolerance in words, and MaxQuant 2.x does not let the fragment tolerance be set separately for Orbitrap MS2.",
+      "candidate_sources": "evidence/mqpar.xml (msmsParamsArray FTMS MatchTolerance) or the MaxQuant parameter summary in the publication"
+    }
+  ]
+}

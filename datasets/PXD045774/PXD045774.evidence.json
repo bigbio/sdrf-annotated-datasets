@@ -1,0 +1,628 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD045774.sdrf.tsv",
+  "dataset": "PXD045774",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD045774 (local copy evidence/pride.json)"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD045774/files (local copies evidence/files.json, evidence/raw_names.json)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "10.1021/acsptsci.3c00316 (PMID 38481686, PMC10928898; local copy evidence/manuscript.txt)"
+    },
+    {
+      "id": "supp",
+      "kind": "supplementary",
+      "location": "preprint supplement Tables S1-S5, evidence/preprint_media-7.xlsx .. evidence/preprint_media-11.xlsx (Table S2 = evidence/preprint_media-8.xlsx)"
+    },
+    {
+      "id": "pepxml",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/02/PXD045774/Limus_Frac20_identipy.pep.xml (re-downloaded this round to revised/downloads/Limus_Frac20_identipy.pep.xml, 5171084 bytes) and Limus_Frac05/Frac10/Frac15_identipy.pep.xml (read in the first round from the PRIDE folder)"
+    },
+    {
+      "id": "rawqc",
+      "kind": "raw-file",
+      "location": "prideQC read of the 24 deposited raw files (https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/02/PXD045774/Limus_FracNN.raw, 1.0-1.2 GB each, above the download limit); the pipeline's QC export copied to revised/downloads/PXD045774.sheet.md"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "sdrf-tools cellline lookup A549 -> Cellosaurus A-549 (CVCL_0023); local copy evidence/cellline_A549.txt"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "OLS lookups run with sdrf-tools ols / sdrf-tools verify (UBERON, DOID, NCIT, MS, PRIDE, UNIMOD, CLO)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (SDRF 2.0.0 templates: base 2.0.0, sample-metadata 2.0.0, ms-proteomics 2.0.0, human 1.1.0, cell-lines 1.1.0)"
+    },
+    {
+      "id": "tools",
+      "kind": "code-repository",
+      "location": "/opt/sdrf-skills/tools (sdrf-tools build)"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name rows 1-360",
+      "value": "A549_<group>_<replicate> (15 sources: A549_control_1..3, A549_rapamycin_1..3, A549_everolimus_1..3, A549_temsirolimus_1..3, A549_bortezomib_1..3)",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "The paper states one A549 cell population treated in biological triplicates with vehicle (DMSO) or one of four drugs, i.e. 15 samples in one TMTpro16 plex; each source is one (group, replicate) pair and carries all 24 fraction files.",
+      "locators": {
+        "paper": "Methods, 'cells were treated with either the vehicle (DMSO) or drugs ... in biological triplicates'",
+        "pride": "sampleProcessingProtocol"
+      }
+    },
+    {
+      "location": "characteristics[sample type] rows 1-360",
+      "value": "study sample",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "All 15 channels are samples under investigation (5 treatment groups x 3 replicates); no carrier/reference/bridge role is described, so the template default role applies."
+    },
+    {
+      "location": "characteristics[organism] rows 1-360",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "paper",
+        "pride",
+        "cellosaurus"
+      ],
+      "evidence": "Methods: 'Human A549 cells (ATCC, USA)'; PRIDE lists Homo sapiens; Cellosaurus CVCL_0023 organism Homo sapiens.",
+      "locators": {
+        "paper": "Methods, Cell Culture",
+        "pride": "organisms",
+        "cellosaurus": "evidence/cellline_A549.txt line 'Organism: Homo Sapiens'"
+      }
+    },
+    {
+      "location": "characteristics[organism part] rows 1-360",
+      "value": "lung",
+      "source_ids": [
+        "cellosaurus",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Cellosaurus gives the tissue of origin of A-549 as Lung (UBERON:0002048). The PRIDE structured field is narrower ('Lung epithelium', UBERON:0000115 - verified in OLS this round). Under the sample-metadata order the paper states no tissue, so the cell line's tissue of origin is used; the archive value is a refinement of it, not a contradiction, and cell type is 'not available' in every source.",
+      "locators": {
+        "cellosaurus": "evidence/cellline_A549.txt line 'Tissue: Lung'",
+        "pride": "organismParts: 'Lung epithelium (UBERON:0000115)'",
+        "ols": "sdrf-tools ols UBERON:0000115 -> lung epithelium"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "cellosaurus",
+            "value": "Lung",
+            "locator": "evidence/cellline_A549.txt line 'Tissue: Lung' (UBERON:0002048)"
+          },
+          {
+            "source_id": "pride",
+            "value": "Lung epithelium (UBERON:0000115)",
+            "locator": "evidence/pride.json sampleAttributes organism part"
+          }
+        ],
+        "chosen": "lung",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Lung epithelium (UBERON:0000115)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The paper names no tissue and no per-sample table exists. Both values name the tissue of origin of the same cell line, one as the organ (Cellosaurus, UBERON:0002048) and one as the epithelium of that organ (PRIDE, UBERON:0000115); the generic organ is written because it is the Cellosaurus tissue of origin the cell-line template asks for and it passes the curation rules. The PRIDE refinement is recorded here rather than dropped."
+      }
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-360",
+      "value": "1, 2, 3 (three replicates per treatment group)",
+      "source_ids": [
+        "paper",
+        "supp"
+      ],
+      "evidence": "The paper states biological triplicates for every treatment group; Table S2 reports three replicate measurements per drug comparison. Which channel carries which replicate number is a reconstruction (see uncertainties).",
+      "locators": {
+        "paper": "Methods, 'allowed to grow for 24 h in biological triplicates'"
+      }
+    },
+    {
+      "location": "characteristics[disease] rows 1-360",
+      "value": "lung adenocarcinoma",
+      "source_ids": [
+        "cellosaurus",
+        "pride"
+      ],
+      "evidence": "Cellosaurus CVCL_0023 disease: Lung adenocarcinoma; PRIDE diseases: lung adenocarcinoma (DOID:3910).",
+      "locators": {
+        "cellosaurus": "evidence/cellline_A549.txt line 'Disease: Lung adenocarcinoma'",
+        "pride": "diseases"
+      }
+    },
+    {
+      "location": "characteristics[material type] rows 1-360",
+      "value": "cell line",
+      "source_ids": [
+        "spec",
+        "paper"
+      ],
+      "evidence": "The template's allowed values include 'cell line' and the material is the A549 cell line grown in culture (Methods, Cell Culture)."
+    },
+    {
+      "location": "characteristics[treatment] rows 1-360",
+      "value": "Dimethyl Sulfoxide x3, Sirolimus x3, Everolimus x3, Temsirolimus x3, Bortezomib x3",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "Methods: cells treated with 'either the vehicle (DMSO) or drugs at IC50 concentrations (25 uM for both rapamycin and temsirolimus, 50 uM for everolimus, and 0.15 uM for bortezomib) for 48 h'. One spelling per group in both the characteristic and the factor column, written as the NCIT labels the validator resolves (rapamycin is a synonym of Sirolimus).",
+      "locators": {
+        "paper": "Methods, Cell Culture",
+        "ols": "sdrf-tools ols: Sirolimus -> NCIT:C1212; Everolimus -> NCIT:C48387; Temsirolimus -> NCIT:C1844; Bortezomib -> NCIT:C1851; Dimethyl Sulfoxide -> NCIT:C437"
+      }
+    },
+    {
+      "location": "characteristics[age] rows 1-360",
+      "value": "58Y",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus CVCL_0023 donor age 58 years; the paper gives no donor demographics.",
+      "locators": {
+        "cellosaurus": "evidence/cellline_A549.txt line 'Age: 58Y, Sex: Male'"
+      }
+    },
+    {
+      "location": "characteristics[sex] rows 1-360",
+      "value": "male",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus CVCL_0023 donor sex male.",
+      "locators": {
+        "cellosaurus": "evidence/cellline_A549.txt line 'Age: 58Y, Sex: Male'"
+      }
+    },
+    {
+      "location": "characteristics[cell line] rows 1-360",
+      "value": "A549",
+      "source_ids": [
+        "paper",
+        "cellosaurus"
+      ],
+      "evidence": "Methods: 'Human A549 cells (ATCC, USA)'; Cellosaurus A-549 (CVCL_0023) with synonym A549; CLO:0001601 'A549 cell'.",
+      "locators": {
+        "paper": "Methods, Cell Culture",
+        "cellosaurus": "evidence/cellline_A549.txt lines 3 and 'Synonyms'"
+      }
+    },
+    {
+      "location": "characteristics[cellosaurus accession] rows 1-360",
+      "value": "CVCL_0023",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus accession of A-549 returned by the cell-line lookup at exact match, confidence 1.00.",
+      "locators": {
+        "cellosaurus": "evidence/cellline_A549.txt line 'Cellosaurus: A-549 (CVCL_0023)'"
+      }
+    },
+    {
+      "location": "characteristics[cellosaurus name] rows 1-360",
+      "value": "A-549",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Official Cellosaurus name for CVCL_0023 is A-549.",
+      "locators": {
+        "cellosaurus": "evidence/cellline_A549.txt line 'Cellosaurus: A-549 (CVCL_0023)'"
+      }
+    },
+    {
+      "location": "characteristics[biorepository] rows 1-360",
+      "value": "ATCC",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods name ATCC as the source of the A549 cells.",
+      "locators": {
+        "paper": "Methods, Cell Culture: 'Human A549 cells (ATCC, USA)'"
+      }
+    },
+    {
+      "location": "characteristics[culture medium] rows 1-360",
+      "value": "Dulbecco's Modified Eagle Medium",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "Methods: 'grown in Dulbecco's modified Eagle medium (DMEM) (Fisher Scientific) supplemented with 10% fetal bovine serum (FBS), 2 mM l-glutamine, and 100 units per mL of penicillin/streptomycin'. The bare value is the NCIT label NCIT:C185409.",
+      "locators": {
+        "paper": "Methods, Cell Culture",
+        "ols": "sdrf-tools ols DMEM -> NCIT:C185409 Dulbecco's Modified Eagle Medium"
+      }
+    },
+    {
+      "location": "assay name rows 1-360",
+      "value": "file stem of each fraction (Limus_Frac01..Limus_Frac24)",
+      "source_ids": [
+        "files",
+        "spec"
+      ],
+      "evidence": "One assay per fraction file, shared by all 16 channels of that injection (build default: the data-file stem).",
+      "locators": {
+        "files": "evidence/raw_names.json"
+      }
+    },
+    {
+      "location": "technology type rows 1-360",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Filled by the builder from the ms-proteomics template; the data are LC-MS/MS TMT proteomics."
+    },
+    {
+      "location": "comment[data file] rows 1-360",
+      "value": "Limus_Frac01.raw .. Limus_Frac24.raw (24 raw files, 15 channel rows each)",
+      "source_ids": [
+        "files",
+        "paper"
+      ],
+      "evidence": "The 24 raw file names are the RAW entries of the PRIDE file list; the paper describes 24 concatenated fractions acquired in random order.",
+      "locators": {
+        "files": "evidence/files.json (50 entries, 24 RAW)",
+        "paper": "Methods: 'concatenated into 24 fractions'"
+      }
+    },
+    {
+      "location": "comment[sdrf version] rows 1-360",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "SDRF 2.0.0 is declared; the core templates (base, sample-metadata, ms-proteomics) are used at 2.0.0 and human/cell-lines at their released 1.1.0."
+    },
+    {
+      "location": "comment[sdrf template] rows 1-360",
+      "value": "NT=base;VV=v2.0.0 | NT=sample-metadata;VV=v2.0.0 | NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0 | NT=cell-lines;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Template set and versions taken from templates.yaml 'latest' for the core templates and the released versions of human and cell-lines; written by build from the -t pins."
+    },
+    {
+      "location": "comment[sdrf annotation tool] rows 1-360",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "tools"
+      ],
+      "evidence": "The SDRF was produced with sdrf-tools build from samples.tsv and technical.tsv; the version is the installed sdrf-skills-tools 0.1.0 package."
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-360",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "paper",
+        "rawqc"
+      ],
+      "evidence": "Methods: spectra 'acquired ... in the data-dependent mode'; the raw-file QC infers data-dependent acquisition in 24/24 runs.",
+      "locators": {
+        "paper": "Methods, Chemical Proteomics Analysis",
+        "rawqc": "PXD045774.sheet.md, acquisition method (inferred) 24/24"
+      }
+    },
+    {
+      "location": "comment[instrument] rows 1-360",
+      "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+      "source_ids": [
+        "rawqc",
+        "paper",
+        "pride"
+      ],
+      "evidence": "All three sources agree: raw header QC 24/24 Orbitrap Fusion Lumos, Methods 'Orbitrap Lumos mass spectrometer', PRIDE instruments 'Orbitrap Fusion Lumos'.",
+      "locators": {
+        "rawqc": "PXD045774.sheet.md, instrument model 24/24 observed",
+        "paper": "Methods, Chemical Proteomics Analysis",
+        "pride": "instruments"
+      }
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-360",
+      "value": "NT=Lys-C;AC=MS:1001309 | NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "paper",
+        "pride",
+        "pepxml"
+      ],
+      "evidence": "Methods and the archive's own sample protocol both document a two-enzyme digest: LysC at 1:75 w/w overnight, then trypsin at 1:75 w/w for 6 h, so both enzymes get a column. The archive's structured digest field names trypsin only (sdrf-tools reconcile reports it as MINOR cleavage_agent_unsupported). The deposited pep.xml's enzymatic_search_constraint enzyme='trypsin' is the database-search specificity, a different thing from the digest, and is not a third value for this column.",
+      "locators": {
+        "paper": "Methods, sample preparation",
+        "pepxml": "revised/downloads/Limus_Frac20_identipy.pep.xml search_summary: <enzymatic_search_constraint enzyme=\"trypsin\"/>",
+        "pride": "evidence/pride.json sampleProcessingProtocol ('Lysyl endopeptidase (LysC) ... trypsin (Promega; Cat#V5111) was added')"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "value": "Lys-C (1:75 w/w, overnight) then Trypsin (1:75 w/w, 6 h)",
+            "locator": "Methods, sample preparation"
+          },
+          {
+            "source_id": "pride",
+            "value": "Trypsin",
+            "locator": "the archive's structured digest field, as reported by sdrf-tools reconcile (MINOR cleavage_agent_unsupported)"
+          }
+        ],
+        "chosen": "NT=Lys-C;AC=MS:1001309 | NT=Trypsin;AC=MS:1001251",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Trypsin"
+          }
+        ],
+        "rule": "preparation",
+        "status": "resolved",
+        "note": "Preparation order: paper Methods > archive sample protocol > deposited parameter file > archive structured fields. The paper documents the LysC step, the archive's own sampleProcessingProtocol prose documents it too, and only the archive's dropdown field omits it; the deposited search declares trypsin specificity (cut after K/R), which is the search rule, not the digest."
+      }
+    },
+    {
+      "location": "comment[label] rows 1-360",
+      "value": "NT=TMT126;AC=PRIDE:0000516 ... NT=TMT134N;AC=PRIDE:0000643 (TMTpro 16-plex; 15 channels used)",
+      "source_ids": [
+        "paper",
+        "pepxml",
+        "rawqc",
+        "ols"
+      ],
+      "evidence": "Paper: 'TMTpro16 reagents (Thermo Fisher Scientific; cat. no. 90110) were added 4x by weight'; the deposited search fixes TMTpro (+304.207) on K and on any N-terminus, which is UNIMOD:2016 TMTpro, not TMT6plex; the raw-file QC sees a 16-channel TMTpro pattern (126..134N) in 24/24 runs. Channel labels use the PRIDE terms TMT126 (PRIDE:0000516) .. TMT134N (PRIDE:0000643).",
+      "locators": {
+        "paper": "Methods, TMT labelling",
+        "pepxml": "search_summary terminal_modification n 304.207, aminoacid_modification K 304.207",
+        "rawqc": "PXD045774.sheet.md, TMTpro16 channels with signal",
+        "ols": "sdrf-tools ols TMT126/TMT127N/.../TMT134N --ontology pride"
+      }
+    },
+    {
+      "location": "comment[label] rows 1-360, channel-to-sample assignment",
+      "value": "126/127N/127C=control, 128N/128C/129N=Sirolimus, 129C/130N/130C=Everolimus, 131N/131C/132N=Temsirolimus, 132C/133N/133C=Bortezomib, 134N unused",
+      "source_ids": [
+        "pepxml",
+        "supp",
+        "paper"
+      ],
+      "evidence": "No source in the deposit states the channel map (the paper and Tables S1-S5 contain no sample sheet). Reconstructed from the deposited search: TMT reporter scores per PSM were log2-transformed, median-centred, averaged per protein (265 proteins, >=20 PSMs) and correlated with the per-drug log2 fold-change vectors of Table S2; each drug vector matched exactly three channels, mutually consistent and disjoint (within-group r 0.21-0.62, cross-group negative). Channel 134N has mean centred log2 -11.1 (about 2000x below the channel median, noise only) and is left unused, consistent with 15 samples in a 16-plex. See evidence/channel_map.json.",
+      "locators": {
+        "pepxml": "tag_tmt_* values in Limus_Frac05/10/15/20_identipy.pep.xml",
+        "supp": "evidence/preprint_media-8.xlsx (Table S2), columns 'log2FC Rap', 'log2FC Eve', 'log2FC Tems', 'log2FC Bort'",
+        "paper": "Methods: 5 groups x 3 biological replicates"
+      }
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-360",
+      "value": "1..24, in file-name order (Limus_Frac01.raw = 1 ... Limus_Frac24.raw = 24)",
+      "source_ids": [
+        "files",
+        "paper"
+      ],
+      "evidence": "The deposited file names carry the fraction number (Frac01..Frac24) and the paper describes 24 concatenated fractions analysed in random order, so the number is the nominal concatenation index, not the LC order.",
+      "locators": {
+        "files": "evidence/raw_names.json",
+        "paper": "Methods: 'concatenated into 24 fractions ... analyzed ... in random order'"
+      }
+    },
+    {
+      "location": "comment[dissociation method] rows 1-360",
+      "value": "NT=higher energy beam-type collision-induced dissociation;AC=MS:1002481",
+      "source_ids": [
+        "paper",
+        "rawqc"
+      ],
+      "evidence": "Methods: 'Peptide fragmentation was performed via higher-energy collision dissociation with the energy set at 35 NCE' (HCD, MS:1002481, a child of beam-type CID). The raw-file QC observes the parent term beam-type collision-induced dissociation (MS:1000422) in 24/24 runs; HCD is the more specific term for the same fragmentation, not a different value.",
+      "locators": {
+        "paper": "Methods, Chemical Proteomics Analysis",
+        "rawqc": "PXD045774.sheet.md, dissociation 24/24 observed (MS:1000422)"
+      }
+    },
+    {
+      "location": "comment[fractionation method] rows 1-360",
+      "value": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "Methods: the pooled sample was 'resuspended in 20 mM ammonium hydroxide and separated into 96 fractions on an XBrigde BEH C18 ... over a 48 min gradient ... Fractions were then concatenated into 24 fractions', i.e. high-pH reversed-phase fractionation.",
+      "locators": {
+        "paper": "Methods, sample preparation",
+        "ols": "sdrf-tools ols 'high-pH reversed-phase' -> PRIDE:0000564"
+      }
+    },
+    {
+      "location": "comment[collision energy] rows 1-360",
+      "value": "35 NCE",
+      "source_ids": [
+        "rawqc",
+        "paper"
+      ],
+      "evidence": "Methods: HCD 'with the energy set at 35 NCE'. The raw-file QC reports the same numeric value in eV (35 eV); NCE is unitless and the paper names the unit for the acquisition, so NCE is written, and the disagreement is recorded.",
+      "locators": {
+        "paper": "Methods, Chemical Proteomics Analysis",
+        "rawqc": "revised/downloads/PXD045774.sheet.md, Raw-file QC table: 'collision energy | 35 eV | 24/24 | observed'"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "rawqc",
+            "value": "35 eV",
+            "locator": "prideQC collision energy 35 eV, 24/24 runs, observed"
+          },
+          {
+            "source_id": "paper",
+            "value": "35 NCE",
+            "locator": "Methods: 'Peptide fragmentation was performed via higher-energy collision dissociation (HCD) with energy set at 35 NCE'"
+          }
+        ],
+        "chosen": "35 NCE",
+        "rejected": [
+          {
+            "source_id": "rawqc",
+            "value": "35 eV"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Both sources state the same numeric setting (35); they differ only in the unit label, so no value is overridden. The paper names the unit the instrument method was set in (NCE, the HCD normalised energy that the acquisition and search tools take), while the raw-file QC export reports the same setting in its generic eV field. The raw files are 1.0-1.2 GB each and exceed the download limit, so the instrument method block could not be re-read; the numeric agreement was confirmed from the QC export (24/24 runs)."
+      }
+    },
+    {
+      "location": "comment[precursor mass tolerance] rows 1-360",
+      "value": "10 ppm",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods, Data Analysis: 'The molecular mass tolerance was 10 ppm'. The deposited pep.xml records no tolerance value and PRIDE has no search-parameter file.",
+      "locators": {
+        "paper": "Methods, Data Analysis"
+      }
+    },
+    {
+      "location": "comment[reduction reagent] rows 1-360",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "Methods: '25 ug of each sample was reduced with DTT (final concentration 10 mM) (Sigma; cat. no. D0632)'.",
+      "locators": {
+        "paper": "Methods, sample preparation"
+      }
+    },
+    {
+      "location": "comment[alkylation reagent] rows 1-360",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "Methods: 'iodoacetamide (Sigma; Cat #I6125) was added to a final concentration of 50 mM'.",
+      "locators": {
+        "paper": "Methods, sample preparation"
+      }
+    },
+    {
+      "location": "comment[modification parameters] rows 1-360",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=TMTpro;AC=UNIMOD:2016;TA=K;MT=Fixed | NT=TMTpro;AC=UNIMOD:2016;PP=Any N-term;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "pepxml",
+        "paper"
+      ],
+      "evidence": "The deposited search (highest rank for search settings) declares exactly four modifications: C 57.021464 fixed (carbamidomethyl), K 304.207 fixed (TMTpro), terminal n 304.207 fixed (TMTpro on any N-terminus) and M 15.994915 variable (oxidation). The paper adds protein N-terminal acetylation as a variable modification; that is absent from the deposited search and is recorded as rejected. The GG-on-K and Ser-phospho modifications belong to the separate ubiquitin search the paper describes, not to this expression search (see limitations).",
+      "locators": {
+        "pepxml": "Limus_Frac05/10/15/20_identipy.pep.xml search_summary: aminoacid_modification / terminal_modification elements",
+        "paper": "Methods, Data Analysis"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pepxml",
+            "locator": "search_summary aminoacid_modification/terminal_modification",
+            "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=TMTpro;AC=UNIMOD:2016;TA=K;MT=Fixed | NT=TMTpro;AC=UNIMOD:2016;PP=Any N-term;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, Data Analysis",
+            "value": "carbamidomethyl (C) fixed; methionine oxidation and protein N-terminal acetylation variable; trypsin specificity"
+          }
+        ],
+        "chosen": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=TMTpro;AC=UNIMOD:2016;TA=K;MT=Fixed | NT=TMTpro;AC=UNIMOD:2016;PP=Any N-term;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "carbamidomethyl (C) fixed; methionine oxidation and protein N-terminal acetylation variable; trypsin specificity"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "Search settings order: deposited parameter file > paper Methods. The deposited search is the one that produced the deposited PSMs, so its modification set is written; the paper's acetylation is listed under limitations."
+      }
+    },
+    {
+      "location": "comment[ms2 mass analyzer] rows 1-360",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "Methods: 'MS2 at 50,000 (@200 m/z)' on an Orbitrap Lumos, i.e. Orbitrap detection of the fragment ions.",
+      "locators": {
+        "paper": "Methods, Chemical Proteomics Analysis"
+      }
+    },
+    {
+      "location": "comment[ms1 scan range] rows 1-360",
+      "value": "400m/z-1600m/z",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods: spectra acquired 'in the m/z range from 400 to 1600'.",
+      "locators": {
+        "paper": "Methods, Chemical Proteomics Analysis"
+      }
+    },
+    {
+      "location": "factor value[treatment] rows 1-360",
+      "value": "Dimethyl Sulfoxide, Sirolimus, Everolimus, Temsirolimus, Bortezomib",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "The compared variable of the study: vehicle (DMSO) versus four drugs at IC50 for 48 h, five groups of three biological replicates. Every row's factor value is now the identical string of characteristics[treatment] on that row (checked cell by cell over all 360 rows), written with the NCIT labels the validator resolves; the previous round wrote 'rapamycin' here against 'Sirolimus' there.",
+      "locators": {
+        "paper": "Methods, Cell Culture; Results: drug comparison",
+        "ols": "NCIT:C437 Dimethyl Sulfoxide, NCIT:C1212 Sirolimus, NCIT:C48387 Everolimus, NCIT:C1844 Temsirolimus, NCIT:C1851 Bortezomib"
+      }
+    }
+  ],
+  "limitations": [
+    "comment[collision energy]: the raw-file QC export reports 35 eV (24/24 runs) and the Methods 35 NCE. Only the unit label differs and the numeric setting agrees, so the Methods' NCE is written; the raw files (1.0-1.2 GB each) exceed the download limit, so the instrument method block could not be re-read to confirm the unit. Recorded as a resolved conflict on the claim.",
+    "characteristics[organism part]: PRIDE's structured field says 'lung epithelium' (UBERON:0000115) while the Cellosaurus tissue of origin is 'Lung' (UBERON:0002048); the coarser Cellosaurus organ is written and the refinement is recorded as a resolved conflict on the claim. No source gives a cell type, so characteristics[cell type] stays 'not available'.",
+    "comment[cleavage agent details]: the archive's structured digest field names trypsin only, while the paper and the archive's own sample protocol document LysC followed by trypsin; the two-enzyme value is written and the disagreement is recorded as a resolved conflict (sdrf-tools reconcile still reports it as MINOR cleavage_agent_unsupported, which cites the paper).",
+    "comment[fragment mass tolerance]: no source states a fragment tolerance. The paper gives one tolerance only ('The molecular mass tolerance was 10 ppm'), the deposited pep.xml records none and PRIDE has no search-parameter file, so the column is 'not available' and quantms cannot convert the file as it stands.",
+    "comment[technical replicate] is omitted: the 24 files are fractions of one injection per plex (no re-injections), and SDRF 2.0.0 forbids a placeholder '1'; parse_sdrf reports the column as a missing recommended column.",
+    "No deposited channel map: neither the paper, the supplement (Tables S1-S5) nor the PRIDE record contains a TMT sample sheet. The channel-to-sample assignment is a reconstruction from the deposited reporter intensities (evidence/channel_map.json) and is listed under uncertainties.",
+    "The tried and failed lookups: `sdrf-tools fetch` and `sdrf-tools channel-evidence` both abort with 'Europe PMC lookup failed: HTTP Error 500' (the prefill file PXD045774.prefill.json carries only that error), so PRIDE, the PMC full text, the preprint PDF and the preprint supplementary tables were fetched by hand into evidence/. The ACS supplementary files (pt3c00316_si_001.xlsx, pt3c00316_si_002.pdf) were served as HTML error pages and could not be read; the preprint supplement carries the same tables (S1-S5).",
+    "The paper describes two further searches whose modifications are not in the deposited expression search and are therefore not in comment[modification parameters]: a semitryptic peptide search, and a limited ubiquitin search (GG on K, UNIMOD:121, plus Ser phosphorylation, UNIMOD:21) against a ubiquitin-only database. The deposited pep.xml is the expression search only.",
+    "Limus_Frac10_identipy.pep.xml is truncated in the deposit (parse error at line 832581); 21050 PSMs were still recovered from it, and Frac05/15/20 parsed completely.",
+    "Channel 134N carries no sample (reporter intensities at noise level in every fraction) and has an empty source name in samples.tsv, so the SDRF has no row for it; the plex is nonetheless a 16-plex with 15 samples.",
+    "The ACS full text is not open access; the text read is the PMC author manuscript (PMC10928898), which for this dataset matches the deposited protocols.",
+    "Step 9.5 was handed to the external reviewer as instructed: this revision round produced the SDRF, PXD045774.validation.txt and this manifest, and the independent adversarial review, its review entry, `sdrf-tools provenance` and the review gate are the pipeline's job, so the status is REVIEW_PENDING_EXTERNAL. The first external review round FAILED on factor value[treatment] not mirroring characteristics[treatment]; that and its two minor findings are addressed here (see PXD045774.revision.md)."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[label]",
+      "reason": "Which channel carries which treatment, and which biological replicate each replicate number is, is stated by no source; it was reconstructed by correlating deposited TMT reporter profiles with the per-drug fold changes of Table S2 (evidence/channel_map.json), and the replicate numbers 1..3 are assigned in ascending channel order inside each group. Re-checked this round on a fresh download of Limus_Frac20_identipy.pep.xml: the search output carries all 16 TMTpro16 reporter channels and 134N holds 0.07 % of the total reporter intensity (mean log2(1+x) 1.96 against 11.7-13.8 for the other 15), so the 15-samples-in-a-16-plex structure and the unused channel are confirmed; the group assignment of the 15 used channels still rests on the reconstruction.",
+      "candidate_sources": [
+        "an author TMT sample sheet (not deposited)",
+        "the acquisition/instrument method files of Limus_Frac01..24.raw",
+        "per-file Scavager/IdentiPy output that names the sample per channel"
+      ]
+    }
+  ],
+  "artifact_sha256": "6d3365a257363ce47e54e16985907be505691297758c04478ea0d5a1142a0a12"
+}

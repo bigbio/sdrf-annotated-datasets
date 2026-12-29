@@ -1,0 +1,739 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD044346.sdrf.tsv",
+ "artifact_sha256": "24e39a6270163e89cbe92953788bc7b4032e21096eceed2b2f35e5bea9ab9576",
+ "dataset": "PXD044346",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD044346 (local copy: evidence/pride.json)"
+  },
+  {
+   "id": "pride-files",
+   "kind": "repository",
+   "location": "evidence/files.json (PRIDE file list for PXD044346, 26 RAW run files)"
+  },
+  {
+   "id": "mzid-hcontr",
+   "kind": "search-output",
+   "location": "evidence/H-contr.mzid.gz (mzIdentML of the MSFragger 3.5 / Philosopher search of H-contr)"
+  },
+  {
+   "id": "mzid-m4c2",
+   "kind": "search-output",
+   "location": "evidence/m4c2.mzid.gz (mzIdentML of the MSFragger 3.5 / Philosopher search of m4c2)"
+  },
+  {
+   "id": "combined-1",
+   "kind": "search-output",
+   "location": "evidence/batch-1-combined_protein.tsv (Philosopher/IonQuant combined_protein table, 9 runs A_1..C_3)"
+  },
+  {
+   "id": "combined-2",
+   "kind": "search-output",
+   "location": "evidence/batch-2-combined_protein.tsv (Philosopher/IonQuant combined_protein table, 5 runs A_1,A_2,B_1,B_2,B_3)"
+  },
+  {
+   "id": "rawqc",
+   "kind": "raw-file",
+   "location": "PXD044346.prefill.json (dissociation_method, basis raw, instrument method embedded in m4i2.raw and H-contr.raw) and PXD044346.sheet.md section 'Raw-file QC (prideQC)' over the 26 deposited RAW files"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "data-repository",
+   "location": "https://api.cellosaurus.org/cell-line/CVCL_1922?format=txt (local copy: evidence/cellosaurus_CVCL_1922.txt)"
+  },
+  {
+   "id": "cellline-lookup",
+   "kind": "ontology",
+   "location": "sdrf-tools cellline lookup HeLa (Cellosaurus CVCL_0030), output saved as evidence/cellline_hela_lookup.txt"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "evidence/ontology-lookups.txt (sdrf-tools verify / ols output for UBERON:0000002, DOID:2893, CL:0000066, PRIDE:0000627, PRIDE:0000609, PRIDE:0000599, MS:1002877, MS:1000422, MS:1000484, MS:1001251, MS:1002038, UNIMOD:1/4/35)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics (README.adoc :spec-version: 2.0.0, templates.yaml, TERMS.tsv)"
+  },
+  {
+   "id": "sdrf-tools",
+   "kind": "specification",
+   "location": "/opt/venv/bin/sdrf-tools, package sdrf-skills-tools 0.1.0 (used for contract, build, check, rules, reconcile, digest)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "sample_type",
+   "location": "characteristics[sample type] rows 1-26",
+   "value": "study sample",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "The record describes one study: HeLa Kyoto clones with stable shRNA plus a scrambled-shRNA control, harvested and digested the same way. No control-arm, calibration, blank, single-cell, multiplex or environmental sample class is declared for any run, so every run is a study sample.",
+   "locators": {
+    "pride": "sampleProcessingProtocol; projectDescription"
+   }
+  },
+  {
+   "id": "organism",
+   "location": "characteristics[organism] rows 1-26",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "cellosaurus"
+   ],
+   "evidence": "Record organisms: NEWT:9606 'Homo sapiens (human)'; Cellosaurus CVCL_1922 'OX NCBI_TaxID=9606; ! Homo sapiens (Human)'.",
+   "locators": {
+    "pride": "organisms[0] / projectDescription",
+    "cellosaurus": "line OX"
+   }
+  },
+  {
+   "id": "organism_part",
+   "location": "characteristics[organism part] rows 1-26",
+   "value": "uterine cervix",
+   "source_ids": [
+    "pride",
+    "cellosaurus",
+    "ols"
+   ],
+   "evidence": "Cellosaurus CVCL_1922: 'Derived from site: In situ; Uterus, cervix; UBERON=UBERON_0000002'; the sdrf-tools cellline lookup for the HeLa parent line prints 'Tissue: Cervix'. UBERON:0000002 resolves to 'uterine cervix' (OLS). The PRIDE sample-attribute dropdown gives CL:0001064 'malignant cell', which is a cell type, not an organism part.",
+   "locators": {
+    "cellosaurus": "CC line 'Derived from site'",
+    "ols": "sdrf-tools verify UBERON:0000002",
+    "pride": "sampleAttributes[organism part] = CL:0001064 malignant cell"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "sampleAttributes key EFO:0000635 organism part; organismParts[0]",
+      "value": "malignant cell (CL:0001064)"
+     },
+     {
+      "source_id": "cellosaurus",
+      "locator": "CVCL_1922 'Derived from site'",
+      "value": "Uterus, cervix (UBERON:0000002)"
+     }
+    ],
+    "chosen": "uterine cervix",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "malignant cell (CL:0001064)"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "For a cell-line sample the organism part is the tissue of origin. The archive value is a CL cell-type term, which the curation rules do not accept as an organism part; Cellosaurus, the lineage reference for the line, names the tissue (uterus, cervix) and gives its UBERON id."
+   }
+  },
+  {
+   "id": "cell_type",
+   "location": "characteristics[cell type] rows 1-26",
+   "value": "epithelial cell",
+   "source_ids": [
+    "cellline-lookup",
+    "cellosaurus",
+    "ols"
+   ],
+   "evidence": "sdrf-tools cellline lookup HeLa (Cellosaurus CVCL_0030, the parent line of CVCL_1922): 'Cell type: epithelial'; CL:0000066 'epithelial cell' resolves in OLS.",
+   "locators": {
+    "cellline-lookup": "output line 'Cell type: epithelial'",
+    "ols": "sdrf-tools verify CL:0000066"
+   }
+  },
+  {
+   "id": "disease",
+   "location": "characteristics[disease] rows 1-26",
+   "value": "cervix carcinoma",
+   "source_ids": [
+    "pride",
+    "cellosaurus",
+    "ols"
+   ],
+   "evidence": "Record diseases: DOID:2893 'Cervix carcinoma'. Cellosaurus CVCL_1922 gives the more specific 'DI NCIt; C27677; Human papillomavirus-related endocervical adenocarcinoma'. Both describe the same cervical carcinoma of the donor.",
+   "locators": {
+    "pride": "diseases[0]",
+    "cellosaurus": "DI line",
+    "ols": "sdrf-tools verify DOID:2893 = cervix carcinoma"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "diseases[0] DOID:2893",
+      "value": "Cervix carcinoma"
+     },
+     {
+      "source_id": "cellosaurus",
+      "locator": "CVCL_1922 DI NCIt C27677",
+      "value": "Human papillomavirus-related endocervical adenocarcinoma"
+     }
+    ],
+    "chosen": "cervix carcinoma",
+    "rejected": [
+     {
+      "source_id": "cellosaurus",
+      "value": "Human papillomavirus-related endocervical adenocarcinoma"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The archive disease (DOID:2893) is kept as deposited; the Cellosaurus wording is a more specific NCIt label for the same disease and the disease column accepts the DOID term."
+   }
+  },
+  {
+   "id": "material_type",
+   "location": "characteristics[material type] rows 1-26",
+   "value": "cell line",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Record: 'The HeLa Kyoto cell lines stably expressing shRNAs were generated by lentiviral transduction followed by cell sorting' - the samples are cultured cell lines, matching the fixed value 'cell line'.",
+   "locators": {
+    "pride": "sampleProcessingProtocol"
+   }
+  },
+  {
+   "id": "cell_line",
+   "location": "characteristics[cell line] rows 1-26",
+   "value": "HeLa Kyoto",
+   "source_ids": [
+    "pride",
+    "cellosaurus"
+   ],
+   "evidence": "Record sampleProcessingProtocol: 'The HeLa Kyoto cell lines stably expressing shRNAs were generated by lentiviral transduction followed by cell sorting'; projectDescription repeats 'HeLa Kyoto cell lines with stable expression of shRNA'. Cellosaurus lists HeLa Kyoto as a distinct line (CVCL_1922, HI CVCL_0030).",
+   "locators": {
+    "pride": "sampleProcessingProtocol; projectDescription",
+    "cellosaurus": "CVCL_1922 ID/AC"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "title 'Proteome changes in HeLa ...' and projectDescription",
+      "value": "HeLa"
+     },
+     {
+      "source_id": "pride",
+      "locator": "sampleProcessingProtocol / projectDescription",
+      "value": "HeLa Kyoto"
+     }
+    ],
+    "chosen": "HeLa Kyoto",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "HeLa"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The short title says HeLa; the sample-processing protocol and the project description name the sub-line HeLa Kyoto, which Cellosaurus distinguishes from HeLa as CVCL_1922. The free-text protocol is the more specific statement of the same record and is used."
+   }
+  },
+  {
+   "id": "cellosaurus",
+   "location": "characteristics[cellosaurus accession] and characteristics[cellosaurus name] rows 1-26",
+   "value": "CVCL_1922 / HeLa Kyoto",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus entry 'ID HeLa Kyoto / AC CVCL_1922 / HI CVCL_0030'; the accession was resolved from the Cellosaurus API, not from memory.",
+   "locators": {
+    "cellosaurus": "lines ID, AC, HI"
+   }
+  },
+  {
+   "id": "age_sex",
+   "location": "characteristics[age] and characteristics[sex] rows 1-26",
+   "value": "30Y / female",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus CVCL_1922: 'SX Female' and 'AG 30Y6M' (donor of the HeLa lineage). Age is written with the single documented number and unit (30Y).",
+   "locators": {
+    "cellosaurus": "lines SX and AG"
+   }
+  },
+  {
+   "id": "genotype_control",
+   "location": "characteristics[genotype] and factor value[genotype], rows H-contr, H-contr3, H-contr_20210917000733, hc-1-1, hc-1-2, hc-2-1, hc-2-2, m4c2, m4c3-v1, m4c3-v6",
+   "value": "shRNA control (scrambled)",
+   "source_ids": [
+    "pride",
+    "combined-1",
+    "combined-2"
+   ],
+   "evidence": "Record: 'HeLa Kyoto cell line with stable expression of scrambled shRNA was used as control'. These are the runs whose names carry the control token: H-contr*, hc-* (HeLa control) and m4c* (control runs of the MCT4 experiment). In batch-1-combined_protein.tsv the A group (H-contr/H-contr3/H-contr_2021*) has both ME1 and PDHA1 protein present, i.e. it is the un-knockdown control.",
+   "locators": {
+    "pride": "projectDescription; sampleProcessingProtocol",
+    "combined-1": "columns A_1..C_3 MaxLFQ Intensity rows ME1 (P48163), PDHA1 (P08559)",
+    "combined-2": "columns A_1,A_2,B_1-B_3 MaxLFQ Intensity row SLC16A3 (O15427)"
+   }
+  },
+  {
+   "id": "genotype_me1",
+   "location": "characteristics[genotype] and factor value[genotype], rows H-me, H-me3, H-me_20210917042234, hm-1-1, hm-1-2, hm-2-1, hm-2-2",
+   "value": "ME1 shRNA knockdown",
+   "source_ids": [
+    "pride",
+    "combined-1",
+    "combined-2"
+   ],
+   "evidence": "Record projectDescription names ME1 knockdown. Runs named H-me*/hm-*. In batch-1-combined_protein.tsv the ME1 group (C_1-C_3) has ME1 (P48163) MaxLFQ intensity 0.0 while A (control) has 2.6-3.7e8 and B has 2.9-4.1e8, so C is the ME1 knockdown.",
+   "locators": {
+    "pride": "projectDescription; sampleProcessingProtocol",
+    "combined-1": "columns A_1..C_3 MaxLFQ Intensity rows ME1 (P48163), PDHA1 (P08559)",
+    "combined-2": "columns A_1,A_2,B_1-B_3 MaxLFQ Intensity row SLC16A3 (O15427)"
+   }
+  },
+  {
+   "id": "genotype_pdha1",
+   "location": "characteristics[genotype] and factor value[genotype], rows H-pdh, H-pdh3, H-pdh_20210917021502, hp-1-1, hp-1-2, hp-2-1, hp-2-2",
+   "value": "PDHA1 shRNA knockdown",
+   "source_ids": [
+    "pride",
+    "combined-1",
+    "combined-2"
+   ],
+   "evidence": "Record projectDescription names 'pyruvate dehydrogenase 1 subunit A (PDH1a)' knockdown. Runs named H-pdh*/hp-*. In batch-1-combined_protein.tsv the B group has PDHA1 (P08559) MaxLFQ 0.0 / 0.0 / 7.7e7 while A and C have 8.0e8-1.8e9, so B is the PDHA1 knockdown.",
+   "locators": {
+    "pride": "projectDescription; sampleProcessingProtocol",
+    "combined-1": "columns A_1..C_3 MaxLFQ Intensity rows ME1 (P48163), PDHA1 (P08559)",
+    "combined-2": "columns A_1,A_2,B_1-B_3 MaxLFQ Intensity row SLC16A3 (O15427)"
+   }
+  },
+  {
+   "id": "genotype_mct4",
+   "location": "characteristics[genotype] and factor value[genotype], rows m4i2, m4i3",
+   "value": "SLC16A3 (MCT4) shRNA knockdown",
+   "source_ids": [
+    "pride",
+    "combined-2"
+   ],
+   "evidence": "Record projectDescription names 'monocarboxylate transporter 4 (MCT4)' (= SLC16A3) knockdown, and states that the MCT4 experiments used a different column and gradient. Runs named m4i*; in batch-2-combined_protein.tsv (5 runs, the 5 m4* files) SLC16A3 (O15427) MaxLFQ is 0.0 in A_1 and A_2 and 2.9-3.3e9 in B_1-B_3, so the two A runs (m4i2, m4i3) are the MCT4 knockdown.",
+   "locators": {
+    "pride": "projectDescription; sampleProcessingProtocol",
+    "combined-2": "columns A_1,A_2,B_1-B_3 MaxLFQ Intensity row SLC16A3 (O15427)"
+   }
+  },
+  {
+   "id": "run_mapping",
+   "location": "source name, assay name, comment[data file] rows 1-26",
+   "value": "one row per deposited RAW file (26 rows)",
+   "source_ids": [
+    "pride-files",
+    "pride"
+   ],
+   "evidence": "The record deposits 26 RAW files; the SDRF has 26 rows and every comment[data file] is one of those run files (H-contr.raw ... m4i3.raw), one row per run. Source and assay names are the deposited file stems.",
+   "locators": {
+    "pride-files": "files[0..25]"
+   }
+  },
+  {
+   "id": "technology_type",
+   "location": "technology type rows 1-26",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride",
+    "spec"
+   ],
+   "evidence": "Record experimentTypes: PRIDE:0000429 'MS/MS shotgun proteomics'; the value is the one build writes for the ms-proteomics template.",
+   "locators": {
+    "pride": "experimentTypes[0]",
+    "spec": "templates.yaml ms-proteomics 2.0.0"
+   }
+  },
+  {
+   "id": "sdrf_version",
+   "location": "comment[sdrf version] rows 1-26",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "spec/sdrf-proteomics/README.adoc declares ':spec-version: 2.0.0'; the core templates base, sample-metadata and ms-proteomics are at 2.0.0, human at 1.1.0 and cell-lines at 1.1.0, and comment[sdrf template] records those versions.",
+   "locators": {
+    "spec": "README.adoc :spec-version:; templates.yaml latest"
+   }
+  },
+  {
+   "id": "sdrf_template",
+   "location": "comment[sdrf template] rows 1-26",
+   "value": "NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0 | NT=cell-lines;VV=v1.1.0",
+   "source_ids": [
+    "spec",
+    "pride"
+   ],
+   "evidence": "MS shotgun data of a human cell line: ms-proteomics 2.0.0 (core), human 1.1.0 (organism-specific) and cell-lines 1.1.0 (the samples are a cultured cell line).",
+   "locators": {
+    "spec": "templates.yaml",
+    "pride": "organisms[0]; projectDescription"
+   }
+  },
+  {
+   "id": "sdrf_tool",
+   "location": "comment[sdrf annotation tool] rows 1-26",
+   "value": "sdrf-tools v0.1.0",
+   "source_ids": [
+    "sdrf-tools"
+   ],
+   "evidence": "The SDRF was written by sdrf-tools build (sdrf-skills-tools 0.1.0); the tables samples.tsv, technical.tsv and runs.tsv are the source of every value.",
+   "locators": {
+    "sdrf-tools": "installed package sdrf-skills-tools 0.1.0"
+   }
+  },
+  {
+   "id": "acquisition_method",
+   "location": "comment[proteomics data acquisition method] rows 1-26",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "pride",
+    "rawqc",
+    "ols"
+   ],
+   "evidence": "Record: 'For mass spectra registration the data dependent mode was used and the MS1 range was 350-1500 m/z, the number of precursors was 20, and the MS2 range was 200-2000 m/z'; raw-file QC infers data-dependent acquisition for 26/26 runs. PRIDE:0000627 = 'Data-dependent acquisition'.",
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "rawqc": "prideQC 'Acquisition method (inferred)': Data-dependent acquisition (26 runs)",
+    "ols": "sdrf-tools verify PRIDE:0000627"
+   },
+   "scope": {
+    "column": "comment[proteomics data acquisition method]",
+    "all_rows": true,
+    "expected_rows": 26,
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "instrument",
+   "location": "comment[instrument] rows 1-26",
+   "value": "NT=Q Exactive HF-X;AC=MS:1002877",
+   "source_ids": [
+    "rawqc",
+    "pride",
+    "ols"
+   ],
+   "evidence": "Raw-file QC reads 'Q Exactive HF-X Orbitrap' from the header of all 26 RAW files (observed); the record states 'The mass-spectrometer was a Thermo Q-Exactive HF-X' and lists MS:1002877 Q Exactive HF-X. Raw header, record and protocol agree.",
+   "locators": {
+    "rawqc": "prideQC 'instrument model': Q Exactive HF-X Orbitrap, 26/26 observed",
+    "pride": "sampleProcessingProtocol; instruments[0]",
+    "ols": "sdrf-tools verify MS:1002877"
+   },
+   "scope": {
+    "column": "comment[instrument]",
+    "all_rows": true,
+    "expected_rows": 26,
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "cleavage_agent",
+   "location": "comment[cleavage agent details] rows 1-26",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "pride",
+    "mzid-hcontr",
+    "ols"
+   ],
+   "evidence": "Record: 'sequentially treated with TCEP (5 mM, 1h, 50oC), iodoacetamide (15 mM, 1h, RT) and Trypsin Gold (1 \u03bcg, 3h, 37oC)'. Single enzyme, so one column. The deposited search used a strict-trypsin rule (Trypsin/P, MS:1001313, <SiteRegexp>(?<=[KR])</SiteRegexp>, 3 missed cleavages) - a search rule, recorded here and not written into the cleavage-agent column.",
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "mzid-hcontr": "AnalysisProtocolCollection/Enzymes and userParam search_enzyme_name=stricttrypsin",
+    "ols": "sdrf-tools verify MS:1001251"
+   }
+  },
+  {
+   "id": "label",
+   "location": "comment[label] rows 1-26",
+   "value": "label free sample",
+   "source_ids": [
+    "pride",
+    "rawqc",
+    "ols"
+   ],
+   "evidence": "Record quantificationMethods: PRIDE:0000425 'MS1 intensity based label-free quantification method'; dataProcessingProtocol: 'LFQ was performed with IonQuant 1.8 with match-between-run option turned on'. Raw-file QC finds no reporter-ion signal for TMT/iTRAQ in any of the 26 runs; the SILAC-like precursor shifts it reports occur in a minority of runs (9/26), which is typical of label-free data and not a labelling statement. The label column holds the term name; build resolves it to MS:1002038 (label free sample), and sdrf-tools check reports no label mismatch.",
+   "locators": {
+    "pride": "quantificationMethods[0]; dataProcessingProtocol",
+    "rawqc": "prideQC 'Isobaric reporter ions' and 'Isotopic-label signatures'",
+    "ols": "sdrf-tools verify MS:1002038"
+   }
+  },
+  {
+   "id": "fraction_identifier",
+   "location": "comment[fraction identifier] rows 1-26",
+   "value": "1",
+   "source_ids": [
+    "pride",
+    "pride-files"
+   ],
+   "evidence": "Each sample was a single injection: the protocol describes one digest and one LC-MS run per sample (no fractionation, no isoelectric focusing, no high-pH RPLC step), and the deposit holds one RAW file per run, so every row has fraction 1.",
+   "locators": {
+    "pride": "sampleProcessingProtocol; dataProcessingProtocol",
+    "pride-files": "files[]"
+   }
+  },
+  {
+   "id": "dissociation_method",
+   "location": "comment[dissociation method] rows 1-26",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "rawqc",
+    "ols"
+   ],
+   "evidence": "The instrument method embedded in the deposited RAW files (read by the prefill, basis 'raw') sets <Fragmentation_HCD FullInternalName=\"decimal?\" EnergyType=\"normalized\">28</Fragmentation_HCD> - HCD, i.e. beam-type collision-induced dissociation, observed in 26/26 runs. The record's protocols state no activation type, so there is no competing value.",
+   "locators": {
+    "rawqc": "PXD044346.prefill.json dissociation_method.evidence (m4i2.raw, H-contr.raw); prideQC 'dissociation': beam-type CID 26/26 observed",
+    "ols": "sdrf-tools verify MS:1000422 (synonym HCD)"
+   },
+   "scope": {
+    "column": "comment[dissociation method]",
+    "all_rows": true,
+    "expected_rows": 26,
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "collision_energy",
+   "location": "comment[collision energy] rows 1-26",
+   "value": "28 NCE",
+   "source_ids": [
+    "rawqc"
+   ],
+   "evidence": "Same HCD method records: EnergyType=\"normalized\" with value 28 in all 26 RAW files (prideQC reports 28 eV for 26/26; the header field is a normalized collision energy, so it is written as 28 NCE).",
+   "locators": {
+    "rawqc": "PXD044346.prefill.json dissociation_method.evidence; prideQC 'collision energy'"
+   },
+   "scope": {
+    "column": "comment[collision energy]",
+    "all_rows": true,
+    "expected_rows": 26,
+    "basis": "inferred"
+   }
+  },
+  {
+   "id": "precursor_tolerance",
+   "location": "comment[precursor mass tolerance] rows 1-26",
+   "value": "12 ppm",
+   "source_ids": [
+    "mzid-hcontr",
+    "mzid-m4c2",
+    "pride"
+   ],
+   "evidence": "Deposited search parameter export (AdditionalSearchParams of the mzIdentML, written by MSFragger/Philosopher): precursor_true_tolerance=12.0 with precursor_true_units=1 (ppm), identical in H-contr.mzid.gz and m4c2.mzid.gz. The record states the same: 'true precursor tolerance of 12 ppm'.",
+   "locators": {
+    "mzid-hcontr": "AnalysisProtocolCollection/SpectrumIdentificationProtocol/AdditionalSearchParams userParam precursor_true_tolerance",
+    "mzid-m4c2": "same userParam",
+    "pride": "dataProcessingProtocol"
+   },
+   "scope": {
+    "column": "comment[precursor mass tolerance]",
+    "all_rows": true,
+    "expected_rows": 26,
+    "basis": "direct"
+   }
+  },
+  {
+   "id": "fragment_tolerance",
+   "location": "comment[fragment mass tolerance] rows 1-26",
+   "value": "10 ppm",
+   "source_ids": [
+    "mzid-hcontr",
+    "mzid-m4c2",
+    "pride"
+   ],
+   "evidence": "Deposited search parameter export: fragment_mass_tolerance=10.0 with fragment_mass_units=1 (ppm) in both H-contr.mzid.gz and m4c2.mzid.gz. The record's data-processing protocol instead says 'fragment mass tolerance 50 mDa'; the machine-written parameters of the search that produced the deposited mzid files are the higher source for search settings.",
+   "locators": {
+    "mzid-hcontr": "AdditionalSearchParams userParam fragment_mass_tolerance / fragment_mass_units",
+    "mzid-m4c2": "same userParams",
+    "pride": "dataProcessingProtocol"
+   },
+   "scope": {
+    "column": "comment[fragment mass tolerance]",
+    "all_rows": true,
+    "expected_rows": 26,
+    "basis": "direct"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "mzid-hcontr",
+      "locator": "AdditionalSearchParams: fragment_mass_tolerance=10.0, fragment_mass_units=1",
+      "value": "10 ppm"
+     },
+     {
+      "source_id": "mzid-m4c2",
+      "locator": "AdditionalSearchParams: fragment_mass_tolerance=10.0, fragment_mass_units=1",
+      "value": "10 ppm"
+     },
+     {
+      "source_id": "pride",
+      "locator": "dataProcessingProtocol: 'fragment mass tolerance  50 mDa'",
+      "value": "50 mDa"
+     }
+    ],
+    "chosen": "10 ppm",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "50 mDa"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "Search settings rank deposited parameter file > paper Methods > archive data-processing protocol. The parameter export embedded in the deposited mzIdentML (units field = ppm, the same units field that makes the precursor tolerance 12 ppm, which the protocol confirms) describes the search that was actually run and it is identical in the first and the last batch."
+   }
+  },
+  {
+   "id": "reduction_reagent",
+   "location": "comment[reduction reagent] rows 1-26",
+   "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+   "source_ids": [
+    "pride",
+    "ols"
+   ],
+   "evidence": "Record: 'sequentially treated with TCEP (5 mM, 1h, 50oC), iodoacetamide (15 mM, 1h, RT) and Trypsin Gold'. PRIDE:0000609 resolves in OLS as 'Tris(2-carboxyethyl)phosphine (TCEP)'.",
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "ols": "sdrf-tools verify PRIDE:0000609"
+   }
+  },
+  {
+   "id": "alkylation_reagent",
+   "location": "comment[alkylation reagent] rows 1-26",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "pride",
+    "ols"
+   ],
+   "evidence": "Record: 'iodoacetamide (15 mM, 1h, RT)'. PRIDE:0000599 resolves in OLS as 'Iodoacetamide (IAA)'; the resulting cysteine modification is the carbamidomethyl of the search.",
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "ols": "sdrf-tools verify PRIDE:0000599"
+   }
+  },
+  {
+   "id": "modifications",
+   "location": "comment[modification parameters] (three columns) rows 1-26",
+   "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable | NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Variable",
+   "source_ids": [
+    "mzid-hcontr",
+    "mzid-m4c2",
+    "pride",
+    "ols"
+   ],
+   "evidence": "ModificationParams of the deposited mzIdentML lists exactly three SearchModification entries, all fixedMod=\"false\": UNIMOD:35 Oxidation on M (+15.994915), UNIMOD:1 Acetyl with 'modification specificity peptide N-term' (+42.010567), UNIMOD:4 Carbamidomethyl on C (+57.021465); the matching MSFragger userParams are variable_mod_01 '15.994915 M', variable_mod_02 '42.010565 [^' (protein N-term) and variable_mod_03 '57.021464 C'. The record states the same: 'three variable modifications: methionine oxidation, N-terminal acetylation, and cysteine carbamidomethylation'. All three are therefore written MT=Variable, as deposited.",
+   "locators": {
+    "mzid-hcontr": "AnalysisProtocolCollection/ModificationParams; userParam variable_mod_01..03",
+    "mzid-m4c2": "same block",
+    "pride": "dataProcessingProtocol",
+    "ols": "sdrf-tools verify UNIMOD:1/4/35"
+   }
+  },
+  {
+   "id": "ms2_analyzer",
+   "location": "comment[ms2 mass analyzer] rows 1-26",
+   "value": "NT=orbitrap;AC=MS:1000484",
+   "source_ids": [
+    "pride",
+    "rawqc",
+    "ols"
+   ],
+   "evidence": "The instrument is a Q Exactive HF-X, which acquires MS2 in the Orbitrap; raw-file QC reports high-resolution MS2 for all 26 runs ('MS2 resolution: high-resolution').",
+   "locators": {
+    "pride": "sampleProcessingProtocol ('Thermo Q-Exactive HF-X')",
+    "rawqc": "prideQC 'MS2 resolution: high-resolution (26 runs)'",
+    "ols": "sdrf-tools verify MS:1000484"
+   }
+  },
+  {
+   "id": "scan_ranges",
+   "location": "comment[ms1 scan range] and comment[ms2 scan range] rows 1-26",
+   "value": "350m/z-1500m/z / 200m/z-2000m/z",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Record: 'the MS1 range was 350-1500 m/z, the number of precursors was 20, and the MS2 range was 200-2000 m/z'; the text states the same ranges for all experiments, including the MCT4 runs where only the column and gradient changed.",
+   "locators": {
+    "pride": "sampleProcessingProtocol"
+   }
+  },
+  {
+   "id": "lc_batch",
+   "location": "comment[lc batch] rows H-contr, H-contr3, H-contr_20210917000733, H-me, H-me3, H-me_20210917042234, H-pdh, H-pdh3, H-pdh_20210917021502, hc-*, hm-*, hp-* = 'Acclaim PepMap RSLC 0.075x150 mm, 90 min gradient'; rows m4c2, m4c3-v1, m4c3-v6, m4i2, m4i3 = 'Acclaim PepMap 100 0.075x500 mm, 130 min gradient'",
+   "value": "Acclaim PepMap RSLC 0.075x150 mm, 90 min gradient (21 runs); Acclaim PepMap 100 0.075x500 mm, 130 min gradient (m4c2, m4c3-v1, m4c3-v6, m4i2, m4i3)",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Record: 'The chromatography conditions used in all experiments except for MCT4 were as follows: Column - Thermo Acclaim PepMap RSLC 0.075x150 mm; ... Gradient - 4%-45% B in 90 min, 90-100 min - isocratic 95% B; Flow - 300 nanoliters/min. ... In the case of MCT4, we used Thermo Acclaim PepMap 100 0.075x500 mm; the solvents, flow rates and MS parameters were as above but the gradient was 4%-45% B in 130 min, 130-150 min - isocratic 95% B.' The MCT4 runs are the five m4*-named files; every other run is in the standard condition.",
+   "locators": {
+    "pride": "sampleProcessingProtocol"
+   }
+  }
+ ],
+ "limitations": [
+  "No publication is linked to the record (references is empty; the only DOI, 10.6019/PXD044346, is the PRIDE record DOI), so no manuscript, figure legend or supplementary file could be read: every method statement here comes from the PRIDE sample-processing and data-processing protocols.",
+  "The deposit contains no sample sheet, design table or MSFragger parameter file (no fragger.params / pepXML parameters beyond what the mzIdentML embeds); search settings were read from the AnalysisProtocolCollection written into the deposited mzIdentML files (H-contr.mzid.gz, m4c2.mzid.gz), which agree with each other.",
+  "No file states which runs are biological replicates and which are re-injections, so comment[technical replicate] and characteristics[biological replicate] are omitted rather than filled with placeholders (parse_sdrf reports them as missing recommended columns).",
+  "The contaminant protein list added to UP000005640 (Philosopher standard contaminants plus FBS contaminants) is described only in prose; the FASTA is deposited but the component lists are not itemised.",
+  "The MCT4 batch (m4c2, m4c3-v1, m4c3-v6, m4i2, m4i3) was acquired with a different column and gradient from the other 21 runs; comment[lc batch] records this, but no file says whether sample preparation differed too."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[fragment mass tolerance]",
+   "reason": "The deposited MSFragger parameters in the mzIdentML say 10.0 with units ppm, the PRIDE data-processing protocol says 50 mDa; only the authors can say which search produced the deposited mzid files after the last protocol edit.",
+   "candidate_sources": [
+    "mzid-hcontr",
+    "mzid-m4c2",
+    "pride"
+   ]
+  },
+  {
+   "column": "comment[lc batch]",
+   "reason": "Which runs are the MCT4 runs is inferred from the m4* file names; the record does not list the runs of the MCT4 experiment.",
+   "candidate_sources": [
+    "pride-files",
+    "pride",
+    "combined-2"
+   ]
+  },
+  {
+   "column": "factor value[genotype]",
+   "reason": "The control/knockdown assignment of m4c2, m4c3-v1, m4c3-v6 (control) versus m4i2, m4i3 (MCT4 knockdown) is reconstructed from the file names plus SLC16A3 intensity in batch-2-combined_protein.tsv (0.0 in A_1/A_2, 2.9-3.3e9 in B_1-B_3); no file names the runs' samples.",
+   "candidate_sources": [
+    "combined-2",
+    "pride"
+   ]
+  },
+  {
+   "column": "characteristics[cell line]",
+   "reason": "'HeLa Kyoto' has no CLO/BTO/EFO term, so parse_sdrf warns 'Term: HeLa Kyoto in column characteristics[cell line], is not found in the given ontology list clo;bto;efo'; the identity is carried by characteristics[cellosaurus accession] CVCL_1922. Using 'HeLa' (CVCL_0030) would silence the warning but loses the sub-line named in the protocol.",
+   "candidate_sources": [
+    "cellosaurus",
+    "cellline-lookup",
+    "pride"
+   ]
+  },
+  {
+   "column": "source name",
+   "reason": "Runs named <group>-<n>-<m> (hc-1-1 / hc-1-2, hm-2-1 / hm-2-2 ...) may be two injections of one biological sample; H-contr / H-contr3 / H-contr_20210917000733 likewise. Each run is given its own source name because the deposit never states the relation.",
+   "candidate_sources": [
+    "pride-files",
+    "combined-1",
+    "combined-2"
+   ]
+  },
+  {
+   "column": "comment[collision energy]",
+   "reason": "The raw header field is EnergyType=\"normalized\" with value 28; it is written as 28 NCE because HCD energies are normalized, while prideQC prints it as 28 eV.",
+   "candidate_sources": [
+    "rawqc"
+   ]
+  }
+ ]
+}

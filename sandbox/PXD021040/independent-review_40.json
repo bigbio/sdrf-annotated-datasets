@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD021040/PXD021040-40uM.sdrf.tsv",
+  "artifact_sha256": "5ec25c3cb62cd70eee8c59f192556df522f4265cd3d172df513df1ecd686f965",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issue in the two-run 40 µM split; one minor ontology-specificity caveat remains.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer agent; reviewed artifact, manifest, accession-scoped source files, specification, publication and deterministic outputs without producer transcript."
+  },
+  "evidence_manifest": "sandbox/PXD021040/evidence_manifest_40.json",
+  "spec_revision": "f97622a521464cfa385c2a8d5d79cf937c56c3f9",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "35 columns and two complete rows; active ms-proteomics@1.1.0 plus human@1.1.0 independently read from templates registry and YAML. Repeated template and modification columns use allowed multiple cardinality. No invalid reserved or missing required values reported by official validator."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official parse_sdrf ontology validation with cache-only completed with no warnings; sdrf-tools check --offline reports 0 hallucinations, 0 label mismatches, 0 wrong ontology, 0 UNIMOD swaps. Project instrument MS:1001911 and mzIdentML modifications (including UNIMOD:28, 35, 24, 7, 205, 206, 208) agree with labels and paper formulas. Custom N-terminal adduct is explicitly formula-coded and has no invented AC."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PXD021040 project.json confirms Homo sapiens, Q Exactive, trypsin, TOP10, tolerances and modification search narrative. Publication PMC7939480 experimental procedures support Q Exactive, TOP10, gel digest and modifications; they do not assign cell line to each 40 µM RAW. Dose/duration are explicitly traceable only to raw-file stems, and the annotation does not claim exposure location."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files.json has projectAccessions exactly [PXD021040] for every entry; two SDRF data files exactly match the two deposited 40 µM RAWs, once each. mzIdentML SpectraData IDs 7916 and 7918 match the two names, with 465 and 460 SpectrumIdentificationResult entries respectively. Other two RAWs are assigned to the companion split."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Two unique source names and two unique assay/data files; one row per 40 µM duration (3 h, 24 h). Each has technical replicate 1 and biological replicate 1 within its condition; no multi-fraction, isotope-label or replicate expansion is asserted."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Cell line, organism part, disease, donor age and sex remain unavailable rather than being inferred from mixed mouse and human publication context. Shared protocol metadata is supported at project level; no per-run instrument or donor detail beyond available evidence is claimed."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human --use_ols_cache_only exited 0 with \"Everything seems to be fine. Well done.\"; sdrf-tools check --offline exited 0 CLEAN; sdrf-tools score exited 0, 96/100."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology_specificity",
+      "location": "rows 2-3, comment[modification parameters] ninth occurrence",
+      "message": "The custom N-terminal acrolein adduct lacks an ontology accession.",
+      "evidence": "The PRIDE search protocol and publication specify formula C(3)H(2), while sdrf-tools score flags the missing AC. No established accession was verified for this exact modification. Retain the formula and do not invent an AC; add one only if an exact current ontology term is confirmed."
+    }
+  ]
+}

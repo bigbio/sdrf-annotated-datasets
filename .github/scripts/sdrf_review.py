@@ -8,7 +8,7 @@ over the SDRF files given as arguments.
 Canonical logic lives in the sdrf-harness package (validator.py); this is a
 vendored, dependency-light copy so CI needs only sdrf-pipelines.
 
-Usage: python sdrf_review.py [--baseline <dir>] <file.sdrf.tsv> [more...]
+Usage: python sdrf_review.py [--baseline <dir>] [--record-labels | --strict-record-labels] <file.sdrf.tsv> [more...]
 Exit 0 if all clean (warnings allowed), 1 if any defect.
 
 With --baseline <dir>, structural and content defects are
@@ -16,10 +16,17 @@ reported only when the file INTRODUCES them: a file that already had N collision
 the base branch (a copy of which lives at <dir>/<path>) and still has <= N is not
 flagged, so a change that never touches the coordinate columns is not blocked by a
 pre-existing defect. parse_sdrf validity is always checked in full.
+
+--record-labels also compares the file's labelling (label free, TMT, iTRAQ, SILAC) with the
+quantification method and modifications the PRIDE record states, and reports a contradiction
+as an advisory. --strict-record-labels makes that contradiction a defect. A record that
+cannot be fetched is skipped.
 """
+import json
 import re
 import subprocess
 import sys
+import urllib.request
 from collections import Counter
 from pathlib import Path
 
@@ -75,11 +82,80 @@ def structural_check(path):
 #   faithful to the data that exists and there is no vendor RAW to point at
 # - a factor value is recommended, not required: a single-condition descriptive
 #   study has no contrast to encode and a placeholder would be worse than none
-ADVISORY = {"peak_list_data_file", "no_factor_value"}
+ADVISORY = {"peak_list_data_file", "no_factor_value", "labelled_without_label_modification",
+            "label_contradicts_record"}
 
 SENTINELS = {"not available", "not applicable"}
 RESERVED = SENTINELS | {"pooled", "normal"}
 PEAK_LIST = (".mgf", ".mzml", ".mzxml")
+
+# Labelling classes. Dimethylation is left out on purpose: "dimethyl" in a modification list
+# is almost always the methylation PTM, not the labelling reagent, so it cannot settle the label.
+LABEL_CLASSES = (
+    ("tmt", re.compile(r"tmt|tandem mass tag", re.I)),
+    ("itraq", re.compile(r"itraq", re.I)),
+    ("silac", re.compile(r"silac|label:(?:13c|15n|2h)|\b(?:lys|arg)\s?(?:4|6|8|10)\b", re.I)),
+)
+
+
+def is_label_free(cell):
+    """A comment[label] value that states no labelling (label free, or nothing)."""
+    v = (cell or "").strip().lower()
+    return not v or "label free" in v or "label-free" in v or v in SENTINELS
+
+
+def label_classes(text):
+    """Labelling classes (tmt, itraq, silac) named in a label or modification string."""
+    return {name for name, rx in LABEL_CLASSES if rx.search(text or "")}
+
+
+def record_label_classes(record):
+    """Labelling classes the PRIDE record states in its structured fields.
+
+    Only `quantificationMethods` and `identifiedPTMStrings` count: they are chosen by the
+    submitter, unlike free text, where a method is often mentioned only to be contrasted.
+    """
+    if not record:
+        return set()
+    names = [str(q.get("name", "")) for q in record.get("quantificationMethods") or []]
+    names += [str(p.get("name", p)) if isinstance(p, dict) else str(p)
+              for p in record.get("identifiedPTMStrings") or []]
+    return label_classes(" ".join(names))
+
+
+def fetch_record(accession):
+    """The PRIDE project record, or None when it cannot be read (never blocks a review)."""
+    try:
+        url = f"https://www.ebi.ac.uk/pride/ws/archive/v3/projects/{accession}"
+        return json.load(urllib.request.urlopen(url, timeout=30))
+    except Exception:
+        return None
+
+
+def sdrf_label_classes(path):
+    """Labelling classes named in the file's comment[label] column. An empty set means label
+    free; None means labelled with a generic term that names no reagent."""
+    lines = Path(path).read_text(encoding="utf-8", errors="ignore").splitlines()
+    if not lines:
+        return set()
+    H = [c.strip().lower() for c in lines[0].split("\t")]
+    li = [i for i, c in enumerate(H) if c == "comment[label]"]
+    cells = [c[i] for c in (ln.split("\t") for ln in lines[1:] if ln.strip()) for i in li if i < len(c)]
+    classes = label_classes(" ".join(cells))
+    # a generic value such as "isotope labeling" is labelled without naming the reagent
+    if not classes and any(not is_label_free(c) for c in cells):
+        return None
+    return classes
+
+
+def record_label_defect(path, record_classes):
+    """The SDRF's labelling class shares nothing with what the record states."""
+    if not record_classes:
+        return {}
+    classes = sdrf_label_classes(path)
+    if classes is None or classes & record_classes:
+        return {}
+    return {"label_contradicts_record": 1}
 
 # A vendor's acquisition software writes its own container format, so an instrument that
 # could not physically have produced the deposited files is a hard contradiction -- one that
@@ -92,12 +168,17 @@ VENDOR_PATTERNS = (
     (re.compile(r"triple\s*tof|qstar|q\s*trap|x500|zenotof", re.I), "sciex"),
     (re.compile(r"synapt|xevo", re.I), "waters"),
 )
+# `.d.raw` is ambiguous: repositories deposit archived Bruker .d folders under that name, and
+# it is also a plain .raw run whose stem ends in ".d". It therefore only contradicts Sciex.
+# `.d.rar.raw` names the archived .d folder explicitly, so only Bruker writes it.
+# `.raw.zip` is an archive that the submitter named, so it can hold a Bruker .d folder too.
 VENDOR_EXT = {
-    "thermo": (".raw", ".raw.zip"),
-    "bruker": (".d", ".d.zip", ".d.7z", ".d.tar", ".baf", ".yep", ".tdf", ".fid"),
+    "thermo": (".raw", ".raw.zip", ".d.raw"),
+    "bruker": (".d", ".d.raw", ".d.rar.raw", ".raw.zip", ".d.zip", ".d.7z", ".d.tar",
+               ".baf", ".yep", ".tdf", ".fid"),
     "sciex": (".wiff", ".wiff.zip"),
     # Waters .raw is a directory, usually deposited as an archive
-    "waters": (".raw", ".raw.zip"),
+    "waters": (".raw", ".raw.zip", ".d.raw"),
 }
 # Converted formats are vendor-neutral and never contradict an instrument.
 NEUTRAL_EXT = (".mzml", ".mzxml", ".mgf")
@@ -121,8 +202,9 @@ def instrument_vendor_check(instruments, data_files):
     legitimately match any of them, so a file only counts when NO declared instrument
     could have written it.
     """
-    vendors = {v for v in (_vendor_of(i) for i in instruments) if v}
-    if not vendors or not data_files:
+    vendors = {_vendor_of(i) for i in instruments}
+    # A model that is not recognised could have written any of the files.
+    if not vendors or None in vendors or not data_files:
         return 0
     allowed = set(NEUTRAL_EXT)
     for v in vendors:
@@ -261,6 +343,28 @@ def content_check(path):
         if bad:
             d["instrument_cannot_write_data_file"] = bad
 
+    mi = [i for i, c in enumerate(H) if c == "comment[modification parameters]"]
+    li = [i for i, c in enumerate(H) if c == "comment[label]"]
+    if mi and li:
+        mods = label_classes(" ".join(cell(r, i) for i in mi for r in rows))
+        cells = [cell(r, i) for i in li for r in rows]
+        labelled = label_classes(" ".join(cells))
+        if all(is_label_free(c) for c in cells) and mods:
+            # Targeted proteomics records isotope labels on spiked standards as
+            # modifications, while comment[label] describes the sample itself.
+            # The named standard separates this from a mislabelled SILAC sample.
+            ti = [i for i, c in enumerate(H) if c == "comment[sdrf template]"]
+            si = [i for i, c in enumerate(H) if c == "characteristics[spiked compound]"]
+            targeted_standards = mods == {"silac"} and all(
+                any(_template_name(cell(r, i)) == "targeted-proteomics" for i in ti)
+                and any(cell(r, i) and cell(r, i).lower() not in SENTINELS for i in si)
+                for r in rows if label_classes(" ".join(cell(r, i) for i in mi))
+            )
+            if not targeted_standards:
+                d["label_free_with_label_modification"] = 1
+        elif labelled - mods:
+            d["labelled_without_label_modification"] = 1
+
     # factor value: must exist and must encode an actual contrast
     fi = [i for i, c in enumerate(H) if c.startswith("factor value[")]
     if not fi:
@@ -270,6 +374,19 @@ def content_check(path):
         d["hollow_factor_value"] = 1
 
     return {k: v for k, v in d.items() if v}
+
+
+def _template_name(value):
+    """Extract a template name from either supported declaration syntax."""
+    value = value.strip()
+    if not value or value.lower() in SENTINELS:
+        return ""
+    if "NT=" in value.upper():
+        for part in value.split(";"):
+            if part.strip().upper().startswith("NT="):
+                return part.split("=", 1)[1].strip()
+        return value
+    return value.split(" v")[0].strip()
 
 
 def declared_templates(path):
@@ -293,45 +410,32 @@ def declared_templates(path):
         for i in idx:
             if i >= len(cells):
                 continue
-            v = cells[i].strip()
-            if not v or v.lower() in SENTINELS:
-                continue
-            if "NT=" in v.upper():
-                for part in v.split(";"):
-                    if part.strip().upper().startswith("NT="):
-                        v = part.split("=", 1)[1].strip()
-                        break
-            else:
-                v = v.split(" v")[0].strip()
+            v = _template_name(cells[i])
             if v and v not in names:
                 names.append(v)
     return names
 
 
 def parse_sdrf_ok(path):
-    """Validate against the templates the file declares, not an assumed one.
-
-    Hard-coding ms-proteomics fails any non-MS dataset for columns its template never
-    defines: an affinity-proteomics file has no comment[instrument] or
-    comment[cleavage agent details], and was reported as missing required columns.
-    `--template` takes a single value, so each declared template is checked in its own
-    run and all must pass. Files that declare nothing keep the previous behaviour.
-    """
+    """Validate declared technology and sample templates together in one invocation."""
     templates = declared_templates(path) or ["ms-proteomics"]
-    last = ""
-    for tmpl in templates:
-        cmd = ["parse_sdrf", "validate-sdrf", "--sdrf_file", str(path),
-               "-t", tmpl, "--use_ols_cache_only"]
-        out = subprocess.run(cmd, capture_output=True, text=True)
-        lines = (out.stdout + out.stderr).strip().splitlines()
-        last = lines[-1] if lines else ""
-        if out.returncode != 0:
-            return False, f"[{tmpl}] {last[:180]}"
+    cmd = ["parse_sdrf", "validate-sdrf", "--sdrf_file", str(path), "--use_ols_cache_only"]
+    for template in templates:
+        cmd.extend(["-t", template])
+    out = subprocess.run(cmd, capture_output=True, text=True)
+    lines = (out.stdout + out.stderr).strip().splitlines()
+    last = lines[-1] if lines else ""
+    if out.returncode != 0:
+        return False, f"[{', '.join(templates)}] {last[:180]}"
     return True, last[:200]
 
 
 def main(argv):
     baseline = None
+    strict = "--strict-record-labels" in argv
+    check_record = strict or "--record-labels" in argv
+    argv = [a for a in argv if a not in ("--record-labels", "--strict-record-labels")]
+    records = {}
     if "--baseline" in argv:
         i = argv.index("--baseline")
         baseline = argv[i + 1]
@@ -358,6 +462,14 @@ def main(argv):
             bp = _baseline_path(baseline, f)
             if bp.exists() and bp.stat().st_size > 0:
                 base_cont = content_check(bp)
+        if check_record:
+            acc = Path(f).parent.name
+            if re.fullmatch(r"PXD\d+", acc):
+                if acc not in records:
+                    records[acc] = record_label_classes(fetch_record(acc))
+                cont.update(record_label_defect(f, records[acc]))
+                if baseline and bp.exists() and bp.stat().st_size > 0:
+                    base_cont.update(record_label_defect(str(bp), records[acc]))
         new_cont = {k: v - base_cont.get(k, 0) for k, v in cont.items()
                     if v - base_cont.get(k, 0) > 0}
         ok, last = parse_sdrf_ok(f)
@@ -369,7 +481,8 @@ def main(argv):
             problems.append(f"{new_ragged} new ragged rows")
         advisories = []
         for k, v in sorted(new_cont.items()):
-            (advisories if k in ADVISORY else problems).append(f"{v} {k}")
+            soft = k in ADVISORY and not (strict and k == "label_contradicts_record")
+            (advisories if soft else problems).append(f"{v} {k}")
         if baseline:
             lost, base_runs = dropped_runs(f, baseline)
             if base_runs and lost / base_runs >= DROPPED_RUNS_ADVISE:

@@ -1,0 +1,587 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD006446.sdrf.tsv",
+ "dataset": "PXD006446",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD006446 (saved as evidence/pride.json)"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/09/PXD006446/ (file list saved as evidence/files.json)"
+  },
+  {
+   "id": "manuscript",
+   "kind": "publication",
+   "location": "Europe PMC PMC5676059 / doi:10.1111/acel.12661 (full text saved as evidence/manuscript.txt)"
+  },
+  {
+   "id": "pmc_tables",
+   "kind": "publication",
+   "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5676059/fullTextXML (saved as evidence/acel12661-fulltext.xml)"
+  },
+  {
+   "id": "suppS1",
+   "kind": "supplementary",
+   "location": "Europe PMC supplementaryFiles PMC5676059 -> ACEL-16-1276-s001.xlsx (Table S1, saved as evidence/ACEL-16-1276-s001.xlsx)"
+  },
+  {
+   "id": "suppS2",
+   "kind": "supplementary",
+   "location": "Europe PMC supplementaryFiles PMC5676059 -> ACEL-16-1276-s002.xlsx (Table S2 DEPs, saved as evidence/ACEL-16-1276-s002.xlsx)"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4 (queried with `sdrf-tools ols`, EBI OLS API)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics (README.adoc, sdrf-templates/templates.yaml, TERMS.tsv)"
+  },
+  {
+   "id": "unimod",
+   "kind": "ontology",
+   "location": "https://www.unimod.org/obo/unimod.obo (via `sdrf-tools ols --ontology unimod`)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "source_name",
+   "location": "source name rows 1-72 (one row per run file)",
+   "value": "muscle_<subject id>, 24 sources",
+   "source_ids": [
+    "files",
+    "suppS1"
+   ],
+   "evidence": "Run names carry the muscle sample id: '20130715_Pollanen_muscle_3001_FASP_zipt_01.raw'. The same ids appear as SampleID_muscle_<id>_FASP_zipt_NN columns in Table S1, giving 24 subjects x 3 runs = the 72 deposited runs.",
+   "locators": {
+    "files": "evidence/files.json: files[]",
+    "suppS1": "Table S1 header row 4, columns F..CF"
+   }
+  },
+  {
+   "id": "attr_sample_type",
+   "location": "characteristics[sample type] rows 1-72 (one row per run file)",
+   "value": "study sample",
+   "source_ids": [
+    "pride",
+    "spec"
+   ],
+   "evidence": "All 24 donors are the study participants of the SAWEs twin cohort study; the deposit describes no control, calibration or reference sample class. Default child of PRIDE:0000895 for study samples.",
+   "locators": {
+    "pride": "evidence/pride.json: projectDescription",
+    "spec": "TERMS.tsv: sample type values"
+   }
+  },
+  {
+   "id": "attr_organism",
+   "location": "characteristics[organism] rows 1-72 (one row per run file)",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "manuscript"
+   ],
+   "evidence": "PRIDE organism NEWT:9606; Methods: 'skeletal muscle (m. vastus lateralis) samples of six healthy premenopausal women and 18 healthy women'.",
+   "locators": {
+    "pride": "evidence/pride.json: organisms",
+    "manuscript": "methods > Subjects and study design"
+   }
+  },
+  {
+   "id": "attr_organism_part",
+   "location": "characteristics[organism part] rows 1-72 (one row per run file)",
+   "value": "vastus lateralis",
+   "source_ids": [
+    "manuscript",
+    "pride",
+    "ols"
+   ],
+   "evidence": "Methods: 'Muscle biopsies were taken following blood sampling from the mid-part of the m. vastus lateralis.' UBERON:0001379 vastus lateralis. The PRIDE dropdown gives the broader 'Leg muscle' (BTO:0000722) and 'Skeletal muscle fiber' (CL:0008002); the paper's biopsy site is used because the organism part comes from the publication, not the submitter dropdown.",
+   "locators": {
+    "manuscript": "methods > Blood and skeletal muscle samples: 'mid-part of the m. vastus lateralis'",
+    "pride": "evidence/pride.json: organismParts",
+    "ols": "UBERON:0001379 vastus lateralis (exact)"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "organismParts",
+      "value": "Leg muscle (BTO:0000722); Skeletal muscle fiber (CL:0008002)"
+     },
+     {
+      "source_id": "manuscript",
+      "locator": "methods > Blood and skeletal muscle samples",
+      "value": "skeletal muscle (m. vastus lateralis), biopsy from the mid-part of the m. vastus lateralis"
+     }
+    ],
+    "chosen": "vastus lateralis",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Leg muscle (BTO:0000722); Skeletal muscle fiber (CL:0008002)"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "Organism part is taken from the publication; the deposit's dropdown value (a broad muscle term plus a cell-type term) is recorded and rejected as less specific."
+   }
+  },
+  {
+   "id": "attr_cell_type",
+   "location": "characteristics[cell type] rows 1-72 (one row per run file)",
+   "value": "skeletal muscle fiber",
+   "source_ids": [
+    "pride",
+    "manuscript"
+   ],
+   "evidence": "The submitter lists CL:0008002 'skeletal muscle fiber' as a sample attribute; the paper describes skeletal muscle biopsies consisting of muscle fibres.",
+   "locators": {
+    "pride": "evidence/pride.json: sampleAttributes -> organism part value CL:0008002"
+   }
+  },
+  {
+   "id": "attr_biological_replicate",
+   "location": "characteristics[biological replicate] rows 1-72 (one row per run file)",
+   "value": "1..6 (premenopausal), 1..9 (non-HRT), 1..6 (E2-HRT), 1..3 (Tib-HRT)",
+   "source_ids": [
+    "manuscript",
+    "suppS1"
+   ],
+   "evidence": "Each of the 24 subjects is an independent biological sample; the integer is the within-group index of the subject, ordered by subject id. Group sizes from the paper: PRE n=6, postmenopausal non-HRT n=9, E2-HRT n=6, Tib-HRT n=3.",
+   "locators": {
+    "manuscript": "results > Clinical characteristics: '(i) Postmenopausal nonhormone users (non-HRT; n = 9) ... premenopausal women (PRE; n = 6) ... E2-HRT users (n = 6) ... Tib-HRT users (n = 3)'",
+    "suppS1": "Table S1 header row 3 group labels"
+   }
+  },
+  {
+   "id": "attr_disease",
+   "location": "characteristics[disease] rows 1-72 (one row per run file)",
+   "value": "normal",
+   "source_ids": [
+    "manuscript",
+    "spec"
+   ],
+   "evidence": "All donors are healthy volunteers: 'six healthy premenopausal women and 18 healthy women'. TERMS.tsv instructs 'normal' from PATO for healthy samples.",
+   "locators": {
+    "manuscript": "methods > Subjects and study design",
+    "spec": "TERMS.tsv: disease 'use normal from PATO for healthy samples'"
+   }
+  },
+  {
+   "id": "attr_material_type",
+   "location": "characteristics[material type] rows 1-72 (one row per run file)",
+   "value": "tissue",
+   "source_ids": [
+    "manuscript"
+   ],
+   "evidence": "The analyte is a muscle biopsy: 'Muscle biopsies were taken ... frozen rapidly in 2-methylbutane'.",
+   "locators": {
+    "manuscript": "methods > Blood and skeletal muscle samples"
+   }
+  },
+  {
+   "id": "attr_sex",
+   "location": "characteristics[sex] rows 1-72 (one row per run file)",
+   "value": "female",
+   "source_ids": [
+    "manuscript"
+   ],
+   "evidence": "'six healthy premenopausal women and 18 healthy women'; premenopausal women were 'randomly selected from the entire 30- to 40-year-old age cohort'.",
+   "locators": {
+    "manuscript": "methods > Subjects and study design"
+   }
+  },
+  {
+   "id": "attr_individual",
+   "location": "characteristics[individual] rows 1-72 (one row per run file)",
+   "value": "subject id (2014, 2020, 2029, 2049, 2054, 2062, 3001-3028)",
+   "source_ids": [
+    "files",
+    "suppS1"
+   ],
+   "evidence": "Donor identifier carried in the run file name and in the Table S1 column headers (SampleID_muscle_<id>_FASP_zipt_NN).",
+   "locators": {
+    "files": "evidence/files.json: files[]",
+    "suppS1": "Table S1 header row 4"
+   }
+  },
+  {
+   "id": "attr_sample_group",
+   "location": "characteristics[sample group] and factor value[sample group] rows 1-72",
+   "value": "premenopausal | postmenopausal non-HRT | postmenopausal E2-HRT | postmenopausal Tib-HRT",
+   "source_ids": [
+    "suppS1",
+    "manuscript",
+    "suppS2"
+   ],
+   "evidence": "Table S1 groups the quantified runs by donor under the headers 'Premenopausal women', 'Postmenopausal E2-HRT users', 'Postmenopausal E2-non-users (E2-HRT non-using co-twins)', 'Postmenopausal Tib-HRT users', 'Postmenopausal Tib-non-users (Tib-HRT non-using co-twins)'. Premenopausal = 2014, 2020, 2029, 2049, 2054, 2062; non-HRT = 3002, 3003, 3005, 3008, 3012, 3016, 3018, 3024, 3028; E2-HRT = 3001, 3007, 3011, 3015, 3023, 3027; Tib-HRT = 3004, 3006, 3017. The four comparisons of Table S2 (non-HRT vs PRE, E2-HRT vs PRE, E2-HRT vs non-HRT, Tib-HRT vs non-HRT) match these groups and the group sizes in the paper (PRE 6, non-HRT 9, E2-HRT 6, Tib-HRT 3).",
+   "locators": {
+    "suppS1": "Table S1 row 3 (group headers) and row 4 (SampleID columns)",
+    "manuscript": "results > General characterization: group sizes n=6/9/6/3",
+    "suppS2": "sheet names: non-HRT vs. PRE, E2-HRT vs. PRE, E2-HRT vs. non-HRT, Tib-HRT vs. non-HRT"
+   }
+  },
+  {
+   "id": "assay_name",
+   "location": "assay name rows 1-72 (one row per run file)",
+   "value": "file stem of the run (e.g. 20130715_Pollanen_muscle_2014_FASP_zipt_03)",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Each run is its own LC-MS assay; the assay name is the deposited file stem without the .raw extension.",
+   "locators": {
+    "files": "evidence/files.json: files[]"
+   }
+  },
+  {
+   "id": "technology_type",
+   "location": "technology type rows 1-72 (one row per run file)",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec",
+    "manuscript"
+   ],
+   "evidence": "Template-supplied value for ms-proteomics; the study is a nano-LC-MS/MS proteomic profiling experiment.",
+   "locators": {
+    "spec": "sdrf-templates/ms-proteomics"
+   }
+  },
+  {
+   "id": "technical_replicate",
+   "location": "comment[technical replicate] rows 1-72 (one row per run file)",
+   "value": "1, 2, 3 within each source",
+   "source_ids": [
+    "manuscript",
+    "suppS1"
+   ],
+   "evidence": "'300 ng of digested proteins/replicate (three technical replicates per sample) was used in nano-LC-HD-MSE analysis'; the three deposited runs of each subject are those replicates, numbered in the order of the zipt run index.",
+   "locators": {
+    "manuscript": "methods > Sample preparation / LC-HD-MSE",
+    "suppS1": "Table S1: three SampleID columns per subject"
+   }
+  },
+  {
+   "id": "data_file",
+   "location": "comment[data file] rows 1-72 (one row per run file)",
+   "value": "72 deposited .raw run names",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "Every comment[data file] value is one of the 72 run names in the deposit file list (the raw data are deposited as <name>.raw.zip containing <name>.raw); no other file type is listed.",
+   "locators": {
+    "files": "evidence/files.json: files[] (72 entries)"
+   }
+  },
+  {
+   "id": "sdrf_version",
+   "location": "comment[sdrf version] rows 1-72 (one row per run file)",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "SDRF-Proteomics specification 2.0.0 (README.adoc ':spec-version: 2.0.0'); every new SDRF declares v2.0.0.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/README.adoc line 12"
+   }
+  },
+  {
+   "id": "sdrf_template",
+   "location": "comment[sdrf template] rows 1-72 (one row per run file)",
+   "value": "NT=base;VV=v2.0.0 | NT=sample-metadata;VV=v2.0.0 | NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0 | NT=dia-acquisition;VV=v1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Templates written by `sdrf-tools build` from the pinned versions: core templates at latest (base, sample-metadata, ms-proteomics 2.0.0), organism template human v1.1.0, experiment template dia-acquisition v1.1.0 (data-independent acquisition).",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+   }
+  },
+  {
+   "id": "sdrf_annotation_tool",
+   "location": "comment[sdrf annotation tool] rows 1-72 (one row per run file)",
+   "value": "NT=sdrf-annotate;VV=v0.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Produced by the sdrf-annotate skill/tool bundle (pyproject version 0.1.0) through `sdrf-tools build`.",
+   "locators": {
+    "spec": "/opt/sdrf-skills/pyproject.toml version = 0.1.0"
+   }
+  },
+  {
+   "id": "acquisition_method",
+   "location": "comment[proteomics data acquisition method] rows 1-72 (one row per run file)",
+   "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+   "source_ids": [
+    "manuscript",
+    "pride",
+    "ols"
+   ],
+   "evidence": "Methods: 'The samples were run in ion mobility-assisted data-independent analysis mode (HD-MSE), in a Synapt G2-S mass spectrometer (Waters), by alternating between low collision energy (6V) and high collision energy ramp in the transfer compartment (20-45 V)'. PRIDE:0000450 Data-independent acquisition (verified in OLS).",
+   "locators": {
+    "manuscript": "methods > Liquid chromatography high-definition tandem mass spectrometry",
+    "pride": "evidence/pride.json: experimentTypes HDMSE = PRIDE:0000452",
+    "ols": "PRIDE:0000450 Data-independent acquisition (exact)"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "experimentTypes",
+      "value": "HDMSE (PRIDE:0000452)"
+     },
+     {
+      "source_id": "manuscript",
+      "locator": "methods > LC-HD-MSE",
+      "value": "ion mobility-assisted data-independent analysis mode (HD-MSE)"
+     }
+    ],
+    "chosen": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "HDMSE (PRIDE:0000452)"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "Both describe the same acquisition class; the record's HDMSE (PRIDE:0000452) is a narrower PRIDE term for the same mode, and the column takes the acquisition method class term PRIDE:0000450, which the manuscript states explicitly."
+   }
+  },
+  {
+   "id": "instrument",
+   "location": "comment[instrument] rows 1-72 (one row per run file)",
+   "value": "NT=Synapt G2-S MS;AC=MS:1001780",
+   "source_ids": [
+    "manuscript",
+    "pride",
+    "ols"
+   ],
+   "evidence": "Methods and PRIDE sampleProcessingProtocol: 'in a Synapt G2-S mass spectrometer (Waters)'. PSI-MS MS:1001780 'Synapt G2-S MS' names exactly this model (OLT lookup). The PRIDE dropdown only holds the generic MS:1001782 'Synapt MS'.",
+   "locators": {
+    "manuscript": "methods > Liquid chromatography high-definition tandem mass spectrometry",
+    "pride": "evidence/pride.json: instruments MS:1001782 Synapt MS",
+    "ols": "MS:1001780 Synapt G2-S MS; also MS:1001779 Synapt G2-S HDMS and MS:1001782 Synapt MS"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "instruments",
+      "value": "Synapt MS (MS:1001782)"
+     },
+     {
+      "source_id": "manuscript",
+      "locator": "methods > LC-HD-MSE",
+      "value": "Synapt G2-S mass spectrometer (Waters)"
+     }
+    ],
+    "chosen": "NT=Synapt G2-S MS;AC=MS:1001780",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Synapt MS (MS:1001782)"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "Order raw header > manuscript Methods > PRIDE record. The raw files are deposited as ~4 GB .raw.zip archives, so the RAW header was not read; the manuscript Methods name the model, which is more specific than the deposit's dropdown value."
+   }
+  },
+  {
+   "id": "cleavage_agent",
+   "location": "comment[cleavage agent details] rows 1-72 (two columns)",
+   "value": "NT=Lys-C;AC=MS:1001309 and NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "pride",
+    "manuscript",
+    "ols"
+   ],
+   "evidence": "Two-step FASP digest stated in the deposit protocol: '1:50 w/w of lysine-C endopeptidase (Wako) was added in about 4 M urea/0.1 M Tris pH 8 and incubated at room temperature overnight. The peptide digests were collected by centrifugation and trypsin solution was added in a ratio of 1:50 w/w in 50 mM ammonium bicarbonate.' The Methods and the search parameters name trypsin ('primary digest reagent: trypsin'). MS:1001309 Lys-C and MS:1001251 Trypsin verified in OLS.",
+   "locators": {
+    "pride": "evidence/pride.json: sampleProcessingProtocol",
+    "manuscript": "methods > Database mining: 'primary digest reagent: trypsin'",
+    "ols": "MS:1001309 Lys-C; MS:1001251 Trypsin"
+   }
+  },
+  {
+   "id": "label",
+   "location": "comment[label] rows 1-72 (one row per run file)",
+   "value": "label free sample",
+   "source_ids": [
+    "manuscript",
+    "pride",
+    "ols"
+   ],
+   "evidence": "'Label-free proteomic analyses resulted in the quantification of 797 muscle proteins'; relative quantification used precursor ion intensities in Progenesis QI. The PRIDE quantification method 'HDMSE' is an acquisition/quantification mode, not an isotopic label, so no reagent channel exists. MS:1002038 label free sample.",
+   "locators": {
+    "manuscript": "abstract; results > General characterization",
+    "pride": "evidence/pride.json: quantificationMethods HDMSE",
+    "ols": "MS:1002038 label free sample"
+   }
+  },
+  {
+   "id": "fraction_identifier",
+   "location": "comment[fraction identifier] rows 1-72 (one row per run file)",
+   "value": "1",
+   "source_ids": [
+    "pride",
+    "manuscript"
+   ],
+   "evidence": "Each run is a single 90-min nano-LC injection, not a fraction of an off-line fractionation: 'the peptides were separated with a linear gradient of 3 to 35% of solution B ... for 90 min'. No fractionation step is deposited or described.",
+   "locators": {
+    "pride": "evidence/pride.json: sampleProcessingProtocol",
+    "manuscript": "methods > LC-HD-MSE"
+   }
+  },
+  {
+   "id": "dissociation_method",
+   "location": "comment[dissociation method] rows 1-72 (one row per run file)",
+   "value": "NT=collision-induced dissociation;AC=MS:1000133",
+   "source_ids": [
+    "manuscript",
+    "ols"
+   ],
+   "evidence": "'by alternating between low collision energy (6V) and high collision energy ramp in the transfer compartment (20-45 V)' - fragmentation by collision energy in the transfer cell (HD-MSE) is collision-induced dissociation, MS:1000133.",
+   "locators": {
+    "manuscript": "methods > LC-HD-MSE",
+    "ols": "MS:1000133 collision-induced dissociation"
+   }
+  },
+  {
+   "id": "mod_tolerances",
+   "location": "comment[precursor mass tolerance] and comment[fragment mass tolerance] rows 1-72 (one row per run file)",
+   "value": "not available",
+   "source_ids": [
+    "manuscript",
+    "pride"
+   ],
+   "evidence": "The only statement: 'peptide and fragment tolerance: automatic' (Methods and the deposit's dataProcessingProtocol, PLGS Ion Accounting). No numeric tolerance is stated by any source, and the search engine sets it itself, so no value is invented.",
+   "locators": {
+    "manuscript": "methods > Database mining of proteomics data",
+    "pride": "evidence/pride.json: dataProcessingProtocol"
+   }
+  },
+  {
+   "id": "red_reagent",
+   "location": "comment[reduction reagent] rows 1-72 (one row per run file)",
+   "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+   "source_ids": [
+    "pride",
+    "ols"
+   ],
+   "evidence": "'they were dipped in 4% SDS/0.1 M Tris pH 8/0.05 M DTT' and 'after washing out the DTT-containing solution'; PRIDE:0000608 Dithiothreitol (DTT) verified in OLS (no PSI-MS term exists for DTT).",
+   "locators": {
+    "pride": "evidence/pride.json: sampleProcessingProtocol",
+    "ols": "PRIDE:0000608 Dithiothreitol (DTT)"
+   }
+  },
+  {
+   "id": "alk_reagent",
+   "location": "comment[alkylation reagent] rows 1-72 (one row per run file)",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "pride",
+    "manuscript",
+    "ols"
+   ],
+   "evidence": "'The proteins were alkylated with 50 mM iodoacetamide in UB'; the search used 'fixed modification: carbamidomethylation C'. PRIDE:0000599 Iodoacetamide (IAA) verified in OLS (no PSI-MS term exists for iodoacetamide).",
+   "locators": {
+    "pride": "evidence/pride.json: sampleProcessingProtocol",
+    "manuscript": "methods > Database mining: fixed modification carbamidomethylation C",
+    "ols": "PRIDE:0000599 Iodoacetamide (IAA)"
+   }
+  },
+  {
+   "id": "mod_carbamidomethyl",
+   "location": "comment[modification parameters] rows 1-72 (one row per run file)",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=fixed",
+   "source_ids": [
+    "manuscript",
+    "pride",
+    "unimod"
+   ],
+   "evidence": "'fixed modification: carbamidomethylation C' in the Methods and in the deposit dataProcessingProtocol; the deposit also lists MOD:00397 iodoacetamide derivatized residue as an identified PTM. UNIMOD:4 Carbamidomethyl.",
+   "locators": {
+    "manuscript": "methods > Database mining of proteomics data",
+    "pride": "evidence/pride.json: dataProcessingProtocol and identifiedPTMStrings (MOD:00397)",
+    "unimod": "unimod.obo AC=UNIMOD:4"
+   }
+  },
+  {
+   "id": "mod_oxidation",
+   "location": "comment[modification parameters] rows 1-72 (one row per run file)",
+   "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=variable",
+   "source_ids": [
+    "manuscript",
+    "pride",
+    "unimod"
+   ],
+   "evidence": "'variable modifications: deamination of N/Q residues, oxidation of Methionine (M)'; the deposit lists MOD:00425 monohydroxylated residue as an identified PTM. UNIMOD:35 Oxidation.",
+   "locators": {
+    "manuscript": "methods > Database mining of proteomics data",
+    "pride": "evidence/pride.json: identifiedPTMStrings (MOD:00425)",
+    "unimod": "unimod.obo AC=UNIMOD:35"
+   }
+  },
+  {
+   "id": "mod_deamidated",
+   "location": "comment[modification parameters] rows 1-72 (one row per run file)",
+   "value": "NT=Deamidated;AC=UNIMOD:7;TA=N,Q;MT=variable",
+   "source_ids": [
+    "manuscript",
+    "pride",
+    "unimod"
+   ],
+   "evidence": "'variable modifications: deamination of N/Q residues'; the deposit lists MOD:00400 deamidated residue. UNIMOD:7 Deamidated.",
+   "locators": {
+    "manuscript": "methods > Database mining of proteomics data",
+    "pride": "evidence/pride.json: identifiedPTMStrings (MOD:00400)",
+    "unimod": "unimod.obo AC=UNIMOD:7"
+   }
+  },
+  {
+   "id": "dia_windows",
+   "location": "comment[scan window lower limit], comment[scan window upper limit], comment[isolation window width] rows 1-72 (one row per run file)",
+   "value": "not applicable",
+   "source_ids": [
+    "manuscript"
+   ],
+   "evidence": "HD-MSE on a Synapt G2-S is a wideband alternating-energy method acquired over m/z 50-2000; the manuscript describes no isolation windows or DIA scan windows, so window columns do not apply.",
+   "locators": {
+    "manuscript": "methods > LC-HD-MSE: 'operated in positive, resolution mode in the range of m/z 50-2000 amu'"
+   }
+  }
+ ],
+ "limitations": [
+  "characteristics[age]: per-donor ages are not published. The paper gives only group ranges (premenopausal 30-34 years, postmenopausal 54-62 years) and group means in Table 1 (31.8 +/- 1.8 and 57.3 +/- 2.2 years); the contract's age pattern takes one number per sample, so the column is 'not available'.",
+  "characteristics[ancestry category]: no source states the ancestry of the participants; the only provenance is that the cohort lived in Jyvaskyla, Finland. Written 'not available'.",
+  "comment[collision energy]: the manuscript gives 6 V (low energy) and a 20-45 V ramp (high energy in the transfer cell). comment[collision energy] accepts a single {number}{NCE|eV} value or a stepped list, which cannot express an energy ramp, so the column is omitted rather than written with a half-truth.",
+  "RAW headers were not read: each raw file is deposited as a ~4 GB .raw.zip archive, above the download limit. The instrument therefore comes from the manuscript Methods (Synapt G2-S), not from the RAW header; the depositor's PRIDE dropdown says only 'Synapt MS'.",
+  "The converted openms/quantms table cannot be produced from this SDRF: parse_sdrf convert-openms aborts on 'Cannot read precursor mass tolerance: not available'. No source states a numeric precursor/fragment tolerance ('automatic' in PLGS Ion Accounting), so the reserved word is kept (see PXD006446.validation.txt).",
+  "Table S1 and Table S2 are the only supplementary files reachable (Europe PMC supplementaryFiles); the PDF/Word supporting-information pack of the publisher was not separately consulted, but the two tables carry the sample-to-group map used here."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[dissociation method]",
+   "reason": "CID is concluded from the HD-MSE energy profile ('low collision energy (6V) and high collision energy ramp in the transfer compartment (20-45 V)'); the word 'CID' is never used and the RAW header / PLGS parameters were not readable.",
+   "candidate_sources": "the deposited .raw.zip RAW header or a PLGS/Progenesis parameter export, neither of which is deposited"
+  },
+  {
+   "column": "characteristics[cell type]",
+   "reason": "'skeletal muscle fiber' (CL:0008002) is the submitter's sample attribute; the analyte is a whole muscle biopsy, not sorted fibres, so the cell type describes the dominant tissue constituent.",
+   "candidate_sources": "evidence/pride.json sampleAttributes; evidence/ACEL-16-1276-s001.xlsx"
+  },
+  {
+   "column": "comment[cleavage agent details]",
+   "reason": "sdrf-tools reconcile reports MINOR 'the record's digest names Trypsin but not Lys-C'; the Lys-C pre-digest is stated only in the deposit's longer sampleProcessingProtocol text, not in the Methods.",
+   "candidate_sources": "evidence/pride.json sampleProcessingProtocol"
+  }
+ ]
+}

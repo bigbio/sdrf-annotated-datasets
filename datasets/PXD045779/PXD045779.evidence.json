@@ -1,0 +1,476 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD045779.sdrf.tsv",
+  "artifact_sha256": "eae137b6698fae266e04c2cc9edfea01397f8b2f0da5ce157330f13681bc5b31",
+  "dataset": "PXD045779",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD045779 (deposit record, fetched to evidence/pride.json)",
+      "sha256": "dab57f9aa953b3d8d4f54c803eee3a2d89d597778cd15dc871bcf6532a7fb73b"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1016/j.isci.2024.109302 (PMCID PMC10915630, PMID 38450154; full text at evidence/manuscript.txt)",
+      "sha256": "390d169553274c065e65b596db250718b9d32bb361f8ddbae486c1e573488432"
+    },
+    {
+      "id": "tableS1",
+      "kind": "supplementary",
+      "location": "PMC10915630 supplementary file mmc2.xlsx, Table S1 (total-proteome results) -> evidence/supp_tableS1_total_proteome.xlsx",
+      "sha256": "977c53c3102f86cee120ce53cfabbe572760423ce096300627d7916c98c30b39"
+    },
+    {
+      "id": "tableS2",
+      "kind": "supplementary",
+      "location": "PMC10915630 supplementary file mmc3.xlsx, Table S2 (phospho-enriched results) -> evidence/supp_tableS2_phospho.xlsx",
+      "sha256": "93a3c32e943a144a0dd5c3a9f6502606b6c886c45b1bc6af37cfe1be9475edaf"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "biosample",
+      "location": "https://web.expasy.org/cellosaurus/CVCL_0045 (looked up with `sdrf-tools cellline lookup HEK293`, exact match CVCL_0045)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4 (PRIDE, MS, NCIT, UBERON term labels looked up via the OLS4 REST API)"
+    },
+    {
+      "id": "unimod",
+      "kind": "ontology",
+      "location": "https://www.unimod.org/obo/unimod.obo (UNIMOD:4 Carbamidomethyl, UNIMOD:737 TMT6plex, UNIMOD:35 Oxidation, UNIMOD:21 Phospho)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc (SDRF proteomics 2.0.0, templates base/sample-metadata/ms-proteomics/human/cell-lines)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-288",
+      "value": "study sample",
+      "source_ids": ["pride", "paper"],
+      "evidence": "One cell line under two treatments is the material of the study, not a reference or a pooled QC sample, so every row is a 'study sample' (a child of PRIDE:0000895). The six channels are one TMT pool, but each row is one channel of it rather than a pool sample, so 'pooled' was not used; the deposit's experimentTypes name a quantitative proteomics study.",
+      "locators": {
+        "pride": "experimentTypes",
+        "paper": "Methods: TMT labelling of DMSO- and dTAG-13-treated cells"
+      },
+      "scope": {"column": "characteristics[sample type]", "all_rows": true, "expected_rows": 288, "basis": "inferred"}
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-288",
+      "value": "Homo sapiens",
+      "source_ids": ["pride", "paper", "cellosaurus"],
+      "evidence": "The deposit lists organisms NEWT:9606 'Homo sapiens (human)'; the Methods name HEK293 (ATCC CRL-1573), a human line; Cellosaurus CVCL_0045 gives the species as Homo sapiens.",
+      "locators": {
+        "pride": "organisms[0] NEWT:9606",
+        "paper": "evidence/manuscript.txt, cell-line section (HEK293, ATCC CRL-1573)",
+        "cellosaurus": "CVCL_0045, Species of origin: Homo sapiens"
+      },
+      "scope": {"column": "characteristics[organism]", "all_rows": true, "expected_rows": 288, "basis": "direct"}
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-288",
+      "value": "kidney",
+      "source_ids": ["cellosaurus", "pride"],
+      "evidence": "The row is a cell line, so the organism part is the line's tissue of origin: Cellosaurus CVCL_0045 gives Tissue of origin 'Kidney' (UBERON:0002113), returned by `sdrf-tools cellline lookup HEK293` as an exact match. The deposit's own organismPart, CL:0000066 'epithelial cell', was rejected: an in-vitro cell type is not an organism part.",
+      "locators": {
+        "cellosaurus": "CVCL_0045, Tissue of origin: Kidney",
+        "pride": "organismParts[0] / sampleAttributes (EFO:0000635) = CL:0000066 epithelial cell"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "cellosaurus", "locator": "CVCL_0045 Tissue of origin", "value": "Kidney"},
+          {"source_id": "pride", "locator": "organismParts[0], sampleAttributes key EFO:0000635", "value": "Epithelial cell (CL:0000066)"}
+        ],
+        "chosen": "kidney",
+        "rejected": [{"source_id": "pride", "value": "Epithelial cell (CL:0000066)"}],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "For the organism part of a cell line the source order is publication/BioSample > cell line database > PRIDE, and the annotation rules forbid 'cell', 'cell line' and 'cell culture' values; a cell line's organism part is its tissue of origin, which only the cell-line database gives here. CL:0000066 is a cell type, not a tissue."
+      },
+      "scope": {"column": "characteristics[organism part]", "all_rows": true, "expected_rows": 288, "basis": "direct"}
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-288",
+      "value": "1 (R1 rows), 2 (R2 rows), 3 (R3 rows)",
+      "source_ids": ["paper", "tableS1"],
+      "evidence": "Three independent labelling replicates per condition: the Methods label 'peptides derived from DMSO-treated controls' with three channels and the dTAG-13-treated cells with three more, and 'phospho-peptide-enriched fractions from each replicate were searched'; Table S1 carries one quantification column per replicate (DMSO-R1, DMSO-R2, DMSO-R3, dTAG-13-R1, dTAG-13-R2, dTAG-13-R3), Table S2 the same six sample columns.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 128 (TMT labelling) and line 134 ('from each replicate')",
+        "tableS1": "sheet 1, row 1: DMSO-R1..DMSO-R3, dTAG-13-R1..dTAG-13-R3"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-288",
+      "value": "normal",
+      "source_ids": ["cellosaurus", "paper", "pride"],
+      "evidence": "Cellosaurus CVCL_0045 records no disease for HEK293 and the deposit lists no disease; the line is a non-diseased embryonic kidney line and the experiment compares a knock-in line with itself under two treatments, so 'normal' was written. Alternatives considered: 'not available' (the record is silent rather than negative) and 'not applicable' (wrong: the material is human tissue-derived, so a disease state applies).",
+      "locators": {
+        "cellosaurus": "CVCL_0045, no disease entry",
+        "pride": "diseases: []"
+      },
+      "scope": {"column": "characteristics[disease]", "all_rows": true, "expected_rows": 288, "basis": "inferred"}
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-288",
+      "value": "cell line",
+      "source_ids": ["paper", "cellosaurus"],
+      "evidence": "The material is the HEK293 line (ATCC CRL-1573) carrying a homozygous dTAG knock-in at PPP2CA, grown in culture; Cellosaurus CVCL_0045 is a cell line, not a tissue or an organoid.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 92 (dTAG-PPP2CA knock-in in HEK293) and line 125",
+        "cellosaurus": "CVCL_0045, cell line"
+      },
+      "scope": {"column": "characteristics[material type]", "all_rows": true, "expected_rows": 288, "basis": "direct"}
+    },
+    {
+      "id": "cell-line",
+      "location": "characteristics[cell line] rows 1-288",
+      "value": "HEK293",
+      "source_ids": ["paper", "cellosaurus"],
+      "evidence": "The Methods name 'HEK293 (ATCC CRL-1573)' and the dTAG/dTAG-PPP2CA knock-in derivatives; the Cellosaurus lookup returns the exact name HEK293 for CVCL_0045.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 92 and line 125",
+        "cellosaurus": "CVCL_0045, name HEK293"
+      },
+      "scope": {"column": "characteristics[cell line]", "all_rows": true, "expected_rows": 288, "basis": "direct"}
+    },
+    {
+      "id": "cellosaurus-accession",
+      "location": "characteristics[cellosaurus accession] rows 1-288",
+      "value": "CVCL_0045",
+      "source_ids": ["cellosaurus"],
+      "evidence": "`sdrf-tools cellline lookup HEK293` returned an exact match: HEK293, Cellosaurus CVCL_0045, Homo sapiens, tissue Kidney, sex Female.",
+      "locators": {"cellosaurus": "CVCL_0045"},
+      "scope": {"column": "characteristics[cellosaurus accession]", "all_rows": true, "expected_rows": 288, "basis": "direct"}
+    },
+    {
+      "id": "cellosaurus-name",
+      "location": "characteristics[cellosaurus name] rows 1-288",
+      "value": "HEK293",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Canonical Cellosaurus name of CVCL_0045, as returned by the cell-line lookup (the paper writes 'HEK293', the same name).",
+      "locators": {"cellosaurus": "CVCL_0045 preferred name HEK293"},
+      "scope": {"column": "characteristics[cellosaurus name]", "all_rows": true, "expected_rows": 288, "basis": "direct"}
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-288",
+      "value": "female",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus CVCL_0045 gives Sex 'Female' for HEK293; neither the deposit nor the Methods states the donor sex, so the cell-line database is the only source and it answers.",
+      "locators": {"cellosaurus": "CVCL_0045, Sex: Female"},
+      "scope": {"column": "characteristics[sex]", "all_rows": true, "expected_rows": 288, "basis": "direct"}
+    },
+    {
+      "id": "treatment",
+      "location": "characteristics[treatment] and factor value[treatment] rows 1-288",
+      "value": "Dimethyl Sulfoxide (control arms) / dTAG-13 (treated arms)",
+      "source_ids": ["paper", "pride"],
+      "evidence": "The Methods state that cells were treated for 24 h with DMSO or with 100 nM dTAG-13 before lysis, and the TMT labelling description names 'DMSO-treated controls' and 'dTAG-13-treated cells'. The control value is written with its NCIT label 'Dimethyl Sulfoxide' (NCIT:C437) because parse_sdrf reports DMSO as an exact synonym of that label; dTAG-13 is a PROTAC with no NCIT/EFO entry, written as the publication names it.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 125 (24 h DMSO or dTAG-13, 100 nM) and line 128",
+        "pride": "sampleProcessingProtocol, 'DMSO or dTAG-13' treatment section"
+      }
+    },
+    {
+      "id": "enrichment-process",
+      "location": "characteristics[enrichment process] rows 1-288",
+      "value": "immobilized metal affinity chromatography (PP2CA_Phospho_*.raw) / not applicable (PP2CA_TP_*.raw)",
+      "source_ids": ["paper", "pride"],
+      "evidence": "The Methods state that 96 fractions were concentrated into 24 and that '90% was used for immobilized metal affinity chromatography (IMAC)-based phospho-peptide enrichment and the remaining 10% for proteomic analysis', with IMAC beads prepared from Ni-NTA stripped with EDTA and loaded with Fe(III). Every fraction therefore produced one enriched run and one unenriched run, so the phospho rows are IMAC-enriched and the total-proteome rows went through no enrichment ('not applicable'). The value names CHMO:0002255; no accession is attached because the column's ontology list (PRIDE, EFO) has no matching term.",
+      "locators": {
+        "paper": "evidence/manuscript.txt lines 129-130",
+        "pride": "sampleProcessingProtocol, IMAC enrichment section"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-288",
+      "value": "1-24 (per arm)",
+      "source_ids": ["paper", "pride"],
+      "evidence": "'96 fractions were collected and concentrated into 24 fractions' (Methods); the record's files are PP2CA_Phospho_1..24.raw and PP2CA_TP_1..24.raw, so each arm has 24 concatenated fractions and each row lists the 24 files of its arm in fraction order, giving integer fraction identifiers 1-24.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 129",
+        "pride": "file list, PP2CA_Phospho_1..24.raw and PP2CA_TP_1..24.raw"
+      }
+    },
+    {
+      "id": "data-acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-288",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": ["paper", "pride"],
+      "evidence": "Both acquisition descriptions say 'The mass spectrometer was operated in a data-dependent acquisition mode'; the deposit's dataProcessingProtocol repeats it for both the phospho and the proteomic runs.",
+      "locators": {
+        "paper": "evidence/manuscript.txt lines 131-132",
+        "pride": "dataProcessingProtocol, first paragraph"
+      },
+      "scope": {"column": "comment[proteomics data acquisition method]", "all_rows": true, "expected_rows": 288, "basis": "direct"}
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-288",
+      "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+      "source_ids": ["pride", "paper"],
+      "evidence": "The deposit's instrument field is MS:1002732 'Orbitrap Fusion Lumos'; the Methods name only the family: 'analyzed on an Orbitrap Fusion Tribrid mass spectrometer interfaced with a Dionex Ultimate 3000 nanoflow liquid chromatography system'. The RAW header, the highest source for this column, could not be read (all 48 RAW files exceed the 500 MB limit, and the PRIDE FTP host refused connections from this machine).",
+      "locators": {
+        "pride": "instruments[0] MS:1002732 Orbitrap Fusion Lumos",
+        "paper": "evidence/manuscript.txt line 130"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "locator": "instruments[0]", "value": "Orbitrap Fusion Lumos (MS:1002732)"},
+          {"source_id": "paper", "locator": "evidence/manuscript.txt line 130", "value": "Orbitrap Fusion Tribrid"}
+        ],
+        "chosen": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+        "rejected": [{"source_id": "paper", "value": "Orbitrap Fusion Tribrid"}],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Acquisition order is RAW header > Methods > PRIDE deposit. The RAW header is unreadable here, so the Methods is the highest readable source, but it names the family ('Orbitrap Fusion Tribrid', i.e. MS:1002416 or a later member) without a model, while the deposit names the model the submitter selected. A family name is a superset that does not contradict 'Lumos', and a higher source that is silent on the model does not outrank a lower one that answers, so the specific deposit value is kept."
+      },
+      "scope": {"column": "comment[instrument]", "all_rows": true, "expected_rows": 288, "basis": "direct"}
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] (two columns) rows 1-288",
+      "value": "NT=Lys-C;AC=MS:1001309 and NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["paper", "pride"],
+      "evidence": "The digestion is a co-digestion and both sources state it: the Methods say samples 'were then digested with Lys-C (1:100) at 30°C for 4 h' and afterwards 'digested with trypsin (1:20) at 30°C for 16 hr'; the deposit's sampleProcessingProtocol says the same ('Lys-C (1:100) at 30°C for 4 hr ... trypsin (1:20) at 30°C for 16 hr'). One column per enzyme, as the co-digestion rule requires.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 127",
+        "pride": "sampleProcessingProtocol, digestion paragraph"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-288",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "Both acquisition methods fragment with HCD: 'fragmented using higher collision dissociation (HCD) fragmentation, with 38% normalized collision energy' for the phospho runs and 'fragmented using a normalized 32% HCD of ion routing multipole' for the proteomic runs; the deposit's dataProcessingProtocol repeats 'higher collision dissociation (HCD)' and 'HCD at a 65% normalized collision energy' for MS3. MS:1000422 is HCD (beam-type CID); it was confirmed in OLS with that exact label.",
+      "locators": {
+        "paper": "evidence/manuscript.txt lines 131-132",
+        "pride": "dataProcessingProtocol, acquisition paragraphs",
+        "ols": "MS:1000422 'beam-type collision-induced dissociation'"
+      },
+      "scope": {"column": "comment[dissociation method]", "all_rows": true, "expected_rows": 288, "basis": "direct"}
+    },
+    {
+      "id": "fractionation-method",
+      "location": "comment[fractionation method] rows 1-288",
+      "value": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564",
+      "source_ids": ["paper", "ols"],
+      "evidence": "The pooled TMT peptides were 'separated by basic reverse phase chromatography fractionation on a C18, 250 x 4.6 mm column, 5 um, XBridge ... buffer A (10 mM ammonium formate, pH 10) and buffer B (80% ACN, 10 mM ammonium formate, pH 10)' and 96 fractions were collected; high-pH reversed-phase chromatography is the same method. The accession's label was read back from OLS: PRIDE:0000564 = 'High-pH reversed-phase chromatography (hpHRP)'.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 129",
+        "ols": "PRIDE:0000564"
+      },
+      "scope": {"column": "comment[fractionation method]", "all_rows": true, "expected_rows": 288, "basis": "direct"}
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent] rows 1-288",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "The Methods and the record's sampleProcessingProtocol both say 'reduced with 5 mM DTT (Dithiothreitol) at room temperature for 30 min'; PRIDE:0000608 was read back from OLS as 'Dithiothreitol (DTT)'.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 127",
+        "pride": "sampleProcessingProtocol, reduction/alkylation paragraph",
+        "ols": "PRIDE:0000608"
+      },
+      "scope": {"column": "comment[reduction reagent]", "all_rows": true, "expected_rows": 288, "basis": "direct"}
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-288",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "The Methods say 'alkylated with 20 mM iodoacetamide (IAA) in the dark at room temperature for 15 min' and the record repeats 20 mM IAA; the deposit's identifiedPTMStrings also carry MOD:00397 'iodoacetamide derivatized residue'. PRIDE:0000599 was read back from OLS as 'Iodoacetamide (IAA)'.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 127",
+        "pride": "sampleProcessingProtocol, reduction/alkylation paragraph; identifiedPTMStrings",
+        "ols": "PRIDE:0000599"
+      },
+      "scope": {"column": "comment[alkylation reagent]", "all_rows": true, "expected_rows": 288, "basis": "direct"}
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-288",
+      "value": "38 NCE (PP2CA_Phospho_*.raw) / 32 NCE (PP2CA_TP_*.raw)",
+      "source_ids": ["paper", "pride"],
+      "evidence": "The Methods give 'HCD fragmentation, with 38% normalized collision energy' for the phospho runs and 'a normalized 32% HCD of ion routing multipole' for the proteomic runs; the deposit's dataProcessingProtocol says the same (38% for phospho, 32% MS2 HCD for the proteomic SPS MS3 method, plus 65% for the MS3 step of that method).",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 131 (38%) and line 132 (32% and 65%)",
+        "pride": "dataProcessingProtocol, acquisition paragraphs"
+      }
+    },
+    {
+      "id": "ms2-mass-analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-288",
+      "value": "NT=orbitrap;AC=MS:1000484 (PP2CA_Phospho_*.raw) / NT=ion trap;AC=MS:1000264 (PP2CA_TP_*.raw)",
+      "source_ids": ["paper", "pride"],
+      "evidence": "Phospho MS2 was 'detected at a mass resolution of 60,000 at 200 m/z', i.e. in the Orbitrap; proteomic MS2 was 'fragmented using a normalized 32% HCD of ion routing multipole and analyzed using ion trap', with only the MS3 step read out in the Orbitrap at 50,000. The schema's MS term for a mass analyzer must be the analyzer of the annotated MS2 scan, which is the ion trap for those runs.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 131 (60,000 at 200 m/z) and line 132 (ion trap)",
+        "pride": "dataProcessingProtocol, acquisition paragraphs"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-288",
+      "value": "10 ppm",
+      "source_ids": ["paper", "pride"],
+      "evidence": "The Methods give the MS1 tolerance as 10 ppm for both searches ('Precursor mass tolerance 10 ppm, Fragment mass tolerance 0.1' for the proteomic search and 'The mass error tolerance for MS1 and MS2 (10 ppm and 0.02 Da)' for the phospho search). The deposit's dataProcessingProtocol agrees for the proteomic search and states Sequest defaults (4 ppm) for the phospho search.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 133 (proteomic) and line 134 (phospho, 10 ppm and 0.02 Da)",
+        "pride": "dataProcessingProtocol, phospho search paragraph ('The default mass error tolerance for MS1 and MS2 (4 ppm and 20 ppm)')"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "paper", "locator": "evidence/manuscript.txt line 134", "value": "10 ppm (MS1)"},
+          {"source_id": "pride", "locator": "dataProcessingProtocol, phospho search paragraph", "value": "4 ppm (MS1, 'the default mass error tolerance')"}
+        ],
+        "chosen": "10 ppm",
+        "rejected": [{"source_id": "pride", "value": "4 ppm (MS1, 'the default mass error tolerance')"}],
+        "rule": "search",
+        "status": "resolved",
+        "note": "For search settings the order is a deposited search-parameter file > the paper's Methods > the archive's data-processing protocol. No deposited parameter file was readable here (PP2CA_Phospho_1.msf is 13.4 GB and PP2CA_Phospho_1.pdResult 12.4 GB, both above the 500 MB limit), so the Methods is the highest readable source; the record's 'default mass error tolerance' is the Proteome Discoverer default the search node started from, not a stated measured setting."
+      },
+      "scope": {"column": "comment[precursor mass tolerance]", "all_rows": true, "expected_rows": 288, "basis": "direct"}
+    },
+    {
+      "id": "fragment-tolerance-phospho",
+      "location": "comment[fragment mass tolerance], the 144 rows of PP2CA_Phospho_*.raw",
+      "value": "0.02 Da",
+      "source_ids": ["paper", "pride"],
+      "evidence": "The Methods state 'The mass error tolerance for MS1 and MS2 (10 ppm and 0.02 Da)' for the phospho-enriched search; the deposit's dataProcessingProtocol states Sequest defaults of 4 ppm and 20 ppm for the same search.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 134",
+        "pride": "dataProcessingProtocol, phospho search paragraph"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "paper", "locator": "evidence/manuscript.txt line 134", "value": "0.02 Da (MS2)"},
+          {"source_id": "pride", "locator": "dataProcessingProtocol, phospho search paragraph", "value": "20 ppm (MS2, 'the default mass error tolerance')"}
+        ],
+        "chosen": "0.02 Da",
+        "rejected": [{"source_id": "pride", "value": "20 ppm (MS2, 'the default mass error tolerance')"}],
+        "rule": "search",
+        "status": "resolved",
+        "note": "Same order as the precursor tolerance: no deposited search-parameter file was readable, so the paper's Methods outrank the record's free-text data-processing protocol, which quotes the Proteome Discoverer default. The Methods value is in Da, so it is not converted to ppm."
+      }
+    },
+    {
+      "id": "fragment-tolerance-total",
+      "location": "comment[fragment mass tolerance], the 144 rows of PP2CA_TP_*.raw",
+      "value": "0.1 Da",
+      "source_ids": ["paper", "pride"],
+      "evidence": "Both sources state the same value: the Methods 'Fragment mass tolerance 0.1' and the record 'Precursor mass tolerance 10 ppm, Fragment mass tolerance 0.1' for the proteomic search.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 133",
+        "pride": "dataProcessingProtocol, proteomic search paragraph"
+      }
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] (five columns) rows 1-288",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Fixed | NT=TMT6plex;AC=UNIMOD:737;PP=Any N-term;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable on the phospho runs, 'not applicable' on the total-proteome runs",
+      "source_ids": ["paper", "pride", "tableS2", "unimod"],
+      "evidence": "Proteomic search (Methods): 'Fixed modification: carbamidomethylation of cysteine residues and TMT of lysine and N-terminal, Dynamic modification: oxidation of methionine'. Phospho search (Methods): 'oxidation of Met and phosphorylation of Ser/Thr/Tyr were set as variable modifications; and carbamidomethylation of Cys, TMT of lysine and N-terminal were set as fixed modifications'. The record's phospho search instead lists 'deamidation of Asn and Gln; oxidation of Met and phosphorylation of Ser/Thr' as variable and only carbamidomethylation of Cys as fixed. Table S2's modification strings (30,404 of them) contain 'TMT6plex [K]', 'TMT6plex [N-Term]' and 'Carbamidomethyl [C]' and no deamidated residue, which agrees with the Methods. TMT is written as its 10-plex reagent-derived modification TMT6plex (UNIMOD:737), which is what Proteome Discoverer reports in the deposited tables.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 133 (proteomic) and line 134 (phospho)",
+        "pride": "dataProcessingProtocol, phospho search paragraph",
+        "tableS2": "sheet 'Entire Data', column 'Modifications in Master Proteins'",
+        "unimod": "UNIMOD:4, UNIMOD:737, UNIMOD:35, UNIMOD:21"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "paper", "locator": "evidence/manuscript.txt line 134", "value": "variable: oxidation of Met, phosphorylation of Ser/Thr/Tyr; fixed: carbamidomethylation of Cys, TMT of Lys and N-terminus"},
+          {"source_id": "pride", "locator": "dataProcessingProtocol, phospho search paragraph", "value": "variable: deamidation of Asn and Gln, oxidation of Met, phosphorylation of Ser/Thr; fixed: carbamidomethylation of Cys"}
+        ],
+        "chosen": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Fixed | NT=TMT6plex;AC=UNIMOD:737;PP=Any N-term;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable on the phospho runs, 'not applicable' on the total-proteome runs",
+        "rejected": [{"source_id": "pride", "value": "variable: deamidation of Asn and Gln, oxidation of Met, phosphorylation of Ser/Thr; fixed: carbamidomethylation of Cys"}],
+        "rule": "search",
+        "status": "resolved",
+        "note": "The paper's Methods outrank the archive's data-processing protocol for search settings (no deposited parameter file was readable), and the paper enumerates the variable modifications positively, without deamidation and with Ser/Thr/Tyr. The deposited phospho result table agrees: no deamidated residue occurs among its modification strings, so a search that had set deamidation variable would have had to report none."
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-288",
+      "value": "PP2CA_Phospho_1.raw .. PP2CA_Phospho_24.raw and PP2CA_TP_1.raw .. PP2CA_TP_24.raw (48 runs, one row per run)",
+      "source_ids": ["pride"],
+      "evidence": "The deposit's file list holds exactly these 48 RAW files, and every value in the column is one of them; no other file name was invented. The 96 fraction names seen in the methods were concatenated to 24 before acquisition, which is why each arm has 24 runs.",
+      "locators": {
+        "pride": "files list (evidence/files.json), 48 entries"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-288",
+      "value": "TMT126, TMT127N, TMT127C (the three DMSO arms) and TMT128N, TMT128C, TMT129N (the three dTAG-13 arms)",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "The Methods state that 'peptides derived from DMSO-treated controls were labeled with TMT labels 126, 127N and 127C, while peptides derived from dTAG-13-treated cells were labeled with 128N, 128C and 129N', i.e. a 6-channel use of a 10-plex reagent; the record's sampleProcessingProtocol repeats the same sentence and its quantificationMethods name PRIDE:0000314 TMT. The channel names' accessions were read back from OLS: TMT126 = PRIDE:0000516, TMT127N = PRIDE:0000519, TMT127C = PRIDE:0000518, TMT128N = PRIDE:0000522, TMT128C = PRIDE:0000521, TMT129N = PRIDE:0000525. Which replicate sits in which channel is an open question (see uncertainties).",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 128",
+        "pride": "sampleProcessingProtocol, TMT labelling paragraph; quantificationMethods PRIDE:0000314",
+        "ols": "PRIDE:0000516, PRIDE:0000519, PRIDE:0000518, PRIDE:0000522, PRIDE:0000521, PRIDE:0000525"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-288",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["spec", "paper"],
+      "evidence": "The ms-proteomics template's controlled vocabulary for 'technology type' takes this value for LC-MS/MS proteomics, and the experiment is shotgun LC-MS/MS of tryptic peptides on an Orbitrap Fusion Lumos.",
+      "locators": {
+        "spec": "sdrf-proteomics README.adoc, technology type column",
+        "paper": "evidence/manuscript.txt lines 131-133"
+      }
+    }
+  ],
+  "limitations": [
+    "The 48 RAW headers were not read: every file exceeds the 500 MB download limit and the PRIDE FTP host (ftp.pride.ebi.ac.uk) refused connections from this machine, so comment[instrument], comment[collision energy] and comment[ms2 mass analyzer] rest on the paper's Methods and the deposit's free text (the instrument's RAW-vs-Methods conflict stays open).",
+    "The deposited search-parameter files were not read: PP2CA_Phospho_1.msf (13.4 GB), PP2CA_TP_1.msf (8.4 GB), PP2CA_Phospho_1.pdResult (12.4 GB), *.msfView (~457 MB) and *.pdResultView (~534 MB) all exceed the 500 MB limit, so the phospho-arm mass tolerances were settled by source order rather than by a parameter file.",
+    "characteristics[age] = 'not available': neither Cellosaurus CVCL_0045 nor the publication gives the donor age; the sex comes from Cellosaurus only.",
+    "comment[technical replicate] is left out: no source says whether any fraction was re-injected, and SDRF 2.0.0 forbids writing 1 as a placeholder.",
+    "The deposit's curated PRIDE annotation could not be fetched (evidence/curated.txt: 'curated lookup failed: HTTP Error 403: rate limit exceeded'); the fields used here come from evidence/pride.json.",
+    "No deamidation or other variable modification beyond those listed is stated for the phospho search in the paper; the record's claim of variable deamidation of Asn/Gln was rejected (see the 'modifications' claim) but is not independently disproved."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[label]",
+      "reason": "Which TMT channel carries which biological replicate is not stated in any source read. The Methods name only the channel groups ('DMSO-treated controls were labeled with TMT labels 126, 127N and 127C, while ... dTAG-13-treated cells were labeled with 128N, 128C and 129N'), and the supplementary tables give one quantification column per replicate (DMSO-R1..R3, dTAG-13-R1..R3) without channel numbers. Channels were therefore assigned to replicates in the written order: R1 = 126/128N, R2 = 127N/128C, R3 = 127C/129N. factor value[treatment] does not depend on this assignment, but per-replicate comparisons do.",
+      "candidate_sources": ["the Proteome Discoverer study in PP2CA_Phospho_1.msf / PP2CA_Phospho_1.pdResult (channel-to-sample map; above the 500 MB limit)", "PRIDE sampleProcessingProtocol"]
+    },
+    {
+      "column": "comment[fragment mass tolerance]",
+      "reason": "The phospho-arm value (0.02 Da, with 10 ppm for MS1) comes from the paper's Methods; the deposit's dataProcessingProtocol states Sequest defaults of 4 ppm and 20 ppm for the same search. No deposited search-parameter file was readable to settle which the search actually used, and the two values differ in unit as well as in size.",
+      "candidate_sources": ["the search parameters recorded in PP2CA_Phospho_1.msf", "PP2CA_Phospho_1.pdResult"]
+    },
+    {
+      "column": "comment[instrument]",
+      "reason": "The deposit names MS:1002732 Orbitrap Fusion Lumos; the paper names only the family ('Orbitrap Fusion Tribrid'). The RAW header, which outranks both, could not be read (48 RAW files above the 500 MB limit, PRIDE FTP unreachable from this host). If the machine was an Orbitrap Fusion (MS:1002416) or a Fusion ETD, MS:1002732 is wrong.",
+      "candidate_sources": ["the instrument model in the header of PP2CA_Phospho_1.raw and PP2CA_TP_1.raw"]
+    },
+    {
+      "column": "characteristics[enrichment process]",
+      "reason": "The value is written bare because the column's ontology list (PRIDE, EFO) has no term for phosphopeptide enrichment by IMAC; the phrase is CHMO:0002255 'immobilized metal affinity chromatography', which was seen in the OLS index but is not in the column's allowed ontologies, so attaching an accession was not possible.",
+      "candidate_sources": ["OLS: a PRIDE or EFO term for IMAC-based phosphopeptide enrichment"]
+    },
+    {
+      "column": "comment[technical replicate]",
+      "reason": "The column is absent, so no run is marked as a repeat injection of another. Each of the 48 runs is a distinct fraction of one of the two arms, which is consistent with one injection per fraction, but no source states it.",
+      "candidate_sources": ["the run metadata in PP2CA_Phospho_1.msf", "the LC-MS section of the Methods"]
+    }
+  ]
+}

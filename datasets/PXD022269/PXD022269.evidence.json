@@ -1,0 +1,648 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD022269.sdrf.tsv",
+  "artifact_sha256": "6bd50eff99102f2823aab849a633c9971971414ebb08de5582e58bb0eeba8e82",
+  "dataset": "PXD022269",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD022269 (local copy evidence/pride.json)"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/09/PXD022269/ (file list: evidence/files.json)"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "doi:10.1111/pbi.70182 (PMID 40525256, PMC12392968; local copy evidence/manuscript.txt)"
+    },
+    {
+      "id": "raw-wiff",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2023/09/PXD022269/ITRAQ6.1.wiff"
+    },
+    {
+      "id": "unimod",
+      "kind": "ontology",
+      "location": "https://www.unimod.org/obo/unimod.obo"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4 (PRIDE CV and BTO terms, resolved with `sdrf-tools verify` / `sdrf-tools ols`)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (SDRF-Proteomics v2.0.0; templates base, sample-metadata, ms-proteomics at 2.0.0 and plants at 1.1.0) and sdrf-pipelines 2.0.0"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-name",
+      "location": "source name rows 1-144",
+      "value": "control_rep1..3, dehyd3d_rep1..3, dehyd6d_rep1..3, dehyd9d_rep1..3 (12 sources = 4 dehydration levels x 3 biological replicates)",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "The deposit states the four levels and three biological replicates: 'Aliquots of ~100 ug rice mitochondrial enriched proteins from the unstressed control and dehydrated (3-d, 6-d and 9-d) samples ... The experiment was performed with three biological replicates.' The manuscript states the same design for 4-week-old seedlings. Source names are minted from that design; no source names the twelve samples, so the names are labels, not quotations.",
+      "locators": {
+        "pride": "pride.json sampleProcessingProtocol, sentences 1 and 3",
+        "manuscript": "evidence/manuscript.txt line 85 (dehydration of 4-week-old seedlings, 0/3/6/9 days)"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-144",
+      "value": "study sample",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "Every run belongs to one comparative dehydration experiment; neither the deposit nor the publication marks a run, channel or sample as a control/QC sample in the sense of the sample-type vocabulary (blank, calibration curve, pooled sample, environmental sample). The unstressed 'control' is an experimental group of the study, not a non-study sample, so all rows keep the default `study sample`.",
+      "locators": {
+        "pride": "pride.json title 'Dehydration-induced mitochondrial proteome dynamics and defense response in rice'; sampleProcessingProtocol",
+        "manuscript": "evidence/manuscript.txt line 85"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-144",
+      "value": "Oryza sativa",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "Deposit organism NEWT:4530 'Oryza sativa (rice)'; manuscript 'The seedlings of rice (Oryza sativa L. cv. Rasi)'; the search used species 'Oryza sativa'. Cultivar Rasi is not part of the organism value (SDRF writes the species).",
+      "locators": {
+        "pride": "pride.json organisms[0] = NEWT:4530",
+        "manuscript": "evidence/manuscript.txt line 85, first sentence"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-144",
+      "value": "whole plant",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "ols"
+      ],
+      "evidence": "The proteomics starting material is mitochondria isolated from whole 4-week-old rice seedlings, not from a named organ: '100 ug mitochondrial proteins from unstressed control and dehydrated (3, 6 and 9 days) tissues'. No source names a single organ or tissue for these samples, so the organ level of the analysed plants is written: whole plant (BTO:0001461, also PO:0000003 in OLS).",
+      "locators": {
+        "manuscript": "evidence/manuscript.txt lines 85 and 94",
+        "pride": "pride.json sampleProcessingProtocol sentence 1 ('rice mitochondrial enriched proteins')",
+        "ols": "BTO:0001461 whole plant (verified with sdrf-tools verify; TERMS.tsv allows BTO for organism part)"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "pride.json organismParts[0]",
+            "value": "Plant cell (CL:0000610)"
+          },
+          {
+            "source_id": "manuscript",
+            "locator": "evidence/manuscript.txt lines 85 and 94",
+            "value": "4-week-old seedlings; mitochondria isolated from dehydrated tissues (no single organ named)"
+          }
+        ],
+        "chosen": "whole plant",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Plant cell (CL:0000610)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "PRIDE's organism-part field is a submission dropdown; 'Plant cell' (a cell type) is not an organism part and no source says the samples are cultured cells. The publication's material statement is the higher-ranked source for a sample property and describes whole seedlings, so whole plant is written."
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-144",
+      "value": "whole organism",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "The biological material entering the workflow is the intact 4-week-old seedling ('Four-week-old seedlings were subjected to dehydration by withholding water'); mitochondria were enriched from it, so the entity studied is the whole organism, not a cell line or an established tissue culture.",
+      "locators": {
+        "manuscript": "evidence/manuscript.txt line 85",
+        "pride": "pride.json sampleProcessingProtocol sentence 1"
+      }
+    },
+    {
+      "id": "cell-type",
+      "location": "characteristics[cell type] rows 1-144",
+      "value": "not applicable",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "spec"
+      ],
+      "evidence": "The sample is the intact 4-week-old rice seedling ('Four-week-old seedlings were subjected to dehydration by withholding water'), not a cultured cell population, and no source names a cell type; the template allows `not applicable` for this column (allow_not_applicable = true in spec/sdrf-proteomics/TERMS.tsv).",
+      "locators": {
+        "manuscript": "evidence/manuscript.txt line 85",
+        "pride": "pride.json sampleProcessingProtocol sentence 1 ('rice mitochondrial enriched proteins')",
+        "spec": "spec/sdrf-proteomics/TERMS.tsv, cell type (EFO:0000324) allow_not_applicable = true"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-144",
+      "value": "normal",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "spec"
+      ],
+      "evidence": "No source reports a disease, pathogen or lesion: the plants were raised in a plant growth chamber and the only treatment is dehydration by withholding water, which is an abiotic stress rather than a disease, so every sample is healthy and the reserved word `normal` (healthy sample, PATO) is written. The stress level is carried by the factor value.",
+      "locators": {
+        "manuscript": "evidence/manuscript.txt line 85 (growth chamber, dehydration by withholding water; no disease mentioned)",
+        "pride": "pride.json title and sampleProcessingProtocol (dehydration only)",
+        "spec": "spec/sdrf-proteomics/TERMS.tsv, disease (MONDO:0000001): \"use 'normal' from PATO for healthy samples\""
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-144",
+      "value": "1, 2, 3 (one value per row)",
+      "source_ids": [
+        "pride",
+        "pride-files",
+        "manuscript"
+      ],
+      "evidence": "The deposit states 'The experiment was performed with three biological replicates.' The only sample-level key in the deposited run names is the suffix after the dot (ITRAQ<n>.1 / .2 / .3): exactly three distinct suffixes over the 36 runs, and within every fraction token the three suffixes form one size-consistent set (.group files pair ITRAQ1.x with ITRAQ12.x per suffix). Suffix 1/2/3 is therefore mapped to biological replicate 1/2/3.",
+      "locators": {
+        "pride": "pride.json sampleProcessingProtocol sentence 2",
+        "pride-files": "evidence/files.json: fileNames ITRAQ1.1.wiff .. ITRAQ12.3.wiff (.wiff, .wiff.scan) and ITRAQ1.1_12.1.group, ITRAQ1.2_12.2.group, ITRAQ1.3_12.3.group",
+        "manuscript": "evidence/manuscript.txt line 85 (sampling of independent plants)"
+      }
+    },
+    {
+      "id": "dehydration-duration",
+      "location": "characteristics[dehydration duration] rows 1-144",
+      "value": "0 day, 3 days, 6 days, 9 days (iTRAQ114 = 0 day, iTRAQ115 = 3 days, iTRAQ116 = 6 days, iTRAQ117 = 9 days)",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "Deposit: 'Unstressed control and 3-, 6- and 9-d dehydrated samples were labelled with 114, 115, 116 and 117 iTRAQ tags, respectively.' The manuscript samples at the same four time points ('samples were collected at 3-day intervals for 9 days'; 'unstressed control and 3-day, 6-day, and 9-day dehydrated tissues'). Each row's duration follows from the label of that row by that sentence.",
+      "locators": {
+        "pride": "pride.json sampleProcessingProtocol sentence 3",
+        "manuscript": "evidence/manuscript.txt line 85"
+      }
+    },
+    {
+      "id": "factor-dehydration-duration",
+      "location": "factor value[dehydration duration] rows 1-144",
+      "value": "0 day, 3 days, 6 days, 9 days (same as characteristics[dehydration duration])",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "Dehydration duration is the only varied experimental condition in the deposit and the only factor the four iTRAQ channels encode (114/115/116/117 = 0/3/6/9 days), so it is the single factor value column, placed last as the contract requires.",
+      "locators": {
+        "pride": "pride.json sampleProcessingProtocol sentence 3",
+        "manuscript": "evidence/manuscript.txt line 85"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-144",
+      "value": "iTRAQ114, iTRAQ115, iTRAQ116, iTRAQ117 (bare channel names, four rows per data file)",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "Deposit: 'The peptides were labelled by iTRAQ 4-plex Kit (AB Sciex, USA)... Unstressed control and 3-, 6- and 9-d dehydrated samples were labelled with 114, 115, 116 and 117 iTRAQ tags, respectively.' The manuscript states '(i) sample type, iTRAQ 4-plex (peptide-labelled)'. The four channels are written as bare names because `sdrf-tools build` recognises a multiplexed run only by a bare channel name; the channel accessions are PRIDE:0000532 (iTRAQ114), PRIDE:0000533 (iTRAQ115), PRIDE:0000534 (iTRAQ116) and PRIDE:0000535 (iTRAQ117), each verified with `sdrf-tools verify`.",
+      "locators": {
+        "pride": "pride.json sampleProcessingProtocol sentence 3; quantificationMethods[0] = PRIDE:0000313 iTRAQ",
+        "manuscript": "evidence/manuscript.txt line 94, search parameter (i)",
+        "ols": "PRIDE CV PRIDE:0000532-PRIDE:0000535 (iTRAQ reagent 114-117)"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-144",
+      "value": "1-12, one value per run within a biological replicate",
+      "source_ids": [
+        "pride-files",
+        "manuscript",
+        "pride",
+        "raw-wiff"
+      ],
+      "evidence": "The deposit holds 36 runs named ITRAQ<n>.<rep>.wiff with n = 1-12 and rep = 1-3, and the three .group files pair ITRAQ1.x with ITRAQ12.x, i.e. twelve runs per biological replicate. The manuscript describes exactly the step that produces them: 'The iTRAQ-labelled peptides were suspended in solvent A (10 mM ammonium formate, pH 10) and fractionated by HPLC (1260 Infinity, Agilent Technologies).' No source states the number of fractions, so the token ITRAQ<n> is read as the fraction index; file sizes cluster by token across the three suffixes (18-67 MB per .wiff), as fractions of one label mix do.",
+      "locators": {
+        "pride-files": "evidence/files.json fileNames",
+        "manuscript": "evidence/manuscript.txt line 94",
+        "pride": "pride.json sampleProcessingProtocol sentence 2 (three biological replicates)",
+        "raw-wiff": "ITRAQ6.1.wiff header: Sample Name 'ITRAQ6.1'"
+      }
+    },
+    {
+      "id": "fractionation-method",
+      "location": "comment[fractionation method] rows 1-144",
+      "value": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "Manuscript: 'The iTRAQ-labelled peptides were suspended in solvent A (10 mM ammonium formate, pH 10) and fractionated by HPLC (1260 Infinity, Agilent Technologies).' A pH-10 ammonium-formate gradient is high-pH reversed-phase chromatography, PRIDE:0000564 (verified with `sdrf-tools verify`).",
+      "locators": {
+        "manuscript": "evidence/manuscript.txt line 94, fourth sentence",
+        "ols": "PRIDE:0000564 High-pH reversed-phase chromatography (hpHRP)"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-144",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "Manuscript: 'The analysis was done with an information-dependent acquisition mode, and each cycle consisted of a TOF MS survey scan of 250 ms covering m/z 350-1250. A maximum of 20 precursor ions per cycle were selected for fragmentation' - that is data-dependent acquisition, PRIDE:0000627.",
+      "locators": {
+        "manuscript": "evidence/manuscript.txt line 94, eighth sentence",
+        "ols": "PRIDE:0000627 Data-dependent acquisition"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-144",
+      "value": "NT=TripleTOF 5600;AC=MS:1000932",
+      "source_ids": [
+        "raw-wiff",
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "The deposited raw file names its own instrument: the header of ITRAQ6.1.wiff contains 'Mass Spectrometer:TripleTOF 5600:0:', 'Component Name: Hybrid Quadrupole-TOF LC/MS/MS Mass Spectrometer', 'Computer: 5600TF' and 'Analyst TF 1.7'. The manuscript ('The proteins were identified on a TripleTOF 5600 system (AB Sciex) connected to NanoLC' and search parameter '(iv) instrument, TripleTOF 5600') and the deposit (MS:1000932 TripleTOF 5600) agree with the raw header, so all three sources are cited and no disagreement is recorded.",
+      "locators": {
+        "raw-wiff": "ITRAQ6.1.wiff, UTF-16LE strings of the Analyst acquisition method block (offsets ~1.95e6-2.0e6)",
+        "manuscript": "evidence/manuscript.txt line 94, sixth and last-but-two sentences",
+        "pride": "pride.json instruments[0] = MS:1000932"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-144",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Manuscript: '100 ug mitochondrial proteins ... were digested with trypsin at 37 degrees C' and search parameter '(iii) digestion, trypsin'; deposit: 'in-solution tryptic digestion (1:10 enzyme-substrate ratio) at 37 degrees C'. One enzyme, so one cleavage-agent column; MS:1001251 Trypsin (verified with `sdrf-tools verify`).",
+      "locators": {
+        "manuscript": "evidence/manuscript.txt line 94, second sentence and parameter (iii)",
+        "pride": "pride.json sampleProcessingProtocol sentence 1",
+        "ols": "MS:1001251 Trypsin"
+      }
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-144",
+      "value": "NT=Methyl methanethiosulfonate (MMTS);AC=PRIDE:0000605",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Manuscript search parameter '(ii) cysteine alkylation, methyl methanethiosulfonate (MMTS)'; deposit: 'subjected to reduction and alkylation' then 'cysteine alkylation, methyl methanethiosulfonate (MMTS)'. PRIDE:0000605 MMTS (verified with `sdrf-tools verify`).",
+      "locators": {
+        "manuscript": "evidence/manuscript.txt line 94, parameter (ii)",
+        "pride": "pride.json dataProcessingProtocol, parameter (ii)",
+        "ols": "PRIDE:0000605 Methyl methanethiosulfonate (MMTS)"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "pride.json identifiedPTMStrings[0]",
+            "value": "iodoacetamide derivatized residue (MOD:00397)"
+          },
+          {
+            "source_id": "pride",
+            "locator": "pride.json dataProcessingProtocol, parameter (ii)",
+            "value": "methyl methanethiosulfonate (MMTS)"
+          },
+          {
+            "source_id": "manuscript",
+            "locator": "evidence/manuscript.txt line 94, parameter (ii)",
+            "value": "methyl methanethiosulfonate (MMTS)"
+          }
+        ],
+        "chosen": "NT=Methyl methanethiosulfonate (MMTS);AC=PRIDE:0000605",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "iodoacetamide derivatized residue (MOD:00397)"
+          }
+        ],
+        "rule": "preparation",
+        "status": "resolved",
+        "note": "The deposit's own data-processing protocol and the publication both name MMTS. The identified-PTM field is a submission dropdown that records an iodoacetamide-type cysteine modification; it contradicts the stated reagent and is a weaker source for a preparation fact, so it is rejected. If MMTS were wrong, the cysteine modification below (UNIMOD:39 Methylthio) would have to become iodoacetamide (UNIMOD:194)."
+      }
+    },
+    {
+      "id": "mod-itraq-lysine",
+      "location": "comment[modification parameters] column 1, rows 1-144",
+      "value": "NT=iTRAQ4plex;AC=UNIMOD:214;TA=K;MT=Fixed",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "unimod"
+      ],
+      "evidence": "The samples are labelled with the iTRAQ 4-plex kit ('sample type, iTRAQ 4-plex (peptide-labelled)'), i.e. the 4-plex reagent UNIMOD:214, which modifies lysine side chains (site K in unimod.obo). Every peptide carries the reagent, so the modification is written as Fixed.",
+      "locators": {
+        "manuscript": "evidence/manuscript.txt line 94, parameter (i)",
+        "pride": "pride.json sampleProcessingProtocol sentence 3",
+        "unimod": "unimod.obo UNIMOD:214 iTRAQ4plex, site K"
+      }
+    },
+    {
+      "id": "mod-itraq-nterm",
+      "location": "comment[modification parameters] column 2, rows 1-144",
+      "value": "NT=iTRAQ4plex;AC=UNIMOD:214;PP=Any N-term;MT=Fixed",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "unimod"
+      ],
+      "evidence": "The same 4-plex reagent also labels the peptide N-terminus; the ProteinPilot 'sample type, iTRAQ 4-plex (peptide-labelled)' setting models both the lysine and the N-terminal label, so the N-terminal position is written separately with position PP=Any N-term and MT=Fixed.",
+      "locators": {
+        "manuscript": "evidence/manuscript.txt line 94, parameter (i)",
+        "pride": "pride.json sampleProcessingProtocol sentence 3",
+        "unimod": "unimod.obo UNIMOD:214 iTRAQ4plex, 'Any N-term' position"
+      }
+    },
+    {
+      "id": "mod-mmts-cysteine",
+      "location": "comment[modification parameters] column 3, rows 1-144",
+      "value": "NT=Methylthio;AC=UNIMOD:39;TA=C;MT=Fixed",
+      "source_ids": [
+        "unimod",
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "MMTS alkylation adds a methylthio group to cysteine; unimod.obo UNIMOD:39 'Methylthio' lists the delta 45.9877 on C and carries the synonym 'Methyl methanethiosulfonate MMTS'. Cysteines are blocked before digestion, so the modification is Fixed.",
+      "locators": {
+        "unimod": "unimod.obo UNIMOD:39 Methylthio (site C, synonym 'Methyl methanethiosulfonate MMTS')",
+        "manuscript": "evidence/manuscript.txt line 94, parameter (ii)",
+        "pride": "pride.json dataProcessingProtocol, parameter (ii)"
+      }
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent] rows 1-144",
+      "value": "not available",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "Both sources say only that reduction preceded alkylation: deposit 'subjected to reduction and alkylation'; manuscript 'The in-solution digestion and iTRAQ-labelling were performed as previously described (Gayen et al.)'. No source names the reducing agent (DTT, TCEP or beta-mercaptoethanol), so the reserved word is written instead of a guess.",
+      "locators": {
+        "pride": "pride.json sampleProcessingProtocol sentence 1",
+        "manuscript": "evidence/manuscript.txt line 94, first two sentences"
+      }
+    },
+    {
+      "id": "precursor-mass-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-144",
+      "value": "not available",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "pride-files"
+      ],
+      "evidence": "Neither source states a precursor tolerance: the deposit lists eight Paragon search parameters and the manuscript lists seven, none of them a mass tolerance (only '1% FDR'). ProteinPilot's Paragon algorithm derives its own tolerances, and no parameter export is deposited - files.json lists .wiff, .wiff.scan and three *.group files only. A tolerance is therefore not written.",
+      "locators": {
+        "pride": "pride.json dataProcessingProtocol",
+        "manuscript": "evidence/manuscript.txt line 94, search-parameter list",
+        "pride-files": "evidence/files.json (no parameter/result file)"
+      }
+    },
+    {
+      "id": "fragment-mass-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-144",
+      "value": "not available",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "pride-files"
+      ],
+      "evidence": "Same as the precursor tolerance: no fragment tolerance is stated in the deposit's data-processing protocol, in the manuscript's search-parameter list, or in any deposited parameter file; no value is invented.",
+      "locators": {
+        "pride": "pride.json dataProcessingProtocol",
+        "manuscript": "evidence/manuscript.txt line 94",
+        "pride-files": "evidence/files.json"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-144",
+      "value": "not available",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "raw-wiff"
+      ],
+      "evidence": "The manuscript describes the survey scan, the number of precursors and the MS/MS m/z range but never names the activation type; the deposit gives no activation either. The Analyst acquisition-method block embedded in the deposited raw file is an empty stub (an XML skeleton whose only content is <version_1/>), so it cannot supply the collision energy or activation mode. CID for a TripleTOF is likely but not stated, so the reserved word is written.",
+      "locators": {
+        "manuscript": "evidence/manuscript.txt line 94, mass-spectrometer sentences",
+        "pride": "pride.json dataProcessingProtocol",
+        "raw-wiff": "ITRAQ6.1.wiff: SCIEX_ANALYST_ACQUISITION_METHOD XML stub, no activation element"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-144",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec",
+        "pride"
+      ],
+      "evidence": "The ms-proteomics template's technology type, filled by `sdrf-tools build` for a mass-spectrometry proteomics experiment; the deposit is a shotgun iTRAQ LC-MS/MS proteomics study.",
+      "locators": {
+        "spec": "ms-proteomics 2.0.0 template, technology type column default",
+        "pride": "pride.json quantificationMethods[0] PRIDE:0000313 iTRAQ"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-144",
+      "value": "the data-file stem (ITRAQ1.1 .. ITRAQ12.3)",
+      "source_ids": [
+        "spec",
+        "pride-files"
+      ],
+      "evidence": "One assay per data file: the four iTRAQ channels of a run are four rows that share the assay name and differ in comment[label], which is the uniqueness rule of the specification. The names are the deposited run stems, so they match the raw files one to one.",
+      "locators": {
+        "spec": "SDRF-Proteomics README 'Uniqueness constraints' (source name, assay name, label)",
+        "pride-files": "evidence/files.json fileNames"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-144",
+      "value": "the 36 deposited .wiff run files, each on four rows (one per iTRAQ channel)",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "The values are copied verbatim from the deposit's file list, which holds exactly 36 .ms data files (ITRAQ1.1.wiff .. ITRAQ12.3.wiff) plus matching .wiff.scan and three .group files; no .wiff file is left out and none is invented.",
+      "locators": {
+        "pride-files": "evidence/files.json fileNames"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-144",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "SDRF-Proteomics 2.0.0 is the specification version declared; the installed sdrf-pipelines release is 2.0.0 and all declared templates exist at 2.0.0, so no downgrade is needed.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics templates.yaml (latest 2.0.0)"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] columns 1-4, rows 1-144",
+      "value": "NT=base;VV=v2.0.0, NT=sample-metadata;VV=v2.0.0, NT=ms-proteomics;VV=v2.0.0, NT=plants;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Oryza sativa is a plant, so the contract combines the technology template ms-proteomics with the plant sample template `plants` (v1.1.0, its latest release) under the core base and sample-metadata templates at 2.0.0. An earlier revision of this manifest wrongly said the installed release has no plant template; `plants` v1.1.0 is present both in the spec bundle (spec/sdrf-proteomics/sdrf-templates/plants/1.1.0/plants.yaml) and in sdrf-pipelines 2.0.0, extends sample-metadata@>=2.0.0,<3.0.0 and is mutually exclusive only with human/vertebrates/invertebrates. Declaring it adds the required characteristics[developmental stage] and the recommended characteristics[strain or breed], [growth condition] and [treatment] (see the claims for those columns). The core templates keep their declared 2.0.0 version; their columns are unchanged.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml (plants latest 1.1.0, extends sample-metadata@>=2.0.0,<3.0.0; base, sample-metadata and ms-proteomics latest 2.0.0) and sdrf-templates/plants/1.1.0/plants.yaml"
+      }
+    },
+    {
+      "id": "sdrf-annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-144",
+      "value": "NT=sdrf-tools;VV=v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The table was written by `sdrf-tools build` from sdrf-pipelines 2.0.0 (`sdrf-tools --version`), the annotation tool name and version the specification declares in this column.",
+      "locators": {
+        "spec": "SDRF-Proteomics 2.0.0, comment[sdrf annotation tool] (NT=name;VV=version)"
+      }
+    },
+    {
+      "id": "treatment",
+      "location": "characteristics[treatment] rows 1-144",
+      "value": "`not applicable` on the unstressed control rows (comment[label] iTRAQ114 / factor value 0 day); `dehydration` on the 3-, 6- and 9-day rows (iTRAQ115-iTRAQ117)",
+      "source_ids": [
+        "manuscript",
+        "ols",
+        "spec"
+      ],
+      "evidence": "Manuscript Methods: 'Four-week-old seedlings were subjected to dehydration by withholding water, and samples were collected at 3-day intervals for 9 days. The quantitative proteomic analysis was performed with unstressed control and 3-day, 6-day, and 9-day dehydrated tissues.' The treatment of the dehydrated samples is withholding water, written as the procedure term NCIT:C126369 `Dehydration` ('Any procedure designed to remove the water from a substance or sample'), the dehydration term available in the column's NCIT/EFO ontology list; no treatment was applied to the unstressed control, whose rows carry the permitted reserved word `not applicable` (allow_not_applicable = true in plants 1.1.0). How long the treatment ran (0/3/6/9 days) stays in factor value[dehydration duration].",
+      "locators": {
+        "manuscript": "evidence/manuscript.txt line 85 (growth chamber; dehydration by withholding water; unstressed control and 3-, 6-, 9-day dehydrated tissues)",
+        "ols": "NCIT:C126369 Dehydration (verified with sdrf-tools verify)",
+        "spec": "spec/sdrf-proteomics/sdrf-templates/plants/1.1.0/plants.yaml: characteristics[treatment], recommended, NCIT/EFO, allow_not_applicable = true"
+      }
+    },
+    {
+      "id": "developmental-stage",
+      "location": "characteristics[developmental stage] rows 1-144",
+      "value": "seedling development stage",
+      "source_ids": [
+        "manuscript",
+        "ols",
+        "spec"
+      ],
+      "evidence": "The plant material analysed was at the seedling stage: 'The seedlings of rice (Oryza sativa L. cv. Rasi) were raised in a plant growth chamber ... Four-week-old seedlings were subjected to dehydration by withholding water'. Every sampled plant is therefore a four-week-old seedling, and the stage is written as the bare value `seedling development stage` (PO:0007131, which OLS also returns for the efo ontology the plants template names for this column).",
+      "locators": {
+        "manuscript": "evidence/manuscript.txt line 85, first two sentences",
+        "ols": "PO:0007131 seedling development stage (verified with sdrf-tools verify; OLS also indexes it under efo)",
+        "spec": "spec/sdrf-proteomics/sdrf-templates/plants/1.1.0/plants.yaml: characteristics[developmental stage], requirement: required"
+      }
+    },
+    {
+      "id": "strain-or-breed",
+      "location": "characteristics[strain or breed] rows 1-144",
+      "value": "Rasi",
+      "source_ids": [
+        "manuscript",
+        "spec"
+      ],
+      "evidence": "Manuscript: 'we mapped the dehydration-induced alterations in the mitochondrial proteome of a resilient rice cultivar, Rasi' and 'The seedlings of rice (Oryza sativa L. cv. Rasi)'. The cultivar name is written as free text, which is what the plants template asks for (cultivar/ecotype/accession names such as Nipponbare for rice).",
+      "locators": {
+        "manuscript": "evidence/manuscript.txt line 76 (abstract, 'a resilient rice cultivar, Rasi') and line 85 ('Oryza sativa L. cv. Rasi')",
+        "spec": "spec/sdrf-proteomics/sdrf-templates/plants/1.1.0/plants.yaml: characteristics[strain or breed], recommended, free-text pattern validator"
+      }
+    },
+    {
+      "id": "growth-condition",
+      "location": "characteristics[growth condition] rows 1-144",
+      "value": "plant growth chamber",
+      "source_ids": [
+        "manuscript",
+        "spec"
+      ],
+      "evidence": "Manuscript: 'The seedlings of rice (Oryza sativa L. cv. Rasi) were raised in a plant growth chamber (Choudhary et al.,)'. No source gives the photoperiod, temperature or humidity of that chamber for the proteomics plants, so the documented growth facility is written as free text rather than inventing set points.",
+      "locators": {
+        "manuscript": "evidence/manuscript.txt line 85, first sentence",
+        "spec": "spec/sdrf-proteomics/sdrf-templates/plants/1.1.0/plants.yaml: characteristics[growth condition], recommended, free-text pattern validator"
+      }
+    }
+  ],
+  "limitations": [
+    "Mass tolerances: no source states precursor or fragment tolerance (the manuscript's seven search parameters and the deposit's eight Paragon parameters contain none), and no parameter file is deposited; both columns hold `not available`, which is why `parse_sdrf convert-openms` refuses this SDRF (ValueError: Cannot read precursor mass tolerance: not available).",
+    "No search-parameter or result export is deposited: evidence/files.json lists only .wiff, .wiff.scan and three ProteinPilot *.group files of 2.2-2.6 GB, which are larger than the download limit and were not read. The variable modifications that the ProteinPilot 'ID focus, biological modifications' setting searches are therefore not enumerated, and no PSM/protein table could be inspected.",
+    "Dissociation method: the manuscript and the deposit never name the activation type, and the Analyst acquisition-method block inside the deposited wiff (read from ITRAQ6.1.wiff) is an empty XML stub, so comment[dissociation method] is `not available`.",
+    "comment[technical replicate] is deliberately absent: the twelve runs per biological replicate are HPLC fractions of one labelled digest (fraction identifier 1-12), not re-injections, so a technical replicate value would misdescribe them. validate-sdrf reports it as a recommended-column warning and sdrf-tools score deducts one completeness point for it.",
+    "comment[label] holds the bare channel names iTRAQ114-iTRAQ117 because `sdrf-tools build` recognises a multiplexed run (four rows sharing one data file) only by a bare channel name; the channel accessions PRIDE:0000532-PRIDE:0000535 (verified) are recorded in this manifest instead of in the cells.",
+    "The paper's supplementary files could not be retrieved: the Europe PMC supplementaryFiles endpoint streams a ZIP whose first entry is PBI-23-3879-s009.xlsx at roughly 1 KB/s (the transfer timed out at 89 KB), and the PMC bin URL answers with an HTML block page. Their captions (Tables S1-S8, Figures S1-S13) list identified proteins, DRP lists, primers and mutants rather than a sample/design table, so no design value is expected from them, but Figure S1 ('diagrammatic representation of experimental design') remains unread.",
+    "The proteomics samples are mitochondrial protein fractions, but no SDRF organism-part term exists for an organelle fraction; characteristics[organism part] therefore names the source plant (whole plant) and the organelle enrichment is recorded only here.",
+    "An earlier revision of this file declared only base, sample-metadata and ms-proteomics on the false premise that the installed release ships no plant template. The plant template `plants` v1.1.0 is declared now and the four columns it adds (developmental stage, strain or breed, growth condition, treatment) are populated from the manuscript's Methods. The core templates remain declared at 2.0.0, as the SDRF 2.0.0 declaration requires, even though the specification treats base and sample-metadata as implied."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "The three biological replicates are mapped from the run-name suffix (.1/.2/.3); no sample sheet states which plants were replicate 1, 2 or 3, so only the existence of three replicates is documented, not the identity of each.",
+      "candidate_sources": [
+        "the three ProteinPilot *.group files (2.2-2.6 GB, not downloaded), which carry the sample names used at search time",
+        "a sample sheet from the authors"
+      ]
+    },
+    {
+      "column": "comment[fraction identifier]",
+      "reason": "The fraction number is read from the ITRAQ<n> token of the run name; no source states how many HPLC fractions were collected, and the alternative reading of the 12 tokens (12 samples x 3 replicates, one channel per run) is contradicted by the stated 4-plex labelling of a single comparison but is not excluded by any explicit fraction count.",
+      "candidate_sources": [
+        "Figure S1 (experimental design diagram, supplementary, not retrievable)",
+        "ITRAQ1.1_12.1.group and the two sibling .group files"
+      ]
+    },
+    {
+      "column": "comment[modification parameters]",
+      "reason": "Only the iTRAQ 4-plex and MMTS modifications are stated; the ProteinPilot 'ID focus, biological modifications' setting enables an unspecified set of variable modifications that no source enumerates, so the modification list is complete for the stated parameters but not for the search.",
+      "candidate_sources": [
+        "the ProteinPilot *.group files",
+        "a ProteinPilot parameter export from the authors"
+      ]
+    },
+    {
+      "column": "characteristics[organism part]",
+      "reason": "Whole plant is written because mitochondria were enriched from whole 4-week-old seedlings and no organ is named; a reader may prefer a tissue-level term, but none is supported by the sources.",
+      "candidate_sources": [
+        "evidence/manuscript.txt line 94",
+        "evidence/pride.json organismParts (only the dropdown value 'Plant cell')"
+      ],
+      "status": "resolved",
+      "resolution": "Kept `whole plant` (BTO:0001461): mitochondria were enriched from whole 4-week-old seedlings and no single organ is named anywhere in the deposit or the paper, so the organism-level part the SDRF guidance prescribes for a whole-organism sample is written; the plants template's organism-part ontology list (uberon, bto, po) accepts this BTO term and sdrf-tools rules raises no organism-part finding. The organelle enrichment stays recorded in the limitations."
+    }
+  ]
+}

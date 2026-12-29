@@ -1,0 +1,675 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD050221.sdrf.tsv",
+  "artifact_sha256": "715a31f3be15d30156d8711750510ca61a2a09d5eddb7a3f522a2b387d4afc48",
+  "dataset": "PXD050221",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD050221 (local copy: evidence/pride.json)"
+    },
+    {
+      "id": "filelist",
+      "kind": "repository",
+      "location": "PRIDE file list of PXD050221, 6 RAW files + FOXK2Data.sf3 (local copy: evidence/files.json)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "doi:10.1016/j.jbc.2024.107359, PMC11209018, Europe PMC open-access full text (local copy: evidence/manuscript.txt)"
+    },
+    {
+      "id": "suppl",
+      "kind": "supplementary",
+      "location": "Europe PMC supplementary files of PMC11209018: evidence/mmc1.docx (protein table), evidence/mmc2.docx (primer table), evidence/mmc3.pdf (supplementary figures S1-S7); fetched from https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11209018/supplementaryFiles"
+    },
+    {
+      "id": "prideqc",
+      "kind": "raw-file",
+      "location": "instrument method and spectra of the six deposited RAW files https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/07/PXD050221/*.raw, as read by prideQC and summarised in PXD050221.sheet.md, section 'Raw-file QC (prideQC)'"
+    },
+    {
+      "id": "cellline",
+      "kind": "ontology",
+      "location": "sdrf-tools cellline lookup HEK293T -> Cellosaurus CVCL_0063 (https://www.cellosaurus.org/CVCL_0063)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "EBI OLS4 (https://www.ebi.ac.uk/ols4) and sdrf-tools verify/ols for UBERON:0002113, MS:1002416, MS:1001251, MS:1002038, MS:1000422, PRIDE:0000627, UNIMOD:121"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "SDRF-Proteomics specification 2.0.0, templates ms-proteomics v2.0.0, human v1.1.0, cell-lines v1.1.0 (spec/sdrf-proteomics/sdrf-templates/templates.yaml); cell-line translation rules of skills/sdrf-annotate/references/cellline.md"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-name",
+      "location": "source name rows 1-6",
+      "value": "one source name per deposited run: FoxK2FlagFBXO24IP1, FoxK2FlagFBXO24IP2, FoxK2FlagFBXO24IP3, FoxK2FlagIP1, FoxK2FlagIP2, NegIP1",
+      "source_ids": [
+        "filelist"
+      ],
+      "evidence": "The six deposited raw file names are the only sample identifiers the deposit gives; each biological replicate is its own source name, one row per run.",
+      "locators": {
+        "filelist": "files[] of evidence/files.json"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-6",
+      "value": "study sample",
+      "source_ids": [
+        "spec",
+        "paper"
+      ],
+      "evidence": "Neither the deposit nor the publication labels any of the six runs as a separate sample class (no QC, reference, blank or single-cell material is described); 'study sample' is the default of the sample type column.",
+      "locators": {
+        "spec": "TERMS.tsv, sample type (PRIDE:0000895)"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-6",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "paper",
+        "cellline"
+      ],
+      "evidence": "The record's organisms field is NEWT:9606 Homo sapiens; the paper describes human cell lines (HEK-293T from ATCC); Cellosaurus CVCL_0063 lists Homo sapiens. NOTE: sdrf-tools reconcile reported this as a BLOCKER ('the record names only Mus musculus'), which is wrong - evidence/pride.json states NEWT:9606 Homo sapiens; the check scans only the record's title/description/sample protocol, which mention the in-vivo mouse experiment and never name the cell line.",
+      "locators": {
+        "pride": "organisms[] = NEWT:9606 'Homo sapiens (human)'",
+        "paper": "Methods, 'FOXK2 pull-down and MS (LC-MS/MS) analysis': 'HEK-293T cells were transfected with pcDNA3.1-FOXK2-Flag'",
+        "cellline": "Cellosaurus CVCL_0063 OX = NCBI_TaxID 9606"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-6",
+      "value": "kidney",
+      "source_ids": [
+        "cellline",
+        "spec",
+        "paper",
+        "pride"
+      ],
+      "evidence": "The samples are the HEK-293T cell line, whose tissue of origin is kidney (Cellosaurus: organism part 'Kidney', derived from site 'fetal kidney'); the specification allows a cell line's tissue of origin in organism part. The record's submitter dropdown gives the higher-level tissue 'Lung' plus the cell-type term 'epithelial cell', which contradict the cell line used for these runs.",
+      "locators": {
+        "cellline": "Cellosaurus CVCL_0063: derived from site 'Fetal kidney'",
+        "spec": "SAMPLE-GUIDELINES: organism part for a cell line is its tissue of origin",
+        "pride": "organismParts[] = CL:0000066 epithelial cell, BTO:0000763 Lung"
+      },
+      "scope": {
+        "column": "characteristics[organism part]",
+        "all_rows": true,
+        "expected_rows": 6,
+        "basis": "direct"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "cellline",
+            "locator": "Cellosaurus CVCL_0063 entry",
+            "value": "Kidney"
+          },
+          {
+            "source_id": "pride",
+            "locator": "organismParts[] of evidence/pride.json",
+            "value": "Lung"
+          },
+          {
+            "source_id": "pride",
+            "locator": "organismParts[] of evidence/pride.json",
+            "value": "epithelial cell"
+          }
+        ],
+        "chosen": "kidney",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Lung"
+          },
+          {
+            "source_id": "pride",
+            "value": "epithelial cell"
+          }
+        ],
+        "rule": "specification",
+        "status": "resolved",
+        "note": "The archive's structured organismParts is the submitter's dropdown (lowest rank) and conflates cell type with tissue; the organism part of a cell line is its tissue of origin, which the specification makes authoritative (kidney for HEK-293T, as cervix for HeLa)."
+      }
+    },
+    {
+      "id": "cell-type",
+      "location": "characteristics[cell type] rows 1-6",
+      "value": "not available",
+      "source_ids": [
+        "cellline"
+      ],
+      "evidence": "Cellosaurus has no cell-type term for HEK293T (cell type 'not available'); the paper names no cell type for these runs.",
+      "locators": {
+        "cellline": "cellline lookup HEK293T: 'Cell type: not available'"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-6",
+      "value": "1,2,3 for the three FoxK2FlagFBXO24IP runs; 1,2 for the two FoxK2FlagIP runs; 1 for NegIP1",
+      "source_ids": [
+        "filelist",
+        "paper"
+      ],
+      "evidence": "The run names carry the replicate ordinal of each transfection group; the Methods describe the FOXK2-Flag +/- FBXO24-V5 pulldowns as replicate experiments.",
+      "locators": {
+        "filelist": "files[] FoxK2FlagFBXO24IP1..3, FoxK2FlagIP1..2, NegIP1",
+        "paper": "Methods, 'FOXK2 pull-down and MS (LC-MS/MS) analysis' and 'To determine protein ubiquitylation levels ... Flag IP was performed, and the beads were subjected to on-beads digestion followed by LC/MS-MS'"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-6",
+      "value": "not available",
+      "source_ids": [
+        "cellline",
+        "pride"
+      ],
+      "evidence": "Cellosaurus lists no disease for HEK293T (derived from a normal embryo) and the record's diseases list is empty; no disease is stated for these samples.",
+      "locators": {
+        "cellline": "Cellosaurus CVCL_0063: disease 'not available'",
+        "pride": "diseases[] = []"
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-6",
+      "value": "cell line",
+      "source_ids": [
+        "paper",
+        "spec"
+      ],
+      "evidence": "The material measured is an established, immortalised cell line (HEK-293T, purchased from ATCC), so the material type fixed value 'cell line' applies.",
+      "locators": {
+        "paper": "Methods: 'BEAS-2B and HEK-293T cell lines were purchased from ATCC.'"
+      }
+    },
+    {
+      "id": "age",
+      "location": "characteristics[age] rows 1-6",
+      "value": "not available",
+      "source_ids": [
+        "cellline"
+      ],
+      "evidence": "Cellosaurus gives only the donor age class 'Fetus' for HEK293T, no numeric donor age; no per-sample age is stated.",
+      "locators": {
+        "cellline": "cellline lookup HEK293T: 'Age: not available', developmental stage 'Fetus'"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-6",
+      "value": "female",
+      "source_ids": [
+        "cellline"
+      ],
+      "evidence": "Cellosaurus records the HEK293T donor as female.",
+      "locators": {
+        "cellline": "cellline lookup HEK293T: 'Sex: Female'"
+      }
+    },
+    {
+      "id": "cell-line",
+      "location": "characteristics[cell line] rows 1-6",
+      "value": "HEK293T",
+      "source_ids": [
+        "paper",
+        "pride",
+        "cellline"
+      ],
+      "evidence": "The Methods name HEK-293T as the cells used for the FOXK2 pulldown and for the FOXK2-Flag +/- FBXO24-V5 LC-MS/MS experiment, and the record's sample-processing protocol describes that same protocol for the deposited files; Cellosaurus resolves HEK-293T to the recommended name HEK293T.",
+      "locators": {
+        "paper": "Methods, 'FOXK2 pull-down and MS (LC-MS/MS) analysis': 'HEK-293T cells were transfected with pcDNA3.1-FOXK2-Flag'; Methods, 'To determine protein ubiquitylation levels': 'HEK-293T cells were transfected with pcDNA3.1-FOXK2-Flag alone or cotransfected with pcDNA3.1-FBXO24-V5 ... followed by LC/MS-MS analysis'",
+        "pride": "sampleProcessingProtocol: 'cells were transfected with pcDNA3.1-FOXK2-Flag ... on-beads digestion ... LC/MS-MS'",
+        "cellline": "cellline lookup HEK293T -> CVCL_0063"
+      },
+      "scope": {
+        "column": "characteristics[cell line]",
+        "all_rows": true,
+        "expected_rows": 6,
+        "basis": "direct"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "Methods, 'FOXK2 pull-down and MS (LC-MS/MS) analysis' and 'To determine protein ubiquitylation levels'",
+            "value": "HEK-293T"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Results (Fig. 3E legend and text): 'FOXK2-Flag was coexpressed with FBXO24-V5 in BEAS-2B cells, followed by Flag IP and posttranslational modification analysis using LC/MS/MS'",
+            "value": "BEAS-2B"
+          }
+        ],
+        "chosen": "HEK293T",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "BEAS-2B"
+          }
+        ],
+        "rule": "sample",
+        "status": "unresolved",
+        "note": "Two passages of the same paper disagree about the cell line of the ubiquitylation-site MS: the Methods paragraphs that describe the LC-MS/MS of the FOXK2-Flag +/- FBXO24-V5 pulldowns name HEK-293T (and the record's own sample protocol is that HEK-293T protocol), while the Fig. 3E legend and Results sentence name BEAS-2B (n=4). The deposit carries no per-sample file naming the cell line, and the runs cannot be assigned individually. HEK-293T is written for all six runs; BEAS-2B is recorded here as the rejected alternative."
+      }
+    },
+    {
+      "id": "cellosaurus-accession",
+      "location": "characteristics[cellosaurus accession] rows 1-6",
+      "value": "CVCL_0063",
+      "source_ids": [
+        "cellline"
+      ],
+      "evidence": "Cellosaurus accession of HEK293T.",
+      "locators": {
+        "cellline": "cellline lookup HEK293T: CVCL_0063"
+      }
+    },
+    {
+      "id": "cellosaurus-name",
+      "location": "characteristics[cellosaurus name] rows 1-6",
+      "value": "HEK293T",
+      "source_ids": [
+        "cellline"
+      ],
+      "evidence": "Cellosaurus recommended name of CVCL_0063.",
+      "locators": {
+        "cellline": "cellline lookup HEK293T: 'Cellosaurus: HEK293T (CVCL_0063)'"
+      }
+    },
+    {
+      "id": "sample-group",
+      "location": "characteristics[sample group] and factor value[sample group] rows 1-6",
+      "value": "FOXK2-Flag and FBXO24-V5 IP (3 runs), FOXK2-Flag IP (2 runs), negative control IP (1 run)",
+      "source_ids": [
+        "filelist",
+        "paper"
+      ],
+      "evidence": "The run names split the six runs into FOXK2-Flag pulldowns with FBXO24-V5 co-expression (FoxK2FlagFBXO24IP1-3), FOXK2-Flag pulldowns alone (FoxK2FlagIP1-2) and a negative-control pulldown (NegIP1). The Methods describe both transfection conditions and the paper compares FOXK2-Flag alone with FOXK2-Flag + FBXO24-V5; the negative-control IP is named only by the deposited file name.",
+      "locators": {
+        "filelist": "files[] FoxK2FlagFBXO24IP1..3, FoxK2FlagIP1..2, NegIP1",
+        "paper": "Methods, 'To determine protein ubiquitylation levels ... HEK-293T cells were transfected with pcDNA3.1-FOXK2-Flag alone or cotransfected with pcDNA3.1-FBXO24-V5'"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-6",
+      "value": "run file stem of each row",
+      "source_ids": [
+        "filelist"
+      ],
+      "evidence": "Assay names are the deposited file stems; there is no multiplexing, so each run has exactly one assay.",
+      "locators": {
+        "filelist": "files[] of evidence/files.json"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-6",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "pride",
+        "spec"
+      ],
+      "evidence": "The record's experiment type is PRIDE:0000428 bottom-up proteomics and the paper describes LC-MS/MS analysis; technology type is filled by the ms-proteomics template.",
+      "locators": {
+        "pride": "experimentTypes[] = PRIDE:0000428 Bottom-up proteomics"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-6",
+      "value": "FoxK2FlagFBXO24IP1.raw, FoxK2FlagFBXO24IP2.raw, FoxK2FlagFBXO24IP3.raw, FoxK2FlagIP1.raw, FoxK2FlagIP2.raw, NegIP1.raw",
+      "source_ids": [
+        "filelist"
+      ],
+      "evidence": "The six runs listed in run_files / files.json of the deposit, one row each; the seventh deposited file (FOXK2Data.sf3, a Scaffold 5.0.16 result database) is a result file and is not an SDRF data file.",
+      "locators": {
+        "filelist": "files[] and other_files[] of evidence/files.json"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-6",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "A new SDRF declares SDRF-Proteomics specification 2.0.0.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc :spec-version: 2.0.0"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-6",
+      "value": "ms-proteomics v2.0.0, human v1.1.0, cell-lines v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Technology layer ms-proteomics (LC-MS/MS bottom-up), organism layer human (Homo sapiens) and experiment layer cell-lines (HEK-293T); versions are the released 'latest' of each template.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-6",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The file was built and validated with sdrf-tools 0.1.0 (build from samples.tsv/technical.tsv).",
+      "locators": {
+        "spec": "comment[sdrf annotation tool] value pattern"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-6",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "paper",
+        "prideqc",
+        "ols"
+      ],
+      "evidence": "The paper describes data-dependent tandem MS on the Orbitrap Fusion (MS2 fragment ions selected for MS3 by synchronous precursor selection), and prideQC infers data-dependent acquisition for all 6 runs.",
+      "locators": {
+        "paper": "Methods: 'Tandem MS (MS/MS) was carried out on a Thermo Fisher Scientific Orbitrap Fusion MS operating in a MS3 mode using synchronous precursor selection for MS2 fragment ion selection'",
+        "prideqc": "Raw-file QC: acquisition method 'Data-dependent acquisition', 6/6 runs (inferred)",
+        "ols": "OLS4 PRIDE:0000627 = Data-dependent acquisition"
+      },
+      "scope": {
+        "column": "comment[proteomics data acquisition method]",
+        "all_rows": true,
+        "expected_rows": 6,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-6",
+      "value": "NT=Orbitrap Fusion;AC=MS:1002416",
+      "source_ids": [
+        "prideqc",
+        "paper",
+        "pride",
+        "ols"
+      ],
+      "evidence": "All three ranks agree: the raw-file header reports the Orbitrap Fusion for 6/6 runs, the Methods name a Thermo Fisher Scientific Orbitrap Fusion MS, and the record's instrument field is MS:1002416 Orbitrap Fusion.",
+      "locators": {
+        "prideqc": "Raw-file QC: instrument model 'Orbitrap Fusion', 6/6 runs, observed",
+        "paper": "Methods: 'Tandem MS (MS/MS) was carried out on a Thermo Fisher Scientific Orbitrap Fusion MS'",
+        "pride": "instruments[] = MS:1002416 Orbitrap Fusion",
+        "ols": "sdrf-tools verify MS:1002416 = Orbitrap Fusion"
+      },
+      "scope": {
+        "column": "comment[instrument]",
+        "all_rows": true,
+        "expected_rows": 6,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-6",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "paper",
+        "pride",
+        "ols"
+      ],
+      "evidence": "WEAK: no available source names the enzyme. The paper and the record say only that the immunoprecipitated beads were 'subjected to on-beads digestion overnight'; no search parameter file is deposited (the only non-raw file is the 1.7 GB Scaffold database FOXK2Data.sf3). Trypsin is written as the enzyme of the standard overnight on-bead digest; sdrf-tools reconcile flags it as unsupported ('the record never names Trypsin').",
+      "locators": {
+        "paper": "Methods, 'FOXK2 pull-down and MS (LC-MS/MS) analysis': 'the beads were washed, and then subjected to on-beads digestion overnight prior to cleanup purification'",
+        "pride": "sampleProcessingProtocol: same sentence, no enzyme named",
+        "ols": "sdrf-tools verify MS:1001251 = Trypsin"
+      },
+      "scope": {
+        "column": "comment[cleavage agent details]",
+        "all_rows": true,
+        "expected_rows": 6,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-6",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "paper",
+        "prideqc",
+        "ols"
+      ],
+      "evidence": "No source names a labelling reagent: the record has no quantification method and no labelling in its protocols, the paper describes Co-IP/Flag pulldowns without TMT or SILAC, and prideQC found no isobaric reporter ions in any of the 6 runs.",
+      "locators": {
+        "pride": "quantificationMethods[] = []; protocols mention no reagent",
+        "prideqc": "Raw-file QC: 'No reporter-ion signal in any of 6 runs with reporter evidence'",
+        "ols": "sdrf-tools ols 'label free sample' = MS:1002038"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-6",
+      "value": "1",
+      "source_ids": [
+        "filelist",
+        "paper"
+      ],
+      "evidence": "One raw file per sample and no fractionation is described, so every run is fraction 1.",
+      "locators": {
+        "filelist": "one RAW file per source name in files.json"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-6",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "prideqc",
+        "paper",
+        "ols"
+      ],
+      "evidence": "The instrument method embedded in the deposited raw files states 'ActivationType = HCD' (beam-type collision-induced dissociation); the paper's Orbitrap Fusion MS3/SPS description is consistent with HCD fragmentation.",
+      "locators": {
+        "prideqc": "instrument method of NegIP1.raw and FoxK2FlagFBXO24IP3.raw: 'ActivationType = HCD'",
+        "ols": "sdrf-tools verify MS:1000422 = beam-type collision-induced dissociation (HCD)"
+      },
+      "scope": {
+        "column": "comment[dissociation method]",
+        "all_rows": true,
+        "expected_rows": 6,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-6",
+      "value": "32 eV",
+      "source_ids": [
+        "prideqc"
+      ],
+      "evidence": "prideQC reads a collision energy of 32 eV (HCD, eV) from the method block of all 6 raw files; no paper or record value contradicts it.",
+      "locators": {
+        "prideqc": "Raw-file QC: collision energy '32 eV', 6/6 runs, observed"
+      },
+      "scope": {
+        "column": "comment[collision energy]",
+        "all_rows": true,
+        "expected_rows": 6,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-6",
+      "value": "not available",
+      "source_ids": [
+        "paper",
+        "pride",
+        "suppl"
+      ],
+      "evidence": "No source states the Mascot search precursor tolerance: the Methods and the data-processing protocol name Mascot Daemon 2.7.0 in Proteome Discoverer 2.4 and the database, but give no search parameters; no search parameter file is deposited; the supplement (mmc1-mm3) contains protein and primer tables and supplementary figures only. prideQC's 1.96 ppm is the measured precursor accuracy, not the search tolerance, and is not written.",
+      "locators": {
+        "paper": "Methods: 'MS2 peptides sequence data were searched using Mascot Daemon ... version 2.7.0 via Proteome Discoverer (version 2.4) using UniProt Human database (20210604; 20,513 entries)'",
+        "suppl": "evidence/mmc1.docx, evidence/mmc2.docx, evidence/mmc3.pdf"
+      },
+      "scope": {
+        "column": "comment[precursor mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 6,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-6",
+      "value": "not available",
+      "source_ids": [
+        "paper",
+        "pride",
+        "suppl"
+      ],
+      "evidence": "Same as the precursor tolerance: no source gives the Mascot fragment tolerance and no parameter file is deposited; the measured fragment accuracy in the QC (0.258 Da) is not a search setting.",
+      "locators": {
+        "paper": "Methods, MS search paragraph (no tolerance stated)",
+        "suppl": "evidence/mmc3.pdf"
+      },
+      "scope": {
+        "column": "comment[fragment mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 6,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "modification-parameters",
+      "location": "comment[modification parameters] rows 1-6",
+      "value": "NT=GG;AC=UNIMOD:121;TA=K;MT=Variable",
+      "source_ids": [
+        "pride",
+        "paper",
+        "ols"
+      ],
+      "evidence": "The record's identified PTMs are 'ubiquitinylated lysine' (MOD:01148) and the paper maps ubiquitin acceptor lysines by LC-MS/MS of Flag pulldowns, so the di-glycine remnant (GG, 114.04 Da) on K is the variable modification of the search. No fixed modification (e.g. carbamidomethyl) or other variable modification is stated by any source: no search parameter file is deposited.",
+      "locators": {
+        "pride": "identifiedPTMStrings[] = MOD:01148 ubiquitinylated lysine",
+        "paper": "Results: 'Mass spectrometry (MS) analysis identified 11 lysine (K) residues within FOXK2 as potential ubiquitylation targets'",
+        "ols": "sdrf-tools verify UNIMOD:121 = GG (two glycines on ubiquitinylated lysine)"
+      },
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 6,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "ancestry-category",
+      "location": "characteristics[ancestry category] rows 1-6",
+      "value": "not available",
+      "source_ids": [
+        "cellline"
+      ],
+      "evidence": "Cellosaurus records no population/ancestry annotation for the HEK293T donor and the paper states none.",
+      "locators": {
+        "cellline": "cellline lookup HEK293T: 'Ancestry category: not available'"
+      }
+    },
+    {
+      "id": "passage-number",
+      "location": "characteristics[passage number] rows 1-6",
+      "value": "not available",
+      "source_ids": [
+        "paper",
+        "cellline"
+      ],
+      "evidence": "Neither the paper nor the deposit gives a passage number for the HEK-293T cells used (the Methods only mention that puromycin selection was repeated every 3-6 months); Cellosaurus has no passage for a specific experiment.",
+      "locators": {
+        "paper": "Methods: 'HEK-293T cells were cultured in DMEM supplemented with 10% FBS, Hepes, L-glutamine, penicillin/streptomycin'"
+      }
+    },
+    {
+      "id": "culture-medium",
+      "location": "characteristics[culture medium] rows 1-6",
+      "value": "Dulbecco's Modified Eagle Medium",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "The Methods state the HEK-293T culture medium: DMEM with 10% FBS, Hepes, L-glutamine and penicillin/streptomycin; the value is the NCIt term for DMEM.",
+      "locators": {
+        "paper": "Methods: 'HEK-293T cells were cultured in DMEM supplemented with 10% FBS, Hepes, L-glutamine, penicillin/streptomycin.'",
+        "ols": "OLS4 NCIT:C185409 = Dulbecco's Modified Eagle Medium"
+      }
+    }
+  ],
+  "limitations": [
+    "cleavage agent: no source names the digest enzyme. The paper and the PRIDE protocol say only 'on-beads digestion overnight'; no search parameter file is deposited (the only non-raw file is the 1.7 GB Scaffold database FOXK2Data.sf3, whose search settings could not be read because its content is packed in a BLOB inside a SQLite container). comment[cleavage agent details] is written as Trypsin (MS:1001251) as the standard overnight on-bead digest enzyme; sdrf-tools reconcile lists this as MINOR 'cleavage_agent_unsupported'.",
+    "mass tolerances: the Mascot search tolerances (precursor and fragment) are not stated by any source and no parameter file is deposited; both columns carry 'not available' and parse_sdrf convert-openms therefore stops with 'Cannot read precursor mass tolerance: not available' - the file cannot be converted to OpenMS as it stands.",
+    "modifications: only the di-glycine remnant (UNIMOD:121, from the record's 'ubiquitinylated lysine') could be annotated. The fixed and other variable modifications of the Mascot search (a cysteine alkylation such as carbamidomethyl, methionine oxidation) are not stated by any source, so they are not written.",
+    "cell line: the paper disagrees with itself. The Methods paragraphs for the FOXK2-Flag +/- FBXO24-V5 LC-MS/MS (and the record's own sample-processing protocol) name HEK-293T, while the Results text and Fig. 3E legend name BEAS-2B for the ubiquitylation-site MS. HEK-293T is written for all six runs (see the cell-line claim's conflict); if the FoxK2FlagFBXO24IP runs are BEAS-2B, characteristics[cell line] and characteristics[organism part] would be BEAS-2B / lung instead.",
+    "sdrf-tools reconcile reports a BLOCKER 'organism_contradicted': 'the record names only Mus musculus'. This is a false positive - evidence/pride.json lists organisms[] = NEWT:9606 Homo sapiens; the check only scans the title, description and sample protocol, which mention the in-vivo Fbxo24+/- mouse experiment and never name the cell line. Verified by reading the record's organisms field.",
+    "no per-sample table exists: the deposit gives only six raw file names, so the mapping of run to transfection condition is taken from the file names and the Methods; nothing in the deposit maps a run to a cell line or to an individual mouse/cell preparation.",
+    "the paper's acquisition is described as 'MS3 mode using synchronous precursor selection' (an acquisition typical of isobaric labelling) while the deposit has no labelling reagent and prideQC found no reporter ions; comment[label] is label free sample per the record and the raw spectra.",
+    "developmental stage: Cellosaurus gives the donor age class 'Fetus' for HEK293T, but no EFO term for a fetal stage resolved in OLS; the (optional) developmental stage column is therefore omitted rather than filled with an unverified term.",
+    "the supplementary files contain no proteomics methods or search parameters: mmc1.docx lists immune-system proteins, mmc2.docx lists mutagenesis primers, mmc3.pdf holds supplementary figures S1-S7."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[cell line]",
+      "reason": "The paper names two cell lines for LC-MS/MS experiments: HEK-293T (Methods, and the PRIDE sample protocol) and BEAS-2B (Results and Fig. 3E legend, for the ubiquitylation-site MS). The deposit has no per-run sample metadata to tell which runs are which; HEK-293T is written for all six runs.",
+      "candidate_sources": [
+        "Results text and Fig. 3E legend of PMC11209018",
+        "Methods 'FOXK2 pull-down and MS (LC-MS/MS) analysis'",
+        "a per-sample table from the authors that does not exist in the deposit"
+      ]
+    },
+    {
+      "column": "characteristics[organism part]",
+      "reason": "Taken as the cell line's tissue of origin (kidney for HEK-293T) while the PRIDE submitter dropdown says Lung; the same BEAS-2B/HEK-293T conflict as above would make part of the runs lung.",
+      "candidate_sources": [
+        "Cellosaurus CVCL_0063",
+        "organismParts[] of evidence/pride.json"
+      ]
+    },
+    {
+      "column": "comment[cleavage agent details]",
+      "reason": "No source names the enzyme; Trypsin (MS:1001251) is inferred from the 'on-beads digestion overnight' of Flag immunoprecipitates. If the authors' Mascot parameters use a different enzyme the value is wrong.",
+      "candidate_sources": [
+        "FOXK2Data.sf3 (Scaffold 5.0.16 database, 1.7 GB; search settings are packed in a BLOB and were not read)",
+        "a Mascot Daemon parameter export that is not deposited"
+      ]
+    },
+    {
+      "column": "comment[modification parameters]",
+      "reason": "Only the di-glycine remnant from the record's identified PTM is supported; the fixed cysteine alkylation and methionine oxidation of the Mascot search are unknown and absent.",
+      "candidate_sources": [
+        "FOXK2Data.sf3 search parameters (not readable as deposited)",
+        "PRIDE data-processing protocol, which states no parameters"
+      ]
+    },
+    {
+      "column": "comment[label]",
+      "reason": "The Methods describe MS3 with synchronous precursor selection (typical of TMT SPS-MS3) but the record lists no labelling reagent and prideQC found no reporter ions; the reporter ions could have been measured in MS3 only.",
+      "candidate_sources": [
+        "MS3 scans of the six deposited RAW files",
+        "quantificationMethods[] of evidence/pride.json (empty)"
+      ]
+    }
+  ]
+}

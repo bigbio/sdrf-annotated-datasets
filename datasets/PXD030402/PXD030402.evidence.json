@@ -1,0 +1,437 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD030402.sdrf.tsv",
+  "dataset": "PXD030402",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json",
+      "sha256_comment": "PRIDE project record PXD030402 (title, sampleProcessingProtocol, dataProcessingProtocol, organisms, organismParts, instruments, quantificationMethods, identifiedPTMStrings, references)"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json",
+      "sha256_comment": "PRIDE deposited file list with sizes and ftp urls"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt",
+      "sha256_comment": "DOI 10.1016/j.jmb.2024.168840, PMID 39490680 - Europe PMC holds the abstract only, no open full text"
+    },
+    {
+      "id": "mqpar",
+      "kind": "search-output",
+      "location": "evidence/maxquant/parameters.txt",
+      "sha256_comment": "parameters.txt extracted from the deposited txt.zip (MaxQuant 1.5.2.8 run of PHAXRNASE_171006_1_E171010)"
+    },
+    {
+      "id": "mqsum",
+      "kind": "search-output",
+      "location": "evidence/maxquant/summary.txt",
+      "sha256_comment": "summary.txt extracted from the deposited txt.zip: one line per raw file with Fraction, Experiment, Enzyme, Variable modifications, Multiplicity, Labels0/1/2"
+    },
+    {
+      "id": "rawqc",
+      "kind": "raw-file",
+      "location": "PXD030402.sheet.md#Raw-file QC (prideQC)",
+      "sha256_comment": "prideQC read of the eight deposited .raw files: instrument model, dissociation, collision energy observed; acquisition method and tolerances inferred"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "sdrf-tools cellline lookup HeLa -> Cellosaurus CVCL_0030",
+      "sha256_comment": "HeLa (CVCL_0030): organism Homo sapiens, disease Human papillomavirus-related cervical adenocarcinoma, tissue Cervix, cell type epithelial, age 30Y6M, sex Female"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "EBI OLS via sdrf-tools ols / sdrf-tools verify",
+      "sha256_comment": "UBERON:0000002 uterine cervix, CL:0000066 epithelial cell, MONDO:0005153 cervical adenocarcinoma, PRIDE:0000325/326/327, PRIDE:0000627, PRIDE:0000567, PRIDE:0000608, PRIDE:0000599, MS:1001910, MS:1001251, MS:1000133, UNIMOD:188/481/267/259/4/35/1"
+    },
+    {
+      "id": "sheet",
+      "kind": "supplementary",
+      "location": "PXD030402.sheet.md",
+      "sha256_comment": "deterministic evidence sheet built from the PRIDE record, the abstract and the deposited file names"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/TERMS.tsv and spec/sdrf-proteomics/sdrf-templates/templates.yaml",
+      "sha256_comment": "SDRF-Proteomics 2.0.0 term table and template versions"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-name-light",
+      "location": "source name rows 1-8",
+      "value": "HeLa parental control (SILAC light)",
+      "source_ids": ["pride", "mqsum"],
+      "evidence": "sampleProcessingProtocol: 'The control was extracted from the SILAC light condition prepared from parental HeLa cells that did not express the GFP fusion.' summary.txt gives Labels0 empty (no label) for all eight TSC2 runs, i.e. the light channel is the unlabelled parental control.",
+      "locators": {"pride": "sampleProcessingProtocol", "mqsum": "summary.txt columns Labelled AAs0/Labels0 (empty)"}
+    },
+    {
+      "id": "source-name-tsc2",
+      "location": "source name rows 9-24",
+      "value": "HeLa GFP-TSC2 (SILAC medium) / HeLa GFP-TSC2 (SILAC heavy)",
+      "source_ids": ["pride"],
+      "evidence": "title 'SILAC APMS analysis of GFP tagged TSC2 in Hela Cells'; sampleProcessingProtocol: 'HeLa Flp-In cells were grown for 15 days in each isotopically labeled media ... (R6K4, M) or ... heavy label (R10K8, H)'. Only the medium and the heavy condition carry the labelled bait, so they are the GFP-TSC2 samples.",
+      "locators": {"pride": "title; sampleProcessingProtocol"}
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-24",
+      "value": "study sample",
+      "source_ids": ["pride", "spec"],
+      "evidence": "The deposit describes one study (investigation) sample per SILAC channel; nothing in the record, the abstract or the MaxQuant files designates a control sample, calibration sample, blank, single cell, multiplex sample or environmental sample in the PRIDE:0000895 sense (the 'control' here is the unlabelled sample of the same study, not a PRIDE control-sample class). Default child of PRIDE:0000895.",
+      "locators": {"pride": "projectDescription/sampleProcessingProtocol", "spec": "TERMS.tsv row 'sample type'"}
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-24",
+      "value": "Homo sapiens",
+      "source_ids": ["pride", "cellosaurus"],
+      "evidence": "organisms: NEWT:9606 'Homo sapiens (human)'; Cellosaurus CVCL_0030 organism Homo Sapiens.",
+      "locators": {"pride": "organisms[0]", "cellosaurus": "Organism: Homo Sapiens"}
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-24",
+      "value": "uterine cervix",
+      "source_ids": ["cellosaurus", "pride", "ols"],
+      "evidence": "HeLa is the sample and it is a cell line, not an organism part; Cellosaurus CVCL_0030 gives Tissue: Cervix, which is UBERON:0000002 uterine cervix. The PRIDE structured field 'HeLa cell (BTO:0000567)' only repeats the cell-line name.",
+      "locators": {"cellosaurus": "Tissue: Cervix", "pride": "organismParts[0] BTO:0000567 'Hela cell'", "ols": "UBERON:0000002 uterine cervix"},
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "locator": "organismParts[0] / sampleAttributes[0]", "value": "Hela cell (BTO:0000567)"},
+          {"source_id": "cellosaurus", "locator": "Cellosaurus CVCL_0030, Tissue", "value": "Cervix (UBERON:0000002 uterine cervix)"}
+        ],
+        "chosen": "uterine cervix",
+        "rejected": [{"source_id": "pride", "value": "Hela cell (BTO:0000567)"}],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The archive structured field is the lowest source for sample metadata and 'HeLa cell' is a cell-line name, not an anatomical part; the tissue of origin of the cell line is taken from Cellosaurus, the authoritative per-cell-line record."
+      }
+    },
+    {
+      "id": "cell-type",
+      "location": "characteristics[cell type] rows 1-24",
+      "value": "epithelial cell",
+      "source_ids": ["cellosaurus", "ols"],
+      "evidence": "Cellosaurus CVCL_0030: Cell type: epithelial. Written as the CL:0000066 label 'epithelial cell' so that the term resolves in the CL/BTO/CLO list the column validates against.",
+      "locators": {"cellosaurus": "Cell type: epithelial", "ols": "CL:0000066 epithelial cell"}
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-24",
+      "value": "cell line",
+      "source_ids": ["cellosaurus", "spec"],
+      "evidence": "The analysed material is the HeLa cell line (Cellosaurus CVCL_0030), which is one of the fixed values of the material type vocabulary.",
+      "locators": {"cellosaurus": "Cell line: HeLa (CVCL_0030)", "spec": "TERMS.tsv row 'material type' (fixed: tissue, cell, cell line, ...)"}
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-24",
+      "value": "cervical adenocarcinoma",
+      "source_ids": ["cellosaurus", "ols"],
+      "evidence": "Cellosaurus CVCL_0030 disease: 'Human papillomavirus-related cervical adenocarcinoma'; MONDO:0005153 cervical adenocarcinoma is the matching ontology term. No patient is involved, so the disease is the cell line's.",
+      "locators": {"cellosaurus": "Disease: Human papillomavirus-related cervical adenocarcinoma", "ols": "MONDO:0005153 cervical adenocarcinoma"}
+    },
+    {
+      "id": "age",
+      "location": "characteristics[age] rows 1-24",
+      "value": "30Y6M",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus CVCL_0030 gives the donor age of HeLa as 30Y6M (Age: 30Y6M, Sex: Female).",
+      "locators": {"cellosaurus": "Age: 30Y6M"}
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-24",
+      "value": "female",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus CVCL_0030: Sex: Female (donor of the HeLa cell line).",
+      "locators": {"cellosaurus": "Sex: Female"}
+    },
+    {
+      "id": "cell-line",
+      "location": "characteristics[cell line] rows 1-24",
+      "value": "HeLa",
+      "source_ids": ["pride", "cellosaurus"],
+      "evidence": "title 'GFP tagged TSC2 in Hela Cells'; sampleProcessingProtocol 'HeLa Flp-In cells'; Cellosaurus CVCL_0030 is the HeLa cell line. The parental control and the GFP-TSC2 derivative are the same cell line; the transgene is carried by characteristics[sample group].",
+      "locators": {"pride": "title; sampleProcessingProtocol", "cellosaurus": "Cell line: HeLa (CVCL_0030)"}
+    },
+    {
+      "id": "cellosaurus-accession",
+      "location": "characteristics[cellosaurus accession] rows 1-24",
+      "value": "CVCL_0030",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus: HeLa (CVCL_0030).",
+      "locators": {"cellosaurus": "Cellosaurus: HeLa (CVCL_0030)"}
+    },
+    {
+      "id": "cellosaurus-name",
+      "location": "characteristics[cellosaurus name] rows 1-24",
+      "value": "HeLa",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus official name of CVCL_0030 is HeLa.",
+      "locators": {"cellosaurus": "Cellosaurus: HeLa (CVCL_0030)"}
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-8 = 1, rows 9-16 = 1, rows 17-24 = 2",
+      "value": "1 (parental control), 1 (SILAC medium GFP-TSC2), 2 (SILAC heavy GFP-TSC2)",
+      "source_ids": ["pride"],
+      "evidence": "Inferred: sampleProcessingProtocol says 'Eight 15-cm diameter plates were used per SILAC condition', i.e. one culture per condition, and the medium and heavy conditions are two independent labelled cultures of the same GFP-TSC2 line, so they are numbered 1 and 2. No per-sample replicate table is deposited.",
+      "locators": {"pride": "sampleProcessingProtocol"}
+    },
+    {
+      "id": "sample-group-control",
+      "location": "characteristics[sample group] rows 1-8",
+      "value": "parental control",
+      "source_ids": ["pride"],
+      "evidence": "sampleProcessingProtocol: 'The control was extracted from the SILAC light condition prepared from parental HeLa cells that did not express the GFP fusion.'",
+      "locators": {"pride": "sampleProcessingProtocol"}
+    },
+    {
+      "id": "sample-group-tsc2",
+      "location": "characteristics[sample group] rows 9-24; factor value[sample group] rows 1-24",
+      "value": "GFP-TSC2",
+      "source_ids": ["pride"],
+      "evidence": "The GFP-Trap immunoprecipitation is against GFP-tagged TSC2 ('SILAC APMS analysis of GFP tagged TSC2') and the light condition of the same experiment is the parental control, so the compared variable is GFP-TSC2 versus parental control.",
+      "locators": {"pride": "title; sampleProcessingProtocol"}
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-24",
+      "value": "PHAXRNASE_171006_1_E171010_TSC2_A01 ... A08 (file stem)",
+      "source_ids": ["files", "spec"],
+      "evidence": "One assay per injected sample, named by the data-file stem; the three SILAC channels measured in the same file share the assay and are distinguished by comment[label].",
+      "locators": {"files": "files[]", "spec": "SDRF-Proteomics 2.0.0 uniqueness constraint (source name, assay name, comment[label])"}
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-24",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["spec", "pride"],
+      "evidence": "Template default for ms-proteomics; the deposit is an LC-MS/MS proteomics experiment (experimentTypes PRIDE:0000433 affinity purification coupled with MS proteomics; MaxQuant 1.5.2.8 analysis of the eight raw files).",
+      "locators": {"spec": "ms-proteomics template technology_type", "pride": "experimentTypes[0]"}
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-24",
+      "value": "PHAXRNASE_171006_1_E171010_TSC2_A01.raw ... A08.raw",
+      "source_ids": ["files", "pride"],
+      "evidence": "The eight deposited .raw files of PXD030402, as listed by the PRIDE file list and the ftp directory; none of the names was changed.",
+      "locators": {"files": "files[] + urls{}", "pride": "accession PXD030402 file list"}
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-24",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": ["pride", "rawqc", "ols"],
+      "evidence": "sampleProcessingProtocol: 'Mass spectra were acquired using a top-20 collision-induced dissociation (CID) data-dependent acquisition (DDA) method.' The raw-file QC infers Data-dependent acquisition for 8/8 runs. PRIDE:0000627 Data-dependent acquisition.",
+      "locators": {"pride": "sampleProcessingProtocol", "rawqc": "acquisition method row (inferred, 8/8)", "ols": "PRIDE:0000627 Data-dependent acquisition"}
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-24",
+      "value": "NT=Orbitrap Elite;AC=MS:1001910",
+      "source_ids": ["rawqc", "paper", "pride", "ols"],
+      "evidence": "The instrument model read from the headers of the eight deposited raw files is Orbitrap Elite (8/8, observed). The paper Methods name 'a LTQ Velos Pro Orbitrap Elite mass spectrometer' and the PRIDE record 'LTQ Orbitrap Elite'; all three refer to MS:1001910, whose OLS label is 'Orbitrap Elite'.",
+      "locators": {"rawqc": "instrument model: Orbitrap Elite 8/8 observed", "paper": "abstract/manuscript.txt (Methods unavailable in full text)", "pride": "instruments[0] MS:1001910 LTQ Orbitrap Elite", "ols": "MS:1001910 Orbitrap Elite"},
+      "conflict": {
+        "observations": [
+          {"source_id": "rawqc", "locator": "Raw-file QC, instrument model", "value": "Orbitrap Elite"},
+          {"source_id": "paper", "locator": "sampleProcessingProtocol quoted method text (LTQ Velos Pro Orbitrap Elite)", "value": "LTQ Velos Pro Orbitrap Elite"},
+          {"source_id": "pride", "locator": "instruments[0]", "value": "LTQ Orbitrap Elite"}
+        ],
+        "chosen": "NT=Orbitrap Elite;AC=MS:1001910",
+        "rejected": [
+          {"source_id": "paper", "value": "LTQ Velos Pro Orbitrap Elite"},
+          {"source_id": "pride", "value": "LTQ Orbitrap Elite"}
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The three names are vendor naming variants of the same model, MS:1001910. The acquisition rule takes the raw-file header first, and the OLS label of that accession is 'Orbitrap Elite'."
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-24",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["pride", "mqsum", "mqpar", "ols"],
+      "evidence": "sampleProcessingProtocol: 'in gel-digested with trypsin in 20 mM NH4HCO3 (Trypsin Gold, Promega V5280)'; dataProcessingProtocol: 'enzyme specificity trypsin/P'. summary.txt: Enzyme Trypsin/P, Enzyme mode Specific, for all eight runs. One enzyme only, so one column.",
+      "locators": {"pride": "sampleProcessingProtocol; dataProcessingProtocol", "mqsum": "summary.txt column Enzyme = Trypsin/P", "mqpar": "parameters.txt (MaxQuant 1.5.2.8)", "ols": "MS:1001251 Trypsin"}
+    },
+    {
+      "id": "label-light",
+      "location": "comment[label] rows 1-8",
+      "value": "SILAC light",
+      "source_ids": ["pride", "mqsum", "ols"],
+      "evidence": "sampleProcessingProtocol: 'light label (R0K0, L)'; summary.txt Labels0 is empty for these runs and Multiplicity is 3. PRIDE:0000326 SILAC light.",
+      "locators": {"pride": "sampleProcessingProtocol", "mqsum": "summary.txt columns Multiplicity=3, Labels0 (empty)", "ols": "PRIDE:0000326 SILAC light"}
+    },
+    {
+      "id": "label-medium",
+      "location": "comment[label] rows 9-16",
+      "value": "SILAC medium",
+      "source_ids": ["pride", "mqsum", "ols"],
+      "evidence": "sampleProcessingProtocol: 'semi-heavy label l-lysine-2HCl (2H4, 96-98%)/l-arginine-HCl (13C6, 99%) (R6K4, M)'; summary.txt Labels1 = 'Arg6;Lys4'. PRIDE:0000327 SILAC medium.",
+      "locators": {"pride": "sampleProcessingProtocol", "mqsum": "summary.txt column Labels1 = Arg6;Lys4", "ols": "PRIDE:0000327 SILAC medium"}
+    },
+    {
+      "id": "label-heavy",
+      "location": "comment[label] rows 17-24",
+      "value": "SILAC heavy",
+      "source_ids": ["pride", "mqsum", "ols"],
+      "evidence": "sampleProcessingProtocol: 'heavy label (R10K8, H)' - l-lysine (13C6, 15N2)/l-arginine (13C6, 15N4); summary.txt Labels2 = 'Arg10;Lys8'. PRIDE:0000325 SILAC heavy.",
+      "locators": {"pride": "sampleProcessingProtocol", "mqsum": "summary.txt column Labels2 = Arg10;Lys8", "ols": "PRIDE:0000325 SILAC heavy"}
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-24 (1-8, one per data file)",
+      "value": "1 ... 8",
+      "source_ids": ["mqsum", "pride"],
+      "evidence": "summary.txt gives Experiment TSC2 with Fraction 1-8 for PHAXRNASE_171006_1_E171010_TSC2_A01-A08, i.e. the eight files are the eight gel fractions of one pooled immunoprecipitate. sampleProcessingProtocol: 'Proteins were separated by SDS/PAGE and in gel-digested with trypsin ... Ten slices were cut'.",
+      "locators": {"mqsum": "summary.txt columns Experiment (TSC2) and Fraction (1-8)", "pride": "sampleProcessingProtocol"}
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-24",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": ["rawqc", "pride", "ols"],
+      "evidence": "The instrument method embedded in the eight deposited raw files records collision-induced dissociation for 8/8 runs (observed), matching sampleProcessingProtocol: 'the top 20 ions in intensity selected for collision-induced dissociation (CID) data-dependent acquisition (DDA) MS/MS in the LTQ'.",
+      "locators": {"rawqc": "dissociation: collision-induced dissociation (MS:1000133), 8/8 observed", "pride": "sampleProcessingProtocol", "ols": "MS:1000133 collision-induced dissociation"}
+    },
+    {
+      "id": "fractionation-method",
+      "location": "comment[fractionation method] rows 1-24",
+      "value": "NT=Gel electrophoresis;AC=PRIDE:0000567",
+      "source_ids": ["pride", "mqsum", "ols"],
+      "evidence": "sampleProcessingProtocol: 'Proteins were separated by SDS/PAGE and in gel-digested with trypsin ... Ten slices were cut'; the eight deposited runs are fractions 1-8 of that gel in summary.txt. PRIDE:0000567 Gel electrophoresis.",
+      "locators": {"pride": "sampleProcessingProtocol", "mqsum": "summary.txt column Fraction", "ols": "PRIDE:0000567 Gel electrophoresis"}
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-24",
+      "value": "33 eV",
+      "source_ids": ["rawqc"],
+      "evidence": "The collision energy in the instrument method of the eight deposited raw files is 33 eV for 8/8 runs (observed). No other source states a collision energy.",
+      "locators": {"rawqc": "collision energy: 33 eV, 8/8 observed"}
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-24",
+      "value": "0.5 Da",
+      "source_ids": ["paper", "pride", "mqpar"],
+      "evidence": "dataProcessingProtocol: 'MS/MS tolerance: 0.5 Da'; parameters.txt: 'MS/MS tol. (ITMS) 0.5 Da'. The MS/MS spectra were acquired in the LTQ ion trap, so the ITMS line applies, not 'MS/MS tol. (FTMS) 20 ppm'.",
+      "locators": {"pride": "dataProcessingProtocol", "mqpar": "parameters.txt 'MS/MS tol. (ITMS)' = 0.5 Da / 'MS/MS tol. (FTMS)' = 20 ppm", "paper": "abstract (Methods not open access)"},
+      "conflict": {
+        "observations": [
+          {"source_id": "mqpar", "locator": "parameters.txt 'MS/MS tol. (ITMS)'", "value": "0.5 Da"},
+          {"source_id": "mqpar", "locator": "parameters.txt 'MS/MS tol. (FTMS)'", "value": "20 ppm"},
+          {"source_id": "pride", "locator": "dataProcessingProtocol 'MS/MS tolerance'", "value": "0.5 Da"}
+        ],
+        "chosen": "0.5 Da",
+        "rejected": [{"source_id": "mqpar", "value": "20 ppm"}],
+        "rule": "search",
+        "status": "resolved",
+        "note": "MaxQuant keeps one fragment tolerance per analyzer type; the deposited method acquires MS/MS in the LTQ ('MS/MS ... in the LTQ'), so the ITMS value applies. The FTMS value would only apply to Orbitrap MS/MS, which this method does not use."
+      }
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent] rows 1-24",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": ["pride", "ols"],
+      "evidence": "sampleProcessingProtocol: 'Reduction and alkylation were performed on the eluate with DTT (BDH 443553B, 10 mM) for 2 min at 95 C'.",
+      "locators": {"pride": "sampleProcessingProtocol", "ols": "PRIDE:0000608 Dithiothreitol (DTT)"}
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-24",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": ["pride", "ols"],
+      "evidence": "sampleProcessingProtocol: 'followed by iodoacetamide treatment (Sigma I1149, 50 mM) for 30 min in the dark'.",
+      "locators": {"pride": "sampleProcessingProtocol", "ols": "PRIDE:0000599 Iodoacetamide (IAA)"}
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] column 1, rows 1-24",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": ["mqpar", "pride", "mqsum", "ols"],
+      "evidence": "parameters.txt: 'Fixed modifications Carbamidomethyl (C)'; dataProcessingProtocol: 'Fixed modifications: Cysteine carbamidomethylation'; summary.txt lists no further fixed modification for any run.",
+      "locators": {"mqpar": "parameters.txt 'Fixed modifications'", "pride": "dataProcessingProtocol", "mqsum": "summary.txt column Variable modifications", "ols": "UNIMOD:4 Carbamidomethyl"}
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] column 2, rows 1-24",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": ["mqsum", "mqpar", "pride", "ols"],
+      "evidence": "summary.txt: Variable modifications 'Acetyl (Protein N-term);Oxidation (M)' for all eight runs; dataProcessingProtocol: 'variable modifications: methionine oxidation and protein N-acetylation'.",
+      "locators": {"mqsum": "summary.txt column Variable modifications", "mqpar": "parameters.txt 'Modifications included in protein quantification: Acetyl (Protein N-term);Oxidation (M)'", "pride": "dataProcessingProtocol", "ols": "UNIMOD:35 Oxidation"}
+    },
+    {
+      "id": "mod-acetyl",
+      "location": "comment[modification parameters] column 3, rows 1-24",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": ["mqsum", "pride", "ols"],
+      "evidence": "summary.txt: Variable modifications 'Acetyl (Protein N-term);Oxidation (M)'; dataProcessingProtocol: 'protein N-Acetylation'. Acetylation of protein N-termini is written as a position (PP=Protein N-term), not as a residue.",
+      "locators": {"mqsum": "summary.txt column Variable modifications", "pride": "dataProcessingProtocol", "ols": "UNIMOD:1 Acetyl"}
+    },
+    {
+      "id": "mod-silac-medium",
+      "location": "comment[modification parameters] columns 4-5, rows 9-16",
+      "value": "NT=Label:13C(6);AC=UNIMOD:188;TA=R;MT=Variable | NT=Label:2H(4);AC=UNIMOD:481;TA=K;MT=Variable",
+      "source_ids": ["mqsum", "pride", "ols"],
+      "evidence": "summary.txt Labels1 = 'Arg6;Lys4'; sampleProcessingProtocol: 'semi-heavy label l-lysine-2HCl (2H4, 96-98%)/l-arginine-HCl (13C6, 99%) (R6K4, M)'. Arg6 = UNIMOD:188 Label:13C(6) on R, Lys4 = UNIMOD:481 Label:2H(4) on K.",
+      "locators": {"mqsum": "summary.txt column Labels1", "pride": "sampleProcessingProtocol", "ols": "UNIMOD:188 Label:13C(6); UNIMOD:481 Label:2H(4)"}
+    },
+    {
+      "id": "mod-silac-heavy",
+      "location": "comment[modification parameters] columns 4-5, rows 17-24",
+      "value": "NT=Label:13C(6)15N(4);AC=UNIMOD:267;TA=R;MT=Variable | NT=Label:13C(6)15N(2);AC=UNIMOD:259;TA=K;MT=Variable",
+      "source_ids": ["mqsum", "pride", "ols"],
+      "evidence": "summary.txt Labels2 = 'Arg10;Lys8'; sampleProcessingProtocol: 'heavy label (R10K8, H)' - l-lysine (13C6, 15N2)/l-arginine (13C6, 15N4). Arg10 = UNIMOD:267 on R, Lys8 = UNIMOD:259 on K.",
+      "locators": {"mqsum": "summary.txt column Labels2", "pride": "sampleProcessingProtocol", "ols": "UNIMOD:267 Label:13C(6)15N(4); UNIMOD:259 Label:13C(6)15N(2)"}
+    },
+    {
+      "id": "no-label-mod-on-light",
+      "location": "comment[modification parameters] columns 4-5, rows 1-8 (not applicable)",
+      "value": "not applicable",
+      "source_ids": ["mqsum", "pride"],
+      "evidence": "The light SILAC channel (R0K0) carries no isotope label, so no Label modification exists for it: summary.txt Labels0 is empty, and the same three search modifications (carbamidomethyl, oxidation, acetyl) apply to every run.",
+      "locators": {"mqsum": "summary.txt column Labels0 (empty)", "pride": "sampleProcessingProtocol 'light label (R0K0, L)'"}
+    }
+  ],
+  "limitations": [
+    "The publication (DOI 10.1016/j.jmb.2024.168840, PMID 39490680) is not open access: Europe PMC holds only the abstract, and no supplementary file is deposited with PXD030402. Every methods statement used here therefore comes from the submitter's PRIDE protocols (sampleProcessingProtocol/dataProcessingProtocol), not from the paper body.",
+    "comment[precursor mass tolerance]: no source states it. The PRIDE data-processing protocol gives only 'MS/MS tolerance: 0.5 Da'; the deposited MaxQuant 1.5.2.8 parameters.txt lists fragment tolerances per analyzer (FTMS 20 ppm, ITMS 0.5 Da) but no main-search or first-search precursor tolerance. Written as 'not available' instead of a MaxQuant default (4.5/20 ppm), so parse_sdrf convert-openms refuses the file with 'Cannot read precursor mass tolerance: not available'.",
+    "The MaxQuant summary.txt of the deposited txt.zip lists 16 raw files: experiment TSC2 (PHAXRNASE_171006_1_E171010_TSC2_A01-A08) and experiment TSC7D7 (PHAXRNASE_171006_1_E171010_TSC7D7_B01-B08). Only the eight TSC2 raw files are deposited in PXD030402, so only they are annotated; the TSC7D7 runs belong to another (undeposited) experiment and are not represented.",
+    "The protocol says 'Ten slices were cut' from the SDS-PAGE gel, but the deposit and summary.txt hold eight fractions (1-8) for experiment TSC2; the SDRF follows the deposit (comment[fraction identifier] 1-8).",
+    "comment[technical replicate] is left out: no source describes reinjections of the same fraction, and the eight runs are the gel fractions, each measured once. parse_sdrf warns that the recommended column is missing.",
+    "No template offers an antibody/bait column; the affinity-purification design (GFP-Trap against GFP-TSC2, parental HeLa as control, three SILAC channels pooled before SDS-PAGE) is carried by characteristics[sample group] / factor value[sample group] and the SILAC channel rows.",
+    "The medium and heavy channels share one run file set: each deposited raw file holds all three SILAC states, so 24 SDRF rows describe the eight files (one row per channel per fraction)."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[sample group]",
+      "reason": "The deposit does not say whether the SILAC medium and heavy cultures were meant as two biological replicates of one GFP-TSC2 bait or as separate conditions; the channel assignment (light = parental control from the protocol text, medium/heavy = GFP-TSC2) rests on the sample-processing protocol and the GFP-TSC2 title.",
+      "candidate_sources": "the paper body (not open access), the proteinGroups.txt SILAC ratio columns in the deposited txt.zip"
+    },
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "The numbers 1/1/2 are inferred from 'Eight 15-cm diameter plates were used per SILAC condition' (one culture per condition); no per-sample replicate table is deposited.",
+      "candidate_sources": "pride.json sampleProcessingProtocol; evidence/maxquant/summary.txt"
+    },
+    {
+      "column": "characteristics[organism part]",
+      "reason": "The PRIDE structured field says 'HeLa cell' (BTO:0000567); the tissue of origin (uterine cervix, UBERON:0000002) comes from Cellosaurus CVCL_0030, not from the paper, whose full text is unavailable.",
+      "candidate_sources": "Cellosaurus CVCL_0030 (sdrf-tools cellline lookup HeLa); the paper Methods if a full text is obtained"
+    }
+  ]
+}

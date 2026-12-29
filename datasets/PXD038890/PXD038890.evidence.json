@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD038890.sdrf.tsv",
+  "artifact_sha256": "afe925bead0b35d31dd7c37d281eb25f68d667d08008fb8ebebc088ce055bb42",
+  "dataset": "PXD038890",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD038890",
+      "sha256": "7d9168dfeea75465844b87646da1dc4d3d591548a01c600e87f7a29ad1cf8a5e"
+    },
+    {
+      "id": "pride_files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/files/byProject?accession=PXD038890",
+      "sha256": "09255b2ba993d3322a3c4799b533cee2faec3e4abc1d0b11fc19f7e60e5ddf30"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1515/hsz-2022-0309 (PMID 36952351; Europe PMC holds the abstract only)"
+    },
+    {
+      "id": "pg_quant",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD038890/Intensity_proteinGroups_LFQ-Analyst_CS_subtracted.txt",
+      "sha256": "3301758ac39231d9cf9f89623d5f9b95e9df08e342660bb78e1dacfa8eae5fcb"
+    },
+    {
+      "id": "pg",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD038890/proteinGroups.txt (header read by HTTP range request, first 40 kB)"
+    },
+    {
+      "id": "foldchange_xlsx",
+      "kind": "supplementary",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD038890/KO_vs_WT_log2-fold-changes.xlsx",
+      "sha256": "403484e40135c31634df6732d7ca3b67f8b966e12ec4709445d56a5b61f75bf8"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "https://www.cellosaurus.org/CVCL_Y019 (read through `sdrf-tools cellline lookup HAP1`)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4 (UBERON, MONDO, PSI-MS, UNIMOD, EFO lookups via `sdrf-tools ols` / `sdrf-tools verify`)"
+    },
+    {
+      "id": "sdrf_spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (spec 2.0.0, sdrf-templates/templates.yaml, TERMS.tsv)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source_name",
+      "location": "source name rows 1-6",
+      "value": "HAPKO01, HAPKO02, HAPKO03, HAPWT01, HAPWT02, HAPWT03",
+      "source_ids": ["pg_quant", "pg", "pride_files"],
+      "evidence": "The deposited MaxQuant result tables name the six experiments KO01, KO02, KO03, WT01, WT02, WT03 ('LFQ intensity KO01' ... 'LFQ intensity WT03', 'Identification type KO01'); the raw file names carry the same tokens (SH_TA_14062021_Mito_HAPKO01_B.raw ... HAPWT03). One source name per run, one run per raw file.",
+      "locators": {
+        "pg_quant": "header line 1: LFQ intensity KO01 ... LFQ intensity WT03",
+        "pg": "proteinGroups.txt columns 'Identification type KO01' ... 'LFQ intensity WT03'",
+        "pride_files": "files[] six SH_TA_14062021_Mito_HAP*.raw entries"
+      }
+    },
+    {
+      "id": "sample_type",
+      "location": "characteristics[sample type] rows 1-6",
+      "value": "study sample",
+      "source_ids": ["sdrf_spec", "pride"],
+      "evidence": "Default child of sample type (PRIDE:0000895) in the contract. Nothing in the record or the deposited result tables marks a run as a control sample, calibration sample, blank, single cell, multiplex sample or environmental sample: the six runs are three NDUFB10 knock-out and three wild-type samples of the study design.",
+      "locators": {
+        "sdrf_spec": "contract: characteristics[sample type] <- PRIDE:0000895 children",
+        "pride": "projectDescription and sampleProcessingProtocol: no control/blank/calibration arm"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-6",
+      "value": "Homo sapiens",
+      "source_ids": ["pride", "cellosaurus"],
+      "evidence": "PRIDE organisms: NEWT:9606 Homo sapiens (human); the Cellosaurus entry of HAP1 gives organism Homo sapiens.",
+      "locators": {
+        "pride": "organisms[0] NEWT:9606",
+        "cellosaurus": "Organism: Homo Sapiens"
+      }
+    },
+    {
+      "id": "organism_part",
+      "location": "characteristics[organism part] rows 1-6",
+      "value": "bone marrow",
+      "source_ids": ["cellosaurus", "pride", "ols"],
+      "evidence": "HAP1 is a cell line, so the organism part is its tissue of origin: Cellosaurus HAP1 (CVCL_Y019) = 'Tissue: Bone Marrow' (UBERON:0002371 bone marrow). The PRIDE structured field lists EFO/BTO 'cell culture' (BTO:0000214), 'leukocyte' and 'blood cancer cell' for organism part; none of those is the tissue the sample comes from and 'cell culture' is not an organism part at all.",
+      "locators": {
+        "cellosaurus": "Tissue: Bone Marrow",
+        "pride": "organismParts: BTO:0000214 cell culture, CL:0000738/BTO:0000751 leukocyte, BTO:0000580 blood cancer cell",
+        "ols": "UBERON:0002371 bone marrow"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "cellosaurus", "locator": "HAP1 (CVCL_Y019), Tissue", "value": "Bone Marrow"},
+          {"source_id": "pride", "locator": "organismParts", "value": "Cell culture; Leukocyte; Blood cancer cell"}
+        ],
+        "chosen": "bone marrow",
+        "rejected": [{"source_id": "pride", "value": "Cell culture; Leukocyte; Blood cancer cell"}],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The archive structured field is a submitter dropdown of 'cell culture'/'leukocyte'/'blood cancer cell', none of which is an organism part; the Sample-metadata order puts a reference source naming the cell line's tissue of origin above it, and Cellosaurus gives Bone Marrow for HAP1."
+      }
+    },
+    {
+      "id": "cell_line",
+      "location": "characteristics[cell line] rows 1-6",
+      "value": "HAP-1",
+      "source_ids": ["cellosaurus", "pride", "ols"],
+      "evidence": "`sdrf-tools cellline lookup HAP1` returns an exact match, Cellosaurus HAP1 (CVCL_Y019); PRIDE title: 'Characterization of the proteome of mitochondria from HAP1 NDUFB10 knock-out cell lines'. The template validator requires the EFO label of the term, HAP-1 (EFO:0007598), of which 'HAP1' is an exact synonym.",
+      "locators": {
+        "cellosaurus": "Cell line: HAP1, Match: exact (confidence 1.00), CVCL_Y019",
+        "pride": "title",
+        "ols": "EFO:0007598 HAP-1"
+      }
+    },
+    {
+      "id": "cellosaurus_accession",
+      "location": "characteristics[cellosaurus accession] rows 1-6",
+      "value": "CVCL_Y019",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus: HAP1 (CVCL_Y019).",
+      "locators": {"cellosaurus": "Cellosaurus: HAP1 (CVCL_Y019)"}
+    },
+    {
+      "id": "cellosaurus_name",
+      "location": "characteristics[cellosaurus name] rows 1-6",
+      "value": "HAP1",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus entry name is HAP1 (synonym HAP-1).",
+      "locators": {"cellosaurus": "Cell line: HAP1; Synonyms: HAP-1"}
+    },
+    {
+      "id": "biological_replicate",
+      "location": "characteristics[biological replicate] rows 1-6",
+      "value": "1, 2, 3 (KO01-KO03 = 1-3; WT01-WT03 = 1-3)",
+      "source_ids": ["pg_quant", "foldchange_xlsx", "pride_files"],
+      "evidence": "Three knock-out and three wild-type samples are analysed side by side: the MaxQuant experiment names KO01/KO02/KO03 and WT01/WT02/WT03 are used as replicates in the deposited quantification table and in the KO_vs_WT comparison table, and each has its own raw file. The replicate number is the sample's own index, shared by both genotypes.",
+      "locators": {
+        "pg_quant": "header: LFQ intensity KO01, KO02, KO03, WT01, WT02, WT03",
+        "foldchange_xlsx": "sheet Results(1), columns 'KO_vs_WT_log2 fold change', 'KO_vs_WT_p.val'",
+        "pride_files": "six raw files, one per sample"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-6",
+      "value": "chronic myeloid leukemia",
+      "source_ids": ["cellosaurus", "ols", "pride"],
+      "evidence": "Cellosaurus HAP1 (CVCL_Y019): 'Disease: bcr-abl1 positive; Chronic myelogenous leukemia' (MONDO:0011996 chronic myeloid leukemia). All six samples are the same HAP1 line, so the disease background is shared; the NDUFB10 knock-out itself is carried in characteristics[genotype], not as a disease. PRIDE 'diseases' is empty (silent, not contradictory).",
+      "locators": {
+        "cellosaurus": "Disease: bcr-abl1 positive; Chronic myelogenous leukemia",
+        "ols": "MONDO:0011996 chronic myeloid leukemia",
+        "pride": "diseases: []"
+      }
+    },
+    {
+      "id": "age",
+      "location": "characteristics[age] rows 1-6",
+      "value": "40Y",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus donor age of HAP1 (CVCL_Y019) is 40Y; the SDRF age pattern requires the unit suffix.",
+      "locators": {"cellosaurus": "Age: 40Y, Sex: Male"}
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-6",
+      "value": "male",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus donor sex of HAP1 (CVCL_Y019) is Male; the SDRF value is lower case.",
+      "locators": {"cellosaurus": "Age: 40Y, Sex: Male"}
+    },
+    {
+      "id": "genotype",
+      "location": "characteristics[genotype] rows 1-6",
+      "value": "NDUFB10 knock-out (rows 1-3) / wild type (rows 4-6)",
+      "source_ids": ["pride", "pride_files", "foldchange_xlsx"],
+      "evidence": "PRIDE title 'Characterization of the proteome of mitochondria from HAP1 NDUFB10 knock-out cell lines' and projectDescription 'NDUFB10 knockout was correlated with a reduction of SCAF1 ... in NDUFB10 lacking mitochondria'; the raw file names carry HAPKO (knock-out) and HAPWT (wild type) and the deposited comparison table is KO_vs_WT.",
+      "locators": {
+        "pride": "title; projectDescription",
+        "pride_files": "SH_TA_14062021_Mito_HAPKO0*.raw vs SH_TA_14062021_Mito_HAPWT0*.raw",
+        "foldchange_xlsx": "file name KO_vs_WT_log2-fold-changes.xlsx, header 'KO_vs_WT_log2 fold change'"
+      }
+    },
+    {
+      "id": "factor_genotype",
+      "location": "factor value[genotype] rows 1-6",
+      "value": "NDUFB10 knock-out (rows 1-3) / wild type (rows 4-6)",
+      "source_ids": ["pride", "foldchange_xlsx", "pg_quant"],
+      "evidence": "The compared variable of the dataset is the NDUFB10 genotype: the study reports KO versus WT log2 fold changes (KO_vs_WT_log2-fold-changes.xlsx) computed on the six samples KO01-03 and WT01-03. The factor mirrors characteristics[genotype].",
+      "locators": {
+        "pride": "title; projectDescription",
+        "foldchange_xlsx": "sheet Results(1): KO_vs_WT_log2 fold change, KO_vs_WT_p.val, KO_vs_WT_p.adj, KO_vs_WT_significant",
+        "pg_quant": "six LFQ intensity columns KO01..WT03"
+      }
+    },
+    {
+      "id": "assay_name",
+      "location": "assay name rows 1-6",
+      "value": "SH_TA_14062021_Mito_HAPKO01_B ... SH_TA_14062021_Mito_HAPWT03_B",
+      "source_ids": ["sdrf_spec", "pride_files"],
+      "evidence": "`sdrf-tools build` derives assay name from the stem of the run file; each source has exactly one injection, so the stem names the run.",
+      "locators": {
+        "sdrf_spec": "build default: assay name = file stem",
+        "pride_files": "the six raw file names"
+      }
+    },
+    {
+      "id": "technology_type",
+      "location": "technology type rows 1-6",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["pride", "sdrf_spec"],
+      "evidence": "PRIDE experimentTypes: PRIDE:0000429 Shotgun proteomics; the ms-proteomics template fixes the value of technology type for MS-based proteomics.",
+      "locators": {
+        "pride": "experimentTypes[0] PRIDE:0000429",
+        "sdrf_spec": "ms-proteomics v2.0.0 template: technology type = proteomic profiling by mass spectrometry"
+      }
+    },
+    {
+      "id": "data_file",
+      "location": "comment[data file] rows 1-6",
+      "value": "SH_TA_14062021_Mito_HAPKO01_B.raw, SH_TA_14062021_Mito_HAPKO02_B.raw, SH_TA_14062021_Mito_HAPKO03_B.raw, SH_TA_14062021_Mito_HAPWT01_B.raw, SH_TA_14062021_Mito_HAPWT02_B.raw, SH_TA_14062021_Mito_HAPWT03_B.raw",
+      "source_ids": ["pride_files"],
+      "evidence": "The deposited file list holds exactly these six Thermo .raw files; each is claimed by one sample row, one row per run.",
+      "locators": {"pride_files": "files[] (six .raw entries)"}
+    },
+    {
+      "id": "acquisition_method",
+      "location": "comment[proteomics data acquisition method] rows 1-6",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": ["pride", "ols"],
+      "evidence": "PRIDE sampleProcessingProtocol: 'The mass spectrometer was operated in data-dependent acquisition (DDA) mode, selecting the 12 most intense ions of a full scan for fragmentation by HCD (NCE 27).'",
+      "locators": {
+        "pride": "sampleProcessingProtocol",
+        "ols": "PRIDE:0000627 Data-dependent acquisition"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-6",
+      "value": "NT=Q Exactive Plus;AC=MS:1002634",
+      "source_ids": ["pride", "ols"],
+      "evidence": "PRIDE sampleProcessingProtocol (submitter's Methods): 'The LC system was coupled via a nanospray source to a Q Exactive Plus mass spectrometer (Thermo Scientific).'; PRIDE structured field instruments: MS:1002634 Q Exactive Plus. The two sources agree. The Thermo .raw header could not be read (the range request to ftp.pride.ebi.ac.uk was refused), so the Methods text is the highest source read.",
+      "locators": {
+        "pride": "sampleProcessingProtocol; instruments[0] MS:1002634",
+        "ols": "MS:1002634 Q Exactive Plus"
+      }
+    },
+    {
+      "id": "cleavage_agent",
+      "location": "comment[cleavage agent details] rows 1-6",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["pride", "ols"],
+      "evidence": "PRIDE sampleProcessingProtocol: 'Tryptic protein digestion was carried out according to the FASP protocol {Wiśniewski, 2009 #374}.' One enzyme only; no second protease is mentioned anywhere in the record.",
+      "locators": {
+        "pride": "sampleProcessingProtocol",
+        "ols": "MS:1001251 Trypsin"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-6",
+      "value": "label free sample",
+      "source_ids": ["pride", "pg"],
+      "evidence": "PRIDE dataProcessingProtocol: 'LC-MS/MS data was processed with MaxQuant 2.0.3.0 for peptide/protein identification and label-free quantification (LFQ).'; keywords include 'Label-free quantification'; the deposited proteinGroups.txt carries LFQ intensity columns and no reporter channel. No TMT/iTRAQ/SILAC reagent is named by any source.",
+      "locators": {
+        "pride": "dataProcessingProtocol; keywords",
+        "pg": "columns 'LFQ intensity KO01' ... 'LFQ intensity WT03'"
+      }
+    },
+    {
+      "id": "fraction",
+      "location": "comment[fraction identifier] rows 1-6",
+      "value": "1",
+      "source_ids": ["pride", "pride_files"],
+      "evidence": "The sample protocol describes a single desalting step and one LC-MS analysis per sample ('Resulting peptides were desalted ... prior to MS analysis'); the deposit holds exactly one raw file per sample and no fractionation is mentioned.",
+      "locators": {
+        "pride": "sampleProcessingProtocol",
+        "pride_files": "one .raw per sample"
+      }
+    },
+    {
+      "id": "dissociation_method",
+      "location": "comment[dissociation method] rows 1-6",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": ["pride", "ols"],
+      "evidence": "PRIDE sampleProcessingProtocol: 'selecting the 12 most intense ions of a full scan for fragmentation by HCD (NCE 27)' — HCD is the PSI-MS term beam-type collision-induced dissociation (MS:1000422), written with its ontology label.",
+      "locators": {
+        "pride": "sampleProcessingProtocol",
+        "ols": "MS:1000422 beam-type collision-induced dissociation"
+      }
+    },
+    {
+      "id": "collision_energy",
+      "location": "comment[collision energy] rows 1-6",
+      "value": "27 NCE",
+      "source_ids": ["pride"],
+      "evidence": "PRIDE sampleProcessingProtocol: 'fragmentation by HCD (NCE 27)'.",
+      "locators": {"pride": "sampleProcessingProtocol"}
+    },
+    {
+      "id": "ms2_analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-6",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": ["pride", "ols"],
+      "evidence": "PRIDE sampleProcessingProtocol: 'Fragmentation scans (MS/MS) were recorded at a resolution of 17,500 (FWHM)' — a resolution specification only an Orbitrap analyser satisfies; on a Q Exactive Plus the MS/MS scans are Orbitrap (FTMS) scans.",
+      "locators": {
+        "pride": "sampleProcessingProtocol",
+        "ols": "MS:1000484 orbitrap"
+      }
+    },
+    {
+      "id": "alkylation_reagent",
+      "location": "comment[alkylation reagent] rows 1-6",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": ["pride", "ols"],
+      "evidence": "PRIDE identifiedPTMStrings: MOD:00397 'iodoacetamide derivatized residue', and the data-processing protocol fixes carbamidomethylation of cysteine — the modification iodoacetamide produces.",
+      "locators": {
+        "pride": "identifiedPTMStrings; dataProcessingProtocol",
+        "ols": "PRIDE:0000599 Iodoacetamide (IAA)"
+      }
+    },
+    {
+      "id": "mod_carbamidomethyl",
+      "location": "comment[modification parameters] column 1 rows 1-6",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": ["pride", "ols"],
+      "evidence": "PRIDE dataProcessingProtocol: 'Oxidation of methionine and N-acetylation of protein N-termini were set as variable and carbamidomethylation of cysteine as fixed modifications.' MaxQuant applies it to cysteine (UNIMOD:4).",
+      "locators": {
+        "pride": "dataProcessingProtocol",
+        "ols": "UNIMOD:4 Carbamidomethyl"
+      }
+    },
+    {
+      "id": "mod_oxidation",
+      "location": "comment[modification parameters] column 2 rows 1-6",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": ["pride", "ols"],
+      "evidence": "PRIDE dataProcessingProtocol: 'Oxidation of methionine ... set as variable'; identifiedPTMStrings MOD:00425 monohydroxylated residue.",
+      "locators": {
+        "pride": "dataProcessingProtocol; identifiedPTMStrings",
+        "ols": "UNIMOD:35 Oxidation"
+      }
+    },
+    {
+      "id": "mod_acetyl",
+      "location": "comment[modification parameters] column 3 rows 1-6",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": ["pride", "ols"],
+      "evidence": "PRIDE dataProcessingProtocol: 'N-acetylation of protein N-termini ... set as variable'; identifiedPTMStrings MOD:00394 acetylated residue. The MaxQuant rule 'Acetyl (Protein N-term)' is a position, so it is written as PP=Protein N-term without TA.",
+      "locators": {
+        "pride": "dataProcessingProtocol; identifiedPTMStrings",
+        "ols": "UNIMOD:1 Acetyl"
+      }
+    },
+    {
+      "id": "sdrf_version",
+      "location": "comment[sdrf version] rows 1-6",
+      "value": "v2.0.0",
+      "source_ids": ["sdrf_spec"],
+      "evidence": "A new SDRF declares the released specification version, 2.0.0.",
+      "locators": {"sdrf_spec": "spec/sdrf-proteomics/README.adoc :spec-version:"}
+    },
+    {
+      "id": "sdrf_templates",
+      "location": "comment[sdrf template] rows 1-6",
+      "value": "NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0 | NT=cell-lines;VV=v1.1.0",
+      "source_ids": ["sdrf_spec"],
+      "evidence": "Templates chosen: ms-proteomics (core, latest = 2.0.0) for shotgun MS proteomics; human (1.1.0) for a Homo sapiens cell line; cell-lines (1.1.0) because the samples are a cultured cell line with a Cellosaurus entry. Versions are the `latest` in templates.yaml, the core template at 2.0.0.",
+      "locators": {"sdrf_spec": "sdrf-templates/templates.yaml: ms-proteomics latest 2.0.0; human latest 1.1.0; cell-lines latest 1.1.0"}
+    },
+    {
+      "id": "annotation_tool",
+      "location": "comment[sdrf annotation tool] rows 1-6",
+      "value": "NT=sdrf-skills;VV=v0.1.0",
+      "source_ids": ["sdrf_spec"],
+      "evidence": "The file was written by the sdrf-skills annotation workflow (sdrf-tools build) at bundle version 0.1.0, in the key=value form the base template requires.",
+      "locators": {"sdrf_spec": "base 2.0.0 comment[sdrf annotation tool] pattern NT=name;VV=vX.Y.Z"}
+    }
+  ],
+  "limitations": [
+    "comment[precursor mass tolerance] and comment[fragment mass tolerance] are 'not available': the deposit holds no MaxQuant mqpar.xml or parameters file, and the data-processing protocol only says 'Default search and quantification settings were applied'. No source states a numeric tolerance, so no value was written. Consequence: `parse_sdrf convert-openms -t2` stops on the sentinel ('Cannot read precursor mass tolerance: not available'); the SDRF itself validates.",
+    "The full text of the publication (DOI 10.1515/hsz-2022-0309, PMID 36952351) could not be read: Europe PMC has the abstract only (inEPMC N, hasPDF N), and the De Gruyter PDF/landing page answers with an AWS WAF challenge (HTTP 202, empty body). All methods values therefore rest on the submitters' protocols in the PRIDE record, which reproduce the paper's Methods.",
+    "The Thermo .raw header was not read: HTTP range requests to ftp.pride.ebi.ac.uk for SH_TA_14062021_Mito_HAPKO01_B.raw were refused (connection failure, curl status 000) and a whole raw file is out of scope. The instrument therefore rests on the PRIDE Methods text plus the PRIDE dropdown, which agree (Q Exactive Plus); there is no disagreement to resolve.",
+    "characteristics[cell type] is 'not available': Cellosaurus gives no cell type for HAP1 (cell type: not available).",
+    "characteristics[ancestry category] is 'not available': no source gives the donor's ancestry.",
+    "Cell culture details (culture medium, passage number, cell line authentication, sample storage temperature) are not stated by any source read and were left out of the SDRF.",
+    "comment[technical replicate] is left out: the deposit does not say whether any sample was injected more than once; no placeholder '1' was written."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "The three knock-out and three wild-type samples are identified only as KO01-KO03 and WT01-WT03 in the deposited result tables; whether they are independent clones, independent cultures or independent mitochondrial preparations is not stated in any source read. They are treated as three biological replicates per genotype, which is how the deposited analysis uses them.",
+      "candidate_sources": "Methods of 10.1515/hsz-2022-0309 (Biological Chemistry 2023;404(5)), section on HAP1 NDUFB10 knock-out cell lines and mitochondrial isolation"
+    },
+    {
+      "column": "comment[ms2 mass analyzer]",
+      "reason": "The Orbitrap MS2 analyser is inferred from the stated MS/MS resolution (17,500 FWHM), not read from a raw-file header, which was unreachable.",
+      "candidate_sources": "Thermo .raw header of any of the six run files (instrument method block)"
+    }
+  ]
+}

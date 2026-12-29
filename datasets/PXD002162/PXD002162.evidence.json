@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD002162.sdrf.tsv",
+  "artifact_sha256": "9e06f5781f608333aca81b798b9843b2ed53c09ef9055d053f736362178626c6",
+  "dataset": "PXD002162",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD002162 (copy: evidence/pride.json)",
+      "sha256": "f373b7eec650cdef2765f30d9d110c90d4d320a831cdbd159f5abd6a6c425382"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "PRIDE file list of PXD002162, https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD002162/ (copy: evidence/files.json)",
+      "sha256": "9b2e78f54eec8182206599f853139655e9bbdb0c8e5820e8e906ff4e22c55c6f"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "Staudinger C et al., J Proteomics 2016;136:202-213, doi:10.1016/j.jprot.2016.01.006, PMID 26812498 (Europe PMC abstract only: evidence/manuscript.txt)",
+      "sha256": "012bcb0b5ab7c139ab0f88b9c72505ec765883b606d7a56add9d695ddc4f445e"
+    },
+    {
+      "id": "msf",
+      "kind": "search-output",
+      "location": "deposited Proteome Discoverer results https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD002162/{e1_NOD_D5_C,N1_NN_D5_C}.msf, read with sdrf-tools search-params and the SEQUEST ProcessingNodeParameters (extract: evidence/search-parameters.msf.txt)",
+      "sha256": "d880919d675da010132abcb14d484b88912323f4a8b91bfe7b088fe78704b8b8"
+    },
+    {
+      "id": "raw",
+      "kind": "raw-file",
+      "location": "instrument method embedded in the deposited Thermo RAW files e8_NOD_D9_C.RAW and e16_NOD_R11_C.RAW (extract: evidence/PXD002162.dissociation.json)",
+      "sha256": "4a55c015b40155f1e4b2934cc981cea8e91d8f5e65aee18b046ed0bd76db6666"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc (:spec-version: 2.0.0) and /opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-name",
+      "location": "source name rows 1-85",
+      "value": "<stem of comment[data file]> (e.g. N11_NN_R10_C)",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "One source name per deposited run file, taken from the file stem; every run is a separate plant/pot sample, so no two runs share a source name.",
+      "locators": {
+        "files": "evidence/files.json: files[] (85 .RAW names)"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-85",
+      "value": "study sample",
+      "source_ids": [
+        "pride",
+        "files"
+      ],
+      "evidence": "The deposit declares no control-sample, calibration-sample, blank, single-cell, multiplex or environmental-sample class; all 85 leaf samples are experimental study samples. 'study sample' is the default child of PRIDE:0000895.",
+      "locators": {
+        "pride": "evidence/pride.json: sampleAttributes (organism part = leaf, organism = Medicago truncatula) only"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-85",
+      "value": "Medicago truncatula",
+      "source_ids": [
+        "pride",
+        "msf"
+      ],
+      "evidence": "PRIDE record organism NEWT:3880 Medicago truncatula (barrel medic); the SEQUEST node of the deposited .msf searched 'uniref100-uniprot Medicago truncatula[3880]-143010.fasta'.",
+      "locators": {
+        "pride": "evidence/pride.json: organisms[0] = NEWT:3880 Medicago truncatula",
+        "msf": "evidence/search-parameters.msf.txt: FastaDatabase = uniref100-uniprot Medicago truncatula[3880]-143010.fasta"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-85",
+      "value": "leaf",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "PRIDE record organism part BTO:0000713 leaf; the abstract analyses leaf senescence in M. truncatula. sdrf-tools ols resolves 'leaf' to BTO:0000713 (UBERON has no leaf term in OLS).",
+      "locators": {
+        "pride": "evidence/pride.json: organismParts[0] = BTO:0000713 Leaf",
+        "manuscript": "evidence/manuscript.txt: 'a significant delay in drought-induced leaf senescence in nodulated relative to non-nodulated plants'"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-85",
+      "value": "integer 1..n, one per distinct plant of a (growth condition, watering regime, harvest point) block",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Each run is a different plant, identified by the serial number in the run name (N1..N50, e1..e49). Replicate indices count those serials in ascending order within each block (e.g. non-nodulated / well-watered / D5 = N1..N5 -> 1..5, 5 plants; nodulated / drought / D9 = e31..e35 -> 1..5, 5 plants). Inferred: the deposit does not label replicates.",
+      "locators": {
+        "files": "evidence/files.json: files[] serials"
+      }
+    },
+    {
+      "id": "growth-condition",
+      "location": "characteristics[growth condition] rows 1-85 and factor value[growth condition] rows 1-85",
+      "value": "'rhizobia-free medium with mineral nitrogen fertilizer' (token NN) / 'nodulated with Sinorhizobium' (token NOD)",
+      "source_ids": [
+        "files",
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "Run names carry exactly two group tokens: 41 x 'NN' (all N<serial> files) and 44 x 'NOD' (all e<serial> files). PRIDE projectDescription: 'Two groups of plants were nodulated with Sinorhizobium medicae or S. meliloti; the third group grew in a rhizobia-free medium and received mineral nitrogen fertilizer.' The abstract says nodulated plants senesce later under drought, i.e. nodulated vs non-nodulated is the compared variable.",
+      "locators": {
+        "files": "evidence/files.json: files[] tokens 2 of each name",
+        "pride": "evidence/pride.json: projectDescription"
+      }
+    },
+    {
+      "id": "watering-regime",
+      "location": "characteristics[watering regime] rows 1-85 and factor value[watering regime] rows 1-85",
+      "value": "'well-watered control' (token C) / 'drought stress' (token D) / 'rehydration after drought' (token R)",
+      "source_ids": [
+        "files",
+        "manuscript"
+      ],
+      "evidence": "Fourth token of every run name: C (46 runs, at every harvest label), D (17 runs, only with D5/D9 labels) and R (22 runs, only with R10/R11/R13 labels). The abstract describes exactly these arms: drought stress and rehydration responses of well-watered and drought-stressed plants.",
+      "locators": {
+        "files": "evidence/files.json: files[] token 4",
+        "manuscript": "evidence/manuscript.txt: 'the effect of differential optimal nitrogen nutrition and root nodule symbiosis on drought stress and rehydration responses'"
+      }
+    },
+    {
+      "id": "harvest-point",
+      "location": "characteristics[harvest point] rows 1-85",
+      "value": "D5, D9, R10, R11, R13 (as deposited in the run name)",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Third token of every run name; 5 values, 17+17+22+16+13 runs. Kept verbatim because the deposit does not state whether the number is a day of drought, of rehydration or of the experiment.",
+      "locators": {
+        "files": "evidence/files.json: files[] token 3"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-85",
+      "value": "file stem (one assay per deposited run)",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "No multiplexing and no re-injection: one assay per run file, named by build from the file stem.",
+      "locators": {
+        "files": "evidence/files.json: files[]"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-85",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PRIDE experimentTypes = PRIDE:0000429 Shotgun proteomics; the technology-type value is filled by sdrf-tools build from the ms-proteomics template.",
+      "locators": {
+        "pride": "evidence/pride.json: experimentTypes[0]"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-85",
+      "value": "the 85 deposited .RAW names, one per row",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Run files come from the deposit's file list (85 .RAW, no archive); every name is used exactly once.",
+      "locators": {
+        "files": "evidence/files.json: files[]"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-85",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Specification version of the SDRF-Proteomics README (:spec-version: 2.0.0), not a template version.",
+      "locators": {
+        "spec": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc line 12: ':spec-version: 2.0.0'"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-85 (two columns)",
+      "value": "NT=ms-proteomics;VV=v2.0.0 and NT=plants;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Template versions pinned to the released 'latest' in templates.yaml: ms-proteomics 2.0.0 (technology layer, MS) and plants 1.1.0 (sample layer, Medicago truncatula).",
+      "locators": {
+        "spec": "/opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml: ms-proteomics latest 2.0.0, plants latest 1.1.0"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-85",
+      "value": "manual curation",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The file was curated with the sdrf-annotate workflow (sdrf-tools build from samples.tsv/technical.tsv); no automated predictor set values.",
+      "locators": {
+        "spec": "/opt/sdrf-skills/spec/sdrf-proteomics/TERMS.tsv: sdrf annotation tool = 'manual curation'"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-85",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "pride",
+        "msf"
+      ],
+      "evidence": "The deposited search is a SEQUEST search of MS2 spectra selected by the Spectrum Selector ('MS Order Filter: Is MS2', 'Scan Type Filter: Is Full') on an LTQ Orbitrap, and PRIDE declares Shotgun proteomics. DDA is inferred from that workflow, not read from an instrument method.",
+      "scope": {
+        "column": "comment[proteomics data acquisition method]",
+        "all_rows": true,
+        "expected_rows": 85,
+        "basis": "inferred"
+      },
+      "locators": {
+        "pride": "evidence/pride.json: experimentTypes[0] = PRIDE:0000429 Shotgun proteomics",
+        "msf": "evidence/search-parameters.msf.txt: SEQUEST/SpectrumSelector workflow"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-85",
+      "value": "NT=LTQ Orbitrap;AC=MS:1000449",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PRIDE record instruments[0] = MS:1000449 LTQ Orbitrap (sdrf-tools verify: MS:1000449 = LTQ Orbitrap). The RAW instrument model was not re-read for this annotation; the prefilled value is the record's and no source disagrees.",
+      "locators": {
+        "pride": "evidence/pride.json: instruments[0]"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-85",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "msf",
+        "pride"
+      ],
+      "evidence": "SEQUEST node of the deposited .msf: Enzyme = 'Trypsin (Full)', MaxMissedCleavages = 2; sdrf-tools search-params prints NT=Trypsin;AC=MS:1001251. Identical in e1_NOD_D5_C.msf and N1_NN_D5_C.msf. PRIDE dataProcessingProtocol mentions the missed-cleavage setting but not the enzyme.",
+      "locators": {
+        "msf": "evidence/search-parameters.msf.txt: Enzyme = Trypsin (Full)",
+        "pride": "evidence/pride.json: dataProcessingProtocol 'a maximum of 2 missed cleavages was allowed'"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-85",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "msf",
+        "files"
+      ],
+      "evidence": "No labelling reagent in the record, no quantification node and no reporter-ion modification in the SEQUEST search of the deposited .msf; run names carry no channel token. Label-free.",
+      "locators": {
+        "pride": "evidence/pride.json: quantificationMethods = []",
+        "msf": "evidence/search-parameters.msf.txt: processing nodes SpectrumFiles/SpectrumSelector/SEQUEST/Percolator only"
+      }
+    },
+    {
+      "id": "fraction",
+      "location": "comment[fraction identifier] rows 1-85",
+      "value": "1",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "One run file per sample in the deposit and no fraction token in the run names, so each sample was measured in a single fraction.",
+      "locators": {
+        "files": "evidence/files.json: one .RAW per source name"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-85",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": [
+        "raw",
+        "msf"
+      ],
+      "evidence": "Instrument method embedded in the deposited RAW files e8_NOD_D9_C.RAW and e16_NOD_R11_C.RAW: 'Activation Type: CID' (single activation type, confidence high, not ambiguous). The SEQUEST Spectrum Selector of the .msf likewise sets 'Unrecognized Activation Type Replacement: CID'.",
+      "locators": {
+        "raw": "evidence/PXD002162.dissociation.json: files[].evidence = 'Activation Type: CID'",
+        "msf": "evidence/search-parameters.msf.txt: SpectrumSelector parameters"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-85",
+      "value": "5 ppm",
+      "source_ids": [
+        "pride",
+        "msf"
+      ],
+      "evidence": "PRIDE dataProcessingProtocol: 'Precursor mass tolerance was set to 5ppm and fragment ion mass tolerance to 0.8 Da'. Same value in the SEQUEST node: 'Precursor Mass Tolerance = 5 ppm'.",
+      "locators": {
+        "pride": "evidence/pride.json: dataProcessingProtocol",
+        "msf": "evidence/search-parameters.msf.txt: PeptideTolerance = 5 ppm"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-85",
+      "value": "0.8 Da",
+      "source_ids": [
+        "pride",
+        "msf"
+      ],
+      "evidence": "Same sentence of the data processing protocol names the fragment tolerance (0.8 Da); the SEQUEST node states 'Fragment Mass Tolerance = 0.8 Da'. Precursor and fragment values are kept apart as stated.",
+      "locators": {
+        "pride": "evidence/pride.json: dataProcessingProtocol",
+        "msf": "evidence/search-parameters.msf.txt: FragmentTolerance = 0.8 Da"
+      }
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] rows 1-85",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "pride",
+        "msf"
+      ],
+      "evidence": "PRIDE dataProcessingProtocol: 'Methionine oxidation was chosen as variable modification'; the SEQUEST node lists exactly one dynamic modification, 'Oxidation / +15.995 Da (M)'. No fixed modification of a real residue is searched (the only static entry is the hidden placeholder 'MappingL / +113.084 Da (X)' for the unknown residue X, not a sample modification).",
+      "locators": {
+        "pride": "evidence/pride.json: dataProcessingProtocol, identifiedPTMStrings MOD:00425",
+        "msf": "evidence/search-parameters.msf.txt: DynMod_1 = Oxidation / +15.995 Da (M), Static_X placeholder"
+      }
+    },
+    {
+      "id": "factor-growth",
+      "location": "factor value[growth condition] rows 1-85",
+      "value": "same values as characteristics[growth condition]",
+      "source_ids": [
+        "files",
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "Compared variable of the study: nodulated vs rhizobia-free/nitrogen-fertilised plants (abstract: 'a significant delay in drought-induced leaf senescence in nodulated relative to non-nodulated plants').",
+      "locators": {
+        "manuscript": "evidence/manuscript.txt: abstract",
+        "pride": "evidence/pride.json: projectDescription"
+      }
+    },
+    {
+      "id": "factor-watering",
+      "location": "factor value[watering regime] rows 1-85",
+      "value": "same values as characteristics[watering regime]",
+      "source_ids": [
+        "files",
+        "manuscript"
+      ],
+      "evidence": "Second compared variable: well-watered vs drought-stressed vs rehydrated plants (abstract: 'drought stress and rehydration responses').",
+      "locators": {
+        "manuscript": "evidence/manuscript.txt: abstract",
+        "files": "evidence/files.json: fourth run-name token"
+      }
+    }
+  ],
+  "limitations": [
+    "Manuscript full text is unavailable: Europe PMC holds the abstract only and the ScienceDirect PDF returned HTTP 403, so the run-name decoding, the Sinorhizobium strain of each nodulated run and the harvest-day numbering rest on the deposited file names.",
+    "PRIDE names three plant groups (S. medicae-nodulated, S. meliloti-nodulated, rhizobia-free with mineral nitrogen) but the 85 run names carry only two group tokens (NN, NOD); which strain was used for the nodulated runs is not in the deposit.",
+    "Only 2 of the 85 deposited .msf search-result files were read (e1_NOD_D5_C.msf, N1_NN_D5_C.msf, 84.7 MB each); their SEQUEST parameters are identical and are assumed to hold for the remaining 83 runs.",
+    "comment[technical replicate] is omitted: no source shows that a sample was injected twice (parse_sdrf and convert-openms warn about the missing column).",
+    "characteristics[developmental stage] is 'not available': the growth stage/age of the plants is stated nowhere in the record or the abstract.",
+    "No collision energy, LC gradient, column or ms2 mass analyzer is stated by any source, so those optional columns are omitted.",
+    "The RAW instrument model was not re-read for this annotation; comment[instrument] is the PRIDE record's value and no source disagrees with it."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[growth condition] / factor value[growth condition]",
+      "reason": "the token NN is read as non-nodulated (rhizobia-free + mineral N) and NOD as nodulated, and no run says which Sinorhizobium strain was used",
+      "candidate_sources": "Staudinger et al. 2016 J Proteomics 136:202-213, Methods and Table 1 (paywalled; Europe PMC abstract only)"
+    },
+    {
+      "column": "characteristics[watering regime] / factor value[watering regime]",
+      "reason": "C/D/R are decoded as well-watered control / drought stress / rehydration after drought from the abstract's arms; the deposit never defines the letters",
+      "candidate_sources": "manuscript Methods and figure legends"
+    },
+    {
+      "column": "characteristics[harvest point]",
+      "reason": "D5/D9/R10/R11/R13 are kept verbatim; whether the number counts days of drought, days after rewatering or days of the experiment is not stated",
+      "candidate_sources": "manuscript Methods; any supplementary design table at PRIDE"
+    },
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "the replicate index is the ascending order of the plant serials inside each (growth condition, watering regime, harvest point) block; the deposit does not label replicates",
+      "candidate_sources": "run-name serials; manuscript Methods"
+    },
+    {
+      "column": "comment[proteomics data acquisition method]",
+      "reason": "DDA is inferred from the SEQUEST MS2 workflow and 'Shotgun proteomics'; the acquisition mode of the RAW methods was not re-read",
+      "candidate_sources": "instrument method in the deposited .RAW files"
+    }
+  ]
+}

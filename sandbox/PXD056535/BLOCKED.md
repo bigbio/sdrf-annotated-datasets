@@ -1,0 +1,2 @@
+Reason: replicates-unknown. sample_description_BIRC2.xlsx maps all 24 raw files to cell line, treatment and "Replicate 1-3" (18 DIA runs, 6 pooled DDA library runs), but neither it nor the PRIDE record says the replicates are independent biological ones or describes independent cultures. No linked publication or preprint found (PRIDE references empty; Europe PMC and web search).
+Unblock: submitter (or a paper) states whether replicates 1-3 are independent cultures/treatments or repeat processing of one; the rest of the mapping is already in the sample sheet.

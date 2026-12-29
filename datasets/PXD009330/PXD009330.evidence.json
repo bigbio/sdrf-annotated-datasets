@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD009330.sdrf.tsv",
+  "artifact_sha256": "3014cdbf9b552e36c1e01e5c64d0ea05221b60b9841991f0c89727c13e5bbedd",
+  "dataset": "PXD009330",
+  "sources": [
+    {
+      "id": "pride-record",
+      "kind": "repository",
+      "location": "evidence/pride.json",
+      "sha256": "1b243622a5ae72a5f4d0370009d582af389228fe477610cdadf119642b879392"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "evidence/files.json",
+      "sha256": "0497060d7b413282a8db97367875e039bcf80d6ddd444bd651d7235a61525590"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt (Front Microbiol 2018;9:2639, PMC6224512, doi 10.3389/fmicb.2018.02639, PMID 30450092)",
+      "sha256": "2f1ed1d80c6d385c030eca6c9bbc21c57303a805818c32b502d39386ec082c79"
+    },
+    {
+      "id": "supp-table3",
+      "kind": "supplementary",
+      "location": "evidence/Table_3.XLSX (Europe PMC supplementary files of PMC6224512, Supplementary Table 3: complete list of proteins identified by LC-HDMSE at 22 and 32 C)",
+      "sha256": "380086e459949e1e6613778b6508cff3d56fd43a75bb69c8858ee900e9042b77"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc (:spec-version: 2.0.0)"
+    },
+    {
+      "id": "templates-yaml",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml (ms-proteomics latest 2.0.0, dia-acquisition latest 1.1.0)"
+    },
+    {
+      "id": "sdrf-tools-pkg",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/pyproject.toml (name sdrf-skills-tools, version 0.1.0)"
+    },
+    {
+      "id": "ols-pride",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/api/search?q=high-pH%20reversed-phase&ontology=pride -> PRIDE:0000564 'High-pH reversed-phase chromatography (hpHRP)'"
+    },
+    {
+      "id": "ols-ms",
+      "kind": "ontology",
+      "location": "sdrf-tools verify MS:1003509 -> 'Synapt G2-Si HDMS' (Waters Synapt G2-Si HDMS quadrupole - ion mobility - time-of-flight mass spectrometer)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-name",
+      "location": "source name rows 1-30",
+      "value": "SA53_22_1, SA53_22_2, SA53_22_3, SA53_32_1, SA53_32_2, SA53_32_3",
+      "source_ids": ["supp-table3", "pride-files"],
+      "evidence": "The supplement names the quantified samples exactly this way: header row of Table S3 has the columns 'SA53_22_1', 'SA53_22_2', 'SA53_22_3' and 'SA53_32_1', 'SA53_32_2', 'SA53_32_3' (face-value intensities per replicate), and the deposited run names carry the same tokens: 20161219_SA53_<22|32>_<1|2|3>_F00<1-5>.raw. One source name per (temperature, biological replicate); the five fractions of one digest share it.",
+      "locators": {
+        "supp-table3": "sheet 'Table S3', row 3, columns N-T (22 C samples) and U-AE (32 C samples)",
+        "pride-files": "files[], 30 .raw names"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-30",
+      "value": "study sample",
+      "source_ids": ["pride-record", "supp-table3"],
+      "evidence": "Both groups are study samples: three biological replicates of strain SA53 grown at 22 C and three at 32 C, all analysed. The deposit holds no control, calibration, blank, single-cell, multiplex or environmental sample, so the default child of sample type (study sample) applies.",
+      "locators": {"pride-record": "keywords: Temperature change, Gbs, Sa53; sampleAttributes"}
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-30",
+      "value": "Streptococcus agalactiae",
+      "source_ids": ["pride-record", "manuscript"],
+      "evidence": "PRIDE organism NEWT:1311 'Streptococcus agalactiae'; manuscript: 'S. agalactiae SA53 (ST-260) isolated from diseased fish was used in this study.' Both agree.",
+      "locators": {
+        "pride-record": "organisms[0]: cvLabel NEWT, accession NEWT:1311, name Streptococcus agalactiae",
+        "manuscript": "Materials and methods > Bacterial strains and growth conditions, sentence 1"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-30",
+      "value": "not applicable",
+      "source_ids": ["pride-record", "manuscript"],
+      "evidence": "The samples are in vitro cultures of a bacterium (Streptococcus agalactiae, NCBITaxon:1311) in BHI broth, harvested at OD600 = 0.2 ('Colonies were then inoculated in triplicate cultures of 100 mL BHI broth ... and incubated at 32 or 22 C'). A bacterium has no tissue: organism part is not applicable. The PRIDE dropdown value 'Cell culture' (BTO:0000214) is a placeholder, not an organism part, and is rejected.",
+      "locators": {
+        "manuscript": "Materials and methods > Bacterial strains and growth conditions, sentences 1-3",
+        "pride-record": "organismParts[0]: BTO:0000214 'Cell culture'"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "pride-record", "locator": "organismParts[0] / sampleAttributes 'organism part'", "value": "Cell culture (BTO:0000214)"},
+          {"source_id": "manuscript", "locator": "Materials and methods > Bacterial strains and growth conditions", "value": "in vitro culture of the bacterium S. agalactiae SA53 in BHI broth; no tissue"}
+        ],
+        "chosen": "not applicable",
+        "rejected": [
+          {"source_id": "pride-record", "value": "Cell culture (BTO:0000214)"}
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The submitter dropdown is the lowest source for sample columns; 'cell culture' is an explicit non-value for organism part. A bacterium has no anatomical part, so the reserved word for a non-applicable property is used, as the curation rules require."
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-30",
+      "value": "cell",
+      "source_ids": ["pride-record", "manuscript"],
+      "evidence": "Material analysed are bacterial cells from liquid culture ('whole bacterial lysates', 'The bacterial pellets were resuspended in 1 mL of lysis buffer'). Of the fixed material-type values (tissue, cell, cell line, organism part, whole organism, synthetic) only 'cell' fits a bacterial cell pellet.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol, sentence 1: 'Three biological replicates for each strain were submitted to extraction of whole bacterial lysates.'"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-30",
+      "value": "1, 2, 3 (per temperature)",
+      "source_ids": ["manuscript", "supp-table3", "pride-files"],
+      "evidence": "Manuscript: 'Colonies were then inoculated in triplicate cultures of 100 mL BHI broth' and 'For peptide identification, data from three biological replicates of the strain in two conditions were searched'. The replicate index is the third token of the deposited run names (SA53_22_1 ... SA53_32_3) and the column suffix of Table S3 (SA53_22_1, _2, _3; SA53_32_1, _2, _3).",
+      "locators": {
+        "manuscript": "Materials and methods > Bacterial strains and growth conditions; > Proteomic approach > Protein identification and quantitation",
+        "supp-table3": "sheet 'Table S3', row 3, columns N-P and U-W",
+        "pride-files": "files[], run names 20161219_SA53_22_1_F001.raw ... 20161219_SA53_32_3_F005.raw"
+      }
+    },
+    {
+      "id": "growth-temperature",
+      "location": "characteristics[growth temperature] and factor value[growth temperature] rows 1-30",
+      "value": "22 C (SA53_22_1..3) and 32 C (SA53_32_1..3)",
+      "source_ids": ["manuscript", "supp-table3", "pride-files"],
+      "evidence": "Manuscript: 'Colonies were then inoculated in triplicate cultures of 100 mL BHI broth ... and incubated at 32 or 22 C under low agitation' and 'SA53 ... at low (22 C) and high (32 C) temperature conditions'. Table S3 groups the same samples under the headings 22 C and 32 C; the run names carry 22 / 32 as their second token. This is the compared variable, so it is also the factor value.",
+      "locators": {
+        "manuscript": "Materials and methods > Bacterial strains and growth conditions; Discussion, paragraph 1",
+        "supp-table3": "sheet 'Table S3', row 3, columns N-T and U-AE",
+        "pride-files": "files[]: token 2 of every run name"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-30",
+      "value": "not applicable",
+      "source_ids": ["manuscript", "pride-record"],
+      "evidence": "The samples are in vitro bacterial cultures; no host and no disease state is sampled (the strain was isolated from diseased fish, but the analysed material is BHI broth culture). PRIDE diseases[] is empty. The property does not apply to a bacterial culture.",
+      "locators": {"pride-record": "diseases: []"}
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-30",
+      "value": "file stem, e.g. 20161219_SA53_22_1_F001",
+      "source_ids": ["pride-files"],
+      "evidence": "`sdrf-tools build` derives assay name from the deposited file name (file stem); one assay per deposited run, five assays per source (one per fraction).",
+      "locators": {"pride-files": "files[]"}
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-30",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["templates-yaml", "pride-record"],
+      "evidence": "Filled by `sdrf-tools build` from the ms-proteomics template; PRIDE experimentTypes[] is 'Shotgun proteomics' (PRIDE:0000429), i.e. MS-based proteomics.",
+      "locators": {"pride-record": "experimentTypes[0]"}
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-30",
+      "value": "the 30 deposited .raw names",
+      "source_ids": ["pride-files"],
+      "evidence": "Every comment[data file] value is a name from files.json files[] (20161219_SA53_<temp>_<rep>_F00<1-5>.raw), each claimed by exactly one row. The .msE.zip files are Progenesis result exports, not runs, and are not annotated as data files.",
+      "locators": {"pride-files": "files[] (30 .raw), other_files[] (30 .msE.zip)"}
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-30",
+      "value": "v2.0.0",
+      "source_ids": ["spec"],
+      "evidence": "The specification's README.adoc declares ':spec-version: 2.0.0'; a new SDRF declares the released specification version 2.0.0 (1.1.0/1.2.0 were pre-releases and were never released).",
+      "locators": {"spec": "README.adoc line 12"}
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-30 (two repeated columns)",
+      "value": "NT=ms-proteomics;VV=v2.0.0 | NT=dia-acquisition;VV=v1.1.0",
+      "source_ids": ["templates-yaml"],
+      "evidence": "templates.yaml gives ms-proteomics latest 2.0.0 (core technology layer, extends sample-metadata@2.0.0 and base@2.0.0) and dia-acquisition latest 1.1.0 (experiment layer, extends ms-proteomics@>=2.0.0). The study is MS-based (ms-proteomics) data-independent acquisition (dia-acquisition). No organism template applies: there is no bacterial template, and metaproteomics (microbiome) does not describe a single-strain culture.",
+      "locators": {"templates-yaml": "templates.ms-proteomics.latest, templates.dia-acquisition.latest"}
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-30",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": ["sdrf-tools-pkg"],
+      "evidence": "The SDRF was written by `sdrf-tools build` (tables samples.tsv + technical.tsv); the installed package sdrf-skills-tools declares version 0.1.0. Values were curated by hand from the sources cited here.",
+      "locators": {"sdrf-tools-pkg": "line 7: version = \"0.1.0\""}
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-30",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": ["manuscript", "pride-record"],
+      "evidence": "Manuscript: 'Bidimensional nanoUPLC tandem nano electrospray high definition mass spectrometry (nanoESI-HDMSE) using multiplexed data-independent acquisition (DIA) experiments' and 'The exact mass signals from multiplexed ion-mobility DIA scanning (HDMSE) were collected in an alternating low energy and elevated energy acquisition mode'. PRIDE dataProcessingProtocol states the same HDMSE/DIA scheme. The prefill's pattern hit ('data-independent') is therefore confirmed.",
+      "locators": {
+        "manuscript": "Materials and methods > Proteomic approach > NanoUPLC-HDMSE Analysis, sentences 2 and 6",
+        "pride-record": "dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-30",
+      "value": "NT=Synapt G2-Si HDMS;AC=MS:1003509",
+      "source_ids": ["manuscript", "pride-record", "ols-ms"],
+      "evidence": "Manuscript: 'Biological replicates were analyzed by LC-MS using a nanoACQUITY ultra-performance liquid chromatography (UPLC) system coupled to a Synapt G2-Si HDMS mass spectrometer (Waters)' and PRIDE dataProcessingProtocol names the same model. OLS resolves MS:1003509 to 'Synapt G2-Si HDMS' (Waters Synapt G2-Si HDMS quadrupole - ion mobility - time-of-flight mass spectrometer).",
+      "locators": {
+        "manuscript": "Materials and methods > Proteomic approach > NanoUPLC-HDMSE Analysis, sentence 1",
+        "pride-record": "instruments[0]: MS:1001782 'Synapt MS'",
+        "ols-ms": "sdrf-tools verify MS:1003509"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "pride-record", "locator": "instruments[0]", "value": "Synapt MS (MS:1001782)"},
+          {"source_id": "manuscript", "locator": "Proteomic approach > NanoUPLC-HDMSE Analysis, sentence 1", "value": "Synapt G2-Si HDMS (Waters)"}
+        ],
+        "chosen": "NT=Synapt G2-Si HDMS;AC=MS:1003509",
+        "rejected": [
+          {"source_id": "pride-record", "value": "Synapt MS (MS:1001782)"}
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Source order for an instrument: RAW header > manuscript Methods > PRIDE dropdown. The RAW header could not be read (the runs are 2.3-5.0 GB .raw.zip archives and the PRIDE FTP answered HTTP range requests with a refused connection, so the header would have needed a full download), so the manuscript Methods decides. The PRIDE entry MS:1001782 'Synapt MS' is the generic parent term of the same Waters Synapt family, i.e. less specific, not contradictory."
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-30",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["manuscript", "pride-record"],
+      "evidence": "Manuscript: 'The proteins were then enzymatically digested with 10 uL (0.5 ug/uL) trypsin (Promega, Madison, USA) and incubated at 37 C for 18 h' and 'digest reagent = trypsin; maximum missed cleavage = one'. One enzyme only, so one column. The prefill's 'Trypsin' (basis text) is confirmed.",
+      "locators": {
+        "manuscript": "Materials and methods > Proteomic approach > Protein extraction and tryptic digestion; > Protein identification and quantitation"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-30",
+      "value": "label free sample",
+      "source_ids": ["manuscript"],
+      "evidence": "Manuscript: 'Label-free quantification was applied to evaluate the relative abundance of the proteome of the strain at low and high temperature conditions'; no TMT, iTRAQ or SILAC reagent appears in the record, the methods or the deposited result files. The prefill's 'label free sample' (basis absence) is confirmed.",
+      "locators": {"manuscript": "Results > Proteome analysis, paragraph 2"}
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-30",
+      "value": "1, 2, 3, 4, 5 (one per file, in file-name order)",
+      "source_ids": ["manuscript", "pride-record", "pride-files"],
+      "evidence": "Manuscript: 'Typical on-column sample loads were 500 ng of total protein digests for each of the five fractions (500 ng per fraction/load)'. The five fractions of one digest are the five deposited runs F001-F005 of each sample; `sdrf-tools build` numbers the fraction identifier by position in the row's file list, which reproduces the F00n index of the deposited name.",
+      "locators": {
+        "manuscript": "Materials and methods > Proteomic approach > NanoUPLC-HDMSE Analysis, sentence 4",
+        "pride-record": "dataProcessingProtocol: '... for each of the 5 fractions (500 ng per fraction/load)'",
+        "pride-files": "files[]: token 4 of every run name (F001-F005)"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-30",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": ["pride-record", "manuscript"],
+      "evidence": "PRIDE dataProcessingProtocol: 'elevated collision energies HDMSE (19-45 eV) applied to the transfer T-wave collision-induced dissociation cell with nitrogen gas; the trap collision cell was adjusted to 1 eV'. Manuscript: 'The exact mass signals from multiplexed ion-mobility DIA scanning (HDMSE) were collected in an alternating low energy and elevated energy acquisition mode'. The activation is collision-induced dissociation; the prefill carried no dissociation method (the RAW instrument method could not be read), so this value comes from the two text sources, which agree.",
+      "locators": {
+        "pride-record": "dataProcessingProtocol, sentence on the multiplexed DIA scanning",
+        "manuscript": "Proteomic approach > NanoUPLC-HDMSE Analysis, sentence 6"
+      }
+    },
+    {
+      "id": "fractionation-method",
+      "location": "comment[fractionation method] rows 1-30",
+      "value": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564",
+      "source_ids": ["pride-record", "manuscript", "ols-pride"],
+      "evidence": "The 5 fractions come from the bidimensional nanoUPLC: PRIDE dataProcessingProtocol describes 'a nanoACQUITY UPLC High Strength Silica T3 1.8 um, 100 um x 10 cm column (pH 3) ... in combination with a RP Acquity UPLC Nano Ease XBridge BEH130 C18 5 um, 300 um x 50 mm nanoflow column (pH 10)' and the manuscript calls the setup 'Bidimensional nanoUPLC'. The high-pH (pH 10) first dimension is high-pH reversed-phase fractionation. OLS resolves PRIDE:0000564 to 'High-pH reversed-phase chromatography (hpHRP)'; the exact OLS label is used because `sdrf-tools check` labels the shorter form a mismatch. parse_sdrf still prints 'not found in the given ontology list pride' for this accession although OLS resolves it - a resolution gap of that checker, recorded in the report.",
+      "locators": {
+        "pride-record": "dataProcessingProtocol, first sentence",
+        "manuscript": "Proteomic approach > NanoUPLC-HDMSE Analysis, sentences 2-3",
+        "ols-pride": "OLS4 search ontology=pride q='high-pH reversed-phase' -> PRIDE:0000564"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-30",
+      "value": "10 ppm",
+      "source_ids": ["manuscript"],
+      "evidence": "Manuscript: 'search tolerance parameters: peptide tolerance = 10 ppm, fragment tolerance = 20 ppm, maximum false discovery rate (FDR) = 4%'. Progenesis QIP peptide (precursor) tolerance, stated for this search, not a default.",
+      "locators": {"manuscript": "Proteomic approach > Protein identification and quantitation, sentence 3"}
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-30",
+      "value": "20 ppm",
+      "source_ids": ["manuscript"],
+      "evidence": "Manuscript: 'fragment tolerance = 20 ppm' in the same Progenesis parameter sentence. The two tolerances were kept apart from the 'peptide tolerance = 10 ppm, fragment tolerance = 20 ppm' wording.",
+      "locators": {"manuscript": "Proteomic approach > Protein identification and quantitation, sentence 3"}
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] rows 1-30 (first of four repeated columns)",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": ["manuscript"],
+      "evidence": "Manuscript: 'modifications: carbamidomethyl of cysteine (fixed), acetyl N-terminal (variable), phosphoryl (variable), oxidation of methionine (variable)'. Cysteine alkylation by iodoacetamide gives carbamidomethyl on C as a fixed modification.",
+      "locators": {"manuscript": "Proteomic approach > Protein identification and quantitation, sentence 3"}
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] rows 1-30 (second of four repeated columns)",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": ["manuscript"],
+      "evidence": "Manuscript: 'oxidation of methionine (variable)' in the Progenesis modification list.",
+      "locators": {"manuscript": "Proteomic approach > Protein identification and quantitation, sentence 3"}
+    },
+    {
+      "id": "mod-acetyl",
+      "location": "comment[modification parameters] rows 1-30 (third of four repeated columns)",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": ["manuscript"],
+      "evidence": "Manuscript: 'acetyl N-terminal (variable)'. The variable acetylation is on the protein N-terminus, so the position is written in PP (Protein N-term) and no residue in TA, per the protein-nterm-acetyl pattern.",
+      "locators": {"manuscript": "Proteomic approach > Protein identification and quantitation, sentence 3"}
+    },
+    {
+      "id": "mod-phospho",
+      "location": "comment[modification parameters] rows 1-30 (fourth of four repeated columns)",
+      "value": "NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable",
+      "source_ids": ["manuscript"],
+      "evidence": "Manuscript: 'phosphoryl (variable)' in the Progenesis modification list. The residue set is not stated in the manuscript, the record or the supplement (Table S3 lists proteins only, the deposited .msE.zip files are Progenesis peptide/protein result tables without modification markup); TA=S,T,Y is the Progenesis QIP default phospho specificity. Recorded under uncertainties.",
+      "locators": {"manuscript": "Proteomic approach > Protein identification and quantitation, sentence 3"}
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent] rows 1-30",
+      "value": "NT=1,4-dithiothreitol;AC=CHEBI:18320",
+      "source_ids": ["manuscript"],
+      "evidence": "Manuscript: 'After this, 2.5 uL of 100 mM DTT was added and heated at 60 C for 30 min' (Protein extraction and tryptic digestion). CHEBI:18320 is '1,4-dithiothreitol' in OLS; the exact OLS label is written because parse_sdrf rejects the short form 'dithiothreitol' as a non-exact label.",
+      "locators": {"manuscript": "Proteomic approach > Protein extraction and tryptic digestion, sentence 2"}
+    },
+    {
+      "id": "chromatography-duration",
+      "location": "comment[chromatography duration] rows 1-30",
+      "value": "3600 s",
+      "source_ids": ["manuscript", "pride-record"],
+      "evidence": "Manuscript: 'a reverse-phase gradient from 7 to 40% (v/v) acetonitrile (0.1% v/v formic acid) with a simulated 1D analysis and a delivery of 500 nL.min-1 ... over 60 min'; PRIDE dataProcessingProtocol: 'a 1-h reverse-phase (RP) gradient'. 60 min = 3600 s.",
+      "locators": {
+        "manuscript": "Proteomic approach > NanoUPLC-HDMSE Analysis, sentence 2",
+        "pride-record": "dataProcessingProtocol, first sentence"
+      }
+    },
+    {
+      "id": "scan-window",
+      "location": "comment[scan window lower limit] and comment[scan window upper limit] rows 1-30",
+      "value": "400 and 2000",
+      "source_ids": ["manuscript", "pride-record"],
+      "evidence": "Manuscript: 'The radio frequency offset (MS profile) was adjusted such that the nanoESI-HDMSE data were effectively acquired from m/z 400 to 2,000 by the MassLynx v.4.1 software'. PRIDE dataProcessingProtocol gives both statements: 'a mass range from 50 to 2,000 m/z' and 'effectively acquired from 400 to 2,000 m/z'. The effective acquisition range (400-2000) is written.",
+      "locators": {
+        "manuscript": "Proteomic approach > NanoUPLC-HDMSE Analysis, sentence 6",
+        "pride-record": "dataProcessingProtocol, sentence 2"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "manuscript", "locator": "NanoUPLC-HDMSE Analysis, sentence 6", "value": "effectively acquired from m/z 400 to 2,000"},
+          {"source_id": "pride-record", "locator": "dataProcessingProtocol, sentence 2", "value": "mass range from 50 to 2,000 m/z"}
+        ],
+        "chosen": "400 and 2000",
+        "rejected": [
+          {"source_id": "pride-record", "value": "mass range from 50 to 2,000 m/z"}
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Two ranges are stated for the same acquisition; the manuscript explains why (the RF offset of the MS profile shifts the effective range to 400-2000), so the narrower, explicitly 'effective' range is written. This is the only column where the two statements disagree."
+      }
+    },
+    {
+      "id": "factor-growth-temperature",
+      "location": "factor value[growth temperature] rows 1-30",
+      "value": "22 C / 32 C",
+      "source_ids": ["manuscript", "supp-table3"],
+      "evidence": "The compared variable of the study is the growth temperature: 'A protein was considered differentially expressed at 32 C in relation to 22 C' and 'the proteome of the strain at low and high temperature conditions'. Factor value repeats the characteristic value of each sample.",
+      "locators": {
+        "manuscript": "Proteomic approach > Protein identification and quantitation, last paragraph; Results > Proteome analysis",
+        "supp-table3": "sheet 'Table S3', row 3 and the 'Highest/Lowest mean condition' columns (SA53_32 / SA53_22)"
+      }
+    }
+  ],
+  "limitations": [
+    "RAW headers were not read: the 30 deposited runs are .raw.zip archives of 2.3-5.0 GB, the instruction forbids downloading a deposited file over 524288000 bytes, and the PRIDE FTP refused HTTP range requests (connection refused), so neither the instrument name nor the embedded instrument method could be confirmed from the files. The instrument comes from the manuscript Methods (MS:1003509) and is recorded as a conflict with the PRIDE dropdown value MS:1001782 'Synapt MS'.",
+    "No deposited search-parameter file exists: the deposit holds only the .raw.zip runs and 30 .msE.zip Progenesis exports (peptide/protein/fragment CSVs, checked on 20161219_SA53_22_2_F001.msE.zip). All search settings (tolerances, modifications, digest) therefore come from the manuscript Methods paragraph 'Protein identification and quantitation'.",
+    "comment[alkylation reagent] was left out: the manuscript states iodoacetamide ('2.5 uL of 300 mM iodoacetamine was added'), but neither PSI-MS nor the PRIDE ontology gives an iodoacetamide term and the OLS CHEBI index has no plain iodoacetamide entry, so no accession from an allowed ontology exists. The chemistry is still recorded through the fixed Carbamidomethyl modification (UNIMOD:4).",
+    "Phospho residue specificity is not stated by any source; TA=S,T,Y is the Progenesis QIP default (see uncertainties).",
+    "comment[technical replicate] is absent: no source states re-injections, and a placeholder 1 is not written.",
+    "characteristics[age] is 'not available' and characteristics[sex]/[cell type]/[disease] are 'not applicable': the samples are in vitro bacterial cultures, so no host demographics exist. No per-sample demographic is stated anywhere.",
+    "sdrf-tools curated could not run (evidence/curated.txt: 'HTTP Error 403: rate limit exceeded'), so the community-repository audit was not repeated; the request already chose 'reannotate'.",
+    "Europe PMC's supplementary-file endpoint truncated several downloads before one complete archive of PMC6224512 was obtained; only that complete copy (Tables 1-4, figures) was read."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[modification parameters]",
+      "reason": "the manuscript states 'phosphoryl (variable)' without residues; TA=S,T,Y is the Progenesis QIP default and no source in the deposit, the paper or the supplement confirms it",
+      "candidate_sources": ["a Progenesis QI for Proteomics parameter export for this study", "manuscript: Proteomic approach > Protein identification and quantitation"]
+    },
+    {
+      "column": "comment[instrument]",
+      "reason": "PRIDE dropdown says 'Synapt MS' (MS:1001782) while the manuscript says 'Synapt G2-Si HDMS' (MS:1003509); the RAW header, which outranks both, could not be read",
+      "candidate_sources": ["the _HEADER.TXT inside 20161219_SA53_22_1_F001.raw.zip (needs a 2.4 GB download)"]
+    },
+    {
+      "column": "comment[fraction identifier]",
+      "reason": "the five fractions are inferred from the deposited names (F001-F005) and the statement 'each of the 5 fractions'; the first-dimension/high-pH origin of the fractions is an inference from the bidimensional nanoUPLC description, not a per-file statement",
+      "candidate_sources": ["PRIDE dataProcessingProtocol", "supp-table3 (column 'Fractions', e.g. '2;4;5')"]
+    }
+  ]
+}

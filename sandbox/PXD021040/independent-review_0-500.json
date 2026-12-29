@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD021040/PXD021040-0-500.sdrf.tsv",
+  "artifact_sha256": "9eeb94e66471559f54936cfd6f1249e10ef52cd2aefa40b2d298e43e972dab61",
+  "verdict": "PASS",
+  "summary": "Independent adversarial review found no blocking or important issue in the 0 and 500 µM split.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated subagent review without producer transcript or verdict."
+  },
+  "evidence_manifest": "sandbox/PXD021040/evidence_manifest.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv, templates.yaml and active ms-proteomics, human, cell-lines v1.1.0 YAML. Two rows each have 41 cells; repeated template and modification columns use multiple cardinality. Required columns, structured values, row shape and uniqueness are valid."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "parse_sdrf union template check with OLS cache exits 0; offline sdrf-tools check reports 12 terms, zero hallucinations, label mismatches, wrong ontology or Unimod swaps. PRIDE, MS and Unimod labels/accessions cross-checked with project, paper and Unimod records; custom N-terminal +38.01565 Da acrolein adduct is deliberately accession-free because UNIMOD:207 has lysine specificity. fetal stage is listed in human template examples despite local EFO cache warning."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE project PXD021040, paper PMC7939480 methods and Fig. 7, deposited mzIdentML, and Cellosaurus CVCL_0045 checked. Paper identifies HEK293 pCMV-hHPSE1 transfection, isolation of proHPSE-rich fraction from conditioned medium, then 0/500 µM acrolein exposure for 24 h; Cellosaurus gives fetal kidney and female origin. PRIDE protocol supports Q Exactive, Top10 DDA, trypsin, tolerances and searched modifications."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Every entry in scratchpad/PXD021040/files.json asserts projectAccessions PXD021040. Both split RAW names exactly occur once there and in the deposited mzIdentML SpectraData list; remaining Acrolein_40_3h.raw and Acrolein_40_24h.raw belong to companion split. mzML peak and mzid result are not RAW inputs."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Two unique source names, assay names and RAW files; one 0 µM and one 500 µM 24 h condition; each marked biological and technical replicate 1 and fraction 1. No unsupported replicate series inferred from paper triplicate activity assays."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Checked all nontrivial values against source granularity. Dose/time, transfection, source sex and fetal kidney are supported; donor numeric age, cell subtype and dissociation method remain unavailable. Acrolein is applied to isolated protein fraction, not asserted as cell exposure."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines --use_ols_cache_only exit 0 with fetal stage cache warning; sdrf-tools check --offline exit 0 CLEAN; sdrf-tools score exit 0 98/100. Online sdrf-tools check could not resolve OLS due network DNS, so offline mode was used."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology_cache",
+      "location": "characteristics[developmental stage], rows 2-3",
+      "message": "Local EFO cache warns that fetal stage is unresolved. The active human template lists it as an example and Cellosaurus records fetus.",
+      "evidence": "parse_sdrf exits 0; Cellosaurus CVCL_0045 sex/age and human v1.1.0 template.",
+      "correction_criterion": "No artifact correction required; refresh ontology cache when available."
+    }
+  ]
+}

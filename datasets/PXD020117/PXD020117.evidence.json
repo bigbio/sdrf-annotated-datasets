@@ -1,0 +1,2081 @@
+{
+  "schema_version": 1,
+  "artifact": "revised/PXD020117.sdrf.tsv",
+  "artifact_sha256": "debacb767274a49d69b238262e8dd122c5f74882dacecb9e359f9a3417447686",
+  "dataset": "PXD020117",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "./evidence/pride.json",
+      "sha256": "8a93781befb0debf88c727dc124a2b15604bb4942cd44a5e00fa8016bd07e743"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "./evidence/files.json",
+      "sha256": "004c42b26c86c55252808bce8373c447cb373b0add49cef45056d68cf38013ae"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "PMC7821589 / doi:10.1172/jci.insight.142976 (full text: ./evidence/manuscript.txt)",
+      "sha256": "23a7ab415cb917c98da9329b0c0900d7624861a9467e0c3405f0124913ccbf65"
+    },
+    {
+      "id": "supplement",
+      "kind": "publication",
+      "location": "JCI Insight supplemental information: jciinsight-6-142976-s007.pdf (Supplemental Methods S1.2-S1.3) and jciinsight-6-142976-s008.pdf, from PMC7821589 via https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7821589/supplementaryFiles"
+    },
+    {
+      "id": "mzxml",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/09/PXD020117/CD-pos-01_RD1_01_2157.mzXML"
+    },
+    {
+      "id": "mzxml-header",
+      "kind": "raw-file",
+      "location": "revised/PXD020117.mzxml_header_CD-pos-01_RD1_01_2157.txt (first 60000 bytes of https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/09/PXD020117/CD-pos-01_RD1_01_2157.mzXML, fetched by HTTP range request)",
+      "sha256": "35d1cf6db5c432ee78e07a398efbb6d5dbdc2992253643c907ae9913b9e7d735"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc and sdrf-templates/templates.yaml"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-name",
+      "location": "source name rows 1-111",
+      "value": "111 sample identifiers (CD-neg-NN, CD-pos-NN, HC-NN), one per deposited run",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "The deposit holds 111 mzXML runs and 111 DeconvolutedPeaks.csv; the first underscore-separated token of every run name is a distinct patient/sample identifier (e.g. CD-neg-01_RC1_01_2144.mzXML -> CD-neg-01), so one source name per run is used and all 111 identifiers are distinct.",
+      "locators": {
+        "pride-files": "evidence/files.json: files[] (111 mzXML names); verified unique first tokens"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-111",
+      "value": "study sample",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "All 111 runs are diagnostic human stool samples from the cohort study (54 CDI, 49 non-CDI diarrheal, 8 healthy controls); no reference, pool, carrier or control-preparation sample is described in the deposit or the paper.",
+      "locators": {
+        "manuscript": "line 61: 'Stool samples were collected from 111 adult individuals ... in 3 cohorts'"
+      },
+      "scope": {
+        "column": "characteristics[sample type]",
+        "all_rows": true,
+        "expected_rows": 111,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-111",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "PRIDE organisms = Homo sapiens (NEWT:9606); the paper analyses human stool samples.",
+      "locators": {
+        "pride": "organisms[0] NEWT:9606 Homo sapiens",
+        "manuscript": "line 61 (human cohort), line 63 (human stool)"
+      },
+      "scope": {
+        "column": "characteristics[organism]",
+        "all_rows": true,
+        "expected_rows": 111,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-111",
+      "value": "feces",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "PRIDE organismParts = Feces (BTO:0000440); the paper describes human stool/fecal matter throughout.",
+      "locators": {
+        "pride": "organismParts[0] BTO:0000440 Feces",
+        "manuscript": "line 63: 'Fecal matter was homogenized in a chaotropic buffer system'"
+      },
+      "scope": {
+        "column": "characteristics[organism part]",
+        "all_rows": true,
+        "expected_rows": 111,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-111",
+      "value": "ordinal of the sample within its cohort (1-54 CDI, 1-49 non-CDI diarrhoea, 1-8 healthy); the same integer recurs in the other two cohorts",
+      "source_ids": [
+        "pride-files",
+        "manuscript"
+      ],
+      "evidence": "Each run is a different individual's stool sample (111 adult individuals), so a biological replicate is the individual sample and no run repeats a sample. The value is the rank of the sample within its cohort in sample-identifier order (CD-neg-01 -> 1, CD-neg-03 -> 2, ..., CD-pos-01 -> 1, ...), not the numeric suffix itself, because the identifiers skip numbers. It is therefore unique only together with characteristics[disease] and carries no cross-cohort meaning; one integer value appears in all three cohorts.",
+      "locators": {
+        "pride-files": "evidence/files.json: files[] run names (111 mzXML, one per individual)",
+        "manuscript": "line 61: 111 adult individuals (54 CDI, 49 non-CDI diarrhoea, 8 healthy)"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-111",
+      "value": "data-file stem of the run (build default)",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "One acquisition per sample; the assay name is the file stem, shared by every row of a run.",
+      "locators": {
+        "pride-files": "evidence/files.json: files[]"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-111",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "LC-MS/MS proteoform profiling of intact proteins; PRIDE experimentTypes = Top-down proteomics (PRIDE:0000427).",
+      "locators": {
+        "manuscript": "line 63: 'Proteoform profiling was performed by a Bruker Maxis II quadrupole time-of-flight tandem mass spectrometer'",
+        "pride": "experimentTypes[0] PRIDE:0000427 Top-down proteomics"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-111",
+      "value": "the 111 deposited mzXML run names, one per row",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "comment[data file] holds exactly the run names listed in the deposit, no derived or archive name.",
+      "locators": {
+        "pride-files": "evidence/files.json: files[] (run_count 111)"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-111",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "New SDRF written against SDRF-Proteomics specification v2.0.0 (the :spec-version: line of the spec README).",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc :spec-version: v2.0.0"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-111",
+      "value": "NT=ms-proteomics;VV=v2.0.0, NT=top-down;VV=v1.0.0, NT=human;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "MS technology template (ms-proteomics 2.0.0), the top-down experiment template it is extended by (top-down 1.0.0, for intact-protein experiments) and the human organism template (human 1.1.0); versions are the 'latest' of each in templates.yaml.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml: ms-proteomics latest 2.0.0, top-down latest 1.0.0, human latest 1.1.0"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-111",
+      "value": "manual curation",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Values were curated by reading the deposit record, the publication and the deposited mzXML header, not produced by an automated converter.",
+      "locators": {
+        "spec": "sdrf-tools contract: value form of comment[sdrf annotation tool] includes 'manual curation'"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-111",
+      "value": "NT=Parallel reaction monitoring;AC=PRIDE:0000629",
+      "source_ids": [
+        "manuscript",
+        "supplement",
+        "pride",
+        "mzxml-header"
+      ],
+      "evidence": "The supplement states the identification runs were made using the LC parameters of the discovery phase coupled with a targeted MS/MS method to selectively fragment the biomarker candidate at the given m/z value and retention time. The precursor is therefore known in advance (m/z and RT from the discovery feature table) and only it is fragmented, which is targeted MS/MS with one precursor per MS2 event, i.e. parallel reaction monitoring (PRIDE:0000629). It is not data-dependent acquisition (PRIDE:0000627, where the precursor is picked from each survey scan and which the previous annotation used) and not data-independent acquisition (PRIDE:0000450, windowed fragmentation of all precursors). The deposited runs themselves are the 1.00 Hz full-scan discovery traces, not the 1.08 Hz targeted MS2 runs (see limitations).",
+      "locators": {
+        "supplement": "jciinsight-6-142976-s007.pdf p.2: targeted MS/MS method to selectively fragment the biomarker candidate at the given m/z value and retention time; MS/MS at 1.08 Hz using collision-induced dissociation",
+        "manuscript": "line 63: proteoforms were selected for targeted MS/MS analysis",
+        "pride": "experimentTypes[0] PRIDE:0000427 Top-down proteomics; the record has no acquisition-method field",
+        "mzxml-header": "<msRun scanCount=\"3602\" startTime=\"PT1.109S\" endTime=\"PT3601.86S\"> = 1.00 Hz full scans; every scan tag in the first 60 kB has msLevel=\"1\""
+      },
+      "scope": {
+        "column": "comment[proteomics data acquisition method]",
+        "all_rows": true,
+        "expected_rows": 111,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-111",
+      "value": "NT=maXis II;AC=MS:1003004",
+      "source_ids": [
+        "manuscript",
+        "supplement",
+        "mzxml-header",
+        "pride"
+      ],
+      "evidence": "The paper and its supplemental methods name the instrument as a Maxis II high-resolution quadrupole-time-of-flight (Q-TOF) tandem mass spectrometer (Bruker); MS:1003004 is the PSI-MS term maXis II, whereas the previously used MS:1001541 maXis is the older sibling model. The deposited mzXML header only carries the family-level string msModel 'Bruker Daltonics maXis series' (which maXis II instruments write) and the PRIDE record only offers the coarser submitter option maXis, so the model-level statement of the publication is used; header and record agree at family level and are not in conflict with the publication.",
+      "locators": {
+        "supplement": "jciinsight-6-142976-s007.pdf p.2: Maxis II high-resolution quadrupole-time of flight (Q-TOF) tandem mass spectrometer (Bruker, Billerica, MA)",
+        "manuscript": "line 63: Bruker Maxis II quadrupole time-of-flight tandem mass spectrometer",
+        "mzxml-header": "<msManufacturer value=\"Bruker Daltonics\"/><msModel value=\"Bruker Daltonics maXis series\"/>",
+        "pride": "instrumentModel empty; instrument listed as MS:1001541 maXis"
+      },
+      "scope": {
+        "column": "comment[instrument]",
+        "all_rows": true,
+        "expected_rows": 111,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-111",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "pride-files"
+      ],
+      "evidence": "No labelling reagent (TMT, iTRAQ, SILAC, dimethyl) appears in the deposit or the paper, PRIDE quantificationMethods is empty, and each stool sample is measured in its own run, so the data are label free (MS:1002038).",
+      "locators": {
+        "pride": "quantificationMethods: [] ; identifiedPTMStrings PRIDE:0000398",
+        "manuscript": "lines 61-63 (individual stool samples, no labelling step)",
+        "pride-files": "evidence/files.json: one run per sample, 111 runs"
+      }
+    },
+    {
+      "id": "fraction",
+      "location": "comment[fraction identifier] rows 1-111",
+      "value": "1",
+      "source_ids": [
+        "pride-files",
+        "manuscript"
+      ],
+      "evidence": "Each sample is deposited as a single mzXML run and no fractionation of the stool extracts is described (only off-line C4 solid-phase extraction cleanup before LC-MS/MS), so every run is fraction 1.",
+      "locators": {
+        "pride-files": "evidence/files.json: 111 runs, one per sample",
+        "manuscript": "line 63: 'cleaned using reverse-phase (C4) solid-phase extraction prior to LC-MS/MS analysis'"
+      },
+      "scope": {
+        "column": "comment[fraction identifier]",
+        "all_rows": true,
+        "expected_rows": 111,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "dissociation",
+      "location": "comment[dissociation method] rows 1-111",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": [
+        "manuscript",
+        "supplement"
+      ],
+      "evidence": "The supplement states the targeted MS/MS identification runs used collision-induced dissociation and the manuscript gives a collision gas of 99.5% N2, so CID (MS:1000133) is the dissociation method of the study. The deposited discovery runs contain MS1 scans only, so the method describes the identification experiment reported in the paper rather than an MS2 event inside the deposited files (see limitations).",
+      "locators": {
+        "manuscript": "line 63: collision-induced dissociation (99.5% N2)",
+        "supplement": "jciinsight-6-142976-s007.pdf p.2: MS/MS analysis at 1.08 Hz using collision-induced dissociation"
+      },
+      "scope": {
+        "column": "comment[dissociation method]",
+        "all_rows": true,
+        "expected_rows": 111,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "topdown",
+      "location": "comment[top-down approach] rows 1-111",
+      "value": "targeted top-down proteomics",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "supplement"
+      ],
+      "evidence": "The study profiles intact proteoforms without a digestion step (top-down) and directs fragmentation/sequencing at selected candidate proteoforms only (a targeted MS/MS method to selectively fragment the biomarker candidate at the given m/z value and retention time). That is the 'targeted top-down proteomics' value the top-down template offers for this column; the untargeted alternatives are MS:1003351 top-down proteomics and its native/non-native/middle-down variants.",
+      "locators": {
+        "pride": "experimentTypes[0] PRIDE:0000427 Top-down proteomics",
+        "manuscript": "line 95: top-down proteomics eliminates the protein digestion step",
+        "supplement": "jciinsight-6-142976-s007.pdf p.2: targeted MS/MS of selected candidates"
+      },
+      "scope": {
+        "column": "comment[top-down approach]",
+        "all_rows": true,
+        "expected_rows": 111,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cdi-char",
+      "location": "characteristics[disease] rows where comment[data file] starts with CD-pos",
+      "value": "Clostridium difficile colitis",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "spec"
+      ],
+      "evidence": "The 54 runs named CD-pos-* are the CDI-positive cohort; PRIDE diseases = Clostridium difficile colitis (DOID:0060185) and the paper defines the CDI group as patients with positive C. difficile diagnostic testing.",
+      "locators": {
+        "manuscript": "line 61: '54 patients with CDI, evaluated clinically for the presence of diarrheal syndrome and with positive diagnostic testing for C. difficile'",
+        "pride": "diseases[0] DOID:0060185 Clostridium difficile colitis",
+        "spec": "spec/sdrf-proteomics/TERMS.tsv: disease -> use 'normal' from PATO for healthy samples"
+      },
+      "scope": {
+        "column": "characteristics[disease]",
+        "runs": [
+          {
+            "data_file": "CD-pos-01_RD1_01_2157.mzXML"
+          },
+          {
+            "data_file": "CD-pos-02_RD2_01_2159.mzXML"
+          },
+          {
+            "data_file": "CD-pos-03_RD3_01_2161.mzXML"
+          },
+          {
+            "data_file": "CD-pos-04_RD4_01_2163.mzXML"
+          },
+          {
+            "data_file": "CD-pos-05_RD5_01_2165.mzXML"
+          },
+          {
+            "data_file": "CD-pos-06_RD6_01_2167.mzXML"
+          },
+          {
+            "data_file": "CD-pos-07_RC1_01_2212.mzXML"
+          },
+          {
+            "data_file": "CD-pos-08_RB1_01_2351.mzXML"
+          },
+          {
+            "data_file": "CD-pos-09_RC3_01_2214.mzXML"
+          },
+          {
+            "data_file": "CD-pos-10_RC4_01_2216.mzXML"
+          },
+          {
+            "data_file": "CD-pos-11_RC5_01_2218.mzXML"
+          },
+          {
+            "data_file": "CD-pos-12_RC6_01_2220.mzXML"
+          },
+          {
+            "data_file": "CD-pos-14_RE2_01_2262.mzXML"
+          },
+          {
+            "data_file": "CD-pos-15_RE3_01_2264.mzXML"
+          },
+          {
+            "data_file": "CD-pos-16_RE4_01_2266.mzXML"
+          },
+          {
+            "data_file": "CD-pos-17_RE5_01_2268.mzXML"
+          },
+          {
+            "data_file": "CD-pos-18_RE6_01_2270.mzXML"
+          },
+          {
+            "data_file": "CD-pos-20_RE2_01_2312.mzXML"
+          },
+          {
+            "data_file": "CD-pos-21_RE3_01_2314.mzXML"
+          },
+          {
+            "data_file": "CD-pos-22_RE4_01_2316.mzXML"
+          },
+          {
+            "data_file": "CD-pos-23_RE5_01_2318.mzXML"
+          },
+          {
+            "data_file": "CD-pos-24_RE6_01_2320.mzXML"
+          },
+          {
+            "data_file": "CD-pos-25_RE1_01_2335.mzXML"
+          },
+          {
+            "data_file": "CD-pos-26_RE2_01_2337.mzXML"
+          },
+          {
+            "data_file": "CD-pos-27_RE3_01_2339.mzXML"
+          },
+          {
+            "data_file": "CD-pos-28_RE4_01_2341.mzXML"
+          },
+          {
+            "data_file": "CD-pos-29_RE5_01_2343.mzXML"
+          },
+          {
+            "data_file": "CD-pos-30_RE6_01_2345.mzXML"
+          },
+          {
+            "data_file": "CD-pos-31_RD1_01_2285.mzXML"
+          },
+          {
+            "data_file": "CD-pos-32_RD2_01_2287.mzXML"
+          },
+          {
+            "data_file": "CD-pos-33_RD3_01_2289.mzXML"
+          },
+          {
+            "data_file": "CD-pos-34_RD4_01_2291.mzXML"
+          },
+          {
+            "data_file": "CD-pos-36_RD6_01_2295.mzXML"
+          },
+          {
+            "data_file": "CD-pos-37_RE1_01_2234.mzXML"
+          },
+          {
+            "data_file": "CD-pos-38_RE2_01_2236.mzXML"
+          },
+          {
+            "data_file": "CD-pos-40_RE4_01_2240.mzXML"
+          },
+          {
+            "data_file": "CD-pos-41_RE5_01_2242.mzXML"
+          },
+          {
+            "data_file": "CD-pos-42_RE6_01_2244.mzXML"
+          },
+          {
+            "data_file": "CD-pos-43_RD1_01_2186.mzXML"
+          },
+          {
+            "data_file": "CD-pos-44_RD2_01_2188.mzXML"
+          },
+          {
+            "data_file": "CD-pos-45_RD3_01_2190.mzXML"
+          },
+          {
+            "data_file": "CD-pos-46_RD4_01_2192.mzXML"
+          },
+          {
+            "data_file": "CD-pos-47_RD5_01_2194.mzXML"
+          },
+          {
+            "data_file": "CD-pos-48_RD6_01_2196.mzXML"
+          },
+          {
+            "data_file": "CD-pos-49_RC1_01_2592.mzXML"
+          },
+          {
+            "data_file": "CD-pos-50_RC2_01_2594.mzXML"
+          },
+          {
+            "data_file": "CD-pos-51_RC3_01_2596.mzXML"
+          },
+          {
+            "data_file": "CD-pos-52_RC4_01_2598.mzXML"
+          },
+          {
+            "data_file": "CD-pos-53_RC5_01_2600.mzXML"
+          },
+          {
+            "data_file": "CD-pos-54_RC6_01_2602.mzXML"
+          },
+          {
+            "data_file": "CD-pos-55_RC7_01_2604.mzXML"
+          },
+          {
+            "data_file": "CD-pos-56_RC8_01_2606.mzXML"
+          },
+          {
+            "data_file": "CD-pos-57_RD1_01_2608.mzXML"
+          },
+          {
+            "data_file": "CD-pos-58_RD2_01_2610.mzXML"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cdi-factor",
+      "location": "factor value[disease] rows where comment[data file] starts with CD-pos",
+      "value": "Clostridium difficile colitis",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "spec"
+      ],
+      "evidence": "The 54 runs named CD-pos-* are the CDI-positive cohort; PRIDE diseases = Clostridium difficile colitis (DOID:0060185) and the paper defines the CDI group as patients with positive C. difficile diagnostic testing.",
+      "locators": {
+        "manuscript": "line 61: '54 patients with CDI, evaluated clinically for the presence of diarrheal syndrome and with positive diagnostic testing for C. difficile'",
+        "pride": "diseases[0] DOID:0060185 Clostridium difficile colitis",
+        "spec": "spec/sdrf-proteomics/TERMS.tsv: disease -> use 'normal' from PATO for healthy samples"
+      },
+      "scope": {
+        "column": "factor value[disease]",
+        "runs": [
+          {
+            "data_file": "CD-pos-01_RD1_01_2157.mzXML"
+          },
+          {
+            "data_file": "CD-pos-02_RD2_01_2159.mzXML"
+          },
+          {
+            "data_file": "CD-pos-03_RD3_01_2161.mzXML"
+          },
+          {
+            "data_file": "CD-pos-04_RD4_01_2163.mzXML"
+          },
+          {
+            "data_file": "CD-pos-05_RD5_01_2165.mzXML"
+          },
+          {
+            "data_file": "CD-pos-06_RD6_01_2167.mzXML"
+          },
+          {
+            "data_file": "CD-pos-07_RC1_01_2212.mzXML"
+          },
+          {
+            "data_file": "CD-pos-08_RB1_01_2351.mzXML"
+          },
+          {
+            "data_file": "CD-pos-09_RC3_01_2214.mzXML"
+          },
+          {
+            "data_file": "CD-pos-10_RC4_01_2216.mzXML"
+          },
+          {
+            "data_file": "CD-pos-11_RC5_01_2218.mzXML"
+          },
+          {
+            "data_file": "CD-pos-12_RC6_01_2220.mzXML"
+          },
+          {
+            "data_file": "CD-pos-14_RE2_01_2262.mzXML"
+          },
+          {
+            "data_file": "CD-pos-15_RE3_01_2264.mzXML"
+          },
+          {
+            "data_file": "CD-pos-16_RE4_01_2266.mzXML"
+          },
+          {
+            "data_file": "CD-pos-17_RE5_01_2268.mzXML"
+          },
+          {
+            "data_file": "CD-pos-18_RE6_01_2270.mzXML"
+          },
+          {
+            "data_file": "CD-pos-20_RE2_01_2312.mzXML"
+          },
+          {
+            "data_file": "CD-pos-21_RE3_01_2314.mzXML"
+          },
+          {
+            "data_file": "CD-pos-22_RE4_01_2316.mzXML"
+          },
+          {
+            "data_file": "CD-pos-23_RE5_01_2318.mzXML"
+          },
+          {
+            "data_file": "CD-pos-24_RE6_01_2320.mzXML"
+          },
+          {
+            "data_file": "CD-pos-25_RE1_01_2335.mzXML"
+          },
+          {
+            "data_file": "CD-pos-26_RE2_01_2337.mzXML"
+          },
+          {
+            "data_file": "CD-pos-27_RE3_01_2339.mzXML"
+          },
+          {
+            "data_file": "CD-pos-28_RE4_01_2341.mzXML"
+          },
+          {
+            "data_file": "CD-pos-29_RE5_01_2343.mzXML"
+          },
+          {
+            "data_file": "CD-pos-30_RE6_01_2345.mzXML"
+          },
+          {
+            "data_file": "CD-pos-31_RD1_01_2285.mzXML"
+          },
+          {
+            "data_file": "CD-pos-32_RD2_01_2287.mzXML"
+          },
+          {
+            "data_file": "CD-pos-33_RD3_01_2289.mzXML"
+          },
+          {
+            "data_file": "CD-pos-34_RD4_01_2291.mzXML"
+          },
+          {
+            "data_file": "CD-pos-36_RD6_01_2295.mzXML"
+          },
+          {
+            "data_file": "CD-pos-37_RE1_01_2234.mzXML"
+          },
+          {
+            "data_file": "CD-pos-38_RE2_01_2236.mzXML"
+          },
+          {
+            "data_file": "CD-pos-40_RE4_01_2240.mzXML"
+          },
+          {
+            "data_file": "CD-pos-41_RE5_01_2242.mzXML"
+          },
+          {
+            "data_file": "CD-pos-42_RE6_01_2244.mzXML"
+          },
+          {
+            "data_file": "CD-pos-43_RD1_01_2186.mzXML"
+          },
+          {
+            "data_file": "CD-pos-44_RD2_01_2188.mzXML"
+          },
+          {
+            "data_file": "CD-pos-45_RD3_01_2190.mzXML"
+          },
+          {
+            "data_file": "CD-pos-46_RD4_01_2192.mzXML"
+          },
+          {
+            "data_file": "CD-pos-47_RD5_01_2194.mzXML"
+          },
+          {
+            "data_file": "CD-pos-48_RD6_01_2196.mzXML"
+          },
+          {
+            "data_file": "CD-pos-49_RC1_01_2592.mzXML"
+          },
+          {
+            "data_file": "CD-pos-50_RC2_01_2594.mzXML"
+          },
+          {
+            "data_file": "CD-pos-51_RC3_01_2596.mzXML"
+          },
+          {
+            "data_file": "CD-pos-52_RC4_01_2598.mzXML"
+          },
+          {
+            "data_file": "CD-pos-53_RC5_01_2600.mzXML"
+          },
+          {
+            "data_file": "CD-pos-54_RC6_01_2602.mzXML"
+          },
+          {
+            "data_file": "CD-pos-55_RC7_01_2604.mzXML"
+          },
+          {
+            "data_file": "CD-pos-56_RC8_01_2606.mzXML"
+          },
+          {
+            "data_file": "CD-pos-57_RD1_01_2608.mzXML"
+          },
+          {
+            "data_file": "CD-pos-58_RD2_01_2610.mzXML"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "noncdi-char",
+      "location": "characteristics[disease] rows where comment[data file] starts with CD-neg",
+      "value": "diarrhea",
+      "source_ids": [
+        "manuscript",
+        "spec",
+        "pride"
+      ],
+      "evidence": "The 49 runs named CD-neg-* are the CDI-negative diarrheal cohort ('non-CDI diarrheal patients'); their disease state is diarrhoea, coded as DOID:13250 (diarrhea). The deposit names no disease for these samples.",
+      "locators": {
+        "manuscript": "line 61: '49 non-CDI diarrheal patients, screened clinically for the presence of diarrheal syndromes but with negative diagnostic testing for C. difficile'",
+        "pride": "sampleAttributes[disease] only lists the CDI disease",
+        "spec": "spec/sdrf-proteomics/TERMS.tsv: disease -> use 'normal' from PATO for healthy samples"
+      },
+      "scope": {
+        "column": "characteristics[disease]",
+        "runs": [
+          {
+            "data_file": "CD-neg-01_RC1_01_2144.mzXML"
+          },
+          {
+            "data_file": "CD-neg-03_RC3_01_2149.mzXML"
+          },
+          {
+            "data_file": "CD-neg-04_RC4_01_2151.mzXML"
+          },
+          {
+            "data_file": "CD-neg-05_RC5_01_2153.mzXML"
+          },
+          {
+            "data_file": "CD-neg-06_RC6_01_2155.mzXML"
+          },
+          {
+            "data_file": "CD-neg-07_RE1_01_2198.mzXML"
+          },
+          {
+            "data_file": "CD-neg-08_RE2_01_2202.mzXML"
+          },
+          {
+            "data_file": "CD-neg-09_RE3_01_2204.mzXML"
+          },
+          {
+            "data_file": "CD-neg-10_RE4_01_2206.mzXML"
+          },
+          {
+            "data_file": "CD-neg-11_RE5_01_2208.mzXML"
+          },
+          {
+            "data_file": "CD-neg-12_RE6_01_2210.mzXML"
+          },
+          {
+            "data_file": "CD-neg-13_RD1_01_2248.mzXML"
+          },
+          {
+            "data_file": "CD-neg-14_RD2_01_2250.mzXML"
+          },
+          {
+            "data_file": "CD-neg-15_RD3_01_2252.mzXML"
+          },
+          {
+            "data_file": "CD-neg-16_RD4_01_2254.mzXML"
+          },
+          {
+            "data_file": "CD-neg-17_RD5_01_2256.mzXML"
+          },
+          {
+            "data_file": "CD-neg-19_RD1_01_2298.mzXML"
+          },
+          {
+            "data_file": "CD-neg-20_RD2_01_2300.mzXML"
+          },
+          {
+            "data_file": "CD-neg-21_RD3_01_2302.mzXML"
+          },
+          {
+            "data_file": "CD-neg-22_RD4_01_2304.mzXML"
+          },
+          {
+            "data_file": "CD-neg-23_RD5_01_2306.mzXML"
+          },
+          {
+            "data_file": "CD-neg-24_RD6_01_2308.mzXML"
+          },
+          {
+            "data_file": "CD-neg-25_RD1_01_2323.mzXML"
+          },
+          {
+            "data_file": "CD-neg-26_RD2_01_2325.mzXML"
+          },
+          {
+            "data_file": "CD-neg-27_RD3_01_2327.mzXML"
+          },
+          {
+            "data_file": "CD-neg-28_RD4_01_2329.mzXML"
+          },
+          {
+            "data_file": "CD-neg-29_RD5_01_2331.mzXML"
+          },
+          {
+            "data_file": "CD-neg-31_RC1_01_2272.mzXML"
+          },
+          {
+            "data_file": "CD-neg-32_RC2_01_2274.mzXML"
+          },
+          {
+            "data_file": "CD-neg-33_RC3_01_2277.mzXML"
+          },
+          {
+            "data_file": "CD-neg-34_RC4_01_2279.mzXML"
+          },
+          {
+            "data_file": "CD-neg-35_RC5_01_2281.mzXML"
+          },
+          {
+            "data_file": "CD-neg-36_RC6_01_2283.mzXML"
+          },
+          {
+            "data_file": "CD-neg-37_RD1_01_2222.mzXML"
+          },
+          {
+            "data_file": "CD-neg-38_RD2_01_2224.mzXML"
+          },
+          {
+            "data_file": "CD-neg-39_RD3_01_2226.mzXML"
+          },
+          {
+            "data_file": "CD-neg-40_RD4_01_2228.mzXML"
+          },
+          {
+            "data_file": "CD-neg-41_RD5_01_2230.mzXML"
+          },
+          {
+            "data_file": "CD-neg-42_RD6_01_2232.mzXML"
+          },
+          {
+            "data_file": "CD-neg-43_RC1_01_2169.mzXML"
+          },
+          {
+            "data_file": "CD-neg-44_RC2_01_2171.mzXML"
+          },
+          {
+            "data_file": "CD-neg-45_RC3_01_2180.mzXML"
+          },
+          {
+            "data_file": "CD-neg-46_RC4_01_2178.mzXML"
+          },
+          {
+            "data_file": "CD-neg-47_RC5_01_2182.mzXML"
+          },
+          {
+            "data_file": "CD-neg-48_RC6_01_2184.mzXML"
+          },
+          {
+            "data_file": "CD-neg-49_RD3_01_2613.mzXML"
+          },
+          {
+            "data_file": "CD-neg-50_RD4_01_2615.mzXML"
+          },
+          {
+            "data_file": "CD-neg-51_RD5_01_2617.mzXML"
+          },
+          {
+            "data_file": "CD-neg-52_RD6_01_2619.mzXML"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "noncdi-factor",
+      "location": "factor value[disease] rows where comment[data file] starts with CD-neg",
+      "value": "diarrhea",
+      "source_ids": [
+        "manuscript",
+        "spec",
+        "pride"
+      ],
+      "evidence": "The 49 runs named CD-neg-* are the CDI-negative diarrheal cohort ('non-CDI diarrheal patients'); their disease state is diarrhoea, coded as DOID:13250 (diarrhea). The deposit names no disease for these samples.",
+      "locators": {
+        "manuscript": "line 61: '49 non-CDI diarrheal patients, screened clinically for the presence of diarrheal syndromes but with negative diagnostic testing for C. difficile'",
+        "pride": "sampleAttributes[disease] only lists the CDI disease",
+        "spec": "spec/sdrf-proteomics/TERMS.tsv: disease -> use 'normal' from PATO for healthy samples"
+      },
+      "scope": {
+        "column": "factor value[disease]",
+        "runs": [
+          {
+            "data_file": "CD-neg-01_RC1_01_2144.mzXML"
+          },
+          {
+            "data_file": "CD-neg-03_RC3_01_2149.mzXML"
+          },
+          {
+            "data_file": "CD-neg-04_RC4_01_2151.mzXML"
+          },
+          {
+            "data_file": "CD-neg-05_RC5_01_2153.mzXML"
+          },
+          {
+            "data_file": "CD-neg-06_RC6_01_2155.mzXML"
+          },
+          {
+            "data_file": "CD-neg-07_RE1_01_2198.mzXML"
+          },
+          {
+            "data_file": "CD-neg-08_RE2_01_2202.mzXML"
+          },
+          {
+            "data_file": "CD-neg-09_RE3_01_2204.mzXML"
+          },
+          {
+            "data_file": "CD-neg-10_RE4_01_2206.mzXML"
+          },
+          {
+            "data_file": "CD-neg-11_RE5_01_2208.mzXML"
+          },
+          {
+            "data_file": "CD-neg-12_RE6_01_2210.mzXML"
+          },
+          {
+            "data_file": "CD-neg-13_RD1_01_2248.mzXML"
+          },
+          {
+            "data_file": "CD-neg-14_RD2_01_2250.mzXML"
+          },
+          {
+            "data_file": "CD-neg-15_RD3_01_2252.mzXML"
+          },
+          {
+            "data_file": "CD-neg-16_RD4_01_2254.mzXML"
+          },
+          {
+            "data_file": "CD-neg-17_RD5_01_2256.mzXML"
+          },
+          {
+            "data_file": "CD-neg-19_RD1_01_2298.mzXML"
+          },
+          {
+            "data_file": "CD-neg-20_RD2_01_2300.mzXML"
+          },
+          {
+            "data_file": "CD-neg-21_RD3_01_2302.mzXML"
+          },
+          {
+            "data_file": "CD-neg-22_RD4_01_2304.mzXML"
+          },
+          {
+            "data_file": "CD-neg-23_RD5_01_2306.mzXML"
+          },
+          {
+            "data_file": "CD-neg-24_RD6_01_2308.mzXML"
+          },
+          {
+            "data_file": "CD-neg-25_RD1_01_2323.mzXML"
+          },
+          {
+            "data_file": "CD-neg-26_RD2_01_2325.mzXML"
+          },
+          {
+            "data_file": "CD-neg-27_RD3_01_2327.mzXML"
+          },
+          {
+            "data_file": "CD-neg-28_RD4_01_2329.mzXML"
+          },
+          {
+            "data_file": "CD-neg-29_RD5_01_2331.mzXML"
+          },
+          {
+            "data_file": "CD-neg-31_RC1_01_2272.mzXML"
+          },
+          {
+            "data_file": "CD-neg-32_RC2_01_2274.mzXML"
+          },
+          {
+            "data_file": "CD-neg-33_RC3_01_2277.mzXML"
+          },
+          {
+            "data_file": "CD-neg-34_RC4_01_2279.mzXML"
+          },
+          {
+            "data_file": "CD-neg-35_RC5_01_2281.mzXML"
+          },
+          {
+            "data_file": "CD-neg-36_RC6_01_2283.mzXML"
+          },
+          {
+            "data_file": "CD-neg-37_RD1_01_2222.mzXML"
+          },
+          {
+            "data_file": "CD-neg-38_RD2_01_2224.mzXML"
+          },
+          {
+            "data_file": "CD-neg-39_RD3_01_2226.mzXML"
+          },
+          {
+            "data_file": "CD-neg-40_RD4_01_2228.mzXML"
+          },
+          {
+            "data_file": "CD-neg-41_RD5_01_2230.mzXML"
+          },
+          {
+            "data_file": "CD-neg-42_RD6_01_2232.mzXML"
+          },
+          {
+            "data_file": "CD-neg-43_RC1_01_2169.mzXML"
+          },
+          {
+            "data_file": "CD-neg-44_RC2_01_2171.mzXML"
+          },
+          {
+            "data_file": "CD-neg-45_RC3_01_2180.mzXML"
+          },
+          {
+            "data_file": "CD-neg-46_RC4_01_2178.mzXML"
+          },
+          {
+            "data_file": "CD-neg-47_RC5_01_2182.mzXML"
+          },
+          {
+            "data_file": "CD-neg-48_RC6_01_2184.mzXML"
+          },
+          {
+            "data_file": "CD-neg-49_RD3_01_2613.mzXML"
+          },
+          {
+            "data_file": "CD-neg-50_RD4_01_2615.mzXML"
+          },
+          {
+            "data_file": "CD-neg-51_RD5_01_2617.mzXML"
+          },
+          {
+            "data_file": "CD-neg-52_RD6_01_2619.mzXML"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "hc-char",
+      "location": "characteristics[disease] rows where comment[data file] starts with HC",
+      "value": "normal",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "spec"
+      ],
+      "evidence": "The 8 runs named HC-* are nondiarrheal healthy controls; TERMS.tsv instructs 'use normal from PATO for healthy samples'.",
+      "locators": {
+        "manuscript": "line 61: '8 healthy controls (nondiarrheal non-CDI), screened clinically for absence of diarrheal syndrome'",
+        "pride": "no healthy-control attribute in the record",
+        "spec": "spec/sdrf-proteomics/TERMS.tsv: disease -> use 'normal' from PATO for healthy samples"
+      },
+      "scope": {
+        "column": "characteristics[disease]",
+        "runs": [
+          {
+            "data_file": "HC-01_RB1_01_2575.mzXML"
+          },
+          {
+            "data_file": "HC-02_RB2_01_2577.mzXML"
+          },
+          {
+            "data_file": "HC-03_RB3_01_2579.mzXML"
+          },
+          {
+            "data_file": "HC-04_RB4_01_2581.mzXML"
+          },
+          {
+            "data_file": "HC-05_RB5_01_2583.mzXML"
+          },
+          {
+            "data_file": "HC-06_RB6_01_2585.mzXML"
+          },
+          {
+            "data_file": "HC-07_RB7_01_2587.mzXML"
+          },
+          {
+            "data_file": "HC-08_RB8_01_2589.mzXML"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "hc-factor",
+      "location": "factor value[disease] rows where comment[data file] starts with HC",
+      "value": "normal",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "spec"
+      ],
+      "evidence": "The 8 runs named HC-* are nondiarrheal healthy controls; TERMS.tsv instructs 'use normal from PATO for healthy samples'.",
+      "locators": {
+        "manuscript": "line 61: '8 healthy controls (nondiarrheal non-CDI), screened clinically for absence of diarrheal syndrome'",
+        "pride": "no healthy-control attribute in the record",
+        "spec": "spec/sdrf-proteomics/TERMS.tsv: disease -> use 'normal' from PATO for healthy samples"
+      },
+      "scope": {
+        "column": "factor value[disease]",
+        "runs": [
+          {
+            "data_file": "HC-01_RB1_01_2575.mzXML"
+          },
+          {
+            "data_file": "HC-02_RB2_01_2577.mzXML"
+          },
+          {
+            "data_file": "HC-03_RB3_01_2579.mzXML"
+          },
+          {
+            "data_file": "HC-04_RB4_01_2581.mzXML"
+          },
+          {
+            "data_file": "HC-05_RB5_01_2583.mzXML"
+          },
+          {
+            "data_file": "HC-06_RB6_01_2585.mzXML"
+          },
+          {
+            "data_file": "HC-07_RB7_01_2587.mzXML"
+          },
+          {
+            "data_file": "HC-08_RB8_01_2589.mzXML"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "developmental-stage",
+      "location": "characteristics[developmental stage] rows 1-111",
+      "value": "adult",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "The whole cohort is adult: 'Stool samples were collected from 111 adult individuals (age >= 18 years)'. The stage is a cohort-level statement, so it is written for every row while the exact per-sample age is not available.",
+      "locators": {
+        "manuscript": "line 61: 'Stool samples were collected from 111 adult individuals (age >= 18 years)'"
+      },
+      "scope": {
+        "column": "characteristics[developmental stage]",
+        "all_rows": true,
+        "expected_rows": 111,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "modification-oxidation",
+      "location": "comment[modification parameters] rows 1-111 (first of the two modification columns)",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "supplement",
+        "pride"
+      ],
+      "evidence": "The supplemental proteomics methods give the search parameters of the top-down Mascot identification: methionine oxidation and asparagine/glutamine deamidation were added as variable modifications. The column is written twice because the SDRF carries one comment[modification parameters] column per modification. The PRIDE record's identifiedPTMStrings field says No PTMs are included in the dataset (PRIDE:0000398), a coarse submitter dropdown that the paper's explicit search parameters supersede (see limitations); the previous annotation left this column 'not available'. This claim covers the variable oxidation of methionine (UNIMOD:35 Oxidation, target residue M).",
+      "locators": {
+        "supplement": "jciinsight-6-142976-s007.pdf p.2: methionine oxidation and asparagine/glutamine deamidation as variable modifications",
+        "pride": "identifiedPTMStrings[0] PRIDE:0000398 No PTMs are included in the dataset"
+      },
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 111,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "modification-deamidation",
+      "location": "comment[modification parameters] rows 1-111 (second of the two modification columns)",
+      "value": "NT=Deamidated;AC=UNIMOD:7;TA=N,Q;MT=Variable",
+      "source_ids": [
+        "supplement",
+        "pride"
+      ],
+      "evidence": "The supplemental proteomics methods give the search parameters of the top-down Mascot identification: methionine oxidation and asparagine/glutamine deamidation were added as variable modifications. The column is written twice because the SDRF carries one comment[modification parameters] column per modification. The PRIDE record's identifiedPTMStrings field says No PTMs are included in the dataset (PRIDE:0000398), a coarse submitter dropdown that the paper's explicit search parameters supersede (see limitations); the previous annotation left this column 'not available'. This claim covers the variable deamidation of asparagine and glutamine (UNIMOD:7 Deamidated, target residues N and Q, written as TA=N,Q because the contract separates several residues of one modification by commas).",
+      "locators": {
+        "supplement": "jciinsight-6-142976-s007.pdf p.2: methionine oxidation and asparagine/glutamine deamidation as variable modifications",
+        "pride": "identifiedPTMStrings[0] PRIDE:0000398 No PTMs are included in the dataset"
+      },
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 111,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "precursor-mass-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-111",
+      "value": "50 ppm",
+      "source_ids": [
+        "supplement"
+      ],
+      "evidence": "The supplemental methods state the top-down sequencing search tolerances: a mass tolerance of 50 ppm and 50 mDa at the MS and MS/MS levels, respectively.",
+      "locators": {
+        "supplement": "jciinsight-6-142976-s007.pdf p.2: 50 ppm at the MS level"
+      },
+      "scope": {
+        "column": "comment[precursor mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 111,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "fragment-mass-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-111",
+      "value": "0.05 Da",
+      "source_ids": [
+        "supplement"
+      ],
+      "evidence": "The supplemental methods state 50 mDa at the MS/MS level. The contract's value form for this column is a number followed by ppm or Da, so the same tolerance is written as 0.05 Da (50 mDa = 0.05 Da); nothing is rounded or invented.",
+      "locators": {
+        "supplement": "jciinsight-6-142976-s007.pdf p.2: 50 mDa at the MS/MS level"
+      },
+      "scope": {
+        "column": "comment[fragment mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 111,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "separation-method",
+      "location": "comment[separation method] rows 1-111",
+      "value": "NT=reversed-phase chromatography;AC=CHMO:0002302",
+      "source_ids": [
+        "supplement",
+        "manuscript"
+      ],
+      "evidence": "The supplemental methods describe the LC as a Jupiter C4 1 x 150 mm 5 um (300 A) HPLC column run with an acetonitrile/water gradient at 125 uL/min and 50 C, i.e. reversed-phase chromatography on a C4 (butyl) stationary phase. CHMO:0002302 reversed-phase chromatography is a child of CHMO:0000999 separation method; the column chemistry itself has no SDRF column. Previously written as 'not available' because the supplement had not been read.",
+      "locators": {
+        "supplement": "jciinsight-6-142976-s007.pdf p.2: Jupiter C4 1 x 150 mm 5 um (300 A) HPLC column, gradient elution with ACN, 125 uL/min (50C)",
+        "manuscript": "line 63: LC-MS/MS of the cleaned-up faecal protein extract"
+      },
+      "scope": {
+        "column": "comment[separation method]",
+        "all_rows": true,
+        "expected_rows": 111,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "lc-batch-rb",
+      "location": "comment[lc batch] runs whose name contains _RB<digit>_",
+      "value": "RB",
+      "source_ids": [
+        "pride-files",
+        "supplement"
+      ],
+      "evidence": "Every run name has the form <sample>_R<letter><digit>_<nn>_<number>.mzXML. The letter after R splits the 111 runs into four blocks that follow neither the cohort nor the sample numbering (9 runs: the 8 healthy controls plus CD-pos-08; the digit is a position inside the block, 1-8, repeating within and across blocks, e.g. RC1 is used by 5 runs). The deposit states nowhere what a block is (PRIDE has no batch or sample-preparation field) and the paper only says the samples were analysed in random order, so the letter is recorded as a batch annotation in comment[lc batch] and its meaning stays unstated. The blocks are confounded with disease and should be treated as a covariate. Previously unannotated.",
+      "locators": {
+        "pride-files": "evidence/files.json: files[] run names",
+        "supplement": "jciinsight-6-142976-s007.pdf p.2: samples were analyzed in random order in the sequence to avoid biases due to the injection order"
+      },
+      "scope": {
+        "column": "comment[lc batch]",
+        "runs": [
+          {
+            "data_file": "CD-pos-08_RB1_01_2351.mzXML"
+          },
+          {
+            "data_file": "HC-01_RB1_01_2575.mzXML"
+          },
+          {
+            "data_file": "HC-02_RB2_01_2577.mzXML"
+          },
+          {
+            "data_file": "HC-03_RB3_01_2579.mzXML"
+          },
+          {
+            "data_file": "HC-04_RB4_01_2581.mzXML"
+          },
+          {
+            "data_file": "HC-05_RB5_01_2583.mzXML"
+          },
+          {
+            "data_file": "HC-06_RB6_01_2585.mzXML"
+          },
+          {
+            "data_file": "HC-07_RB7_01_2587.mzXML"
+          },
+          {
+            "data_file": "HC-08_RB8_01_2589.mzXML"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "lc-batch-rc",
+      "location": "comment[lc batch] runs whose name contains _RC<digit>_",
+      "value": "RC",
+      "source_ids": [
+        "pride-files",
+        "supplement"
+      ],
+      "evidence": "Every run name has the form <sample>_R<letter><digit>_<nn>_<number>.mzXML. The letter after R splits the 111 runs into four blocks that follow neither the cohort nor the sample numbering (30 runs (sample numbers 2592-2606 and 2144-2220); the digit is a position inside the block, 1-8, repeating within and across blocks, e.g. RC1 is used by 5 runs). The deposit states nowhere what a block is (PRIDE has no batch or sample-preparation field) and the paper only says the samples were analysed in random order, so the letter is recorded as a batch annotation in comment[lc batch] and its meaning stays unstated. The blocks are confounded with disease and should be treated as a covariate. Previously unannotated.",
+      "locators": {
+        "pride-files": "evidence/files.json: files[] run names",
+        "supplement": "jciinsight-6-142976-s007.pdf p.2: samples were analyzed in random order in the sequence to avoid biases due to the injection order"
+      },
+      "scope": {
+        "column": "comment[lc batch]",
+        "runs": [
+          {
+            "data_file": "CD-neg-01_RC1_01_2144.mzXML"
+          },
+          {
+            "data_file": "CD-neg-03_RC3_01_2149.mzXML"
+          },
+          {
+            "data_file": "CD-neg-04_RC4_01_2151.mzXML"
+          },
+          {
+            "data_file": "CD-neg-05_RC5_01_2153.mzXML"
+          },
+          {
+            "data_file": "CD-neg-06_RC6_01_2155.mzXML"
+          },
+          {
+            "data_file": "CD-neg-31_RC1_01_2272.mzXML"
+          },
+          {
+            "data_file": "CD-neg-32_RC2_01_2274.mzXML"
+          },
+          {
+            "data_file": "CD-neg-33_RC3_01_2277.mzXML"
+          },
+          {
+            "data_file": "CD-neg-34_RC4_01_2279.mzXML"
+          },
+          {
+            "data_file": "CD-neg-35_RC5_01_2281.mzXML"
+          },
+          {
+            "data_file": "CD-neg-36_RC6_01_2283.mzXML"
+          },
+          {
+            "data_file": "CD-neg-43_RC1_01_2169.mzXML"
+          },
+          {
+            "data_file": "CD-neg-44_RC2_01_2171.mzXML"
+          },
+          {
+            "data_file": "CD-neg-45_RC3_01_2180.mzXML"
+          },
+          {
+            "data_file": "CD-neg-46_RC4_01_2178.mzXML"
+          },
+          {
+            "data_file": "CD-neg-47_RC5_01_2182.mzXML"
+          },
+          {
+            "data_file": "CD-neg-48_RC6_01_2184.mzXML"
+          },
+          {
+            "data_file": "CD-pos-07_RC1_01_2212.mzXML"
+          },
+          {
+            "data_file": "CD-pos-09_RC3_01_2214.mzXML"
+          },
+          {
+            "data_file": "CD-pos-10_RC4_01_2216.mzXML"
+          },
+          {
+            "data_file": "CD-pos-11_RC5_01_2218.mzXML"
+          },
+          {
+            "data_file": "CD-pos-12_RC6_01_2220.mzXML"
+          },
+          {
+            "data_file": "CD-pos-49_RC1_01_2592.mzXML"
+          },
+          {
+            "data_file": "CD-pos-50_RC2_01_2594.mzXML"
+          },
+          {
+            "data_file": "CD-pos-51_RC3_01_2596.mzXML"
+          },
+          {
+            "data_file": "CD-pos-52_RC4_01_2598.mzXML"
+          },
+          {
+            "data_file": "CD-pos-53_RC5_01_2600.mzXML"
+          },
+          {
+            "data_file": "CD-pos-54_RC6_01_2602.mzXML"
+          },
+          {
+            "data_file": "CD-pos-55_RC7_01_2604.mzXML"
+          },
+          {
+            "data_file": "CD-pos-56_RC8_01_2606.mzXML"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "lc-batch-rd",
+      "location": "comment[lc batch] runs whose name contains _RD<digit>_",
+      "value": "RD",
+      "source_ids": [
+        "pride-files",
+        "supplement"
+      ],
+      "evidence": "Every run name has the form <sample>_R<letter><digit>_<nn>_<number>.mzXML. The letter after R splits the 111 runs into four blocks that follow neither the cohort nor the sample numbering (45 runs, the largest block; the digit is a position inside the block, 1-8, repeating within and across blocks, e.g. RC1 is used by 5 runs). The deposit states nowhere what a block is (PRIDE has no batch or sample-preparation field) and the paper only says the samples were analysed in random order, so the letter is recorded as a batch annotation in comment[lc batch] and its meaning stays unstated. The blocks are confounded with disease and should be treated as a covariate. Previously unannotated.",
+      "locators": {
+        "pride-files": "evidence/files.json: files[] run names",
+        "supplement": "jciinsight-6-142976-s007.pdf p.2: samples were analyzed in random order in the sequence to avoid biases due to the injection order"
+      },
+      "scope": {
+        "column": "comment[lc batch]",
+        "runs": [
+          {
+            "data_file": "CD-neg-13_RD1_01_2248.mzXML"
+          },
+          {
+            "data_file": "CD-neg-14_RD2_01_2250.mzXML"
+          },
+          {
+            "data_file": "CD-neg-15_RD3_01_2252.mzXML"
+          },
+          {
+            "data_file": "CD-neg-16_RD4_01_2254.mzXML"
+          },
+          {
+            "data_file": "CD-neg-17_RD5_01_2256.mzXML"
+          },
+          {
+            "data_file": "CD-neg-19_RD1_01_2298.mzXML"
+          },
+          {
+            "data_file": "CD-neg-20_RD2_01_2300.mzXML"
+          },
+          {
+            "data_file": "CD-neg-21_RD3_01_2302.mzXML"
+          },
+          {
+            "data_file": "CD-neg-22_RD4_01_2304.mzXML"
+          },
+          {
+            "data_file": "CD-neg-23_RD5_01_2306.mzXML"
+          },
+          {
+            "data_file": "CD-neg-24_RD6_01_2308.mzXML"
+          },
+          {
+            "data_file": "CD-neg-25_RD1_01_2323.mzXML"
+          },
+          {
+            "data_file": "CD-neg-26_RD2_01_2325.mzXML"
+          },
+          {
+            "data_file": "CD-neg-27_RD3_01_2327.mzXML"
+          },
+          {
+            "data_file": "CD-neg-28_RD4_01_2329.mzXML"
+          },
+          {
+            "data_file": "CD-neg-29_RD5_01_2331.mzXML"
+          },
+          {
+            "data_file": "CD-neg-37_RD1_01_2222.mzXML"
+          },
+          {
+            "data_file": "CD-neg-38_RD2_01_2224.mzXML"
+          },
+          {
+            "data_file": "CD-neg-39_RD3_01_2226.mzXML"
+          },
+          {
+            "data_file": "CD-neg-40_RD4_01_2228.mzXML"
+          },
+          {
+            "data_file": "CD-neg-41_RD5_01_2230.mzXML"
+          },
+          {
+            "data_file": "CD-neg-42_RD6_01_2232.mzXML"
+          },
+          {
+            "data_file": "CD-neg-49_RD3_01_2613.mzXML"
+          },
+          {
+            "data_file": "CD-neg-50_RD4_01_2615.mzXML"
+          },
+          {
+            "data_file": "CD-neg-51_RD5_01_2617.mzXML"
+          },
+          {
+            "data_file": "CD-neg-52_RD6_01_2619.mzXML"
+          },
+          {
+            "data_file": "CD-pos-01_RD1_01_2157.mzXML"
+          },
+          {
+            "data_file": "CD-pos-02_RD2_01_2159.mzXML"
+          },
+          {
+            "data_file": "CD-pos-03_RD3_01_2161.mzXML"
+          },
+          {
+            "data_file": "CD-pos-04_RD4_01_2163.mzXML"
+          },
+          {
+            "data_file": "CD-pos-05_RD5_01_2165.mzXML"
+          },
+          {
+            "data_file": "CD-pos-06_RD6_01_2167.mzXML"
+          },
+          {
+            "data_file": "CD-pos-31_RD1_01_2285.mzXML"
+          },
+          {
+            "data_file": "CD-pos-32_RD2_01_2287.mzXML"
+          },
+          {
+            "data_file": "CD-pos-33_RD3_01_2289.mzXML"
+          },
+          {
+            "data_file": "CD-pos-34_RD4_01_2291.mzXML"
+          },
+          {
+            "data_file": "CD-pos-36_RD6_01_2295.mzXML"
+          },
+          {
+            "data_file": "CD-pos-43_RD1_01_2186.mzXML"
+          },
+          {
+            "data_file": "CD-pos-44_RD2_01_2188.mzXML"
+          },
+          {
+            "data_file": "CD-pos-45_RD3_01_2190.mzXML"
+          },
+          {
+            "data_file": "CD-pos-46_RD4_01_2192.mzXML"
+          },
+          {
+            "data_file": "CD-pos-47_RD5_01_2194.mzXML"
+          },
+          {
+            "data_file": "CD-pos-48_RD6_01_2196.mzXML"
+          },
+          {
+            "data_file": "CD-pos-57_RD1_01_2608.mzXML"
+          },
+          {
+            "data_file": "CD-pos-58_RD2_01_2610.mzXML"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "lc-batch-re",
+      "location": "comment[lc batch] runs whose name contains _RE<digit>_",
+      "value": "RE",
+      "source_ids": [
+        "pride-files",
+        "supplement"
+      ],
+      "evidence": "Every run name has the form <sample>_R<letter><digit>_<nn>_<number>.mzXML. The letter after R splits the 111 runs into four blocks that follow neither the cohort nor the sample numbering (27 runs: 21 CDI against 6 non-CDI diarrhoea; the digit is a position inside the block, 1-8, repeating within and across blocks, e.g. RC1 is used by 5 runs). The deposit states nowhere what a block is (PRIDE has no batch or sample-preparation field) and the paper only says the samples were analysed in random order, so the letter is recorded as a batch annotation in comment[lc batch] and its meaning stays unstated. The blocks are confounded with disease and should be treated as a covariate. Previously unannotated.",
+      "locators": {
+        "pride-files": "evidence/files.json: files[] run names",
+        "supplement": "jciinsight-6-142976-s007.pdf p.2: samples were analyzed in random order in the sequence to avoid biases due to the injection order"
+      },
+      "scope": {
+        "column": "comment[lc batch]",
+        "runs": [
+          {
+            "data_file": "CD-neg-07_RE1_01_2198.mzXML"
+          },
+          {
+            "data_file": "CD-neg-08_RE2_01_2202.mzXML"
+          },
+          {
+            "data_file": "CD-neg-09_RE3_01_2204.mzXML"
+          },
+          {
+            "data_file": "CD-neg-10_RE4_01_2206.mzXML"
+          },
+          {
+            "data_file": "CD-neg-11_RE5_01_2208.mzXML"
+          },
+          {
+            "data_file": "CD-neg-12_RE6_01_2210.mzXML"
+          },
+          {
+            "data_file": "CD-pos-14_RE2_01_2262.mzXML"
+          },
+          {
+            "data_file": "CD-pos-15_RE3_01_2264.mzXML"
+          },
+          {
+            "data_file": "CD-pos-16_RE4_01_2266.mzXML"
+          },
+          {
+            "data_file": "CD-pos-17_RE5_01_2268.mzXML"
+          },
+          {
+            "data_file": "CD-pos-18_RE6_01_2270.mzXML"
+          },
+          {
+            "data_file": "CD-pos-20_RE2_01_2312.mzXML"
+          },
+          {
+            "data_file": "CD-pos-21_RE3_01_2314.mzXML"
+          },
+          {
+            "data_file": "CD-pos-22_RE4_01_2316.mzXML"
+          },
+          {
+            "data_file": "CD-pos-23_RE5_01_2318.mzXML"
+          },
+          {
+            "data_file": "CD-pos-24_RE6_01_2320.mzXML"
+          },
+          {
+            "data_file": "CD-pos-25_RE1_01_2335.mzXML"
+          },
+          {
+            "data_file": "CD-pos-26_RE2_01_2337.mzXML"
+          },
+          {
+            "data_file": "CD-pos-27_RE3_01_2339.mzXML"
+          },
+          {
+            "data_file": "CD-pos-28_RE4_01_2341.mzXML"
+          },
+          {
+            "data_file": "CD-pos-29_RE5_01_2343.mzXML"
+          },
+          {
+            "data_file": "CD-pos-30_RE6_01_2345.mzXML"
+          },
+          {
+            "data_file": "CD-pos-37_RE1_01_2234.mzXML"
+          },
+          {
+            "data_file": "CD-pos-38_RE2_01_2236.mzXML"
+          },
+          {
+            "data_file": "CD-pos-40_RE4_01_2240.mzXML"
+          },
+          {
+            "data_file": "CD-pos-41_RE5_01_2242.mzXML"
+          },
+          {
+            "data_file": "CD-pos-42_RE6_01_2244.mzXML"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "severity-cdi",
+      "location": "characteristics[disease severity] runs of the CDI cohort",
+      "value": "not available",
+      "source_ids": [
+        "manuscript",
+        "supplement"
+      ],
+      "evidence": "CDI severity was graded with SHEA/IDSA criteria (non-severe vs severe) and the paper compares the two groups, but no per-patient severity is deposited or published: the paper only reports how many patients could be graded (could be assessed for 50 of the 54 CDI-positive patients) and the supplementary files (S1/S2 methods, S5 interaction table) hold no per-sample clinical table. The value is 'not available' instead of a guessed class; the column exists so that the omission is visible.",
+      "locators": {
+        "manuscript": "line 81: severity could be assessed for 50 of the 54 CDI-positive patients",
+        "supplement": "jciinsight-6-142976-s007.pdf (methods) and jciinsight-6-142976-s008.pdf (protein interaction table): no per-patient severity"
+      },
+      "scope": {
+        "column": "characteristics[disease severity]",
+        "runs": [
+          {
+            "data_file": "CD-pos-01_RD1_01_2157.mzXML"
+          },
+          {
+            "data_file": "CD-pos-02_RD2_01_2159.mzXML"
+          },
+          {
+            "data_file": "CD-pos-03_RD3_01_2161.mzXML"
+          },
+          {
+            "data_file": "CD-pos-04_RD4_01_2163.mzXML"
+          },
+          {
+            "data_file": "CD-pos-05_RD5_01_2165.mzXML"
+          },
+          {
+            "data_file": "CD-pos-06_RD6_01_2167.mzXML"
+          },
+          {
+            "data_file": "CD-pos-07_RC1_01_2212.mzXML"
+          },
+          {
+            "data_file": "CD-pos-08_RB1_01_2351.mzXML"
+          },
+          {
+            "data_file": "CD-pos-09_RC3_01_2214.mzXML"
+          },
+          {
+            "data_file": "CD-pos-10_RC4_01_2216.mzXML"
+          },
+          {
+            "data_file": "CD-pos-11_RC5_01_2218.mzXML"
+          },
+          {
+            "data_file": "CD-pos-12_RC6_01_2220.mzXML"
+          },
+          {
+            "data_file": "CD-pos-14_RE2_01_2262.mzXML"
+          },
+          {
+            "data_file": "CD-pos-15_RE3_01_2264.mzXML"
+          },
+          {
+            "data_file": "CD-pos-16_RE4_01_2266.mzXML"
+          },
+          {
+            "data_file": "CD-pos-17_RE5_01_2268.mzXML"
+          },
+          {
+            "data_file": "CD-pos-18_RE6_01_2270.mzXML"
+          },
+          {
+            "data_file": "CD-pos-20_RE2_01_2312.mzXML"
+          },
+          {
+            "data_file": "CD-pos-21_RE3_01_2314.mzXML"
+          },
+          {
+            "data_file": "CD-pos-22_RE4_01_2316.mzXML"
+          },
+          {
+            "data_file": "CD-pos-23_RE5_01_2318.mzXML"
+          },
+          {
+            "data_file": "CD-pos-24_RE6_01_2320.mzXML"
+          },
+          {
+            "data_file": "CD-pos-25_RE1_01_2335.mzXML"
+          },
+          {
+            "data_file": "CD-pos-26_RE2_01_2337.mzXML"
+          },
+          {
+            "data_file": "CD-pos-27_RE3_01_2339.mzXML"
+          },
+          {
+            "data_file": "CD-pos-28_RE4_01_2341.mzXML"
+          },
+          {
+            "data_file": "CD-pos-29_RE5_01_2343.mzXML"
+          },
+          {
+            "data_file": "CD-pos-30_RE6_01_2345.mzXML"
+          },
+          {
+            "data_file": "CD-pos-31_RD1_01_2285.mzXML"
+          },
+          {
+            "data_file": "CD-pos-32_RD2_01_2287.mzXML"
+          },
+          {
+            "data_file": "CD-pos-33_RD3_01_2289.mzXML"
+          },
+          {
+            "data_file": "CD-pos-34_RD4_01_2291.mzXML"
+          },
+          {
+            "data_file": "CD-pos-36_RD6_01_2295.mzXML"
+          },
+          {
+            "data_file": "CD-pos-37_RE1_01_2234.mzXML"
+          },
+          {
+            "data_file": "CD-pos-38_RE2_01_2236.mzXML"
+          },
+          {
+            "data_file": "CD-pos-40_RE4_01_2240.mzXML"
+          },
+          {
+            "data_file": "CD-pos-41_RE5_01_2242.mzXML"
+          },
+          {
+            "data_file": "CD-pos-42_RE6_01_2244.mzXML"
+          },
+          {
+            "data_file": "CD-pos-43_RD1_01_2186.mzXML"
+          },
+          {
+            "data_file": "CD-pos-44_RD2_01_2188.mzXML"
+          },
+          {
+            "data_file": "CD-pos-45_RD3_01_2190.mzXML"
+          },
+          {
+            "data_file": "CD-pos-46_RD4_01_2192.mzXML"
+          },
+          {
+            "data_file": "CD-pos-47_RD5_01_2194.mzXML"
+          },
+          {
+            "data_file": "CD-pos-48_RD6_01_2196.mzXML"
+          },
+          {
+            "data_file": "CD-pos-49_RC1_01_2592.mzXML"
+          },
+          {
+            "data_file": "CD-pos-50_RC2_01_2594.mzXML"
+          },
+          {
+            "data_file": "CD-pos-51_RC3_01_2596.mzXML"
+          },
+          {
+            "data_file": "CD-pos-52_RC4_01_2598.mzXML"
+          },
+          {
+            "data_file": "CD-pos-53_RC5_01_2600.mzXML"
+          },
+          {
+            "data_file": "CD-pos-54_RC6_01_2602.mzXML"
+          },
+          {
+            "data_file": "CD-pos-55_RC7_01_2604.mzXML"
+          },
+          {
+            "data_file": "CD-pos-56_RC8_01_2606.mzXML"
+          },
+          {
+            "data_file": "CD-pos-57_RD1_01_2608.mzXML"
+          },
+          {
+            "data_file": "CD-pos-58_RD2_01_2610.mzXML"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "severity-noncdi",
+      "location": "characteristics[disease severity] runs of the 49 non-CDI diarrhoea subjects",
+      "value": "not applicable",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "The severity grade (SHEA/IDSA non-severe vs severe CDI) is defined for CDI patients only; these runs are the 49 non-CDI diarrhoea subjects, so no severity class exists for them and the contract's 'not applicable' is used.",
+      "locators": {
+        "manuscript": "line 61: cohort composition (54 CDI, 49 non-CDI diarrhoea, 8 healthy)"
+      },
+      "scope": {
+        "column": "characteristics[disease severity]",
+        "runs": [
+          {
+            "data_file": "CD-neg-01_RC1_01_2144.mzXML"
+          },
+          {
+            "data_file": "CD-neg-03_RC3_01_2149.mzXML"
+          },
+          {
+            "data_file": "CD-neg-04_RC4_01_2151.mzXML"
+          },
+          {
+            "data_file": "CD-neg-05_RC5_01_2153.mzXML"
+          },
+          {
+            "data_file": "CD-neg-06_RC6_01_2155.mzXML"
+          },
+          {
+            "data_file": "CD-neg-07_RE1_01_2198.mzXML"
+          },
+          {
+            "data_file": "CD-neg-08_RE2_01_2202.mzXML"
+          },
+          {
+            "data_file": "CD-neg-09_RE3_01_2204.mzXML"
+          },
+          {
+            "data_file": "CD-neg-10_RE4_01_2206.mzXML"
+          },
+          {
+            "data_file": "CD-neg-11_RE5_01_2208.mzXML"
+          },
+          {
+            "data_file": "CD-neg-12_RE6_01_2210.mzXML"
+          },
+          {
+            "data_file": "CD-neg-13_RD1_01_2248.mzXML"
+          },
+          {
+            "data_file": "CD-neg-14_RD2_01_2250.mzXML"
+          },
+          {
+            "data_file": "CD-neg-15_RD3_01_2252.mzXML"
+          },
+          {
+            "data_file": "CD-neg-16_RD4_01_2254.mzXML"
+          },
+          {
+            "data_file": "CD-neg-17_RD5_01_2256.mzXML"
+          },
+          {
+            "data_file": "CD-neg-19_RD1_01_2298.mzXML"
+          },
+          {
+            "data_file": "CD-neg-20_RD2_01_2300.mzXML"
+          },
+          {
+            "data_file": "CD-neg-21_RD3_01_2302.mzXML"
+          },
+          {
+            "data_file": "CD-neg-22_RD4_01_2304.mzXML"
+          },
+          {
+            "data_file": "CD-neg-23_RD5_01_2306.mzXML"
+          },
+          {
+            "data_file": "CD-neg-24_RD6_01_2308.mzXML"
+          },
+          {
+            "data_file": "CD-neg-25_RD1_01_2323.mzXML"
+          },
+          {
+            "data_file": "CD-neg-26_RD2_01_2325.mzXML"
+          },
+          {
+            "data_file": "CD-neg-27_RD3_01_2327.mzXML"
+          },
+          {
+            "data_file": "CD-neg-28_RD4_01_2329.mzXML"
+          },
+          {
+            "data_file": "CD-neg-29_RD5_01_2331.mzXML"
+          },
+          {
+            "data_file": "CD-neg-31_RC1_01_2272.mzXML"
+          },
+          {
+            "data_file": "CD-neg-32_RC2_01_2274.mzXML"
+          },
+          {
+            "data_file": "CD-neg-33_RC3_01_2277.mzXML"
+          },
+          {
+            "data_file": "CD-neg-34_RC4_01_2279.mzXML"
+          },
+          {
+            "data_file": "CD-neg-35_RC5_01_2281.mzXML"
+          },
+          {
+            "data_file": "CD-neg-36_RC6_01_2283.mzXML"
+          },
+          {
+            "data_file": "CD-neg-37_RD1_01_2222.mzXML"
+          },
+          {
+            "data_file": "CD-neg-38_RD2_01_2224.mzXML"
+          },
+          {
+            "data_file": "CD-neg-39_RD3_01_2226.mzXML"
+          },
+          {
+            "data_file": "CD-neg-40_RD4_01_2228.mzXML"
+          },
+          {
+            "data_file": "CD-neg-41_RD5_01_2230.mzXML"
+          },
+          {
+            "data_file": "CD-neg-42_RD6_01_2232.mzXML"
+          },
+          {
+            "data_file": "CD-neg-43_RC1_01_2169.mzXML"
+          },
+          {
+            "data_file": "CD-neg-44_RC2_01_2171.mzXML"
+          },
+          {
+            "data_file": "CD-neg-45_RC3_01_2180.mzXML"
+          },
+          {
+            "data_file": "CD-neg-46_RC4_01_2178.mzXML"
+          },
+          {
+            "data_file": "CD-neg-47_RC5_01_2182.mzXML"
+          },
+          {
+            "data_file": "CD-neg-48_RC6_01_2184.mzXML"
+          },
+          {
+            "data_file": "CD-neg-49_RD3_01_2613.mzXML"
+          },
+          {
+            "data_file": "CD-neg-50_RD4_01_2615.mzXML"
+          },
+          {
+            "data_file": "CD-neg-51_RD5_01_2617.mzXML"
+          },
+          {
+            "data_file": "CD-neg-52_RD6_01_2619.mzXML"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "severity-hc",
+      "location": "characteristics[disease severity] runs of the 8 healthy controls",
+      "value": "not applicable",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "The severity grade (SHEA/IDSA non-severe vs severe CDI) is defined for CDI patients only; these runs are the 8 healthy controls, so no severity class exists for them and the contract's 'not applicable' is used.",
+      "locators": {
+        "manuscript": "line 61: cohort composition (54 CDI, 49 non-CDI diarrhoea, 8 healthy)"
+      },
+      "scope": {
+        "column": "characteristics[disease severity]",
+        "runs": [
+          {
+            "data_file": "HC-01_RB1_01_2575.mzXML"
+          },
+          {
+            "data_file": "HC-02_RB2_01_2577.mzXML"
+          },
+          {
+            "data_file": "HC-03_RB3_01_2579.mzXML"
+          },
+          {
+            "data_file": "HC-04_RB4_01_2581.mzXML"
+          },
+          {
+            "data_file": "HC-05_RB5_01_2583.mzXML"
+          },
+          {
+            "data_file": "HC-06_RB6_01_2585.mzXML"
+          },
+          {
+            "data_file": "HC-07_RB7_01_2587.mzXML"
+          },
+          {
+            "data_file": "HC-08_RB8_01_2589.mzXML"
+          }
+        ],
+        "basis": "inferred"
+      }
+    }
+  ],
+  "limitations": [
+    "Per-sample age and sex are not in the deposit or the paper: only cohort summaries are given (CDI N=54, 26 F/28 M, 62 +/- 5 years; non-CDI diarrhoea N=49, 24 F/25 M, 66 +/- 4 years; healthy controls N=8), so characteristics[age] and characteristics[sex] are 'not available' on every row and characteristics[ancestry category] is 'not available'. No per-sample clinical table is deposited.",
+    "Disease severity (SHEA/IDSA non-severe vs severe, assessable for 50 of the 54 CDI patients) is a compared variable of the study, but no source maps a sample or run to a severity class, so characteristics[disease severity] is 'not available' on the 54 CDI rows and 'not applicable' on the 57 non-CDI rows. No factor value[<severity>] column is written: a factor whose every value is a sentinel expresses no comparison and would mislead a reanalysis (pattern card factor-values).",
+    "The run names carry a second token R<letter><digit> (RB 9 runs, RC 30, RD 45, RE 27). It is recorded as comment[lc batch] because it is an acquisition-block marker, but the submitter never says what a block is and the paper only states that samples were analysed in random order. The blocks are confounded with disease (RB holds 8 of the 8 healthy controls, RE holds 21 CDI against 6 non-CDI), so they must be treated as a covariate, not as a design factor.",
+    "The deposited mzXML runs are full-scan MS1 only: in the three headers sampled (CD-pos-01_RD1_01_2157, CD-neg-01_RC1_01_2144, HC-01_RB1_01_2575) scanCount equals the run duration in seconds (3598-3602 scans in about 3601 s, i.e. the 1.00 Hz of the discovery runs) and every <scan> tag in the sampled headers has msLevel='1'. The targeted MS/MS identification runs (1.08 Hz) described in the methods are not part of the deposit, so comment[proteomics data acquisition method], comment[dissociation method] and comment[top-down approach] describe the study's documented acquisition, not an MS2 event that a reanalyst will find in these files.",
+    "The search parameters (methionine oxidation and asparagine/glutamine deamidation as variable modifications, 50 ppm precursor, 50 mDa fragment) come from the supplemental methods of the paper; no Mascot parameter file is deposited and the PRIDE record's identifiedPTMStrings field says 'No PTMs are included in the dataset' (PRIDE:0000398). The paper's explicit parameters are used and the record field is treated as the coarse submitter dropdown it is.",
+    "comment[fragment mass tolerance] is written as 0.05 Da rather than 50 mDa because the contract's value form for that column is number + ppm/Da; 50 mDa and 0.05 Da are the same tolerance.",
+    "The instrument is written as maXis II (MS:1003004) following the paper and its supplement. The deposited mzXML header reports only the family string 'Bruker Daltonics maXis series' and the PRIDE record offers only the coarser maXis (MS:1001541), so header and record agree at family level while only the publication is model-specific.",
+    "comment[cleavage agent details] is 'not applicable': intact proteins were analysed without digestion (top-down), as the top-down template prescribes.",
+    "comment[technical replicate] is absent: the deposit holds one acquisition per stool sample, so there is no technical replicate to number and no placeholder 1 was written. parse_sdrf validate-sdrf reports its absence as a warning; parse_sdrf convert-openms succeeds (exit 0) with a warning that every run is written as technical replicate 1.",
+    "characteristics[disease severity] is a custom column: the SDRF-proteomics specification has no term for clinical severity, so the value is free text and tooling that only knows template columns will not recognise it."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[proteomics data acquisition method]",
+      "reason": "Parallel reaction monitoring (PRIDE:0000629) is inferred from the supplement: the precursor m/z and retention time were known in advance and only that precursor was fragmented, which excludes DDA (PRIDE:0000627, used before) and DIA (PRIDE:0000450). Whether the vendor method was a true PRM/inclusion method or a manually triggered MS/MS on a single precursor cannot be verified, because the targeted MS/MS raw files are not deposited - only the MS1 discovery runs are.",
+      "candidate_sources": "deposited targeted MS2 raw files (not part of PXD020117); the Bruker Compass method files named in the supplement"
+    },
+    {
+      "column": "characteristics[disease]",
+      "reason": "The CDI-negative cohort is labelled 'diarrhea' (DOID:13250) from the paper's phrase 'non-CDI diarrheal patients'; the deposit gives no disease state for these samples and the term is a label choice, not a submitter statement.",
+      "candidate_sources": "manuscript lines 61 and 78; a supplementary clinical table (not deposited)"
+    },
+    {
+      "column": "characteristics[disease severity]",
+      "reason": "The column is complete as a sentinel but carries no information: severity is a compared variable of the paper and per-sample grades exist in the authors' records, yet neither the deposit nor the supplement contains them, so no factor value could be built on it.",
+      "candidate_sources": "author-held clinical severity table (SHEA/IDSA criteria); manuscript line 81"
+    },
+    {
+      "column": "comment[lc batch]",
+      "reason": "The R<letter> token is undoubtedly an acquisition block, but its meaning (LC run day, column, operator, preparation batch, ...) is not stated anywhere; only its confounding with disease is certain.",
+      "candidate_sources": "submitter clarification; acquisition timestamps in the mzXML headers"
+    }
+  ]
+}

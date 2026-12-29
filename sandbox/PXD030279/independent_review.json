@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD030279.sdrf.tsv",
+  "artifact_sha256": "298ecb121d8e8d4d1230cf3cee95008c67a209384c30eb3ebfdcb0f0c86768e7",
+  "verdict": "FAIL",
+  "summary": "The design and technical annotations largely match the publication, but the per-RAW fraction assignment and full ten-channel mapping to each of three RAW files are inferred rather than demonstrated. This matters because the SDRF asserts 30 specific file-channel assays.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer agent; no producer transcript or reasoning consulted."
+  },
+  "evidence_manifest": "annotations/PXD030279.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Read v1.1.0 TERMS.tsv and active base 1.1.0, sample-metadata 1.0.0, ms-proteomics 1.1.0, and plants 1.1.0 YAML. Thirty rows and 30 columns; required plant/MS fields present; official template validator exits 0."},
+    "ontology_integrity": {"status": "pass", "evidence": "Offline sdrf-tools check reports CLEAN, with zero hallucinated terms, label mismatches, wrong ontology terms, or UNIMOD swaps. Official template validation with OLS cache exits 0. The PRIDE project record supplies MS:1002416 and BTO seed, and its processing protocol supplies TMT6plex search modification nomenclature."},
+    "source_evidence": {"status": "fail", "evidence": "PMC9598084 sections 2.5 and Appendix A.1.1-A.1.2 support five genotypes, two biological replicates each, ten TMT channels, pooled labeled samples, fractionation, trypsin, Orbitrap Fusion, and search parameters. Neither the article nor PRIDE project/files metadata maps the named RAW files to chromatographic fractions or verifies each file contains all ten channels."},
+    "file_mapping": {"status": "fail", "evidence": "All five PRIDE file records in scratchpad/PXD030279/files.json assert projectAccessions=['PXD030279']; exactly three are RAW and exactly match the three SDRF data filenames. Each is mapped to ten channels, but the file records contain no channel or fraction information."},
+    "design_consistency": {"status": "pass", "evidence": "Recomputed five genotypes x two biological replicates x three RAW files = 30 rows, ten unique source names, ten unique labels, three unique RAW filenames, 30 unique file-label pairs, with no duplicate source-file pairs. Label-to-genotype map agrees with PMC9598084 section 2.5 and Appendix A.1.1. Score 96/100, with only a factor-header matching heuristic issue."},
+    "omission_safety": {"status": "fail", "evidence": "Evidence manifest explicitly says the publication does not identify what 75, 250, and 500 denote; nevertheless, the SDRF identifies them as fractions 1, 2, and 3. Source text confirms fractionation occurred, but does not support this file-level assignment."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -s annotations/PXD030279.sdrf.tsv -t ms-proteomics -t plants --use_ols_cache_only: exit 0, 'Everything seems to be fine'; sdrf-tools check annotations/PXD030279.sdrf.tsv --offline: exit 0, CLEAN; sdrf-tools score annotations/PXD030279.sdrf.tsv: exit 0, 96/100."}
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "file_mapping",
+      "location": "comment[fraction identifier] rows 1-30; comment[data file] rows 1-30",
+      "message": "The three filenames are assigned distinct chromatographic fraction identifiers (250→1, 500→2, 75→3) without file-level evidence. The same ten TMT channels are asserted for each RAW file, also without a direct file-level map.",
+      "evidence": "PMC9598084 Appendix A.1.1 says labeled samples were pooled and fractionated by SCX and high-pH reversed-phase C18, but does not state the number of fractions, identify any GaM_* file, or define 75/250/500. PRIDE project/files metadata lists three RAW filenames only; the manifest itself acknowledges the unresolved filename meaning. The supplementary search file is named 1.Chiechpea_75_n_2_peptides_AMANDA_matrix_list.xlsx and gives no mapping for 250/500 in the file list.",
+      "correction_criterion": "Provide acquisition/search metadata or another cited source establishing the ten-channel contents and chromatographic fraction identity of each RAW file, then annotate accordingly; otherwise represent unsupported file-level fraction relationships conservatively."
+    }
+  ]
+}

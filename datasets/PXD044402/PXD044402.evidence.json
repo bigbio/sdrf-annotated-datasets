@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "artifact": "revised/PXD044402.sdrf.tsv",
+  "artifact_sha256": "4238ca7cdd65cc1ef62a3cb8860f68a2317ece589524536f73002e1ae98c54e3",
+  "dataset": "PXD044402",
+  "sources": [
+    {
+      "id": "pride-record",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD044402",
+      "sha256": "0c8d6aafefbd88adc2feec8dbfdda914ac2b9de6379db45fdaa87009dbafbc7a"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD044402/files",
+      "sha256": "e0d8488fb972cd6da9114200f4658a0c200cfe80dfece5c6d73ebe546cdc862b"
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "location": "PMC10960705 (PMID 38118439, DOI 10.1016/j.chembiol.2023.11.015), full text via Europe PMC eutils; local copy evidence/manuscript.txt, line numbers below are lines of that file",
+      "sha256": "ba9c87243998a6c9866bf49a17c25c58505897787ae7bdd4df3bc4e9df5e15c1"
+    },
+    {
+      "id": "raw-qc",
+      "kind": "raw-file",
+      "location": "PXD044402.checks.md section 'Raw-file QC comparison (prideQC)': prideQC summary of the headers of the 38 deposited RAW files (the RAW files themselves exceed the 500 MB download limit)",
+      "sha256": "4c4a00228b90340643291ab903a169e69c88d9ddee8727d21b211ea04bf967e2"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "/opt/sdrf-skills/data/cl-annotations-db.tsv (curated Cellosaurus/BTO export used by `sdrf-tools cellline lookup`)",
+      "sha256": "4908e1110ee7c965b01a9b208096151b8e258843fbe78753f6f42fbd5b2ed045"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/api (PRIDE, MS, UNIMOD, BTO, EFO, MONDO; queried with `sdrf-tools ols`/`sdrf-tools verify`)"
+    }
+  ],
+  "analyses": [
+    {
+      "id": "tmt-abpp",
+      "description": "18-plex TMTpro cysteine chemoproteomics (TMT-ABPP) of compound-treated cell lysates; one TMTpro 18-plex per deposited RAW file, Comet/UniProt-human search."
+    }
+  ],
+  "claims": [
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-684",
+      "value": "study sample",
+      "source_ids": ["publication", "pride-files"],
+      "evidence": "Every channel is a lysate well of this study (HEK293T, HCC44, SH-SY5Y; library, scout, AC19-analogue and model-compound experiments). The paper documents that each 18-plex contains two DMSO vehicle control channels (L22 'two DMSO control samples are included', L44 'adding a second DMSO control (two in total)'), but no source says which channels they are: the deposit has no design/sample file and the supplement (Table S1-S4) is not downloadable. The more specific child of PRIDE:0000895 ('negative control') therefore cannot be placed without inventing a channel layout, and this column rejects a reserved word: `parse_sdrf validate-sdrf` errors with \"Column 'characteristics[sample type]' contains 'not available' values but requires actual values\" (revised/PXD044402.validation.txt, first validation round). The vehicle/compound distinction is carried per row by characteristics[treatment] ('... or DMSO vehicle control'); see limitation 2.",
+      "locators": {
+        "publication": "L22, L44, L38, L352-389 figure legends",
+        "pride-files": "38 RAW file names, no design or sample file in the deposit"
+      },
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-684",
+      "value": "1",
+      "source_ids": ["publication", "pride-files"],
+      "evidence": "Each row is one TMTpro channel, i.e. one lysate well measured once; the replication of the study is expressed by comment[technical replicate] (two library injections inj1/inj2, the two scout technical-duplicate plexes rep_1/rep_2, the three model-compound analyses _1/_2/_3). The two vehicle controls per plex (paper L22/L44) and the five model compounds measured as biological triplicates inside one 18-plex (L38) are biological replicates of a condition whose channel position no source documents, so no per-channel replicate index above 1 can be written; this column rejects a reserved word (allow_not_available=false in TERMS.tsv). See limitation 1.",
+      "locators": {
+        "publication": "L22, L25, L38, L91",
+        "pride-files": "fileName suffixes _inj1/_inj2, _rep_1/_rep_2, _1/_2/_3"
+      },
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "treatment",
+      "location": "characteristics[treatment] rows 1-684, factor value[treatment] rows 1-684",
+      "value": "electrophile library (192 compounds, 50 uM) or DMSO vehicle control | KB02, KB03 or KB05 fragment (0-200 uM) or DMSO vehicle control | AC19, AC82, AC123 or AC153 analogue or DMSO vehicle control | Ibrutinib, THZ1, ARS-1620, Sulfopin or DMF (50 uM, DMF 100 uM) or DMSO vehicle control",
+      "source_ids": ["publication", "pride-files"],
+      "evidence": "The four treatment panels are the four documented experiment cohorts, and every channel of a cohort received one of the listed compounds or the vehicle control. Library: L28-29 '192 electrophiles encompassing 128 chloroacetamides and 64 acrylamides', '12, 18-plex experiments with each compound at 50 uM'; file names ec06526-ec06551 *_e288_a01a02_c1..c12_cys_inj1/2. Scout: L25 '10 ug HEK293T cell lysates for 1 hr with varying concentrations (0 to 200 uM) of three ... KB02, KB03, and KB05'; file names ec06496/ec06497 *_scout_10ug_3_rep_1/2. AC19 analogues: L35 'we selected 4 structural analogs, 3 of which (AC82, AC123, and AC153)'; file names ec07087/ec07088 *_egf_cpds_*. Model compounds: L38 'we chose 5 molecules (Ibrutinib, THZ1, ARS-1620, Sulfopin, and DMF) ... We treated the 20 ug cell lysates with individual compounds at 50 uM (except for DMF at 100 uM)'; file names ec06363-ec06371 *_model5cpds_*. The DMSO vehicle alternative is from L22/L44 (competition ratio = DMSO vehicle over compound treatment, L113). The compound and dose of an individual channel are not documented anywhere, so they are not asserted per channel (limitation 1); this value is the cohort-level treatment that is true for every channel of the cohort.",
+      "locators": {
+        "publication": "L22, L25, L28-29, L35, L38, L44, L113",
+        "pride-files": "fileName fields of the 38 RAW files (cohort words model5cpds, scout_10ug, e288_a01a02_c1..c12, egf_cpds)"
+      },
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "sample-preparation-batch",
+      "location": "comment[sample preparation batch] rows 1-684 (38 values, one per data file)",
+      "value": "library_e288_a01a02_c01 .. c12 | scout_10ug_rep_1, scout_10ug_rep_2 | model5cpds_293t, model5cpds_hcc44, model5cpds_shsy5y | egf_cpds_plex_1, egf_cpds_plex_2",
+      "source_ids": ["pride-files", "publication"],
+      "evidence": "The batch is the TMTpro 18-plex (one plate/preparation) a run belongs to, read from the deposited RAW file names: the 12 library plexes c1..c12 (L29 '12, 18-plex experiments'), the two scout plexes rep_1/rep_2 (L25 'technical duplicate samples' / L359 'Two replicates (2 x18-plexes)'), one model-compound plex per cell line (L38 'in one 18-plex ... native lysates from three distinct cell types'), and the two AC19-analogue plexes _1/_2. It makes the 32 HEK-293T runs distinguishable beyond their treatment panel.",
+      "locators": {
+        "pride-files": "fileName fields of the 38 RAW files",
+        "publication": "L25, L29, L38, L359"
+      },
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-684",
+      "value": "Homo sapiens",
+      "source_ids": ["pride-record", "publication"],
+      "evidence": "The deposit lists Homo sapiens (NEWT:9606) as the only organism and the paper states 'Human cell lines HEK293T and SH-SY5Y were obtained from the American Type Culture Collection (ATCC), and HCC44 cells were purchased from DSMZ'.",
+      "locators": {
+        "pride-record": "organisms[0] = NEWT:9606 'Homo sapiens (human)'",
+        "publication": "L71 Cell Line and Cell Culture"
+      },
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-684",
+      "value": "kidney (HEK293T), lung (HCC44), peripheral nervous system (SH-SY5Y)",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus-derived organ of origin per cell line: HEK293T = Kidney, HCC44 = Lung, SH-SY5Y = Peripheral Nervous System. The deposit leaves organismParts empty and the paper names no tissue, so the cell line of origin is the only source.",
+      "locators": {"cellosaurus": "rows 'HEK293T' (organism part Kidney), 'HCC-44' (Lung), 'SH-SY5Y' (Peripheral Nervous System)"},
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-684",
+      "value": "normal (HEK293T), lung adenocarcinoma (HCC44), neuroblastoma (SH-SY5Y)",
+      "source_ids": ["cellosaurus", "ols"],
+      "evidence": "Cellosaurus disease annotation per cell line: HEK293T has no disease (normal), HCC44 is a lung adenocarcinoma line, SH-SY5Y a neuroblastoma line. 'normal' is used for the non-diseased HEK293T cells.",
+      "locators": {
+        "cellosaurus": "rows 'HEK293T' (disease not available), 'HCC-44' (Lung adenocarcinoma), 'SH-SY5Y' (Neuroblastoma)",
+        "ols": "MONDO:0005061 'lung adenocarcinoma', MONDO:0005072 'neuroblastoma'"
+      },
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-684",
+      "value": "cell line",
+      "source_ids": ["cellosaurus", "publication"],
+      "evidence": "All samples are lysates of cultured cell lines (HEK293T, HCC44, SH-SY5Y), not tissue.",
+      "locators": {
+        "cellosaurus": "Material type column = cell line for HEK293T, HCC-44, SH-SY5Y",
+        "publication": "L70-71 Cell Line and Cell Culture"
+      },
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "cell-line",
+      "location": "characteristics[cell line], characteristics[cellosaurus accession], characteristics[cellosaurus name], factor value[cell line] rows 1-684",
+      "value": "HEK-293T cell (CVCL_0063, HEK293T); HCC44 (CVCL_2060, HCC44); SH-SY5Y cell (CVCL_0019, SH-SY5Y)",
+      "source_ids": ["cellosaurus", "ols", "publication", "pride-files"],
+      "evidence": "The paper names HEK293T, HCC44 and SH-SY5Y; the curated Cellosaurus export maps them to CVCL_0063/CVCL_2060/CVCL_0019 with the BTO labels 'HEK-293T cell' and 'SH-SY5Y cell' (HCC44 has no BTO label and uses EFO:0003133 'HCC44'). Which line a run used comes from the deposited raw-file names (ky_293t, ky_hcc44, ky_shsy5y). Cell line is kept as a factor because the model-compound experiment compares the same compound panel across the three lines (L38 'to evaluate any context-dependent target engagement').",
+      "locators": {
+        "cellosaurus": "rows 'HEK293T', 'HCC-44', 'SH-SY5Y' (cellosaurus accession, cellosaurus name, bto cell line)",
+        "ols": "BTO:0002181 HEK-293T cell, BTO:0000793 SH-SY5Y cell, EFO:0003133 HCC44",
+        "publication": "L70-71, L38",
+        "pride-files": "fileName fields: ec06363-ec06371 *_ky_293t/hcc44/shsy5y_model5cpds_*, ec06496-ec06497 *_ky_293t_scout_*, ec06526-ec06551 *_ky_293t_e288_a01a02_*, ec07087-ec07088 *_ky_293t_30ug_egf_cpds_*"
+      },
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "age-sex",
+      "location": "characteristics[age], characteristics[sex] rows 1-684",
+      "value": "age not available (HEK293T), 54Y (HCC44), 4Y (SH-SY5Y); sex female (all three)",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus donor age/sex of the cell line: HEK293T age not available / female, HCC44 54Y / female, SH-SY5Y 4Y / female. The paper gives no donor information.",
+      "locators": {"cellosaurus": "age and sex columns for rows 'HEK293T', 'HCC-44', 'SH-SY5Y'"},
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-684, assay name rows 1-684",
+      "value": "38 deposited RAW file names, each shared by the 18 channel rows of one TMTpro plex; assay name is the RAW file stem",
+      "source_ids": ["pride-files", "pride-record"],
+      "evidence": "The deposit holds 38 RAW files (and 38 matching mzIdentML search files); every comment[data file] value is one of those RAW file names, unchanged, and 684 = 38 x 18 rows. Coverage precheck of the previous round: 38 deposited / 38 annotated / 38 matched, missing=[], invented=[].",
+      "locators": {
+        "pride-files": "fileCategory RAW entries (38)",
+        "pride-record": "submissionType PARTIAL, quantificationMethods TMT"
+      },
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-684",
+      "value": "TMT126, TMT127N, TMT127C, TMT128N, TMT128C, TMT129N, TMT129C, TMT130N, TMT130C, TMT131N, TMT131C, TMT132N, TMT132C, TMT133N, TMT133C, TMT134N, TMT134C, TMT135N",
+      "source_ids": ["pride-record", "publication", "ols"],
+      "evidence": "The deposit declares TMT quantification and the paper uses TMTpro 18-plex reagents ('18-plex TMTpro reagents', '12 x 18-plexes', '2 x 18-plexes'), so each RAW file is annotated with the full TMTpro 18-plex channel set. The deposit contains no channel-to-sample map, so the assignment of samples to channels is not claimed here (see limitation 3 and the uncertainty on comment[label]).",
+      "locators": {
+        "pride-record": "quantificationMethods[0] = PRIDE:0000314 'TMT'",
+        "publication": "L18 '18-plex TMT reagents', L29 '12, 18-plex experiments', L359 'Two replicates (2 x 18-plexes)', L369 '12 x 18-plexes'",
+        "ols": "PRIDE:0000516 TMT126 ... PRIDE:0000670 TMT135N"
+      },
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate] rows 1-684",
+      "value": "1; 1 and 2 for the two injections of one library plex (ec06526-ec06551 *_inj1/_inj2) and of AC19 plex 1 (ec07087 *_1 and *_1_inj2); 1 and 2 for the two scout technical-duplicate plexes (ec06496 *_rep_1, ec06497 *_rep_2); 1, 2, 3 for the three analyses of one model-compound plex per cell line (ec06363-ec06371 *_1/_2/_3)",
+      "source_ids": ["publication", "pride-files"],
+      "evidence": "Injection replicates: the paper describes a double-shot analysis (two FAIMS CV sets) for the 20 ug experiments (L91) and the deposit names the repeats *_inj1/_inj2. Scout: L25 'We generated technical duplicate samples to confirm their reproducibility' with two 18-plexes (L359 'Two replicates (2 x18-plexes) were generated and analyzed'), deposited as *_rep_1/_rep_2; the two plexes share one source name per channel and are told apart by this column. Model compounds: L38 documents one 18-plex per cell line ('included biological triplicate measurements in one 18-plex ... native lysates from three distinct cell types') while the deposit holds three runs per cell line named _1/_2/_3 without the *_inj* marker used for injections elsewhere, so those three runs are annotated as repeated analyses of one plex (technical replicates 1-3, shared source names) rather than as three times more independent samples; see the uncertainty on this column.",
+      "locators": {
+        "publication": "L25, L38, L91, L359",
+        "pride-files": "fileName suffixes *_inj1/*_inj2, *_rep_1/*_rep_2, *_1/*_2/*_3"
+      },
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "fraction",
+      "location": "comment[fraction identifier] rows 1-684",
+      "value": "1",
+      "source_ids": ["publication", "pride-files"],
+      "evidence": "Each deposited RAW file is one single-shot LC-FAIMS-MS/MS injection (no offline fractionation is described); a run therefore has exactly one fraction.",
+      "locators": {
+        "publication": "L91 LC-FAIMS-MS/MS (single 180-min method, no fractionation)",
+        "pride-files": "one RAW file per injection"
+      },
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-684",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": ["publication"],
+      "evidence": "Data were acquired in data-dependent mode: 'MS2 scans were acquired in Top Speed mode with a cycle time of 1 s' with precursor selection and dynamic exclusion.",
+      "locators": {"publication": "L91 LC-FAIMS-MS/MS"},
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-684",
+      "value": "NT=Orbitrap Eclipse;AC=MS:1003029",
+      "source_ids": ["raw-qc", "pride-record", "publication"],
+      "evidence": "The RAW headers of all 38 files report Orbitrap Eclipse (prideQC summary in PXD044402.checks.md: 38 of 38 SDRF data files have QC, no checked value contradicted), the deposit lists MS:1003029 Orbitrap Eclipse and the paper states 'a high-resolution MS2 method on an Orbitrap Eclipse mass spectrometer coupled with a FAIMS Pro device' - all three agree.",
+      "locators": {
+        "raw-qc": "PXD044402.checks.md, 'Raw-file QC comparison (prideQC)'",
+        "pride-record": "instruments[0] = MS:1003029 Orbitrap Eclipse",
+        "publication": "L91 LC-FAIMS-MS/MS"
+      },
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "dissociation",
+      "location": "comment[dissociation method] rows 1-684",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": ["raw-qc", "publication"],
+      "evidence": "The RAW headers report MS:1000422 beam-type collision-induced dissociation for all 38 files (prideQC summary), and the paper describes the same activation: 'Peptide precursors were selected and fragmented using HCD with a collision energy of 36'. HCD is beam-type CID in the PSI-MS vocabulary.",
+      "locators": {
+        "raw-qc": "PXD044402.checks.md, 'Raw-file QC comparison (prideQC)'",
+        "publication": "L91 LC-FAIMS-MS/MS 'fragmented using HCD with a collision energy of 36'"
+      },
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-684",
+      "value": "36 NCE",
+      "source_ids": ["raw-qc", "publication", "ols"],
+      "evidence": "Value 36: RAW headers report a collision energy of 36 for all 38 files (prideQC summary) and the paper states 'fragmented using HCD with a collision energy of 36'. Unit NCE: both sources give the bare number; HCD collision energy on the Orbitrap Eclipse is set as a normalized collision energy, and NCE is the unit the SDRF contract permits for it (TERMS.tsv patterns 'NCE' or 'eV' for comment[collision energy]). The previous round wrote '36 eV' with no source for eV; the value is unchanged and the unit now matches the acquisition method.",
+      "locators": {
+        "raw-qc": "PXD044402.checks.md, 'Raw-file QC comparison (prideQC)'",
+        "publication": "L91 LC-FAIMS-MS/MS",
+        "ols": "TERMS.tsv comment[collision energy]: value form '{value} {unit}' with unit NCE or eV"
+      },
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-684",
+      "value": "50 ppm",
+      "source_ids": ["pride-record", "publication"],
+      "evidence": "Deposited search description and paper both state 'Precursor error tolerance was 50 p.p.m.' (the RAW-header IC precision estimate of the instrument was not used).",
+      "locators": {
+        "pride-record": "dataProcessingProtocol: 'Precursor error tolerance was 50 p.p.m. and fragment error tolerance was 0.02 Da.'",
+        "publication": "L94 Data analysis for cysteine identification, localization, and quantification"
+      },
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-684",
+      "value": "0.02 Da",
+      "source_ids": ["pride-record", "publication"],
+      "evidence": "Deposited search description and paper both state 'fragment error tolerance was 0.02 Da'.",
+      "locators": {
+        "pride-record": "dataProcessingProtocol: 'Precursor error tolerance was 50 p.p.m. and fragment error tolerance was 0.02 Da.'",
+        "publication": "L94 Data analysis for cysteine identification, localization, and quantification"
+      },
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "ms2-analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-684",
+      "value": "NT=Orbitrap;AC=MS:1000484",
+      "source_ids": ["publication"],
+      "evidence": "'MS2 scans were collected in the Orbitrap with a resolution of 50K, a fixed scan range of 110-2000 m/z'.",
+      "locators": {"publication": "L91 LC-FAIMS-MS/MS"},
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-684 (two columns)",
+      "value": "NT=Lys-C;AC=MS:1001309 and NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["pride-record", "publication"],
+      "evidence": "The deposited sample processing states '20 uL 200 mM EPPS buffer (pH 8.5) containing 0.2 ug Lys-C. After 3-hour incubation at room temperature, 10 uL EPPS buffer containing 0.2 ug trypsin was added'; the paper's Star Methods give the same sequential Lys-C/trypsin digest, so the digest is annotated with one cleavage-agent column per enzyme. This answers the sdrf-tools reconcile MINOR 'cleavage_agent_unsupported' (the record's digest summary names Trypsin only): the Lys-C pre-digest is in the record's own sampleProcessingProtocol.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol: 'containing 0.2 ug Lys-C. After 3-hour incubation at room temperature, 10 uL EPPS buffer containing 0.2 ug trypsin was added'",
+        "publication": "L82 Method Details, sample processing"
+      },
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent] rows 1-684",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": ["pride-record", "publication"],
+      "evidence": "'30 uL ~98% ethanol supplemented with 20 mM DTT' during the SP3 wash, matching the paper's protocol.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol: '30 uL ~98% ethanol supplemented with 20 mM DTT'",
+        "publication": "L82 sample processing"
+      },
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-684",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": ["pride-record", "publication"],
+      "evidence": "'resuspended in 20 uL lysis buffer supplemented with 20 mM IAA and incubated in dark for 30 minutes'.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol: 'supplemented with 20 mM IAA'",
+        "publication": "L82 sample processing"
+      },
+      "analysis": "tmt-abpp"
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] rows 1-684 (five columns: Carbamidomethyl C fixed, TMTpro K fixed, TMTpro any N-term fixed, Oxidation M variable, DBIA C variable)",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=TMTpro;AC=UNIMOD:2016;TA=K;MT=Fixed | NT=TMTpro;AC=UNIMOD:2016;PP=Any N-term;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=DBIA;AC=UNIMOD:2062;TA=C;MT=Variable",
+      "source_ids": ["pride-record", "publication", "ols"],
+      "evidence": "'Static modifications include Cys carboxyamidomethylation (+57.0215) and TMTpro18 (+304.2071) on Lys side chains and peptide N-termini. Methionine oxidation (+15.9949) and DBIA-modification on cysteine residues (+239.1628) were allowed as variable modifications.' - all five modifications of the Comet search are listed; DBIA is UNIMOD:2062 (239.1628 Da). TMTpro on lysine and on the peptide N-terminus take two columns.",
+      "locators": {
+        "pride-record": "dataProcessingProtocol: same sentence",
+        "publication": "L94 Data analysis for cysteine identification, localization, and quantification",
+        "ols": "UNIMOD:4 Carbamidomethyl, UNIMOD:2016 TMTpro, UNIMOD:35 Oxidation, UNIMOD:2062 DBIA"
+      },
+      "analysis": "tmt-abpp"
+    }
+  ],
+  "limitations": [
+    "No channel-to-sample map exists in any reachable source, so the compound, the concentration and the vehicle/compound role of an individual TMTpro channel are unknown. Neither the PRIDE record (no design/sample file) nor the paper states which compound occupies which channel; the supplement (Table S1-S4) is not obtainable (PMC10960705 is not open access: Europe PMC supplementaryFiles returns errCode 0 'Article with id PMC10960705 is not open access one', oa.fcgi 404, publisher blocked). Per-channel compound and dose are therefore not written and source names are channel placeholders built from the plex identity.",
+    "Two channels of every 18-plex are DMSO vehicle controls (paper L22 'two DMSO control samples are included', L44 'adding a second DMSO control (two in total)'), but their channel positions are documented nowhere. characteristics[sample type] cannot carry 'not available' (parse_sdrf: \"Column 'characteristics[sample type]' contains 'not available' values but requires actual values\"), and placing 'negative control' on chosen channels would invent a channel layout, so all 684 rows keep the role 'study sample' and the vehicle/compound ambiguity is stated per row in characteristics[treatment] ('... or DMSO vehicle control'). This is the one point where the previous review's correction criterion (use 'not available') is not applicable.",
+    "The 18 reporter channels per file are inferred from the TMTpro 18-plex reagent the study used (TMT quantification in the deposit, '18-plex' throughout the paper). Which channels are actually quantified in a given RAW file is not verified: the deposited mzIdentML files are reachable (HTTP 200, 158 MB for 580273_ec06363_ky_293t_model5cpds_cys_1.mzIdentML) but are a minimal custom export whose peptide collection occupies most of the file and no sample/channel list was located in the portions read, and no mzIdentML was parsed for quantitation.",
+    "characteristics[biological replicate] is 1 on every row: one channel is one biological sample measured once. The biological replication that the paper documents (two vehicle controls per plex; five model compounds each in biological triplicate inside one 18-plex, L38) is not channel-resolvable, and the column rejects a reserved word (allow_not_available=false in TERMS.tsv). Run-level replication is carried by comment[technical replicate].",
+    "The three model-compound runs per cell line (ec06363-ec06371 *_1/_2/_3) are annotated as technical replicates of one 18-plex per cell line, following the previous review: the paper documents one 18-plex per cell line (L38) and the deposit names injection replicates explicitly with *_inj* elsewhere. The paper's 'two LC-MS analyses' of the three 18-plexes does not explain the third run per cell line; if the deposit's _1/_2/_3 turn out to be three separate plexes, those rows need three distinct source names and comment[technical replicate] 1.",
+    "characteristics[organism part], [disease], [age] and [sex] come from the Cellosaurus-derived cell-line table (sdrf-tools cellline lookup), not from the paper; the deposit leaves organismParts and diseases empty.",
+    "The scout (KB02/KB03/KB05), AC19-analogue (AC19/AC82/AC123/AC153) and library compound tables (Table S1-S4) were not accessible, so no per-compound row is derived from them.",
+    "Ion mobility could not be annotated: the LC-FAIMS-MS/MS method uses a FAIMS Pro device with several compensation voltages (-60/-45/-35 V and -70/-55/-30 V), but the ms-proteomics template has no ion-mobility column.",
+    "characteristics[treatment] values are free text (four documented compound panels plus the DMSO vehicle alternative); parse_sdrf warns that they are not NCIT/EFO terms (revised/PXD044402.validation.txt). No single ontology term names these panels, and the panel-level value is what every channel of a cohort can support."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[label]",
+      "reason": "The label set per run is inferred from the TMTpro 18-plex reagent the study used (and TMT quantification in the deposit); the actual reporter channels present in each RAW file, and which sample each channel carries, are not documented anywhere in the deposit.",
+      "candidate_sources": [
+        "supplementary Table S1/S2 of PMC10960705 (channel maps; the article is not open access, so Europe PMC does not serve them)",
+        "the deposited mzIdentML files (reachable over HTTPS at ftp.pride.ebi.ac.uk, but no sample/channel list found in the portions read)"
+      ]
+    },
+    {
+      "column": "comment[technical replicate]",
+      "reason": "The three model-compound runs per cell line (_1/_2/_3) are treated as technical replicates of one 18-plex because the deposit reserves the *_inj* marker for injection replicates and the paper documents one 18-plex per cell line; the deposit does not label _1/_2/_3.",
+      "candidate_sources": [
+        "PMC10960705 L38 and L359",
+        "deposited raw-file names ec06363-ec06371 *_model5cpds_cys_1/_2/_3 vs *_inj1/_inj2 elsewhere"
+      ]
+    },
+    {
+      "column": "characteristics[organism part]",
+      "reason": "Taken from Cellosaurus (kidney, lung, peripheral nervous system); the paper and the deposit describe cultured cell lines and give no tissue.",
+      "candidate_sources": ["Cellosaurus CVCL_0063, CVCL_2060, CVCL_0019", "cell culture section of PMC10960705 (L70-71)"]
+    }
+  ]
+}

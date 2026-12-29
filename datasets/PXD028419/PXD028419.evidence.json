@@ -1,0 +1,623 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD028419.sdrf.tsv",
+ "dataset": "PXD028419",
+ "sources": [
+  {
+   "id": "pride_record",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD028419 (evidence/pride.json)"
+  },
+  {
+   "id": "manuscript",
+   "kind": "publication",
+   "location": "https://europepmc.org/articles/PMC8193732 (evidence/manuscript.txt; doi 10.3389/fnmol.2021.673144, PMID 34122009)"
+  },
+  {
+   "id": "file_list",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/files/byProject?accession=PXD028419 (evidence/files.json)"
+  },
+  {
+   "id": "peptide_table",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/11/PXD028419/2020_12_05_BENZ_VEI_Peptides.csv (first 60 kB saved as evidence/BENZ_VEI_Peptides_header.csv)"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "data-repository",
+   "location": "https://api.cellosaurus.org/cell-line/CVCL_D357?format=txt (saved as evidence/cellosaurus_CVCL_D357.txt)"
+  },
+  {
+   "id": "supplement",
+   "kind": "supplementary",
+   "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8193732/supplementaryFiles"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4/ and https://www.unimod.org/obo/unimod.obo (accessions re-verified with sdrf-tools verify)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics (templates.yaml, README.adoc)"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-150",
+   "value": "MO3.13_<CONDITION>_<replicate>",
+   "source_ids": [
+    "file_list",
+    "peptide_table"
+   ],
+   "evidence": "The run names in files.json carry the condition token and the replicate number (<COND>_<n>_F00m.raw); the deposited peptide table 2020_12_05_BENZ_VEI_Peptides.csv has one quantitation column per replicate, BENZ_1, BENZ_2, BENZ_3 and VEI_1, VEI_2, VEI_3, so the source names were minted from those two tokens and prefixed with the cell line."
+  },
+  {
+   "location": "characteristics[sample type] rows 1-150",
+   "value": "study sample",
+   "source_ids": [
+    "pride_record",
+    "manuscript"
+   ],
+   "evidence": "Every run is a treated/vehicle MO3.13 culture under investigation; neither the deposit nor the paper calls any of them a control, calibration, blank, single-cell, multiplexed or environmental sample, so the default child of PRIDE:0000895 (study sample) applies. The vehicle arm (VEI) is a study arm compared in the design, not a separate sample role."
+  },
+  {
+   "location": "characteristics[organism] rows 1-150",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride_record",
+    "cellosaurus",
+    "manuscript"
+   ],
+   "evidence": "pride.json organisms = NEWT:9606 Homo sapiens; Cellosaurus CVCL_D357 has OX NCBI_TaxID=9606; the manuscript identifies proteins against 'the reviewed Uniprot Homo sapiens database'.",
+   "locators": {
+    "pride_record": "organisms[0] NEWT:9606",
+    "cellosaurus": "OX line",
+    "manuscript": "Data Processing and Protein Identification"
+   }
+  },
+  {
+   "location": "characteristics[organism part] rows 1-150",
+   "value": "brain",
+   "source_ids": [
+    "cellosaurus",
+    "manuscript",
+    "pride_record"
+   ],
+   "evidence": "Cellosaurus CVCL_D357: 'Characteristics: Produced by fusion of RD.TG6 with adult human oligodendrocytes'; the manuscript states 'OLs are cells present in brain white matter'. The oligodendrocyte parent of the hybrid is a brain cell, so the tissue of origin is brain. Input is inferred: no source names the tissue of the MO3.13 parent culture in so many words.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride_record",
+      "locator": "organismParts",
+      "value": "Cell culture (BTO:0000214); Oligodendrocyte precursor cell (CL:0002453)"
+     },
+     {
+      "source_id": "cellosaurus",
+      "locator": "CC Characteristics",
+      "value": "adult human oligodendrocytes"
+     },
+     {
+      "source_id": "manuscript",
+      "locator": "Introduction, paragraph 2",
+      "value": "OLs are cells present in brain white matter"
+     }
+    ],
+    "chosen": "brain",
+    "rejected": [
+     {
+      "source_id": "pride_record",
+      "value": "Cell culture (BTO:0000214); Oligodendrocyte precursor cell (CL:0002453)"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The PRIDE organism-part dropdown values are not organism parts: 'cell culture' is a growth condition and 'oligodendrocyte precursor cell' is a cell type (it is carried in characteristics[cell type]). The sample class ranks the record dropdown lowest, so the tissue of origin is taken from the cell line's provenance (Cellosaurus) together with the manuscript; the value is an inference, listed under uncertainties."
+   }
+  },
+  {
+   "location": "characteristics[tissue supergroup] rows 1-150",
+   "value": "brain",
+   "source_ids": [
+    "cellosaurus",
+    "manuscript"
+   ],
+   "evidence": "Same evidence as characteristics[organism part]: the MO3.13 oligodendrocyte parent is a brain cell; 'brain' is the broader anatomical bucket named as an example of this column by the cell-lines template."
+  },
+  {
+   "location": "characteristics[cell type] rows 1-150",
+   "value": "oligodendrocyte precursor cell",
+   "source_ids": [
+    "pride_record",
+    "manuscript"
+   ],
+   "evidence": "pride.json organismParts includes CL:0002453 oligodendrocyte precursor cell; the manuscript calls MO3.13 'the human oligodendrocyte precursor cell line MO3.13' and an immortal line that 'expresses phenotypic characteristics of immature OLs'.",
+   "locators": {
+    "pride_record": "organismParts[1] CL:0002453",
+    "manuscript": "Abstract; Materials and Methods > Cell Culture and Treatment"
+   }
+  },
+  {
+   "location": "characteristics[cell line] rows 1-150",
+   "value": "MO3.13",
+   "source_ids": [
+    "manuscript",
+    "cellosaurus"
+   ],
+   "evidence": "Manuscript title and Methods: 'the human oligodendrocyte precursor cell line MO3.13'; Cellosaurus ID line: MO3.13."
+  },
+  {
+   "location": "characteristics[cellosaurus accession] rows 1-150",
+   "value": "CVCL_D357",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus record https://api.cellosaurus.org/cell-line/CVCL_D357 is the entry whose ID is MO3.13 (synonym M03.13)."
+  },
+  {
+   "location": "characteristics[cellosaurus name] rows 1-150",
+   "value": "MO3.13",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus ID line of CVCL_D357 is 'MO3.13'."
+  },
+  {
+   "location": "characteristics[material type] rows 1-150",
+   "value": "cell line",
+   "source_ids": [
+    "manuscript",
+    "cellosaurus"
+   ],
+   "evidence": "The samples are cultures of the immortal cell line MO3.13 (manuscript Methods; Cellosaurus CVCL_D357, 'Hybrid cell line')."
+  },
+  {
+   "location": "characteristics[culture medium] rows 1-150",
+   "value": "Dulbecco's Modified Eagle Medium",
+   "source_ids": [
+    "manuscript",
+    "ols"
+   ],
+   "evidence": "Manuscript: 'Here, MO3.13 cells were cultured in DMEM (Sigma-Aldrich, St. Louis, MO, United States) supplemented with 10% FBS and penicillin 100 IU/ml, streptomycin 100 \u03bcg/ml'. parse_sdrf resolved DMEM to the NCIT label 'Dulbecco's Modified Eagle Medium' (NCIT:C185409), which is the value written."
+  },
+  {
+   "location": "characteristics[disease] rows 1-150",
+   "value": "normal",
+   "source_ids": [
+    "manuscript",
+    "cellosaurus",
+    "pride_record"
+   ],
+   "evidence": "The manuscript's limitations state the MO3.13 line 'does not carry any genotypic or phenotypic features of patients', and the PRIDE project description calls the untreated cells 'healthy oligodendrocytic cells'; Cellosaurus CVCL_D357 lists no disease for the line. The cell-lines template instructs 'normal' for non-disease-derived cell lines.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride_record",
+      "locator": "diseases / sampleAttributes key EFO:0000408",
+      "value": "Schizophrenia (DOID:5419)"
+     },
+     {
+      "source_id": "manuscript",
+      "locator": "Discussion, limitations; PRIDE projectDescription",
+      "value": "the cell line does not carry any genotypic or phenotypic features of patients; 'healthy oligodendrocytic cells'"
+     },
+     {
+      "source_id": "cellosaurus",
+      "locator": "CVCL_D357, no disease comment",
+      "value": "(no disease stated)"
+     }
+    ],
+    "chosen": "normal",
+    "rejected": [
+     {
+      "source_id": "pride_record",
+      "value": "Schizophrenia (DOID:5419)"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "Schizophrenia is the disease the study models pharmacologically (drugs used to treat it), not a property of the sample; the submitter dropdown is the lowest source for sample properties and the authors themselves deny a patient phenotype."
+   }
+  },
+  {
+   "location": "characteristics[age] / characteristics[sex] / characteristics[ancestry category] / characteristics[passage number] rows 1-150",
+   "value": "not available",
+   "source_ids": [
+    "manuscript",
+    "cellosaurus"
+   ],
+   "evidence": "Neither the manuscript nor the Cellosaurus record CVCL_D357 gives the age, sex, ancestry or passage of the cells used; the demographics columns of the human template are therefore written 'not available' rather than inferred from the hybrid's parent lines."
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-150",
+   "value": "1, 2, 3",
+   "source_ids": [
+    "peptide_table",
+    "file_list"
+   ],
+   "evidence": "Each condition is deposited as three sample names <COND>_1, <COND>_2, <COND>_3 (files.json run names) and the deposited peptide table quantifies them as separate columns BENZ_1..BENZ_3 and VEI_1..VEI_3, i.e. three independent cultures per condition; the replicate token is written as the biological replicate."
+  },
+  {
+   "location": "characteristics[pooled sample] rows 1-150",
+   "value": "not pooled",
+   "source_ids": [
+    "peptide_table",
+    "manuscript"
+   ],
+   "evidence": "Every run is one culture well of one condition and replicate; the manuscript describes no pooling of material, and the deposited peptide table treats each replicate as its own quantitation column."
+  },
+  {
+   "location": "characteristics[treatment] rows 1-15 (VEI_1..VEI_3)",
+   "value": "vehicle control",
+   "source_ids": [
+    "manuscript",
+    "file_list"
+   ],
+   "evidence": "'Saline in DMSO (final concentration of DMSO in medium 0.042%) was used as a control.' (Materials and Methods > Cell Culture and Treatment). Run token VEI = vehicle."
+  },
+  {
+   "location": "characteristics[treatment] rows 16-30 (CUP_1..CUP_3)",
+   "value": "cuprizone",
+   "source_ids": [
+    "manuscript",
+    "file_list"
+   ],
+   "evidence": "'treated either with 10 \u03bcM of cuprizone for 48 h' (Materials and Methods > Cell Culture and Treatment). Run token CUP = cuprizone."
+  },
+  {
+   "location": "characteristics[treatment] rows 31-45 (HAL_1..HAL_3)",
+   "value": "haloperidol",
+   "source_ids": [
+    "manuscript",
+    "file_list"
+   ],
+   "evidence": "'or with 1 \u03bcM haloperidol, clozapine, cannabidiol, or benztropine for 24 h' (Materials and Methods). Run token HAL = haloperidol."
+  },
+  {
+   "location": "characteristics[treatment] rows 46-60 (CLZ_1..CLZ_3)",
+   "value": "clozapine",
+   "source_ids": [
+    "manuscript",
+    "file_list"
+   ],
+   "evidence": "'or with 1 \u03bcM haloperidol, clozapine, cannabidiol, or benztropine for 24 h' (Materials and Methods). Run token CLZ = clozapine."
+  },
+  {
+   "location": "characteristics[treatment] rows 61-75 (CBD_1..CBD_3)",
+   "value": "cannabidiol",
+   "source_ids": [
+    "manuscript",
+    "file_list"
+   ],
+   "evidence": "'or with 1 \u03bcM haloperidol, clozapine, cannabidiol, or benztropine for 24 h' (Materials and Methods). Run token CBD = cannabidiol."
+  },
+  {
+   "location": "characteristics[treatment] rows 76-90 (BENZ_1..BENZ_3)",
+   "value": "benztropine",
+   "source_ids": [
+    "manuscript",
+    "file_list"
+   ],
+   "evidence": "'or with 1 \u03bcM haloperidol, clozapine, cannabidiol, or benztropine for 24 h' (Materials and Methods). Run token BENZ = benztropine."
+  },
+  {
+   "location": "characteristics[treatment] rows 91-105 (CUP_HAL_1..CUP_HAL_3)",
+   "value": "cuprizone + haloperidol",
+   "source_ids": [
+    "manuscript",
+    "file_list"
+   ],
+   "evidence": "'For co-treatment conditions, cells were treated with cuprizone for a total of 48 h; the co-treatment was added during the last 24 h of the treatment, all at the previously mentioned concentrations.' Figure 3 legend names the group CPZHAL = cuprizone + haloperidol. Run token CUP_HAL."
+  },
+  {
+   "location": "characteristics[treatment] rows 106-120 (CUP_CLZ_1..CUP_CLZ_3)",
+   "value": "cuprizone + clozapine",
+   "source_ids": [
+    "manuscript",
+    "file_list"
+   ],
+   "evidence": "Same co-treatment sentence (Materials and Methods); Figure 3 legend names CPZCLZ = cuprizone + clozapine. Run token CUP_CLZ."
+  },
+  {
+   "location": "characteristics[treatment] rows 121-135 (CUP_CBD_1..CUP_CBD_3)",
+   "value": "cuprizone + cannabidiol",
+   "source_ids": [
+    "manuscript",
+    "file_list"
+   ],
+   "evidence": "Same co-treatment sentence (Materials and Methods); Figure 3 legend names CPZCBD = cuprizone + cannabidiol. Run token CUP_CBD."
+  },
+  {
+   "location": "characteristics[treatment] rows 136-150 (CUP_BENZ_1..CUP_BENZ_3)",
+   "value": "cuprizone + benztropine",
+   "source_ids": [
+    "manuscript",
+    "file_list"
+   ],
+   "evidence": "Same co-treatment sentence (Materials and Methods); Figure 3 legend names CPZBENZ = cuprizone + benztropine. Run token CUP_BENZ."
+  },
+  {
+   "location": "factor value[treatment] rows 1-150",
+   "value": "same ten treatment levels as characteristics[treatment]",
+   "source_ids": [
+    "manuscript"
+   ],
+   "evidence": "The compared variable is the treatment: each single agent against its vehicle (BENZ, CBD, CLZ, HAL and CUP are deposited against VEI in the peptide tables, e.g. 2020_12_05_BENZ_VEI_Peptides.csv) and each cuprizone co-treatment against cuprizone alone. The factor value copies characteristics[treatment] row by row; no other variable (dose, time, batch) varies between the runs."
+  },
+  {
+   "location": "assay name rows 1-150",
+   "value": "file stem of comment[data file]",
+   "source_ids": [
+    "file_list"
+   ],
+   "evidence": "assay name is build's default: the stem of the run file named in comment[data file] (e.g. VEI_1_F001)."
+  },
+  {
+   "location": "technology type rows 1-150",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "manuscript"
+   ],
+   "evidence": "The samples were analysed by nanoAcquity UPLC M-Class coupled to a Synapt G2-Si mass spectrometer (Materials and Methods > Tandem Mass Spectrometry); the value is the ms-proteomics template's technology type filled by build."
+  },
+  {
+   "location": "comment[data file] rows 1-150",
+   "value": "150 run files <COND>_<rep>_F00<1-5>.raw",
+   "source_ids": [
+    "file_list"
+   ],
+   "evidence": "files.json run_files lists exactly these 150 names, and its archives block shows ten per-condition zips (BenzRawFiles.zip ... CupBenzRawFiles.zip) with 15 runs each. Every name is used once; no run outside the list is written."
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-150",
+   "value": "1-5 (F001..F005 of one sample)",
+   "source_ids": [
+    "manuscript",
+    "file_list"
+   ],
+   "evidence": "Manuscript: 'Each sample was fractionated into five fractions in the first dimension using discontinuous acetonitrile steps (11.4, 14.7, 17.4, 20.7, and 50%)'; the file names carry F001..F005, and the deposited peptide table has a 'Fraction' column with value 1 for peptides measured in the first fraction, so the five files of one sample are five fractions of one injection, not five injections."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-150",
+   "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+   "source_ids": [
+    "manuscript",
+    "pride_record"
+   ],
+   "evidence": "Manuscript: 'MS/MS analyses were performed in data-independent acquisition (DIA) mode using UDMSE'. The record's experiment type is HDMSE (PRIDE:0000452), a DIA variant; the generic DIA term is written because the dia-acquisition template admits DIA or a named DIA descendant from its own value list.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride_record",
+      "locator": "experimentTypes[1]",
+      "value": "HDMSE (PRIDE:0000452)"
+     },
+     {
+      "source_id": "manuscript",
+      "locator": "Materials and Methods > Tandem Mass Spectrometry",
+      "value": "data-independent acquisition (DIA) mode using UDMSE"
+     }
+    ],
+    "chosen": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+    "rejected": [
+     {
+      "source_id": "pride_record",
+      "value": "HDMSE (PRIDE:0000452)"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "HDMSE and UDMSE are DIA variants of the Synapt ion-mobility platform; the generic DIA term (parent of both) is the value the dia-acquisition template accepts, and both sources agree that the acquisition is DIA."
+   }
+  },
+  {
+   "location": "comment[instrument] rows 1-150",
+   "value": "NT=SYNAPT G2-Si;AC=MS:1002726",
+   "source_ids": [
+    "manuscript",
+    "pride_record",
+    "ols"
+   ],
+   "evidence": "Manuscript: 'coupled to a Synapt G2-Si mass spectrometer (Waters Corporation, Milford, MA, USA)'. MS:1002726 = SYNAPT G2-Si (verified with sdrf-tools verify / OLS).",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride_record",
+      "locator": "instruments[0]",
+      "value": "Synapt MS (MS:1001782)"
+     },
+     {
+      "source_id": "manuscript",
+      "locator": "Materials and Methods > Tandem Mass Spectrometry",
+      "value": "Synapt G2-Si mass spectrometer"
+     }
+    ],
+    "chosen": "NT=SYNAPT G2-Si;AC=MS:1002726",
+    "rejected": [
+     {
+      "source_id": "pride_record",
+      "value": "Synapt MS (MS:1001782)"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The RAW header could not be read (the runs are packed in ten ~117-140 GB zips, above the download limit), so the manuscript Methods, which names the exact model, outranks the submitter's PRIDE dropdown, which only names the generic 'Synapt MS'."
+   }
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-150",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "manuscript",
+    "pride_record"
+   ],
+   "evidence": "Manuscript and PRIDE sampleProcessingProtocol: 'Proteins were digested by trypsin for 16-18 h at 37\u00b0C'; the search paragraph adds 'digestion by trypsin with a maximum of one missed cleavage'. A single enzyme, so one cleavage-agent column.",
+   "locators": {
+    "manuscript": "Materials and Methods > Proteome Extraction; Data Processing and Protein Identification",
+    "pride_record": "sampleProcessingProtocol"
+   }
+  },
+  {
+   "location": "comment[label] rows 1-150",
+   "value": "label free sample",
+   "source_ids": [
+    "manuscript",
+    "pride_record",
+    "peptide_table"
+   ],
+   "evidence": "No labelling reagent is mentioned in the manuscript or the PRIDE protocols (only DTT reduction and IAA alkylation), the record lists no quantification method, and the deposited peptide table quantifies per-sample precursor abundances (columns BENZ_1..VEI_3), which is label-free quantitation."
+  },
+  {
+   "location": "comment[reduction reagent] rows 1-150",
+   "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+   "source_ids": [
+    "manuscript",
+    "pride_record"
+   ],
+   "evidence": "Manuscript: '100 \u03bcl of 10 mM dithiothreitol stock (15.4 mg DTT in 10 ml of 50 mM ammonium bicarbonate)'. PRIDE:0000608 = Dithiothreitol (DTT), verified with sdrf-tools verify."
+  },
+  {
+   "location": "comment[alkylation reagent] rows 1-150",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "manuscript",
+    "pride_record"
+   ],
+   "evidence": "Manuscript: '100 \u03bcl of 55 mM iodoacetamide stock (102 mg IAA in 10 ml of 50 mM Ambic)'. PRIDE:0000599 = Iodoacetamide (IAA), verified with sdrf-tools verify."
+  },
+  {
+   "location": "comment[modification parameters] (1 of 2) rows 1-150",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+   "source_ids": [
+    "manuscript",
+    "pride_record",
+    "peptide_table"
+   ],
+   "evidence": "The samples were alkylated with iodoacetamide before digestion, so cysteines carry carbamidomethyl; the record's identified PTM strings include MOD:00397 'iodoacetamide derivatized residue', and the deposited peptide table's Modifications column contains Carbamidomethyl entries. UNIMOD:4 = Carbamidomethyl (verified against unimod.obo). Fixed because the alkylation is a sample-preparation step applied to all cysteines."
+  },
+  {
+   "location": "comment[modification parameters] (2 of 2) rows 1-150",
+   "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "pride_record",
+    "peptide_table"
+   ],
+   "evidence": "The record's identifiedPTMStrings include MOD:00425 'monohydroxylated residue', the PSI-MOD term for methionine oxidation; the deposited peptide table's Modifications column contains Oxidation entries. UNIMOD:35 = Oxidation (verified against unimod.obo). No other modification is declared by any source."
+  },
+  {
+   "location": "comment[dissociation method] rows 1-150",
+   "value": "not available",
+   "source_ids": [
+    "manuscript",
+    "pride_record"
+   ],
+   "evidence": "No source states the fragmentation: the manuscript's Tandem Mass Spectrometry paragraph names only ESI, the lock mass and UDMSE, the PRIDE record lists no dissociation method, and the instrument method inside the RAW files is not readable within the download limit. Written 'not available' rather than guessed."
+  },
+  {
+   "location": "comment[fractionation method] rows 1-150",
+   "value": "not available",
+   "source_ids": [
+    "manuscript"
+   ],
+   "evidence": "The manuscript describes the first dimension only operationally ('discontinuous acetonitrile steps (11.4, 14.7, 17.4, 20.7, and 50%) before separation in the second dimension ... on C18 columns') and names no fractionation method term of the PRIDE:0000550 branch; written 'not available'."
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows 1-150",
+   "value": "not available",
+   "source_ids": [
+    "manuscript",
+    "pride_record"
+   ],
+   "evidence": "The only tolerance statement is the search paragraph's single 'mass error \u2264 20 ppm' (identical in the PRIDE dataProcessingProtocol), which does not say whether it is the precursor or the fragment tolerance; Progenesis QI sets its own tolerances and no parameter file is deposited, so neither column is filled with it."
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows 1-150",
+   "value": "not available",
+   "source_ids": [
+    "manuscript",
+    "pride_record"
+   ],
+   "evidence": "Same as comment[precursor mass tolerance]: 'a mass error \u2264 20 ppm' is stated once, without naming the ion role, and no deposited search-parameter file separates the two."
+  },
+  {
+   "location": "comment[scan window lower limit] / comment[scan window upper limit] / comment[isolation window width] rows 1-150",
+   "value": "not available",
+   "source_ids": [
+    "manuscript"
+   ],
+   "evidence": "The manuscript states only that 'an ion selection method profile for each sample fraction' was created with DriftScape 2.9; it gives no m/z window numbers, so the three DIA window columns are written 'not available'."
+  },
+  {
+   "location": "comment[sdrf version] rows 1-150",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The specification released as 2.0.0 is declared, per the SDRF 2.0.0 declaration rule."
+  },
+  {
+   "location": "comment[sdrf template] rows 1-150",
+   "value": "base v2.0.0, sample-metadata v2.0.0, ms-proteomics v2.0.0, human v1.1.0, cell-lines v1.1.0, dia-acquisition v1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Templates pinned to spec/sdrf-proteomics/sdrf-templates/templates.yaml: the core templates (base, sample-metadata, ms-proteomics) at their latest 2.0.0; human, cell-lines and dia-acquisition at their released 1.1.0. Chosen because the study is MS-based proteomics of a human cell line acquired in DIA mode."
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-150",
+   "value": "sdrf-tools v0.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The SDRF was assembled with sdrf-tools build (version 0.1.0) under parse_sdrf 2.0.0."
+  }
+ ],
+ "limitations": [
+  "The 150 runs are packed in ten per-condition zip archives of ~117-140 GB each (files.json archives block); a RAW file header could not be read within the 524288000-byte download limit, so comment[instrument] rests on the manuscript Methods and nothing could verify UDMSE parameters or the fragmentation method from the instrument method.",
+  "No search-parameter file is deposited (files.json: no mzIdentML, mqpar.xml or Progenesis parameter export), so every search setting comes from the Progenesis QI paragraph of the manuscript and the identical PRIDE dataProcessingProtocol sentence.",
+  "comment[dissociation method] is stated by no source (manuscript, PRIDE protocol, deposited result tables) and is written 'not available'; the instrument method that holds it is inside the multi-GB zip archives.",
+  "Precursor and fragment mass tolerance are not stated separately: the manuscript gives one 'mass error \u2264 20 ppm' without naming the ion role, and no parameter file deposits the Progenesis tolerances, so both columns are 'not available'.",
+  "The Frontiers supplementary tables 1 and 2 (differentially regulated proteins, pathways) could not be retrieved: the Europe PMC supplementaryFiles endpoint returns only two figure images and the Frontiers supplementary URL answers 404. They contain no sample-to-run mapping that the deposited peptide table does not already give.",
+  "`sdrf-tools cellline lookup MO3.13` found nothing in its bundled database; the Cellosaurus accession CVCL_D357 was taken from the Cellosaurus API (https://api.cellosaurus.org/cell-line/CVCL_D357).",
+  "No technical replicates are documented (each sample was injected once after five-fraction fractionation), so comment[technical replicate] is omitted rather than filled with a placeholder.",
+  "Age, sex, ancestry and passage of the cells are not given by the manuscript or by Cellosaurus CVCL_D357 and are written 'not available'.",
+  "`parse_sdrf convert-openms -t2` fails on this SDRF with 'Cannot read precursor mass tolerance: not available'; the value is genuinely unstated, and quantms reanalysis would need the missing Progenesis tolerance."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[precursor mass tolerance]",
+   "reason": "The manuscript states one 'mass error \u2264 20 ppm' for the Progenesis identification without saying whether it is the precursor or the fragment tolerance; writing it in either column would be a guess.",
+   "candidate_sources": [
+    "manuscript Data Processing and Protein Identification paragraph",
+    "Progenesis QI / DriftScape method profile inside the deposited RAW files"
+   ]
+  },
+  {
+   "column": "comment[fragment mass tolerance]",
+   "reason": "Same single '\u2264 20 ppm' statement, ion role unstated; no deposited search-parameter file separates precursor and fragment tolerance.",
+   "candidate_sources": [
+    "manuscript Data Processing and Protein Identification paragraph",
+    "Proteomics: Progenesis QI analysis settings in the deposited result files or the raw files"
+   ]
+  },
+  {
+   "column": "characteristics[organism part]",
+   "reason": "'brain' is inferred: Cellosaurus says MO3.13 is a fusion of RD.TG6 with adult human oligodendrocytes and the manuscript places oligodendrocytes in brain white matter, but no source states the tissue of origin of the oligodendrocyte parent. The PRIDE dropdown offers only 'cell culture' and the cell type.",
+   "candidate_sources": [
+    "cellosaurus (references PubMed 7707048, the MO3.13 derivation paper)",
+    "manuscript Introduction"
+   ]
+  },
+  {
+   "column": "characteristics[disease]",
+   "reason": "'normal' follows the cell-lines template guidance for non-disease-derived lines and the authors' statement that the line carries no patient features, but the PRIDE dropdown says schizophrenia; the intended reading is that schizophrenia is the modelled disease, not a sample property.",
+   "candidate_sources": [
+    "pride_record diseases",
+    "manuscript Discussion limitations",
+    "cellosaurus CVCL_D357"
+   ]
+  }
+ ]
+}

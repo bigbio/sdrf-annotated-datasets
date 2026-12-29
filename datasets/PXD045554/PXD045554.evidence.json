@@ -1,0 +1,444 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD045554.sdrf.tsv",
+  "artifact_sha256": "ac23d31742602f9c7f6977bde205e37e6898fcaaa986562271be49a83bb4075f",
+  "dataset": "PXD045554",
+  "analyses": [
+    {
+      "id": "a1",
+      "description": "DIA-NN 1.8 library-free search (double search mode) against the human reviewed proteome; oxidation of M, N-terminal methionine excision and protein N-terminal acetylation variable, carbamidomethylation of C fixed, precursor output filtered at 0.01 FDR"
+    }
+  ],
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt"
+    },
+    {
+      "id": "pmcxml",
+      "kind": "publication",
+      "location": "evidence/pmc11642120.xml"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json"
+    },
+    {
+      "id": "key",
+      "kind": "supplementary",
+      "location": "evidence/KEY_AH.xlsx"
+    },
+    {
+      "id": "prefill",
+      "kind": "raw-file",
+      "location": "PXD045554.prefill.json"
+    },
+    {
+      "id": "supp",
+      "kind": "supplementary",
+      "location": "evidence/jcm-3313337-supplementary.xlsx"
+    },
+    {
+      "id": "pgheader",
+      "kind": "search-output",
+      "location": "evidence/pg_matrix_header.txt"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc; /opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c-source",
+      "location": "column 'source name', rows 2-89",
+      "value": "AH_<group>_<sample number> (AH_DC_15682 ... AH_PVC_15885): one source per deposited sample number, the group taken from the deposited key file",
+      "source_ids": [
+        "key",
+        "files"
+      ],
+      "evidence": "KEY_AH.xlsx sheet1 column B lists the 30 sample numbers used as run-name prefixes (14908, 15682-15704, 15882-15887) and column A gives each one's clinical group (DC/ARC/PVC); sheet1 cell B1 reads 'AH'. files.json lists every deposited run under one of these 30 prefixes."
+    },
+    {
+      "id": "c-sampletype",
+      "location": "column 'characteristics[sample type]', rows 2-89",
+      "value": "study sample",
+      "source_ids": [
+        "pride",
+        "pmcxml"
+      ],
+      "evidence": "pride.json projectDescription: '...investigating aqueous humor, anterior capsule and lens human samples'; Table 1 of the article is headed 'Cohort composition.' and counts the subjects per cataract group. The deposit contains ordinary study samples of a patient cohort - no control, calibration, blank, single-cell, multiplex or environmental sample is described."
+    },
+    {
+      "id": "c-organism",
+      "location": "column 'characteristics[organism]', rows 2-89",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "pride.json organisms: NEWT:9606 'Homo sapiens (human)'; manuscript: 'All patients presenting with visually significant cataract in the Ophthalmology Department were eligible for this study.'"
+    },
+    {
+      "id": "c-organismpart",
+      "location": "column 'characteristics[organism part]', rows 2-89",
+      "value": "aqueous humor of eyeball (UBERON:0001796)",
+      "source_ids": [
+        "manuscript",
+        "key",
+        "pride"
+      ],
+      "evidence": "manuscript title/Results: 'In total, 1639 proteins were identified in aqueous humor samples'; KEY_AH.xlsx sheet1 cell B1 = 'AH'; pride.json title: 'Proteomic changes in aqueous humor of diabetic, age-related and post-vitrectomy cataract.' UBERON:0001796 'aqueous humor of eyeball' was looked up in OLS (sdrf-tools verify UBERON:0001796 -> label matches). The PRIDE dropdown organismParts value 'Eye' (BTO:0000439) is the submitter's coarse dropdown and is superseded (see conflict).",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "pride.json organismParts / sampleAttributes",
+            "value": "Eye (BTO:0000439)"
+          },
+          {
+            "source_id": "manuscript",
+            "locator": "title and Results 3.1; KEY_AH.xlsx sheet1 B1 = AH",
+            "value": "aqueous humor of eyeball (UBERON:0001796)"
+          }
+        ],
+        "chosen": "aqueous humor of eyeball (UBERON:0001796)",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Eye (BTO:0000439)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "the paper and the deposit's own key file outrank a submitter dropdown; the deposit is the aqueous-humour arm of the study, the anterior-capsule and phaco-cassette arms are deposited as PXD045547 and PXD045557"
+      }
+    },
+    {
+      "id": "c-disease",
+      "location": "column 'characteristics[disease]', rows 2-32 (DC), rows 33-68 (ARC), rows 69-89 (PVC)",
+      "value": "diabetic cataract (rows 2-34, MONDO:0001687) / age-related cataract (rows 35-70, HP:0011141 as imported into EFO) / cataract (rows 71-89, MONDO:0005129)",
+      "source_ids": [
+        "manuscript",
+        "key"
+      ],
+      "evidence": "manuscript Methods: 'they were organized into three distinct groups; diabetic cataract-DC, age-related cataract-ARC, and post-vitrectomy cataract-PVC'. sdrf-tools check verified 'diabetic cataract' (MONDO:0001687), 'age-related cataract' (HP:0011141, EFO import) and 'cataract' (MONDO:0005129). No MONDO/EFO/DOID/NCIT term exists for 'post-vitrectomy cataract' (OLS search returned no match), so those rows carry the parent term 'cataract' and the arm name is carried by characteristics[sample group]."
+    },
+    {
+      "id": "c-samplegroup",
+      "location": "column 'characteristics[sample group]' and column 'factor value[sample group]', rows 2-89",
+      "value": "diabetic cataract (DC) / age-related cataract (ARC) / post-vitrectomy cataract (PVC)",
+      "source_ids": [
+        "key",
+        "manuscript"
+      ],
+      "evidence": "KEY_AH.xlsx sheet1 column A gives DC for sample numbers 15682-15689, 14908, 15886, 15887; ARC for 15690-15699, 15882, 15883; PVC for 15700-15704, 15884, 15885. The names are the paper's group names: 'diabetic cataract-DC, age-related cataract-ARC, and post-vitrectomy cataract-PVC'. The counts match Table 1 (11/12/7 subjects)."
+    },
+    {
+      "id": "c-biorep",
+      "location": "column 'characteristics[biological replicate]', rows 2-89",
+      "value": "patient index within its clinical group (DC 1-11, ARC 1-12, PVC 1-7)",
+      "source_ids": [
+        "manuscript",
+        "pmcxml",
+        "key"
+      ],
+      "evidence": "manuscript Results: 'Group 1 (DC) included 11 patients, group 2 (ARC) included 12 patients, and group 3 (PVC) included 7 patients'; Table 1 (pmc11642120.xml): Subjects 11 / 12 / 7. Each of the 30 sample numbers in KEY_AH.xlsx is one patient, so the patients of a group are its biological replicates, numbered in the order of the deposited key file."
+    },
+    {
+      "id": "c-age",
+      "location": "column 'characteristics[age]', rows 2-89",
+      "value": "not available",
+      "source_ids": [
+        "pmcxml",
+        "key"
+      ],
+      "evidence": "No per-patient age is deposited or published: Table 1 gives only group means ('Mean age (years, mean +/- SD) 61.7 +/- 4.3 | 79.6 +/- 4.2 | 60 +/- 10.2'), the manuscript gives 'The average age of the participants was 67.1 +/- 8.8 years old', and KEY_AH.xlsx holds only the group per sample. A group mean written on every row would be a fabricated per-sample value."
+    },
+    {
+      "id": "c-sex",
+      "location": "column 'characteristics[sex]', rows 2-89",
+      "value": "not available",
+      "source_ids": [
+        "pmcxml",
+        "manuscript"
+      ],
+      "evidence": "Sex is published only as group totals - Table 1 'Sex (male/female) 7:4 | 5:7 | 2:5' and 'In total, 16 women and 14 men were included' - with no mapping to sample numbers or run names in any deposited file."
+    },
+    {
+      "id": "c-assay",
+      "location": "column 'assay name', rows 2-89",
+      "value": "file stem of the run (e.g. 15682_1_x, 14908)",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "build derives assay name from the deposited file name; one run per assay (no multiplexing). files.json lists the 88 deposited raw files."
+    },
+    {
+      "id": "c-techtype",
+      "location": "column 'technology type', rows 2-89",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "manuscript",
+        "spec"
+      ],
+      "evidence": "manuscript Methods: 'The samples were analyzed on a liquid chromatography-tandem mass spectrometry (LC-MS/MS) setup consisting of a Dionex Ultimate 3000 nanoRSLC coupled online with a Thermo Q Exactive HF-X Orbitrap mass spectrometer'. Value assigned by `sdrf-tools build` from the ms-proteomics template."
+    },
+    {
+      "id": "c-techrep",
+      "location": "column 'comment[technical replicate]', rows 2-89",
+      "value": "1, 2 or 3 by run suffix (_1/_2/_3, _1_x/_2_x/_3_x); 14908.raw is replicate 1",
+      "source_ids": [
+        "manuscript",
+        "files",
+        "pgheader"
+      ],
+      "evidence": "manuscript and sampleProcessingProtocol: 'Each sample was analyzed in three technical replicas.' files.json: 29 of the 30 sample numbers have three runs named <number>_1/_2/_3 (two samples, 15682 and 15688, use the _x suffix); sample number 14908 has a single run, 14908.raw, which the deposited DIA-NN matrix (evidence/pg_matrix_header.txt) also contains as one column."
+    },
+    {
+      "id": "c-datafile",
+      "location": "column 'comment[data file]', rows 2-89",
+      "value": "the 88 deposited raw file names of files.json (14908.raw, 15682_1_x.raw ... 15887_3.raw)",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "evidence/files.json 'files' lists exactly these 88 raw files, one row per run; `sdrf-tools build` refused no run and no file is left unclaimed."
+    },
+    {
+      "id": "c-sdrfversion",
+      "location": "column 'comment[sdrf version]', rows 2-89",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "SDRF-Proteomics specification :spec-version: is v2.0.0 for a new SDRF (spec/sdrf-proteomics/README.adoc); core templates base, sample-metadata and ms-proteomics are used at their 'latest' 2.0.0 (spec/sdrf-proteomics/sdrf-templates/templates.yaml)."
+    },
+    {
+      "id": "c-sdrftemplate",
+      "location": "column 'comment[sdrf template]' (three columns), rows 2-89",
+      "value": "NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0 | NT=dia-acquisition;VV=v1.1.0",
+      "source_ids": [
+        "spec",
+        "manuscript"
+      ],
+      "evidence": "templates.yaml: ms-proteomics latest 2.0.0, human latest 1.1.0, dia-acquisition latest 1.1.0. human because the samples are human patients; dia-acquisition because the acquisition is DIA ('followed by the data-independent acquisition method using 8 Th windows')."
+    },
+    {
+      "id": "c-annotool",
+      "location": "column 'comment[sdrf annotation tool]', rows 2-89",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The SDRF was built and checked with the sdrf-tools bundle (editable install sdrf_skills_tools 0.1.0 in /opt/venv, `sdrf-tools --help` available); `sdrf-tools build` wrote the file from samples.tsv/technical.tsv."
+    },
+    {
+      "id": "c-acq",
+      "location": "column 'comment[proteomics data acquisition method]', rows 2-89",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": [
+        "manuscript",
+        "prefill"
+      ],
+      "evidence": "manuscript: 'followed by the data-independent acquisition method using 8 Th windows (a total of 39 loop counts)'. PRIDE:0000450 'Data-independent acquisition' (synonym DIA) is a child of PRIDE:0000659 'Proteomics data acquisition method' (OLS). The raw-file QC could not infer the acquisition method ('Acquisition method (inferred): Not determined'), so the publication decides (see conflict).",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "prefill",
+            "locator": "prefill acquisition hint / raw-file QC",
+            "value": "Not determined"
+          },
+          {
+            "source_id": "manuscript",
+            "locator": "Methods 2.3, data-independent acquisition sentence",
+            "value": "Data-independent acquisition (DIA)"
+          }
+        ],
+        "chosen": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+        "rejected": [
+          {
+            "source_id": "prefill",
+            "value": "Not determined"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "an inconclusive automatic inference does not contradict an explicit statement in the Methods; the 8 Th / 39-loop DIA scheme and NCE 26 in the Methods confirm DIA"
+      }
+    },
+    {
+      "id": "c-instrument",
+      "location": "column 'comment[instrument]', rows 2-89",
+      "value": "NT=Q Exactive HF-X;AC=MS:1002877",
+      "source_ids": [
+        "prefill",
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "RAW header of all 88 runs (read by prideQC, recorded in PXD045554.prefill.json): 'instrument model Q Exactive HF-X Orbitrap, 88/88, observed'; manuscript: 'coupled online with a Thermo Q Exactive HF-X Orbitrap mass spectrometer'; pride.json instruments: MS:1002877. The three sources agree, so no conflict; MS:1002877 resolves to 'Q Exactive HF-X' (sdrf-tools verify)."
+    },
+    {
+      "id": "c-cleavage",
+      "location": "column 'comment[cleavage agent details]' (two columns), rows 2-89",
+      "value": "NT=Trypsin;AC=MS:1001251 and NT=Lys-C;AC=MS:1001309",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "manuscript and pride.json sampleProcessingProtocol: 'the digestion of the captured-on-beads proteins took place overnight at 37 C under vigorous shaking (1200 rpm ...) with 0.5 ug Trypsin/LysC (MS grade, Promega ...)'. The co-digestion is written as one column per enzyme. MS:1001251 Trypsin and MS:1001309 Lys-C verified."
+    },
+    {
+      "id": "c-label",
+      "location": "column 'comment[label]', rows 2-89",
+      "value": "label free sample (NT=label free sample;AC=MS:1002038)",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "No labelling reagent is named anywhere in the manuscript or the PRIDE record; the search is DIA-NN library-free on single runs ('Each sample was analyzed in three technical replicas', no channel map). The reagent-free acquisition makes the samples label free; MS:1002038 'label free sample' verified."
+    },
+    {
+      "id": "c-fraction",
+      "location": "column 'comment[fraction identifier]', rows 2-89",
+      "value": "1",
+      "source_ids": [
+        "manuscript",
+        "files"
+      ],
+      "evidence": "No fractionation is described: the Methods report a single one-hour gradient injection per run ('one-hour-long run, starting with a gradient of 7% Buffer B ... to 35% for 40 min'), and files.json has one file per injection with no fraction numbering."
+    },
+    {
+      "id": "c-dissociation",
+      "location": "column 'comment[dissociation method]', rows 2-89",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "prefill",
+        "manuscript"
+      ],
+      "evidence": "Instrument method embedded in the deposited RAW files (PXD045554.prefill.json, basis 'raw', ambiguous=false): '<Fragmentation_HCD FullInternalName=\"decimal?\" EnergyType=\"normalized\">26</Fragmentation_HCD>' for all 88 runs; the publication states the same activated species ('normalized collision energy (NCE) of 26'), i.e. HCD beam-type CID. MS:1000422 verified."
+    },
+    {
+      "id": "c-ce",
+      "location": "column 'comment[collision energy]', rows 2-89",
+      "value": "26 NCE",
+      "source_ids": [
+        "manuscript",
+        "prefill"
+      ],
+      "evidence": "manuscript: '... max IT of 22 ms and normalized collision energy (NCE) of 26'; RAW header (prefill): energy 26 with EnergyType='normalized', observed in 88/88 runs."
+    },
+    {
+      "id": "c-prec",
+      "location": "column 'comment[precursor mass tolerance]', rows 2-89",
+      "value": "not available",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "Neither the manuscript, the PRIDE protocols nor any deposited parameter file states a precursor tolerance: the search ran 'in DIA-NN 1.8 ... using the library free mode of the software', which sets its tolerances itself. No DIA-NN log or parameter export is deposited (files.json 'search_parameter_files': []). The 88-95 ppm / 20 ppm pairs seen elsewhere are defaults of other tools and were not written."
+    },
+    {
+      "id": "c-frag",
+      "location": "column 'comment[fragment mass tolerance]', rows 2-89",
+      "value": "not available",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "Same reason as the precursor tolerance: no source states a fragment tolerance, and DIA-NN library-free sets it internally. The raw-file QC fragment-error hint (median 20.4 ppm) is measured instrument precision, not the search setting, and was deliberately not written."
+    },
+    {
+      "id": "c-reduction",
+      "location": "column 'comment[reduction reagent]', rows 2-89",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "manuscript Methods: 'processed by tryptic digestion using the Sp3 protocol, including a reduction (100 mM DTT)'; lysis buffer '4% SDS and 0.1 M DTT in 0.1 M TEAB'. PRIDE:0000608 'Dithiothreitol (DTT)' verified."
+    },
+    {
+      "id": "c-alkylation",
+      "location": "column 'comment[alkylation reagent]', rows 2-89",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "manuscript Methods: 'an alkylation step in 200 mM iodoacetamide (Acros Organics, Thermo Fisher Scientific)'; pride.json sampleProcessingProtocol: 'an alkylation step in 100 mM iodoacetamide'. PRIDE:0000599 'Iodoacetamide (IAA)' verified."
+    },
+    {
+      "id": "c-mod-cm",
+      "location": "column 'comment[modification parameters]' (first column), rows 2-89",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "manuscript: 'the carbamidomethylation of cysteine residues as the fixed modification'; pride.json identifiedPTMStrings: MOD:00397 'iodoacetamide derivatized residue' (the same alkylation). UNIMOD:4 Carbamidomethyl verified."
+    },
+    {
+      "id": "c-mod-ox",
+      "location": "column 'comment[modification parameters]' (second column), rows 2-89",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "manuscript: 'the oxidation of methionine residues ... set as variable modifications'; pride.json identifiedPTMStrings: MOD:00425 'monohydroxylated residue'. UNIMOD:35 Oxidation verified."
+    },
+    {
+      "id": "c-mod-ac",
+      "location": "column 'comment[modification parameters]' (third column), rows 2-89",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "manuscript: 'the acetylation of the protein N-termini set as variable modifications'; pride.json identifiedPTMStrings: MOD:00394 'acetylated residue'. Written with PP=Protein N-term, as a position, per the protein-nterm-acetyl pattern. UNIMOD:1 Acetyl verified."
+    },
+    {
+      "id": "c-mod-ml",
+      "location": "column 'comment[modification parameters]' (fourth column), rows 2-89",
+      "value": "NT=Met-loss;AC=UNIMOD:765;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "manuscript: 'N-terminal methionine excision ... set as variable modifications'; UNIMOD:765 Met-loss is the N-terminal initiator-methionine removal ('N-terminal initiator methionine is removed by a methionine aminopeptidase ...', sdrf-tools verify), written at PP=Protein N-term."
+    }
+  ],
+  "limitations": [
+    "Per-sample demographics are not available: the article publishes only group aggregates (Table 1: 11/12/7 subjects, mean age 61.7/79.6/60 years, sex 7:4, 5:7 and 2:5) and the deposited KEY_AH.xlsx maps sample numbers to clinical groups only, so characteristics[age] and characteristics[sex] are 'not available' on every row.",
+    "Precursor and fragment mass tolerances are 'not available': the search was DIA-NN 1.8 library-free, which sets them internally, and no manuscript sentence, PRIDE protocol or deposited parameter file states them (files.json 'search_parameter_files': []). For the same reason `parse_sdrf convert-openms` rejects the file ('Cannot read precursor mass tolerance: not available'); the 2.0.0 templates accept the reserved word.",
+    "Sample number 14908 (DC) has only one deposited run (14908.raw) although the Methods say each sample was analysed in three technical replicas; the two further replicates are not in the deposit. Its comment[technical replicate] is 1.",
+    "Runs 15682_1_x/2_x/3_x and 15688_1_x/2_x/3_x carry an _x suffix and, like 15887_3.raw, they are absent from the deposited DIA-NN pg/pr matrices (81 of 88 runs quantified, evidence/pg_matrix_header.txt); all 88 deposited raw files are nevertheless annotated, each as a technical replicate of its sample number.",
+    "No ontology term exists in MONDO, EFO, DOID or NCIT for 'post-vitrectomy cataract' (OLS search: no match), so characteristics[disease] carries the parent 'cataract' (MONDO:0005129) on those 19 rows and the study arm name is carried by characteristics[sample group] and factor value[sample group].",
+    "The manuscript section that describes collection of the two surgical sample types (anterior capsule and phaco cassette) does not describe the aqueous-humour draw itself; the aqueous-humour identity of this deposit rests on the article title, the Results sentence 'In total, 1639 proteins were identified in aqueous humor samples', the deposited key file KEY_AH.xlsx (sheet1 B1 = 'AH') and the parallel deposits PXD045547/PXD045557.",
+    "The community-repository lookup of an existing SDRF for PXD045554 failed (sdrf-tools curated: HTTP 403 rate limit exceeded), so no existing annotation could be audited; the request already specified 'reannotate'."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[precursor mass tolerance]",
+      "reason": "DIA-NN 1.8 library-free was run without a stored parameter export, so the precursor and fragment tolerances the search actually used are unknown; writing a number would be invention.",
+      "candidate_sources": "a DIA-NN log/report or .diann-params file from the authors (not deposited); manuscript Methods 2.4 and the PRIDE dataProcessingProtocol"
+    },
+    {
+      "column": "characteristics[organism part]",
+      "reason": "The PRIDE dropdown says 'Eye' (BTO:0000439) while the title, the Results and the deposited key file identify aqueous humour; the aqueous-humour collection procedure is not spelled out in the Methods.",
+      "candidate_sources": "KEY_AH.xlsx sheet1 (cell B1 'AH'); manuscript title and Results 3.1; PRIDE title"
+    },
+    {
+      "column": "characteristics[age]",
+      "reason": "Only group means are published, so no per-sample age can be written; the sex/age of individual sample numbers could in principle be recovered from the authors' clinical questionnaire.",
+      "candidate_sources": "Table 1 (pmc11642120.xml, jcm-13-07287-t001); authors' clinical questionnaire (not deposited)"
+    }
+  ]
+}

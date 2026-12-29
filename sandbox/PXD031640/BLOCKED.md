@@ -1,0 +1,16 @@
+# PXD031640
+
+## Final status: blocked (draft, do not use)
+Organism part unknown for iPSC astrocytes (rules blocker). To unblock: a curation decision on organism part. No review was run.
+
+28 rows, hiPSC-derived astrocytes, 3 control (A81-A83) and 3 schizophrenia (A84-A86) samples, 3 fractions, plus QCA pool runs.
+
+Status: blocked, not reviewed. Files: .sdrf.tsv, .evidence.json, .validation.txt, .provenance.json.
+
+## Caveats
+
+- rules BLOCKER: organism part 'not available' (cell culture); needs curation.
+- Data files are .raw folders inside one 73 GB RAR; comment[file uri] points to the archive.
+- A81- runs treated as re-injections of A81; QCA treated as pooled QC; scouting run A81_SC left out. All three are inferences from names/headers.
+- Methods partly from the bioRxiv preprint; donors and cell lines not linked (Suppl Table 1 not retrieved).
+- No tolerances stated, so parse_sdrf convert-openms fails on 'not available'.

@@ -1,0 +1,14 @@
+# PXD016596 annotation blocked
+
+PXD016596 (Analysis of EYA3 phosphorylation by Src kinase, Int J Mol Sci 2019, DOI 10.3390/ijms20246307, PMID 31847183) is an in vitro study of recombinant 6xHis-EYA3 (WT and D311N, E. coli BL21(DE3)RIL) phosphorylated by GST-v-Src with ATP, plus an EYA3 autodephosphorylation time course. It has 17 deposited raw files (16 `.RAW` + 1 `.raw`) and one PD `.msf` (`OR9_20150907_..._forSeracetylation.msf`, from `OR9_20150907_ACL_AI_4_Eya3WT_ATP_0h_repeat1_forSeracetylation.raw`). The paper's section 4.13 lists PXD016596 among five PX identifiers, so the link is correct. The file list is in `/home/claude/hr1/scratch/PXD016596/px_rawfiles.txt`.
+
+The run -> sample key and the acquisition type of each run are not stated:
+- **File names are the only per-run evidence.** They carry fragments such as `WTEya3` / `D311NEya3`, `Src_ATP_0h/2h/4h`, `2honSrc2honWT`, `nokinase`, `Fig2c` / `Fig2e` / `FigS6`, `lowenergy` / `highenergy` / `higher`, `complex`, `50uL`, `35000` and `rpt`. Reaction composition for the `onSrc` / `2honWT` / `_rpt_` runs cannot be derived from them without guessing.
+- **Mixed acquisition types.** The Fig 2 runs read like native (intact-protein) MS and the Fig 3 / seracetylation runs like chymotrypsin nLC-MS/MS. The PX record only says "Thermo Fisher Scientific instrument model". No raw header was readable, so the instrument (the paper mentions Orbitrap Exactive Plus EMR for native MS and an LTQ-Orbitrap for nLC-MS/MS) cannot be assigned per file.
+- **Methods text.** The MS Methods text (enzyme, reduction/alkylation, search modifications) was not recovered: the MDPI page returned only a summary, and sections 4.7-4.13 do not contain the MS acquisition details.
+- **Deposited search output.** Only one `.msf` is deposited, for one run. It could not be read here.
+- **Sample identity.** Samples are recombinant human EYA3 expressed in E. coli, with no cell line or tissue, so organism, organism part and disease have no clean stated value without a curation decision.
+
+**Evidence checked:** ProteomeCentral PROXI full record (file list, history, publications; the saved list above); MDPI full text (summary of Methods only, no file names, no Fig S6 legend); PRIDE FTP folder listing (`https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/12/PXD016596/`, upstream connection failure twice); Europe PMC and the PMC render (rate limited or fetch failed). Raw headers and the `.msf` were not read. The blocked status therefore also reflects tooling gaps, not only missing evidence.
+
+**To unblock:** (1) the run -> sample/reaction table from the authors or the paper's supplement (including Fig S6 energy settings); (2) the MS Methods (instrument and acquisition per file); (3) the raw-file header of one Thermo `.RAW` per acquisition type, and the `.msf` workflow XML (enzyme, modifications). Retrying the PRIDE FTP listing when the browser can reach it may supply some of this.

@@ -1,0 +1,6 @@
+# PXD010054 — candidate SDRF
+
+The [PRIDE project](https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD010054) lists ten RAW files, `P17071_F1.raw` through `P17071_F10.raw`. The [paper](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6989132/fullTextXML) reports one TMT pool from three biological replicates of each of P-8, 400g, and 1600g; it lists nine TMT reagents in the same sentence, followed by “respectively,” and says the labeled peptides were separated into ten fractions. The SDRF therefore has nine channel rows per fraction (90 total). TMT131 has no assigned sample and is omitted.
+
+The paper explicitly reports trypsin digestion, HCD, high-pH reversed-phase fractionation, and 20 ppm/0.1 Da Mascot tolerances. `sdrf-tools reconcile` warns that the PRIDE project summary omits trypsin, but the paper Methods supplies it. Species uses the current NCBITaxon name *Lactiplantibacillus plantarum*. The specific replicate order within each strain follows the channel order in the paper’s “respectively” statement; no separate sample key was found.
+The five search modifications in the paper are now encoded as separate repeated `comment[modification parameters]` columns. The controlled name `TMT6plex` (UNIMOD:737) describes the chemistry also used by the paper’s TMT 10plex reagents.

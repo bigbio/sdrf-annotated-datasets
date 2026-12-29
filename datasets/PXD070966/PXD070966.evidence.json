@@ -1,0 +1,910 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD070966.sdrf.tsv",
+  "dataset": "PXD070966",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD070966 (copy: evidence/pride.json)"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/10/PXD070966/ (file list: evidence/files.json)"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "PMID 43140967, PMC13834974, doi:10.1016/j.isci.2026.118295 (copy: evidence/manuscript.txt)"
+    },
+    {
+      "id": "rawqc",
+      "kind": "raw-file",
+      "location": "headers of the 120 deposited .raw files, read by prideQC and summarised in PXD070966.sheet.md, section 'Raw-file QC (prideQC)'"
+    },
+    {
+      "id": "cellosaurus-thp1",
+      "kind": "ontology",
+      "location": "https://api.cellosaurus.org/cell-line/CVCL_0006 (THP-1)"
+    },
+    {
+      "id": "cellosaurus-blaer1",
+      "kind": "ontology",
+      "location": "https://api.cellosaurus.org/cell-line/CVCL_VQ57 (BLaER1)"
+    },
+    {
+      "id": "unimod",
+      "kind": "ontology",
+      "location": "https://www.unimod.org/obo/unimod.obo"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4 (PSI-MS, UBERON, CL, PRIDE, MONDO labels and accessions)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "SDRF-Proteomics spec 2.0.0: ${SDRF_SKILLS_ROOT}/spec/sdrf-proteomics/TERMS.tsv and sdrf-templates/templates.yaml"
+    }
+  ],
+  "claims": [
+    {
+      "location": "characteristics[sample type], rows 1-120",
+      "value": "study sample",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "The deposit declares no control, blank, calibration, reference, pooled or single-cell arm and every run is a study sample:",
+      "locators": {
+        "pride": "projectDescription and sampleProcessingProtocol; no sample-type/control declaration in the record",
+        "manuscript": "Methods, 'For proteomics, each macrophage cell type was stimulated with 10 ng/mL of IFN\u03b3 ... or non-stimulated condition was used as a control.'"
+      }
+    },
+    {
+      "location": "characteristics[organism], rows 1-120",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "cellosaurus-thp1"
+      ],
+      "evidence": "Record: organisms = Homo sapiens (NEWT:9606). The Methods use human PBMCs (STEMCELL #200-0078), BLaER1 (Millipore SCC165) and THP-1 (ATCC TIB-202), all human; Cellosaurus lists both lines as Homo sapiens.",
+      "locators": {
+        "pride": "organisms[0] = NEWT:9606 Homo sapiens (human)",
+        "manuscript": "Methods, cell culture: 'Human PBMCs were purchased from STEMCELL Technologies (#200-0078). ... THP-1 monocytes were purchased from ATCC (#TIB-202)'",
+        "cellosaurus-thp1": "OX   NCBI_TaxID=9606; ! Homo sapiens (Human)"
+      }
+    },
+    {
+      "location": "characteristics[material type], rows 1-120",
+      "value": "cell",
+      "source_ids": [
+        "manuscript",
+        "cellosaurus-thp1",
+        "spec"
+      ],
+      "evidence": "Every sample is cultured cells harvested for proteomics (PBMC-derived macrophages, transdifferentiated BLaER1 and PMA-differentiated THP-1), not tissue or whole organism, so the class is 'cell'; 'cell' is one of the six fixed values the specification allows for material type (tissue, cell, cell line, organism part, whole organism, synthetic). 'cell line' would be wrong for the 40 primary-cell rows and the deposit's dropdown value 'cell culture' is a method, not a material class.",
+      "locators": {
+        "manuscript": "Methods, 'The stimulated cells were harvested in RIPA Lysis and Extraction Buffer ... and processed for sample preparation'; 'For each cell line, we harvested 4 technical replicates for the sample preparation per culture condition'",
+        "cellosaurus-thp1": "CA   Cancer cell line (cultured material)",
+        "spec": "TERMS.tsv row 'material type': values 'fixed: tissue, cell, cell line, organism part, whole organism, synthetic'"
+      },
+      "id": "material-type"
+    },
+    {
+      "location": "characteristics[organism part], rows 1-40",
+      "value": "bone marrow",
+      "source_ids": [
+        "cellosaurus-blaer1",
+        "pride"
+      ],
+      "evidence": "BLaER1 is a cell line, so the organism part is its tissue of origin: Cellosaurus CVCL_VQ57 records 'Derived from site: In situ; Bone marrow; UBERON=UBERON_0002371'. The record's dropdown values ('Macrophage' CL:0000235, 'Cell culture' BTO:0000214) are not organism parts and were rejected.",
+      "locators": {
+        "cellosaurus-blaer1": "CC   Derived from site: In situ; Bone marrow; UBERON=UBERON_0002371.",
+        "pride": "organismParts = [CL:0000235 Macrophage, BTO:0000214 Cell culture]"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "cellosaurus-blaer1",
+            "locator": "CC Derived from site",
+            "value": "bone marrow"
+          },
+          {
+            "source_id": "pride",
+            "locator": "organismParts",
+            "value": "cell culture"
+          }
+        ],
+        "chosen": "bone marrow",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "cell culture"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "Sample-class rule: for a declared cell line the organism part is the line's tissue of origin, and 'cell culture' is a culture method, not an anatomical part."
+      }
+    },
+    {
+      "location": "characteristics[organism part], rows 41-120",
+      "value": "blood",
+      "source_ids": [
+        "manuscript",
+        "cellosaurus-thp1",
+        "pride"
+      ],
+      "evidence": "Rows 41-80 are macrophages differentiated from human peripheral blood mononuclear cells (STEMCELL #200-0078), i.e. blood (UBERON:0000178); rows 81-120 are the THP-1 line, whose Cellosaurus record gives Tissue: Blood. The record's 'cell culture' dropdown was rejected again.",
+      "locators": {
+        "manuscript": "Methods, 'Human PBMCs were purchased from STEMCELL Technologies (#200-0078). Fresh PBMCs ... cultured ... to differentiate into PBMC-derived macrophages, M(PBMC), for 7 days.'",
+        "cellosaurus-thp1": "Tissue: Blood",
+        "pride": "organismParts = [CL:0000235 Macrophage, BTO:0000214 Cell culture]"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "manuscript",
+            "locator": "Methods, cell culture",
+            "value": "peripheral blood mononuclear cells"
+          },
+          {
+            "source_id": "cellosaurus-thp1",
+            "locator": "Cellosaurus CVCL_0006, Tissue",
+            "value": "Blood"
+          },
+          {
+            "source_id": "pride",
+            "locator": "organismParts",
+            "value": "cell culture"
+          }
+        ],
+        "chosen": "blood",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "cell culture"
+          },
+          {
+            "source_id": "manuscript",
+            "value": "peripheral blood mononuclear cells"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "Both accepted sources name blood as the anatomical source; the record's 'cell culture' is a method, and 'peripheral blood mononuclear cells' is the cell population, not the part."
+      }
+    },
+    {
+      "location": "characteristics[cell type], rows 1-120",
+      "value": "macrophage",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "All three preparations are macrophages or macrophage-like cells: the record declares CL:0000235 macrophage, and the Methods describe differentiation into M(PBMC), M(BLaER1) and M(THP-1).",
+      "locators": {
+        "pride": "organismParts[0] = CL:0000235 Macrophage",
+        "manuscript": "Methods, '... to differentiate into PBMC-derived macrophages, M(PBMC)'; '... to induce transdifferentiation into macrophage-like cells, M(BLaER1)'; '... differentiated into THP-1 macrophage-like cells, M(THP-1)'",
+        "ols": "CL:0000235 = macrophage"
+      }
+    },
+    {
+      "location": "characteristics[cellosaurus name], rows 1-40",
+      "value": "BLaER1",
+      "source_ids": [
+        "manuscript",
+        "cellosaurus-blaer1"
+      ],
+      "evidence": "The Cellosaurus identifier name of the line used for the BLaER1 arm is BLaER1 (CVCL_VQ57); the manuscript's reagent table names the same line (Millipore Sigma SCC165). With characteristics[cell line] omitted this column carries the human-readable line identity next to characteristics[cellosaurus accession].",
+      "locators": {
+        "manuscript": "Methods, Reagent or Resource table: 'BLaER1 | Millipore Sigma | Cat#SCC165'",
+        "cellosaurus-blaer1": "Cellosaurus CVCL_VQ57, name-list: type identifier, value BLaER1"
+      }
+    },
+    {
+      "location": "characteristics[cellosaurus name], rows 81-120",
+      "value": "THP-1",
+      "source_ids": [
+        "manuscript",
+        "cellosaurus-thp1"
+      ],
+      "evidence": "The Cellosaurus identifier name of the line used for the THP-1 arm is THP-1 (CVCL_0006), the same line the manuscript's reagent table names (ATCC TIB-202). 'THP1' (the run-name spelling) is a Cellosaurus synonym, not the identifier name.",
+      "locators": {
+        "manuscript": "Methods, Reagent or Resource table: 'THP-1 | ATCC | Cat#TIB-202'",
+        "cellosaurus-thp1": "Cellosaurus CVCL_0006, name-list: type identifier, value THP-1 (synonyms THP1, THP 1, THPI)"
+      }
+    },
+    {
+      "location": "characteristics[cellosaurus name], rows 41-80",
+      "value": "not available",
+      "source_ids": [
+        "manuscript",
+        "spec"
+      ],
+      "evidence": "The M(PBMC) arm is differentiated from primary human PBMCs from four donors (STEMCELL #200-0078), not from an established line, so there is no Cellosaurus entry and no Cellosaurus name; 'not available' is a permitted value for characteristics[cellosaurus name] (TERMS.tsv allow_not_available=true), unlike characteristics[cell line], where both sentinels are forbidden.",
+      "locators": {
+        "manuscript": "Methods, 'Human PBMCs were purchased from STEMCELL Technologies (#200-0078) ... to differentiate into PBMC-derived macrophages, M(PBMC)'",
+        "spec": "TERMS.tsv row 'cellosaurus name': allow_not_available=true, allow_not_applicable=false"
+      }
+    },
+    {
+      "location": "characteristics[cellosaurus accession], rows 1-40",
+      "value": "CVCL_VQ57",
+      "source_ids": [
+        "cellosaurus-blaer1"
+      ],
+      "evidence": "Cellosaurus accession of BLaER1 (cell line origin: RCH-ACV derived).",
+      "locators": {
+        "cellosaurus-blaer1": "AC   CVCL_VQ57"
+      }
+    },
+    {
+      "location": "characteristics[cellosaurus accession], rows 81-120",
+      "value": "CVCL_0006",
+      "source_ids": [
+        "cellosaurus-thp1"
+      ],
+      "evidence": "Cellosaurus accession of THP-1.",
+      "locators": {
+        "cellosaurus-thp1": "Cellosaurus: THP-1 (CVCL_0006)"
+      }
+    },
+    {
+      "location": "characteristics[cellosaurus accession], rows 41-80",
+      "value": "not available",
+      "source_ids": [
+        "manuscript",
+        "spec"
+      ],
+      "evidence": "No Cellosaurus accession exists for these rows (primary PBMC-derived macrophages, no cell line). 'not available' is the sentinel TERMS.tsv permits for this column (allow_not_available=true, allow_not_applicable=false), so it is used instead of 'not applicable'.",
+      "locators": {
+        "manuscript": "Methods, 'Human PBMCs were purchased from STEMCELL Technologies (#200-0078)'",
+        "spec": "TERMS.tsv row 'cellosaurus accession': allow_not_available=true, allow_not_applicable=false"
+      }
+    },
+    {
+      "location": "characteristics[cell model], rows 1-40",
+      "value": "BLaER1",
+      "source_ids": [
+        "pride-files",
+        "manuscript"
+      ],
+      "evidence": "Run names '03_YN_BLaER1-...' and Methods: M(BLaER1) derived from BLaER1 by C/EBP\u03b1 transdifferentiation.",
+      "locators": {
+        "pride-files": "deposited run names of rows 1-40",
+        "manuscript": "Methods, cell culture and 'For proteomics, each macrophage cell type was stimulated with 10 ng/mL of IFN\u03b3 ... or IL-4'"
+      }
+    },
+    {
+      "location": "characteristics[cell model], rows 41-80",
+      "value": "PBMC",
+      "source_ids": [
+        "pride-files",
+        "manuscript"
+      ],
+      "evidence": "Run names '03_YN_PBMC-...' and Methods: M(PBMC) derived from human PBMCs with M-CSF.",
+      "locators": {
+        "pride-files": "deposited run names of rows 41-80",
+        "manuscript": "Methods, cell culture and 'For proteomics, each macrophage cell type was stimulated with 10 ng/mL of IFN\u03b3 ... or IL-4'"
+      }
+    },
+    {
+      "location": "characteristics[cell model], rows 81-120",
+      "value": "THP-1",
+      "source_ids": [
+        "pride-files",
+        "manuscript"
+      ],
+      "evidence": "Run names '03_YN_THP1-...' and Methods: M(THP-1) derived from THP-1 monocytes with PMA.",
+      "locators": {
+        "pride-files": "deposited run names of rows 81-120",
+        "manuscript": "Methods, cell culture and 'For proteomics, each macrophage cell type was stimulated with 10 ng/mL of IFN\u03b3 ... or IL-4'"
+      }
+    },
+    {
+      "location": "characteristics[biological replicate], rows 1-120",
+      "value": "1-4 per model/condition/time group (3-6 for the PBMC donor series D3-D6)",
+      "source_ids": [
+        "pride-files",
+        "manuscript"
+      ],
+      "evidence": "The replicate index of each run is the last token of its file name: '_1'..'_4' for the cell-line series and 'D3'..'D6' for the four PBMC donors, written as the integers 3-6. Each group therefore has n=4, matching 'N = 4 per group' in the figure legends. The Methods sentence 'For each cell line, we harvested 4 technical replicates for the sample preparation per culture condition' calls the same four preparations technical replicates, while the Figure 5/6 legends, the Results ('replicates (n = 4) per cell type') and the per-protein ANOVA with N = 4 per group treat them as replicates of the group. They are four separately prepared cultures (no reinjection of one digest is deposited: 120 raw files = 30 groups x 4), so they are four biological samples recorded as characteristics[biological replicate] 1-4, and comment[technical replicate] is left out rather than filled with a placeholder.",
+      "locators": {
+        "pride-files": "run names 03_YN_<model>-<condition>_<time>_(1|2|3|4|D3|D4|D5|D6).raw",
+        "manuscript": "Figure 5 and 6 legends: 'The value was calculated using the average of 4 biological replicates in each cell type' and 'N = 4 per group'"
+      }
+    },
+    {
+      "location": "characteristics[individual], rows 41-80",
+      "value": "D3, D4, D5, D6",
+      "source_ids": [
+        "pride-files",
+        "manuscript"
+      ],
+      "evidence": "The four M(PBMC) replicates are four different blood donors, named in the run names (D3-D6); the paper calls them 'the 4 donor-derived M(PBMC)'.",
+      "locators": {
+        "pride-files": "run names 03_YN_PBMC-<condition>_<time>_D3.raw ... _D6.raw",
+        "manuscript": "Results: 'In contrast to the 4 donor-derived M(PBMC) that vary within and between time points'"
+      }
+    },
+    {
+      "location": "characteristics[individual], rows 1-40 and 81-120",
+      "value": "not applicable",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "The cell-line arms come from a single culture of one line per condition; no individual (donor) applies.",
+      "locators": {
+        "manuscript": "Methods, 'For each cell line, we harvested 4 technical replicates for the sample preparation per culture condition'"
+      }
+    },
+    {
+      "location": "characteristics[disease], rows 1-40",
+      "value": "Childhood B acute lymphoblastic leukemia",
+      "source_ids": [
+        "cellosaurus-blaer1",
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "A cell line keeps its line's disease: Cellosaurus CVCL_VQ57 lists 'Childhood B acute lymphoblastic leukemia' (B-ALL with t(1;19) E2A-PBX1), which the introduction's 'B cell leukemia cell line, BLaER1' agrees with. The record declares no disease.",
+      "locators": {
+        "cellosaurus-blaer1": "disease-list[0].label = Childhood B acute lymphoblastic leukemia (evidence/cellosaurus_CVCL_VQ57.json)",
+        "manuscript": "Introduction: 'the B cell leukemia cell line, BLaER1'",
+        "pride": "diseases = []"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "cellosaurus-blaer1",
+            "locator": "disease-list",
+            "value": "Childhood B acute lymphoblastic leukemia"
+          },
+          {
+            "source_id": "pride",
+            "locator": "diseases",
+            "value": "not declared"
+          }
+        ],
+        "chosen": "Childhood B acute lymphoblastic leukemia",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "not declared"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "Sample-class rule: for a declared cell line the disease is a property of the line, and the curated Cellosaurus entry is the source; the deposit declares none."
+      }
+    },
+    {
+      "location": "characteristics[disease], rows 81-120",
+      "value": "Childhood acute monocytic leukemia",
+      "source_ids": [
+        "cellosaurus-thp1",
+        "manuscript"
+      ],
+      "evidence": "Cellosaurus CVCL_0006 lists 'Childhood acute monocytic leukemia' (and 'Acute monoblastic/monocytic leukemia'); the introduction's 'THP-1, derived from a patient with acute monocytic leukemia' names the same disease, so the sources agree and the Cellosaurus wording is used.",
+      "locators": {
+        "cellosaurus-thp1": "disease-list[0].label = Childhood acute monocytic leukemia (evidence/cellosaurus_CVCL_0006.json)",
+        "manuscript": "Introduction: 'THP-1, derived from a patient with acute monocytic leukemia'"
+      }
+    },
+    {
+      "location": "characteristics[disease], rows 41-80",
+      "value": "not available",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "Neither the deposit nor the paper states the health status of the four PBMC donors (the cells are a commercial leukopak preparation), so no disease value can be asserted.",
+      "locators": {
+        "manuscript": "Methods: 'Human PBMCs were purchased from STEMCELL Technologies (#200-0078)' - no donor clinical information",
+        "pride": "diseases = []"
+      }
+    },
+    {
+      "location": "characteristics[age], rows 1-40",
+      "value": "8Y",
+      "source_ids": [
+        "cellosaurus-blaer1"
+      ],
+      "evidence": "Age of the BLaER1 cell line's donor of origin, from Cellosaurus CVCL_VQ57 ('AG   8Y'). For a cell line this is the only age the sources give.",
+      "locators": {
+        "cellosaurus-blaer1": "AG   8Y"
+      }
+    },
+    {
+      "location": "characteristics[age], rows 81-120",
+      "value": "1Y",
+      "source_ids": [
+        "cellosaurus-thp1"
+      ],
+      "evidence": "Age of the THP-1 cell line's donor of origin: Cellosaurus CVCL_0006 'Age: 1Y, Sex: Male'.",
+      "locators": {
+        "cellosaurus-thp1": "Age: 1Y, Sex: Male"
+      }
+    },
+    {
+      "location": "characteristics[age], rows 41-80",
+      "value": "not available",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "The four PBMC donors' ages are not given in the deposit or the paper.",
+      "locators": {
+        "manuscript": "Methods: 'Human PBMCs were purchased from STEMCELL Technologies (#200-0078)'"
+      }
+    },
+    {
+      "location": "characteristics[sex], rows 1-40",
+      "value": "female",
+      "source_ids": [
+        "cellosaurus-blaer1"
+      ],
+      "evidence": "Cellosaurus CVCL_VQ57: 'SX   Female'.",
+      "locators": {
+        "cellosaurus-blaer1": "SX   Female"
+      }
+    },
+    {
+      "location": "characteristics[sex], rows 81-120",
+      "value": "male",
+      "source_ids": [
+        "cellosaurus-thp1"
+      ],
+      "evidence": "Cellosaurus CVCL_0006: 'Sex: Male'.",
+      "locators": {
+        "cellosaurus-thp1": "Age: 1Y, Sex: Male"
+      }
+    },
+    {
+      "location": "characteristics[sex], rows 41-80",
+      "value": "not available",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "The PBMC donors' sex is not given in the deposit or the paper.",
+      "locators": {
+        "manuscript": "Methods: 'Human PBMCs were purchased from STEMCELL Technologies (#200-0078)'"
+      }
+    },
+    {
+      "location": "characteristics[stimulation], rows 1-12, 41-52 and 81-92",
+      "value": "IFN-gamma",
+      "source_ids": [
+        "manuscript",
+        "pride-files"
+      ],
+      "evidence": "Methods: 'each macrophage cell type was stimulated with 10 ng/mL of IFN\u03b3 (R&D systems, #285-IF-100) ... for 6, 24, or 48 h'; run names use the token 'IFNg'.",
+      "locators": {
+        "manuscript": "Methods, cell culture / proteomics stimulation paragraph; Introduction of Figure 5 legend ('Unstimulated as a control, and 6, 24, and 48 h for IFN-\u03b3 stimulation')",
+        "pride-files": "deposited run names of rows 1-12, 41-52 and 81-92"
+      }
+    },
+    {
+      "location": "characteristics[stimulation], rows 13-24, 53-64 and 93-104",
+      "value": "IL-4",
+      "source_ids": [
+        "manuscript",
+        "pride-files"
+      ],
+      "evidence": "Methods: '... or IL-4 (Peprotech, #200-04) for 6, 24, or 48 h'; run names use the token 'IL-4'.",
+      "locators": {
+        "manuscript": "Methods, cell culture / proteomics stimulation paragraph; Introduction of Figure 5 legend ('Unstimulated as a control, and 6, 24, and 48 h for IFN-\u03b3 stimulation')",
+        "pride-files": "deposited run names of rows 13-24, 53-64 and 93-104"
+      }
+    },
+    {
+      "location": "characteristics[stimulation], rows 25-40, 65-80 and 105-120",
+      "value": "untreated",
+      "source_ids": [
+        "manuscript",
+        "pride-files"
+      ],
+      "evidence": "Methods: 'or non-stimulated condition was used as a control'; run names use the token 'untreated'.",
+      "locators": {
+        "manuscript": "Methods, cell culture / proteomics stimulation paragraph; Introduction of Figure 5 legend ('Unstimulated as a control, and 6, 24, and 48 h for IFN-\u03b3 stimulation')",
+        "pride-files": "deposited run names of rows 25-40, 65-80 and 105-120"
+      }
+    },
+    {
+      "location": "characteristics[stimulation time], rows 25-28, 65-68 and 105-108",
+      "value": "0 h",
+      "source_ids": [
+        "manuscript",
+        "pride-files"
+      ],
+      "evidence": "Harvest time after stimulation, '_0h' token of the run names; the Methods state stimulation for '6, 24, or 48 h' with the non-stimulated (0 h) control harvested in parallel.",
+      "locators": {
+        "manuscript": "Methods: '... for 6, 24, or 48 h, or non-stimulated condition was used as a control'; Figure 5 legend: 'Unstimulated as a control, and 6, 24, and 48 h for IFN-\u03b3 stimulation'",
+        "pride-files": "deposited run names of rows 25-28, 65-68 and 105-108 (token '0h')"
+      }
+    },
+    {
+      "location": "characteristics[stimulation time], rows 9-12, 21-24, 37-40, 49-52, 61-64, 77-80, 89-92, 101-104 and 117-120",
+      "value": "6 h",
+      "source_ids": [
+        "manuscript",
+        "pride-files"
+      ],
+      "evidence": "Harvest time after stimulation, '_6h' token of the run names; the Methods state stimulation for '6, 24, or 48 h' with the non-stimulated (0 h) control harvested in parallel.",
+      "locators": {
+        "manuscript": "Methods: '... for 6, 24, or 48 h, or non-stimulated condition was used as a control'; Figure 5 legend: 'Unstimulated as a control, and 6, 24, and 48 h for IFN-\u03b3 stimulation'",
+        "pride-files": "deposited run names of rows 9-12, 21-24, 37-40, 49-52, 61-64, 77-80, 89-92, 101-104 and 117-120 (token '6h')"
+      }
+    },
+    {
+      "location": "characteristics[stimulation time], rows 1-4, 13-16, 29-32, 41-44, 53-56, 69-72, 81-84, 93-96 and 109-112",
+      "value": "24 h",
+      "source_ids": [
+        "manuscript",
+        "pride-files"
+      ],
+      "evidence": "Harvest time after stimulation, '_24h' token of the run names; the Methods state stimulation for '6, 24, or 48 h' with the non-stimulated (0 h) control harvested in parallel.",
+      "locators": {
+        "manuscript": "Methods: '... for 6, 24, or 48 h, or non-stimulated condition was used as a control'; Figure 5 legend: 'Unstimulated as a control, and 6, 24, and 48 h for IFN-\u03b3 stimulation'",
+        "pride-files": "deposited run names of rows 1-4, 13-16, 29-32, 41-44, 53-56, 69-72, 81-84, 93-96 and 109-112 (token '24h')"
+      }
+    },
+    {
+      "location": "characteristics[stimulation time], rows 5-8, 17-20, 33-36, 45-48, 57-60, 73-76, 85-88, 97-100 and 113-116",
+      "value": "48 h",
+      "source_ids": [
+        "manuscript",
+        "pride-files"
+      ],
+      "evidence": "Harvest time after stimulation, '_48h' token of the run names; the Methods state stimulation for '6, 24, or 48 h' with the non-stimulated (0 h) control harvested in parallel.",
+      "locators": {
+        "manuscript": "Methods: '... for 6, 24, or 48 h, or non-stimulated condition was used as a control'; Figure 5 legend: 'Unstimulated as a control, and 6, 24, and 48 h for IFN-\u03b3 stimulation'",
+        "pride-files": "deposited run names of rows 5-8, 17-20, 33-36, 45-48, 57-60, 73-76, 85-88, 97-100 and 113-116 (token '48h')"
+      }
+    },
+    {
+      "location": "assay name, rows 1-120",
+      "value": "file stem of comment[data file]",
+      "source_ids": [
+        "pride-files",
+        "spec"
+      ],
+      "evidence": "One assay per deposited run; the assay name is the run's file stem without the extension, as `sdrf-tools build` derives it.",
+      "locators": {
+        "pride-files": "the 120 deposited .raw file names",
+        "spec": "SDRF-Proteomics: assay name identifies the MS run"
+      }
+    },
+    {
+      "location": "comment[data file], rows 1-120",
+      "value": "the 120 deposited raw file names",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "Every comment[data file] value is a run file of the deposit, one row per file, single-shot (no fractions).",
+      "locators": {
+        "pride-files": "files[0..119] of evidence/files.json"
+      }
+    },
+    {
+      "location": "technology type, rows 1-120",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "LC-MS/MS on an Orbitrap Exploris 480 (Methods) and the record's mass-spectrometry metadata.",
+      "locators": {
+        "manuscript": "Methods, LC-MS/MS: 'The peptides were analyzed using an Orbitrap Exploris 480 mass spectrometer fronted with an EASY-Spray ion source'",
+        "pride": "instruments = MS:1003028 Orbitrap Exploris 480; softwares = MS:1000650 Proteome Discoverer"
+      }
+    },
+    {
+      "location": "comment[instrument], rows 1-120",
+      "value": "NT=Orbitrap Exploris 480;AC=MS:1003028",
+      "source_ids": [
+        "rawqc",
+        "manuscript",
+        "pride",
+        "ols"
+      ],
+      "evidence": "All three sources agree: the deposited RAW headers report 'Orbitrap Exploris 480' for 120/120 runs, the Methods name the same instrument, and the record's instrument dropdown is MS:1003028. No disagreement to record.",
+      "locators": {
+        "rawqc": "Raw-file QC (prideQC) table: instrument model = Orbitrap Exploris 480, 120/120 runs, observed",
+        "manuscript": "Methods: 'The peptides were analyzed using an Orbitrap Exploris 480 mass spectrometer'",
+        "pride": "instruments[0] = MS:1003028 Orbitrap Exploris 480",
+        "ols": "MS:1003028 = Orbitrap Exploris 480"
+      }
+    },
+    {
+      "location": "comment[proteomics data acquisition method], rows 1-120",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "rawqc"
+      ],
+      "evidence": "The record declares PRIDE:0000627 Data-dependent acquisition; the Methods describe a DDA method (MS2 resolution 30K, isolation window 1.2 m/z, AGC target standard, NCE 26%) and prideQC infers DDA for all 120 runs. The SDRF carries a label-free MS1 quantification, so this is not DIA.",
+      "locators": {
+        "pride": "experimentTypes[0] = PRIDE:0000627 Data-dependent acquisition",
+        "manuscript": "Methods, LC-MS/MS: 'MS2 resolution set to 30K, isolation window was 1.2 m/z, AGC target was standard ... normalized HCD collision energy was 26%'",
+        "rawqc": "Acquisition method (inferred): Data-dependent acquisition, 120 runs"
+      }
+    },
+    {
+      "location": "comment[dissociation method], rows 1-120",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "rawqc",
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "The deposited RAW headers report beam-type CID (MS:1000422, i.e. HCD) for 120/120 runs and the Methods describe HCD fragmentation; the method is not ambiguous.",
+      "locators": {
+        "rawqc": "Raw-file QC (prideQC) table: dissociation = beam-type collision-induced dissociation (MS:1000422), 120/120 runs, observed",
+        "manuscript": "Methods, LC-MS/MS: 'normalized HCD collision energy was 26%'",
+        "ols": "MS:1000422 = beam-type collision-induced dissociation (HCD)"
+      }
+    },
+    {
+      "location": "comment[collision energy], rows 1-120",
+      "value": "26 NCE",
+      "source_ids": [
+        "manuscript",
+        "rawqc"
+      ],
+      "evidence": "Methods: 'normalized HCD collision energy was 26%'; the deposited RAW headers give 26 eV for all 120 runs. The same setting, written in the NCE unit the term allows.",
+      "locators": {
+        "manuscript": "Methods, LC-MS/MS: 'normalized HCD collision energy was 26%'",
+        "rawqc": "Raw-file QC (prideQC) table: collision energy = 26 eV, 120/120 runs, observed"
+      }
+    },
+    {
+      "location": "comment[precursor mass tolerance], rows 1-120",
+      "value": "10 ppm",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "Stated search setting: 'The precursor tolerance was set to 10 ppm and the fragment tolerance window to 0.6 Da.' The PRIDE data-processing protocol repeats it. The prideQC suggested 22.1 ppm is measured instrument precision, not the search tolerance, and was not used.",
+      "locators": {
+        "manuscript": "Data processing / Methods: 'The precursor tolerance was set to 10 ppm and the fragment tolerance window to 0.6 Da.'",
+        "pride": "dataProcessingProtocol: 'The precursor tolerance was set to 10 ppm and the fragment tolerance window to 0.6 Da.'"
+      }
+    },
+    {
+      "location": "comment[fragment mass tolerance], rows 1-120",
+      "value": "0.6 Da",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "Same sentence, fragment side: 'the fragment tolerance window to 0.6 Da.' Not the prideQC-suggested 4.4 ppm, which is measured mass error.",
+      "locators": {
+        "manuscript": "'The precursor tolerance was set to 10 ppm and the fragment tolerance window to 0.6 Da.'",
+        "pride": "dataProcessingProtocol: '... and the fragment tolerance window to 0.6 Da.'"
+      }
+    },
+    {
+      "location": "comment[cleavage agent details], rows 1-120",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Single enzyme: 'The digestion enzyme was set to trypsin and up to two missed cleavages were allowed.' The samples were digested with the iST kit 'trypsinized for 2 hours'; no second enzyme is documented, so one cleavage-agent column.",
+      "locators": {
+        "manuscript": "Data processing: 'The digestion enzyme was set to trypsin and up to two missed cleavages were allowed.'; sample preparation: 'Lysates were proteolyzed using the iST in-solution digestion kit ... The samples were trypsinized for 2 hours'",
+        "pride": "dataProcessingProtocol: 'The digestion enzyme was set to trypsin and up to two missed cleavages were allowed.'",
+        "ols": "MS:1001251 = Trypsin"
+      }
+    },
+    {
+      "location": "comment[label], rows 1-120",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "rawqc"
+      ],
+      "evidence": "No labelling reagent is named anywhere in the deposit or the Methods, the record has no quantification method, and prideQC found no TMT/iTRAQ reporter ions in any of the 120 runs; the study is described as 'label-free proteomics'.",
+      "locators": {
+        "pride": "quantificationMethods = [] and no labelling reagent in sampleProcessingProtocol",
+        "manuscript": "Results: 'we performed label-free proteomics to understand to what extent the proteomes reflect the metabolic signatures'",
+        "rawqc": "Isobaric reporter ions: 'No reporter-ion signal in any of 120 runs with reporter evidence (TMT6, TMT10, TMT11, TMTpro16, TMTpro18 checked)'"
+      }
+    },
+    {
+      "location": "comment[fraction identifier], rows 1-120",
+      "value": "1",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "One raw file per sample; the deposit contains no fractionation series (no file-name fraction tokens) and the Methods describe single-shot LC-MS/MS injections.",
+      "locators": {
+        "pride-files": "exactly one .raw per sample name; search outputs are one .msf per sample group, e.g. 03_YN_PBMC-IFNg_24hr.msf"
+      }
+    },
+    {
+      "location": "comment[modification parameters], rows 1-120 (first column)",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "unimod"
+      ],
+      "evidence": "Static modification of cysteine: 'cysteine carbamidomethylation as a static modification'. The record's identifiedPTMStrings include 'iodoacetamide derivatized residue' (MOD:00397), the same chemistry.",
+      "locators": {
+        "manuscript": "Data processing: 'Methionine oxidation and N-terminal acetylation were set as dynamic modifications, and cysteine carbamidomethylation as a static modification.'",
+        "pride": "identifiedPTMStrings: MOD:00397 iodoacetamide derivatized residue",
+        "unimod": "UNIMOD:4 Carbamidomethyl, target C"
+      }
+    },
+    {
+      "location": "comment[modification parameters], rows 1-120 (second column)",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "unimod"
+      ],
+      "evidence": "Dynamic modification: 'Methionine oxidation ... set as dynamic'; the record lists MOD:00425 monohydroxylated residue.",
+      "locators": {
+        "manuscript": "Data processing: 'Methionine oxidation and N-terminal acetylation were set as dynamic modifications'",
+        "pride": "identifiedPTMStrings: MOD:00425 monohydroxylated residue",
+        "unimod": "UNIMOD:35 Oxidation, target M"
+      }
+    },
+    {
+      "location": "comment[modification parameters], rows 1-120 (third column)",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "unimod"
+      ],
+      "evidence": "Dynamic modification: 'N-terminal acetylation were set as dynamic'; the record lists MOD:00394 acetylated residue. Written as a protein N-terminal position (PP), not a residue target.",
+      "locators": {
+        "manuscript": "Data processing: 'Methionine oxidation and N-terminal acetylation were set as dynamic modifications'",
+        "pride": "identifiedPTMStrings: MOD:00394 acetylated residue",
+        "unimod": "UNIMOD:1 Acetyl, position Protein N-term"
+      }
+    },
+    {
+      "location": "comment[ms2 mass analyzer], rows 1-120",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "manuscript",
+        "rawqc",
+        "ols"
+      ],
+      "evidence": "MS2 spectra were acquired at 30K resolution in the Orbitrap: 'MS2 resolution set to 30K'; prideQC classifies MS2 resolution as high-resolution for all 120 runs.",
+      "locators": {
+        "manuscript": "Methods, LC-MS/MS: 'MS2 resolution set to 30K, isolation window was 1.2 m/z'",
+        "rawqc": "MS2 resolution: high-resolution (120 runs)",
+        "ols": "MS:1000484 = orbitrap"
+      }
+    },
+    {
+      "location": "comment[sdrf version], rows 1-120",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "New annotation of SDRF-Proteomics 2.0.0; the specification version is not a template version.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc :spec-version: v2.0.0"
+      }
+    },
+    {
+      "location": "comment[sdrf template], rows 1-120",
+      "value": "NT=ms-proteomics;VV=v2.0.0 and NT=human;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Core template ms-proteomics at its released 2.0.0 and human at its released 1.1.0 (templates.yaml latest). The cell-lines template (1.1.0, shipped by both sdrf-pipelines 2.0.0 and this spec bundle) is deliberately NOT activated: it makes characteristics[cell line] a required column, and 40 of the 120 rows are primary PBMC-derived macrophages that have no cell line, while TERMS.tsv forbids both 'not available' and 'not applicable' in that column. The two line identities are instead carried by characteristics[cellosaurus name], characteristics[cellosaurus accession] and characteristics[cell model].",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml: ms-proteomics latest 2.0.0, human latest 1.1.0, cell-lines latest 1.1.0; cell-lines/1.1.0/cell-lines.yaml makes characteristics[cell line] required; TERMS.tsv row 'cell line': allow_not_available=false, allow_not_applicable=false"
+      }
+    },
+    {
+      "location": "comment[sdrf annotation tool], rows 1-120",
+      "value": "NT=sdrf-tools;VV=v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The file was written by `sdrf-tools build` from sdrf-pipelines 2.0.0.",
+      "locators": {
+        "spec": "sdrf-tools build (sdrf-pipelines 2.0.0) wrote the table"
+      }
+    },
+    {
+      "location": "factor value[cell model], rows 1-120",
+      "value": "BLaER1 (rows 1-40), PBMC (rows 41-80), THP-1 (rows 81-120)",
+      "source_ids": [
+        "pride-files",
+        "manuscript"
+      ],
+      "evidence": "The three macrophage preparations are the study's primary comparison ('a comparative analysis between human peripheral blood monocyte cell-derived macrophages and THP-1 and BLaER1 cells'); the factor mirrors characteristics[cell model].",
+      "locators": {
+        "manuscript": "projectDescription and Results; Figure 4A 'each macrophage cell type was differentiated using cytokines or PMA'",
+        "pride-files": "run names carry the model token BLaER1/PBMC/THP1"
+      }
+    },
+    {
+      "location": "factor value[stimulation], rows 1-120",
+      "value": "untreated, IFN-gamma, IL-4",
+      "source_ids": [
+        "manuscript",
+        "pride-files"
+      ],
+      "evidence": "Cytokine stimulation is a compared variable: 'cultured in basal conditions or stimulated with one of two commonly studied cytokines, IFN\u03b3 or IL-4'; the factor mirrors characteristics[stimulation].",
+      "locators": {
+        "manuscript": "projectDescription: '... cultured in basal conditions or stimulated with one of two commonly studied cytokines, IFN\u03b3 or IL-4'; Methods, stimulation paragraph",
+        "pride-files": "run names carry the token IFNg / IL-4 / untreated"
+      }
+    },
+    {
+      "location": "factor value[stimulation time], rows 1-120",
+      "value": "0 h, 6 h, 24 h, 48 h",
+      "source_ids": [
+        "manuscript",
+        "pride-files"
+      ],
+      "evidence": "Time after stimulation is a compared variable: 'The time-resolved proteomic signatures presented here revealed that macrophage polarization was not a binary switch'; the factor mirrors characteristics[stimulation time].",
+      "locators": {
+        "manuscript": "Results and Figure 5/6: 'Each macrophage cell type was stimulated and harvested at several time points (Unstimulated as a control, and 6, 24, and 48 h for IFN-\u03b3 stimulation)'",
+        "pride-files": "run names carry the time token 0hr/6hr/24hr/48hr"
+      }
+    }
+  ],
+  "limitations": [
+    "PBMC donor demographics: age, sex and health status of the four M(PBMC) donors (D3-D6) are not stated in the PRIDE record or in the paper, so characteristics[age], [sex] and [disease] are 'not available' for rows 41-80.",
+    "Replicate semantics: the Methods say 'For each cell line, we harvested 4 technical replicates for the sample preparation per culture condition', while the Figure 5/6 legends say 'the average of 4 biological replicates in each cell type' and the PRIDE protocol says 'n=4 replicates per culture condition'. The SDRF records the four replicates of each cell-line group as characteristics[biological replicate] 1-4 and leaves comment[technical replicate] out rather than writing a placeholder 1.",
+    "Deposited search-parameter files were not downloaded: each .msf is 386-693 MB and each .pdResult 6.0-10.6 GB, over the per-file limit. The modification list and the tolerances therefore come from the manuscript Methods and the PRIDE data-processing protocol; the record's identifiedPTMStrings (3 PTMs) match the Methods exactly, but a search parameter the authors set only in Proteome Discoverer would not be visible here.",
+    "The manuscript's supplementary material (Document S1 figures S1-S14, Tables S1-S18 protein lists and the variance-partition metadata of M(PBMC)) could not be retrieved: the Europe PMC supplementaryFiles endpoint returned truncated archives on three attempts and no PMC OA package exists for PMC13834974. No design value in this SDRF depends on those tables - the run names give model, stimulation, time and replicate.",
+    "characteristics[ms2 mass analyzer] and the DIA/DDA call rest on the Methods' 'MS2 resolution set to 30K' plus prideQC's high-resolution MS2 classification; no deposited parameter file was read to confirm the analyser type.",
+    "characteristics[cell line] is omitted from this SDRF (external review finding 1, fixed by its option (a)): TERMS.tsv forbids 'not available' and 'not applicable' in that column, and 40 of the 120 rows are primary PBMC-derived macrophages with no cell line, so no value is legal on every row and no cell may be empty (`parse_sdrf convert-openms` fails on empty cells). The line identity is carried by characteristics[cellosaurus name] (BLaER1 / THP-1), characteristics[cellosaurus accession] (CVCL_VQ57 / CVCL_0006) and characteristics[cell model]. `sdrf-tools structure` is clean as a result.",
+    "Known false positives of `sdrf-tools reconcile` after that omission (exit 1): run_names_name_a_cell_line, disease_on_control_runs and organism_part_from_cultured_material all fire only because the tool exempts a declared characteristics[cell line] and this mixed cell-line/primary file has none (record_reconcile.py: 'These words are only evidence of a problem when the SDRF does not declare the cell line'). The facts behind them are correct: 40 THP-1 run names really are a cell line (organism part = the line's tissue of origin, blood), the 48 'untreated' runs are a stimulus control of a line whose disease is a property of the line, and the record's title does mention cell lines. Re-declaring the column would reintroduce the structural violation the review failed; `sdrf-tools check`, `rules`, `structure` and `parse_sdrf validate-sdrf` are all clean.",
+    "No dose/duration column exists for the stimuli: the Methods' 10 ng/mL IFN-\u03b3 and 10 ng/mL IL-4 are stated in the manuscript and in the claims above but have no SDRF column here."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "Methods call the four cell-line replicates 'technical replicates for the sample preparation' while the figure legends and the Results call them 'biological replicates'; the SDRF records biological replicate 1-4 and does not distinguish the two readings.",
+      "candidate_sources": [
+        "manuscript Methods (Proteomics sample preparation)",
+        "manuscript Figure 5/6 legends",
+        "deposited .msf files (not downloaded, over the size limit)"
+      ],
+      "status": "resolved",
+      "resolution": "Settled from the deposit and the paper: the four replicates of a group are four separately prepared cultures (no reinjection is deposited), and the authors' own statistics use N = 4 per group as replicates. They stay characteristics[biological replicate] 1-4 and comment[technical replicate] stays out; the Methods wording 'technical replicates for the sample preparation' is recorded in that claim's evidence."
+    },
+    {
+      "column": "characteristics[stimulation time]",
+      "reason": "The untreated arm has runs at 0, 6, 24 and 48 h; the paper only says an unstimulated control was harvested, so the 6/24/48 h time-matched untreated rows are annotated from their run names (basis inferred).",
+      "candidate_sources": [
+        "pride-files",
+        "manuscript Figure 5/6 legends"
+      ],
+      "status": "resolved",
+      "resolution": "Settled from the deposit and the paper: the deposited run names give untreated runs at 0, 6, 24 and 48 h for each model (03_YN_<model>-untreated_{0,6,24,48}hr_<n>.raw), and the Results say each cell type was 'harvested at several time points (Unstimulated as a control, and 6, 24, and 48 h ...)' for both stimuli. The values stay as written (basis: record)."
+    },
+    {
+      "column": "characteristics[material type]",
+      "reason": "'cell' is inferred: the analysed material is cultured macrophage-like cells, neither tissue nor whole organism; the deposit's dropdown says 'cell culture'.",
+      "candidate_sources": [
+        "manuscript Methods",
+        "pride"
+      ],
+      "status": "resolved",
+      "resolution": "Settled by the specification: 'cell' is one of the six fixed values TERMS.tsv allows for material type, and the analysed material is cultured macrophages. 'cell line' would be wrong for the 40 primary-cell rows and the record's 'cell culture' is a method, not a material class."
+    }
+  ],
+  "artifact_sha256": "55e2001eec8db8634e1129f15a4e551a3c8ed60bb4084b080751640f05056112"
+}

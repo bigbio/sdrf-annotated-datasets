@@ -1,0 +1,612 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD061148.sdrf.tsv",
+  "dataset": "PXD061148",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD061148 (local copy evidence/pride.json)"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/05/PXD061148/ file list (local copy evidence/files.json)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "doi:10.1038/s41467-025-58035-7 (PubMed 40133256), full text in evidence/manuscript.txt"
+    },
+    {
+      "id": "supp",
+      "kind": "supplementary",
+      "location": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-025-58035-7/MediaObjects/41467_2025_58035_MOESM1_ESM.pdf (local copy evidence/supplementary.pdf)"
+    },
+    {
+      "id": "mzid1",
+      "kind": "search-output",
+      "location": "evidence/Service_Russell_3147_111124_1.mzid (PEAKS Studio mzIdentML of run 1)"
+    },
+    {
+      "id": "mzid2",
+      "kind": "search-output",
+      "location": "evidence/Service_Russell_3147_111124_2.mzid (PEAKS Studio mzIdentML of run 2)"
+    },
+    {
+      "id": "qc",
+      "kind": "raw-file",
+      "location": "header/method block of Service_Russell_3147_111124_1.raw and _2.raw, as exported by PRIDE QC and tabulated in PXD061148.sheet.md ('Raw-file QC (prideQC)' and 'Experimental design hints')"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "Cellosaurus entry CVCL_0045, via `sdrf-tools cellline lookup HEK293A` (match: synonym of HEK293)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "EBI OLS lookups (UBERON, CL, PRIDE, PSI-MS, UNIMOD, EFO) via `sdrf-tools ols`, plus UNIMOD accessions carried in the mzIdentML files"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "sdrf-proteomics specification and templates ms-proteomics v2.0.0 / cell-lines v1.1.0 (contract of `sdrf-tools contract -t ms-proteomics@2.0.0 -t cell-lines@1.1.0`); builder sdrf-pipelines 2.0.0"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-2",
+      "value": "study sample",
+      "source_ids": ["pride", "spec"],
+      "evidence": "The deposit describes both MS samples as anti-FLAG immunoprecipitates of FAM134B-FLAG from cells expressing either HA-SOPF or a mock plasmid; nothing in the record or the paper calls them controls, blanks, calibration, single-cell or environmental samples, so the specification default (child of PRIDE:0000895) applies.",
+      "locators": {
+        "pride": "sampleProcessingProtocol: 'Two 15 cm plates expressing FAM134B-FLAG and either HA-SOPF or mock plasmid ... subjected to immunoprecipitation'",
+        "spec": "contract: characteristics[sample type] default 'study sample'"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-2",
+      "value": "Homo sapiens",
+      "source_ids": ["pride", "paper", "mzid1"],
+      "evidence": "The samples are human HEK293A cells: the search database of both mzIdentML files is a human SwissProt release ('Human 2018'), and the paper cultures HEK293A (ATCC CRL-1573), HCT116 and HeLa human lines. The deposit's structured organisms field additionally lists Salmonella enterica subsp. enterica, which is the pathogen studied and whose effector SopF the cells express, not the organism of the measured cells.",
+      "locators": {
+        "pride": "sampleAttributes: organism = Homo sapiens (NEWT:9606) and Salmonella enterica subsp. enterica (NCBITaxon:59201)",
+        "paper": "Methods: 'HEK293A (CRL-1573), HCT116 (CCL-247), and HeLa (CCL-2) were purchased from American Type Culture Collection (ATCC)'",
+        "mzid1": "SearchDatabase name=\"Human 2018\" location=...Uniprot_swissprot_human_JUN08_2018.fasta"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "locator": "organisms / sampleAttributes", "value": "Homo sapiens; Salmonella enterica subsp. enterica"},
+          {"source_id": "paper", "locator": "Methods, cell lines", "value": "Homo sapiens (HEK293A, HCT116, HeLa)"},
+          {"source_id": "mzid1", "locator": "SearchDatabase", "value": "Human 2018 (Uniprot_swissprot_human)"}
+        ],
+        "chosen": "Homo sapiens",
+        "rejected": [{"source_id": "pride", "value": "Homo sapiens; Salmonella enterica subsp. enterica"}],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "Sample-metadata order: paper text over archive structured fields. The measured material is a human cell line; Salmonella is the pathogen of the study and the source of the transfected effector SopF, and the human SwissProt search database confirms that only human sequences were searched."
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-2",
+      "value": "kidney",
+      "source_ids": ["cellosaurus", "paper", "pride", "ols"],
+      "evidence": "The samples are HEK293A cells, a human embryonic kidney line; the tissue of origin of Cellosaurus HEK293 (CVCL_0045) is Kidney, so the organism part is kidney (UBERON:0002113). The deposit's own organism-part field says 'epithelial cell' (CL:0000066), which is a cell type, not an organism part; it is recorded in characteristics[cell type] instead.",
+      "locators": {
+        "cellosaurus": "CellLine: HEK293 (CVCL_0045); Tissue: Kidney",
+        "paper": "Methods: 'HEK293A (CRL-1573) ... purchased from American Type Culture Collection (ATCC)'",
+        "pride": "organismParts: Epithelial cell (CL:0000066)",
+        "ols": "UBERON:0002113 kidney"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "pride", "locator": "organismParts", "value": "epithelial cell (CL:0000066)"},
+          {"source_id": "cellosaurus", "locator": "CVCL_0045 Tissue", "value": "Kidney"}
+        ],
+        "chosen": "kidney",
+        "rejected": [{"source_id": "pride", "value": "epithelial cell (CL:0000066)"}],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "epithelial cell is a cell type (CL), not an anatomical organism part; the cell line's tissue of origin, kidney, is the organism part the spec asks for (SAMPLE-GUIDELINES: 'cervix for HeLa'). The rejected value is kept in characteristics[cell type]."
+      }
+    },
+    {
+      "id": "cell-type",
+      "location": "characteristics[cell type] rows 1-2",
+      "value": "epithelial cell",
+      "source_ids": ["pride", "ols"],
+      "evidence": "The deposit's sample attributes name the material's cell type as epithelial cell (CL:0000066); the templates offer characteristics[cell type] for exactly this term.",
+      "locators": {
+        "pride": "organismParts: Epithelial cell (CL:0000066)",
+        "ols": "CL:0000066 epithelial cell"
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-2",
+      "value": "cell line",
+      "source_ids": ["paper", "spec"],
+      "evidence": "The samples are cultured immortalised cell lines (HEK293A, cultured in DMEM), one of the specification's fixed material types.",
+      "locators": {
+        "paper": "Methods: 'cell lines were cultured in DMEM (Wisent, Cat#319-015-CL) supplemented with 10% bovine calf serum'",
+        "spec": "contract: characteristics[material type] fixed value 'cell line'"
+      }
+    },
+    {
+      "id": "enrichment-process",
+      "location": "characteristics[enrichment process] rows 1-2",
+      "value": "immunoprecipitation",
+      "source_ids": ["pride", "paper"],
+      "evidence": "Both samples were anti-FLAG immunoprecipitates: the deposit's sample protocol and the paper's MS paragraph both describe FLAG immunoprecipitation of FAM134B-FLAG before digestion.",
+      "locators": {
+        "pride": "sampleProcessingProtocol: '... subjected to immunoprecipitation. Beads were eluted with 100 \u03bcL Glycine 0.1M pH3'",
+        "paper": "Methods, mass spectrometry paragraph: 'Two 15 cm plates expressing FAM134B-FLAG and either HA-SOPF or mock plasmid ... subjected to immunoprecipitation'"
+      }
+    },
+    {
+      "id": "cell-line",
+      "location": "characteristics[cell line] rows 1-2",
+      "value": "HEK293",
+      "source_ids": ["paper", "cellosaurus"],
+      "evidence": "The paper names the line HEK293A and cites ATCC CRL-1573; Cellosaurus lists HEK293A as a synonym of HEK293 (CVCL_0045), so the Cellosaurus name is used.",
+      "locators": {
+        "paper": "Methods: 'HEK293A (CRL-1573)'",
+        "cellosaurus": "HEK293A -> Cellosaurus HEK293 (CVCL_0045), match: synonym (confidence 0.90)"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "paper", "locator": "Methods, cell lines", "value": "HEK293A (ATCC CRL-1573)"},
+          {"source_id": "cellosaurus", "locator": "cellline lookup HEK293A", "value": "HEK293 (CVCL_0045)"}
+        ],
+        "chosen": "HEK293",
+        "rejected": [{"source_id": "paper", "value": "HEK293A (ATCC CRL-1573)"}],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The authors' name HEK293A maps onto the Cellosaurus entry HEK293 (CVCL_0045), which is also the ATCC catalogue number (CRL-1573) they cite; the standardised Cellosaurus name is written, the authors' name is kept here."
+      }
+    },
+    {
+      "id": "cellosaurus-accession",
+      "location": "characteristics[cellosaurus accession] rows 1-2",
+      "value": "CVCL_0045",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus accession of the HEK293 cell line used.",
+      "locators": {"cellosaurus": "HEK293 (CVCL_0045)"}
+    },
+    {
+      "id": "cellosaurus-name",
+      "location": "characteristics[cellosaurus name] rows 1-2",
+      "value": "HEK293",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus preferred name of the cell line used (the paper's HEK293A is a synonym).",
+      "locators": {"cellosaurus": "HEK293 (CVCL_0045)"}
+    },
+    {
+      "id": "culture-medium",
+      "location": "characteristics[culture medium] rows 1-2",
+      "value": "Dulbecco's modified Eagle medium",
+      "source_ids": ["paper", "ols"],
+      "evidence": "The cells were cultured in DMEM supplemented with 10% bovine calf serum; DMEM is Dulbecco's modified Eagle medium.",
+      "locators": {
+        "paper": "Methods: 'cell lines were cultured in DMEM (Wisent, Cat#319-015-CL) supplemented with 10% bovine calf serum (VWR Life Science Seradigm, Cat#CA76502-732)'",
+        "ols": "OBI:0000918 / NCIT:C185409 Dulbecco's modified Eagle medium"
+      }
+    },
+    {
+      "id": "sample-group-mock",
+      "location": "characteristics[sample group] row 1",
+      "value": "mock",
+      "source_ids": ["pride", "supp", "mzid1", "mzid2"],
+      "evidence": "The two MS runs are the FAM134B-FLAG immunoprecipitate with HA-SOPF and with a mock plasmid. Run 1 is assigned to mock: it alone contains a FAM134B phosphopeptide (SLSESWEVINSKPDERPR, residues 149-166, Phospho UNIMOD:21) and the supplement states that mass spectrometry shows FAM134B phosphorylation at Serine 151 in WT (SopF-free) cells but not in SopF-expressing cells.",
+      "locators": {
+        "pride": "sampleProcessingProtocol: 'expressing FAM134B-FLAG and either HA-SOPF or mock plasmid'",
+        "supp": "Supplementary Fig. 4 legend H) 'Mass spectrometry analysis shows FAM134B phosphorylation at Serine 151 in WT cells but not SopF-expressing cells.'",
+        "mzid1": "Peptide SLSESWEVINSKPDERPR start=149 with SearchModification UNIMOD:21 Phospho (1 spectrum)",
+        "mzid2": "no Phospho peptide among the Q9H6L5|RETR1_HUMAN (FAM134B) peptides"
+      }
+    },
+    {
+      "id": "sample-group-sopf",
+      "location": "characteristics[sample group] row 2",
+      "value": "HA-SopF",
+      "source_ids": ["pride", "supp", "mzid1", "mzid2"],
+      "evidence": "Run 2 is assigned to the HA-SopF immunoprecipitate: it has no FAM134B phosphopeptide, matching the supplement's statement that Ser151 phosphorylation is not detected in SopF-expressing cells.",
+      "locators": {
+        "pride": "sampleProcessingProtocol: 'expressing FAM134B-FLAG and either HA-SOPF or mock plasmid'",
+        "supp": "Supplementary Fig. 4 legend H)",
+        "mzid1": "Phospho peptide present (see sample-group-mock)",
+        "mzid2": "no Phospho peptide for FAM134B"
+      }
+    },
+    {
+      "id": "factor-sample-group-mock",
+      "location": "factor value[sample group] row 1",
+      "value": "mock",
+      "source_ids": ["pride", "supp"],
+      "evidence": "The compared variable of the two runs is whether the Salmonella effector SopF (HA-SOPF) or a mock plasmid was expressed; row 1 is the mock-plasmid immunoprecipitate (see characteristics[sample group]).",
+      "locators": {
+        "pride": "sampleProcessingProtocol",
+        "supp": "Supplementary Fig. 4 legend H)"
+      }
+    },
+    {
+      "id": "factor-sample-group-sopf",
+      "location": "factor value[sample group] row 2",
+      "value": "HA-SopF",
+      "source_ids": ["pride", "supp"],
+      "evidence": "Row 2 is the HA-SopF expressing immunoprecipitate of the same comparison (see characteristics[sample group]).",
+      "locators": {
+        "pride": "sampleProcessingProtocol",
+        "supp": "Supplementary Fig. 4 legend H)"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-2",
+      "value": "Service_Russell_3147_111124_1, Service_Russell_3147_111124_2",
+      "source_ids": ["spec", "files"],
+      "evidence": "assay name is the file stem of each run, as the builder derives it; one injection per sample, no technical replicate information exists.",
+      "locators": {
+        "spec": "sdrf-tools build: assay name from the file stem unless set",
+        "files": "run files Service_Russell_3147_111124_1.raw, Service_Russell_3147_111124_2.raw"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-2",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["spec"],
+      "evidence": "Filled by the builder from the ms-proteomics template; the runs are LC-MS/MS peptide measurements.",
+      "locators": {"spec": "sdrf-tools build, technology type from template"}
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-2",
+      "value": "Service_Russell_3147_111124_1.raw, Service_Russell_3147_111124_2.raw",
+      "source_ids": ["files", "pride"],
+      "evidence": "The two deposited raw files of the dataset; every deposited run file is claimed by exactly one row.",
+      "locators": {
+        "files": "files: [Service_Russell_3147_111124_1.raw, Service_Russell_3147_111124_2.raw]",
+        "pride": "file list of PXD061148"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-2",
+      "value": "v2.0.0",
+      "source_ids": ["spec"],
+      "evidence": "New annotation written against SDRF-Proteomics specification 2.0.0.",
+      "locators": {"spec": "spec/sdrf-proteomics/README.adoc :spec-version: 2.0.0"}
+    },
+    {
+      "id": "sdrf-template-ms",
+      "location": "comment[sdrf template] rows 1-2 (first column)",
+      "value": "NT=ms-proteomics;VV=v2.0.0",
+      "source_ids": ["spec"],
+      "evidence": "Technology template for mass-spectrometry proteomics, at the released 2.0.0 version of the core template.",
+      "locators": {"spec": "templates.yaml: ms-proteomics latest 2.0.0"}
+    },
+    {
+      "id": "sdrf-template-celllines",
+      "location": "comment[sdrf template] rows 1-2 (second column)",
+      "value": "NT=cell-lines;VV=v1.1.0",
+      "source_ids": ["spec"],
+      "evidence": "Experiment template for cultured cell lines; there is a cell-lines layer (cell line, Cellosaurus, culture medium) and no released 2.0.0 of it, so its released version v1.1.0 is declared.",
+      "locators": {"spec": "templates.yaml: cell-lines latest 1.1.0"}
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-2",
+      "value": "NT=sdrf-pipelines;VV=v2.0.0",
+      "source_ids": ["spec"],
+      "evidence": "The file was generated with `sdrf-tools build` on sdrf-pipelines 2.0.0 (importlib.metadata version sdrf-pipelines == 2.0.0).",
+      "locators": {"spec": "installed package sdrf-pipelines 2.0.0"}
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-2",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": ["paper", "qc", "ols"],
+      "evidence": "The Methods describe a data-dependent method: 'Each full MS spectrum acquired at a resolution of 120,000 was followed by tandem-MS (MS-MS) spectra acquisition on the most abundant multiply charged precursor ions for 3 s'; the raw-file QC infers data-dependent acquisition for both runs.",
+      "locators": {
+        "paper": "Methods, mass spectrometry paragraph",
+        "qc": "acquisition method: Data-dependent acquisition, 2/2 runs (inferred)",
+        "ols": "PRIDE:0000627 Data-dependent acquisition"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-2",
+      "value": "NT=Orbitrap Exploris 480;AC=MS:1003028",
+      "source_ids": ["qc", "paper", "pride", "ols"],
+      "evidence": "The RAW header of both runs reports an Orbitrap Exploris 480 and the Methods name an 'Exploris 480 (Thermo Fisher Scientific, San Jose, CA)'; the PRIDE dropdown says LTQ Orbitrap, which is wrong for these runs.",
+      "locators": {
+        "qc": "instrument model: Orbitrap Exploris 480, 2/2 runs (observed)",
+        "paper": "Methods: 'on a Easy nLC-1200 connected to a Exploris 480 (Thermo Fisher Scientific, San Jose, CA)'",
+        "pride": "instruments: LTQ Orbitrap (MS:1000449)",
+        "ols": "MS:1003028 Orbitrap Exploris 480"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "qc", "locator": "raw-file header, both runs", "value": "Orbitrap Exploris 480"},
+          {"source_id": "paper", "locator": "Methods, mass spectrometry", "value": "Exploris 480"},
+          {"source_id": "pride", "locator": "instruments", "value": "LTQ Orbitrap (MS:1000449)"}
+        ],
+        "chosen": "NT=Orbitrap Exploris 480;AC=MS:1003028",
+        "rejected": [{"source_id": "pride", "value": "LTQ Orbitrap (MS:1000449)"}],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Acquisition order: raw-file header > paper Methods > archive structured fields. The raw header and the Methods agree on Exploris 480; the PRIDE dropdown entry is the lowest source and an obvious submission slip."
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-2",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["paper", "pride", "mzid1", "ols"],
+      "evidence": "Both the Methods and the deposit's sample protocol state in-solution digestion with trypsin ('One microgram of trypsin was added, and digestion was performed for 8 h at 37 \u00b0C'); the search enzyme of both mzIdentML files is Trypsin.",
+      "locators": {
+        "paper": "Methods, mass spectrometry paragraph",
+        "pride": "sampleProcessingProtocol: 'One microgram of trypsin was added, and digestion was performed for 8 h at 37\u00b0C'",
+        "mzid1": "Enzymes/Enzyme/EnzymeName: MS:1001251 Trypsin (semiSpecific, 3 missed cleavages)",
+        "ols": "MS:1001251 Trypsin"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-2",
+      "value": "NT=label free sample;AC=MS:1002038",
+      "source_ids": ["pride", "qc", "paper"],
+      "evidence": "No labelling reagent is mentioned in the Methods or the deposit; the deposit's quantification method is 'Peptide counting', and the raw-file QC finds no isobaric reporter ions in either run.",
+      "locators": {
+        "pride": "quantificationMethods: Peptide counting (PRIDE:0000435)",
+        "qc": "Isobaric reporter ions: no reporter-ion signal in any of 2 runs",
+        "paper": "Methods: no labelling step described"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-2",
+      "value": "1",
+      "source_ids": ["spec", "pride"],
+      "evidence": "One unfractionated injection per sample; neither the deposit nor the paper describes pre-fractionation, so each run is fraction 1 of its sample.",
+      "locators": {
+        "spec": "sdrf-tools build: fraction identifier from position in files when not given",
+        "pride": "sampleProcessingProtocol: single LC-MS run per eluate"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-2",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": ["qc", "paper", "ols"],
+      "evidence": "The RAW header of both runs reports beam-type collision-induced dissociation; the Methods describe the same fragmentation as HCD ('Tandem-MS experiments were performed using higher energy collision dissociation at a collision energy of 34%'), and PSI-MS treats HCD as beam-type CID.",
+      "locators": {
+        "qc": "dissociation: beam-type collision-induced dissociation (MS:1000422), 2/2 runs (observed)",
+        "paper": "Methods, mass spectrometry paragraph",
+        "ols": "MS:1000422 beam-type collision-induced dissociation"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-2",
+      "value": "34 eV",
+      "source_ids": ["qc", "paper"],
+      "evidence": "The RAW method block of both runs reports a collision energy of 34 eV; the Methods state the same setting as 'a collision energy of 34%'.",
+      "locators": {
+        "qc": "collision energy: 34 eV, 2/2 runs (observed)",
+        "paper": "Methods: 'higher energy collision dissociation at a collision energy of 34%'"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "qc", "locator": "raw-file method block", "value": "34 eV"},
+          {"source_id": "paper", "locator": "Methods, mass spectrometry", "value": "34%"}
+        ],
+        "chosen": "34 eV",
+        "rejected": [{"source_id": "paper", "value": "34%"}],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Acquisition order: raw-file header first. Both sources give the same numeric setting (34) in different units (eV in the instrument method, %/NCE in the text); the observed unit is written."
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-2",
+      "value": "10 ppm",
+      "source_ids": ["paper", "pride", "mzid1"],
+      "evidence": "The paper and the deposit's data-processing protocol both state: 'Mass tolerances on precursor and fragment ions were 10 ppm and 0.01 Da, respectively.' (PEAKS X Pro search); the precursor tolerance is therefore 10 ppm.",
+      "locators": {
+        "paper": "Methods, data processing paragraph",
+        "pride": "dataProcessingProtocol",
+        "mzid1": "SpectrumIdentificationProtocol/ParentTolerance: 0.1 dalton (PEAKS export value)"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "paper", "locator": "Methods, data processing", "value": "10 ppm"},
+          {"source_id": "pride", "locator": "dataProcessingProtocol", "value": "10 ppm"},
+          {"source_id": "mzid1", "locator": "SpectrumIdentificationProtocol/ParentTolerance", "value": "0.1 Da"}
+        ],
+        "chosen": "10 ppm",
+        "rejected": [{"source_id": "mzid1", "value": "0.1 Da"}],
+        "rule": "search",
+        "status": "resolved",
+        "note": "Search-settings order: a deposited search parameter file > paper Methods > archive protocol. The mzIdentML is a PEAKS result export, not the search parameter file, and its tolerance element is identical for precursor and fragment ions (0.1 Da / 0.1 Da), i.e. the export default; the authors state 10 ppm / 0.01 Da twice (Methods and PRIDE data-processing protocol) and the QC measured precursor errors of about 4 ppm, consistent with a 10 ppm search tolerance."
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-2",
+      "value": "0.01 Da",
+      "source_ids": ["paper", "pride", "mzid1"],
+      "evidence": "The paper and the deposit's data-processing protocol state a fragment tolerance of 0.01 Da ('Mass tolerances on precursor and fragment ions were 10 ppm and 0.01 Da, respectively').",
+      "locators": {
+        "paper": "Methods, data processing paragraph",
+        "pride": "dataProcessingProtocol",
+        "mzid1": "SpectrumIdentificationProtocol/FragmentTolerance: 0.1 dalton (PEAKS export value)"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "paper", "locator": "Methods, data processing", "value": "0.01 Da"},
+          {"source_id": "pride", "locator": "dataProcessingProtocol", "value": "0.01 Da"},
+          {"source_id": "mzid1", "locator": "SpectrumIdentificationProtocol/FragmentTolerance", "value": "0.1 Da"}
+        ],
+        "chosen": "0.01 Da",
+        "rejected": [{"source_id": "mzid1", "value": "0.1 Da"}],
+        "rule": "search",
+        "status": "resolved",
+        "note": "Same as the precursor tolerance: the mzIdentML tolerance element is the PEAKS export default (identical 0.1 Da for both ion types), while the authors state 0.01 Da in the Methods and in the PRIDE data-processing protocol."
+      }
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent] rows 1-2",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+      "source_ids": ["pride", "paper", "ols"],
+      "evidence": "Both the deposit's sample protocol and the Methods state that TCEP was added to a final concentration of 10 mM before alkylation.",
+      "locators": {
+        "pride": "sampleProcessingProtocol: 'TCEP [Tris(2-carboxyethyl)phosphine hydrochloride; Thermo Fisher Scientific] was added to the samples to a final concentration of 10mM'",
+        "paper": "Methods, mass spectrometry paragraph (same sentence)",
+        "ols": "PRIDE:0000609 Tris(2-carboxyethyl)phosphine (TCEP)"
+      }
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-2",
+      "value": "NT=Chloroacetamide (ClAA);AC=PRIDE:0000600",
+      "source_ids": ["pride", "paper", "mzid1", "ols"],
+      "evidence": "Alkylation was with chloroacetamide at 55 mM ('Chloroacetamide (Sigma-Aldrich) was added for alkylation to a final concentration of 55 mM'), which is the chemistry behind the fixed carbamidomethyl modification in the search.",
+      "locators": {
+        "pride": "sampleProcessingProtocol",
+        "paper": "Methods, mass spectrometry paragraph",
+        "mzid1": "SearchModification UNIMOD:4 Carbamidomethyl residues=C fixedMod=true",
+        "ols": "PRIDE:0000600 Chloroacetamide (ClAA)"
+      }
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] rows 1-2 (Carbamidomethyl)",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": ["paper", "pride", "mzid1", "mzid2"],
+      "evidence": "Fixed modification was carbamidomethyl (C) — stated in the paper and the PRIDE data-processing protocol and present as a fixed SearchModification in both mzIdentML files.",
+      "locators": {
+        "paper": "Methods, data processing: 'Fixed modification was carbamidomethyl (C).'",
+        "pride": "dataProcessingProtocol",
+        "mzid1": "SearchModification residues=\"C\" massDelta=57.021465 fixedMod=true UNIMOD:4",
+        "mzid2": "SearchModification residues=\"C\" massDelta=57.021465 fixedMod=true UNIMOD:4"
+      }
+    },
+    {
+      "id": "mod-phospho",
+      "location": "comment[modification parameters] rows 1-2 (Phospho)",
+      "value": "NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable",
+      "source_ids": ["paper", "pride", "mzid1", "mzid2", "supp"],
+      "evidence": "Variable modification phosphorylation (STY) in the search, stated by the paper and the PRIDE data-processing protocol and exported as UNIMOD:21 on S T Y in both mzIdentML files; the supplement reports a FAM134B Ser151 phosphopeptide from this analysis.",
+      "locators": {
+        "paper": "Methods, data processing: 'Variable selected posttranslational modifications were acetylation (N-ter), oxidation (M), deamidation (NQ), phosphorylation (STY).'",
+        "pride": "dataProcessingProtocol",
+        "mzid1": "SearchModification residues=\"S T Y\" massDelta=79.96633 fixedMod=false UNIMOD:21",
+        "mzid2": "SearchModification residues=\"S T Y\" massDelta=79.96633 fixedMod=false UNIMOD:21",
+        "supp": "Supplementary Fig. 4 legend H)"
+      }
+    },
+    {
+      "id": "mod-deamidated",
+      "location": "comment[modification parameters] rows 1-2 (Deamidated)",
+      "value": "NT=Deamidated;AC=UNIMOD:7;TA=N,Q;MT=Variable",
+      "source_ids": ["paper", "pride", "mzid1", "mzid2"],
+      "evidence": "Variable deamidation (NQ) in the search, stated by the paper and the PRIDE data-processing protocol and exported as UNIMOD:7 on N Q.",
+      "locators": {
+        "paper": "Methods, data processing",
+        "pride": "dataProcessingProtocol",
+        "mzid1": "SearchModification residues=\"N Q\" massDelta=0.984016 fixedMod=false UNIMOD:7",
+        "mzid2": "SearchModification residues=\"N Q\" massDelta=0.984016 fixedMod=false UNIMOD:7"
+      }
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] rows 1-2 (Oxidation)",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": ["paper", "pride", "mzid1", "mzid2"],
+      "evidence": "Variable oxidation (M) in the search, stated by the paper and the PRIDE data-processing protocol and exported as UNIMOD:35 on M.",
+      "locators": {
+        "paper": "Methods, data processing",
+        "pride": "dataProcessingProtocol",
+        "mzid1": "SearchModification residues=\"M\" massDelta=15.994915 fixedMod=false UNIMOD:35",
+        "mzid2": "SearchModification residues=\"M\" massDelta=15.994915 fixedMod=false UNIMOD:35"
+      }
+    },
+    {
+      "id": "mod-adp-ribosyl",
+      "location": "comment[modification parameters] rows 1-2 (ADP-Ribosyl)",
+      "value": "NT=ADP-Ribosyl;AC=UNIMOD:213;TA=C,D,K,E,T,S,N,R;MT=Variable",
+      "source_ids": ["mzid1", "mzid2", "paper"],
+      "evidence": "Both mzIdentML files carry a variable SearchModification UNIMOD:213 ADP-Ribosyl on residues C D K E T S N R; the paper discusses SopF ADP-ribosylation as the mechanism under study, and the deposit's PTM field only names phosphorylated residue, so the search file is the only complete statement of the search modifications.",
+      "locators": {
+        "mzid1": "SearchModification residues=\"C D K E T S N R\" massDelta=541.0611 fixedMod=false UNIMOD:213 ADP-Ribosyl",
+        "mzid2": "SearchModification residues=\"C D K E T S N R\" massDelta=541.0611 fixedMod=false UNIMOD:213 ADP-Ribosyl",
+        "paper": "Results: 'To test if SopF could ADP-ribosylate FAM134B we used a pan-ADP-ribose binding reagent'"
+      }
+    },
+    {
+      "id": "mod-acetyl-nterm",
+      "location": "comment[modification parameters] rows 1-2 (Acetyl, protein N-term)",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": ["paper", "pride", "mzid1", "mzid2"],
+      "evidence": "The paper and the PRIDE data-processing protocol list acetylation (N-ter) as a variable modification; both mzIdentML files export an UNIMOD:1 Acetyl modification with the N-term specificity rule and no residue, i.e. a protein N-terminal position modification.",
+      "locators": {
+        "paper": "Methods, data processing: 'acetylation (N-ter)'",
+        "pride": "dataProcessingProtocol",
+        "mzid1": "SearchModification residues=\".\" massDelta=42.010567 UNIMOD:1 Acetyl with MS:1001189 modification specificity N-term",
+        "mzid2": "SearchModification residues=\".\" massDelta=42.010567 UNIMOD:1 Acetyl with MS:1001189 modification specificity N-term"
+      }
+    },
+    {
+      "id": "mod-acetyl-lysine",
+      "location": "comment[modification parameters] rows 1-2 (Acetyl, K)",
+      "value": "NT=Acetyl;AC=UNIMOD:1;TA=K;MT=Variable",
+      "source_ids": ["mzid1", "mzid2", "paper"],
+      "evidence": "Both mzIdentML files export a second, separate UNIMOD:1 Acetyl modification on residue K; the paper's modification list mentions only N-terminal acetylation but discusses FAM134B Lys160 acetylation, so the lysine acetylation of the search is listed as the search file states it.",
+      "locators": {
+        "mzid1": "SearchModification residues=\"K\" massDelta=42.010567 fixedMod=false UNIMOD:1 Acetyl",
+        "mzid2": "SearchModification residues=\"K\" massDelta=42.010567 fixedMod=false UNIMOD:1 Acetyl",
+        "paper": "Results: 'Salmonella infection significantly decreased both FAM134B Ser151 phosphorylation and Lys160 acetylation'"
+      }
+    },
+    {
+      "id": "chromatography-duration",
+      "location": "comment[chromatography duration] rows 1-2",
+      "value": "3360 s",
+      "source_ids": ["pride", "paper"],
+      "evidence": "Both the deposit's protocol and the Methods describe a 56-min gradient ('a 56-min gradient from 10 to 30% ACN-0.2% FA and a 600-nl/min flow rate'), i.e. 3360 s of LC gradient.",
+      "locators": {
+        "pride": "sampleProcessingProtocol",
+        "paper": "Methods, mass spectrometry paragraph"
+      }
+    }
+  ],
+  "limitations": [
+    "The deposit does not say which of the two runs is the mock-plasmid immunoprecipitate and which is the HA-SopF immunoprecipitate; the assignment was inferred from the FAM134B phosphopeptide present in run 1 only and the supplement's statement that Ser151 phosphorylation was seen without SopF (recorded under uncertainties). Raw-file sample names could not be read because both raw files exceed the 524 MB download limit.",
+    "No source states how many biological replicates these two MS runs represent (the western blots are stated as representative of 3-5 experiments, the MS experiment is not), so characteristics[biological replicate] and comment[technical replicate] are absent rather than filled with a placeholder.",
+    "Passage number, sampling time, storage temperature and disease state of the HEK293 cells are not stated anywhere; characteristics[disease] is 'not available' and the other optional cell-lines columns are omitted. characteristics[sample storage temperature] and characteristics[passage number] were left out rather than filled with a reserved word.",
+    "sdrf-tools reconcile exits 1 with 'BLOCKER organism_contradicted: the record names only Mus musculus and never Homo sapiens'. That is a false positive of its prose heuristic: it scans only the record's title, projectDescription and sampleProcessingProtocol, where the mouse infection experiments are described, while the record's own organisms/sampleAttributes fields list Homo sapiens (NEWT:9606) and the search database is human SwissProt. characteristics[organism] was therefore kept as Homo sapiens.",
+    "The genotype of the cells behind the immunoprecipitate is not annotated: Fig. 5E of the paper shows FAM134B-FLAG + HA-SopF / mock-plasmid anti-FLAG IPs in a FAM134B knock-out HEK293A background, which matches the deposited sample protocol (uninfected, amino-acid starved, FLAG IP), but the deposit never says the cells are knock-out and the contract has no genotype column. characteristics[cell line] therefore names HEK293 (background) only.",
+    "The community SDRF repository (bigbio/sdrf-annotated-datasets) could not be queried for an existing PXD061148 annotation: the GitHub API answered 'rate limit exceeded'. The task states 'reannotate', so the file was annotated from scratch; the evidence sheet found no corpus SDRF with this organism, instrument and label.",
+    "The PRIDE 'curated' lookup failed with HTTP 403 (rate limit), so no pre-curated annotation was available as a cross-check."
+  ],
+  "uncertainties": [
+    {
+      "column": "factor value[sample group]",
+      "reason": "Which deposited run is the mock-plasmid IP and which the HA-SopF IP is not stated by the record, the paper, the supplement or the file names. Run 1 was assigned to mock because it alone contains a FAM134B phosphopeptide spanning residues 149-166 (Ser151 region) and the supplement (Fig. 4H) reports FAM134B Ser151 phosphorylation only in cells not expressing SopF; run 2 has no FAM134B phosphopeptide.",
+      "candidate_sources": ["mzid1", "mzid2", "supp", "raw files Service_Russell_3147_111124_1.raw / _2.raw (sample names in the header, 699 MB and 784 MB, above the download limit)"]
+    },
+    {
+      "column": "comment[collision energy]",
+      "reason": "The raw-file method block reports 34 eV while the Methods describe the same setting as 'a collision energy of 34%'; only the units differ, but no source states the NCE-to-eV equivalence for this method.",
+      "candidate_sources": ["qc", "paper"]
+    }
+  ]
+}

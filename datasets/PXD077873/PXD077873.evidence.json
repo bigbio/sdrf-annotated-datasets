@@ -1,0 +1,689 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD077873.sdrf.tsv",
+  "dataset": "PXD077873",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD077873"
+    },
+    {
+      "id": "pride-files",
+      "kind": "data-repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD077873/"
+    },
+    {
+      "id": "sample-annotation",
+      "kind": "supplementary",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD077873/README_raw_file_sample_annotation.txt"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1021/acs.analchem.6c03011 (PMID 42915293, PMCID PMC13584629)"
+    },
+    {
+      "id": "paper-supp",
+      "kind": "supplementary",
+      "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13584629/supplementaryFiles (ac6c03011_si_001.pdf - si_004.xlsx)"
+    },
+    {
+      "id": "diann-cz0208",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD077873/cz0208_search_results_diann_agarose.zip (diann2_agarose/report.log.txt, report.parquet, report-lib.parquet)"
+    },
+    {
+      "id": "diann-cz0205",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD077873/cz0205_search_results_diann.zip (diann2/cz0205_diann2.log.txt)"
+    },
+    {
+      "id": "raw-qc",
+      "kind": "raw-file",
+      "location": "raw headers of the 124 QC-read deposited .raw files (prideQC export, PXD077873.sheet.md section 'Raw-file QC (prideQC)')"
+    },
+    {
+      "id": "cellosaurus-hela",
+      "kind": "ontology",
+      "location": "https://www.cellosaurus.org/CVCL_0030"
+    },
+    {
+      "id": "cellosaurus-hepg2",
+      "kind": "ontology",
+      "location": "https://www.cellosaurus.org/CVCL_0027"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (SDRF-Proteomics specification v2.0.0 and its templates)"
+    },
+    {
+      "id": "sdrf-tools",
+      "kind": "code-repository",
+      "location": "/opt/sdrf-skills (sdrf-tools v0.1.0)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "data-files",
+      "location": "comment[data file] rows 1-125",
+      "value": "one deposited .raw run per row (125 runs)",
+      "source_ids": [
+        "pride-files",
+        "sample-annotation"
+      ],
+      "evidence": "evidence/files.json run_files lists exactly the 125 .raw files of the deposit; every row names one of them, no run is named twice and no file outside the deposit is used. The DIA-NN search log of cz0205 also names cz0205_eh1-3.raw, which are not deposited; they are not used."
+    },
+    {
+      "id": "source-names",
+      "location": "source name rows 1-125",
+      "value": "one source name per (experiment, sample identifier, replicate)",
+      "source_ids": [
+        "sample-annotation",
+        "pride-files"
+      ],
+      "evidence": "README_raw_file_sample_annotation.txt defines the name grammar: 'Experiment identifier: CZXXXX', 'Sample identifier: anything after the experiment identifier', 'Replicate number: last number before .raw file annotation'. Applied to the 125 deposited file names this gives 42 conditions x 3 replicates (one group, cz0208 pierce magnetic 1.5%, has 2 replicates because cz0208_p42.raw is absent from the deposit)."
+    },
+    {
+      "id": "biological-replicates",
+      "location": "characteristics[biological replicate] rows 1-125",
+      "value": "1, 2, 3 per condition",
+      "source_ids": [
+        "sample-annotation"
+      ],
+      "evidence": "Replicate number = the last digit of the deposit sample identifier (README_raw_file_sample_annotation.txt 'Replicate number: last number before .raw file annotation'; for cz0211 the letter a/b/c = replicate 1/2/3). The deposit README ties the replicates to independent preparations ('n = 3 samples', manuscript Figure 1 and Figure 3 captions), so they are separate sources, not technical replicates. Row 19-47 group cz0208 pierce magnetic 1.5% carries replicates 1 and 3 only (p42 missing)."
+    },
+    {
+      "id": "assay-names",
+      "location": "assay name rows 1-125",
+      "value": "one assay per row, named from the file stem",
+      "source_ids": [
+        "sdrf-tools"
+      ],
+      "evidence": "sdrf-tools build derives assay name from the comment[data file] stem; (source name, assay name, comment[label]) is unique on every row, as the contract requires."
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-125",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Filled by sdrf-tools build from the ms-proteomics/base template value for LC-MS/MS proteomics data (SDRF-Proteomics v2.0.0 templates)."
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-125",
+      "value": "1 (single injection per run)",
+      "source_ids": [
+        "manuscript",
+        "pride-files"
+      ],
+      "evidence": "Each deposited run is one LC-MS injection and the deposit has no fraction-resolved files; build assigns 1 for a single file per source. The '13 x 1 mL fractions' of manuscript line 99 are size-exclusion chromatography fractions of the EV isolation ('2x 500 uL samples were run using the fractionation protocol: 2.4 mL buffer volume and 13 x 1 mL fractions. The first two fractions were pooled'), not LC fractions, so they do not make a fractionated proteome."
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-125",
+      "value": "study sample",
+      "source_ids": [
+        "spec",
+        "sample-annotation",
+        "manuscript"
+      ],
+      "evidence": "No source calls any run a control, reference, QC, pooled or calibration sample. The 0% biotin runs of cz0208/cz0211 and the wild-type runs of cz0213 are design conditions of the same benchmark, not control samples (README_raw_file_sample_annotation.txt describes them as sample identifiers; manuscript Figure 2 panels E/F and Figure 4 compare them as conditions)."
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-125",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "sample-annotation"
+      ],
+      "evidence": "Every run contains human protein: cz0213 samples are HeLa Flp-In sender cells, their EVs and HepG2 receiver cells (manuscript lines 81, 99, 141); the cz0205/cz0207/cz0208/cz0211/TW7 samples are biotinylated E. coli lysate mixed into an unmodified human protein lysate background (manuscript line 120: 'we chemically biotinylated E. coli protein lysates and mixed them at different percentages into human background protein lysates'). The E. coli component is annotated on the same rows in characteristics[spiked compound], because the human proteome is the bulk of every sample.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "organisms",
+            "value": "Escherichia coli (NCBITaxon:562), Homo sapiens (NCBITaxon:9606)"
+          },
+          {
+            "source_id": "manuscript",
+            "locator": "line 120 (Results)",
+            "value": "biotinylated E. coli lysate mixed at defined ratios into unmodified human protein lysate"
+          }
+        ],
+        "chosen": "Homo sapiens",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Escherichia coli (NCBITaxon:562), Homo sapiens (NCBITaxon:9606)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "organism-part-std",
+      "location": "characteristics[organism part] rows 1-98",
+      "value": "not applicable",
+      "source_ids": [
+        "manuscript",
+        "sample-annotation"
+      ],
+      "evidence": "Rows 1-98 are cell-free in-vitro standards: chemically biotinylated E. coli lysate mixed into an unmodified human protein lysate (manuscript line 120; README_raw_file_sample_annotation.txt describes the sample identifier only by biotin percentage, input and bead type). No anatomical part exists for such a mixture, and the deposit and the paper never name the cell line or tissue of the human background lysate, so characteristics[material type] = synthetic and organism part = not applicable."
+    },
+    {
+      "id": "organism-part-hela",
+      "location": "characteristics[organism part] rows 99-116",
+      "value": "uterine cervix",
+      "source_ids": [
+        "cellosaurus-hela",
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "Rows 99-116 are HeLa Flp-In samples: whole EV lysate (99-104), sender cells (105-110) and isolated EVs (111-116) (README_raw_file_sample_annotation.txt cz0213 seer/ever_rerun/wevl; manuscript lines 81, 99). sdrf-tools cellline lookup HeLa returns Cellosaurus CVCL_0030, tissue 'Cervix'; OLS UBERON:0000002 = 'uterine cervix'."
+    },
+    {
+      "id": "organism-part-hepg2",
+      "location": "characteristics[organism part] rows 117-125",
+      "value": "liver",
+      "source_ids": [
+        "cellosaurus-hepg2",
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "Rows 117-125 are HepG2 receiver cells fed with biotinylated EVs (README_raw_file_sample_annotation.txt 'hepg2_reer:receiver cell enrichment'; manuscript lines 103, 141). sdrf-tools cellline lookup HepG2 returns Cellosaurus CVCL_0027, tissue 'Liver'; OLS UBERON:0002107 = 'liver'."
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-125",
+      "value": "synthetic (1-98), not applicable (99-104, 111-116), cell line (105-110, 117-125)",
+      "source_ids": [
+        "spec",
+        "manuscript",
+        "sample-annotation"
+      ],
+      "evidence": "MAGE-TAB material type vocabulary carried by the sample-metadata template (tissue, cell, cell line, organism part, whole organism, synthetic). Rows 1-98 are an in-vitro mixture of two lysates (manuscript line 120) -> synthetic. Rows 105-110 are HeLa Flp-In cells and rows 117-125 HepG2 cells (manuscript lines 81, 103) -> cell line. Rows 99-104 (whole EV lysate) and 111-116 (EV lysate) are extracellular vesicles and EV lysates, which are neither cells nor tissues -> not applicable."
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-125",
+      "value": "not applicable (1-98), cervical adenocarcinoma (99-116), hepatoblastoma (117-125)",
+      "source_ids": [
+        "cellosaurus-hela",
+        "cellosaurus-hepg2",
+        "manuscript"
+      ],
+      "evidence": "The cell-line rows carry the disease of the line of origin as recorded by Cellosaurus: HeLa CVCL_0030 'Human papillomavirus-related cervical adenocarcinoma' (MONDO:0005153 cervical adenocarcinoma), HepG2 CVCL_0027 'Hepatoblastoma' (MONDO:0018666). Rows 1-98 are in-vitro lysate standards with no donor (manuscript line 120), so the column does not apply. No project-level disease is asserted: the study is a method benchmark, the paper describes no patient cohort."
+    },
+    {
+      "id": "spiked-compound",
+      "location": "characteristics[spiked compound] rows 1-98",
+      "value": "CT=mixture;SP=Escherichia coli;QY=<biotin percentage>;CN=biotinylated E. coli protein lysate;CV=in-house",
+      "source_ids": [
+        "manuscript",
+        "sample-annotation"
+      ],
+      "evidence": "The standards are 'chemically biotinylated E. coli protein lysates ... mixed them at different percentages into human background protein lysates' (manuscript line 120); QY is the mass fraction of E. coli lysate in the mixture as stated by the deposit ('first digit: biotin percentage in sample, 0=0%,1=0.02%,2=0.1%,3=0.5%,4=1.5%', README_raw_file_sample_annotation.txt) and by the figure captions ('0.1% biotinylated E. coli protein lysate in 500 ug of human background', manuscript line 121). CV=in-house because the lysate was prepared by the authors, not bought."
+    },
+    {
+      "id": "spiked-compound-na",
+      "location": "characteristics[spiked compound] rows 99-125",
+      "value": "not applicable",
+      "source_ids": [
+        "sample-annotation",
+        "manuscript"
+      ],
+      "evidence": "The cz0213 samples contain no spiked standard: they are HeLa Flp-In cells/EVs and HepG2 receiver cells biotinylated in cellulo (README_raw_file_sample_annotation.txt cz0213; manuscript lines 99-103)."
+    },
+    {
+      "id": "age",
+      "location": "characteristics[age] rows 1-125",
+      "value": "not available (1-98), 366M (99-116), 15Y (117-125)",
+      "source_ids": [
+        "cellosaurus-hela",
+        "cellosaurus-hepg2",
+        "manuscript"
+      ],
+      "evidence": "Donor age of the cell lines from Cellosaurus: HeLa CVCL_0030 '30Y6M' written as 366M because the template pattern is {Number}{Unit}; HepG2 CVCL_0027 '15Y'. Rows 1-98 are lysate mixtures with no donor (manuscript line 120), so no age exists -> not available."
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-125",
+      "value": "not available (1-98), female (99-116), male (117-125)",
+      "source_ids": [
+        "cellosaurus-hela",
+        "cellosaurus-hepg2",
+        "manuscript"
+      ],
+      "evidence": "Donor sex of the cell lines from Cellosaurus: HeLa CVCL_0030 female, HepG2 CVCL_0027 male. Rows 1-98 are lysate mixtures with no donor -> not available."
+    },
+    {
+      "id": "cell-line",
+      "location": "characteristics[cellosaurus name] rows 1-125 (the cell line identity; characteristics[cell line] itself is not written - see limitations)",
+      "value": "HeLa (99-116), HepG2 (117-125), not available (1-98)",
+      "source_ids": [
+        "manuscript",
+        "cellosaurus-hela",
+        "cellosaurus-hepg2",
+        "sample-annotation",
+        "paper-supp"
+      ],
+      "evidence": "manuscript line 81 'HeLa FlpIN cells stably expressing TetR and uID-CD63 or uID-TSPAN3 were derived from the HeLa FlpIN cell line'; line 103 'HepG2 cells'; README_raw_file_sample_annotation.txt cz0213 seer/ever_rerun/wevl = HeLa-derived samples, hepg2_reer = receiver cells. The official Cellosaurus names HeLa (CVCL_0030) and HepG2 (CVCL_0027) are written in characteristics[cellosaurus name], which allows 'not available'; characteristics[cell line] is not written because the term forbids both reserved words (TERMS allow_not_available=false, allow_not_applicable=false) and sdrf-tools structure rejects the reserved word (see limitations). The 98 standard rows (1-98) have no cell line: the deposit and the paper never state which cell line or tissue the 'unmodified human protein lysate' background came from (the Supplementary Methods, ac6c03011_si_001.pdf, do not name it either).",
+      "locators": {
+        "manuscript": "lines 81, 103",
+        "sample-annotation": "cz0213 seer/ever_rerun/wevl/hepg2_reer keys",
+        "paper-supp": "ac6c03011_si_001.pdf Supplementary Methods and legends (no background line named)"
+      }
+    },
+    {
+      "id": "cellosaurus-accession",
+      "location": "characteristics[cellosaurus accession] rows 1-125",
+      "value": "not available (1-98), CVCL_0030 (99-116), CVCL_0027 (117-125)",
+      "source_ids": [
+        "cellosaurus-hela",
+        "cellosaurus-hepg2"
+      ],
+      "evidence": "sdrf-tools cellline lookup: HeLa -> Cellosaurus CVCL_0030, HepG2 -> Cellosaurus CVCL_0027. characteristics[cellosaurus name] carries the matching official names. Rows 1-98 have no cell line to resolve, so 'not available' is written; the term allows it."
+    },
+    {
+      "id": "protein-input",
+      "location": "characteristics[protein input] rows 1-125",
+      "value": "500 ug (1-47, 105-110), 50 ug (48-62, 111-116), 100 ug (63-77), 300 ug (78-92), 250 ug (93-98), 5 ug (99-104), 45 ug (117-125)",
+      "source_ids": [
+        "manuscript",
+        "sample-annotation"
+      ],
+      "evidence": "manuscript line 121 (Figure 1C): '0.1% biotinylated E. coli protein lysate in 500 ug of human background'; line 121 (Figure 1D): '0.5% biotinylated E. coli lysate in 250 ug of human background' (= the TW7 rows 93-98, README 'Experiment tw07 ... Figure 1d and 1e'); line 126: 'We used 500 ug total input sample with the highest biotinylation level' (cz0207) and line 130: 'we kept the input protein amount constant at 500 ug ... (0-1.5% biotin)' (cz0208); line 134: 'we decreased protein input amounts to 300, 100, and 50 ug' (cz0211, matching README '1=50ug,2=100ug,3=300ug'); line 105: sender cells 500 ug, isolated EV biotin enrichment 50 ug, receiver cells fed with biotinylated EVs 45 ug; line 107: whole EV lysate 'a volume of EVs corresponding to 5 ug protein input'."
+    },
+    {
+      "id": "sample-material",
+      "location": "characteristics[sample material] rows 1-125",
+      "value": "in vitro biotinylated E. coli protein standard in human protein lysate background (1-98); HeLa Flp-In whole extracellular vesicle lysate (99-104); HeLa Flp-In sender cell lysate (105-110); HeLa Flp-In extracellular vesicle lysate (111-116); HepG2 receiver cell lysate (117-125)",
+      "source_ids": [
+        "manuscript",
+        "sample-annotation"
+      ],
+      "evidence": "Free-text material column paired with factor value[sample material], for the four biological materials the study compares plus the lysate standard. README_raw_file_sample_annotation.txt cz0213: 'seer: sender cell enrichment', 'ever_rerun:ev enrichment', 'wevl: whole ev lysate samples', 'hepg2_reer:receiver cell enrichment'; manuscript lines 99-107 (EV isolation, sender cells, receiver cells, whole EV lysate SP3) and line 120 (standard)."
+    },
+    {
+      "id": "uID-construct",
+      "location": "characteristics[uID construct] rows 1-125",
+      "value": "not applicable (1-98), uID-CD63 (99-101, 105-107, 111-113, 117-119), wild type (102-104, 108-110, 114-116, 123-125), uID-TSPAN3 (120-122)",
+      "source_ids": [
+        "sample-annotation",
+        "manuscript"
+      ],
+      "evidence": "README_raw_file_sample_annotation.txt cz0213: 'wt:samples derived from EVs generated from wild type cells', 'cd63:samples derived from EVs generated with uID-CD63 construct', 'tspan:samples derived from EVs generated with uID-tspan3 construct'; the character after the sample identifier of every cz0213 file name gives the construct. manuscript line 81 (uID-CD63, uID-TSPAN3 constructs), line 141 (WT EVs as the comparison). The lysate standards carry no construct -> not applicable."
+    },
+    {
+      "id": "bead-type",
+      "location": "characteristics[bead type] rows 1-125",
+      "value": "Pierce agarose (1-12, 19-33, 48-92, 105-125), Pierce magnetic (13-15, 34-47), Resyn (16-18), normal Pierce agarose (93-95), protease-resistant Pierce agarose (96-98), not applicable (99-104)",
+      "source_ids": [
+        "sample-annotation",
+        "manuscript"
+      ],
+      "evidence": "README_raw_file_sample_annotation.txt: cz0207 'a: pierce agarose beads, p: pierce magnetic beads, r: resyn beads'; cz0208 'a: pierce agarose ... p: pierce magnetic'; tw07 'NB: normal beads (unmodified), RB: resistant beads (protease resistant)'. manuscript line 126 names the three bead types ('Pierce agarose neutravidin, Pierce magnetic streptavidin, Resyn magnetic streptavidin'), line 121 the normal vs protease-resistant Pierce agarose beads, line 105 'Biotin enrichment of EV-related samples was performed using agarose bead enrichments'. Rows 99-104 (whole EV lysate) used SP3 cleanup without beads (manuscript line 107) -> not applicable."
+    },
+    {
+      "id": "wash-condition",
+      "location": "characteristics[wash condition] rows 1-125",
+      "value": "control (1-3), harsh (4-6), harsh and organic (7-125), not applicable (99-104)",
+      "source_ids": [
+        "sample-annotation",
+        "manuscript"
+      ],
+      "evidence": "README_raw_file_sample_annotation.txt cz0205 'c: control condition, h: harsh wash condition, o: harsh wash + organic wash conditions'. manuscript line 93 defines them ('Harsh and organic conditions refer to the standard wash conditions just mentioned. Harsh condition refers to the standard wash conditions without the 30% (v/v) acetonitrile wash. Control wash condition refers to three washes with 50 mM TEA ...') and line 125 states they were kept afterwards: 'we used these wash conditions in all following experiments'. Rows 99-104 were SP3 samples without bead washes (manuscript line 107) -> not applicable."
+    },
+    {
+      "id": "biotin-percentage",
+      "location": "characteristics[biotin percentage] rows 1-125",
+      "value": "0.1% (1-9), 1.5% (10-18), 0/0.02/0.1/0.5/1.5% (19-92), 0.5% (93-98), not applicable (99-125)",
+      "source_ids": [
+        "sample-annotation",
+        "manuscript"
+      ],
+      "evidence": "README_raw_file_sample_annotation.txt cz0208 and cz0211: second digit of the sample identifier 'biotin percentage in sample, 0=0%,1=0.02%,2=0.1%,3=0.5%,4=1.5%'; cz0205 and tw07 are single-level experiments (manuscript line 121 Figure 1C 0.1%, Figure 1D 0.5%, line 125 0.1% for the wash comparison, line 126 1.5% for the bead comparison). cz0213 samples are biotinylated in cellulo through uID, so a mixture percentage does not exist -> not applicable."
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-125",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "raw-qc"
+      ],
+      "evidence": "PRIDE experimentTypes list 'Data-independent acquisition' (PRIDE:0000450); manuscript line 112 'For DIA measurements, the mass spectrometer was operated under the following conditions' and line 128 'All data presented thus far were acquired using data-independent acquisition (DIA)'; the raw-file QC infers Data-independent acquisition for all 124 readable runs and no run is DIA/DDA mixed."
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-125",
+      "value": "NT=Orbitrap Exploris 480;AC=MS:1003028",
+      "source_ids": [
+        "raw-qc",
+        "manuscript",
+        "pride",
+        "ols"
+      ],
+      "evidence": "The raw-file QC reads 'instrument model: Orbitrap Exploris 480, 124/124, observed' (an observed raw-header value outranks record and paper); manuscript line 111 'an Exploris 480 system (Thermo Fisher) mass spectrometer coupled to an Ultimate3000 UHPLC system'; OLS MS:1003028 = 'Orbitrap Exploris 480'. PRIDE only states the generic class, which is a disagreement and is recorded here.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw-qc",
+            "locator": "instrument model, 124/124 runs",
+            "value": "Orbitrap Exploris 480"
+          },
+          {
+            "source_id": "manuscript",
+            "locator": "line 111",
+            "value": "Exploris 480 system (Thermo Fisher)"
+          },
+          {
+            "source_id": "pride",
+            "locator": "instruments",
+            "value": "quadrupole orbitrap instrument (MS:1003769)"
+          }
+        ],
+        "chosen": "NT=Orbitrap Exploris 480;AC=MS:1003028",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "quadrupole orbitrap instrument (MS:1003769)"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-125",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "manuscript",
+        "diann-cz0205",
+        "ols"
+      ],
+      "evidence": "manuscript line 93: 'Beads were resuspended in 40 uL of 50 mM Ambic and 100 ng of trypsin (Promega # V5111) was added ... another 100 ng of trypsin was spiked'; line 107 for the SP3 samples 'Trypsin ... 1:25 ... 0.2 ug of trypsin per sample'. No other protease is mentioned anywhere in the Methods. The DIA-NN command line carries no --cut argument, i.e. the default trypsin specificity, consistent with the Methods. OLS MS:1001251 = 'Trypsin'."
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-125",
+      "value": "label free sample (NT=label free sample;AC=MS:1002038)",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "diann-cz0205",
+        "ols"
+      ],
+      "evidence": "The PRIDE record lists no labelling reagent and no modification-based channel; the Methods describe a label-free workflow (single tryptic digest per sample, on-bead digestion, no TMT/iTRAQ/SILAC reagent); the DIA-NN search used no plex reagent. OLS MS:1002038 = 'label free sample'. Build writes the bare value 'label free sample'."
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-125",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw-qc",
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "The raw-file QC observes beam-type collision-induced dissociation (MS:1000422) in 124/124 runs; manuscript line 112 'Precursor fragmentation was done using high-energy collisional dissociation (HCD) with stepped collision energies of 27%, 30%, and 33%' - HCD is a synonym of MS:1000422, the beam-type CID term the SDRF uses for Orbitrap HCD."
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-125",
+      "value": "30 eV",
+      "source_ids": [
+        "raw-qc",
+        "manuscript"
+      ],
+      "evidence": "The raw-file QC reports 'collision energy: 30 eV, 124/124, observed' and the sheet's rule is that an observed raw-header value outranks the paper. The Methods describe the configured method instead (stepped NCE), which is recorded as the rejected observation so a reviewer can see both.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw-qc",
+            "locator": "collision energy, 124/124 runs",
+            "value": "30 eV"
+          },
+          {
+            "source_id": "manuscript",
+            "locator": "line 112",
+            "value": "stepped collision energies of 27%, 30%, and 33%"
+          }
+        ],
+        "chosen": "30 eV",
+        "rejected": [
+          {
+            "source_id": "manuscript",
+            "value": "stepped collision energies of 27%, 30%, and 33%"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The observed 30 eV is the single per-run value the raw headers report; the Methods' stepped 27/30/33% NCE set (middle step 30%) is the configured method and cannot be expressed together with the observed unit, so the observed value is written and the stepped set recorded here."
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-125",
+      "value": "not available",
+      "source_ids": [
+        "diann-cz0205",
+        "diann-cz0208"
+      ],
+      "evidence": "DIA-NN 2.0 set both tolerances itself: report.log.txt states 'DIA-NN will automatically optimise the mass accuracy for the first run of the experiment' and the calibration log lines report per-run optimised accuracies ('Recommended MS1 mass accuracy setting: 4.3 ppm', 'Optimised mass accuracy: 14 ppm'). No deposited parameter file states a fixed search tolerance and the Methods state none, so it is not available rather than a default."
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-125",
+      "value": "not available",
+      "source_ids": [
+        "diann-cz0205",
+        "diann-cz0208",
+        "raw-qc"
+      ],
+      "evidence": "Same reason as the precursor tolerance: DIA-NN optimised the mass accuracy per run (report.log.txt) and no source states a configured fragment tolerance. The raw-file QC suggestion of 7.63 ppm is the measured mass error (instrument precision), which is not the search tolerance the authors used, so it is not written."
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] rows 1-125",
+      "value": "not applicable",
+      "source_ids": [
+        "diann-cz0205",
+        "diann-cz0208",
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "The deposited search configured no modification: the DIA-NN command line of cz0205 has no --fixed-mod, --var-mod or --unimod4 and sdrf-tools search-params report.log.txt prints no modification row; report.parquet of cz0208 agarose (364,530 rows) and report-lib.parquet (546,828 rows) contain no precursor whose Modified.Sequence differs from Stripped.Sequence, i.e. no carbamidomethyl and no oxidation; the spectral library is named diann2_human_ecoli_avidin_wo_carbamid.predicted.speclib. Consistent with the workflow: protein-level enrichment, so biotinylated peptides are not analysed (manuscript line 149 'biotinylated peptides remain tightly bound to streptavidin ... cannot be efficiently eluted for MS analysis'). PRIDE's identified PTM is not a search modification and is recorded here as the rejected observation.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "identifiedPTMStrings",
+            "value": "biotinylated residue (MOD:01885)"
+          },
+          {
+            "source_id": "diann-cz0205",
+            "locator": "cz0205_diann2.log.txt command line",
+            "value": "no --fixed-mod / --var-mod / --unimod4 argument"
+          },
+          {
+            "source_id": "diann-cz0208",
+            "locator": "diann2_agarose/report.parquet, report-lib.parquet",
+            "value": "0 precursors with a modified sequence"
+          }
+        ],
+        "chosen": "not applicable",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "biotinylated residue (MOD:01885)"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "ms2-analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-125",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "manuscript",
+        "raw-qc",
+        "ols"
+      ],
+      "evidence": "manuscript line 112: 'MS2 spectra acquisition was done in a mass range of 200 to 2000 m/z at a resolution of 30,000' - a resolving-power MS2 measurement on an Exploris 480 is made in the Orbitrap; the raw-file QC records MS2 resolution 'high-resolution' for 124/124 runs. OLS MS:1000484 = 'orbitrap'."
+    },
+    {
+      "id": "ms1-scan-range",
+      "location": "comment[ms1 scan range] rows 1-125",
+      "value": "350m/z-2000m/z",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "manuscript line 112: 'MS1 survey scans were performed over a mass range of 350-2000 m/z at a resolution of 120,000'."
+    },
+    {
+      "id": "ms2-scan-range",
+      "location": "comment[ms2 scan range] rows 1-125",
+      "value": "200m/z-2000m/z",
+      "source_ids": [
+        "manuscript",
+        "paper-supp"
+      ],
+      "evidence": "manuscript line 112: 'MS2 spectra acquisition was done in a mass range of 200 to 2000 m/z at a resolution of 30,000'. The DIA isolation windows of Table S1 (ac6c03011_si_001.pdf, 46 variable-width windows from 399-407 m/z to 999-1650 m/z) lie inside that acquisition range."
+    },
+    {
+      "id": "sdrf-metadata",
+      "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] rows 1-125",
+      "value": "comment[sdrf version]=v2.0.0; comment[sdrf template]=NT=ms-proteomics;VV=v2.0.0, NT=sample-metadata;VV=v2.0.0, NT=base;VV=v2.0.0, NT=human;VV=v1.1.0, NT=dia-acquisition;VV=v1.1.0; comment[sdrf annotation tool]=NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "spec",
+        "sdrf-tools"
+      ],
+      "evidence": "spec/sdrf-proteomics/README.adoc declares the specification version v2.0.0 (core templates base, sample-metadata, ms-proteomics at 2.0.0; human and dia-acquisition at their released 1.1.0). build filled comment[sdrf template] from the five -t arguments; the tool version is the sdrf-skills bundle's sdrf-tools 0.1.0 (pyproject.toml version) that ran build."
+    },
+    {
+      "id": "factor-sample-material",
+      "location": "factor value[sample material] rows 1-125",
+      "value": "same values as characteristics[sample material] rows 1-125",
+      "source_ids": [
+        "manuscript",
+        "sample-annotation"
+      ],
+      "evidence": "The study compares four biological materials (HeLa sender cells, HeLa EVs, whole EV lysate, HepG2 receiver cells) and one in-vitro standard; the grouping is encoded in characteristics[sample material] and mirrored here. Sources as in the characteristics[sample material] claim (README_raw_file_sample_annotation.txt cz0213; manuscript lines 99-107, 120)."
+    },
+    {
+      "id": "factor-bead-type",
+      "location": "factor value[bead type] rows 1-125",
+      "value": "same values as characteristics[bead type] rows 1-125",
+      "source_ids": [
+        "sample-annotation",
+        "manuscript"
+      ],
+      "evidence": "Compared variable: bead type, tested on the standards (cz0207 three types, cz0208 agarose vs magnetic, TW7 normal vs protease-resistant) - manuscript line 126 'we tested the biotin-binding capacity of 3 different bead types', line 130 'enriched the samples separately with the two bead types', line 127 (protease-resistant vs unmodified beads). Same sources as the characteristics[bead type] claim."
+    },
+    {
+      "id": "factor-wash-condition",
+      "location": "factor value[wash condition] rows 1-125",
+      "value": "same values as characteristics[wash condition] rows 1-125",
+      "source_ids": [
+        "sample-annotation",
+        "manuscript"
+      ],
+      "evidence": "Compared variable: cz0205 compares three wash conditions (manuscript line 125 'We compared the wash conditions ... with one previously published method ... as a third condition'; README cz0205 c/h/o). All later samples kept the chosen harsh-and-organic condition, so the column is constant there but stays a factor because it is a compared condition of the study."
+    },
+    {
+      "id": "factor-uID-construct",
+      "location": "factor value[uID construct] rows 1-125",
+      "value": "same values as characteristics[uID construct] rows 1-125",
+      "source_ids": [
+        "sample-annotation",
+        "manuscript"
+      ],
+      "evidence": "Compared variable of the EV experiment: uID-CD63 vs uID-TSPAN3 vs wild type (manuscript line 141 'we enriched 45 ug of lysates from receiver cells incubated with either biotinylated uID-CD63 EVs or WT EVs', line 141 for the uID-TSPAN3 repeat; README_raw_file_sample_annotation.txt cz0213 wt/cd63/tspan). Same sources as the characteristics[uID construct] claim."
+    },
+    {
+      "id": "factor-biotin-percentage",
+      "location": "factor value[biotin percentage] rows 1-125",
+      "value": "same values as characteristics[biotin percentage] rows 1-125",
+      "source_ids": [
+        "manuscript",
+        "sample-annotation"
+      ],
+      "evidence": "Compared variable of the study's central dose series: 'we systematically assess how biotin stoichiometry and protein input influence enrichment quality' (manuscript line 76) and 'we ... included the full range of our biotinylated standard samples (0-1.5% biotin)' (line 130); Figure 2 compares 'the percentage of total MS intensity ... at different biotinylation levels' and compares every level to the 1.5% sample (line 131), Figure 3 repeats the series across protein inputs (lines 134-135). The per-sample level is the first/second digit of the deposit sample identifier (README_raw_file_sample_annotation.txt cz0208/cz0211 'biotin percentage in sample, 0=0%,1=0.02%,2=0.1%,3=0.5%,4=1.5%'). The factor mirrors characteristics[biotin percentage], including 'not applicable' on the cz0213 rows 99-125, where biotinylation is in cellulo through uID and no mixture percentage exists."
+    },
+    {
+      "id": "factor-protein-input",
+      "location": "factor value[protein input] rows 1-125",
+      "value": "same values as characteristics[protein input] rows 1-125",
+      "source_ids": [
+        "manuscript",
+        "sample-annotation"
+      ],
+      "evidence": "Second compared variable of the study (manuscript line 76-77 'how biotin stoichiometry and protein input influence enrichment quality'): Figure 3 tests the full 0-1.5% biotin series at 'protein input amounts ... 300, 100, and 50 ug' (line 134, caption line 135 'at different biotinylation percentages across varying protein inputs'; README_raw_file_sample_annotation.txt cz0211 'first digit: total sample input amount, 1=50ug,2=100ug,3=300ug'). The other levels (500 ug cz0205/cz0207/cz0208, 250 ug TW7, 500/50/45/5 ug for the EV samples, manuscript lines 105-107, 121, 126) are the amounts those experiments were run at, so the factor mirrors the characteristic on every row and no 'not applicable' is needed. A reanalysis tool grouping by factor recovers the input titration."
+    }
+  ],
+  "limitations": [
+    "The human background protein lysate of the 98 standard rows (cz0205, cz0207, cz0208, cz0211, TW7) is not attributed to a cell line or tissue anywhere in the deposit, the paper or the Supplementary Methods (ac6c03011_si_001.pdf), so characteristics[cellosaurus name] and characteristics[cellosaurus accession] are 'not available' and characteristics[material type] = synthetic with characteristics[organism part] = not applicable for those rows.",
+    "characteristics[cell line] is not written at all: the cell line term forbids both 'not available' and 'not applicable', and 98 of the 125 rows are cell-free lysate standards whose background line no source names, so the column could only be filled by inventing a line (K562 is the TurboID lysate of Figure 1B, manuscript line 83, not the standards' background). The identity of the two real lines is carried in characteristics[cellosaurus name] (HeLa, HepG2) and characteristics[cellosaurus accession] (CVCL_0030, CVCL_0027), both of which allow 'not available' on the other rows. comment[sdrf template] therefore does not declare cell-lines: that template makes characteristics[cell line] a required column (parse_sdrf: \"ERROR: Required column 'characteristics[cell line]' is missing from the SDRF file\"), which this mixed benchmark cannot satisfy; manuscript curators who learn the background line can add both the column and the template.",
+    "cz0208_p42.raw is absent from the deposit, so the cz0208 pierce-magnetic 1.5% condition has 2 biological replicates (1 and 3) instead of 3; the rows are kept as deposited.",
+    "20250124_EX1_UM1_zala0001_SA_EXT00_cz0208_p03.raw failed the raw-file QC read (1 of 125 runs). It is kept as a deposited run; its row carries the same technical values as the other runs because no other source states file-specific settings.",
+    "The file-to-search mapping is only partly recoverable: cz0205 and cz0208 searches are deposited (their logs are cited here) while the cz0211/cz0213/tw07 search result archives are 333-711 MB and were not downloaded in full; the settings written in technical.tsv rest on the deposited cz0205/cz0208 logs plus the Methods, which describe one common DIA method for all experiments.",
+    "The search-specific modification set and mass tolerances cannot be given positively: DIA-NN optimised the mass accuracy per run and no parameter export states fixed tolerance values, so both tolerance columns are not available and comment[modification parameters] is not applicable (search configured no modification).",
+    "The reported per-run collision energy (30 eV, raw headers) and the Methods' stepped 27%/30%/33% NCE cannot both be written in one column; the observed value is written and both are recorded on the claim.",
+    "comment[scan window lower limit], comment[scan window upper limit] and comment[isolation window width] are omitted: the DIA method used 46 variable-width isolation windows (manuscript line 112; Supporting Information Table S1 lists them, from 399-407 m/z to 999-1650 m/z, i.e. 8 to 651 m/z wide), which a single value per column cannot express.",
+    "The DIA-NN parameters are documented as a screenshot (Supporting Information Figure S7); this environment has no OCR, so the modification and mass-tolerance statements rest on the deposited DIA-NN command line and reports plus the Methods text, not on that figure.",
+    "No technical replicates exist (one injection per sample), so comment[technical replicate] is omitted rather than filled with a placeholder 1; parse_sdrf reports the missing recommended column as a warning."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[collision energy]",
+      "reason": "raw headers report a single observed value (30 eV) while the Methods describe stepped 27%/30%/33% NCE; both are on the claim as a resolved conflict, but which representation a reanalysis should use is a judgement call.",
+      "candidate_sources": [
+        "raw-qc",
+        "manuscript"
+      ],
+      "status": "documented",
+      "resolution": "The raw-file QC value (30 eV, 124/124 observed) outranks the paper by the sheet's own rule and is written; the Methods' stepped 27%/30%/33% NCE is the configured method and is kept on the claim as the rejected observation. No further source can settle which representation a reanalysis should use."
+    },
+    {
+      "column": "characteristics[material type] rows 99-104, 111-116",
+      "reason": "extracellular vesicles and EV lysates fit none of the fixed material-type values; not applicable was chosen over 'cell' because EVs are not cells.",
+      "candidate_sources": [
+        "paper-supp (ac6c03011_si_001.pdf Supplementary Methods)"
+      ],
+      "status": "checked",
+      "resolution": "The Supplementary Methods and figure legends (ac6c03011_si_001.pdf) call these samples 'isolated EVs' and 'whole EV lysates' and give no material-type value; the sample-metadata vocabulary has no extracellular-vesicle value, so 'not applicable' is kept rather than mislabelling EVs as cells or tissue."
+    },
+    {
+      "column": "comment[ms2 mass analyzer]",
+      "reason": "inferred from the Methods' MS2 resolving power (30,000) on an Exploris 480; no source names the MS2 analyzer explicitly.",
+      "candidate_sources": [
+        "manuscript",
+        "raw-qc"
+      ],
+      "status": "inferred",
+      "resolution": "The Methods give MS2 acquisition 'at a resolution of 30,000' (manuscript line 112) and the raw-file QC reports high-resolution MS2 for 124/124 runs; both are resolution-based measurements, which on an Orbitrap Exploris 480 are made in the Orbitrap (MS:1000484). No source names the analyzer explicitly, so the inference is kept and flagged."
+    }
+  ],
+  "artifact_sha256": "110f542eec4ebcfc4a28fb6fe5a79df5269d47fbfba551b5195905d9cc1f75c4"
+}

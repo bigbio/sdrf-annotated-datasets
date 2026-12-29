@@ -1,0 +1,165 @@
+{
+  "schema_version": 4,
+  "dataset": "IPX0006983000",
+  "artifact": "IPX0006983000.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-29T02:10:15Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g89b4662",
+        "model": "deepseek/deepseek-flash",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "e9140567a5f2d74531395141411702c901300b9cbf907d324cea3f50eb1ef857",
+      "evidence_sha256": "2077d56c204159ef4cc23e64b0f09359d8b1762be081456424860fcd63b30f9f",
+      "note": "Initial annotation of four deposited IP-MS runs (MDA-MB-231 IgG/DCAF13 IP and Flag/Flag-DCAF13) built with ms-proteomics@2.0.0 + human@1.1.0 + cell-lines@1.1.0; search settings from mzTab/mzid and paper, 0720 runs carry Met-loss/Met-loss+Acetyl from their search outputs."
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-29T02:22:24Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g89b4662",
+        "model": "unknown",
+        "role": "reviewer"
+      },
+      "sha256_before": "e9140567a5f2d74531395141411702c901300b9cbf907d324cea3f50eb1ef857",
+      "sha256_after": "e9140567a5f2d74531395141411702c901300b9cbf907d324cea3f50eb1ef857",
+      "evidence_sha256": "2077d56c204159ef4cc23e64b0f09359d8b1762be081456424860fcd63b30f9f",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "64f725529989cc92881bae2c2628e9c0123af75917392a7c20a3f84a0ed9070c",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "ms2_mass_analyzer",
+            "location": "comment[ms2 mass analyzer] rows 1-4",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "important",
+            "category": "scan_range",
+            "location": "comment[ms1 scan range] rows 1-4",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "search_settings",
+            "location": "comment[precursor mass tolerance] and comment[fragment mass tolerance] rows 1-4",
+            "error_class": "other",
+            "resolution": "open"
+          }
+        ]
+      },
+      "note": "model unknown: the reviewer dispatch did not report it"
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-29T02:33:26Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.3.0+g89b4662",
+        "model": "deepseek/deepseek-flash",
+        "role": "producer"
+      },
+      "sha256_before": "e9140567a5f2d74531395141411702c901300b9cbf907d324cea3f50eb1ef857",
+      "sha256_after": "1b30d48bb2457210b9559b3e9b3e23cf88f640667063bb72f9ebe0dd2c23eb97",
+      "evidence_sha256": "f531b05f85993701d58a19479c6c3fd0b516932fc31aa61b94299d98297bd9fd",
+      "changes": {
+        "columns": [
+          "comment[ms2 mass analyzer]",
+          "comment[ms1 scan range]"
+        ],
+        "cells_changed": 8,
+        "runs": [
+          "0629-YZZ-igg.raw",
+          "0629-YZZ-IP.raw",
+          "0720-YZZ-Flag.raw",
+          "0720-YZZ-Flag-DCAF13.raw"
+        ],
+        "values": [
+          {
+            "column": "comment[ms2 mass analyzer]",
+            "from": "NT=orbitrap;AC=MS:1000484",
+            "to": "NT=ion trap;AC=MS:1000264",
+            "cells": 4,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 0
+              }
+            }
+          },
+          {
+            "column": "comment[ms1 scan range]",
+            "from": "300m/z-2000m/z",
+            "to": "350m/z-1500m/z",
+            "cells": 4,
+            "reason": {
+              "finding": {
+                "entry": 1,
+                "finding": 1
+              }
+            }
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 1,
+          "finding": 0,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 1,
+          "resolution": "fixed"
+        },
+        {
+          "entry": 1,
+          "finding": 2,
+          "resolution": "fixed"
+        }
+      ],
+      "note": "Repair after independent FAIL review: raw headers configure the HCD 30% MSn Level=2 scan event with Detector Type=IonTrap (Orbitrap 60K is MS1/MSn Level=1), so comment[ms2 mass analyzer] is now ion trap (MS:1000264); raw headers set MS1 Scan Range (m/z)=350-1500, so comment[ms1 scan range] is now 350m/z-1500m/z; both paper disagreements recorded as resolved acquisition conflicts. Minor finding 1:2: tolerances verified from all four deposited .msf Workflows XML via HTTP range SQLite reads (Precursor 10 ppm, Fragment 0.6 Da) and manifest updated; no tolerance value changed."
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-29T02:37:41Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g89b4662",
+        "model": "unknown",
+        "role": "reviewer"
+      },
+      "sha256_before": "1b30d48bb2457210b9559b3e9b3e23cf88f640667063bb72f9ebe0dd2c23eb97",
+      "sha256_after": "1b30d48bb2457210b9559b3e9b3e23cf88f640667063bb72f9ebe0dd2c23eb97",
+      "evidence_sha256": "f531b05f85993701d58a19479c6c3fd0b516932fc31aa61b94299d98297bd9fd",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "d76b8a98d7a77d6e29e4b712c82ae467d64924e94a548740365e5b7ca2f56094",
+        "findings": []
+      },
+      "note": "model unknown: the reviewer dispatch did not report it"
+    }
+  ]
+}

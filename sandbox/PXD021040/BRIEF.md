@@ -1,0 +1,7 @@
+# PXD021040 split sandbox annotations
+
+**Status: both split SDRFs independently approved.** `PXD021040-0-500.sdrf.tsv` covers `Acrolein_0.raw` and `Acrolein_500_24h.raw`. The [paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7939480/) supports a 24-hour comparison of an isolated proHPSE-rich fraction from hHPSE1-transfected HEK293 cells without or with 500 µM acrolein. Cellosaurus supports HEK293's female fetal kidney origin. `PXD021040-40uM.sdrf.tsv` covers `Acrolein_40_3h.raw` and `Acrolein_40_24h.raw` conservatively: the deposited names provide dose and duration, while exact source cell type and preparation remain unavailable. Together the split files cover all four deposited RAW runs exactly once.
+
+The official ms-proteomics, human, and cell-lines templates validate the 0/500 file with one offline ontology-cache warning for `fetal stage`. The 40 µM file validates cleanly under ms-proteomics and human. Both pass `sdrf-tools structure`, `sdrf-tools check --offline`, and fresh independent review. Review reports are `independent-review_0-500.json` and `independent-review_40.json`; hash-bound approval receipts were recorded. The PRIDE data processing protocol explicitly lists a custom N-terminal acrolein adduct of C(3)H(2); `technical.tsv` encodes it by formula and position, without using the lysine-specific Unimod 207.
+
+Sources: [PRIDE PXD021040](https://www.ebi.ac.uk/pride/archive/projects/PXD021040), deposited `ProHeparanase_Acrolein.mzid.gz`, the paper above, and [Cellosaurus HEK293](https://www.cellosaurus.org/CVCL_0045).

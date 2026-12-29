@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD015383.sdrf.tsv",
+  "artifact_sha256": "b37e7adb7b0c934821c4c988cda3891da0d5c68f98e0f2ef49795e90ff4edbe8",
+  "verdict": "FAIL",
+  "summary": "Structure, template validation, and raw-file mapping pass. Acquisition mode is asserted more specifically than the accessible source evidence supports.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated subagent; reviewed artifact, manifest, accession-scoped PRIDE cache, template specification, and paper record; no producer transcript or verdict."
+  },
+  "evidence_manifest": "annotations/PXD015383.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "102 rows, 25 columns; ms-proteomics v1.1.0 and vertebrates v1.1.0 correctly declared; official combined-template validator exited 0 with OLS cache; no empty cells or duplicate rows."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official validator with OLS cache exited 0. sdrf-tools check --offline found 0 hallucinations, label mismatches, wrong ontology, or UNIMOD swaps; seven terms checked, three directly verified by local cache. Remaining terms are consistent with official template allowed terms and source identities."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "PRIDE PXD015383 sampleProcessingProtocol supports fish skeletal muscle, trypsin, IAA, iTRAQ8plex and group-tag mapping; paper DOI 10.1016/j.cbd.2019.100627 describes juvenile rainbow trout. Neither accessible source explicitly states data-dependent acquisition."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Cached files.json has 18 entries, each projectAccessions=[PXD015383]; 17 RAW files 040901-F1.raw through F17.raw exactly equal SDRF file set; the 18th database.xlsx is SEARCH, correctly excluded. Each RAW file is represented by six distinct iTRAQ channels."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Six sample names (two biological replicates for each of control, cortisol, cortisol-BSA), six labels 113-118, 17 fractions each: 6 x 17 = 102 rows. PRIDE protocol gives the same tag-treatment pairing and two biological replicates per sample."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The same specific DDA value appears in all 102 rows although the PRIDE project calls the experiment shotgun and reports MS1/MS2 scan ranges only; shotgun does not uniquely establish DDA."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD015383.sdrf.tsv -t ms-proteomics -t vertebrates --use_ols_cache_only: exit 0. sdrf-tools check --offline: exit 0, CLEAN. sdrf-tools score: 84/100; missing recommended mass tolerances and factor-without-characteristics warning. Online check could not run because sandbox DNS for www.ebi.ac.uk is unavailable."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "comment[proteomics data acquisition method], rows 1-102",
+      "message": "Data-dependent acquisition is unsubstantiated by the accessible PRIDE project record and publication excerpt. The deposited project labels the experiment shotgun proteomics and reports MS1/MS2 collection, which do not uniquely identify DDA.",
+      "evidence": "scratchpad/PXD015383/project.json experimentTypes=Shotgun proteomics; dataProcessingProtocol describes MS1/MS2 ranges without precursor-selection method. Paper DOI 10.1016/j.cbd.2019.100627 accessible excerpt describes iTRAQ/nano-LC-MS/MS, not DDA.",
+      "correction_criterion": "Cite a sample-specific method or raw-file metadata that explicitly establishes DDA, or use a less specific acquisition-method value permitted by the template."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "factor value[treatment]",
+      "message": "Treatment factor has no paired characteristics[treatment] or comment[treatment] column, reducing compatibility with the scoring tool.",
+      "evidence": "sdrf-tools score reports the factor-without-matching-column design issue.",
+      "correction_criterion": "Add a supported treatment characteristics column if desired, with values consistent with the factor."
+    }
+  ]
+}

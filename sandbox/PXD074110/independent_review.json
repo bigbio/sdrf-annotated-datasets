@@ -1,0 +1,84 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD074110.sdrf.tsv",
+ "artifact_sha256": "2e03e00d2c1871f5d8061723dfa2e8956755d4dd349d008b86bfbb76149d6c92",
+ "verdict": "FAIL",
+ "summary": "The comment[acquisition date] values in 62 of 66 rows are contradicted by the raw-file metadata. The producer read the yymmdd run-name prefix as the acquisition date, but it is the sequence/sample-table date. The true acquisition dates run from 2022-12-07 to 2023-01-15. Everything else checks out: structure, ontology terms, file mapping, the instrument (timsTOF Pro, confirmed from analysis.tdf), digestion, mods, treatment arms and replicate design. Only minor issues remain apart from the dates.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "Fresh-context reviewer subagent. It did not see the producer transcript or reasoning and used only the SDRF, the evidence manifest, the validation output, the spec and public sources it fetched itself (PRIDE API, PRIDE FTP raw-zip range reads, Europe PMC text, the authors' GitHub repository)."
+ },
+ "evidence_manifest": "annotations/PXD074110.evidence.json",
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "Active templates are ms-proteomics v1.1.0 and human v1.1.0. These were derived independently: primary HLMVECs from Cell Applications 540-05a are not a cell line, so the cell-lines template does not apply. The file has 66 rows x 37 columns with a uniform width. Every reserved word sits in a column that allows it (biological replicate and individual 'pooled'; treatment and sampling time 'not applicable' for the QC pools). Treatment controls use 'untreated', the value the sample-metadata template recommends. sdrf-tools structure reports OK."
+  },
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "sdrf-tools check verified 14/14 terms and reported CLEAN. OLS confirmed CL:2000016 'lung microvascular endothelial cell', NCIT:C2292 Epinephrine and NCIT:C20535 Tumor Necrosis Factor. MS:1003005 (timsTOF Pro), MS:1001251/MS:1001309 and MS:1000133 are correct, and so are UNIMOD 4, 35, 7 and 1. There are only warning-level gaps: 'norepinephrine' is a synonym, not the NCIT label (l-Norepinephrine, C2321), and 'epinephrine and norepinephrine' is a composite free-text value. Both are minor."
+  },
+  "source_evidence": {
+   "status": "fail",
+   "evidence": "The paper Methods (PMC13749930) support the cell source, Trypsin/Lys-C mix, DTT/IAA, timsTOF Pro, PASEF, 5 uM catecholamines for 4 h/24 h, and 'untreated controls'. The analysis.tdf GlobalMetadata of run 2840 gives InstrumentName 'timsTOF Pro', which confirms the SDRF against the PRIDE dropdown entry 'timsTOF Pro 2'. The PEAKS export 230117.xlsx and the authors' notebooks (volcano.24.ipynb, proteomics_biomarkers_arnar.ipynb) use the same arm codes CTRL/ADR/NOR/ADRNOR/TNF. However, the SampleInfo.xml AnalysisHeader CreationDateTime of all 66 raw zips contradicts comment[acquisition date] in 62 rows (see finding)."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "The live PRIDE v3 files/all list (projectAccessions = PXD074110) has 66 RAW files plus 1 SEARCH file (230117.xlsx). The SDRF lists 66 unique data files, with no missing or extra files. Each assay name equals its data file name without '.zip'."
+  },
+  "design_consistency": {
+   "status": "pass",
+   "evidence": "Recomputed: 5 arms x 2 times x 3 cultures = 30 sources, each injected twice (same autosampler slot for _1/_2), giving 60 runs. Add 6 QC pool injections (4 + 2) for 66 rows. Factors (sampling time, treatment) are consistent with the characteristics, and the OpenMS conversion gives 11 conditions with 6 files each. The confounding of time with acquisition batch is real and appears in the manifest limitations."
+  },
+  "omission_safety": {
+   "status": "fail",
+   "evidence": "Every value was traced to a source. comment[acquisition date] asserts more than the evidence supports: it generalises a single raw-file date check (POOL_1, 2022-12-07) and the run-name prefix to all rows, and raw metadata disproves this for 62/66 rows. No other unsupported specificity was found. Dose, tolerances, age and sex were correctly left out or set to not available."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "Rerun by the reviewer. parse_sdrf validate-sdrf -t ms-proteomics -t human: exit 0, with 3 ontology warnings. sdrf-tools check: CLEAN, exit 0. sdrf-tools score: 95/100. sdrf-tools structure: OK. sdrf-tools reconcile: one MINOR finding (Lys-C not in the PRIDE protocol, but the paper names the Trypsin/Lys-C mix), exit 0. schema-check of the evidence manifest: valid."
+  }
+ },
+ "findings": [
+  {
+   "severity": "important",
+   "category": "source_evidence",
+   "location": "comment[acquisition date], 62 of 66 rows (all except runs 2750, 2752, 2753, 2755)",
+   "message": "The acquisition dates come from the run-name prefix (221207/221212), which is the sample-table/sequence date, not the acquisition date. Raw metadata shows the runs were acquired 2022-12-07 to 2022-12-10 (4 h set and pools 1-4) and 2022-12-22 to 2022-12-23 plus 2023-01-13 to 2023-01-15 (24 h set and pools 3-4).",
+   "evidence": "SampleInfo.xml AnalysisHeader CreationDateTime, read by HTTP range from every .d.zip on ftp.pride.ebi.ac.uk. The dates match the LC run folder names and the analysis.tdf AcquisitionDateTime for run 2840 (2022-12-22T16:19:11). Per-date run numbers: 2022-12-07 = 2750, 2752, 2753, 2755. 2022-12-08 = 2756-2770. 2022-12-09 = 2772-2786. 2022-12-10 = 2787-2801. 2022-12-22 = 2840-2844. 2022-12-23 = 2846-2853. 2023-01-13 = 2908-2912. 2023-01-14 = 2914-2928. 2023-01-15 = 2929-2940. The SampleInfo DataPath folder for the 221212 runs is 'Arnar\\221207', which also shows the prefix is not the acquisition date. The full per-file table is in the reviewer scratchpad acqdates_all.txt.",
+   "correction": "Set each row's comment[acquisition date] to the per-file raw acquisition date (ISO 8601), or drop the column or use 'not available'. Update the evidence manifest claim and the confounding limitation: the 24 h set was acquired in two blocks three weeks apart, and pools 221212_POOL_3/4 fall in the January block."
+  },
+  {
+   "severity": "minor",
+   "category": "ontology",
+   "location": "characteristics[treatment] / factor value[treatment], NOR rows",
+   "message": "'norepinephrine' is not the NCIT preferred label. The validator warns on it.",
+   "evidence": "OLS NCIT:C2321 label is 'l-Norepinephrine', and the paper used (-)-norepinephrine (Sigma A7257).",
+   "correction": "Optionally use 'l-norepinephrine' (NCIT:C2321), or keep the value and accept the warning."
+  },
+  {
+   "severity": "minor",
+   "category": "ontology",
+   "location": "characteristics[treatment] / factor value[treatment], ADRNOR rows",
+   "message": "The composite free-text value 'epinephrine and norepinephrine' is not an ontology term. This is acceptable at warning level.",
+   "evidence": "The validator warns on it, and the template's ontology validator is error_level warning.",
+   "correction": "No change required. A comment column could record the equimolar 5 uM mix."
+  },
+  {
+   "severity": "minor",
+   "category": "source_evidence",
+   "location": "ADR, NOR and TNF arms (36 rows)",
+   "message": "The paper describes only the catecholamine mix vs untreated for proteomics. The single-agent and TNF arm identities rest on run-name codes and the authors' notebooks, and their doses are unknown.",
+   "evidence": "Methods 'Proteomics' section. The authors' notebooks use the codes ADR_, NOR_, TNF_ without definitions. The manifest limitations already disclose this.",
+   "correction": "None required. Keep the limitation."
+  },
+  {
+   "severity": "minor",
+   "category": "design",
+   "location": "221212_TNF_24H_2_2 (run 2853)",
+   "message": "This run is deposited but absent from the authors' PEAKS export. It is annotated like every other run.",
+   "evidence": "The PEAKS export lacks TNF_24H_2_2_2853. It was the last run acquired (2022-12-23) before the three-week gap.",
+   "correction": "Optional: mention it in a comment. No SDRF change required."
+  }
+ ]
+}

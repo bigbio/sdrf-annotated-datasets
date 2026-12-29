@@ -1,0 +1,612 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD009578.sdrf.tsv",
+ "dataset": "PXD009578",
+ "sources": [
+  {
+   "id": "pride-record",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD009578 (local copies evidence/pride.json, evidence/files.json)"
+  },
+  {
+   "id": "pride-files",
+   "kind": "repository",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/07/PXD009578/ (deposited file names and sizes, listed in evidence/files.json)"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "https://doi.org/10.1212/WNL.0000000000006035 ; PMC6107266 ; PMID 30045961 (local copy evidence/manuscript.txt)"
+  },
+  {
+   "id": "raw-qc",
+   "kind": "raw-file",
+   "location": "the 24 deposited RAW files QE638_MSQ_GBerridge20160620_*.raw, read by prideQC; per-run summary in PXD009578.sheet.md section 'Raw-file QC (prideQC)'"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc and .../sdrf-templates/templates.yaml (SDRF-Proteomics v2.0.0)"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4 (UBERON, MONDO, PATO, PSI-MS, PRIDE, UNIMOD), via sdrf-tools ols / sdrf-tools verify"
+  }
+ ],
+ "claims": [
+  {
+   "id": "sample-type",
+   "location": "characteristics[sample type] rows 1-24",
+   "value": "study sample",
+   "source_ids": [
+    "pride-record",
+    "paper"
+   ],
+   "evidence": "All 24 runs belong to the antigen-discovery experiment submitted as a study; neither the deposit nor the paper names a control, blank, single-cell or environmental sample class, so the default child of sample type applies.",
+   "locators": {
+    "pride-record": "projectDescription > Methods: 'immunoprecipitation ... and mass spectrometry'; sampleProcessingProtocol (whole)",
+    "paper": "Methods > Isolation of autoantigens: 'were used for the discovery of autoantigens via immunoprecipitation and analysis by mass spectrometry'"
+   }
+  },
+  {
+   "id": "organism-rat",
+   "location": "characteristics[organism] rows 1-6, 11-14, 19-20, 23-24",
+   "value": "Rattus norvegicus",
+   "source_ids": [
+    "pride-record",
+    "paper"
+   ],
+   "evidence": "PRIDE lists NEWT:10116 Rattus norvegicus; the paper states the tissue used for every immunoprecipitation is rat cerebellum (P18 Sprague-Dawley). The rows containing rat cerebellum are the 'cblm' runs (1_No-Ab-cblm, 3_HC-Adult-cblm, 5_MG-cblm, 7_OMS5_cblm).",
+   "locators": {
+    "pride-record": "organisms[0] = NEWT:10116 'Rattus norvegicus (rat)'",
+    "paper": "Methods > Isolation of autoantigens: 'Postnatal day 18 rat cerebellum was gently triturated and washed with phosphate-buffered saline'; Methods > Cerebellar tissue staining: 'Sprague-Dawley rats (P18, and adult)'"
+   }
+  },
+  {
+   "id": "organism-human",
+   "location": "characteristics[organism] rows 7-10, 15-18, 21-22",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride-record",
+    "paper"
+   ],
+   "evidence": "PRIDE lists NEWT:9606 Homo sapiens; the rows that contain no cerebellum are undiluted human serum injections (file names '...-serum...', '...-serum-patient...'), and the paper states the sera are human patient and control sera.",
+   "locators": {
+    "pride-record": "organisms[1] = NEWT:9606 'Homo sapiens (human)'",
+    "paper": "Methods > Isolation of autoantigens: 'incubated with 85 to 100 \u03bcL undiluted patient or control serum for 60 minutes'"
+   }
+  },
+  {
+   "id": "organism-part-cerebellum",
+   "location": "characteristics[organism part] rows 1-6, 11-14, 19-20, 23-24",
+   "value": "cerebellum",
+   "source_ids": [
+    "paper",
+    "pride-record",
+    "ols"
+   ],
+   "evidence": "The tissue in these runs is rat cerebellum: the paper names the cerebellum as the starting material for the immunoprecipitation, and every such run carries the token 'cblm'. The PRIDE organism-part dropdown gives only the parent term 'Brain'; the specific anatomical term cerebellum (UBERON:0002037) is used.",
+   "locators": {
+    "paper": "Methods > Isolation of autoantigens: 'Postnatal day 18 rat cerebellum was gently triturated'; Results: 'cerebellar tissue of postnatal rat pups (P17-20)'",
+    "pride-record": "organismParts = BTO:0000142 'Brain'",
+    "ols": "UBERON:0002037 cerebellum"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride-record",
+      "locator": "sampleAttributes > organism part",
+      "value": "Brain (BTO:0000142)"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Methods > Isolation of autoantigens",
+      "value": "cerebellum"
+     }
+    ],
+    "chosen": "cerebellum",
+    "rejected": [
+     {
+      "source_id": "pride-record",
+      "value": "Brain (BTO:0000142)"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "PRIDE organism part is a submitter dropdown giving the parent term brain; the paper, the article title and the run names ('cblm') all name the cerebellum, which is the tissue actually dissected."
+   }
+  },
+  {
+   "id": "organism-part-serum",
+   "location": "characteristics[organism part] rows 7-10, 15-18, 21-22",
+   "value": "blood serum",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "These runs are injections of human serum alone (no tissue); the paper describes the matched immunoprecipitations as incubations of cerebellar tissue in undiluted patient or control serum and the same sera were run without tissue. blood serum is UBERON:0001977.",
+   "locators": {
+    "paper": "Methods > Isolation of autoantigens: 'incubated with 85 to 100 \u03bcL undiluted patient or control serum'; Results: 'the 2 OMAS sera ... and pooled healthy control serum'",
+    "ols": "UBERON:0001977 blood serum"
+   }
+  },
+  {
+   "id": "disease-normal",
+   "location": "characteristics[disease] rows 7-14",
+   "value": "normal",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "The serum in these runs is a healthy control serum (file token 'HC', 'adult'), and the paper describes 'pooled healthy control serum' and 'healthy adult controls (n = 37)'. PATO:0000461 normal is the term the vocabulary prescribes for a healthy sample.",
+   "locators": {
+    "paper": "Methods > Patient material: 'from healthy adult controls (n = 37)'; Methods > Isolation of autoantigens: 'pooled healthy control serum'",
+    "ols": "PATO:0000461 normal"
+   }
+  },
+  {
+   "id": "disease-oms",
+   "location": "characteristics[disease] rows 21-24",
+   "value": "opsoclonus-myoclonus syndrome",
+   "source_ids": [
+    "paper",
+    "pride-record",
+    "ols"
+   ],
+   "evidence": "The serum donor of these runs is the OMAS patient whose serum was used for antigen discovery (file token 'OMS5'/'patient'); the paper's disease under study is opsoclonus myoclonus ataxia syndrome (MONDO:0015247). The PRIDE disease dropdown lists only neuroblastoma, which the two discovery donors also had.",
+   "locators": {
+    "paper": "Abstract: 'OMAS patient serum immunoglobulin G ... was followed by immunoprecipitation'; Results: 'The 2 OMAS sera with the largest volume of serum available, which showed this pattern (5-year-old female and 2-year-old male; both with neuroblastoma), were used in the antigen discovery experiments'",
+    "pride-record": "diseases = DOID:769 'Neuroblastoma'",
+    "ols": "MONDO:0015247 opsoclonus-myoclonus syndrome"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride-record",
+      "locator": "sampleAttributes > disease",
+      "value": "neuroblastoma (DOID:769)"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Results > OMAS serum IgG binding and downstream proteomic analyses",
+      "value": "OMAS patient sera, both donors with neuroblastoma"
+     }
+    ],
+    "chosen": "opsoclonus-myoclonus syndrome",
+    "rejected": [
+     {
+      "source_id": "pride-record",
+      "value": "neuroblastoma (DOID:769)"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The disease column describes the serum donor of the sample; the study disease of that donor is OMAS. The PRIDE dropdown records the associated tumour instead. The donor's neuroblastoma is recorded in limitations/uncertainties rather than dropped."
+   }
+  },
+  {
+   "id": "serum-group-noab",
+   "location": "characteristics[serum group] rows 1-6",
+   "value": "no antibody control",
+   "source_ids": [
+    "pride-files",
+    "paper"
+   ],
+   "evidence": "The run names of these six files carry the token 'No-Ab-cblm': cerebellum processed without antibody, the bead/background control of the immunoprecipitation. The paper describes the Protein G Sepharose step that such a control omits.",
+   "locators": {
+    "pride-files": "file names QE638_MSQ_GBerridge20160620_1_No-Ab-cblm_1..6.raw",
+    "paper": "Methods > Isolation of autoantigens: 'Protein G Sepharose beads (Sigma) were added to the supernatant ... to bind the bound antibody-antigen complexes'"
+   }
+  },
+  {
+   "id": "serum-group-hc",
+   "location": "characteristics[serum group] rows 7-14",
+   "value": "healthy control serum",
+   "source_ids": [
+    "pride-files",
+    "paper"
+   ],
+   "evidence": "The eight files of experiments 2 and 3 carry the token 'HC'/'HC-adult', i.e. the pooled healthy adult control serum, run once without cerebellum (2_HC-adult-serum) and once immunoprecipitated with cerebellum (3_HC-Adult-cblm).",
+   "locators": {
+    "pride-files": "file names QE638_MSQ_GBerridge20160620_2_HC-adult-serum_* and _3_HC-Adult-cblm_*",
+    "paper": "Methods > Isolation of autoantigens: 'The 2 OMAS sera ... and pooled healthy control serum were used for the discovery of autoantigens'"
+   }
+  },
+  {
+   "id": "serum-group-dc",
+   "location": "characteristics[serum group] rows 15-20",
+   "value": "disease control serum",
+   "source_ids": [
+    "pride-files",
+    "paper"
+   ],
+   "evidence": "The six files of experiments 4 and 5 carry the token 'MG-' and the deposit itself labels them 'diseaseCtrl': a disease control serum run without cerebellum (4_MG-Serum-diseaseCtrl) and with cerebellum (5_MG-cblm_diseaseCtrl).",
+   "locators": {
+    "pride-files": "file names QE638_MSQ_GBerridge20160620_4_MG-Serum-diseaseCtrl_* and _5_MG-cblm_diseaseCtrl_*",
+    "paper": "Methods > Patient material: 'disease control sera were available from children with new-onset epilepsy ..., Rasmussen encephalitis ... and autoimmune and other forms of encephalitis'"
+   }
+  },
+  {
+   "id": "serum-group-oms",
+   "location": "characteristics[serum group] rows 21-24",
+   "value": "OMAS patient serum",
+   "source_ids": [
+    "pride-files",
+    "paper"
+   ],
+   "evidence": "The four files of experiments 6 and 7 carry the token 'OMS5' and 'patient'/'serum': the OMAS patient serum studied, run without cerebellum (6_OMS5-serum-patient) and immunoprecipitated with cerebellum (7_OMS5_cblm).",
+   "locators": {
+    "pride-files": "file names QE638_MSQ_GBerridge20160620_6_OMS5-serum-patient_* and _7_OMS5_cblm_*",
+    "paper": "Methods > Isolation of autoantigens: 'The 2 OMAS sera with the strongest binding to the cerebellum ... were used for the discovery of autoantigens'"
+   }
+  },
+  {
+   "id": "factor-serum-group-noab",
+   "location": "factor value[serum group] rows 1-6",
+   "value": "no antibody control",
+   "source_ids": [
+    "pride-files",
+    "paper"
+   ],
+   "evidence": "Same value as characteristics[serum group] for these rows: the compared variable of the experiment is which serum (if any) was used for the immunoprecipitation. The run names of these six files carry the token 'No-Ab-cblm': cerebellum processed without antibody, the bead/background control of the immunoprecipitation. The paper describes the Protein G Sepharose step that such a control omits.",
+   "locators": {
+    "pride-files": "file names QE638_MSQ_GBerridge20160620_1_No-Ab-cblm_1..6.raw",
+    "paper": "Methods > Isolation of autoantigens: 'Protein G Sepharose beads (Sigma) were added to the supernatant ... to bind the bound antibody-antigen complexes'"
+   }
+  },
+  {
+   "id": "factor-serum-group-hc",
+   "location": "factor value[serum group] rows 7-14",
+   "value": "healthy control serum",
+   "source_ids": [
+    "pride-files",
+    "paper"
+   ],
+   "evidence": "Same value as characteristics[serum group] for these rows: the compared variable of the experiment is which serum (if any) was used for the immunoprecipitation. The six... the eight files of experiments 2 and 3 carry the token 'HC'/'HC-adult', i.e. the pooled healthy adult control serum, run once without cerebellum (2_HC-adult-serum) and once immunoprecipitated with cerebellum (3_HC-Adult-cblm).",
+   "locators": {
+    "pride-files": "file names QE638_MSQ_GBerridge20160620_2_HC-adult-serum_* and _3_HC-Adult-cblm_*",
+    "paper": "Methods > Isolation of autoantigens: 'The 2 OMAS sera ... and pooled healthy control serum were used for the discovery of autoantigens'"
+   }
+  },
+  {
+   "id": "factor-serum-group-dc",
+   "location": "factor value[serum group] rows 15-20",
+   "value": "disease control serum",
+   "source_ids": [
+    "pride-files",
+    "paper"
+   ],
+   "evidence": "Same value as characteristics[serum group] for these rows: the compared variable of the experiment is which serum (if any) was used for the immunoprecipitation. The six files of experiments 4 and 5 carry the token 'MG-' and the deposit itself labels them 'diseaseCtrl': a disease control serum run without cerebellum (4_MG-Serum-diseaseCtrl) and with cerebellum (5_MG-cblm_diseaseCtrl).",
+   "locators": {
+    "pride-files": "file names QE638_MSQ_GBerridge20160620_4_MG-Serum-diseaseCtrl_* and _5_MG-cblm_diseaseCtrl_*",
+    "paper": "Methods > Patient material: 'disease control sera were available from children with new-onset epilepsy ..., Rasmussen encephalitis ... and autoimmune and other forms of encephalitis'"
+   }
+  },
+  {
+   "id": "factor-serum-group-oms",
+   "location": "factor value[serum group] rows 21-24",
+   "value": "OMAS patient serum",
+   "source_ids": [
+    "pride-files",
+    "paper"
+   ],
+   "evidence": "Same value as characteristics[serum group]: which serum was used for the immunoprecipitation is the compared variable; these rows are the OMAS patient serum arm.",
+   "locators": {
+    "pride-files": "file names ..._6_OMS5-serum-patient_* and _7_OMS5_cblm_*",
+    "paper": "Methods > Isolation of autoantigens: 'The 2 OMAS sera ... were used for the discovery of autoantigens'"
+   }
+  },
+  {
+   "id": "source-name",
+   "location": "source name rows 1-24",
+   "value": "seven source names taken from the run-name experiment tokens",
+   "source_ids": [
+    "pride-files",
+    "paper"
+   ],
+   "evidence": "Each source name is one immunoprecipitation (or serum-only) sample, derived from tokens 3 and 4 of the deposited run names: 1_No-Ab-cblm (no antibody control), 2_HC-adult-serum, 3_HC-Adult-cblm, 4_MG-Serum-diseaseCtrl, 5_MG-cblm_diseaseCtrl, 6_OMS5-serum-patient, 7_OMS5_cblm. The paper describes immunoprecipitations with two OMAS sera, pooled healthy control serum and an antibody-free bead control.",
+   "locators": {
+    "pride-files": "the 24 file names QE638_MSQ_GBerridge20160620_<experiment>_<sample>_<n>.raw",
+    "paper": "Methods > Isolation of autoantigens and Figure 1B legend"
+   }
+  },
+  {
+   "id": "data-file",
+   "location": "comment[data file] rows 1-24",
+   "value": "the 24 deposited .raw file names, used verbatim",
+   "source_ids": [
+    "pride-files"
+   ],
+   "evidence": "All 24 run files listed in the deposit appear once each, with the deposited spellings (e.g. QE638_MSQ_GBerridge20160620_1_No-Ab-cblm_1.raw). The deposited .mgf peak lists and interact.iproph.pep.xml are processed files, not runs, and are not SDRF rows.",
+   "locators": {
+    "pride-files": "files[0..23] of evidence/files.json"
+   }
+  },
+  {
+   "id": "technical-replicate",
+   "location": "comment[technical replicate] rows 1-24",
+   "value": "1..n within each source name",
+   "source_ids": [
+    "pride-files"
+   ],
+   "evidence": "Within one experiment token the deposited files differ only by a trailing _1.._n, so they are recorded as repeat injections of one sample (comment[technical replicate] 1..n, one row each). The deposit does not state whether these are repeat injections, repeat immunoprecipitations or gel slices; see uncertainties.",
+   "locators": {
+    "pride-files": "e.g. QE638_MSQ_GBerridge20160620_1_No-Ab-cblm_1.raw ... _6.raw; _2_HC-adult-serum_1..4.raw"
+   }
+  },
+  {
+   "id": "fraction-identifier",
+   "location": "comment[fraction identifier] rows 1-24",
+   "value": "1",
+   "source_ids": [
+    "pride-record",
+    "paper"
+   ],
+   "evidence": "Every run is one LC-MS/MS injection of one prepared sample: the protocol describes a single nEASY column gradient per sample and no peptide-level fractionation. The '3 x 200 \u03bcL fractions' in the protocol are aliquots of the pooled eluate during chloroform-methanol precipitation, not LC fractions.",
+   "locators": {
+    "pride-record": "sampleProcessingProtocol: 'each pooled sample was split into 3 x 200 \u03bcL fractions ... separated on a nEASY column ... over 60 minutes'",
+    "paper": "Methods > Isolation of autoantigens / Analysis by mass spectrometry"
+   }
+  },
+  {
+   "id": "assay-name",
+   "location": "assay name rows 1-24",
+   "value": "the stem of each run file",
+   "source_ids": [
+    "pride-files"
+   ],
+   "evidence": "build assigns assay name from the file stem; each of the 24 run files is one assay.",
+   "locators": {
+    "pride-files": "files[0..23] of evidence/files.json"
+   }
+  },
+  {
+   "id": "instrument",
+   "location": "comment[instrument] rows 1-24",
+   "value": "NT=Q Exactive;AC=MS:1001911",
+   "source_ids": [
+    "pride-record",
+    "raw-qc",
+    "paper"
+   ],
+   "evidence": "The PRIDE record, the RAW headers and the Methods agree on a Thermo Q Exactive: the deposit lists MS:1001911 Q Exactive, the raw headers report 'Q Exactive Orbitrap' for 24/24 runs, and the paper says 'data-dependent acquisition on a Thermo Q Exactive mass spectrometer'.",
+   "locators": {
+    "pride-record": "instruments[0] = MS:1001911 'Q Exactive'; sampleProcessingProtocol: 'analysed by data-dependant MS/MS on a ThermoFisher Q-Exactive mass spectrometer'",
+    "raw-qc": "instrument model: Q Exactive Orbitrap, observed in 24/24 raw files",
+    "paper": "Methods > Isolation of autoantigens: 'Mass spectrometry was performed using data-dependent acquisition on a Thermo Q Exactive mass spectrometer'"
+   }
+  },
+  {
+   "id": "acquisition-method",
+   "location": "comment[proteomics data acquisition method] rows 1-24",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "paper",
+    "pride-record",
+    "raw-qc"
+   ],
+   "evidence": "The paper and the deposit both say the acquisition was data-dependent; the raw-header QC infers DDA as well. PRIDE:0000627 Data-dependent acquisition is a child of PRIDE:0000659.",
+   "locators": {
+    "paper": "Methods > Isolation of autoantigens: 'Mass spectrometry was performed using data-dependent acquisition on a Thermo Q Exactive'",
+    "pride-record": "sampleProcessingProtocol: 'analysed by data-dependant MS/MS'; 'the 15 most abundant precursors were selected for HCD fragmentation'",
+    "raw-qc": "acquisition method: Data-dependent acquisition (inferred), 24/24 runs"
+   }
+  },
+  {
+   "id": "dissociation-method",
+   "location": "comment[dissociation method] rows 1-24",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "raw-qc",
+    "pride-record"
+   ],
+   "evidence": "The RAW headers report beam-type collision-induced dissociation (MS:1000422) for all 24 runs; the deposit's protocol says the 15 most abundant precursors were selected for HCD fragmentation, which on a Q Exactive is beam-type CID. The raw header outranks the record and is used.",
+   "locators": {
+    "raw-qc": "dissociation: beam-type collision-induced dissociation (MS:1000422), observed in 24/24 raw files",
+    "pride-record": "sampleProcessingProtocol: 'the 15 most abundant precursors were selected for HCD fragmentation'"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw-qc",
+      "locator": "Raw-file QC table, dissociation",
+      "value": "beam-type collision-induced dissociation (MS:1000422)"
+     },
+     {
+      "source_id": "pride-record",
+      "locator": "sampleProcessingProtocol",
+      "value": "HCD fragmentation"
+     }
+    ],
+    "chosen": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+    "rejected": [
+     {
+      "source_id": "pride-record",
+      "value": "HCD fragmentation"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "Raw header (observed) outranks the deposit protocol; HCD on a Q Exactive is beam-type CID, for which SDRF uses MS:1000422, so the two agree in substance."
+   }
+  },
+  {
+   "id": "collision-energy",
+   "location": "comment[collision energy] rows 1-24",
+   "value": "28 NCE",
+   "source_ids": [
+    "raw-qc"
+   ],
+   "evidence": "The RAW headers report a collision energy of 28 for all 24 runs (normalised collision energy, the HCD setting on a Q Exactive).",
+   "locators": {
+    "raw-qc": "collision energy: 28 eV, observed in 24/24 raw files"
+   }
+  },
+  {
+   "id": "precursor-tolerance",
+   "location": "comment[precursor mass tolerance] rows 1-24",
+   "value": "10 ppm",
+   "source_ids": [
+    "pride-record",
+    "paper"
+   ],
+   "evidence": "Both the deposit's data-processing protocol and the paper state the MS1 tolerance of the database searches as 10 ppm; the sentence pairs 10 ppm (MS1) with 0.5 Da (MS2).",
+   "locators": {
+    "pride-record": "dataProcessingProtocol: 'Mascot (V2.3, Matrix Science), PEAKS (V7, Bioinformatics Solutions), all at a false discovery rate of 1%, mass deviation of 10ppm for MS1 and 0.5 Da for MS2 spectra'",
+    "paper": "Methods > Analysis by mass spectrometry (same sentence)"
+   }
+  },
+  {
+   "id": "fragment-tolerance",
+   "location": "comment[fragment mass tolerance] rows 1-24",
+   "value": "0.5 Da",
+   "source_ids": [
+    "pride-record",
+    "paper"
+   ],
+   "evidence": "The same sentence gives the MS2 mass deviation as 0.5 Da.",
+   "locators": {
+    "pride-record": "dataProcessingProtocol: 'mass deviation of 10ppm for MS1 and 0.5 Da for MS2 spectra'; 'MSMS +/-0.5Da'",
+    "paper": "Methods > Analysis by mass spectrometry (same sentence)"
+   }
+  },
+  {
+   "id": "cleavage-agent",
+   "location": "comment[cleavage agent details] rows 1-24",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "pride-record",
+    "paper"
+   ],
+   "evidence": "The deposit's sample-processing protocol digests with sequencing-grade modified trypsin overnight; only this enzyme is used (no co-digestion), so one cleavage-agent column is written.",
+   "locators": {
+    "pride-record": "sampleProcessingProtocol: '5\u03bcL of 0.2 \u03bcg/\u03bcL sequencing grade modified trypsin and incubated overnight (20 hours) at 37oC'",
+    "paper": "Methods > Isolation of autoantigens (immunoprecipitation and digestion described; the enzyme is named in the deposit's protocol)"
+   }
+  },
+  {
+   "id": "mod-carbamidomethyl",
+   "location": "comment[modification parameters] rows 1-24 (value 1 of 3)",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+   "source_ids": [
+    "pride-record",
+    "ols"
+   ],
+   "evidence": "Fixed carbamidomethyl on cysteine: the deposit's search description names iodoacetamide (C) as a fixed modification, and the sample protocol alkylates with 100 mM iodoacetamide. UNIMOD:4 Carbamidomethyl.",
+   "locators": {
+    "pride-record": "dataProcessingProtocol: 'iodacetamide (C) as a fixed modification'; sampleProcessingProtocol: 're-suspended in iodoacetamide (IAA; 50 \u03bcL 100mM)'",
+    "ols": "UNIMOD:4 Carbamidomethyl"
+   }
+  },
+  {
+   "id": "mod-oxidation",
+   "location": "comment[modification parameters] rows 1-24 (value 2 of 3)",
+   "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "pride-record",
+    "ols"
+   ],
+   "evidence": "Variable oxidation of methionine, as stated for the database searches.",
+   "locators": {
+    "pride-record": "dataProcessingProtocol: 'oxidation (M) deamidation (N) as variable modifications'",
+    "ols": "UNIMOD:35 Oxidation"
+   }
+  },
+  {
+   "id": "mod-deamidation",
+   "location": "comment[modification parameters] rows 1-24 (value 3 of 3)",
+   "value": "NT=Deamidated;AC=UNIMOD:7;TA=N;MT=Variable",
+   "source_ids": [
+    "pride-record",
+    "ols"
+   ],
+   "evidence": "Variable deamidation of asparagine, as stated for the database searches (the deposit writes 'deamidation (N)').",
+   "locators": {
+    "pride-record": "dataProcessingProtocol: 'oxidation (M) deamidation (N) as variable modifications'",
+    "ols": "UNIMOD:7 Deamidated"
+   }
+  },
+  {
+   "id": "label",
+   "location": "comment[label] rows 1-24",
+   "value": "label free sample",
+   "source_ids": [
+    "pride-record",
+    "paper"
+   ],
+   "evidence": "No labelling reagent appears in the sample protocol and the deposit reports Protein Abundance Index quantitation, an intensity-based label-free measure; the paper compares spectra between patient and control immunoprecipitates without any label.",
+   "locators": {
+    "pride-record": "quantificationMethods = PRIDE:0000437 'Protein Abundance Index - PAI'; sampleProcessingProtocol (no labelling step)",
+    "paper": "Results: 'GluD2 ... was detected at approximately 3-fold-higher levels than any of the others proteins and was enriched by 20-fold as compared to healthy control samples'"
+   }
+  },
+  {
+   "id": "sdrf-version",
+   "location": "comment[sdrf version] rows 1-24",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The SDRF is written against SDRF-Proteomics 2.0.0, the released specification (spec :spec-version: is v2.0.0).",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/README.adoc :spec-version: v2.0.0"
+   }
+  },
+  {
+   "id": "sdrf-template",
+   "location": "comment[sdrf template] rows 1-24",
+   "value": "NT=ms-proteomics;VV=v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "ms-proteomics is the MS technology template and is usable alone; it is pinned to its latest release, 2.0.0, in templates.yaml. No organism template is added because the runs are a mixture of rat tissue and human serum.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml: ms-proteomics latest 2.0.0"
+   }
+  },
+  {
+   "id": "annotation-tool",
+   "location": "comment[sdrf annotation tool] rows 1-24",
+   "value": "NT=sdrf-tools;VV=v0.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The SDRF was written with sdrf-tools (build) from samples.tsv and technical.tsv; version 0.1.0 as installed in this environment.",
+   "locators": {
+    "spec": "installed package sdrf_skills_tools 0.1.0 (sdrf-tools CLI)"
+   }
+  }
+ ],
+ "limitations": [
+  "The deposited supplement was not readable: Dryad (doi:10.5061/dryad.tq61224) stores one file, 'Berridge 2018 Supplementary data.doc', and its API download returns 'Unauthorized, must have current bearer token' / HTTP 403; no .doc converter is installed. Per its Dryad description it holds the identified-protein and clinical-subject tables, not run-level MS metadata, so no SDRF value depends on it.",
+  "The Europe PMC supplementary package for PMC6107266 could not be retrieved (HTTP 500/truncated responses); the article's supplementary data are the Dryad file above.",
+  "No search-parameter file is deposited. The only search output is interact.iproph.pep.xml (286 MB, ProteinProphet/InterProphet summary of the Mascot/PEAKS results); only its 8 kB header was read, which contains no search parameters. Search settings therefore come from the deposit's data-processing protocol and the paper.",
+  "Number and meaning of the replicate injections per immunoprecipitation are not documented: the deposit gives only run names differing by a trailing index (1..6 for the no-antibody control, 1..4 for experiments 2-4, 1..2 for experiments 5-7). They are recorded as technical replicates of one sample each.",
+  "The 'MG' token in the disease-control run names (4_MG-Serum-diseaseCtrl, 5_MG-cblm_diseaseCtrl) is not expanded by the deposit or the paper; the sera are only labelled 'diseaseCtrl'. characteristics[disease] is therefore 'not available' for those six rows.",
+  "No characteristics[biological replicate] column: the deposit does not distinguish biological replicates from repeat injections, and a placeholder was not written."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[disease]",
+   "reason": "The disease-control serum used in experiments 4 and 5 is labelled only 'MG'/'diseaseCtrl' in the run names; neither the deposit nor the paper states which disease these control sera come from (the paper's disease controls are new-onset epilepsy, Rasmussen encephalitis and autoimmune encephalitis, not MG). 'not available' was written instead of guessing myasthenia gravis.",
+   "candidate_sources": "PRIDE sampleProcessingProtocol/projectDescription; manuscript Methods > Patient material; the Dryad supplement (clinical subject tables, doi:10.5061/dryad.tq61224)"
+  },
+  {
+   "column": "comment[technical replicate]",
+   "reason": "It is not documented whether the numbered suffixes of the run names are repeat LC-MS injections, repeat immunoprecipitations or excised gel slices; they are recorded as technical replicates of one source name.",
+   "candidate_sources": "raw-file acquisition dates and TIC similarity of QE638_MSQ_GBerridge20160620_<experiment>_<n>.raw; the Dryad Methods file (doi:10.5061/dryad.tq61224)"
+  },
+  {
+   "column": "characteristics[disease]",
+   "reason": "For the rows containing rat cerebellum the disease column describes the human serum donor (the study disease OMAS), not the rat tissue; the deposit's disease dropdown instead records the donors' associated neuroblastoma, which is not written in the column.",
+   "candidate_sources": "paper Results > OMAS serum IgG binding and downstream proteomic analyses; PRIDE diseases field"
+  },
+  {
+   "column": "source name",
+   "reason": "The source names are derived from the experiment and sample tokens of the run names (1_No-Ab-cblm, 2_HC-adult-serum, 3_HC-Adult-cblm, 4_MG-Serum-diseaseCtrl, 5_MG-cblm_diseaseCtrl, 6_OMS5-serum-patient, 7_OMS5_cblm); the deposit does not give a sample sheet that confirms the grouping.",
+   "candidate_sources": "evidence/files.json run names; paper Methods > Isolation of autoantigens"
+  }
+ ],
+ "artifact_sha256": "489c81547734db6adf5cfc51ffa9d9bc712169b6b9eefd01f57244f09a97e79f"
+}

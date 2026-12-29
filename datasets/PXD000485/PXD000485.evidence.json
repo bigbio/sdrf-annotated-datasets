@@ -1,0 +1,477 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD000485.sdrf.tsv",
+  "dataset": "PXD000485",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD000485 (evidence/pride.json)"
+    },
+    {
+      "id": "filelist",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/08/PXD000485/ (evidence/files.json)"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "Europe PMC PMC5528925 (PMID 26285647, doi 10.1016/j.molonc.2015.07.004) (evidence/manuscript.txt)"
+    },
+    {
+      "id": "mq-design",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/08/PXD000485/MaxQuantOutputValidationDataset.tar.gz :: MaxQuantOutputValidationDataset/experimentalDesignTemplate.txt (local copies: evidence/MaxQuantOutputValidationDataset.tar.gz, evidence/MaxQuant_experimentalDesign.txt)"
+    },
+    {
+      "id": "mq-parameters",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/08/PXD000485/MaxQuantOutputValidationDataset.tar.gz :: MaxQuantOutputValidationDataset/parameters.txt (local copies: evidence/MaxQuantOutputValidationDataset.tar.gz, evidence/MaxQuant_parameters.txt)"
+    },
+    {
+      "id": "mq-proteingroups",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/08/PXD000485/MaxQuantOutputValidationDataset.tar.gz :: MaxQuantOutputValidationDataset/proteinGroups.txt (header only) (local copy of the header: evidence/MaxQuant_proteinGroups_header.txt)"
+    },
+    {
+      "id": "raw-headers",
+      "kind": "raw-file",
+      "location": "instrument method embedded in the 56 deposited .RAW files, read by prideQC (PXD000485.sheet.md, section 'Raw-file QC (prideQC)')"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (SDRF-Proteomics specification v2.0.0)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4 (UBERON, MONDO, CL, EFO, NCIT, PSI-MS, PRIDE, UNIMOD lookups with `sdrf-tools ols` / `sdrf-tools verify`)"
+    }
+  ],
+  "limitations": [
+    "comment[precursor mass tolerance]: no source states a precursor tolerance. The manuscript only quotes the dynamic-exclusion window ('Ions falling out of the +/-5 ppm window ... were excluded'), which is not a search tolerance; the deposited MaxQuant parameters.txt lists MS/MS tolerances per analyzer but no precursor tolerance, and MaxQuant sets the precursor tolerance itself. Kept as 'not available'; `parse_sdrf convert-openms` therefore stops on this file ('Cannot read precursor mass tolerance: not available').",
+    "characteristics[age] and characteristics[sex] are 'not available' for every sample: the publication gives only cohort-level summaries ('age and menopausal status at start of tamoxifen therapy ... were not significantly different', median DFI 51.4 months) and no per-patient table was reachable, so no per-sample value can be written.",
+    "The publication's supplementary files could not be read: the Europe PMC supplementaryFiles endpoint returned HTTP 429 (rate limit) and the 5 'Supplementary data' items have no retrievable file names. Every sheet/table of the supplement is therefore not read; the deposit's own MaxQuant design and parameter files were read instead.",
+    "ProteinGroups_Validation_filtered.xlsx (13.5 MB) could not be downloaded (ftp.pride.ebi.ac.uk connection refused on repeated attempts), so it was not read; the sample-to-run map was taken from the MaxQuant experimentalDesignTemplate.txt in the same deposit and the per-sample intensity columns of proteinGroups.txt confirm the same experiment ids.",
+    "MaxQuant version disagrees between sources: manuscript Methods 'MaxQuant (version 1.2.2.5)', PRIDE projectDescription 'MaxQuant (version 1.4.1.2)', deposited parameters.txt 'Version 1.3.0.5'. No SDRF column carries it; recorded here.",
+    "The training cohort of the same study is a separate deposit (PXD000484) and is not part of this SDRF; PXD000485 holds the 56-sample test (validation) set.",
+    "The LCM/WTL control samples described in the Methods ('4 biological LCM replicates of control samples ... one was measured with a triplicate of its matching WTL') are not among the 56 runs of this deposit, so no control-sample rows exist here."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[sample source center]",
+      "reason": "No source maps the individual runs to the two recruiting centres. The value is inferred from the run-name token: the 41 names containing 'NKI-nn' match the manuscript's '41 from the National Cancer Institute - Antoni van Leeuwenhoek hospital (NKI-AVL)', and the 15 names containing 'N-nn' match '15 from Radboud University Medical Center (RadboudUMC)'.",
+      "candidate_sources": [
+        "mq-design",
+        "manuscript",
+        "authors' sample sheet (not deposited)"
+      ]
+    },
+    {
+      "column": "factor value[treatment response]",
+      "reason": "The per-sample outcome group comes from the Experiment column of the deposited MaxQuant design file, whose prefixes are 'OR-nn' and 'PD-nn' rather than the words good/poor outcome. The mapping OR=good outcome and PD=poor outcome rests on the counts (41 OR and 15 PD runs = 'tumors of 41 good and 15 poor outcome patients').",
+      "candidate_sources": [
+        "mq-design",
+        "manuscript",
+        "Table 1 of the publication (patient and tumor characteristics)"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-56",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "PRIDE organisms: NEWT:9606 'Homo sapiens (human)'; the manuscript describes human breast tumour tissues of patients.",
+      "locators": {
+        "pride": "pride.json:organisms[0]",
+        "manuscript": "METHODS: 'A total of 112 ER positive fresh frozen primary breast cancer tissue samples were then included in our sets'"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-56",
+      "value": "breast (UBERON:0000310)",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "The analysed material is 'fresh frozen primary breast cancer tissue' / 'primary breast tumor tissues', i.e. breast; the LCM area is taken from these cryo-sections. sdrf-tools verify UBERON:0000310 = 'breast'.",
+      "locators": {
+        "manuscript": "METHODS: 'A total of 112 ER positive fresh frozen primary breast cancer tissue samples'; 'One hundred and twelve ER positive primary breast tumor tissues' (RESULTS)",
+        "ols": "sdrf-tools verify UBERON:0000310 -> breast"
+      }
+    },
+    {
+      "id": "cell-type",
+      "location": "characteristics[cell type] rows 1-56",
+      "value": "epithelial cell (CL:0000066)",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "'Epithelial tumor cells were enriched with LCM and analyzed by nano-LC Orbitrap mass spectrometry (MS)' (Abstract); 'An area of approximately 500,000 um2 (~4000 tumor cells) was collected from each tissue' (Methods). sdrf-tools verify CL:0000066 = 'epithelial cell'.",
+      "locators": {
+        "manuscript": "Abstract; METHODS: laser capture microdissection paragraph",
+        "ols": "sdrf-tools verify CL:0000066 -> epithelial cell"
+      }
+    },
+    {
+      "id": "enrichment-process",
+      "location": "characteristics[enrichment process] rows 1-56",
+      "value": "laser capture microdissection (EFO:0009111)",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "'An area of approximately 500,000 um2 (~4000 tumor cells) was collected from each tissue using a photo-activated localization microscopy Micro Beam device' - laser capture microdissection of the cryo-sections before lysis.",
+      "locators": {
+        "manuscript": "METHODS: laser capture microdissection paragraph",
+        "ols": "sdrf-tools verify EFO:0009111 -> laser capture microdissection"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-56",
+      "value": "breast cancer (MONDO:0007254)",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "ols"
+      ],
+      "evidence": "'112 ER positive fresh frozen primary breast cancer tissue samples'; PRIDE title 'Validation dataset on tamoxifen treated Estrogen Receptor (ER) positive breast cancer patients'. Every row is a tumour sample (the deposit's design lists only OR-/PD- tumour experiments). sdrf-tools verify MONDO:0007254 = 'breast cancer'.",
+      "locators": {
+        "manuscript": "METHODS: sample sets paragraph",
+        "pride": "pride.json:title",
+        "ols": "sdrf-tools verify MONDO:0007254 -> breast cancer"
+      }
+    },
+    {
+      "id": "treatment",
+      "location": "characteristics[treatment] rows 1-56",
+      "value": "tamoxifen (NCIT:C62078)",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "'All patients underwent surgery of their primary tumor ..., developed recurrent disease, and were treated with tamoxifen as first line therapy.' sdrf-tools ols 'tamoxifen' --ontology ncit -> NCIT:C62078.",
+      "locators": {
+        "manuscript": "METHODS: 'treated with tamoxifen as first line therapy'",
+        "ols": "sdrf-tools ols tamoxifen --ontology ncit -> NCIT:C62078 Tamoxifen"
+      }
+    },
+    {
+      "id": "treatment-response",
+      "location": "characteristics[treatment response] and factor value[treatment response] rows 1-56",
+      "value": "good outcome (41 rows) / poor outcome (15 rows)",
+      "source_ids": [
+        "manuscript",
+        "mq-design"
+      ],
+      "evidence": "'treatment outcome was defined based on time to progression (TTP): disease progression <=6 months and >6 months after start of first line tamoxifen administration were defined as poor and good outcome, respectively. ... The test set included tumors of 41 good and 15 poor outcome patients.' The deposited design file assigns every run to an Experiment id: 41 ids prefixed OR- and 15 prefixed PD-, matching the 41/15 split.",
+      "locators": {
+        "manuscript": "METHODS: sample sets paragraph",
+        "mq-design": "experimentalDesignTemplate.txt, column Experiment"
+      }
+    },
+    {
+      "id": "source-center",
+      "location": "characteristics[sample source center] rows 1-56",
+      "value": "NKI-AVL (41 rows) / RadboudUMC (15 rows)",
+      "source_ids": [
+        "manuscript",
+        "mq-design",
+        "filelist"
+      ],
+      "evidence": "Inferred: the 41 run names containing the token 'NKI-nn' match the manuscript's '41 from the National Cancer Institute - Antoni van Leeuwenhoek hospital (NKI-AVL)', and the 15 run names containing the token 'N-nn' match '15 from Radboud University Medical Center (RadboudUMC)'. The publication notes the two cohorts were measured separately ('Patients were divided into two independent cohorts and separately measured by LC-MS').",
+      "locators": {
+        "manuscript": "METHODS: sample sets paragraph; Figure 1 caption",
+        "mq-design": "experimentalDesignTemplate.txt, column Name",
+        "filelist": "evidence/files.json:files"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-56",
+      "value": "study sample",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "filelist"
+      ],
+      "evidence": "Every deposited run is a laser-capture-microdissected tumour sample of the validation cohort (41 good / 15 poor outcome); the deposit names no control, calibration, blank, single-cell or pooled sample for this accession.",
+      "locators": {
+        "pride": "pride.json:projectDescription",
+        "manuscript": "METHODS: sample sets paragraph",
+        "filelist": "evidence/files.json:files"
+      }
+    },
+    {
+      "id": "source-name-and-run-map",
+      "location": "source name, assay name, comment[data file], comment[fraction identifier] rows 1-56",
+      "value": "one row per run; source name = the Experiment id of the deposited design file; assay name = the file stem; fraction 1",
+      "source_ids": [
+        "mq-design",
+        "filelist"
+      ],
+      "evidence": "The deposited MaxQuant experimental design maps each of the 56 raw files to one Experiment id (e.g. 121004OTc2_TDM-AU-0324-N-1_008 -> OR-29) with Fraction 1. The 56 file names are exactly the 56 run files listed by PRIDE; no run is a fraction or reinjection of another (one file per Experiment id).",
+      "locators": {
+        "mq-design": "experimentalDesignTemplate.txt (56 Name/Fraction/Experiment rows)",
+        "filelist": "evidence/files.json:files (56 .RAW)"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-56",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "manuscript",
+        "raw-headers",
+        "spec"
+      ],
+      "evidence": "'The 5 most intense peaks in full scan were selected and fragmented by collision induced dissociation (CID)' - top-5 data-dependent acquisition; prideQC reads the acquisition method of all 56 raw files as data-dependent acquisition. PRIDE:0000627 is the DDA descendant of PRIDE:0000659 required by the specification.",
+      "locators": {
+        "manuscript": "METHODS: high resolution MS paragraph",
+        "raw-headers": "PXD000485.sheet.md Raw-file QC: acquisition method, 56/56",
+        "spec": "format-rules.md: DDA = PRIDE:0000627"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-56",
+      "value": "NT=LTQ Orbitrap XL;AC=MS:1000556",
+      "source_ids": [
+        "raw-headers",
+        "manuscript",
+        "pride",
+        "ols"
+      ],
+      "evidence": "RAW headers (observed in all 56 files): LTQ Orbitrap XL; manuscript: 'coupled online to a linear Ion Trap - Orbitrap XL mass spectrometer' and 'A total of 112 samples were analyzed by LTQ-Orbitrap XL MS'. PRIDE's submitter dropdown says only 'LTQ Orbitrap' (MS:1000449), which is the parent instrument model and agrees on the family but not the model.",
+      "locators": {
+        "raw-headers": "PXD000485.sheet.md Raw-file QC: instrument model, 56/56 observed",
+        "manuscript": "METHODS: high resolution MS paragraph; protein identification paragraph",
+        "pride": "pride.json:instruments[0]"
+      },
+      "conflict": {
+        "rule": "acquisition",
+        "observations": [
+          {
+            "source_id": "raw-headers",
+            "value": "LTQ Orbitrap XL (MS:1000556)",
+            "locator": "PXD000485.sheet.md Raw-file QC: instrument model, 56/56 observed"
+          },
+          {
+            "source_id": "manuscript",
+            "value": "LTQ-Orbitrap XL",
+            "locator": "METHODS: high resolution MS paragraph"
+          },
+          {
+            "source_id": "pride",
+            "value": "LTQ Orbitrap (MS:1000449)",
+            "locator": "pride.json:instruments[0]"
+          }
+        ],
+        "chosen": "NT=LTQ Orbitrap XL;AC=MS:1000556",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "LTQ Orbitrap (MS:1000449)"
+          }
+        ],
+        "status": "resolved",
+        "note": "RAW header outranks the manuscript Methods and the PRIDE submitter dropdown for the instrument class; the PRIDE value is the coarser parent model (MS:1000449), so the observed model MS:1000556 was used."
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-56",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "'Samples were then digested for 4 h at 37 C after addition of MS grade trypsin at a 1:4 enzyme-protein ratio (i.e. 100 ng/ul).' Single enzyme; the MaxQuant parameters file names no second enzyme, and the enzyme columns are single-valued here.",
+      "locators": {
+        "manuscript": "METHODS: protein digestion paragraph"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-56",
+      "value": "label free sample (MS:1002038)",
+      "source_ids": [
+        "manuscript",
+        "mq-parameters"
+      ],
+      "evidence": "'multiplicity was set to 1'; 'Label-free protein quantification True' in the deposited MaxQuant parameters; the project quantifies LFQ intensities and no reagent (TMT/iTRAQ/SILAC) is named anywhere in the deposit or the paper.",
+      "locators": {
+        "manuscript": "METHODS: protein identification and quantification paragraph",
+        "mq-parameters": "parameters.txt: 'Label-free protein quantification\tTrue'"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-56",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": [
+        "raw-headers",
+        "manuscript"
+      ],
+      "evidence": "prideQC reads 'Activation Type: CID' from the instrument method of the deposited RAW files (56/56, unambiguous); the manuscript states 'fragmented by collision induced dissociation (CID) applying 35% normalized collision energy'. No other activation type is reported, so the prefill's 'ambiguous: false' stands.",
+      "locators": {
+        "raw-headers": "PXD000485.sheet.md Raw-file QC: dissociation, 56/56 observed; prefill evidence 'Activation Type: CID'",
+        "manuscript": "METHODS: high resolution MS paragraph"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-56",
+      "value": "35 NCE",
+      "source_ids": [
+        "manuscript",
+        "raw-headers"
+      ],
+      "evidence": "'applying 35% normalized collision energy'; prideQC observes 35 eV collision energy in all 56 raw files. Written in the normalized-collision-energy unit the Methods use.",
+      "locators": {
+        "manuscript": "METHODS: high resolution MS paragraph",
+        "raw-headers": "PXD000485.sheet.md Raw-file QC: collision energy 35 eV, 56/56"
+      }
+    },
+    {
+      "id": "ms2-analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-56",
+      "value": "NT=ion trap;AC=MS:1000264",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "'fragmented by collision induced dissociation (CID) applying 35% normalized collision energy and detected in the ion trap'. sdrf-tools verify MS:1000264 = 'ion trap'.",
+      "locators": {
+        "manuscript": "METHODS: high resolution MS paragraph",
+        "ols": "sdrf-tools verify MS:1000264 -> ion trap"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-56",
+      "value": "0.5 Da",
+      "source_ids": [
+        "mq-parameters",
+        "manuscript"
+      ],
+      "evidence": "Deposited MaxQuant parameters: 'MS/MS tol. (ITMS) 0.5 Da'. The fragmentation spectra were detected in the ion trap (ITMS), so the ITMS tolerance is the one that applies; `sdrf-tools search-params` reports the same per-analyzer note.",
+      "locators": {
+        "mq-parameters": "parameters.txt: 'MS/MS tol. (ITMS)\t0.5 Da', 'MS/MS tol. (FTMS)\t20 ppm'",
+        "manuscript": "METHODS: high resolution MS paragraph ('detected in the ion trap')"
+      }
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] (column 1) rows 1-56",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "mq-parameters",
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "parameters.txt: 'Fixed modifications\tCarbamidomethyl (C)'; manuscript: 'fixed peptide modifications: carbamidomethylation' and the samples were 'alkylated ... with 300 mM iodoacetamide'.",
+      "locators": {
+        "mq-parameters": "parameters.txt: Fixed modifications",
+        "manuscript": "METHODS: protein identification and quantification paragraph",
+        "ols": "sdrf-tools verify UNIMOD:4 -> Carbamidomethyl"
+      }
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] (column 2) rows 1-56",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "mq-parameters",
+        "manuscript",
+        "mq-proteingroups",
+        "ols"
+      ],
+      "evidence": "parameters.txt: 'Modifications included in protein quantification\tOxidation (M);Acetyl (Protein N-term)'; manuscript: 'oxidation of methionine were selected as variable modifications'; proteinGroups.txt carries 'Oxidation (M) site IDs/positions' columns.",
+      "locators": {
+        "mq-parameters": "parameters.txt: Modifications included in protein quantification",
+        "manuscript": "METHODS: protein identification and quantification paragraph",
+        "mq-proteingroups": "proteinGroups.txt header: 'Oxidation (M) site IDs'",
+        "ols": "sdrf-tools verify UNIMOD:35 -> Oxidation"
+      }
+    },
+    {
+      "id": "mod-acetyl-nterm",
+      "location": "comment[modification parameters] (column 3) rows 1-56",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "mq-parameters",
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "parameters.txt: 'Acetyl (Protein N-term)' among the modifications included in protein quantification; manuscript: 'acetylation of the N-terminus and oxidation of methionine were selected as variable modifications'. Acetyl is UNIMOD:1 (not UNIMOD:21, phospho).",
+      "locators": {
+        "mq-parameters": "parameters.txt: Modifications included in protein quantification",
+        "manuscript": "METHODS: protein identification and quantification paragraph",
+        "ols": "sdrf-tools verify UNIMOD:1 -> Acetyl"
+      }
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent] rows 1-56",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "'reduced with 100 mM DTT for 30 min at room temperature'.",
+      "locators": {
+        "manuscript": "METHODS: protein digestion paragraph",
+        "ols": "sdrf-tools verify PRIDE:0000608 -> Dithiothreitol (DTT)"
+      }
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-56",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "ols"
+      ],
+      "evidence": "'alkylated in the dark with 300 mM iodoacetamide for 30 min at room temperature'; the PRIDE record lists the identified PTM 'iodoacetamide derivatized residue' (MOD:00397).",
+      "locators": {
+        "manuscript": "METHODS: protein digestion paragraph",
+        "pride": "pride.json:identifiedPTMStrings[0]",
+        "ols": "sdrf-tools verify PRIDE:0000599 -> Iodoacetamide (IAA)"
+      }
+    },
+    {
+      "id": "sdrf-metadata",
+      "location": "comment[sdrf version], comment[sdrf template] (4 columns), comment[sdrf annotation tool] rows 1-56",
+      "value": "v2.0.0; human v1.1.0, ms-proteomics v2.0.0, clinical-metadata v1.0.0, oncology-metadata v1.0.0; NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "SDRF-Proteomics specification v2.0.0 (spec/sdrf-proteomics/README.adoc :spec-version:), template versions from spec/sdrf-proteomics/sdrf-templates/templates.yaml (core templates base/sample-metadata/ms-proteomics at 2.0.0, human at 1.1.0, clinical-metadata 1.0.0, oncology-metadata 1.0.0). The file was written by `sdrf-tools build` v0.1.0.",
+      "locators": {
+        "spec": "templates.yaml; README.adoc"
+      }
+    },
+    {
+      "id": "individual",
+      "location": "characteristics[individual] rows 1-56",
+      "value": "the Experiment id of the deposited design file (OR-nn / PD-nn)",
+      "source_ids": [
+        "mq-design"
+      ],
+      "evidence": "The deposited MaxQuant experimental design gives exactly one Experiment id per raw file (56 files, 56 distinct ids); each id is the tumour/patient sample of that run, so it is used as the individual identifier (and as source name).",
+      "locators": {
+        "mq-design": "experimentalDesignTemplate.txt, column Experiment"
+      }
+    }
+  ]
+}

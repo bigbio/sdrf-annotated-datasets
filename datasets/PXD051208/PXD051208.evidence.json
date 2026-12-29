@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD051208.sdrf.tsv",
+  "dataset": "PXD051208",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD051208 (fetched copy: evidence/pride.json)"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/05/PXD051208/ (deposited file list, fetched copy: evidence/files.json)"
+    },
+    {
+      "id": "ipc",
+      "kind": "deposit-metadata",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/05/PXD051208/20240403_iPC.csv (fetched copy: evidence/ipc_sample_mapping.csv) - submitter's run-to-sample sheet: columns MS filename, Run date, Batch, MS, Sample ID"
+    },
+    {
+      "id": "diann",
+      "kind": "result-table",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/05/PXD051208/20240410_Organoid_protein_DIA-NN_Search.csv (header row kept in evidence/diann_protein_matrix_head.csv) - DIA-NN protein quantity matrix, one column per run, no channel columns"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "Strijker et al., Eur J Cancer 2025;218:115263, doi:10.1016/j.ejca.2025.115263, PMID 39908652, PMC11884407 (full text: evidence/manuscript.txt)"
+    },
+    {
+      "id": "hnb",
+      "kind": "protocol",
+      "location": "Xavier et al., Heat 'n Beat, Anal Chem 2024, doi:10.1021/acs.analchem.3c04708, PMID 38427620 - cited by pride.json sampleProcessingProtocol as the sample-preparation protocol of this deposit; text read from the bioRxiv preprint of the same protocol, doi:10.1101/2023.09.27.559846 (fetched copy: evidence/xavier_heatnbeat_biorxiv_2023.09.27.559846.html)"
+    },
+    {
+      "id": "goncalves",
+      "kind": "publication",
+      "location": "Goncalves et al., Pan-cancer proteomic map of 949 human cell lines, Cancer Cell 2022, doi:10.1016/j.ccell.2022.06.010, PMID 35839778, PMC9387775 - cited by pride.json dataProcessingProtocol as the search description of this deposit (full text: evidence/goncalves_cancercell2022_PMC9387775.xml)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sample-map",
+      "location": "source name, comment[data file] - rows 1-72",
+      "value": "36 source names (11 tumoroid models + the HEK digestion control, each in three preparations); each source name is the deposit's Sample ID and each row one deposited .wiff run",
+      "source_ids": ["ipc", "files"],
+      "evidence": "20240403_iPC.csv maps every deposited MS filename to a Sample ID, e.g. '211007_b1-1-t1-1_01yku_0212f_m01_s_1' -> 'AMC 691B_1' and '211007_b1-12-t1-1_01yo7_0212q_m01_s_1' -> 'Digestion HEK control'. The 72 run names of evidence/files.json are the same filenames in upper case; every one is claimed by exactly one row. The sheet lists 'Digestion HEK control' once per batch (no replicate suffix), so the three HEK digests are named 'Digestion HEK control_1/_2/_3' with 1/2/3 taken from the batch token B1/B2/B3 of the file name.",
+      "locators": {
+        "ipc": "20240403_iPC.csv, columns 'MS filename' and 'Sample ID', all 72 data rows",
+        "files": "evidence/files.json, 'files' array (72 .wiff files)"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism], rows 1-72",
+      "value": "Homo sapiens",
+      "source_ids": ["pride"],
+      "evidence": "The PRIDE record lists organisms NEWT:9606 'Homo sapiens (human)'; both sample types (patient-derived neuroblastoma tumoroids and a HEK digestion control) are human material.",
+      "locators": {
+        "pride": "evidence/pride.json, 'organisms' and 'sampleAttributes'"
+      }
+    },
+    {
+      "id": "sample-type-study",
+      "location": "characteristics[sample type], rows 1-72 except rows 7, 8, 31, 32, 55, 56 (66 rows)",
+      "value": "study sample",
+      "source_ids": ["pride", "manuscript", "ipc"],
+      "evidence": "The project description says 'Collect proteomic data for organoids from relapsed neuroblastoma patients' and the runs are the 11 neuroblastoma tumoroid models of the study; Sample IDs give the tumoroid models (AMC 691B, AMC 691T, AMC 711T, AMC 753T, AMC 772T2, AMC 717T, NB039, NB059, NB067, NB129, NB139) which are the samples under investigation.",
+      "locators": {
+        "pride": "evidence/pride.json, 'projectDescription'",
+        "manuscript": "Results, paragraph 'To validate the potential roles of MIF and MDK in neuroblastoma, we confirmed their protein expression by mass-spectrometry of 11 neuroblastoma tumoroids.'",
+        "ipc": "20240403_iPC.csv, 'Sample ID' column"
+      }
+    },
+    {
+      "id": "sample-type-control",
+      "location": "characteristics[sample type], rows 7, 8, 31, 32, 55, 56 (the three 'Digestion HEK control' samples, two runs each)",
+      "value": "control sample",
+      "source_ids": ["ipc", "goncalves"],
+      "evidence": "The deposit names these samples 'Digestion HEK control' and runs one per batch; the workflow cited by the record uses 'peptide preparations derived from the human embryonic kidney cell line HEK293T that were used throughout all data acquisition periods and instruments for quality control', i.e. a digestion control, not a study sample. 'control sample' is a child of PRIDE:0000895 (PRIDE:0001014).",
+      "locators": {
+        "ipc": "20240403_iPC.csv, rows with 'Sample ID' = 'Digestion HEK control'",
+        "goncalves": "Results, first paragraph: 'including peptide preparations derived from the human embryonic kidney cell line HEK293T that were used throughout all data acquisition periods and instruments for quality control'"
+      }
+    },
+    {
+      "id": "disease-neuroblastoma",
+      "location": "characteristics[disease], rows 1-72 except rows 7, 8, 31, 32, 55, 56 (66 rows)",
+      "value": "neuroblastoma",
+      "source_ids": ["manuscript", "pride"],
+      "evidence": "The manuscript states that the proteomics was done on '11 neuroblastoma tumoroids'; the PRIDE record's keywords are 'Neuroblastoma', 'Dia', 'Organoids' and the title is 'Mass spectrometry of neuroblastoma organoids'.",
+      "locators": {
+        "manuscript": "Results: '... we confirmed their protein expression by mass-spectrometry of 11 neuroblastoma tumoroids.'",
+        "pride": "evidence/pride.json, 'title' and 'keywords'"
+      }
+    },
+    {
+      "id": "disease-hek-control",
+      "location": "characteristics[disease], rows 7, 8, 31, 32, 55, 56",
+      "value": "not applicable",
+      "source_ids": ["ipc", "goncalves"],
+      "evidence": "These six runs are the HEK digestion control (a quality-control peptide preparation), not a neuroblastoma model, so a neuroblastoma disease value does not apply to them.",
+      "locators": {
+        "ipc": "20240403_iPC.csv, 'Sample ID' = 'Digestion HEK control'",
+        "goncalves": "Results, first paragraph (HEK293T peptide preparations used for quality control)"
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type], rows 1-72",
+      "value": "cell",
+      "source_ids": ["manuscript", "ipc"],
+      "evidence": "The proteomics samples are cultured cells: 'For whole cell proteomics, one full T175 flask of tumoroids was harvested to make a pellet'; the HEK control is likewise a cultured-cell preparation. No tissue or whole-organism sample was measured.",
+      "locators": {
+        "manuscript": "Material and methods > Tumoroid cultures for proteomics: 'For whole cell proteomics, one full T175 flask of tumoroids was harvested to make a pellet.'",
+        "ipc": "20240403_iPC.csv"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate], rows 1-72",
+      "value": "1, 2, 3 - one value per preparation of a sample",
+      "source_ids": ["ipc", "files"],
+      "evidence": "Every tumoroid appears three times in the Sample ID column with the suffixes _1, _2 and _3 (e.g. 'AMC 691B_1', 'AMC 691B_2', 'AMC 691B_3'), acquired as three batch plates on three consecutive days (file names B1/B2/B3, dates 211007-211008, 211009, 211010-211012); the suffix equals the batch token of the file name. They are three independent preparations of each model, hence three biological replicates.",
+      "locators": {
+        "ipc": "20240403_iPC.csv, 'Sample ID' and 'Run date' columns",
+        "files": "evidence/files.json, 'files' (B1/B2/B3 tokens in the run names)"
+      }
+    },
+    {
+      "id": "not-pooled",
+      "location": "characteristics[pooled sample], rows 1-72",
+      "value": "not pooled",
+      "source_ids": ["manuscript", "ipc"],
+      "evidence": "Each run is one tumoroid preparation: 'one full T175 flask of tumoroids was harvested to make a pellet', and the deposit's Sample ID names a single model per run. Nothing in the record or the publication describes pooling of several samples into one run.",
+      "locators": {
+        "manuscript": "Material and methods > Tumoroid cultures for proteomics",
+        "ipc": "20240403_iPC.csv, 'Sample ID' column"
+      }
+    },
+    {
+      "id": "sample-group",
+      "location": "characteristics[sample group] and factor value[sample group], rows 1-72",
+      "value": "the 11 tumoroid model names (AMC 691B, AMC 691T, AMC 711T, AMC 753T, AMC 772T2, AMC 717T, NB039, NB059, NB067, NB129, NB139) and 'Digestion HEK control'",
+      "source_ids": ["ipc", "manuscript"],
+      "evidence": "The compared variable of the study is which tumoroid model a run belongs to: the Sample ID column of the deposit carries exactly these twelve group names (with a _1/_2/_3 preparation suffix), and the manuscript reports the abundance of MIF and MDK across the tumoroid panel ('MIF was identified among the top 20 most abundant proteins in proteomics of whole tumoroid lysates', 'MDK was found in 8 of 11 tumoroids'). The group name is the same variable as characteristics[sample group], so the factor value repeats it.",
+      "locators": {
+        "ipc": "20240403_iPC.csv, 'Sample ID' column",
+        "manuscript": "Results, 'To validate the potential roles of MIF and MDK in neuroblastoma ...'"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument], rows 1-72",
+      "value": "NT=TripleTOF 5600;AC=MS:1000932",
+      "source_ids": ["pride", "files"],
+      "evidence": "The PRIDE record states the instrument 'TripleTOF 5600' (MS:1000932) and the deposited files are SCIEX Analyst .wiff/.wiff.scan pairs, which is a SCIEX TripleTOF data format. No RAW header could be read to confirm the model; the search reference cited by the record describes SCIEX 6600 TripleTOF instruments, i.e. a different model, so the deposit's own value was used and the disagreement is recorded in limitations.",
+      "locators": {
+        "pride": "evidence/pride.json, 'instruments'",
+        "files": "evidence/files.json, 'files' (.wiff and .wiff.scan)"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method], rows 1-72",
+      "value": "NT=SWATH MS;AC=PRIDE:0000447",
+      "source_ids": ["pride", "diann"],
+      "evidence": "The record's experiment type is 'SWATH MS' (PRIDE:0000447), a child of proteomics data acquisition method (PRIDE:0000659); the deposited result table is a DIA-NN (data-independent acquisition) protein matrix of the same 72 runs, which confirms DIA acquisition.",
+      "locators": {
+        "pride": "evidence/pride.json, 'experimentTypes'",
+        "diann": "evidence/diann_protein_matrix_head.csv, header row (72 run columns)"
+      }
+    },
+    {
+      "id": "label-free",
+      "location": "comment[label], rows 1-72",
+      "value": "label free sample",
+      "source_ids": ["pride", "diann", "ipc"],
+      "evidence": "No labelling reagent is named anywhere in the record: 'quantificationMethods' is empty, the keywords are 'Neuroblastoma, Dia, Organoids', and the deposit's sample sheet and result table have one column per run with no channel names (no TMT/iTRAQ/SILAC tags), so the runs are label-free.",
+      "locators": {
+        "pride": "evidence/pride.json, 'quantificationMethods' and 'keywords'",
+        "diann": "evidence/diann_protein_matrix_head.csv, header row",
+        "ipc": "20240403_iPC.csv, 'MS filename' column"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] (two columns: Trypsin and Lys-C), rows 1-72",
+      "value": "NT=Trypsin;AC=MS:1001251 and NT=Lys-C;AC=MS:1001309",
+      "source_ids": ["pride", "hnb"],
+      "evidence": "The record delegates sample preparation: 'Samples were prepared as outlined in: Xavier, D.; ... Heat 'n Beat: A Universal High-Throughput End-to-End Proteomics Sample Processing Platform in under an Hour. Anal. Chem. 2024.' That protocol performs the digestion with a trypsin/Lys-C mixture: '50 uL of rapid digestion buffer (Promega), 1 ug of trypsin/Lys-C (Rapid Trypsin, Promega), and 1 unit of Benzonase nuclease', and reports digestion efficiency 'as the percent of canonical trypsin/Lys-C cleaved peptides'. Two enzymes therefore get one cleavage-agent column each.",
+      "locators": {
+        "pride": "evidence/pride.json, 'sampleProcessingProtocol'",
+        "hnb": "Methods, cell lysis and digestion (preprint full text doi:10.1101/2023.09.27.559846, evidence/xavier_heatnbeat_biorxiv_2023.09.27.559846.html)"
+      }
+    },
+    {
+      "id": "modification",
+      "location": "comment[modification parameters], rows 1-72",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": ["pride", "hnb", "goncalves"],
+      "evidence": "The record lists the identified PTM 'iodoacetamide derivatized residue' (MOD:00397), and the sample-preparation protocol it cites alkylates with 16.75 mM iodoacetamide (IOA); the search description the record cites states 'Only Carbamidomethylation at Cysteine residues was allowed as a fixed modification', i.e. one fixed modification (carbamidomethyl on C) and no variable modification.",
+      "locators": {
+        "pride": "evidence/pride.json, 'identifiedPTMStrings'",
+        "hnb": "Methods (preprint): '4.2 mM tris(2-carboxyethyl)phosphine (TCEP) and 16.75 mM iodoacetamide (IOA)'",
+        "goncalves": "STAR Methods, 'Spectral library and DIA-MS data processing': 'Only Carbamidomethylation at Cysteine residues was allowed as a fixed modification.'"
+      }
+    },
+    {
+      "id": "fraction",
+      "location": "comment[fraction identifier], rows 1-72",
+      "value": "1",
+      "source_ids": ["files", "ipc"],
+      "evidence": "Each deposited .wiff file is one injection of one sample and nothing in the record or the publication describes peptide fractionation, so every run is fraction 1 of its injection.",
+      "locators": {
+        "files": "evidence/files.json, 'files' (72 .wiff runs, no fraction tokens)",
+        "ipc": "20240403_iPC.csv, one row per run"
+      }
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate], rows 1-72",
+      "value": "1 or 2 - each sample was injected twice, once with SWATH method M01 and once with method M03",
+      "source_ids": ["ipc"],
+      "evidence": "The deposit's sheet gives the acquisition method of every run in its 'MS' column (m01 or m03) and each Sample ID has exactly one m01 and one m03 run, i.e. two injections of the same digest that differ only in the SWATH acquisition method; the batch-3 samples whose m01 injection was repeated on 211011/211012 ('..._S_2', '..._S_3') still have exactly one m01 and one m03 run. The two injections are therefore technical replicates (1 = first, 2 = second acquisition).",
+      "locators": {
+        "ipc": "20240403_iPC.csv, 'MS' column (m01/m03) and 'Sample ID'"
+      }
+    },
+    {
+      "id": "acquisition-date",
+      "location": "comment[acquisition date], rows 1-72",
+      "value": "2021-10-07 to 2021-10-12, one date per run",
+      "source_ids": ["ipc"],
+      "evidence": "The deposit's sheet gives each run's acquisition date in the 'Run date' column in YYMMDD form (211007, 211008, 211009, 211010, 211011, 211012), which is the same token that starts every deposited file name; written here as ISO 8601 dates.",
+      "locators": {
+        "ipc": "20240403_iPC.csv, 'Run date' column, all 72 data rows"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version], rows 1-72",
+      "value": "v2.0.0",
+      "source_ids": ["pride"],
+      "evidence": "Self-declaration of the SDRF specification version this file is written against (SDRF-Proteomics 2.0.0); the core templates base, sample-metadata and ms-proteomics are declared at 2.0.0 and the released human 1.1.0 and dia-acquisition 1.1.0 templates are pinned at their latest versions.",
+      "locators": {
+        "pride": "not a record value: format self-declaration (spec/sdrf-proteomics/README.adoc, :spec-version: 2.0.0)"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool], rows 1-72",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": ["files"],
+      "evidence": "The file was written by 'sdrf-tools build' (version 0.1.0) from the samples/technical/runs tables authored in this annotation; no other annotation tool was used.",
+      "locators": {
+        "files": "not a record value: build provenance of this file"
+      }
+    }
+  ],
+  "limitations": [
+    "No search-parameter or DIA-NN configuration file is deposited for PXD051208, so the search settings of these runs are not stated by any file in the record: comment[precursor mass tolerance] and comment[fragment mass tolerance] are written as 'not available'. The search reference cited by the record (Goncalves et al. 2022, PMC9387775) states 'Mass accuracies of 40 ppm were set for both MS1 and MS2' for that study's DIA-NN library generation, but that is not a parameter file for these 72 runs and was therefore not asserted as their tolerance.",
+    "comment[dissociation method] is written 'not available': neither the deposit (no instrument method text, no .wiff header available) nor the publication states the fragmentation method. SWATH MS on a SCIEX TripleTOF normally implies CID, but that is an inference, not a source statement.",
+    "The SWATH acquisition methods M01 and M03 are only named, never described, in the deposit; the DIA window parameters (comment[scan window lower limit], comment[scan window upper limit], comment[isolation window width]) are therefore 'not available'.",
+    "characteristics[organism part], characteristics[cell type], characteristics[age], characteristics[sex], characteristics[ancestry category] and characteristics[individual] are 'not available' for all rows: the tumoroid models are patient-derived but the deposit and the publication give no anatomical site and no per-model donor demographics.",
+    "Instrument: the PRIDE record states TripleTOF 5600 and that value is used; the search reference cited by the record (Goncalves et al. 2022) describes SCIEX 6600 TripleTOF instruments, so the cited method text and the deposit disagree on the model. No RAW/wiff header could be inspected to settle it, and a dialog with the submitter would be needed to confirm the exact instrument.",
+    "The enzyme (trypsin/Lys-C), the reduction reagent (TCEP) and the alkylation reagent (iodoacetamide) come from the sample-preparation protocol that the record delegates to (Xavier et al., Heat 'n Beat, Anal Chem 2024). That article is not open access; the protocol text was read from its bioRxiv preprint (doi:10.1101/2023.09.27.559846), which carries the same protocol. Reduction and alkylation reagents were not added as comment[reduction reagent]/comment[alkylation reagent] because no PRIDE/MS ontology accession for TCEP could be confirmed; the alkylation is represented by the carbamidomethyl modification.",
+    "No fractionation is described anywhere; every run is annotated as fraction 1 of a single injection.",
+    "The deposit's 'Digestion HEK control' rows carry no replicate suffix; the three HEK digests were named 'Digestion HEK control_1/_2/_3' from the batch token of the run name."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[dissociation method]",
+      "reason": "The deposit holds no instrument-method text and the publication does not state the fragmentation method; the value is 'not available'.",
+      "candidate_sources": "the instrument method embedded in the deposited .wiff files (SWATH methods M01/M03); the Methods of Xavier et al. Anal Chem 2024 or Goncalves et al. Cancer Cell 2022 (both cited by the record)"
+    },
+    {
+      "column": "comment[precursor mass tolerance] and comment[fragment mass tolerance]",
+      "reason": "No DIA-NN parameter file or log is deposited; the tolerances used for these runs are unknown, so both are 'not available' rather than guessed.",
+      "candidate_sources": "a DIA-NN log/report from the depositor, or Table S1 of Goncalves et al. 2022 (PMC9387775), which the record cites for the search"
+    },
+    {
+      "column": "comment[scan window lower limit], comment[scan window upper limit], comment[isolation window width]",
+      "reason": "The two SWATH acquisition methods (M01, M03) are only named in the deposit; their window scheme is not described anywhere.",
+      "candidate_sources": "the .wiff instrument methods, or a SWATH window table from the submitter (ProCan/iPC)"
+    },
+    {
+      "column": "comment[cleavage agent details]",
+      "reason": "Trypsin/Lys-C is taken from the sample-preparation protocol the deposit cites, not from a digestion parameter or result file of this dataset; whether the organoid pellets were digested with exactly that mixture is checkable but not stated for these samples.",
+      "candidate_sources": "a ProteinPilot/DIA-NN parameter file of this dataset, or the supplementary methods of the Eur J Cancer paper (PXD051208 companion PXD051044)"
+    },
+    {
+      "column": "characteristics[organism part], characteristics[age], characteristics[sex], characteristics[individual]",
+      "reason": "The tumoroid models are patient-derived, but neither the deposit nor the publication gives the anatomical site of origin or per-model donor demographics.",
+      "candidate_sources": "the tumoroid-establishment publication cited in the manuscript ('previously established and cultured as published before'), or the depositor's sample metadata"
+    }
+  ]
+}

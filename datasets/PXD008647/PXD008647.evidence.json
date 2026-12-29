@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "artifact": "refined/PXD008647.sdrf.tsv",
+  "dataset": "PXD008647",
+  "sources": [
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "doi:10.1038/s41467-018-06335-6 (Nat Commun 9:4064, 2018; PMID 30283003, PMC6170438); full text read from https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6170438/fullTextXML, saved as evidence/manuscript.txt"
+    },
+    {
+      "id": "supp1",
+      "kind": "supplementary",
+      "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6170438/supplementaryFiles -> 41467_2018_6335_MOESM1_ESM.pdf (Supplementary Information: Supplementary Tables 1-4, Supplementary Figures 1-4), saved as evidence/supplement/41467_2018_6335_MOESM1_ESM.pdf"
+    },
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD008647, saved as evidence/pride.json"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/10/PXD008647/ (85 deposited .raw runs and their derived files), file list saved as evidence/files.json"
+    },
+    {
+      "id": "mzid",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/10/PXD008647/*.mzid.gz (deposited Mascot 2.4.01 result files, one per run; the <SpectraData location> element names the .raw file each search used), saved as evidence/mzid/; extracted map in scratchpad/PXD008647/runmap.txt"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "sdrf-skills bundle spec/sdrf-proteomics/TERMS.tsv and sdrf-templates/ (templates ms-proteomics v2.0.0), SDRF-Proteomics specification v2.0.0"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/api/search (ontology=ms: MS:1002523 'Q Exactive HF', MS:1002732 'Orbitrap Fusion Lumos', MS:1000133, MS:1000422, MS:1001251) and https://www.unimod.org/obo/unimod.obo (UNIMOD:1, UNIMOD:7, UNIMOD:24, UNIMOD:35); PRIDE:0000627 from TERMS.tsv"
+    }
+  ],
+  "claims": [
+    {
+      "id": "run-to-sample-map",
+      "location": "source name, comment[data file] and factor value[sample material] rows 1-85 - which run belongs to which vessel and material",
+      "value": "18 study samples identified by vessel code (CW8, CW10, CW11, CW18, CW20, CW21, CW22, CW23, CW24, CW27) and sample material (calcified deposit, inner ceramic matrix, outer ceramic matrix): 33 sample runs; the other 52 runs are extraction blanks, instrument washes and QC injections",
+      "source_ids": ["mzid", "supp1", "paper", "pride-files"],
+      "evidence": "Every deposited Mascot .mzid names the .raw file it searched and carries the authors' sample code in its file name (e.g. FL0168_JHendy_MSQ525_170516_CW10OM_F140466.mzid has <SpectraData location=\"FL0168_JHendy_MSQ525_170516_CW1.mgf\">, so QE-batch run A1_01 = CW10 outer wall). Supplementary Table 1 lists the same 18 samples under 'Calcified Deposit', 'Ceramic Matrix (Inner Wall)' and 'Ceramic Matrix (Outer Wall)' and marks with NA which Protein Analysis was not performed: the QE batch has no run for the CW20 and CW22 deposits and none for the CW18 inner wall, exactly the three NA cells, and the paper states the second batch covered '16 of 18 samples'. Every one of the 85 deposited runs is claimed by exactly one row.",
+      "locators": {
+        "mzid": "evidence/mzid/*.mzid.gz, <SpectraData location=\"...\">, one file per deposited run",
+        "supp1": "Supplementary Table 1, pages 2-3 (sample codes and Protein Analysis #1/#2 columns)",
+        "paper": "Methods > Ancient protein extraction and mass spectrometry, sentence 'a second batch of extractions was performed on the samples where available (16 of 18 samples)'",
+        "pride-files": "evidence/files.json, 85 entries in 'files'"
+      }
+    },
+    {
+      "id": "sample-type-study",
+      "location": "characteristics[sample type] rows 1-33 (the 18 vessel samples)",
+      "value": "study sample",
+      "source_ids": ["paper", "supp1", "spec"],
+      "evidence": "The vessel samples are the material under investigation; Results and Supplementary Table 1 identify them and the paper reports the dietary proteins recovered from them. 'study sample' is a child of PRIDE:0000895, the value set of characteristics[sample type].",
+      "locators": {
+        "paper": "Results, first paragraph; Methods > Sample selection and protein extraction",
+        "supp1": "Supplementary Table 1"
+      }
+    },
+    {
+      "id": "sample-type-blank-wash",
+      "location": "characteristics[sample type] rows 34-85 (extraction blanks, instrument washes and QC injections)",
+      "value": "buffer control (20 rows: the 3 extraction blanks and the 17 QC_blank_01 injections) and negative control (32 rows: the 6 FL0145 preblanks, 10 FL0168 preblanks and 16 QC_wash_02 injections)",
+      "source_ids": ["paper", "pride-files", "spec"],
+      "evidence": "Methods > Biomolecular contamination control: 'We also included three blank laboratory extractions with our analysis, as well as instrument washes between each MS/MS run'; Data availability: 'Raw and processed MS/MS data from blanks, instrument washes and samples are available ... under accession code PXD008647'. The three extraction blanks are FL0168_JHendy_MSQ525_170516_BK, CBK1 and CBK2; 'buffer control' and 'negative control' are children of PRIDE:0000895.",
+      "locators": {
+        "paper": "Methods > Biomolecular contamination control; Data availability",
+        "pride-files": "evidence/files.json: *_preblank.raw (16), QC_wash_02*.raw (16), QC_blank_01*.raw (17), *_BK.raw and CBK1/CBK2_01.raw"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-85",
+      "value": "1-10 in the calcified deposits (CW8, CW10, CW11, CW18, CW20, CW21, CW22, CW23, CW24, CW27), 1-5 in the inner ceramic matrix (CW10, CW18, CW20, CW22, CW24), 1-3 in the outer ceramic matrix (CW10, CW20, CW22); 1 on the blank and wash rows",
+      "source_ids": ["supp1", "spec"],
+      "evidence": "Inferred from Supplementary Table 1: its three sample-material blocks list the vessels in exactly this order, and each vessel is one independent archaeological sample, so the index numbers the biological replicates of the compared material. The blank and wash rows carry 1 because each blank source was extracted once (inference, no independent replicate exists).",
+      "locators": {
+        "supp1": "Supplementary Table 1, order of the rows inside each of its three blocks"
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-85",
+      "value": "synthetic",
+      "source_ids": ["paper", "supp1", "spec"],
+      "evidence": "The analysed material is an archaeological ceramic artefact and the mineral deposit on its inner wall, not tissue, cells or an organism: Methods describe scraping 'samples of deposit and ceramic matrix ... from the sherds'; Supplementary Table 1 gives vessel types and sample weights only. 'synthetic' is the material type that admits 'not applicable' for characteristics[organism part] (sdrf-annotated-datasets curation rule). The blank and wash rows carry the same value because the injection contained only buffer and labware-derived material (inference from 'three blank laboratory extractions ... instrument washes').",
+      "locators": {
+        "paper": "Methods > Sample selection and protein extraction; Results, first paragraph",
+        "supp1": "Supplementary Table 1"
+      }
+    },
+    {
+      "id": "sample-material-grouping",
+      "location": "characteristics[sample material] and factor value[sample material] rows 1-85",
+      "value": "calcified deposit (18 runs: 10 vessels), inner ceramic matrix (9 runs: 5 vessels), outer ceramic matrix (6 runs: 3 vessels), not applicable (52 blank and wash runs)",
+      "source_ids": ["supp1", "paper", "mzid"],
+      "evidence": "Supplementary Table 1 divides the sample set into 'Calcified Deposit', 'Ceramic Matrix (Inner Wall)' and 'Ceramic Matrix (Outer Wall)' (the asterisk marks painted exteriors, i.e. CW10* and CW20*); the mzid-derived run map assigns every sample run to one of the three groups. The paper compares the groups as its main result (deposit versus matrix) and uses the outer wall as the contamination control: 'We also took controls of the outside of the pottery matrix'.",
+      "locators": {
+        "supp1": "Supplementary Table 1, block headings",
+        "paper": "Methods > Biomolecular contamination control; Results; Fig. 2 and Fig. 3 legends",
+        "mzid": "evidence/mzid/*.mzid.gz <SpectraData location>"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-85",
+      "value": "not applicable",
+      "source_ids": ["paper", "pride"],
+      "evidence": "The samples are pottery sherds and the mineral deposit on them; there is no organism of origin, so the reserved word is the only admissible value. The organisms in the PRIDE record (Capra hircus, Ovis aries, Pisum sativum, Triticum aestivum, Hordeum vulgare) are the food taxa the authors identified in the residues (submitter dropdown of identifications), not the source of the samples.",
+      "locators": {
+        "paper": "Results, first paragraph (vessels from Catalhoyuk West); Table 1 food identifications",
+        "pride": "evidence/pride.json, fields 'organisms' and 'sampleAttributes'"
+      }
+    },
+    {
+      "id": "organism-part-celltype-disease",
+      "location": "characteristics[organism part], characteristics[cell type] and characteristics[disease] rows 1-85",
+      "value": "not applicable",
+      "source_ids": ["paper", "supp1", "spec"],
+      "evidence": "A ceramic matrix and a mineral (calcite) deposit have no anatomical part, no cells and no disease state; the specimen is a synthetic material (characteristics[material type] = synthetic), which is the condition under which the curation rules accept 'not applicable' for characteristics[organism part]. The part is deliberately not guessed from the food taxa: the paper identifies proteins of several plants and animals in the residues, not a tissue of the sample.",
+      "locators": {
+        "supp1": "Supplementary Table 1 (vessel types and weights, no tissue)",
+        "paper": "Methods > Sample selection and protein extraction"
+      }
+    },
+    {
+      "id": "instrument-lumos",
+      "location": "comment[instrument] rows of Protein Analysis #1 (34 runs: FL0145_JHendy_130416_* and FL0168_JHendy_MSQ525_170516_*)",
+      "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "Methods: 'Tandem Mass Spectrometry was performed on an Orbitrap Fusion Lumos (Thermo Fisher) at the Mass Spectrometry Laboratories of the Target Discovery Institute at the University of Oxford'. The PRIDE record lists the same instrument.",
+      "locators": {
+        "paper": "Methods > Mass spectrometry, first sentence",
+        "pride": "evidence/pride.json, instruments[0] MS:1002732",
+        "ols": "MS:1002732 Orbitrap Fusion Lumos"
+      }
+    },
+    {
+      "id": "instrument-qexactive-hf",
+      "location": "comment[instrument] rows of Protein Analysis #2 (51 runs: 20160805_QE5_nLC7_MEM_* sample, blank and wash runs)",
+      "value": "NT=Q Exactive HF;AC=MS:1002523",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "Methods: the second batch 'were sent to the Novo Nordisk Centre for Proteomics in Copenhagen, and analyzed on a Q-Exactive HF Orbitrap tandem mass spectrometer (Thermo Scientific)'. The archive's structured instrument field and its sample protocol say only 'Q Exactive' (MS:1001911), a coarser name for the same bench instrument family.",
+      "conflict": {
+        "observations": [
+          {"source_id": "paper", "locator": "Methods > Mass spectrometry, second paragraph", "value": "Q-Exactive HF Orbitrap tandem mass spectrometer"},
+          {"source_id": "pride", "locator": "evidence/pride.json instruments[1] and sampleProcessingProtocol", "value": "Q Exactive (MS:1001911)"}
+        ],
+        "chosen": "NT=Q Exactive HF;AC=MS:1002523",
+        "rejected": [{"source_id": "pride", "value": "Q Exactive (MS:1001911)"}],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The acquisition order puts the paper Methods above the archive protocols and structured fields; the paper names the HF variant, so the finer child term is right."
+      },
+      "locators": {
+        "paper": "Methods > Mass spectrometry, second paragraph",
+        "ols": "MS:1002523 Q Exactive HF (OLS ontology ms)"
+      }
+    },
+    {
+      "id": "dissociation-lumos",
+      "location": "comment[dissociation method] rows of Protein Analysis #1 (34 runs)",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": ["paper", "ols"],
+      "evidence": "Methods: 'MS/MS spectra were acquired after CID fragmentation (35% collision energy) in the linear ion trap in rapid scan mode'.",
+      "locators": {"paper": "Methods > Mass spectrometry, first paragraph", "ols": "MS:1000133 collision-induced dissociation"}
+    },
+    {
+      "id": "dissociation-qexactive",
+      "location": "comment[dissociation method] rows of Protein Analysis #2 (51 runs)",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": ["paper", "ols"],
+      "evidence": "Methods: 'The Q-Exactive HF was operated in data-dependent top 10 mode ... HCD-fragmented ions were recorded at a resolution of 60,000'. HCD is beam-type collision-induced dissociation in the PSI-MS vocabulary.",
+      "locators": {"paper": "Methods > Mass spectrometry, second paragraph", "ols": "MS:1000422 beam-type collision-induced dissociation (HCD)"}
+    },
+    {
+      "id": "collision-energy-lumos",
+      "location": "comment[collision energy] rows of Protein Analysis #1 (34 runs)",
+      "value": "35 NCE",
+      "source_ids": ["paper"],
+      "evidence": "Methods: CID fragmentation at '35% collision energy' for the Fusion Lumos runs.",
+      "locators": {"paper": "Methods > Mass spectrometry, first paragraph"}
+    },
+    {
+      "id": "precursor-mass-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-85",
+      "value": "10 ppm",
+      "source_ids": ["paper"],
+      "evidence": "Methods > Data analysis: 'Peptide tolerance was 10 ppm' for the Mascot searches of both batches.",
+      "locators": {"paper": "Methods > Database searching and protein identification"}
+    },
+    {
+      "id": "fragment-mass-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-85 (0.5 Da on Protein Analysis #1 rows, 0.07 Da on Protein Analysis #2 rows)",
+      "value": "0.5 Da (Fusion Lumos runs) and 0.07 Da (Q-Exactive HF runs)",
+      "source_ids": ["paper"],
+      "evidence": "Methods > Data analysis: 'MS/MS ion tolerance was 0.5 Da (for the Fusion Lumos samples) and 0.07 Da (for the Q-Exactive HF samples)'.",
+      "locators": {"paper": "Methods > Database searching and protein identification"}
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] (6 columns) rows 1-85",
+      "value": "NT=Propionamide;AC=UNIMOD:24;TA=C;MT=Fixed | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable | NT=Deamidated;AC=UNIMOD:7;TA=N,Q;MT=Variable | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Propionamide;AC=UNIMOD:24;TA=K;MT=Variable | NT=Propionamide;AC=UNIMOD:24;PP=Protein N-term;MT=Variable",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "Methods: 'propionamide (C) was set as a fixed modification, and acetylation (protein N-terminus), deamidation (NQ), methionine oxidation, propionamide (K) and propionamide (N-terminus) were set as variable modifications'. The PRIDE identifiedPTMStrings agree (UNIMOD:24, UNIMOD:7, UNIMOD:35, UNIMOD:1).",
+      "locators": {
+        "paper": "Methods > Database searching and protein identification",
+        "pride": "evidence/pride.json identifiedPTMStrings",
+        "ols": "UNIMOD:1 Acetyl, UNIMOD:7 Deamidated, UNIMOD:24 Propionamide, UNIMOD:35 Oxidation"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-85",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["paper", "pride"],
+      "evidence": "The GASP extraction digests with trypsin ('trypsin (5 uL of 0.5 ug/uL) ... overnight') and the search used 'Fully tryptic peptides ... with up to one missed cleavage'; the PRIDE sample protocol says 'Tryptic peptides'.",
+      "locators": {
+        "paper": "Methods > Sample selection and protein extraction; Database searching",
+        "pride": "evidence/pride.json sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "label-free",
+      "location": "comment[label] rows 1-85",
+      "value": "label free sample",
+      "source_ids": ["paper", "pride", "pride-files"],
+      "evidence": "Both batches were searched with Mascot against UniProtKB and the paper compares samples without any labelling step: no isobaric reagent (TMT/iTRAQ) or SILAC medium appears in the Methods, the deposit holds no MaxQuant mqpar.xml or reporter-ion table, and the raw-file names carry no labelling scheme. Quantification is by spectral counting/comparison of identifications across samples.",
+      "locators": {
+        "paper": "Methods > Ancient protein extraction and mass spectrometry; Database searching",
+        "pride-files": "evidence/files.json: 85 raw runs, no parameter file, no isobaric design file",
+        "pride": "evidence/pride.json quantificationMethods is empty"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-85",
+      "value": "1",
+      "source_ids": ["paper", "pride-files"],
+      "evidence": "No fractionation is described: one injection per extract (6 uL for the Fusion Lumos, 5 uL for the Q-Exactive HF) and one raw file per sample per batch in the deposit, so every run is fraction 1.",
+      "locators": {
+        "paper": "Methods > Mass spectrometry (both paragraphs)",
+        "pride-files": "evidence/files.json: one .raw per sample and analysis"
+      }
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate] rows 1-85",
+      "value": "1 or 2 for the study samples: 1 = Protein Analysis #1 (Orbitrap Fusion Lumos, Oxford), 2 = Protein Analysis #2 (Q-Exactive HF, Copenhagen); 1..n for the blank and wash series (injection order: FL0145 preblanks 1-6, FL0168 preblanks 1-10, QC_blank_01 1-17, QC_wash_02 1-16)",
+      "source_ids": ["supp1", "mzid", "pride-files", "paper"],
+      "evidence": "Supplementary Table 1 gives each vessel a Protein Analysis #1 and a Protein Analysis #2 entry, i.e. two runs of the same archaeological sample, which is what the column numbers; the paper describes the second batch as 'a second batch of extractions ... on the samples where available'. The blank/wash series are repeat injections of one blank, numbered in acquisition order (the Mascot job id F14xxxx of the FL preblanks, the timestamp in the QC file names). CW18 inner wall and CW20 deposit have a single run (Protein Analysis #2 / #1 only) and therefore carry 1.",
+      "locators": {
+        "supp1": "Supplementary Table 1, columns 'Protein Analysis #1 (mg)' and 'Protein Analysis #2 (mg)'",
+        "mzid": "evidence/mzid/*.mzid.gz file-name prefixes F1434xx (job ids)",
+        "pride-files": "evidence/files.json: QC_blank_01_160806080911.raw ... QC_wash_02_160809054219.raw"
+      }
+    },
+    {
+      "id": "sample-preparation-batch",
+      "location": "comment[sample preparation batch] rows 1-85",
+      "value": "Protein Analysis #1 (34 Orbitrap Fusion Lumos runs) and Protein Analysis #2 (51 Q-Exactive HF runs)",
+      "source_ids": ["supp1", "paper"],
+      "evidence": "Supplementary Table 1 calls the two extractions and analyses of each sample 'Protein Analysis #1' and 'Protein Analysis #2', matching the two laboratories and instruments in the Methods (Oxford, Fusion Lumos; Copenhagen, Q-Exactive HF). The 'preblank' and 'QC_' runs of the QE batch belong to the Copenhagen batch, the FL0145/FL0168 preblanks to the Oxford batches.",
+      "locators": {
+        "supp1": "Supplementary Table 1, column headings",
+        "paper": "Methods > Mass spectrometry, both paragraphs"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-85",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": ["paper", "spec"],
+      "evidence": "Both instruments ran data-dependent acquisition: the Fusion Lumos selected precursors 'at an intensity of 5000 or higher' with a 3 s MS/MS cycle, and the Q-Exactive HF was 'operated in data-dependent top 10 mode'. PRIDE:0000627 is the PRIDE term for DDA.",
+      "locators": {"paper": "Methods > Mass spectrometry, both paragraphs"}
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-85",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["spec"],
+      "evidence": "The value is the technology type the ms-proteomics v2.0.0 template fixes for an LC-MS/MS shotgun proteomics experiment; build fills it from the template.",
+      "locators": {"spec": "spec/sdrf-proteomics/TERMS.tsv, technology type"}
+    }
+  ],
+  "limitations": [
+    "The burnt residue CW28 is a Protein Analysis #1 sample in Supplementary Table 1 (16.9 mg) but no raw, mzid or mzTab file for it is deposited in PXD008647, so it has no row; the SDRF therefore covers 18 of the 19 samples in the supplement.",
+    "The collision energy of the Q-Exactive HF runs is not given by the paper, the supplement or the archive, so those 51 rows carry 'not available'; a raw-file reader (Thermo .raw) would be needed to recover the NCE.",
+    "characteristics[material type] = synthetic on the 52 blank and wash rows is an inference: the injection contained only buffer and labware-derived material, which the curation rules need in order to accept 'not applicable' for characteristics[organism part].",
+    "The paper calls the three outer-wall samples 'controls of the outside of the pottery matrix' (contamination control), but they carry the compared variable and are annotated 'study sample' with factor value[sample material] = outer ceramic matrix; a curator who prefers the control role can switch those six rows to 'negative control'.",
+    "Supplementary Data 1-4 of the paper (xlsx: sample metadata, dietary identifications, peptides, ZooMS) could not be opened in this image (no xlsx reader); no annotated value depends on them because Supplementary Table 1 of MOESM1 gives the sample metadata, but the per-peptide taxon assignments were not re-checked.",
+    "Some PRIDE FTP transfers of the .mzid files were truncated by intermittent connection failures; the <SpectraData> element used for the run-to-sample map sits in the file header, and the map was cross-checked against Supplementary Table 1's NA cells and the paper's '16 of 18 samples'.",
+    "The label-free inference rests on the absence of an isobaric or SILAC design in the paper and the deposit; no mqpar.xml or mzTab quantification_reagent line was read to confirm it."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[collision energy]",
+      "reason": "not available for the 51 Q-Exactive HF runs: neither the paper nor the supplement states the normalized collision energy used in Copenhagen.",
+      "candidate_sources": ["a Thermo .raw header of one QE run (not read)", "the Demarchi et al. protocol the paper cites for the MS settings"]
+    },
+    {
+      "column": "characteristics[sample type]",
+      "reason": "the three outer-wall samples are called controls in the Methods but annotated as study samples, since they carry the compared variable.",
+      "candidate_sources": ["paper"]
+    }
+  ]
+}

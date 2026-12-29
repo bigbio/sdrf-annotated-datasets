@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD027781.sdrf.tsv",
+  "artifact_sha256": "53807bcebd502ebec469f65d152d3a45216a44a687cea3bb6fe6b67c470a0449",
+  "verdict": "FAIL",
+  "summary": "Two important provenance/design findings: treatment identities are assigned to filename letters without a deposited key, and fraction identifiers are shifted relative to the numbered gel sections.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh subagent review using only the original task, artifact, specification, evidence manifest, accession-scoped PRIDE cache, article, and deterministic checks."
+  },
+  "evidence_manifest": "annotations/PXD027781.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "25-column, 27-row SDRF; active ms-proteomics@1.1.0 and plants@1.1.0 templates; official validator exited 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Offline sdrf-tools check exited 0: 5 terms checked, 2 verified, 0 hallucinations, label mismatches, wrong ontology, or UNIMOD swaps; validator with cached OLS exited 0. Controlled terms also agree with PRIDE protocols and article."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "Article Fig. 6 caption identifies control, 1-day and 5-day lanes but never maps archive filename suffixes a/b/c to those treatments; the evidence manifest explicitly calls this an inference."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Accession-scoped scratchpad/PXD027781/files.json has 55 records, all projectAccessions=[PXD027781]; its 27 RAW filenames exactly equal the 27 unique SDRF data files, with no missing or extra raw files."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "Three source names each map to nine raw files. SDRF assigns fractions 1-9 to deposited files numbered 2-10, whereas Fig. 6 and the article describe gel sections 2-10 by those numbers."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The unsupported letter-to-treatment mapping creates specific sample-level exposure assertions beyond the cited source. The reported biological replicate 1 is an indexing placeholder; the paper reports three gel experiments but does not identify which was deposited."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD027781.sdrf.tsv -t ms-proteomics -t plants --use_ols_cache_only: exit 0, Everything seems to be fine. sdrf-tools check annotations/PXD027781.sdrf.tsv --offline: exit 0, CLEAN. sdrf-tools score: exit 0, 96/100, design 75/100 (factor column has no matching characteristics/comment)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "rows 1-27, characteristics[growth condition] and factor value[flood treatment], grouped by suffix a/b/c",
+      "message": "Treatment labels are assigned to filename letters without a source that establishes the letter-to-treatment key.",
+      "evidence": "PRIDE raw filenames encode suffix a/b/c; Frontiers article Fig. 6 names control, 1-day and 5-day lanes, but its text/caption do not state that a=control, b=1 day, c=5 days. The manifest itself identifies the assignment as an inference.",
+      "correction_criterion": "Find an explicit deposited or author-provided key for a/b/c, or replace sample-level treatment assignments with an unknown value permitted by the template and document the limitation."
+    },
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "rows 1-27, comment[fraction identifier]",
+      "message": "Fraction identifiers 1-9 do not match the recorded gel section numbers 2-10.",
+      "evidence": "Every N_a/N_b/N_c.raw file is assigned fraction N-1; the Frontiers Fig. 6 caption gives measured section numbers 2 through 10, and the template defines this field as the fraction number.",
+      "correction_criterion": "Use gel section identifiers 2-10 as fraction identifiers for the correspondingly numbered RAW files, unless explicit evidence establishes a different numbering scheme."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "rows 1-27, characteristics[biological replicate]",
+      "message": "Replicate index 1 is a placeholder rather than a verified position among the three reported experiments.",
+      "evidence": "Frontiers Fig. 6 caption reports three replicates but does not identify which experiment the deposited run set represents; the manifest notes the placeholder.",
+      "correction_criterion": "Document this as an arbitrary within-condition index or use a template-compliant unavailable designation if the biological replicate identity cannot be established."
+    }
+  ]
+}

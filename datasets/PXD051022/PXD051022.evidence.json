@@ -1,0 +1,675 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD051022.sdrf.tsv",
+ "dataset": "PXD051022",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD051022 (local copy evidence/pride.json)",
+   "sha256": "caa296be7f10f0382541f8ac482d138af34205447f0179af817f06c1f3482c58"
+  },
+  {
+   "id": "pride-files",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD051022/files (local copy evidence/files.json)",
+   "sha256": "eeffdab1d5b381ee6815c7b22820d4ee08cc010b75fe1b142b1c6f56ee0832fc"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "https://doi.org/10.1371/journal.pbio.3002668 (PMID 38857283, PMC11216578; local copy evidence/manuscript.txt)",
+   "sha256": "1866f1679d4d23cda7609d57a4d6f219e7c7f14350a9727b510629be37ccb65f"
+  },
+  {
+   "id": "deposit-design",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/05/PXD051022/SDRF.tsv (the submitter's sample/design table deposited with the dataset; local copy evidence/deposited_SDRF.tsv)",
+   "sha256": "b9137281813ad71f4ab45ddb578a6b8173471f7ffc02d503a349fbac5b85af20"
+  },
+  {
+   "id": "diann-results",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/05/PXD051022/DIANN_search_results.zip (739,698,645 bytes; only the ZIP central directory was read by an HTTP range request: members lib.tsv, lib.tsv.speclib, report.tsv, report.stats.tsv, report.log.txt, report*.{pg,pr,gg}_matrix.tsv, report.pdf)"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4 (looked up with sdrf-tools ols)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics (README.adoc :spec-version: 2.0.0; sdrf-templates/templates.yaml; ms-proteomics 2.0.0, vertebrates 1.1.0, dia-acquisition 1.1.0)"
+  }
+ ],
+ "claims": [
+  {
+   "location": "characteristics[sample type] rows 1-36 (every run)",
+   "value": "study sample",
+   "source_ids": [
+    "spec",
+    "paper"
+   ],
+   "evidence": "Neither the deposit nor the paper calls these samples anything but study tissue samples (dissected brain regions of Setd5+/+ and Setd5+/- mice); 'study sample' is the default child of sample type PRIDE:0000895.",
+   "locators": {
+    "spec": "TERMS.tsv row 'sample type': PRIDE (children of PRIDE:0000895)",
+    "paper": "Materials and methods > Proteomics > Samples preparation"
+   }
+  },
+  {
+   "location": "characteristics[organism] rows 1-36 (every run)",
+   "value": "Mus musculus",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "PRIDE organisms = NEWT:10090 Mus musculus (mouse); the paper's proteomics samples are mouse brain tissue ('Six biological replicates from cortex, SC, and periaqueductal grey (PAG) tissue were dissected from Setd5+/+ and Setd5+/- adult mice').",
+   "locators": {
+    "pride": "organisms[0] NEWT:10090 Mus musculus (mouse)",
+    "paper": "Materials and methods > Proteomics > Samples preparation, first sentence"
+   }
+  },
+  {
+   "location": "characteristics[organism part] rows 1-12 (PAG runs)",
+   "value": "central gray substance of midbrain",
+   "source_ids": [
+    "pride",
+    "deposit-design",
+    "paper",
+    "ols"
+   ],
+   "evidence": "The deposit's design table assigns runs TM7_1-TM7_12 to organism part 'PAG'; the paper dissected periaqueductal grey tissue for proteomics and abbreviates it PAG. OLS: periaqueductal gray = UBERON:0003040 'central gray substance of midbrain'.",
+   "locators": {
+    "deposit-design": "column characteristics[organism part] = PAG, rows 1-12 (before row numbering of this SDRF)",
+    "paper": "Materials and methods > Proteomics > Samples preparation ('cortex, SC, and periaqueductal grey (PAG) tissue')",
+    "ols": "sdrf-tools ols 'periaqueductal gray' --ontology uberon -> UBERON:0003040 central gray substance of midbrain"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "organismParts[0] and sampleAttributes[organism part]",
+      "value": "Cerebral cortex (BTO:0000233) - one value for the whole deposit"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Materials and methods > Proteomics > Samples preparation",
+      "value": "cortex, SC and periaqueductal grey (PAG) tissue"
+     },
+     {
+      "source_id": "deposit-design",
+      "locator": "characteristics[organism part], all rows",
+      "value": "PAG / SC / CTX per run"
+     }
+    ],
+    "chosen": "central gray substance of midbrain",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Cerebral cortex (BTO:0000233) - one value for the whole deposit"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The PRIDE organismParts dropdown names a single region (cerebral cortex) for the whole deposit, while the paper and the deposit's own design table give three dissected regions. For the sample-metadata class the authors' per-sample table outranks the archive's structured field, so the per-run region is taken; the dropdown is right only for rows 25-36."
+   }
+  },
+  {
+   "location": "characteristics[organism part] rows 13-24 (SC runs)",
+   "value": "superior colliculus",
+   "source_ids": [
+    "deposit-design",
+    "paper",
+    "ols"
+   ],
+   "evidence": "The deposit's design table assigns runs TM7_13-TM7_24 to organism part 'SC' = superior colliculus, one of the three regions the paper dissected; OLS: superior colliculus = UBERON:0001945.",
+   "locators": {
+    "deposit-design": "column characteristics[organism part] = SC",
+    "paper": "Materials and methods > Proteomics > Samples preparation",
+    "ols": "sdrf-tools ols 'superior colliculus' --ontology uberon -> UBERON:0001945"
+   }
+  },
+  {
+   "location": "characteristics[organism part] rows 25-36 (CTX runs)",
+   "value": "cerebral cortex",
+   "source_ids": [
+    "deposit-design",
+    "paper",
+    "ols",
+    "pride"
+   ],
+   "evidence": "The deposit's design table assigns runs TM7_25-TM7_36 to organism part 'CTX' = cortex, one of the three regions the paper dissected; OLS: cerebral cortex = UBERON:0000956. This matches the PRIDE dropdown value BTO:0000233 cerebral cortex, which however covers all rows there.",
+   "locators": {
+    "deposit-design": "column characteristics[organism part] = CTX",
+    "paper": "Materials and methods > Proteomics > Samples preparation",
+    "ols": "sdrf-tools ols 'cerebral cortex' --ontology uberon -> UBERON:0000956",
+    "pride": "organismParts[0] BTO:0000233 Cerebral cortex"
+   }
+  },
+  {
+   "location": "characteristics[cell type] rows 1-36 (every run)",
+   "value": "not applicable",
+   "source_ids": [
+    "paper",
+    "deposit-design"
+   ],
+   "evidence": "The samples are bulk dissected brain regions (tissue blocks), not sorted or cultured cells, so no cell type applies; the deposit's design table also carries no cell-type information.",
+   "locators": {
+    "paper": "Materials and methods > Proteomics > Samples preparation (tissue dissection)",
+    "deposit-design": "column characteristics[cell type] = not available"
+   }
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-36 (every run)",
+   "value": "1-6 within each organism part x genotype group (one integer per sample)",
+   "source_ids": [
+    "deposit-design",
+    "paper"
+   ],
+   "evidence": "The deposit's design table numbers the biological replicates 1-6 inside each of the six groups (PAG/SC/CTX x wt/setd5). The paper confirms six independent samples per genotype and brain area.",
+   "locators": {
+    "deposit-design": "column characteristics[biological replicate]",
+    "paper": "S8 Fig caption ('n = 6 independent samples per genotype and brain area'); Proteomics > Samples preparation ('Six biological replicates')"
+   }
+  },
+  {
+   "location": "characteristics[disease] rows 1-6, 13-18, 25-30 (18 runs)",
+   "value": "normal",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "The wild-type group are Setd5+/+ sibling controls, not ASD animals. The PRIDE disease field (autism spectrum disorder) is a project-level value for the mutant model and is not asserted on the control rows.",
+   "locators": {
+    "paper": "Materials and methods > Mouse lines ('Sex-matched animal pairs of control-mutant siblings from the same litters'); S8 Fig caption 'adult Setd5+/+ and Setd5+/- mice'",
+    "pride": "diseases[0] DOID:0060041 (project level)"
+   }
+  },
+  {
+   "location": "characteristics[disease] rows 7-12, 19-24, 31-36 (18 runs)",
+   "value": "autism spectrum disorder",
+   "source_ids": [
+    "pride",
+    "paper",
+    "ols"
+   ],
+   "evidence": "The Setd5+/- mice are the ASD model of the study: PRIDE diseases = DOID:0060041 autism spectrum disorder; the paper presents Setd5 haploinsufficiency as a model of ASD. OLS confirms the DOID term.",
+   "locators": {
+    "pride": "diseases[0] DOID:0060041 autism spectrum disorder",
+    "paper": "Title and Abstract ('3 independent mouse models of ASD'); Materials and methods",
+    "ols": "sdrf-tools ols 'autism spectrum disorder' --ontology doid -> DOID:0060041"
+   }
+  },
+  {
+   "location": "characteristics[developmental stage] rows 1-36 (every run)",
+   "value": "adult",
+   "source_ids": [
+    "paper",
+    "ols"
+   ],
+   "evidence": "The proteomics samples were dissected from adult mice; EFO:0001272 is 'adult'. No finer age is given for this cohort.",
+   "locators": {
+    "paper": "Materials and methods > Proteomics > Samples preparation ('Setd5+/+ and Setd5+/- adult mice')",
+    "ols": "sdrf-tools ols 'adult' --ontology efo -> EFO:0001272 adult"
+   }
+  },
+  {
+   "location": "characteristics[strain or breed] rows 1-36 (every run)",
+   "value": "not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "No source states the genetic background of the Setd5 colony used for proteomics; the only background named in the paper is C57BL/6NRj, for the founders of a different model (Ptchd1). Not guessed.",
+   "locators": {
+    "paper": "Materials and methods > Mouse lines (C57BL/6NRj appears only for the Ptchd1 CRISPR founders)"
+   }
+  },
+  {
+   "location": "characteristics[sex] rows 1-36 (every run)",
+   "value": "not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "The paper says the colony contained male and female adult mice but gives no sex for the individual proteomics samples; per-sample sex is therefore left as a reserved word rather than inferred.",
+   "locators": {
+    "paper": "Materials and methods > Mouse lines ('Male and female adult Setd5+/- ... mice were housed')"
+   }
+  },
+  {
+   "location": "characteristics[genotype] rows 1-6, 13-18, 25-30 (18 runs)",
+   "value": "Setd5+/+",
+   "source_ids": [
+    "deposit-design",
+    "paper"
+   ],
+   "evidence": "The deposit's design table gives factor value[genotype] = 'wt' for these runs; the paper names the wild-type genotype Setd5+/+. These are the control-sibling samples.",
+   "locators": {
+    "deposit-design": "column factor value[genotype] = wt",
+    "paper": "Materials and methods > Proteomics > Samples preparation ('Setd5+/+ and Setd5+/- adult mice')"
+   }
+  },
+  {
+   "location": "characteristics[genotype] rows 7-12, 19-24, 31-36",
+   "value": "Setd5+/-",
+   "source_ids": [
+    "deposit-design",
+    "paper"
+   ],
+   "evidence": "The deposit's design table gives factor value[genotype] = 'setd5' for these runs; the paper names the mutant genotype Setd5+/- (haploinsufficient).",
+   "locators": {
+    "deposit-design": "column factor value[genotype] = setd5",
+    "paper": "Materials and methods > Proteomics > Samples preparation ('Setd5+/-')"
+   }
+  },
+  {
+   "location": "factor value[genotype] rows 1-6, 13-18, 25-30 (18 runs)",
+   "value": "Setd5+/+",
+   "source_ids": [
+    "deposit-design",
+    "paper"
+   ],
+   "evidence": "factor value[genotype] mirrors characteristics[genotype]: the study compares Setd5+/+ with Setd5+/- within each brain region; the deposit's design table carries the same factor.",
+   "locators": {
+    "deposit-design": "column factor value[genotype] = wt",
+    "paper": "Materials and methods > Quantification and statistical analysis > Analysis of proteomics ('two-sided moderated t test per samples group')"
+   }
+  },
+  {
+   "location": "factor value[genotype] rows 7-12, 19-24, 31-36",
+   "value": "Setd5+/-",
+   "source_ids": [
+    "deposit-design",
+    "paper"
+   ],
+   "evidence": "factor value[genotype] mirrors characteristics[genotype] for the mutant group of the comparison.",
+   "locators": {
+    "deposit-design": "column factor value[genotype] = setd5",
+    "paper": "Materials and methods > Quantification and statistical analysis > Analysis of proteomics"
+   }
+  },
+  {
+   "location": "source name rows 1-36 (every run)",
+   "value": "<organism part>_<genotype>_<biological replicate>, e.g. PAG_wt_1",
+   "source_ids": [
+    "deposit-design",
+    "spec"
+   ],
+   "evidence": "One source name per biological sample, built from the deposit's design table (region, genotype, replicate); no two rows share a source name.",
+   "locators": {
+    "deposit-design": "columns characteristics[organism part], factor value[genotype], characteristics[biological replicate]",
+    "spec": "SKILL/pattern: source name must identify the biological sample"
+   }
+  },
+  {
+   "location": "assay name rows 1-36 (every run)",
+   "value": "file stem, e.g. TM7_1_DIA_Slot2-7_1_1136",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "sdrf-tools build derives assay name from comment[data file]; one run per sample, so filestem == assay.",
+   "locators": {
+    "spec": "contract: assay name defaults to the file stem"
+   }
+  },
+  {
+   "location": "technology type rows 1-36 (every run)",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec",
+    "paper"
+   ],
+   "evidence": "The dataset is bottom-up LC-MS/MS proteomics (PRIDE experimentTypes include PRIDE:0000428 Bottom-up proteomics); technology type is filled by the template.",
+   "locators": {
+    "spec": "ms-proteomics template",
+    "paper": "Materials and methods > Proteomics > LC-MS/MS analysis"
+   }
+  },
+  {
+   "location": "comment[data file] rows 1-36 (every run)",
+   "value": "the 36 deposited run names, TM7_1_DIA_Slot2-7_1_1136.d ... TM7_36_DIA_Slot2-48_1_1237.d",
+   "source_ids": [
+    "pride-files",
+    "diann-results"
+   ],
+   "evidence": "Every deposited Bruker .d run of the project is listed once; the names are those inside the deposit (files.json 'files'), which the DIA-NN result archive repeats as the DIA-NN input set.",
+   "locators": {
+    "pride-files": "files[0..35]",
+    "diann-results": "ZIP central directory: report.tsv / report*_matrix.tsv of the 36-run DIA-NN search"
+   }
+  },
+  {
+   "location": "comment[sdrf version] rows 1-36 (every run)",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The released specification is 2.0.0 (README.adoc :spec-version: 2.0.0); every new SDRF declares it.",
+   "locators": {
+    "spec": "README.adoc line ':spec-version: 2.0.0'"
+   }
+  },
+  {
+   "location": "comment[sdrf template] rows 1-36 (every run)",
+   "value": "NT=ms-proteomics;VV=v2.0.0 | NT=vertebrates;VV=v1.1.0 | NT=dia-acquisition;VV=v1.1.0",
+   "source_ids": [
+    "spec",
+    "paper"
+   ],
+   "evidence": "Technology ms-proteomics (2.0.0 latest), organism layer vertebrates (mouse, 1.1.0 latest), experiment layer dia-acquisition because the acquisition is dia-PASEF (1.1.0 latest).",
+   "locators": {
+    "spec": "sdrf-templates/templates.yaml: ms-proteomics latest 2.0.0, vertebrates latest 1.1.0, dia-acquisition latest 1.1.0",
+    "paper": "Materials and methods > Proteomics > LC-MS/MS analysis ('scan mode = dia-PASEF')"
+   }
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-36 (every run)",
+   "value": "NT=sdrf-tools;VV=v0.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The file was produced by sdrf-tools build (sdrf-skills-tools 0.1.0) from samples.tsv/technical.tsv.",
+   "locators": {
+    "spec": "sdrf-tools build --help / sdrf-skills-tools PKG-INFO Version 0.1.0"
+   }
+  },
+  {
+   "location": "comment[instrument] rows 1-36 (every run)",
+   "value": "NT=timsTOF HT;AC=MS:1003404",
+   "source_ids": [
+    "paper",
+    "pride",
+    "deposit-design"
+   ],
+   "evidence": "The paper: 'Samples were analysed by LC-MS/MS on a nanoElute 2 nano-HPLC (Bruker Daltonics) coupled with a timsTOF HT (Bruker Daltonics)'. PRIDE instruments = MS:1003404 timsTOF HT. The deposit's design table only says 'timsTOF' (imprecise). The RAW headers were not read (each .d.zip is ~12 GB, over the download budget), so the two independent sources are what this rests on.",
+   "locators": {
+    "paper": "Materials and methods > Proteomics > LC-MS/MS analysis, first sentence",
+    "pride": "instruments[0] MS:1003404 timsTOF HT",
+    "deposit-design": "comment[instrument] = timsTOF"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "locator": "Proteomics > LC-MS/MS analysis",
+      "value": "timsTOF HT"
+     },
+     {
+      "source_id": "pride",
+      "locator": "instruments[0]",
+      "value": "timsTOF HT (MS:1003404)"
+     },
+     {
+      "source_id": "deposit-design",
+      "locator": "comment[instrument], all rows",
+      "value": "timsTOF"
+     }
+    ],
+    "chosen": "NT=timsTOF HT;AC=MS:1003404",
+    "rejected": [
+     {
+      "source_id": "deposit-design",
+      "value": "timsTOF"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The method text and the archive dropdown agree on the model; the submitter's own SDRF only names the instrument family. The raw-file header, the highest source for acquisition, was not available within the download budget."
+   }
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-36 (every run)",
+   "value": "NT=diaPASEF;AC=PRIDE:0000650",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "The paper's MS method states 'scan mode = dia-PASEF'; PRIDE quantificationMethods = PRIDE:0000650 diaPASEF and experimentTypes PRIDE:0000450 Data-independent acquisition. sdrf-tools reconcile flags 'diaPASEF' against the 'DIA' in the run names; dia-PASEF is a DIA method, so this is not a contradiction and the value is kept.",
+   "locators": {
+    "paper": "Materials and methods > Proteomics > LC-MS/MS analysis ('scan mode = dia-PASEF')",
+    "pride": "quantificationMethods[0] PRIDE:0000650 diaPASEF; experimentTypes PRIDE:0000450"
+   }
+  },
+  {
+   "location": "comment[label] rows 1-36 (every run)",
+   "value": "label free sample",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "No labelling reagent is named anywhere: the paper describes label-free DIA-NN quantification with no isobaric or metabolic label, and PRIDE reports no labelling method (its diaPASEF entry is an acquisition method, not a label). MS:1002038 'label free sample'.",
+   "locators": {
+    "paper": "Materials and methods > Proteomics (SP3/iST digest, DiaNN quantification, no label)",
+    "pride": "quantificationMethods[0] = diaPASEF only; no labelling method"
+   }
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-36 (every run)",
+   "value": "1",
+   "source_ids": [
+    "deposit-design",
+    "paper"
+   ],
+   "evidence": "One injection per sample, no fractionation is described (single 125 min gradient run per sample); the deposit's design table also gives fraction identifier 1 for every run.",
+   "locators": {
+    "deposit-design": "column comment[fraction identifier] = 1",
+    "paper": "Materials and methods > Proteomics > LC-MS/MS analysis (one gradient per sample)"
+   }
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-36 (every run)",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "The paper: 'Tryptic digestion was stopped after overnight incubation' (iST kit); the PRIDE sample-processing protocol repeats it. Only one enzyme is used, so there is one cleavage-agent column.",
+   "locators": {
+    "paper": "Materials and methods > Proteomics > Samples preparation",
+    "pride": "sampleProcessingProtocol ('Tryptic digestion was stopped after overnight incubation')"
+   }
+  },
+  {
+   "location": "comment[dissociation method] rows 1-36 (every run)",
+   "value": "not available",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "No source states the fragmentation: the Methods give the dia-PASEF scan parameters but no dissociation method, the PRIDE record has no fragmentation field and the supplement holds figure captions and numerical data only. Left as a reserved word rather than assumed.",
+   "locators": {
+    "paper": "Materials and methods > Proteomics > LC-MS/MS analysis",
+    "pride": "dataProcessingProtocol (DiaNN search settings, no fragmentation)"
+   }
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows 1-36 (every run)",
+   "value": "not available",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "No source states a tolerance: the raw files were searched in DIA-NN 1.8.1 in library-free mode, where the mass accuracies are set by the software, and neither the paper nor the PRIDE protocol gives a number.",
+   "locators": {
+    "paper": "Materials and methods > Proteomics ('Raw files were searched in DiaNN version 1.8.1 in library-free mode')",
+    "pride": "dataProcessingProtocol, same sentence"
+   }
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows 1-36 (every run)",
+   "value": "not available",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Same as the precursor tolerance: library-free DIA-NN chooses the fragment mass accuracy, and no source states a value.",
+   "locators": {
+    "paper": "Materials and methods > Proteomics (DiaNN 1.8.1 library-free)",
+    "pride": "dataProcessingProtocol, same sentence"
+   }
+  },
+  {
+   "location": "comment[modification parameters] rows 1-36 (every run)",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Carbamidomethyl on cysteine, fixed. PRIDE lists 'iodoacetamide derivatized residue' (MOD:00397) for the same alkylation.. Value: Fixed cysteine modification was set to Carbamidomethylation.",
+   "locators": {
+    "paper": "Materials and methods > Proteomics ('Fixed cysteine modification was set to Carbamidomethylation')",
+    "pride": "dataProcessingProtocol, same sentence; identifiedPTMStrings MOD:00397"
+   }
+  },
+  {
+   "location": "comment[modification parameters] rows 1-36 (every run)",
+   "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Oxidation of methionine, variable. PRIDE identifiedPTMStrings lists monohydroxylated residue (MOD:00425).. Value: Oxidation (M), variable.",
+   "locators": {
+    "paper": "Materials and methods > Proteomics ('Variable modifications were set to Oxidation (M), Acetyl (protein N-term) and Phospho (STY)')",
+    "pride": "identifiedPTMStrings MOD:00425"
+   }
+  },
+  {
+   "location": "comment[modification parameters] rows 1-36 (every run)",
+   "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Acetylation of the protein N-terminus, variable; written with PP=Protein N-term and no TA, per the position rule.. Value: Acetyl (protein N-term), variable.",
+   "locators": {
+    "paper": "Materials and methods > Proteomics (variable modifications sentence)",
+    "pride": "identifiedPTMStrings MOD:00394 acetylated residue"
+   }
+  },
+  {
+   "location": "comment[modification parameters] rows 1-36 (every run)",
+   "value": "NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Phosphorylation of S, T and Y, variable; a phospho library was also used for the DIA search (deposited fragpipe_LFQ_noMBR_phospho_FDR5_LIB.zip).. Value: Phospho (STY), variable.",
+   "locators": {
+    "paper": "Materials and methods > Proteomics (variable modifications sentence)",
+    "pride": "identifiedPTMStrings MOD:00696 phosphorylated residue"
+   }
+  },
+  {
+   "location": "comment[ms min mz] rows 1-36 (every run)",
+   "value": "350m/z",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "The paper's MS method gives 'M/Z range = 350 to 1,200 Th' for the dia-PASEF acquisition.",
+   "locators": {
+    "paper": "Materials and methods > Proteomics > LC-MS/MS analysis ('MS method: M/Z range = 350 to 1,200 Th, ion mobility range = 0.7 to 1.4 1/K0; ... charge range = 0 to 5')"
+   }
+  },
+  {
+   "location": "comment[ms max mz] rows 1-36 (every run)",
+   "value": "1200m/z",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "The paper's MS method gives 'M/Z range = 350 to 1,200 Th' for the dia-PASEF acquisition.",
+   "locators": {
+    "paper": "Materials and methods > Proteomics > LC-MS/MS analysis ('MS method: M/Z range = 350 to 1,200 Th, ion mobility range = 0.7 to 1.4 1/K0; ... charge range = 0 to 5')"
+   }
+  },
+  {
+   "location": "comment[ms min im] rows 1-36 (every run)",
+   "value": "0.7",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "The paper's MS method gives 'ion mobility range = 0.7 to 1.4 1/K0' for the dia-PASEF acquisition.",
+   "locators": {
+    "paper": "Materials and methods > Proteomics > LC-MS/MS analysis ('MS method: M/Z range = 350 to 1,200 Th, ion mobility range = 0.7 to 1.4 1/K0; ... charge range = 0 to 5')"
+   }
+  },
+  {
+   "location": "comment[ms max im] rows 1-36 (every run)",
+   "value": "1.4",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "The paper's MS method gives 'ion mobility range = 0.7 to 1.4 1/K0' for the dia-PASEF acquisition.",
+   "locators": {
+    "paper": "Materials and methods > Proteomics > LC-MS/MS analysis ('MS method: M/Z range = 350 to 1,200 Th, ion mobility range = 0.7 to 1.4 1/K0; ... charge range = 0 to 5')"
+   }
+  },
+  {
+   "location": "comment[ms min charge] rows 1-36 (every run)",
+   "value": "0",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "The paper's MS method gives 'charge range = 0 to 5' for the dia-PASEF acquisition.",
+   "locators": {
+    "paper": "Materials and methods > Proteomics > LC-MS/MS analysis ('MS method: M/Z range = 350 to 1,200 Th, ion mobility range = 0.7 to 1.4 1/K0; ... charge range = 0 to 5')"
+   }
+  },
+  {
+   "location": "comment[ms max charge] rows 1-36 (every run)",
+   "value": "5",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "The paper's MS method gives 'charge range = 0 to 5' for the dia-PASEF acquisition.",
+   "locators": {
+    "paper": "Materials and methods > Proteomics > LC-MS/MS analysis ('MS method: M/Z range = 350 to 1,200 Th, ion mobility range = 0.7 to 1.4 1/K0; ... charge range = 0 to 5')"
+   }
+  }
+ ],
+ "limitations": [
+  "comment[dissociation method], comment[precursor mass tolerance] and comment[fragment mass tolerance] are 'not available': no source states them (library-free DIA-NN sets the mass accuracies itself). parse_sdrf convert-openms consequently cannot convert the file ('Cannot read precursor mass tolerance: not available'), which is a limit of that converter for library-free DIA, not of the annotation.",
+  "The RAW headers were not read: every deposited run is a .d.zip of 9.5-14.4 GB, far over the download budget, so the instrument model (timsTOF HT) rests on the paper Methods and the PRIDE dropdown, which agree.",
+  "The dia-PASEF isolation/scan window scheme (comment[scan window lower/upper limit], comment[isolation window width]) is not given by any source and those columns are omitted rather than filled with invented numbers.",
+  "The paper's supplementary files are figure captions, videos, and numerical-data spreadsheets (S1-S18 Data); none contains a run-to-sample table, and the deposit carries no search-parameter file (files.json search_parameter_files is empty). The run-to-sample map therefore comes from the submitter's own design table SDRF.tsv deposited with the dataset.",
+  "The PRIDE record's organismParts dropdown names a single region (cerebral cortex) for a study that dissected three; the per-run regions come from the paper plus the deposit's design table (see the conflict on characteristics[organism part]).",
+  "sdrf-tools reconcile reports 'acquisition_contradicted_by_run_name' because the run names say 'DIA' while the column says diaPASEF; dia-PASEF is the DIA method the paper and PRIDE name, so the value was kept.",
+  "characteristics[strain or breed] and characteristics[sex] are 'not available': the paper describes the colony as male and female adult mice but gives no per-sample sex and no background for the Setd5 colony used for proteomics.",
+  "Acquisition and search settings are cohort-level: the Methods describe one LC-MS/MS method and one DIA-NN search for all 36 runs, so each acquisition and search claim holds for every comment[data file]; no source reports a per-run exception, and no per-run parameter export is deposited (files.json has no search parameters)."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[organism part]",
+   "reason": "The deposited design table covers 34 of the 36 runs. Runs TM7_8_DIA_Slot2-26_1_1170.d (row 8) and TM7_33_DIA_Slot2-29_1_1178.d (row 33) are missing from it; they were assigned by elimination (row 8 is the missing PAG setd5 replicate 2 between TM7_7 and TM7_9; row 33 is the missing CTX setd5 replicate 3 between TM7_32 and TM7_34) so that each region x genotype group holds the six replicates the paper reports.",
+   "candidate_sources": [
+    "deposit-design (its row order leaves exactly these two gaps)",
+    "report.pg_matrix.tsv / report.stats.tsv inside diann-results for the run set",
+    "the analysis.tdf method/metadata inside the corresponding .d.zip"
+   ]
+  },
+  {
+   "column": "factor value[genotype]",
+   "reason": "The same two runs (TM7_8, TM7_33) take their genotype from the elimination described for organism part; the deposit's design table does not list them.",
+   "candidate_sources": [
+    "deposit-design",
+    "diann-results (report*_matrix.tsv sample columns)"
+   ]
+  },
+  {
+   "column": "comment[dissociation method]",
+   "reason": "No text source names the fragmentation method; dia-PASEF on a timsTOF typically uses CID, but that would be an assumption.",
+   "candidate_sources": [
+    "the instrument method block inside one deposited .d.zip (analysis.tdf / .tsf)",
+    "a Bruker method export from the submitting lab"
+   ]
+  },
+  {
+   "column": "characteristics[strain or breed]",
+   "reason": "No source states the genetic background of the Setd5 colony used for the proteomics samples.",
+   "candidate_sources": [
+    "paper > Materials and methods > Mouse lines",
+    "the submitting lab"
+   ]
+  }
+ ]
+}

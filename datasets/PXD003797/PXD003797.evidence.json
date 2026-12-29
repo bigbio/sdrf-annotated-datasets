@@ -1,0 +1,621 @@
+{
+  "schema_version": 1,
+  "artifact": "refined/PXD003797.sdrf.tsv",
+  "artifact_sha256": "fabc39863a560d2dcf5b8bcc162d36b6285ad88aba5259597ff100f34daf7472",
+  "dataset": "PXD003797",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD003797 (local: evidence/pride.json)"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD003797/files/all (local: evidence/files.json)"
+    },
+    {
+      "id": "mascot-xml",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD003797/F012195.xml and F012199.xml, F012210.xml, F012239.xml, F012240.xml, F012244.xml, F012245.xml (local: evidence/F0121*.xml, evidence/F0122*.xml)"
+    },
+    {
+      "id": "raw-header",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD003797/ELITE-RSLC007554.raw, bytes 0-262143 (local: evidence/raw_head_007554.bin)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "https://www.cellosaurus.org/CVCL_0063 (via `sdrf-tools cellline lookup HEK293T`)"
+    },
+    {
+      "id": "ols-uberon",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/ontologies/uberon/terms?obo_id=UBERON:0002113"
+    },
+    {
+      "id": "ols-ms",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/ontologies/ms/terms?obo_id=MS:1003979 (also MS:1001910, MS:1000133) and https://www.ebi.ac.uk/ols4/ontologies/pride/terms?obo_id=PRIDE:0000627"
+    },
+    {
+      "id": "paper-abstract",
+      "kind": "publication",
+      "location": "https://europepmc.org/article/MED/27769899 (PMID 27769899, DOI 10.1016/j.bbamcr.2016.10.009; abstract only, no open full text)"
+    },
+    {
+      "id": "supplement",
+      "kind": "supplementary",
+      "location": "https://ars.els-cdn.com/content/image/1-s2.0-S0167488916302634-mmc1.pdf (local: evidence/suppl_mmc1.pdf; also mmc2.pdf, evidence/suppl_mmc2.pdf)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc (:spec-version: 2.0.0) and sdrf-templates/templates.yaml; sdrf-annotate references/format-rules.md"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-name",
+      "location": "source name rows 1-7",
+      "value": "PXD003797-Sample-1 ... PXD003797-Sample-7, one per deposited run",
+      "source_ids": [
+        "pride-files",
+        "mascot-xml"
+      ],
+      "evidence": "One source name per deposited raw file. The deposit itself gives no sample identifiers: files.json lists exactly 7 raw files and the Mascot exports name their source file in the header FILENAME element. Names follow the <ACCESSION>-Sample-<n> convention; the row order is the order of files.json.",
+      "locators": {
+        "pride-files": "files[] (7 raw files)",
+        "mascot-xml": "header/FILENAME of each F0121xx/F0122xx xml"
+      }
+    },
+    {
+      "location": "characteristics[sample type] rows 1-7",
+      "value": "study sample",
+      "source_ids": [
+        "pride",
+        "spec"
+      ],
+      "evidence": "All 7 runs are study samples of the CNK1 mass-spectrometry experiments; the deposit contains no blank, wash, QC or reference runs (files.json holds only the 7 sample raw files plus peak lists and search results). 'study sample' is the sample-metadata template value for a study sample."
+    },
+    {
+      "location": "characteristics[organism] rows 1-7",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "cellosaurus"
+      ],
+      "evidence": "PRIDE organisms: NEWT:9606 Homo sapiens (human). Cellosaurus CVCL_0063 (HEK293T) organism: Homo sapiens.",
+      "locators": {
+        "pride": "organisms[0]",
+        "cellosaurus": "CVCL_0063, organism field"
+      }
+    },
+    {
+      "location": "characteristics[organism part] rows 1-7",
+      "value": "kidney",
+      "source_ids": [
+        "cellosaurus",
+        "pride",
+        "ols-uberon"
+      ],
+      "evidence": "HEK293T (CVCL_0063) is a cell line, so its organism part is the Cellosaurus site of origin: Kidney (UBERON:0002113). The record's own organism-part field says 'cell culture' (BTO:0000214), which is not an anatomical part and is reported as a blocker by `sdrf-tools rules`.",
+      "locators": {
+        "cellosaurus": "CVCL_0063, 'Tissue: Kidney'",
+        "pride": "sampleAttributes[organism part] = BTO:0000214 cell culture"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "cellosaurus",
+            "locator": "CVCL_0063 Tissue",
+            "value": "Kidney"
+          },
+          {
+            "source_id": "pride",
+            "locator": "sampleAttributes organism part (BTO:0000214)",
+            "value": "cell culture"
+          }
+        ],
+        "chosen": "kidney",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "cell culture"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "Sample metadata class: the Cellosaurus record of the cell line outranks the archive's submitter dropdown, and 'cell culture' is not an organism part (sdrf-tools rules: BLOCKER on the baseline)."
+      }
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-7",
+      "value": "1",
+      "source_ids": [
+        "pride-files",
+        "mascot-xml"
+      ],
+      "evidence": "Seven independent samples, each deposited as one raw file and one search; the deposit numbers no replicates. Each source name therefore is biological replicate 1 of itself. The two EGF-stimulation and the two kinase-assay runs may be replicate experiments of one condition, but no source states a replicate index (see uncertainties)."
+    },
+    {
+      "location": "characteristics[disease] rows 1-7",
+      "value": "not available",
+      "source_ids": [
+        "cellosaurus",
+        "pride",
+        "paper-abstract"
+      ],
+      "evidence": "Cellosaurus CVCL_0063 records no disease for HEK293T, the record's protocols describe HEK293T cells without any disease, and the abstract describes signalling experiments in cell lines, not a tumour sample. The record's disease field says 'melanoma' (DOID:1909), a submitter dropdown entry with no support.",
+      "locators": {
+        "cellosaurus": "CVCL_0063, 'Disease: not available'",
+        "pride": "diseases[0] = DOID:1909 Melanoma"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "cellosaurus",
+            "locator": "CVCL_0063 Disease",
+            "value": "not available (no disease recorded)"
+          },
+          {
+            "source_id": "pride",
+            "locator": "diseases[] / sampleAttributes disease",
+            "value": "Melanoma (DOID:1909)"
+          }
+        ],
+        "chosen": "not available",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Melanoma (DOID:1909)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "Sample metadata class: the cell-line record outranks the archive dropdown, and neither the study protocols (HEK293T, CNK1, AKT/EGF) nor the abstract concerns melanoma."
+      }
+    },
+    {
+      "id": "treatment-kinase",
+      "location": "characteristics[treatment] for the runs ELITE-RSLC007554.raw and ELITE-RSLC007702.raw",
+      "value": "in vitro kinase assay",
+      "source_ids": [
+        "mascot-xml",
+        "pride"
+      ],
+      "evidence": "The header FILENAME of the Mascot exports F012244.xml and F012245.xml is '...\\Experimente-Uebersicht\\CNK1-AKT\\Kinase Assay Publikation\\ELITE-RSLC007554.raw' and '...\\ELITE-RSLC007702.raw'. PRIDE sampleProcessingProtocol: 'AKT in vitro kinase assays were performed according to manufactures protocol (proteinkinase)'.",
+      "locators": {
+        "mascot-xml": "F012244.xml / F012245.xml header/FILENAME",
+        "pride": "sampleProcessingProtocol, 'In vitro kinase assay'"
+      },
+      "scope": {
+        "column": "characteristics[treatment]",
+        "runs": [
+          {
+            "data_file": "ELITE-RSLC007554.raw"
+          },
+          {
+            "data_file": "ELITE-RSLC007702.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "treatment-egf",
+      "location": "characteristics[treatment] for the runs ELITE-RSLC007697.raw and ELITE-RSLC008036.raw",
+      "value": "EGF stimulation",
+      "source_ids": [
+        "mascot-xml",
+        "pride"
+      ],
+      "evidence": "The header FILENAME of F012239.xml and F012240.xml is '...\\CNK1-AKT\\EGF stimulation Publikation\\ELITE-RSLC007697.raw' and '...\\ELITE-RSLC008036.raw'. PRIDE sampleProcessingProtocol: 'CNK1-WT overexpressing HEK293T cells were stimulated with 20 ng/ml EGF'.",
+      "locators": {
+        "mascot-xml": "F012239.xml / F012240.xml header/FILENAME",
+        "pride": "sampleProcessingProtocol, 'EGF Stimulation'"
+      },
+      "scope": {
+        "column": "characteristics[treatment]",
+        "runs": [
+          {
+            "data_file": "ELITE-RSLC007697.raw"
+          },
+          {
+            "data_file": "ELITE-RSLC008036.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "treatment-unknown",
+      "location": "characteristics[treatment] for the runs ELITE-RSLC007691.raw, ELITE-RSLC007695.raw and ELITE-RSLC007703.raw",
+      "value": "not available",
+      "source_ids": [
+        "mascot-xml",
+        "pride",
+        "supplement"
+      ],
+      "evidence": "The Mascot exports F012199.xml, F012195.xml and F012210.xml name their source file as 'D:\\Adrian\\Promotion\\MS\\Rawfiles\\ELITE-RSLC00xxxx.raw' - a generic directory that names no condition, unlike the two run groups filed under '...\\CNK1-AKT\\Kinase Assay Publikation' and '...\\CNK1-AKT\\EGF stimulation Publikation'. The record describes only the in vitro kinase assay and EGF stimulation, and the paper's full text is not open, so no source assigns these three runs to a group.",
+      "locators": {
+        "mascot-xml": "F012199.xml / F012195.xml / F012210.xml header/FILENAME",
+        "pride": "sampleProcessingProtocol (two conditions only)",
+        "supplement": "suppl_mmc1.pdf: no sample or run table"
+      },
+      "scope": {
+        "column": "characteristics[treatment]",
+        "runs": [
+          {
+            "data_file": "ELITE-RSLC007691.raw"
+          },
+          {
+            "data_file": "ELITE-RSLC007695.raw"
+          },
+          {
+            "data_file": "ELITE-RSLC007703.raw"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "location": "characteristics[sex] rows 1-7",
+      "value": "female",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus CVCL_0063 (HEK293T): 'Sex: Female'.",
+      "locators": {
+        "cellosaurus": "CVCL_0063, sex field"
+      }
+    },
+    {
+      "location": "characteristics[cell line] rows 1-7",
+      "value": "HEK293T",
+      "source_ids": [
+        "pride",
+        "cellosaurus"
+      ],
+      "evidence": "PRIDE sampleProcessingProtocol: 'immunopurified HA-CNK1 overexpressed in HEK293T cells'; Cellosaurus CVCL_0063 is HEK293T.",
+      "locators": {
+        "pride": "sampleProcessingProtocol, paragraph 1"
+      }
+    },
+    {
+      "location": "characteristics[cellosaurus accession] rows 1-7",
+      "value": "CVCL_0063",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "`sdrf-tools cellline lookup HEK293T` returns an exact match: HEK293T (CVCL_0063).",
+      "locators": {
+        "cellosaurus": "https://www.cellosaurus.org/CVCL_0063"
+      }
+    },
+    {
+      "location": "characteristics[cellosaurus name] rows 1-7",
+      "value": "HEK293T",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus preferred name for CVCL_0063 is 'HEK293T'."
+    },
+    {
+      "location": "assay name rows 1-7",
+      "value": "file stem of each deposited raw file (ELITE-RSLC007554, ELITE-RSLC007691, ELITE-RSLC007695, ELITE-RSLC007697, ELITE-RSLC007702, ELITE-RSLC007703, ELITE-RSLC008036)",
+      "source_ids": [
+        "pride-files",
+        "spec"
+      ],
+      "evidence": "sdrf-tools build derives assay name from the stem of the deposited raw file in comment[data file]; the deposit names the runs only by file name (ELITE-RSLC00xxxx.raw)."
+    },
+    {
+      "location": "technology type rows 1-7",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec",
+        "pride"
+      ],
+      "evidence": "The value is fixed by the base template for ms-proteomics SDRFs; the deposit is an LC-MS/MS study (PRIDE experimentTypes 'Gel-based experiment', Mascot MS/MS searches deposited)."
+    },
+    {
+      "location": "comment[technical replicate] rows 1-7",
+      "value": "1",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "Each sample is one injection of one raw file (7 raw files, 7 samples, no re-injections and no fractions in files.json), so every row is technical replicate 1."
+    },
+    {
+      "location": "comment[data file] rows 1-7",
+      "value": "ELITE-RSLC007554.raw, ELITE-RSLC007691.raw, ELITE-RSLC007695.raw, ELITE-RSLC007697.raw, ELITE-RSLC007702.raw, ELITE-RSLC007703.raw, ELITE-RSLC008036.raw",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "files.json lists exactly these 7 vendor raw files for PXD003797. The deposited .mgf/.xml files are peak lists and search results, not runs, and are not written into comment[data file].",
+      "locators": {
+        "pride-files": "files[]"
+      }
+    },
+    {
+      "location": "comment[sdrf version] rows 1-7",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The specification's current version is 2.0.0 (:spec-version: in spec/sdrf-proteomics/README.adoc). The baseline declared v1.1.0, a pre-release of 2.0.0."
+    },
+    {
+      "location": "comment[sdrf template] rows 1-7",
+      "value": "NT=ms-proteomics;VV=v2.0.0, NT=human;VV=v1.1.0, NT=cell-lines;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "templates.yaml: ms-proteomics latest 2.0.0; human 1.1.0 and cell-lines 1.1.0 are the current releases of those templates. Selection: MS data + Homo sapiens + cultured cell line. The baseline's core template ms-proteomics v1.1.0 was moved to v2.0.0; human and cell-lines keep their versions."
+    },
+    {
+      "location": "comment[sdrf annotation tool] rows 1-7",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The file was written by `sdrf-tools build` (sdrf-tools 0.1.0) from samples.tsv/technical.tsv; the contract's pattern for comment[sdrf annotation tool] is NT=name;VV=vX.Y.Z."
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-7",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "pride",
+        "raw-header",
+        "ols-ms"
+      ],
+      "evidence": "The acquisition method of the raw file is 'RSLC-FT-60k-IT-MSA-Top10-excl30s-T20+80min1-65%B_VS02' - a Top10 data-dependent method - and PRIDE sampleProcessingProtocol describes the Orbitrap Elite analysis with multiple stage activation (MSA) for peptide fragmentation. PRIDE:0000627 (Data-dependent acquisition) is a descendant of PRIDE:0000659.",
+      "locators": {
+        "raw-header": "method name string '...\\MSA\\RSLC-FT-60k-IT-MSA-Top10-excl30s-T20+80min1-65%B_VS02.meth'",
+        "pride": "sampleProcessingProtocol, last paragraph"
+      }
+    },
+    {
+      "location": "comment[instrument] rows 1-7",
+      "value": "NT=Orbitrap Elite;AC=MS:1001910",
+      "source_ids": [
+        "raw-header",
+        "pride",
+        "ols-ms"
+      ],
+      "evidence": "The raw-file header names the instrument 'Orbitrap Elite ETD' (OLE stream names: 'Orbitrap Elite ETD', 'Orbitrap Elite MS'), the run names start with ELITE-RSLC, and PRIDE sampleProcessingProtocol says 'CNK1 samples were analysed on an Orbitrap Elite (Thermo Fisher Scientific, Bremen, Germany)'. PRIDE's structured instruments field says LTQ Orbitrap Velos (MS:1001742), which the header and the protocol contradict.",
+      "locators": {
+        "raw-header": "OLE directory entries 'Orbitrap Elite ETD'",
+        "pride": "instruments[0] = MS:1001742 LTQ Orbitrap Velos",
+        "ols-ms": "MS:1001910 Orbitrap Elite"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw-header",
+            "locator": "ELITE-RSLC007554.raw header",
+            "value": "Orbitrap Elite ETD"
+          },
+          {
+            "source_id": "pride",
+            "locator": "instruments[0]",
+            "value": "LTQ Orbitrap Velos (MS:1001742)"
+          }
+        ],
+        "chosen": "NT=Orbitrap Elite;AC=MS:1001910",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "LTQ Orbitrap Velos (MS:1001742)"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Acquisition class: raw-file header > paper Methods > archive protocols > archive structured fields."
+      }
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-7",
+      "value": "NT=Thermolysin;AC=MS:1003979",
+      "source_ids": [
+        "pride",
+        "ols-ms"
+      ],
+      "evidence": "PRIDE sampleProcessingProtocol: 'Bands corresponding to the CNK1 protein were cut out, destained and treated with 50 ng thermolysin (R+D Systems, Minneapolis, United States) for 2 h at 65 degrees C'. The deposited Mascot searches were run with no enzyme specified (CLE=None), which is the search rule and is recorded here rather than written into the column.",
+      "locators": {
+        "pride": "sampleProcessingProtocol, paragraph 'EGF Stimulation'",
+        "ols-ms": "MS:1003979 Thermolysin"
+      }
+    },
+    {
+      "location": "comment[label] rows 1-7",
+      "value": "label free sample",
+      "source_ids": [
+        "mascot-xml",
+        "pride",
+        "pride-files"
+      ],
+      "evidence": "No reagent is used anywhere: the Mascot exports carry four variable modifications and no quantification method (no reporter or SILAC label), PRIDE quantificationMethods is empty and its protocols describe no labelling, and the deposit holds no reporter-ion result files. One row per raw file is therefore correct."
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-7",
+      "value": "1",
+      "source_ids": [
+        "pride-files",
+        "spec"
+      ],
+      "evidence": "Every sample was measured in a single unfractionated LC-MS/MS run: 7 raw files for 7 samples, no fraction series in files.json. sdrf-tools build writes the position in the (single-entry) file list, 1."
+    },
+    {
+      "location": "comment[dissociation method] rows 1-7",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": [
+        "pride",
+        "mascot-xml",
+        "ols-ms",
+        "raw-header"
+      ],
+      "evidence": "PRIDE sampleProcessingProtocol: the samples were 'analysed on an Orbitrap Elite ... with multiple stage activation (MSA) for peptide fragmentation', and the raw-file acquisition method name contains 'IT-MSA'. MSA is a CID-based multi-stage activation on this instrument and PSI-MS has no term for it, so the dissociation method is annotated as CID (MS:1000133).",
+      "locators": {
+        "pride": "sampleProcessingProtocol, last paragraph",
+        "raw-header": "method name 'RSLC-FT-60k-IT-MSA-Top10'"
+      }
+    },
+    {
+      "location": "comment[precursor mass tolerance] rows 1-7",
+      "value": "0.8 ppm",
+      "source_ids": [
+        "mascot-xml"
+      ],
+      "evidence": "All 7 deposited Mascot result files carry search_parameters/TOL = 0.8 with TOLU = ppm.",
+      "locators": {
+        "mascot-xml": "search_parameters/TOL, TOLU in every F0121xx/F0122xx xml"
+      }
+    },
+    {
+      "location": "comment[fragment mass tolerance] rows 1-7",
+      "value": "0.5 Da",
+      "source_ids": [
+        "mascot-xml"
+      ],
+      "evidence": "All 7 deposited Mascot result files carry search_parameters/ITOL = 0.5 with ITOLU = Da.",
+      "locators": {
+        "mascot-xml": "search_parameters/ITOL, ITOLU"
+      }
+    },
+    {
+      "location": "comment[modification parameters] (column 1 of 3) rows 1-7",
+      "value": "NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable",
+      "source_ids": [
+        "mascot-xml",
+        "pride"
+      ],
+      "evidence": "The Mascot searches declare the variable modifications 'Phospho (ST)' (delta 79.966331) and 'Phospho (Y)' (delta 79.966331); they are one UNIMOD:21 variable modification on S,T,Y. PRIDE identifiedPTMStrings: MOD:00696 phosphorylated residue; dataProcessingProtocol: 'phospho-Ser/Thr/Tyr ... as variable modifications'.",
+      "locators": {
+        "mascot-xml": "variable_mods modification 3 and 4"
+      }
+    },
+    {
+      "location": "comment[modification parameters] (column 2 of 3) rows 1-7",
+      "value": "NT=Acetyl;AC=UNIMOD:1;TA=K;MT=Variable",
+      "source_ids": [
+        "mascot-xml",
+        "pride"
+      ],
+      "evidence": "The Mascot searches declare the variable modification 'Acetyl (K)' (delta 42.010565) - lysine acetylation, not protein N-terminal acetylation, so the target is K. PRIDE dataProcessingProtocol: 'Lys-Acetylation ... as variable modifications'.",
+      "locators": {
+        "mascot-xml": "variable_mods modification 1; pride: dataProcessingProtocol"
+      }
+    },
+    {
+      "location": "comment[modification parameters] (column 3 of 3) rows 1-7",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "mascot-xml",
+        "pride"
+      ],
+      "evidence": "The Mascot searches declare the variable modification 'Oxidation (M)' (delta 15.994915). PRIDE dataProcessingProtocol: 'Met oxidation as variable modifications'.",
+      "locators": {
+        "mascot-xml": "variable_mods modification 2"
+      }
+    },
+    {
+      "id": "factor-kinase",
+      "location": "factor value[treatment] for the runs ELITE-RSLC007554.raw and ELITE-RSLC007702.raw",
+      "value": "in vitro kinase assay",
+      "source_ids": [
+        "mascot-xml",
+        "pride"
+      ],
+      "evidence": "The factor mirrors characteristics[treatment] row by row, so its value is the same string for the same runs (see the characteristics[treatment] claim for this group).",
+      "scope": {
+        "column": "factor value[treatment]",
+        "runs": [
+          {
+            "data_file": "ELITE-RSLC007554.raw"
+          },
+          {
+            "data_file": "ELITE-RSLC007702.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "factor-egf",
+      "location": "factor value[treatment] for the runs ELITE-RSLC007697.raw and ELITE-RSLC008036.raw",
+      "value": "EGF stimulation",
+      "source_ids": [
+        "mascot-xml",
+        "pride"
+      ],
+      "evidence": "The factor mirrors characteristics[treatment] row by row (see the characteristics[treatment] claim for this group).",
+      "scope": {
+        "column": "factor value[treatment]",
+        "runs": [
+          {
+            "data_file": "ELITE-RSLC007697.raw"
+          },
+          {
+            "data_file": "ELITE-RSLC008036.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "factor-unknown",
+      "location": "factor value[treatment] for the runs ELITE-RSLC007691.raw, ELITE-RSLC007695.raw and ELITE-RSLC007703.raw",
+      "value": "not available",
+      "source_ids": [
+        "mascot-xml",
+        "pride"
+      ],
+      "evidence": "The factor mirrors characteristics[treatment], whose group is not recoverable for these three runs (see that claim); the missing value is written rather than the value of another sample's group.",
+      "scope": {
+        "column": "factor value[treatment]",
+        "runs": [
+          {
+            "data_file": "ELITE-RSLC007691.raw"
+          },
+          {
+            "data_file": "ELITE-RSLC007695.raw"
+          },
+          {
+            "data_file": "ELITE-RSLC007703.raw"
+          }
+        ],
+        "basis": "inferred"
+      }
+    }
+  ],
+  "limitations": [
+    "The full text of the paper (Fischer A et al., Biochim Biophys Acta Mol Cell Res 2017, PMID 27769899, DOI 10.1016/j.bbamcr.2016.10.009) is not open: Europe PMC reports 'Subscription required' for the only full-text link, Unpaywall's bronze record has no PDF, and sciencedirect.com answers HTTP 403. Only the abstract was read, so Methods-level details (culture medium, passage number, EGF stimulation time, gel-band handling) come from the PRIDE protocols alone and the corresponding cells are 'not available'.",
+    "The supplementary files hold no sample table: mmc1.pdf contains two primer tables and Figures S1-S2 (immunoblots), mmc2.pdf the ICMJE conflict-of-interest forms of the authors.",
+    "Three of the seven runs (ELITE-RSLC007691, ELITE-RSLC007695, ELITE-RSLC007703) have no recoverable experimental group: their Mascot exports name a generic 'D:\\Adrian\\Promotion\\MS\\Rawfiles' directory without a condition, the PRIDE record describes only the in vitro kinase assay and EGF stimulation, and the paper's full text is closed. characteristics[treatment] and factor value[treatment] are 'not available' for them rather than copied from another sample.",
+    "Only the header (first 256 kB) of one raw file (ELITE-RSLC007554.raw) was read, to establish the instrument and the acquisition method; the seven .mgf peak lists (65-75 MB each) were not downloaded. The deposited Mascot .xml results (0.2-1.2 MB) were read in full for the search settings and for the run-to-group mapping in their FILENAME header.",
+    "comment[ms2 mass analyzer] is not annotated: the raw-file acquisition method name ('RSLC-FT-60k-IT-MSA-Top10-excl30s') suggests MS2 in the linear ion trap, but no source states the analyzer explicitly, and a file name is not enough to write the column.",
+    "characteristics[culture medium], characteristics[sample storage temperature], characteristics[passage number], characteristics[developmental stage], characteristics[ancestry category], characteristics[individual] and characteristics[cell type] are 'not available': no per-sample source gives them (Cellosaurus CVCL_0063 records neither age, cell type nor passage, and the paper's full text is closed)."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[dissociation method]",
+      "reason": "The record states 'multiple stage activation (MSA)' for peptide fragmentation and the raw method name contains 'IT-MSA'. PSI-MS has no MSA term; CID (MS:1000133) is written as the activation MSA is based on. A reviewer with the paper's Methods could confirm or replace the term.",
+      "candidate_sources": [
+        "paper-abstract",
+        "raw-header",
+        "pride"
+      ]
+    },
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "The deposit numbers no replicates. Two runs are filed under 'EGF stimulation Publikation' and two under 'Kinase Assay Publikation', which may be replicate experiments 1 and 2 of the same condition; all rows are written as replicate 1 of their own source name instead of inventing a numbering.",
+      "candidate_sources": [
+        "mascot-xml",
+        "pride"
+      ]
+    }
+  ]
+}

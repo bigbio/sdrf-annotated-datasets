@@ -1,0 +1,572 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD064153.sdrf.tsv",
+  "artifact_sha256": "30098818cbf1f66c5a9f51406e1ee8685c2ae5600be807a8f8f4e37bbadca187",
+  "dataset": "PXD064153",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD064153 (local copy evidence/pride.json)"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/06/PXD064153/ (local copy evidence/files.json)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "Nat Commun, DOI 10.1038/s41467-026-76751-6, PMID 42733066, PMCID PMC13340109 (local copy evidence/manuscript.txt)"
+    },
+    {
+      "id": "py",
+      "kind": "code-repository",
+      "location": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/06/PXD064153/python_DataAnalysis.py (local copy evidence/python_DataAnalysis.py)"
+    },
+    {
+      "id": "diann_zip",
+      "kind": "search-output",
+      "location": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2026/06/PXD064153/DiaNNSearch.zip (849165821 bytes; only the central directory was read, members are compression method 9 = deflate64 and could not be decompressed with the installed tooling)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "data-repository",
+      "location": "https://api.cellosaurus.org/cell-line/CVCL_D615?format=json (local copy evidence/cellosaurus_CVCL_D615.json)"
+    },
+    {
+      "id": "rawqc",
+      "kind": "raw-file",
+      "location": "instrument method and spectra embedded in the 54 deposited RAW files, summarised by prideQC in PXD064153.sheet.md section 'Raw-file QC (prideQC)'"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "sdrf-proteomics README.adoc v2.0.0 and sdrf-templates templates.yaml (base, sample-metadata, ms-proteomics, human, cell-lines, dia-acquisition at the versions declared in comment[sdrf template])"
+    }
+  ],
+  "analyses": [
+    {
+      "id": "diann-v1.8-library-free",
+      "description": "DIA-NN v1.8 library-free search of the 54 DIA runs against UniProt Swiss-Prot Human 05/10/2021 at 1% FDR, as deposited in DiaNNSearch.zip; its parameter log (report.log.txt) could not be read (deflate64)."
+    }
+  ],
+  "claims": [
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-54",
+      "value": "FL_Chiara_DA_Col1_A11_R1.raw ... FL_Chiara_DA_Col2_B7_R3.raw (54 names)",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "files.json lists exactly 54 raw files of the form FL_Chiara_DA_Col{1,2}_<A11|A12|B1..B7>_R{1,2,3}.raw; every comment[data file] value is one of them, and no file is listed twice.",
+      "locators": {
+        "files": "evidence/files.json, files[] (54 entries)"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-54",
+      "value": "file stem of comment[data file]",
+      "source_ids": [
+        "files",
+        "spec"
+      ],
+      "evidence": "One assay per deposited raw file; the assay name is the raw-file stem without the extension, so (source name, assay name) is unique per row.",
+      "locators": {
+        "files": "evidence/files.json",
+        "spec": "templates.yaml ms-proteomics, assay name rule"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-54",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "paper",
+        "cellosaurus"
+      ],
+      "evidence": "The record gives 'Homo sapiens' (NCBITaxon:9606) as the sample organism; the paper states that Expi293 cells were used, and Cellosaurus CVCL_D615 is a human (Homo sapiens) cell line.",
+      "locators": {
+        "pride": "organisms[0].name = Homo sapiens, accession NCBITaxon:9606",
+        "paper": "Results/Methods, 'Expi293 cells were grown in 100 mL suspension ...'",
+        "cellosaurus": "species = Homo sapiens"
+      }
+    },
+    {
+      "id": "cell-line",
+      "location": "characteristics[cell line] rows 1-54",
+      "value": "Expi293F",
+      "source_ids": [
+        "paper",
+        "cellosaurus"
+      ],
+      "evidence": "The paper names the cells 'Expi293 cells' (Gibco Expi293 Expression System, medium A14351-01). Cellosaurus CVCL_D615 is the Expi293F line, the Expi293 Expression System host; the paper's short form 'Expi293' denotes the same line.",
+      "locators": {
+        "paper": "Methods, 'Expi293 cells were grown in 100 mL suspension in A14351-01 media'",
+        "cellosaurus": "ID CVCL_D615, name Expi293F"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "value": "Expi293",
+            "locator": "Methods, Expi293 culture paragraph"
+          },
+          {
+            "source_id": "cellosaurus",
+            "value": "Expi293F",
+            "locator": "CVCL_D615 identifier"
+          }
+        ],
+        "chosen": "Expi293F",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "Expi293"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "'Expi293' is the vendor's system name; the cell-line authority name for that system is Expi293F (Cellosaurus CVCL_D615), so the authority name is used."
+      }
+    },
+    {
+      "id": "cellosaurus-accession",
+      "location": "characteristics[cellosaurus accession] rows 1-54",
+      "value": "CVCL_D615",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "The Cellosaurus API record for Expi293F returns accession CVCL_D615 (RRID:CVCL_D615), derived from HEK293-F (CVCL_6642).",
+      "locators": {
+        "cellosaurus": "Cellosaurus API JSON, accession = CVCL_D615"
+      }
+    },
+    {
+      "id": "cellosaurus-name",
+      "location": "characteristics[cellosaurus name] rows 1-54",
+      "value": "Expi293F",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "The primary Cellosaurus name of CVCL_D615 is 'Expi293F'.",
+      "locators": {
+        "cellosaurus": "Cellosaurus API JSON, name = Expi293F"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-54",
+      "value": "kidney",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus CVCL_D615 gives the donor tissue as 'Fetal kidney' (UBERON:0002113), derived from HEK293-F (CVCL_6642). No paper or record statement contradicts this; the part is taken from the cell-line authority, not guessed.",
+      "locators": {
+        "cellosaurus": "Cellosaurus API JSON, derived-from-site = 'Fetal kidney' [UBERON:0002113]"
+      }
+    },
+    {
+      "id": "sampling-site",
+      "location": "characteristics[sampling site] rows 1-54",
+      "value": "kidney",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Sampling site of the donor tissue of CVCL_D615 is the fetal kidney, the same authority statement used for organism part.",
+      "locators": {
+        "cellosaurus": "Cellosaurus API JSON, derived-from-site = 'Fetal kidney' [UBERON:0002113]"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-54",
+      "value": "female",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus CVCL_D615 sex of the donor = Female; inherited from HEK293 (female fetus).",
+      "locators": {
+        "cellosaurus": "Cellosaurus API JSON, sex = Female"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-54",
+      "value": "normal",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus CVCL_D615 carries no disease (disease-list is null): the line is a non-diseased, adenovirus-transformed HEK293 derivative, so the donor is recorded as 'normal'.",
+      "locators": {
+        "cellosaurus": "Cellosaurus API JSON, disease-list = null"
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-54",
+      "value": "cell line",
+      "source_ids": [
+        "paper",
+        "cellosaurus"
+      ],
+      "evidence": "The starting material is a cultured immortalised line: the paper grows Expi293 cells in suspension and Cellosaurus categorises CVCL_D615 as 'Transformed cell line'. No tissue or primary cells were analysed.",
+      "locators": {
+        "paper": "Methods, Expi293 suspension culture",
+        "cellosaurus": "Cellosaurus API JSON, category = Transformed cell line"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-54",
+      "value": "study sample",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "All 54 runs are SEC fractions of Expi293 lysate analysed for SDe2 cleavage activity; neither the record nor the paper designates any run as a control, blank, calibration or pooled sample.",
+      "locators": {
+        "pride": "projectTitle = 'proteomics analysis of SDe2 cleavage in lysate fractions from Expi293 cells'",
+        "paper": "Results, Source-Q/Superdex 200 fractionation of Expi293 lysate"
+      }
+    },
+    {
+      "id": "sec-run",
+      "location": "characteristics[SEC run] rows 1-54",
+      "value": "Col1, Col2",
+      "source_ids": [
+        "py",
+        "files",
+        "paper"
+      ],
+      "evidence": "The deposited analysis script sets columns = ['Col1','Col2'] and correlates the protein intensities of each column separately against its own gel-band reference; the deposited file names carry the same Col1/Col2 token. The paper describes two individual Superdex 200 purifications (of Source-Q fractions A12 and B1) whose fractions were analysed by MS.",
+      "locators": {
+        "py": "python_DataAnalysis.py, columns = ['Col1','Col2'] and the per-column reference vector",
+        "files": "file names FL_Chiara_DA_Col1_* / FL_Chiara_DA_Col2_*",
+        "paper": "Methods, 'Chromatography over Superdex 200'"
+      }
+    },
+    {
+      "id": "sec-fraction",
+      "location": "characteristics[SEC fraction] rows 1-54",
+      "value": "A11, A12, B1, B2, B3, B4, B5, B6, B7",
+      "source_ids": [
+        "py",
+        "files",
+        "paper"
+      ],
+      "evidence": "The analysis script iterates over fractions A11, A12, B1..B7; the deposited file names carry the same fraction token; the paper states the fractions A11, A12 and B1-B7 were processed for MS and that activity was concentrated in B2-B4.",
+      "locators": {
+        "py": "python_DataAnalysis.py, fractions = ['A11','A12','B1',...,'B7']",
+        "files": "file names FL_Chiara_DA_*_<fraction>_R<n>.raw",
+        "paper": "Results, Superdex 200 fractionation and activity assay"
+      }
+    },
+    {
+      "id": "fraction-activity",
+      "location": "characteristics[fraction activity] rows 1-54",
+      "value": "active (B2, B3, B4); inactive (A11, A12, B1, B5, B6, B7)",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The paper reports that the SDe2 cleavage activity was concentrated in fractions B2 through B4, that protein cleavage activity was detected in fractions B2-B4, and that the remaining fractions were carried along as 'adjacent fractions (A11-B1 and B5-B7)'. The SDRF therefore splits the 54 runs into active (B2, B3, B4) and inactive (A11, A12, B1, B5, B6, B7) fractions.",
+      "locators": {
+        "paper": "Results line 192 'activity was concentrated in fractions B2 through B4 ... These fractions, together with adjacent fractions (A11-B1 and B5-B7), were subjected to tryptic digestion followed by mass spectrometry'; Methods line 132 'Fractions showing processing of SDE2FL (B2, B3 and B4) together with fractions A11, A12, B1 and B5, B6, B7 were processed for mass spectrometry analysis'; Fig. 2 legend line 193 'Protein cleavage activity was detected in fractions B2-B4 (in red)'"
+      }
+    },
+    {
+      "id": "factor-fraction-activity",
+      "location": "factor value[fraction activity] rows 1-54",
+      "value": "active (B2, B3, B4); inactive (A11, A12, B1, B5, B6, B7)",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The experimental variable of this deposit is the position of the SEC fraction relative to the SDe2-cleaving activity: fractions B2-B4 carry the activity and were compared with the adjacent fractions A11-B1 and B5-B7, and the deposited script correlates each fraction's protein profile with the gel activity reference. The factor value mirrors characteristics[fraction activity].",
+      "locators": {
+        "paper": "Results line 192 and Fig. 2 legend line 193 (activity in B2-B4, adjacent fractions A11-B1 and B5-B7); deposited python_DataAnalysis.py correlates protein intensity with the gel reference per column"
+      }
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate] rows 1-54",
+      "value": "1, 2, 3",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "Samples were injected in instrumental triplicate; the deposited names end in _R1, _R2 and _R3 for the same SEC run and fraction, which are the three injections of one sample.",
+      "locators": {
+        "paper": "LC-MS/MS analysis, 'Samples were injected in instrumental triplicate'",
+        "files": "file names *_R1.raw / *_R2.raw / *_R3.raw"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-54",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "paper",
+        "rawqc"
+      ],
+      "evidence": "The record declares a label-free experiment ('label free sample'), the Methods describe a DIA analysis of individually digested fractions without any labelling step, and prideQC found no reporter-ion signal in any of the 54 raw files.",
+      "locators": {
+        "pride": "projectTags / quantificationMethods = label free sample",
+        "paper": "Methods, S-trap digestion and DIA LC-MS/MS; no labelling described",
+        "rawqc": "PXD064153.sheet.md, Raw-file QC: no reporter ions"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-54",
+      "value": "1",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "No peptide-level fractionation precedes the MS runs: every raw file is one injection of one S-trap digest of one SEC fraction, so each row is a single fraction (value 1). SEC fractionation is at the protein level and is annotated per sample in characteristics[SEC fraction], not as peptide fractionation.",
+      "locators": {
+        "paper": "Methods, S-trap digestion of each fraction and one DIA injection per sample",
+        "files": "one raw file per (column, fraction, replicate)"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-54",
+      "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+      "source_ids": [
+        "rawqc",
+        "pride",
+        "paper"
+      ],
+      "evidence": "The RAW method headers name the Orbitrap Fusion Lumos Tribrid (instrument model MS:1002732) for all 54 runs; the PRIDE record lists Orbitrap Fusion Lumos; the parallel LC-MS/MS paragraph of the paper that describes this deposit names an Orbitrap Fusion Lumos Tribrid operated in data-independent acquisition mode. A second LC-MS paragraph of the same paper names an Orbitrap Astral, but it describes the companion deposit PXD064155 and its deposited search output.",
+      "locators": {
+        "rawqc": "prideQC table, instrument model of the 54 raw files",
+        "pride": "instruments[0].name = Orbitrap Fusion Lumos (MS:1002732)",
+        "paper": "LC-MS/MS analysis paragraph citing PXD064153 ('Orbitrap Fusion Lumos Tribrid ... data independent acquisition mode'); the Astral paragraph cites PXD064155"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "rawqc",
+            "value": "Orbitrap Fusion Lumos",
+            "locator": "prideQC instrument model, 54/54 raw files"
+          },
+          {
+            "source_id": "pride",
+            "value": "Orbitrap Fusion Lumos",
+            "locator": "instruments[0]"
+          },
+          {
+            "source_id": "paper",
+            "value": "Orbitrap Astral",
+            "locator": "LC-MS/MS paragraph describing the companion deposit PXD064155 (DIA-NN v1.9, Orbitrap Astral)"
+          }
+        ],
+        "chosen": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "Orbitrap Astral"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The raw-file header is the highest-ranked acquisition source and two independent sources agree on the Lumos. The Astral value belongs to the other dataset of the paper (PXD064155), whose deposited search output names the Astral; the paragraph that describes PXD064153 itself names the Fusion Lumos."
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-54",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": [
+        "paper",
+        "rawqc",
+        "diann_zip"
+      ],
+      "evidence": "The Methods state that the samples were analysed in data-independent acquisition mode; the deposited search output is a DIA-NN analysis (DiaNNSearch.zip, DIA-NN v1.8 library-free), and prideQC found the corresponding wide-isolation, high-resolution MS2 scheme with no precursor selection per spectrum.",
+      "locators": {
+        "paper": "LC-MS/MS analysis, '... in data independent acquisition mode'",
+        "rawqc": "prideQC MS2 scheme of the 54 raw files",
+        "diann_zip": "member list of DiaNNSearch.zip (report.tsv, report.pr_matrix.tsv, report-lib.tsv)"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-54",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The paper states for these samples that the SEC fractions were subjected to tryptic digestion over an S-trap column before LC-MS/MS. The record names no enzyme; the paper's statement is the evidence. A single protease was used, so one cleavage-agent column is enough.",
+      "locators": {
+        "paper": "Results line 192 '... were subjected to tryptic digestion followed by mass spectrometry'; Fig. 2 legend line 193 'Active fractions were subjected to tryptic digestion over S-trap column and analysed by mass spectrometry'; Methods line 158 'For each fraction 50 uL was diluted in 2x S-trap lysis buffer and digested using the S-trap micro column protocol'"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-54",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "rawqc"
+      ],
+      "evidence": "The activation type recorded in the method of all 54 raw files is HCD, whose controlled-vocabulary term is beam-type collision-induced dissociation (MS:1000422). The value is taken from the raw files themselves, not from a default.",
+      "locators": {
+        "rawqc": "prideQC / raw method header, ActivationType = HCD (54/54 runs)"
+      }
+    },
+    {
+      "id": "modification-parameters",
+      "location": "comment[modification parameters] rows 1-54",
+      "value": "not available",
+      "source_ids": [
+        "paper",
+        "diann_zip"
+      ],
+      "evidence": "No accessible source states the modifications used by the DIA-NN v1.8 library-free search of this deposit. The paper's carbamidomethyl-fixed statement and its mass-tolerance and missed-cleavage settings belong to the paragraph describing PXD064155. The DIA-NN parameter log is inside DiaNNSearch.zip (report.log.txt, 110911 bytes) but that member is compression method 9 (deflate64) and could not be decompressed with the installed tooling, so no modification could be read. Recorded as a limitation instead of importing another dataset's settings.",
+      "locators": {
+        "paper": "Data analysis paragraph citing PXD064153 (DIA-NN v1.8 library-free, no modification or tolerance values); the carbamidomethyl sentence is in the PXD064155 paragraph",
+        "diann_zip": "central directory: report.log.txt compress_type = 9"
+      }
+    },
+    {
+      "id": "precursor-mass-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-54",
+      "value": "not available",
+      "source_ids": [
+        "paper",
+        "diann_zip"
+      ],
+      "evidence": "The search was DIA-NN v1.8 library-free, which determines its own MS1 and MS2 tolerances; the paper states no tolerance value for this deposit, and the DIA-NN parameter log could not be read (deflate64). The prideQC 'fragment tolerance 10.6 ppm' figure describes measured instrument precision, not a search tolerance, so no ppm value is written.",
+      "locators": {
+        "paper": "Data analysis paragraph citing PXD064153",
+        "diann_zip": "report.log.txt (unreadable, compress_type 9)"
+      }
+    },
+    {
+      "id": "fragment-mass-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-54",
+      "value": "not available",
+      "source_ids": [
+        "paper",
+        "diann_zip"
+      ],
+      "evidence": "Same as the precursor tolerance: no source states a fragment tolerance for this DIA-NN library-free search; nothing is defaulted.",
+      "locators": {
+        "paper": "Data analysis paragraph citing PXD064153",
+        "diann_zip": "report.log.txt (unreadable, compress_type 9)"
+      }
+    },
+    {
+      "id": "scan-windows",
+      "location": "comment[scan window lower limit], comment[scan window upper limit], comment[isolation window width] rows 1-54",
+      "value": "not available",
+      "source_ids": [
+        "paper",
+        "rawqc"
+      ],
+      "evidence": "Neither the Methods nor the record state the DIA scan range or the isolation-window width, and the DIA-NN parameter log could not be read. Writing a window from a guess would misdescribe the acquisition, so the dia-acquisition values stay 'not available'.",
+      "locators": {
+        "paper": "LC-MS/MS analysis paragraph citing PXD064153 (no scan range or window width given)",
+        "rawqc": "prideQC summary does not report the isolation-window width"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-54",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The file declares SDRF 2.0.0; the core templates base, sample-metadata and ms-proteomics are declared at their latest release v2.0.0 and the domain templates at their released versions (human v1.1.0, cell-lines v1.1.0, dia-acquisition v1.1.0).",
+      "locators": {
+        "spec": "sdrf-templates templates.yaml, template versions"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-54",
+      "value": "NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0 | NT=cell-lines;VV=v1.1.0 | NT=dia-acquisition;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Template set chosen from the dataset's technology and sample facts: bulk bottom-up MS proteomics, human cell-line sample, DIA acquisition.",
+      "locators": {
+        "spec": "sdrf-templates templates.yaml; parse_sdrf validate-sdrf run with the same four templates"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-54",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec",
+        "paper"
+      ],
+      "evidence": "The experiment is bottom-up LC-MS/MS proteomics of digested lysate fractions, which the ms-proteomics template records as 'proteomic profiling by mass spectrometry'.",
+      "locators": {
+        "spec": "templates.yaml ms-proteomics, technology type",
+        "paper": "Abstract/Methods"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-54",
+      "value": "sdrf-tools v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The table was generated with the sdrf-tools builder (installed package sdrf-skills-tools 0.1.0) from samples.tsv and technical.tsv.",
+      "locators": {
+        "spec": "pip metadata sdrf_skills_tools-0.1.0.dist-info"
+      }
+    }
+  ],
+  "limitations": [
+    "comment[modification parameters] is 'not available': the DIA-NN v1.8 library-free search settings of this deposit are stated nowhere readable. The manuscript's fixed carbamidomethyl statement, its 300-1800 m/z precursor range and its 'at most two missed cleavages' rule sit in the paragraph describing the companion deposit PXD064155 and were deliberately not copied. The DIA-NN parameter log is report.log.txt inside DiaNNSearch.zip, but every member of that archive uses compression method 9 (deflate64), which the installed Python zipfile, unzip and 7z tooling cannot decompress, and the archive (849165821 bytes) exceeds the download limit. Settling this needs report.log.txt from DiaNNSearch.zip.",
+    "comment[precursor mass tolerance] and comment[fragment mass tolerance] are 'not available': a DIA-NN library-free search determines its own tolerances and no source states them for this deposit; the prideQC figure 10.6 ppm is measured instrument precision, not a search setting. Consequence: parse_sdrf convert-openms refuses the file ('Cannot read precursor mass tolerance: not available'), so the quantms OpenMS conversion cannot be produced from this SDRF without a tolerance that no source supports.",
+    "comment[scan window lower limit], comment[scan window upper limit] and comment[isolation window width] (dia-acquisition) are 'not available': the Methods give no scan range or window width for these runs and the DIA-NN log is unreadable; no value was guessed.",
+    "characteristics[cell line] is Expi293F, the Cellosaurus name of CVCL_D615, because no CLO/BTO/EFO term exists for the Expi293 Expression System line: parse_sdrf reports the warning \"Term: Expi293F in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo\". The closest ontology terms name a different line - HEK-293F (EFO:0022564 / BTO:0003032) is the parent line CVCL_6642 and HEK293 (CLO:0001230 / EFO:0001182) its parent - so the correct Cellosaurus name was kept rather than degrading the value to silence the warning. sdrf-tools check confirms Expi293F is a Cellosaurus name of CVCL_D615 (status CLEAN, 'Cellosaurus only').",
+    "characteristics[age] is 'not available': Cellosaurus gives only the donor age class 'Fetus' for CVCL_D615, no numeric age, and no EFO developmental-stage term for 'fetal' could be resolved, so no developmental stage column is written either.",
+    "characteristics[biological replicate] is not written: the two SEC purifications (Col1, Col2) are two Superdex 200 runs of the same Expi293 lysate (Source-Q fractions A12 and B1) and the deposited script treats them as separate analyses with separate gel references, not as independent biological replicates; no independent cultures are described. parse_sdrf therefore only warns that the recommended column is missing.",
+    "comment[collision energy] is omitted: prideQC observed 35 in the scan headers of all 54 raw files, but the header does not distinguish electron volts from HCD normalised collision energy (NCE %), so no unit-bearing value can be written.",
+    "Sample-preparation details that the S-trap protocol would normally fix (reduction reagent, alkylation reagent, alkylation concentration) are not stated for this deposit and are omitted rather than imported from the S-trap manual or from the PXD064155 paragraph.",
+    "characteristics[passage number], characteristics[cell line authentication], characteristics[ancestry category], characteristics[individual], characteristics[cell type] and characteristics[culture medium] are omitted: the paper says only that cells were grown in Expi293 Expression Medium (Gibco, A14351-01), which has no NCIT term, and gives no passage number, authentication record or cell type from CL/BTO/CLO; no per-sample value exists for any of these.",
+    "characteristics[sample storage temperature] is omitted: the paper states that the Expi293 cell pellet was flash-frozen in liquid nitrogen and stored at -80 C until lysis (Methods line 155), which is the lysate input and not the analysed SEC fractions; the storage temperature of the fractions that were digested and injected is not stated.",
+    "The deposited analysis archive DiaNNSearch.zip (849165821 bytes) was not downloaded; only its central directory was read (member names and sizes). No DIA-NN result table, report.pdf or report.log.txt content was used as evidence."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[SEC run]",
+      "reason": "Col1/Col2 is read from the deposited file names and from python_DataAnalysis.py, which correlates each column separately against its own gel-band reference. Whether Col1/Col2 are the two individual Superdex 200 purifications of Source-Q fractions A12 and B1, or two independent fractionation replicates, is not stated anywhere: the assignment of Col1 to A12 and Col2 to B1 is unknown, and the paper describes the two purifications without naming them Col1/Col2.",
+      "candidate_sources": [
+        "paper, Methods 'Chromatography over Superdex 200' and Fig. 2",
+        "py (python_DataAnalysis.py)"
+      ]
+    },
+    {
+      "column": "comment[modification parameters]",
+      "reason": "Not available: the DIA-NN parameter log could not be decompressed (compress_type 9 / deflate64). Carbamidomethyl (UNIMOD:4, fixed, C) is plausible from the S-trap protocol the paper cites, but that is inference, not this dataset's stated setting.",
+      "candidate_sources": [
+        "DiaNNSearch.zip member report.log.txt",
+        "DiaNNSearch.zip member report.tsv header (Modified.Sequence)"
+      ]
+    },
+    {
+      "column": "comment[precursor mass tolerance]",
+      "reason": "DIA-NN library-free determines the tolerances itself and no source states them for PXD064153; a numeric value could only come from the DIA-NN parameter log, which is unreadable.",
+      "candidate_sources": [
+        "DiaNNSearch.zip member report.log.txt"
+      ]
+    },
+    {
+      "column": "characteristics[fraction activity]",
+      "reason": "The active/inactive split follows the paper's statement that activity was concentrated in fractions B2-B4; whether B1 or B5 retains residual activity below the assay's detection limit is not stated, so they are marked inactive.",
+      "candidate_sources": [
+        "paper, Fig. 2 activity gel and its legend"
+      ]
+    }
+  ]
+}

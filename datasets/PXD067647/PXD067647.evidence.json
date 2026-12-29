@@ -1,0 +1,685 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD067647.sdrf.tsv",
+  "dataset": "PXD067647",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD067647 (local copy: evidence/pride.json)"
+    },
+    {
+      "id": "prefill",
+      "kind": "repository",
+      "location": "PXD067647.prefill.json (values the PRIDE record states, with basis 'record', plus the instrument-method reading of two deposited .raw files)"
+    },
+    {
+      "id": "prideqc",
+      "kind": "raw-file",
+      "location": "PXD067647.sheet.md#raw-file-qc (prideQC header and method read of all 144 deposited .raw files; files at https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/05/PXD067647/)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1038/s41467-026-74184-9 (PMID 42265126, PMCID PMC13402637; local copy: evidence/manuscript.txt)"
+    },
+    {
+      "id": "files",
+      "kind": "data-repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/files/PXD067647 (local copy: evidence/files.json)"
+    },
+    {
+      "id": "mztab",
+      "kind": "search-output",
+      "location": "evidence/mztab_channel_maps.txt \u2014 MTD lines extracted from the six deposited .mzTab files (channel -> study_variable description, search modifications) with their URLs"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source_name",
+      "location": "source name rows 1-1440",
+      "value": "<tissue>_<sex>_<deposit sample id> (e.g. liver_female_Y_SD_B1, kidney_male_O_C_B3) and <tissue>_<sex>_pooled for the TMT126 reference; 60 sources",
+      "source_ids": [
+        "mztab",
+        "paper",
+        "files"
+      ],
+      "evidence": "Each source is one TMT channel of one 10-plex batch. The channel-to-sample assignment is copied from the mzTab MTD study_variable[n]-description of each batch (Y_SD_B1 \u2026 O_C_R3, and '<tissue> pooled' on 126); tissue and sex come from the batch name in the deposit file list, which the Methods describe as triplicate liver, kidney and quadriceps samples of male and female adult/aged/corylin-treated mice.",
+      "locators": {
+        "mztab": "MTD study_variable[1..10]-description, one block per mzTab file",
+        "paper": "Methods: 'Triplicate samples of the liver, kidney, and quadriceps of male and female adult (A), aged mice without treatment (O), and aged mice administered corylin (C) were labeled using the remaining nine TMT channels.'",
+        "files": "144 file names, six batches named by tissue and sex"
+      }
+    },
+    {
+      "id": "sample_type_study",
+      "location": "characteristics[sample type] rows where comment[label] is not TMT126 (1296 rows)",
+      "value": "study sample",
+      "source_ids": [
+        "mztab",
+        "paper"
+      ],
+      "evidence": "The nine non-reference channels of every batch carry the experimental animals (Y_SD, O_SD, O_C in triplicate).",
+      "locators": {
+        "mztab": "MTD study_variable[2..10]-description",
+        "paper": "Methods: nine experimental samples per TMT batch"
+      }
+    },
+    {
+      "id": "sample_type_reference",
+      "location": "characteristics[sample type] rows where comment[label] is TMT126 (144 rows)",
+      "value": "reference",
+      "source_ids": [
+        "mztab",
+        "paper"
+      ],
+      "evidence": "Channel 126 of every batch holds a pooled reference, not an experimental animal.",
+      "locators": {
+        "mztab": "MTD study_variable[1]-description = 'liver pooled' / 'kidney pooled' / 'quadriceps pooled'",
+        "paper": "Methods: 'For each TMT10 batch, a reference sample comprising 18 tissue specimens from the corresponding organs was labeled with TMT-126.'"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-1440",
+      "value": "Mus musculus",
+      "source_ids": [
+        "pride",
+        "paper",
+        "prefill"
+      ],
+      "evidence": "PRIDE organisms NEWT:10090 'Mus musculus (mouse)'; the Methods describe C57BL/6J mice throughout; no other species is mentioned for the tissues.",
+      "locators": {
+        "pride": "organisms",
+        "paper": "Methods: 'male and female C57BL/6J mice'",
+        "prefill": "organism[0], basis record, NCBITaxon:10090"
+      }
+    },
+    {
+      "id": "organism_part",
+      "location": "characteristics[organism part] rows 1-1440",
+      "value": "liver (rows of the 20230802/20231004 batches), kidney (20230821/20230911), quadriceps femoris (20231024/20231205)",
+      "source_ids": [
+        "paper",
+        "pride",
+        "files"
+      ],
+      "evidence": "The Methods name the three tissues harvested for the multi-omics analysis; the deposit's own organism parts are the same three (BTO:0000759 liver, BTO:0000671 kidney, BTO:0001149 quadriceps); each batch name states which tissue it holds. 'quadriceps femoris' is the UBERON:0001377 label for the deposited 'Quadriceps'.",
+      "locators": {
+        "paper": "Methods: 'we harvested tissues including the liver, kidney, and quadriceps ...'",
+        "pride": "organismParts / sampleAttributes",
+        "files": "batch names 20230802_corylin_liver_female\u2026, 20230821_corylin_kidney_male\u2026, 20231024_corylin_quadriceps_male\u2026"
+      }
+    },
+    {
+      "id": "biological_replicate",
+      "location": "characteristics[biological replicate] rows 1-1440",
+      "value": "1-3 within each group of a batch, in TMT channel order; 'pooled' on the 144 reference rows",
+      "source_ids": [
+        "mztab",
+        "paper"
+      ],
+      "evidence": "Every group enters a batch as three distinct animals (B1/B2/B3 or B2/B3/R1-3 in the mzTab sample names); the Methods state n = 3 biological replicates per condition and sex. Source names keep the deposit's own sample id, so the ordinal can always be traced back.",
+      "locators": {
+        "mztab": "MTD study_variable[2..10]-description of one batch",
+        "paper": "Methods: 'n = 3 biological replicates per condition/sex'"
+      }
+    },
+    {
+      "id": "pooled_sample_yes",
+      "location": "characteristics[pooled sample] rows where comment[label] is TMT126 (144 rows)",
+      "value": "pooled",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The 126 channel is a pool of 18 tissue specimens.",
+      "locators": {
+        "paper": "Methods: 'a reference sample comprising 18 tissue specimens from the corresponding organs'"
+      }
+    },
+    {
+      "id": "pooled_sample_no",
+      "location": "characteristics[pooled sample] rows where comment[label] is not TMT126 (1296 rows)",
+      "value": "not pooled",
+      "source_ids": [
+        "paper",
+        "mztab"
+      ],
+      "evidence": "The nine experimental channels are single animals' tissue, labelled individually before pooling of the batch.",
+      "locators": {
+        "paper": "Methods: triplicate samples of each condition labelled with the remaining nine TMT channels",
+        "mztab": "MTD study_variable[2..10]-description"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-1440",
+      "value": "normal",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "A longevity/healthspan study of healthy C57BL/6J mice: the arms are adult, aged and corylin-treated aged animals, no disease model or patient material, and the PRIDE record lists no disease.",
+      "locators": {
+        "paper": "Methods: tissues from adult (A, 50 weeks), aged (O, 130 weeks) and corylin-treated aged (C, 130 weeks) mice",
+        "pride": "diseases = []"
+      }
+    },
+    {
+      "id": "material_type",
+      "location": "characteristics[material type] rows 1-1440",
+      "value": "tissue",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Whole organs were excised, rinsed, flash-frozen and homogenised; no cultured material in these runs.",
+      "locators": {
+        "paper": "Methods: 'tissues were rapidly excised, rinsed in ice-cold 1xPBS ... and flash-frozen in liquid nitrogen'"
+      }
+    },
+    {
+      "id": "treatment_corylin",
+      "location": "characteristics[treatment] rows of the O_C samples (432 rows)",
+      "value": "corylin",
+      "source_ids": [
+        "paper",
+        "mztab"
+      ],
+      "evidence": "The O_C channels are the aged mice administered corylin; 'C' is defined as corylin-treated aged in the Methods.",
+      "locators": {
+        "paper": "Methods: 'corylin-treated aged (C, 130 weeks of age)'",
+        "mztab": "MTD study_variable descriptions containing O_C_B1/O_C_B2/O_C_B3/O_C_R1-3"
+      }
+    },
+    {
+      "id": "treatment_untreated",
+      "location": "characteristics[treatment] rows of the Y_SD and O_SD samples (864 rows)",
+      "value": "untreated",
+      "source_ids": [
+        "paper",
+        "mztab"
+      ],
+      "evidence": "SD channels are the same mice on the standard diet without corylin; 'aged mice without treatment (O)' in the Methods.",
+      "locators": {
+        "paper": "Methods: 'aged mice without treatment (O)'",
+        "mztab": "MTD study_variable descriptions containing Y_SD_B1-3 and O_SD_B2/B3/R"
+      }
+    },
+    {
+      "id": "developmental_stage",
+      "location": "characteristics[developmental stage] rows of the study samples (1296 rows)",
+      "value": "adult",
+      "source_ids": [
+        "paper",
+        "spec"
+      ],
+      "evidence": "Both age groups are post-pubertal adult mice (50 and 130 weeks); the ageing contrast is carried by characteristics[age] and factor value[age], not by a juvenile/adult difference.",
+      "locators": {
+        "paper": "Methods: 'adult (A, 50 weeks of age), aged (O, 130 weeks of age)'",
+        "spec": "characteristics[developmental stage] uses EFO developmental-stage terms; EFO:0001272 'adult'"
+      }
+    },
+    {
+      "id": "strain",
+      "location": "characteristics[strain or breed] rows 1-1440",
+      "value": "C57BL/6J",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "All animals in the study are C57BL/6J; the Methods state it once for the whole cohort.",
+      "locators": {
+        "paper": "Methods: 'C57BL/6J mice'"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-1440",
+      "value": "female on the 20230802/20230911/20231205 batches (648 rows), male on the 20230821/20231004/20231024 batches (648 rows), not available on the 144 reference rows",
+      "source_ids": [
+        "paper",
+        "files",
+        "mztab"
+      ],
+      "evidence": "Both sexes were profiled and each TMT batch is a single sex; the batch name in the deposit states which. The reference channel pools 18 specimens and neither the record nor the paper states their sex, so the reserved word is used there.",
+      "locators": {
+        "paper": "Methods: 'mice of both sexes (n = 3 biological replicates per condition/sex)'",
+        "files": "batch names ..._liver_female_..., ..._kidney_male_...",
+        "mztab": "one sex per mzTab file"
+      }
+    },
+    {
+      "id": "age",
+      "location": "characteristics[age] rows 1-1440",
+      "value": "50W for the Y_SD samples (432 rows), 130W for the O_SD and O_C samples (864 rows), pooled on the 144 reference rows",
+      "source_ids": [
+        "paper",
+        "mztab"
+      ],
+      "evidence": "A = 50 weeks, O and C = 130 weeks; Y (young) and O (old) sample ids in the mzTab map onto those two groups, and C is an aged group by definition. The reference pool mixes ages, so 'pooled' is used.",
+      "locators": {
+        "paper": "Methods: 'adult (A, 50 weeks of age), aged (O, 130 weeks of age), and corylin-treated aged (C, 130 weeks of age)'",
+        "mztab": "MTD study_variable descriptions (Y_/O_ prefixes)"
+      }
+    },
+    {
+      "id": "factor_age",
+      "location": "factor value[age] rows 1-1440",
+      "value": "50W / 130W / pooled, mirroring characteristics[age]",
+      "source_ids": [
+        "paper",
+        "mztab"
+      ],
+      "evidence": "Age is one of the two experimental variables of the study (adult versus aged).",
+      "locators": {
+        "paper": "Title/Results: ageing comparison of 50-week and 130-week mice",
+        "mztab": "MTD study_variable descriptions"
+      }
+    },
+    {
+      "id": "factor_treatment",
+      "location": "factor value[treatment] rows 1-1440",
+      "value": "corylin / untreated / not applicable on the reference rows, mirroring characteristics[treatment]",
+      "source_ids": [
+        "paper",
+        "mztab"
+      ],
+      "evidence": "Corylin treatment of aged mice is the second experimental variable (O versus C).",
+      "locators": {
+        "paper": "Methods: 'aged mice without treatment (O), and aged mice administered corylin (C)'",
+        "mztab": "MTD study_variable descriptions"
+      }
+    },
+    {
+      "id": "assay_name",
+      "location": "assay name rows 1-1440",
+      "value": "the raw file name without its .raw suffix; one assay name per raw file, shared by the ten channels",
+      "source_ids": [
+        "files",
+        "spec"
+      ],
+      "evidence": "The SDRF row unit is one raw file linked to one TMT channel; the ten channels of a file describe one LC-MS/MS assay, and each SCX fraction of a batch is its own assay.",
+      "locators": {
+        "files": "144 .raw file names",
+        "spec": "assay name identifies the run; in multiplexed data it repeats across channels"
+      }
+    },
+    {
+      "id": "technology_type",
+      "location": "technology type rows 1-1440",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec",
+        "pride"
+      ],
+      "evidence": "Template-fixed value of the ms-proteomics template; the record's experimentTypes are bottom-up proteomics with data-dependent acquisition.",
+      "locators": {
+        "spec": "ms-proteomics template, technology type",
+        "pride": "experimentTypes PRIDE:0000428, PRIDE:0000627"
+      }
+    },
+    {
+      "id": "data_file",
+      "location": "comment[data file] rows 1-1440",
+      "value": "the 144 deposited .raw names, each on ten rows (one per TMT channel)",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Taken verbatim from the deposit's file list; no name was shortened, renamed or invented, and the vendor .raw format is used, not the .mgf/.msf/.mzTab companions.",
+      "locators": {
+        "files": "files.json run file list (144 .raw)"
+      }
+    },
+    {
+      "id": "sdrf_version",
+      "location": "comment[sdrf version] rows 1-1440",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The SDRF is written to specification 2.0.0 and the two templates are declared with it.",
+      "locators": {
+        "spec": "SDRF 2.0.0 template releases (ms-proteomics, vertebrates)"
+      }
+    },
+    {
+      "id": "sdrf_template_msp",
+      "location": "comment[sdrf template] rows 1-1440 (first template column)",
+      "value": "NT=ms-proteomics;VV=v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Core template: the dataset is a bottom-up MS proteomics experiment with PSM-level output.",
+      "locators": {
+        "spec": "sdrf-proteomics/ms-proteomics template"
+      }
+    },
+    {
+      "id": "sdrf_template_vert",
+      "location": "comment[sdrf template] rows 1-1440 (second template column)",
+      "value": "NT=vertebrates;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Organism-specific template for a mouse tissue study; no human or plant fields apply.",
+      "locators": {
+        "spec": "sdrf-proteomics/vertebrates template"
+      }
+    },
+    {
+      "id": "annotation_tool",
+      "location": "comment[sdrf annotation tool] rows 1-1440",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The table was assembled with the sdrf-skills sdrf-tools builder (version 0.1.0) and validated with parse_sdrf.",
+      "locators": {
+        "spec": "comment[sdrf annotation tool] is the tool that wrote the annotation"
+      }
+    },
+    {
+      "id": "acquisition_method",
+      "location": "comment[proteomics data acquisition method] rows 1-1440",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "pride",
+        "paper",
+        "prideqc"
+      ],
+      "evidence": "The record states data-dependent acquisition (PRIDE:0000627); the Methods describe selecting the most intense precursors of three full-scan ranges for HCD; prideQC infers DDA in 144/144 runs.",
+      "locators": {
+        "pride": "experimentTypes",
+        "paper": "Methods: 'The most intense precursor ions from each scan range were selected for high-energy collision dissociation (HCD)'",
+        "prideqc": "acquisition method, 144/144 inferred"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-1440",
+      "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+      "source_ids": [
+        "prideqc",
+        "paper",
+        "pride",
+        "prefill"
+      ],
+      "evidence": "The three sources agree, so no conflict had to be settled: prideQC observes Orbitrap Fusion Lumos in 144/144 raw-file headers, the Methods name the same instrument coupled to the Dionex UltiMate 3000 nano-LC, and the PRIDE record lists MS:1002732.",
+      "locators": {
+        "prideqc": "Raw-file QC table, instrument model 144/144 observed",
+        "paper": "Methods: 'coupled to an Orbitrap Fusion Lumos mass spectrometer'",
+        "pride": "instruments",
+        "prefill": "instrument[0], basis record"
+      }
+    },
+    {
+      "id": "cleavage_agent",
+      "location": "comment[cleavage agent details] rows 1-1440",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Single protease: trypsin at 1:100 (w/w), 45 C for 2 h then overnight at 37 C; no second enzyme, so one cleavage-agent column.",
+      "locators": {
+        "paper": "Methods: 'digested with trypsin (Promega, #V5111) at a 1:100 (w/w) enzyme-to-protein ratio'",
+        "pride": "sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-1440",
+      "value": "TMT126, TMT127N, TMT127C, TMT128N, TMT128C, TMT129N, TMT129C, TMT130N, TMT130C, TMT131",
+      "source_ids": [
+        "paper",
+        "mztab",
+        "prideqc"
+      ],
+      "evidence": "TMT10-plex reagent (Thermo #90110) with all ten channels used; the mzTab exports name all ten channels per batch and prideQC sees reporter signal in all ten TMT10 channels of 144/144 runs.",
+      "locators": {
+        "paper": "Methods: 'labeled using TMT10-plex reagents (Thermo Fisher Scientific, #90110)'",
+        "mztab": "MTD study_variable[1..10] channel labels",
+        "prideqc": "isobaric reporter ions, TMT10 144/144, channels 126-131 all with signal"
+      }
+    },
+    {
+      "id": "fraction_identifier",
+      "location": "comment[fraction identifier] rows 1-1440",
+      "value": "1-24, following the s01-s24 suffix of each batch's 24 raw files",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "The acetylome was separated into 24 SCX fractions, and each batch is deposited as exactly 24 files numbered s01-s24.",
+      "locators": {
+        "paper": "Methods: 'separated into 72 fractions (proteome), 24 fractions (acetylome), or 36 fractions (phosphoproteome)'",
+        "files": "s01-s24 per batch"
+      }
+    },
+    {
+      "id": "dissociation_method",
+      "location": "comment[dissociation method] rows 1-1440",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "prideqc",
+        "prefill",
+        "paper"
+      ],
+      "evidence": "The instrument method embedded in the raw files records HCD (ActivationType = HCD) and the Methods state HCD; the value is not marked ambiguous, so no other activation type had to be considered.",
+      "locators": {
+        "prideqc": "Raw-file QC table, dissociation 144/144 observed",
+        "prefill": "dissociation_method[0], basis raw, source 'instrument method embedded in 20231024_corylin_quadriceps_male_TMT10_AcIP_s01.raw, 20230821_corylin_kidney_male_TMT10_AcIP_s15.raw', ambiguous false",
+        "paper": "Methods: 'selected for high-energy collision dissociation (HCD)'"
+      }
+    },
+    {
+      "id": "fractionation_method",
+      "location": "comment[fractionation method] rows 1-1440",
+      "value": "NT=Strong cation-exchange chromatography (SCX);AC=PRIDE:0000561",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Online 2D LC-MS/MS: peptides were loaded on a custom-packed strong cation exchange column and the effluent was trapped and separated on a BEH C18 column.",
+      "locators": {
+        "paper": "Methods: 'loaded onto a custom-packed strong cation exchange (SCX) column (Luna SCX ...)'"
+      }
+    },
+    {
+      "id": "collision_energy",
+      "location": "comment[collision energy] rows 1-1440",
+      "value": "35 NCE",
+      "source_ids": [
+        "paper",
+        "prideqc"
+      ],
+      "evidence": "Normalised collision energy 35% for HCD in the Methods; prideQC reads 35 from the method of 144/144 raw files (reported there in eV, the same normalised setting).",
+      "locators": {
+        "paper": "Methods: 'HCD using a normalized collision energy of 35%'",
+        "prideqc": "Raw-file QC table, collision energy 35 eV, 144/144 observed"
+      }
+    },
+    {
+      "id": "precursor_tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-1440",
+      "value": "10 ppm",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Search setting quoted from the Methods sentence that gives parent and fragment tolerance together: 10 ppm for parent ions, 0.05 Da for fragments. The prideQC mass-error medians (4.63 ppm precursor) are instrument precision and were not used as the search tolerance.",
+      "locators": {
+        "paper": "Methods: 'the parent and fragment ion mass tolerances were set to 10 parts per million and 0.05 Daltons, respectively'"
+      }
+    },
+    {
+      "id": "fragment_tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-1440",
+      "value": "0.05 Da",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Same Methods sentence as the precursor tolerance; kept in its own column rather than merged into one string.",
+      "locators": {
+        "paper": "Methods: 'the parent and fragment ion mass tolerances were set to 10 parts per million and 0.05 Daltons, respectively'"
+      }
+    },
+    {
+      "id": "reduction_reagent",
+      "location": "comment[reduction reagent] rows 1-1440",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Reduction with 5 mM TCEP in 150 mM TEAB at 60 C for 1 h.",
+      "locators": {
+        "paper": "Methods: 'reduced with 5 mM TCEP (Merck KGaA, Sigma-Aldrich, #75259) in 150 mM TEAB ... for 1 h at 60 C'"
+      }
+    },
+    {
+      "id": "alkylation_reagent",
+      "location": "comment[alkylation reagent] rows 1-1440",
+      "value": "NT=Methyl methanethiosulfonate (MMTS);AC=PRIDE:0000605",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Alkylation with 10 mM MMTS at room temperature for 30 min, which is also why cysteine carries a fixed methylthiolation in the search.",
+      "locators": {
+        "paper": "Methods: 'alkylated with 10 mM MMTS (Merck KGaA, Sigma-Aldrich, #208795) at room temperature for 30 min'"
+      }
+    },
+    {
+      "id": "mod_fixed_methylthio",
+      "location": "comment[modification parameters] rows 1-1440 (fixed-modification column)",
+      "value": "NT=Methylthio;AC=UNIMOD:39;TA=C;MT=Fixed",
+      "source_ids": [
+        "paper",
+        "mztab",
+        "pride"
+      ],
+      "evidence": "The Methods set methylthiolation of cysteine as the fixed modification (the MMTS alkylation); the mzTab exports list fixed_mod[1] UNIMOD:39 Methylthio; the record's identified PTM strings include 'methylthiolated residue'.",
+      "locators": {
+        "paper": "Methods: 'methylthiolation of cysteine was set as a fixed modification'",
+        "mztab": "MTD fixed_mod[1] [UNIMOD, UNIMOD:39, Methylthio, ]",
+        "pride": "identifiedPTMStrings MOD:01153"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "Methods, database search paragraph",
+            "value": "fixed: methylthiolation of cysteine only"
+          },
+          {
+            "source_id": "mztab",
+            "locator": "MTD fixed_mod[2]",
+            "value": "CHEMMOD:111.00000"
+          }
+        ],
+        "chosen": "NT=Methylthio;AC=UNIMOD:39;TA=C;MT=Fixed",
+        "rejected": [
+          {
+            "source_id": "mztab",
+            "value": "CHEMMOD:111.00000"
+          }
+        ],
+        "rule": "search",
+        "status": "unresolved",
+        "note": "The deposited search export carries an extra user-defined fixed modification of 111.00000 Da that the paper does not mention. It cannot be identified or placed on a residue from the exports: the .msf files that hold the search configuration are 2.1-2.9 GB, above the download cap, and the mzTab MTD names neither label nor site. Writing it as a guess would be worse than recording it, so the column carries the identified fixed modification and the extra one is listed under uncertainties."
+      }
+    },
+    {
+      "id": "mod_variable_set",
+      "location": "comment[modification parameters] rows 1-1440 (six variable-modification columns)",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;TA=K;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable | NT=Gln->pyro-Glu;AC=UNIMOD:28;TA=Q;PP=Any N-term;MT=Variable | NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Variable | NT=TMT6plex;AC=UNIMOD:737;PP=Any N-term;MT=Variable",
+      "source_ids": [
+        "paper",
+        "mztab",
+        "pride"
+      ],
+      "evidence": "The Methods name oxidation of methionine, protein N-terminal acetylation, pyro-glutamination of N-terminal glutamine, TMT on lysine and peptide N-termini as variable, plus lysine acetylation for the acetylome; the mzTab exports list the same six variable modifications, and the record's identified PTM strings (monohydroxylated, acetylated, TMT6plex) agree. Phospho (UNIMOD:21) is deliberately absent: it belongs to the phosphoproteome branch deposited separately, not to these acetylome runs.",
+      "locators": {
+        "paper": "Methods: 'Oxidation of methionine, protein N-terminal acetylation, pyro-glutamination of N-terminal glutamine, and tandem mass tag (TMT) labeling of lysine and peptide N-termini were set as variable modifications ... while lysine acetylation was specified for acetylated peptide detection'",
+        "mztab": "MTD variable_mod[1..6]",
+        "pride": "identifiedPTMStrings"
+      }
+    },
+    {
+      "id": "ms2_analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-1440",
+      "value": "NT=Orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "paper",
+        "prideqc"
+      ],
+      "evidence": "Fragment ions were detected in the Orbitrap at 50,000 resolution; prideQC classifies MS2 as high-resolution in 144/144 runs.",
+      "locators": {
+        "paper": "Methods: 'Fragment ions were detected at 50,000 resolutions'",
+        "prideqc": "MS2 resolution: high-resolution (144 runs)"
+      }
+    },
+    {
+      "id": "sample_prep_batch",
+      "location": "comment[sample preparation batch] rows 1-1440",
+      "value": "one of the six batch names (20230802_corylin_liver_female_TMT10_AcIP, 20230821_corylin_kidney_male_TMT10_AcIP, 20230911_corylin_kidney_female_TMT10_AcIP, 20231004_corylin_liver_male_TMT10_AcIP_re, 20231024_corylin_quadriceps_male_TMT10_AcIP, 20231205_corylin_quadriceps_female_TMT10_AcIP_R)",
+      "source_ids": [
+        "paper",
+        "files",
+        "mztab"
+      ],
+      "evidence": "Each TMT10 labelling and SCX fractionation was one batch of nine samples plus a reference; the deposit names the six batches and each batch has its own mzTab search file, so the file-name prefix is the batch and must be kept as a covariate.",
+      "locators": {
+        "paper": "Methods: 'For each TMT10 batch ...'",
+        "files": "six batch prefixes over 144 files",
+        "mztab": "six separate mzTab files, one per batch"
+      }
+    }
+  ],
+  "limitations": [
+    "The acetyl-lysine peptide enrichment is not encoded: 95% of each TMT-labelled mixture was subjected to acetyl-antibody immunoprecipitation (Cell Signaling #13416) before these runs, but no EFO child of EFO:0009090 and no PRIDE term names acetyl-lysine/acetylated-peptide enrichment, so characteristics[enrichment process] was left out rather than filled with an invented term. The batch names carry the 'AcIP' suffix.",
+    "The second fixed modification of the deposited search, reported only as CHEMMOD:111.00000 (no name, no residue), could not be identified: the Proteome Discoverer .msf files that hold the search configuration are 2.1-2.9 GB, above the 524288000-byte download cap, and the .mzTab MTD export names neither label nor site. It is not written into the SDRF.",
+    "The sex of the animals in the TMT126 reference pool is not stated by the record or the paper ('18 tissue specimens from the corresponding organs'), so characteristics[sex] is 'not available' on those 144 rows.",
+    "Missed cleavages (two for the proteome and phosphoproteome, four for the acetylome) and the ptmRS/Percolator FDR settings are search parameters with no SDRF column; they are recorded here only.",
+    "The precursor/fragment tolerances rest on a single sentence of the paper; the record's dataProcessingProtocol gives no tolerance and no MaxQuant parameter file is deposited (search was Mascot through Proteome Discoverer).",
+    "No sample-level table of animal identifiers, ages or cage/batch assignment is deposited; the per-animal identity is the deposit's own sample id (Y_SD_B1, O_C_R3, ...) kept in source name, and the replicate ordinal is a within-group index.",
+    "sdrf-tools reconcile reports BLOCKER run_names_name_another_organ ('480 of 1440 run names name kidney, but every row says liver'): the check reads only the first row's organism part and assumes one tissue per dataset. This deposit is three tissues in six batches; every row's organism part matches its own file name (240 liver rows per liver batch, 240 kidney rows per kidney batch, 240 quadriceps rows per quadriceps batch), so the finding is a limitation of the check, not of the SDRF."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[modification parameters]",
+      "reason": "The deposited search export lists a fixed modification CHEMMOD:111.00000 with no name and no residue that the paper does not mention. Only the search configuration inside the .msf files (2.1-2.9 GB each, above the download cap) could identify it or the residue it applies to.",
+      "candidate_sources": [
+        "mztab",
+        "the deposited .msf files for the six batches",
+        "the authors' Proteome Discoverer modification table"
+      ]
+    },
+    {
+      "column": "characteristics[sex]",
+      "reason": "The sex of each TMT batch is taken from the batch name in the deposit (\u2026_liver_female_\u2026, \u2026_kidney_male_\u2026), not from a sample table; the sex of the 18 specimens in the reference pool is not stated at all.",
+      "candidate_sources": [
+        "files",
+        "the deposited .msf study definition",
+        "the authors' animal table"
+      ]
+    },
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "The ordinal 1-3 is assigned within each group in TMT channel order, because the deposit's replicate tokens (B1/B2/B3/R1/R2/R3, and B2/B3/R2 for the aged groups) do not map onto 1-3 one-to-one. The animal identity itself is preserved in source name.",
+      "candidate_sources": [
+        "mztab",
+        "the authors' animal table"
+      ]
+    },
+    {
+      "column": "characteristics[developmental stage]",
+      "reason": "'adult' is written for both age groups because 50-week and 130-week mice are both post-pubertal adults; the ageing gradient itself is carried by characteristics[age] and factor value[age]. If the curation rules want an ontology term for the aged group, none exists under EFO.",
+      "candidate_sources": [
+        "spec"
+      ]
+    }
+  ],
+  "artifact_sha256": "baa15f7f4f404a0fa6d8b19e2a905041eadd7ec72886b17ed0e8a48256287105"
+}

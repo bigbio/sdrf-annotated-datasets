@@ -22,14 +22,28 @@ Use the same folder pattern as `datasets/`:
 `sandbox/{ACCESSION}/{ACCESSION}.sdrf.tsv` (and additional `.sdrf.tsv` files in that
 folder if needed).
 
+## Why a dataset is here
+
+The reasons are in `blockers` in the evidence manifest, `<stem>.evidence.json` (`{ACCESSION}.evidence.json`
+when there is no SDRF yet). Each entry has a fixed `reason` code, a `detail`, and `unblock` / `unblock_by`:
+what would resolve it and who can. The codes are listed in sdrf-skills under
+[Blocked datasets](https://github.com/bigbio/sdrf-skills/blob/main/skills/sdrf-annotate/references/gather-context.md#blocked-datasets).
+A `BLOCKED.md` next to it may hold the longer explanation. CI checks this for every new folder.
+
+```bash
+sdrf-tools blockers sandbox/ --reason no-channel-map
+```
+
 ## CI
 
 GitHub Actions **does not** require `sandbox/**/*.sdrf.tsv` to pass validation. It
-only enforces checks on paths under `datasets/`. Pushes that touch only `sandbox/`
+only validates SDRF files under `datasets/`; a new folder here needs `blockers` (above). Pushes that touch only `sandbox/`
 still trigger the workflow so the job can validate `datasets/` when both areas
 change in one PR.
 
 ## Promoting a sandbox accession to `datasets/`
+
+Remove `blockers` from the evidence manifest first: the provenance check rejects a manifest that still has it.
 
 When a sandbox SDRF finally passes validation, move it with `git mv` so history
 follows the file:

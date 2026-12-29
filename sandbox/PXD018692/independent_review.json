@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD018692/PXD018692.sdrf.tsv",
+  "artifact_sha256": "1b8f83a1791ba80a90c24e7ee8d81ad30b126b7222065ff095194fe1cd77da07",
+  "verdict": "FAIL",
+  "summary": "The file and channel mapping pass deterministic checks, but four annotations assert experimental facts not established by the cited evidence.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer; used original task, artifact, specification, evidence manifest, accession-scoped source files, and cited paper; did not inspect producer transcript."
+  },
+  "evidence_manifest": "sandbox/PXD018692/evidence_manifest.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "15 rows, 24 tab-separated columns, 15 unique source/channel assays; active ms-proteomics and vertebrates v1.1.0 headers and required values passed parse_sdrf with OLS cache."},
+    "ontology_integrity": {"status": "unverified", "evidence": "parse_sdrf --use_ols_cache_only accepted controlled values, but sdrf-tools check --offline reports 0 verified terms and online check could not resolve www.ebi.ac.uk; independent exhaustive label, family, and obsolescence resolution was unavailable."},
+    "source_evidence": {"status": "fail", "evidence": "Accession-scoped PRIDE project/files, deposited scheme Sheet1, and Frontiers article Methods were checked. Scheme supports H/P/IS channel labels, but not internal-standard composition; paper reports trypsin search specificity rather than digestion reagent, and gives no acquisition mode."},
+    "file_mapping": {"status": "pass", "evidence": "PRIDE files.json has 11 files, all with projectAccessions=['PXD018692']; exactly three RAW files match scheme rows 2-4 and all 15 SDRF data-file references. Six channels in each of runs six1/six2 and three occupied channels in six3 match scheme rows 8-10. No unmatched raw files."},
+    "design_consistency": {"status": "pass", "evidence": "15 rows comprise six H, six P, and three IS labels across three TMT6 runs; unique run/channel pairs match deposited scheme; three empty six3 channels are omitted. Disease assignments follow the scheme legend and paper group counts."},
+    "omission_safety": {"status": "fail", "evidence": "The SDRF turns inferred pooled status, internal-standard origin, digestion reagent, and acquisition mode into asserted values despite manifest limitations and absence of direct source support."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -s artifact -t ms-proteomics -t vertebrates --use_ols_cache_only exited 0; sdrf-tools check --offline exited 0 CLEAN; sdrf-tools score exited 0, 99/100. Online sdrf-tools check could not run because DNS/network was unavailable; offline check verifies zero ontology terms."}
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "rows 1, 8, 13 (IS1, IS2, IS3), characteristics[pooled sample] and characteristics[biological replicate]",
+      "message": "The internal standards are asserted to be pooled biological samples, but the deposited scheme only labels them IS/internal standard and does not state their composition or pooling.",
+      "evidence": "Caninepyometra_saliva_TMTscheme.xlsx Sheet1 rows 8-10 and legend row 16; the paper and PRIDE project record do not describe an internal-standard pool. Correction criterion: obtain direct source evidence for pooling, or use a representation that does not assert an unverified pool while satisfying the active template."
+    },
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "rows 1, 8, 13 (IS1, IS2, IS3), characteristics[organism], characteristics[organism part], characteristics[sex]",
+      "message": "The composition and biological origin of the internal standards are unknown, so female dog saliva is not established for those channels.",
+      "evidence": "The scheme names only internal standards; the paper's female-dog saliva description covers the H/P study samples. Correction criterion: find source documentation tying IS material to female dog saliva, or replace unsupported origin details with permitted unknown values."
+    },
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "rows 1-15, comment[cleavage agent details]",
+      "message": "Trypsin is presented as the digestion reagent, but the cited sources state only that digestion occurred and the database search allowed two trypsin missed cleavages.",
+      "evidence": "PRIDE project sampleProcessingProtocol and dataProcessingProtocol; Frontiers Methods, Proteomic Study and LC-MS/MS Analysis. Correction criterion: verify digestion enzyme from an experimental protocol or deposited method/search metadata before retaining Trypsin."
+    },
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "rows 1-15, comment[proteomics data acquisition method]",
+      "message": "Data-dependent acquisition is asserted without direct evidence of the acquisition method.",
+      "evidence": "The paper reports TMT, Q Exactive Plus, and SEQUEST; PRIDE project protocol and deposited scheme do not name DDA. The evidence manifest explicitly calls it an inference. Correction criterion: verify acquisition mode from RAW method metadata or a cited protocol before retaining DDA."
+    }
+  ]
+}

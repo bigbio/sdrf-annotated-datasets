@@ -1,0 +1,682 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD043305.sdrf.tsv",
+  "dataset": "PXD043305",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json"
+    },
+    {
+      "id": "sheet_rawqc",
+      "kind": "raw-file",
+      "location": "PXD043305.sheet.md (section 'Raw-file QC (prideQC)' and 'Experimental design hints from the raw files', read from the 24 deposited RAW files)"
+    },
+    {
+      "id": "prefill",
+      "kind": "raw-file",
+      "location": "PXD043305.prefill.json (field dissociation_method.evidence, Fragmentation_HCD lines of the RAW instrument method)"
+    },
+    {
+      "id": "pepxml_scc13_g6",
+      "kind": "search-output",
+      "location": "evidence/pepxml/20201029_012_S271765_201029_SCC13_BioIDHA_DMSO_MG3_Group_6.pepXML"
+    },
+    {
+      "id": "pepxml_hacat_g3",
+      "kind": "search-output",
+      "location": "evidence/pepxml/20201029_005_S271772_201029_HaCaT_BioIDHA_DOX1_Group_3.pepXML"
+    },
+    {
+      "id": "cellosaurus_scc13",
+      "kind": "ontology",
+      "location": "https://api.cellosaurus.org/cell-line/CVCL_4029"
+    },
+    {
+      "id": "cellosaurus_hacat",
+      "kind": "ontology",
+      "location": "https://api.cellosaurus.org/cell-line/CVCL_0038"
+    },
+    {
+      "id": "sdrf_spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc + sdrf-templates/templates.yaml"
+    },
+    {
+      "id": "rules_check",
+      "kind": "correction",
+      "location": "sdrf-tools rules PXD043305.sdrf.tsv --record evidence/pride.json --files evidence/files.json (output kept in PXD043305.validation.txt)"
+    },
+    {
+      "id": "tooling",
+      "kind": "code-repository",
+      "location": "/opt/sdrf-skills (sdrf-skills bundle; package sdrf-skills-tools 0.1.0 provides the sdrf-tools command)"
+    },
+    {
+      "id": "ols_ncit",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/ontologies/ncit (sdrf-tools ols lookup, NCIT:C185409)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sample_type",
+      "location": "characteristics[sample type] rows 1-24",
+      "value": "study sample",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "The deposit and the manuscript describe one BioID screen of SCC13 and HaCaT cultures (doxycycline/vehicle and MG-132 arms); neither names a control, calibration, blank, single-cell, multiplex or environmental sample, so the rows are study samples of the default sample type.",
+      "locators": {
+        "pride": "title 'BioID screen for NRF3 interactors in SCC13 and HaCaT cells'; projectDescription",
+        "manuscript": "line 163 (BioID interactome identification paragraph)"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-24",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "cellosaurus_scc13",
+        "cellosaurus_hacat"
+      ],
+      "evidence": "The record lists organism NEWT:9606 Homo sapiens (human), both cell lines are human keratinocyte lines and Cellosaurus gives NCBI_TaxID 9606 for CVCL_4029 and CVCL_0038.",
+      "locators": {
+        "pride": "organisms[0] = NEWT:9606 'Homo sapiens (human)'",
+        "manuscript": "line 163: 'SCC13 and HaCaT cells'",
+        "cellosaurus_scc13": "species-list NCBI_TaxID 9606",
+        "cellosaurus_hacat": "species-list NCBI_TaxID 9606"
+      }
+    },
+    {
+      "id": "organism_part",
+      "location": "characteristics[organism part] rows 1-24",
+      "value": "skin",
+      "source_ids": [
+        "pride",
+        "cellosaurus_scc13",
+        "cellosaurus_hacat",
+        "rules_check"
+      ],
+      "evidence": "Both cell lines come from skin: the deposit gives organismParts 'Skin' (BTO:0001253), Cellosaurus CVCL_4029 (SCC-13) gives derived-from-site 'Face, skin' (UBERON:1000021) and CVCL_0038 (HaCaT) is derived from adult skin; the paper calls them keratinocyte lines of the skin. The rules check warns that 'skin differs from the tissue of origin of cell line SCC13, breast (Cellosaurus)'; that checker maps the string SCC13 to HCC1395 (CVCL_1249, breast), not to the entry named in characteristics[cellosaurus accession] = CVCL_4029, whose tissue of origin is skin of face.",
+      "locators": {
+        "pride": "organismParts[0] = 'Skin' BTO:0001253",
+        "cellosaurus_scc13": "derived-from-site-list: 'Face, skin', UBERON_1000021 'skin of face'",
+        "cellosaurus_hacat": "HaCaT derived from adult skin (Cellosaurus CVCL_0038)",
+        "rules_check": "WARNING (organism-part, rows 13-24): ... Suggested: `breast`"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "cellosaurus_scc13",
+            "locator": "derived-from-site-list",
+            "value": "skin of face (UBERON:1000021)"
+          },
+          {
+            "source_id": "rules_check",
+            "locator": "organism-part warning, rows 13-24",
+            "value": "breast"
+          }
+        ],
+        "chosen": "skin",
+        "rejected": [
+          {
+            "source_id": "rules_check",
+            "value": "breast"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The tissue-of-origin rule of the sample class points at Cellosaurus, and the entry named by the row (CVCL_4029, SCC-13) gives skin of face; the rules checker resolved the bare string 'SCC13' to a synonym of HCC1395 (CVCL_1249, breast ductal carcinoma) and is therefore not evidence about this cell line. The deposit's organismParts also says Skin."
+      }
+    },
+    {
+      "id": "cell_type",
+      "location": "characteristics[cell type] rows 1-24",
+      "value": "keratinocyte",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "cellosaurus_hacat"
+      ],
+      "evidence": "The record's projectDescription places the screen 'in keratinocytes' using 'the SCC13 skin cancer and the immortalized non-tumorigenic HaCaT cell line'; the manuscript calls HaCaT 'human immortalized keratinocytes' and Cellosaurus lists HaCaT cell type keratinocyte.",
+      "locators": {
+        "pride": "projectDescription: 'To gain insight into the mechanisms of action of NRF3 in keratinocytes, we searched for NRF3 interactors in the SCC13 skin cancer and the immortalized non-tumorigenic HaCaT cell line'",
+        "manuscript": "line 163 area of METHODS: 'human immortalized keratinocytes (HaCaT cells, Boukamp et al,)'",
+        "cellosaurus_hacat": "cell-type-list not set; comment/derived site = skin"
+      }
+    },
+    {
+      "id": "biological_replicate",
+      "location": "characteristics[biological replicate] rows 1-24",
+      "value": "1, 2, 3 (three independent cultures per condition)",
+      "source_ids": [
+        "files",
+        "manuscript"
+      ],
+      "evidence": "Each of the eight conditions is measured in three independent samples; the replicate index is the number trailing the condition token of the deposited run names (\u2026_DMSO1/_DMSO2/_DMSO3, \u2026_DOX1/_DOX2/_DOX3, \u2026_DMSO_MG1..3, \u2026_DOX_MG1..3), and the manuscript states that only proteins detected in all three replicates were considered.",
+      "locators": {
+        "files": "files[0..23]: run names carry the replicate index, three per condition",
+        "manuscript": "line 202: 'only proteins detected in all three replicates and in both SCC13 and HaCaT cells were considered'"
+      }
+    },
+    {
+      "id": "disease_scc13",
+      "location": "characteristics[disease] rows 13-24",
+      "value": "skin squamous cell carcinoma",
+      "source_ids": [
+        "pride",
+        "cellosaurus_scc13",
+        "manuscript"
+      ],
+      "evidence": "SCC13 is a skin squamous cell carcinoma line: the record lists disease DOID:3151 'Skin squamous cell carcinoma', Cellosaurus CVCL_4029 lists disease NCIt C4819 'Skin squamous cell carcinoma', and the manuscript calls SCC13 'the weakly malignant human SCC13 cell line'.",
+      "locators": {
+        "pride": "diseases[0] = DOID:3151",
+        "cellosaurus_scc13": "disease-list NCIt C4819 'Skin squamous cell carcinoma'",
+        "manuscript": "line 190: 'the weakly malignant human SCC13 cell line'"
+      }
+    },
+    {
+      "id": "disease_hacat",
+      "location": "characteristics[disease] rows 1-12",
+      "value": "normal",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "cellosaurus_hacat"
+      ],
+      "evidence": "HaCaT is the non-tumorigenic control line: the record calls it 'the immortalized non-tumorigenic HaCaT cell line' and Cellosaurus CVCL_0038 (HaCaT, spontaneously immortalized) has no disease entry. The project-level disease 'skin squamous cell carcinoma' is deliberately not written on these rows.",
+      "locators": {
+        "pride": "projectDescription: 'the immortalized non-tumorigenic HaCaT cell line'",
+        "manuscript": "line 163: 'human immortalized keratinocytes (HaCaT cells)'",
+        "cellosaurus_hacat": "disease-list: null; category 'Spontaneously immortalized cell line'"
+      }
+    },
+    {
+      "id": "treatment_dox",
+      "location": "characteristics[treatment] rows 7-12 and 19-24",
+      "value": "doxycycline",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "files"
+      ],
+      "evidence": "The induced arm of the screen: 'plates were treated with 50 \u03bcM biotin (Sigma-Aldrich; B4501) and 1 \u03bcg/ml Dox or DMSO for 24 h'; the run names of these rows carry the token DOX.",
+      "locators": {
+        "manuscript": "line 163: 'plates were treated with 50 \u03bcM biotin \u2026 and 1 \u03bcg/ml Dox or DMSO for 24 h'",
+        "pride": "sampleProcessingProtocol: '\u2026supplemented with 50 \u00b5M biotin \u2026 and 1 \u00b5g/ml DOX and cultured for 24 h'",
+        "files": "run names contain 'DOX' (with or without MG1-3) for rows 7-12 and 19-24"
+      }
+    },
+    {
+      "id": "treatment_dmso",
+      "location": "characteristics[treatment] rows 1-6 and 13-18",
+      "value": "dimethyl sulfoxide",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "files"
+      ],
+      "evidence": "The vehicle arm: in the same sentence the cells received '1 \u03bcg/ml Dox or DMSO'; the run names of these rows carry the token DMSO.",
+      "locators": {
+        "manuscript": "line 163: '1 \u03bcg/ml Dox or DMSO for 24 h'",
+        "pride": "sampleProcessingProtocol: '1 \u00b5g/ml DOX' for the induced samples; the vehicle was DMSO as stated in the manuscript",
+        "files": "run names contain 'DMSO' for rows 1-6 and 13-18"
+      }
+    },
+    {
+      "id": "proteasome_inhibitor",
+      "location": "characteristics[proteasome inhibitor] rows 1-3, 7-9, 13-15, 19-21",
+      "value": "MG-132",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "files"
+      ],
+      "evidence": "'The following day, half of the samples were additionally treated with 10 \u03bcM MG-132 (Merck; 474790) for 6 h.' The run names of these rows carry the token MG (\u2026_DMSO_MG1..3, \u2026_DOX_MG1..3); the remaining rows were not treated with MG-132 (not applicable).",
+      "locators": {
+        "manuscript": "line 163: 'half of the samples were additionally treated with 10 \u03bcM MG\u2010132 (Merck; 474790) for 6 h'",
+        "pride": "sampleProcessingProtocol: 'some samples were additionally treated with the proteasome inhibitor 10 \u00b5M MG-132 (Merck; 474790-10MG)'",
+        "files": "run names contain 'MG1'/'MG2'/'MG3' for rows 1-3, 7-9, 13-15, 19-21"
+      }
+    },
+    {
+      "id": "age",
+      "location": "characteristics[age] rows 1-24",
+      "value": "62Y (HaCaT, rows 1-12) and 56Y (SCC13, rows 13-24)",
+      "source_ids": [
+        "cellosaurus_hacat",
+        "cellosaurus_scc13"
+      ],
+      "evidence": "Donor age of the two cell lines from Cellosaurus: HaCaT CVCL_0038 age 62Y, SCC-13 CVCL_4029 age 56Y.",
+      "locators": {
+        "cellosaurus_hacat": "age: '62Y'",
+        "cellosaurus_scc13": "age: '56Y'"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-24",
+      "value": "male (HaCaT, rows 1-12) and female (SCC13, rows 13-24)",
+      "source_ids": [
+        "cellosaurus_hacat",
+        "cellosaurus_scc13"
+      ],
+      "evidence": "Donor sex from Cellosaurus: HaCaT CVCL_0038 sex Male, SCC-13 CVCL_4029 sex Female.",
+      "locators": {
+        "cellosaurus_hacat": "sex: 'Male'",
+        "cellosaurus_scc13": "sex: 'Female'"
+      }
+    },
+    {
+      "id": "cell_line",
+      "location": "characteristics[cell line] rows 1-24",
+      "value": "HaCaT (rows 1-12) and SCC13 (rows 13-24)",
+      "source_ids": [
+        "manuscript",
+        "files",
+        "cellosaurus_scc13",
+        "cellosaurus_hacat"
+      ],
+      "evidence": "The screen was performed in the SCC13 and HaCaT lines (title and projectDescription of the record; manuscript 'We used the SCC13 cancer cell line \u2026, human immortalized keratinocytes (HaCaT cells \u2026)'), and every deposited run name carries the token HaCaT or SCC13.",
+      "locators": {
+        "manuscript": "METHODS, cell-line paragraph (line 163 area) and line 202",
+        "files": "all 24 run names contain 'HaCaT' or 'SCC13'",
+        "cellosaurus_hacat": "name-list: 'HaCaT' (CVCL_0038)",
+        "cellosaurus_scc13": "name-list: 'SCC-13', synonyms 'SCC 13', 'SCC13' (CVCL_4029)"
+      }
+    },
+    {
+      "id": "cellosaurus_accession",
+      "location": "characteristics[cellosaurus accession] rows 1-24",
+      "value": "CVCL_0038 (HaCaT, rows 1-12) and CVCL_4029 (SCC13, rows 13-24)",
+      "source_ids": [
+        "cellosaurus_hacat",
+        "cellosaurus_scc13"
+      ],
+      "evidence": "Cellosaurus primary accessions of the two lines: HaCaT = CVCL_0038, SCC-13 = CVCL_4029.",
+      "locators": {
+        "cellosaurus_hacat": "accession-list: primary CVCL_0038",
+        "cellosaurus_scc13": "accession-list: primary CVCL_4029"
+      }
+    },
+    {
+      "id": "cellosaurus_name",
+      "location": "characteristics[cellosaurus name] rows 1-24",
+      "value": "HaCaT (rows 1-12) and SCC-13 (rows 13-24)",
+      "source_ids": [
+        "cellosaurus_hacat",
+        "cellosaurus_scc13"
+      ],
+      "evidence": "Preferred Cellosaurus names of the two accessions.",
+      "locators": {
+        "cellosaurus_hacat": "name-list: identifier 'HaCaT'",
+        "cellosaurus_scc13": "name-list: identifier 'SCC-13'"
+      }
+    },
+    {
+      "id": "assay_name",
+      "location": "assay name rows 1-24",
+      "value": "file stem of each deposited run",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "One assay per run, named after the deposited file stem (no fractionation, no multiplexing, so one assay per raw file).",
+      "locators": {
+        "files": "files[0..23]"
+      }
+    },
+    {
+      "id": "technology_type",
+      "location": "technology type rows 1-24",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "The samples were analysed by LC-MS/MS on a Q Exactive HF; the record's experiment type is PRIDE:0000433 'Affinity purification coupled with mass spectrometry proteomics'.",
+      "locators": {
+        "pride": "experimentTypes[0] = PRIDE:0000433",
+        "manuscript": "line 165: '1 \u03bcl was injected on a NanoAcquity HPLC coupled to a Q\u2010Exactive HF mass spectrometer'"
+      }
+    },
+    {
+      "id": "data_file",
+      "location": "comment[data file] rows 1-24",
+      "value": "24 deposited .raw files of PXD043305",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Every row names one of the 24 deposited raw files, taken verbatim from the deposit's file list; the deposited .pepXML files are not used as data files.",
+      "locators": {
+        "files": "files[0..23] (24 .raw entries)"
+      }
+    },
+    {
+      "id": "sdrf_version",
+      "location": "comment[sdrf version] rows 1-24",
+      "value": "v2.0.0",
+      "source_ids": [
+        "sdrf_spec"
+      ],
+      "evidence": "A new SDRF declares the released specification version, :spec-version: 2.0.0 of the SDRF-Proteomics specification.",
+      "locators": {
+        "sdrf_spec": "spec/sdrf-proteomics/README.adoc line 12: ':spec-version: 2.0.0'"
+      }
+    },
+    {
+      "id": "sdrf_template",
+      "location": "comment[sdrf template] rows 1-24",
+      "value": "NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0 | NT=cell-lines;VV=v1.1.0",
+      "source_ids": [
+        "sdrf_spec"
+      ],
+      "evidence": "MS proteomics data of a human cell-line sample: the core templates at their latest released version (ms-proteomics 2.0.0) plus human 1.1.0 (organism) and cell-lines 1.1.0 (Cellosaurus annotation).",
+      "locators": {
+        "sdrf_spec": "templates.yaml: ms-proteomics latest 2.0.0; human latest 1.1.0; cell-lines latest 1.1.0"
+      }
+    },
+    {
+      "id": "annotation_tool",
+      "location": "comment[sdrf annotation tool] rows 1-24",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "tooling"
+      ],
+      "evidence": "The file was written by `sdrf-tools build` from samples.tsv/technical.tsv; the command comes from the sdrf-skills bundle package sdrf-skills-tools 0.1.0.",
+      "locators": {
+        "tooling": "installed package metadata: sdrf-skills-tools 0.1.0 (/opt/venv/bin/sdrf-tools)"
+      }
+    },
+    {
+      "id": "acquisition_method",
+      "location": "comment[proteomics data acquisition method] rows 1-24",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "sheet_rawqc",
+        "pride"
+      ],
+      "evidence": "Inferred from the deposited raw files by PRIDE QC (data-dependent acquisition, 24/24 runs, high-resolution MS2) and consistent with the record's Mascot/Scaffold workflow; PRIDE:0000627 is the DDA child of PRIDE:0000659.",
+      "locators": {
+        "sheet_rawqc": "'Acquisition method (inferred): Data-dependent acquisition (24 runs)'",
+        "pride": "dataProcessingProtocol: raw files converted to .mgf and searched with Mascot"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-24",
+      "value": "NT=Q Exactive HF;AC=MS:1002523",
+      "source_ids": [
+        "sheet_rawqc",
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "The raw-file header read by PRIDE QC reports the instrument model 'Q Exactive HF Orbitrap' in 24/24 runs; the manuscript says 'a Q\u2010Exactive HF mass spectrometer' and the record lists MS:1002523 Q Exactive HF \u2014 record, raw header and manuscript agree.",
+      "locators": {
+        "sheet_rawqc": "Raw-file QC table: instrument model 'Q Exactive HF Orbitrap', 24/24, observed",
+        "manuscript": "line 165: 'Q\u2010Exactive HF mass spectrometer (Thermo Fisher Scientific)'",
+        "pride": "instruments[0] = MS:1002523 'Q Exactive HF'"
+      }
+    },
+    {
+      "id": "cleavage_agent",
+      "location": "comment[cleavage agent details] rows 1-24",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pepxml_scc13_g6",
+        "pepxml_hacat_g3",
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "On-bead digestion with trypsin only (no second enzyme): 'Overnight on-bead digestion was performed at 37 \u00b0C \u2026 using 1 \u00b5g trypsin'; both deposited pepXML search summaries name the enzyme 'stricttrypsin' (cut after K/R, not before P), which is PSI-MS Trypsin MS:1001251.",
+      "locators": {
+        "manuscript": "line 163: '100 \u03bcl trypsin solution (1 \u03bcg trypsin in 100 \u03bcl ABC solution)'",
+        "pepxml_scc13_g6": "<sample_enzyme name=\"stricttrypsin\"><specificity cut=\"KR\" no_cut=\"\" sense=\"C\"/>; parameter search_enzyme_name=stricttrypsin",
+        "pepxml_hacat_g3": "<sample_enzyme name=\"stricttrypsin\">; search_enzyme_name=stricttrypsin",
+        "pride": "sampleProcessingProtocol: 'Overnight on-bead digestion \u2026 using 1 \u00b5g trypsin'"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-24",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "sheet_rawqc"
+      ],
+      "evidence": "Quantification by spectrum counting (record), and PRIDE QC found no isobaric reporter-ion signal in any of the 24 runs \u2014 a label-free design.",
+      "locators": {
+        "pride": "quantificationMethods[0] = PRIDE:0000436 'Spectrum counting'",
+        "sheet_rawqc": "'No reporter-ion signal in any of 24 runs with reporter evidence (TMT6, TMT10, TMT11, TMTpro16, TMTpro18 checked)'"
+      }
+    },
+    {
+      "id": "fraction_identifier",
+      "location": "comment[fraction identifier] rows 1-24",
+      "value": "1",
+      "source_ids": [
+        "files",
+        "manuscript"
+      ],
+      "evidence": "Each sample was measured in a single injection (the deposit holds exactly one raw file per sample and the methods describe no fractionation), so every row is fraction 1.",
+      "locators": {
+        "files": "24 raw files for 24 samples (one per sample)",
+        "manuscript": "line 165: '1 \u03bcl was injected on a NanoAcquity HPLC'"
+      }
+    },
+    {
+      "id": "dissociation_method",
+      "location": "comment[dissociation method] rows 1-24",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "prefill",
+        "sheet_rawqc"
+      ],
+      "evidence": "The instrument method embedded in the deposited raw files contains <Fragmentation_HCD ... EnergyType=\"normalized\">28</Fragmentation_HCD> (HCD, i.e. beam-type CID); PRIDE QC reports beam-type collision-induced dissociation in 24/24 runs. The publication states no other activation method.",
+      "locators": {
+        "prefill": "dissociation_method.evidence: '<Fragmentation_HCD FullInternalName=\"decimal?\" EnergyType=\"normalized\">28</Fragmentation_HCD>' from 20201029_010_S271769_...HaCaT_DMSO1_Group_4.raw and 20201029_009_S271764_...SCC13_DMSO_MG2_Group_6.raw",
+        "sheet_rawqc": "Raw-file QC table: dissociation 'beam-type collision-induced dissociation (MS:1000422)', 24/24, observed"
+      }
+    },
+    {
+      "id": "collision_energy",
+      "location": "comment[collision energy] rows 1-24",
+      "value": "28 NCE",
+      "source_ids": [
+        "prefill",
+        "sheet_rawqc"
+      ],
+      "evidence": "The normalized HCD energy in the raw instrument method is 28; PRIDE QC reports 28 eV (normalized collision energy) for 24/24 runs.",
+      "locators": {
+        "prefill": "<Fragmentation_HCD ... EnergyType=\"normalized\">28</Fragmentation_HCD>",
+        "sheet_rawqc": "Raw-file QC table: collision energy '28 eV', 24/24, observed"
+      }
+    },
+    {
+      "id": "precursor_tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-24",
+      "value": "50 ppm",
+      "source_ids": [
+        "pepxml_scc13_g6",
+        "pepxml_hacat_g3"
+      ],
+      "evidence": "The deposited MSFragger 3.1.1 search parameters state the precursor search window as -50/+50 with ppm units (precursor_mass_lower=-50.0, precursor_mass_upper=50.0, precursor_mass_units=1 = ppm; massive calibration, calibrate_mass=2). The same parameter block also states precursor_true_tolerance=20 ppm, which is MSFragger's tolerance for the deisotoped true precursor, not the search window; the manuscript and the record give no tolerance.",
+      "locators": {
+        "pepxml_scc13_g6": "search_summary parameters: precursor_mass_lower=-50.0, precursor_mass_upper=50.0, precursor_mass_units=1, precursor_true_tolerance=20.0, precursor_true_units=1",
+        "pepxml_hacat_g3": "search_summary parameters: precursor_mass_lower=-50.0, precursor_mass_upper=50.0, precursor_mass_units=1, precursor_true_tolerance=20.0"
+      }
+    },
+    {
+      "id": "fragment_tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-24",
+      "value": "10 ppm",
+      "source_ids": [
+        "pepxml_scc13_g6",
+        "pepxml_hacat_g3"
+      ],
+      "evidence": "The deposited MSFragger 3.1.1 search parameters give fragment_mass_tolerance=10.0 with fragment_mass_units=1 (ppm) in both inspected pepXML files; the manuscript and the record give no tolerance.",
+      "locators": {
+        "pepxml_scc13_g6": "search_summary parameters: fragment_mass_tolerance=10.0, fragment_mass_units=1",
+        "pepxml_hacat_g3": "search_summary parameters: fragment_mass_tolerance=10.0, fragment_mass_units=1"
+      }
+    },
+    {
+      "id": "mod_oxidation",
+      "location": "comment[modification parameters] (first column) rows 1-24",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "pepxml_scc13_g6",
+        "pepxml_hacat_g3"
+      ],
+      "evidence": "The only residue-level modification in the deposited search is variable oxidation of methionine (massdiff 15.9949 on M); no fixed modification is declared.",
+      "locators": {
+        "pepxml_scc13_g6": "<aminoacid_modification aminoacid=\"M\" massdiff=\"15.9949\" mass=\"147.0354\" variable=\"Y\"/>; variable_mod_01 = '15.994900 M 3'",
+        "pepxml_hacat_g3": "<aminoacid_modification aminoacid=\"M\" massdiff=\"15.9949\" variable=\"Y\"/>"
+      }
+    },
+    {
+      "id": "mod_acetyl",
+      "location": "comment[modification parameters] (second column) rows 1-24",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "pepxml_scc13_g6",
+        "pepxml_hacat_g3"
+      ],
+      "evidence": "The deposited search declares one variable terminal modification, massdiff 42.0106 on the protein N-terminus (protein_terminus=Y, terminus=N), i.e. variable protein N-terminal acetylation; there is no fixed modification and no cysteine alkylation in the search.",
+      "locators": {
+        "pepxml_scc13_g6": "<terminal_modification massdiff=\"42.0106\" protein_terminus=\"Y\" terminus=\"N\" variable=\"Y\"/>; variable_mod_02 = '42.010600 [^ 1'",
+        "pepxml_hacat_g3": "<terminal_modification massdiff=\"42.0106\" protein_terminus=\"Y\" terminus=\"N\" variable=\"Y\"/>"
+      }
+    },
+    {
+      "id": "acquisition_date",
+      "location": "comment[acquisition date] rows 1-24",
+      "value": "2020-10-29",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Every deposited run name starts with the acquisition date 20201029 (and carries 201029), i.e. 29 October 2020.",
+      "locators": {
+        "files": "files[0..23]: names begin '20201029_\u2026'"
+      }
+    },
+    {
+      "id": "factor_cell_line",
+      "location": "factor value[cell line] rows 1-24",
+      "value": "HaCaT (rows 1-12) and SCC13 (rows 13-24)",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "files"
+      ],
+      "evidence": "The compared variable mirrored from characteristics[cell line]: the screen compared the SCC13 cancer line with the non-malignant HaCaT line.",
+      "locators": {
+        "manuscript": "line 202: 'we performed the BioID screen in SCC13 cells and in the non\u2010malignant HaCaT cell line'",
+        "pride": "projectDescription",
+        "files": "run-name tokens HaCaT / SCC13"
+      }
+    },
+    {
+      "id": "factor_treatment",
+      "location": "factor value[treatment] rows 1-24",
+      "value": "doxycycline (rows 7-12, 19-24) and dimethyl sulfoxide (rows 1-6, 13-18)",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "files"
+      ],
+      "evidence": "The compared variable mirrored from characteristics[treatment]: NRF3-BioID induction by doxycycline versus the DMSO vehicle.",
+      "locators": {
+        "manuscript": "line 163: '1 \u03bcg/ml Dox or DMSO for 24 h'",
+        "pride": "sampleProcessingProtocol",
+        "files": "run-name tokens DOX / DMSO"
+      }
+    },
+    {
+      "id": "factor_proteasome_inhibitor",
+      "location": "factor value[proteasome inhibitor] rows 1-24",
+      "value": "MG-132 (rows 1-3, 7-9, 13-15, 19-21) and not applicable (the remaining rows)",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "files"
+      ],
+      "evidence": "The second compared variable, mirrored from characteristics[proteasome inhibitor]: half of the samples received 10 \u03bcM MG-132 for 6 h, the others were not treated with it (not applicable).",
+      "locators": {
+        "manuscript": "line 163: 'half of the samples were additionally treated with 10 \u03bcM MG\u2010132 \u2026 for 6 h'",
+        "pride": "sampleProcessingProtocol",
+        "files": "run-name tokens MG1-3"
+      }
+    },
+    {
+      "id": "culture_medium",
+      "location": "characteristics[culture medium] rows 1-24",
+      "value": "Dulbecco's Modified Eagle Medium",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "ols_ncit"
+      ],
+      "evidence": "Both cell lines were grown in DMEM: 'All cells were cultured in Dulbecco's modified Eagle's medium (DMEM; Sigma-Aldrich, MO; D6429) supplemented with 10% fetal bovine serum (FBS) and 1% penicillin/streptomycin (P/S) at 37\u00b0C and 5% CO2'. The value is the NCIT term for DMEM (NCIT:C185409); the FBS/P/S supplements are not part of the ontology term.",
+      "locators": {
+        "manuscript": "METHODS, cell culture paragraph ('All cells were cultured in Dulbecco's \u2026')",
+        "pride": "sampleProcessingProtocol: 'seeded into 15 cm dishes in DMEM/10% FBS/1% P/S'",
+        "ols_ncit": "NCIT:C185409 Dulbecco's Modified Eagle Medium"
+      }
+    },
+    {
+      "id": "sample_storage",
+      "location": "characteristics[sample storage temperature] rows 1-24",
+      "value": "-80 \u00b0C",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "Cell pellets were frozen at -80 \u00b0C before lysis: 'Cells were scraped off with PBS, pelleted, and stored at \u221280\u00b0C until further usage.'",
+      "locators": {
+        "manuscript": "line 163: 'pelleted, and stored at \u221280\u00b0C until further usage'",
+        "pride": "sampleProcessingProtocol: 'trypsinized, pelleted and stored at -80\u00b0C until further use'"
+      }
+    }
+  ],
+  "limitations": [
+    "No reduction/alkylation reagent is documented: the manuscript and the record describe lysis and on-bead digestion only, and the deposited MSFragger search declares no fixed cysteine modification, so comment[reduction reagent] and comment[alkylation reagent] are left out. A Cys-free (no carbamidomethyl) search is unusual for this kind of sample and could not be confirmed from any other source.",
+    "The record's dataProcessingProtocol says the raw files were searched with Mascot, but every deposited pepXML is MSFragger-3.1.1 output (pepXML written in X! Tandem format, database 2020-10-05-decoys-reviewed-contam-UP000005640.fas). The SDRF has no search-engine column, so this is not encoded; the search settings were taken from the deposited pepXML parameters.",
+    "No mass tolerance is stated by the manuscript or the PRIDE record; both tolerance values come only from the MSFragger parameter block in the deposited pepXML files.",
+    "The record gives no PubMed ID (references[0].pubmedID = 0); the publication is cited by DOI 10.15252/EMMM.202317761 only.",
+    "comment[technical replicate] is left out (SDRF 2.0.0: no placeholder 1): each sample is one injection and no source states whether technical replicates were performed.",
+    "comment[analysis software]/search engine, enrichment process and sample preparation batch are not annotated: no source states them.",
+    "The sdrf-tools rules cell-line matcher resolves the bare string 'SCC13' to HCC1395 (CVCL_1249, breast); the row's characteristics[cellosaurus accession] is CVCL_4029 (SCC-13, derived from face skin), whose Cellosaurus record supports characteristics[organism part] = skin."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[precursor mass tolerance]",
+      "reason": "The deposited MSFragger parameters state both a -50/+50 ppm precursor search window (precursor_mass_lower/upper, precursor_mass_units=1 ppm) and precursor_true_tolerance=20 ppm; the SDRF writes the search window 50 ppm. No manuscript or PRIDE protocol statement exists to settle which one the authors mean by 'precursor tolerance'.",
+      "candidate_sources": [
+        "evidence/pepxml/*.pepXML (all 24 deposited pepXML search summaries)",
+        "a MaxQuant/Proteome Discoverer parameter file for this project (none deposited)"
+      ]
+    },
+    {
+      "column": "characteristics[cell line]",
+      "reason": "The bare value 'SCC13' is not an ontology term in CLO/BTO/EFO (parse_sdrf warning); the Cellosaurus entry is given in characteristics[cellosaurus accession] = CVCL_4029.",
+      "candidate_sources": [
+        "Cellosaurus CVCL_4029 (evidence/cellosaurus_CVCL_4029.json)"
+      ]
+    }
+  ]
+}

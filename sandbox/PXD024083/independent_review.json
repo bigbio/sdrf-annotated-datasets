@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD024083/PXD024083.sdrf.tsv",
+  "artifact_sha256": "a9f251d058dd1514ca71b68bc70a306b42c7b0e264ec5c3fb7f42f64ecf197cc",
+  "verdict": "FAIL",
+  "summary": "Two important findings remain: exact run-to-channel pairing is not evidenced, and organism part omits the deposited exact anatomy.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh subagent; no producer transcript or reasoning read"
+  },
+  "evidence_manifest": "sandbox/PXD024083/evidence_manifest.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "ms-proteomics and vertebrates v1.1.0 active; 17 uniform rows, required columns and unique assay+channel combinations; official parse_sdrf exited 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official cache-only validation exited 0; offline sdrf-tools check found zero hallucinations, label mismatches, wrong ontology, or UNIMOD swaps. Exact anatomy choice remains an omission finding."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "Deposited TMT scheme has two unlabeled channel rows, while the SDRF maps them to ten1 and ten2; project and publication do not identify the row/run relationship."
+    },
+    "file_mapping": {
+      "status": "fail",
+      "evidence": "Both RAW filenames match PRIDE files, but their assigned channel rows cannot be independently established from cited sources."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "15 individual samples, five per diet, and two pooled TMT126 standards; first channel row has 10 entries, second 7. These match the spreadsheet and two RAW files."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "All 17 organism-part entries use broad skeletal muscle despite exact Longissimus lumborum in PRIDE BTO:0001925 and paper; TERMS.tsv says use clearest ontology-backed anatomy."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates --use_ols_cache_only exited 0; sdrf-tools check --offline exited 0 CLEAN; sdrf-tools score exited 0 96/100. Online sdrf-tools check could not resolve OLS due sandbox DNS."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "file_mapping",
+      "location": "comment[data file] rows 1-17",
+      "message": "The first and second TMT channel rows were assigned to ten1.raw and ten2.raw by order only. The deposited sheet does not name either RAW run, so channel-to-file assignments are not independently verified.",
+      "evidence": "scratchpad/PXD024083/Sample_list_and_TMT_scheme.xlsx, TMT scheme tab: two unlabeled data rows; scratchpad/PXD024083/files.json: two RAW files; evidence manifest explicitly acknowledges order inference.",
+      "correction_criterion": "Find run-level channel evidence in deposited output or raw-file metadata that distinguishes ten1 from ten2, or record the unresolved ambiguity rather than asserting exact pairings."
+    },
+    {
+      "severity": "important",
+      "category": "omission_safety",
+      "location": "characteristics[organism part] rows 1-17",
+      "message": "Generic skeletal muscle omits the exact sampled anatomical part available in primary evidence.",
+      "evidence": "PRIDE project organismParts specifies Longissimus lumborum (BTO:0001925); publication Methods says samples were longissimus lumborum; spec TERMS.tsv directs clearest ontology-backed anatomy.",
+      "correction_criterion": "Annotate Longissimus lumborum using its supported BTO term, preserving skeletal muscle only as a broader optional grouping if desired."
+    },
+    {
+      "severity": "minor",
+      "category": "omission_safety",
+      "location": "characteristics[strain or breed] column absent",
+      "message": "The paper gives the commercial crossbreed, and the vertebrates template recommends breed metadata.",
+      "evidence": "Publication Methods: [Large White \u00d7 Landrace] \u00d7 Pietrain; vertebrates/1.1.0/vertebrates.yaml recommends strain or breed.",
+      "correction_criterion": "Add the documented crossbreed if an appropriate value can be represented without implying an unsupported standardized breed."
+    }
+  ]
+}

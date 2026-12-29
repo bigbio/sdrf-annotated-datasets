@@ -1,0 +1,480 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD017050.sdrf.tsv",
+  "artifact_sha256": "b132bddf5d0da58b3dce53e7e195ede0e7e315c53f64fdb1b22d8d1e4e95a11e",
+  "dataset": "PXD017050",
+  "sources": [
+    {
+      "id": "pride-record",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD017050 (local copy evidence/pride.json)",
+      "sha256": "ed4e256bf24c647ec22ee300d464b8641f8e23bbacd1d0183aef5cb15a901f3b"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "Xiao H. et al., Cell 2020, doi:10.1016/j.cell.2020.02.012 (PMID 32109415, PMCID PMC8164166); full text as evidence/manuscript.txt",
+      "sha256": "11f9cd2ab3c772001d328b06e9f26704d4b3072d2bc5a93e992cdc64528426e1"
+    },
+    {
+      "id": "raw-headers",
+      "kind": "raw-file",
+      "location": "instrument-method text and sample name embedded in the first 1048576 bytes of every deposited RAW file, http://ftp.pride.ebi.ac.uk/pride/data/archive/2020/02/PXD017050/<file>.raw (decoded utf-16-le); per-file sample names extracted to evidence/raw_headers.json"
+    },
+    {
+      "id": "pride-file-list",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD017050/files/all (local copy evidence/files_all.json)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "OLS4 lookups through `sdrf-tools ols` (Orbitrap Fusion Lumos -> MS:1002732, Lys-C -> MS:1001309, Trypsin -> MS:1001251, CID -> MS:1000133, Data-dependent acquisition -> PRIDE:0000627, TCEP -> PRIDE:0000609, Iodoacetamide -> PRIDE:0000599, IMAC -> PRIDE:0000587, High-pH reversed-phase chromatography -> PRIDE:0000564, TMT126..TMT131 -> PRIDE:0000516/0000519/0000518/0000522/0000521/0000525/0000524/0000528/0000527/0000529, TMT6plex -> UNIMOD:737, Oxidation -> UNIMOD:35, adult -> EFO:0001272, normal -> PATO:0000461)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml (ms-proteomics latest 2.0.0, sample-metadata latest 2.0.0, base latest 2.0.0, vertebrates latest 1.1.0) and /opt/sdrf-skills/tools (sdrf-tools 0.1.0, pyproject version 0.1.0)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "data-file-source-name",
+      "location": "source name, assay name, comment[data file] rows 1-1200",
+      "value": "comment[data file] is the deposited .raw file name unchanged (120 files); assay name is the file stem; source name is <tissue>_<age>_<label>_halfsample, one source per TMT channel, i.e. per half-sample of one mouse (10 half-samples = 5 mice x 2 half-samples per plex of one tissue and age)",
+      "source_ids": [
+        "pride-file-list",
+        "raw-headers",
+        "paper"
+      ],
+      "evidence": "The PRIDE file list holds 122 files for PXD017050: 120 .raw files plus All_old_sites.xlsx and All_young_sites.xlsx. Every .raw name is written to comment[data file] verbatim, including the three names that carry a timestamp suffix (JM0794_20190127050425.raw, JM1111_20190307120609.raw, JM1250_20190330132806.raw). The instrument method inside each RAW carries a sample-name field of the form hp_oxi<tissue>_<y|o><n>, e.g. 'hp_oxiliver_o3' or 'hp_oxisubQ_y6' (evidence/raw_headers.json), which fixes the tissue, the age group and the run's position in its plex. The plex composition is stated: 'The lysate from each biological replicate was split into two identical half-samples ... Each half-sample (100 \u00b5g each) was labeled by a distinct TMT 10-plex reagent' (manuscript line 109), with 'five old and five young biological replicate samples for each tissue' (same line) and 'Five biological replicates were harvested for each tissue at each age' (line 47), i.e. ten channels = five mice x two half-samples. The source name therefore names the half-sample a channel holds ('_halfsample'), not a distinct mouse: which channel holds the IAM-blocked half and which the CPT-labelled half of which mouse is stated by no source (see limitations 1).",
+      "locators": {
+        "pride-file-list": "files[].fileName",
+        "raw-headers": "mapping[<file>.raw]",
+        "paper": "evidence/manuscript.txt lines 47, 109"
+      }
+    },
+    {
+      "id": "source-name-half-sample",
+      "location": "source name rows 1-1200",
+      "value": "200 distinct source names = 1200 (source, file, channel) rows: each source name is one TMT channel of one plex, i.e. one half-sample of one mouse of one tissue and age",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Each (tissue, age) plex is six hpHRP fraction files x ten TMT10plex channels, and the ten channels are the two half-samples (IAM-blocked, CPT-labelled) of five mice (manuscript line 109). A channel is therefore a half-sample, not an independent animal: one tissue and age group holds five mice, and the two channels of one mouse are the two derivatizations of the same lysate. The SDRF cannot pair the two channels of a mouse or name the animal behind a channel because no source states that map (PRIDE record, manuscript and Methods, and the deposited site tables hold no channel column); the source names carry the half-sample wording so that the 200 names are not read as 200 animals. characteristics[biological replicate] is left out rather than filled: TERMS.tsv permits only an integer or 'pooled' for that term (allow_not_available and allow_not_applicable are false), so a per-channel mouse identity could only be invented.",
+      "locators": {
+        "paper": "evidence/manuscript.txt lines 47, 109, 132"
+      }
+    },
+    {
+      "id": "channel-label",
+      "location": "comment[label] rows 1-1200",
+      "value": "TMT126, TMT127N, TMT127C, TMT128N, TMT128C, TMT129N, TMT129C, TMT130N, TMT130C, TMT131 - one row per channel of every run, each channel holding one half-sample of one mouse",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "Methods (redox/stoichiometry workflow): \"Each half-sample (100 \u00b5g each) was labeled by a distinct TMT 10-plex reagent as described above.\" and \"A ratio-check was performed by mixing 2 \u00b5L of peptides from each channel\". The earlier abundance workflow uses the same chemistry: \"Equal amounts of peptides were labeled by 10-plex TMT reagents (Thermo)\". Each (tissue, age) plex therefore uses all ten channels of a TMT10-plex reagent set; the ten channel names are the TMT10plex reporter channels of the PRIDE ontology.",
+      "locators": {
+        "paper": "evidence/manuscript.txt lines 93, 109",
+        "ols": "PRIDE:0000516, PRIDE:0000519, PRIDE:0000518, PRIDE:0000522, PRIDE:0000521, PRIDE:0000525, PRIDE:0000524, PRIDE:0000528, PRIDE:0000527, PRIDE:0000529"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-1200",
+      "value": "1-6, six high-pH reversed-phase fractions per (tissue, age) plex",
+      "source_ids": [
+        "paper",
+        "raw-headers"
+      ],
+      "evidence": "\"Enriched cysteine-containing peptides were then fractionated using a high pH reversed-phase peptide fractionation kit (Pierce), combined into six fractions, and purified by stage-tips.\" The sample-name suffix read from each RAW counts 1-6 within its plex, matching six fractions per plex. For seven files the deposited sample name does not increment and the fraction number is the file's position in its plex (deposited file-number order), not a value stated by the deposit: JM1285.raw, JM1286.raw, JM1287.raw, JM1288.raw, JM1289.raw (all six heart 16W files read 'hp_oxiheart2_y1') and c06440.raw, c06441.raw (three subQ 80W files read 'hp_oxisubQ_o1'); see limitations 3.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 109",
+        "raw-headers": "mapping[<file>.raw]"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-1200",
+      "value": "Mus musculus",
+      "source_ids": [
+        "paper",
+        "pride-record"
+      ],
+      "evidence": "\"ten organs were harvested from both 16-week-old and 80-week-old male C57BL/6J mice\"; PRIDE lists organisms NEWT:10090 'Mus musculus (mouse)'.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 47",
+        "pride-record": "organisms[0]"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-1200",
+      "value": "liver, brain, kidney, heart, skeletal muscle tissue, spleen, lung, brown adipose tissue, epididymal fat pad, subcutaneous adipose tissue (one per plex)",
+      "source_ids": [
+        "paper",
+        "pride-record",
+        "raw-headers",
+        "ols"
+      ],
+      "evidence": "Ten organs: \"BAT, kidney, skeletal muscle, subcutaneous fat, and epi fat were extracted from a set of five mice, and brain, liver, heart, spleen, and lung were from another set of five mice\"; the Figure 1 legend expands the abbreviations: \"Brown adipose tissue (BAT); epidydimal fat (epi); subcutaneous fat (subQ); skeletal muscle (SKM)\". The RAW sample names use bat, brain, epi, heart2, kidney, liver, lung2, skm, spleen, subQ, which map one-to-one onto those ten tissues. PRIDE organism parts confirm the same set (BTO:0001281 spleen, BTO:0001103 skeletal muscle, BTO:0000156 brown adipose tissue, BTO:0005944 epididymal white adipose tissue, ...).",
+      "locators": {
+        "paper": "evidence/manuscript.txt lines 47, 107, 879",
+        "pride-record": "organismParts[]",
+        "raw-headers": "mapping[<file>.raw]",
+        "ols": "UBERON:0002107 liver, UBERON:0000955 brain, UBERON:0002113 kidney, UBERON:0000948 heart, UBERON:0001134 skeletal muscle tissue, UBERON:0002106 spleen, UBERON:0002048 lung, UBERON:0001348 brown adipose tissue, UBERON:0010412 epididymal fat pad, UBERON:0002190 subcutaneous adipose tissue"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-1200",
+      "value": "study sample",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Every channel holds one of the ten tissues of one 16- or 80-week-old mouse, split into two half-samples; the paper describes no reference, carrier, bridge or control channel for these redox plexes (the TMT-11plex bridge pool belongs to the separate protein-abundance experiment, which is not in this deposit). 'study sample' is the default child of PRIDE:0000895 and needs no further statement.",
+      "locators": {
+        "paper": "evidence/manuscript.txt lines 47, 109, 111"
+      }
+    },
+    {
+      "id": "strain",
+      "location": "characteristics[strain or breed] rows 1-1200",
+      "value": "C57BL/6J",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "\"ten organs were harvested from both 16-week-old and 80-week-old male C57BL/6J mice\".",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 47"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-1200",
+      "value": "male",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "\"both 16-week-old and 80-week-old male C57BL/6J mice\".",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 47"
+      }
+    },
+    {
+      "id": "age",
+      "location": "characteristics[age] rows 1-1200",
+      "value": "16W for the young plexes, 80W for the old plexes",
+      "source_ids": [
+        "paper",
+        "raw-headers"
+      ],
+      "evidence": "\"ten organs were harvested from both 16-week-old and 80-week-old male C57BL/6J mice. Five biological replicates were harvested for each tissue at each age\". The RAW sample names carry the group letter (y = young, o = old); every plex is either all-y or all-o. The age cell is written in the registered {Number}{Unit} form of the age term (EFO:0000246), unit W = weeks, without a space.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 47",
+        "raw-headers": "mapping[<file>.raw]"
+      }
+    },
+    {
+      "id": "developmental-stage",
+      "location": "characteristics[developmental stage] rows 1-1200",
+      "value": "adult",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "Inferred from the cohort description: 16-week-old and 80-week-old male mice are both adult animals; the study's age contrast is carried by characteristics[age] and factor value[age], not by developmental stage. 'adult' is EFO:0001272.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 47",
+        "ols": "EFO:0001272"
+      },
+      "scope": {
+        "column": "characteristics[developmental stage]",
+        "all_rows": true,
+        "expected_rows": 1200,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-1200",
+      "value": "normal",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "Inferred: the animals are wild-type male C57BL/6J mice from a normal colony and the paper describes no disease model, treatment or genotype for the tissues in this deposit; age is the only perturbation. 'normal' is PATO:0000461, the value the SDRF rules prescribe for a healthy/control sample.",
+      "locators": {
+        "paper": "evidence/manuscript.txt lines 47, 107",
+        "ols": "PATO:0000461"
+      },
+      "scope": {
+        "column": "characteristics[disease]",
+        "all_rows": true,
+        "expected_rows": 1200,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-1200",
+      "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+      "source_ids": [
+        "raw-headers",
+        "pride-record",
+        "paper"
+      ],
+      "evidence": "The method text embedded in every one of the 120 RAW files names the instrument: \"Creator: MANCIAS-LUMOS\\Orbitrap_Lumos\", with Xcalibur method files aaafast_180min_noF_SPS_p5_1p2_2p5e5AGC[_01].meth. PRIDE states the same instrument (MS:1002732 Orbitrap Fusion Lumos); the paper's methods describe Orbitrap Fusion Lumos acquisitions. RAW header, PRIDE record and manuscript agree.",
+      "locators": {
+        "raw-headers": "instrument method header of each .raw (first 1 MB)",
+        "pride-record": "instruments[0]",
+        "paper": "evidence/manuscript.txt line 119 region (LC-MS/MS section)"
+      },
+      "scope": {
+        "column": "comment[instrument]",
+        "all_rows": true,
+        "expected_rows": 1200,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-1200",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "raw-headers",
+        "paper"
+      ],
+      "evidence": "The embedded method is ddMS2 (top-N, CID 35 %) followed by ddMS3 (SPS, HCD 65 %, 10 notches) with dynamic exclusion 180 s, i.e. data-dependent acquisition; the paper describes the same acquisition (\"MS2 ... selecting the top 20 most abundant ions ... MS3 spectra ... using HCD at NCE 65 %\").",
+      "locators": {
+        "raw-headers": "instrument method header of each .raw (ddMS2/ddMS3 blocks)",
+        "paper": "evidence/manuscript.txt line 119 region"
+      },
+      "scope": {
+        "column": "comment[proteomics data acquisition method]",
+        "all_rows": true,
+        "expected_rows": 1200,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-1200",
+      "value": "NT=CID;AC=MS:1000133",
+      "source_ids": [
+        "raw-headers",
+        "paper"
+      ],
+      "evidence": "All 120 RAW headers carry two activation types: \"ActivationType = CID / Collision Energy (%) = 35\" for the MS2 that is searched, and \"ActivationType = HCD / Collision Energy (%) = 65 / Orbitrap Resolution = 50K\" for the SPS-MS3 reporter-ion scan. The single-valued column carries the fragmentation of the spectra that were identified and searched (CID at 35 %), which agrees with the 1.0 Da product-ion tolerance of the search; the HCD MS3 quantitation step is recorded in this claim and in the manifest uncertainties.",
+      "locators": {
+        "raw-headers": "instrument method header of each .raw (MS2 and MS3 activation blocks)",
+        "paper": "evidence/manuscript.txt line 119 region"
+      },
+      "scope": {
+        "column": "comment[dissociation method]",
+        "all_rows": true,
+        "expected_rows": 1200,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cleavage-agents",
+      "location": "comment[cleavage agent details] rows 1-1200",
+      "value": "NT=Lys-C;AC=MS:1001309 and NT=Trypsin;AC=MS:1001251 (one column each, combined digest)",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "\"digested by Lys-C overnight and trypsin for 6 h at a 1:100 enzyme-to-substrate ratio\" for the redox workflow; the search used \"fully tryptic digestion; up to three missed cleavages\". Co-digestion is written as one comment[cleavage agent details] column per enzyme.",
+      "locators": {
+        "paper": "evidence/manuscript.txt lines 111, 124"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-1200",
+      "value": "25 ppm",
+      "source_ids": [
+        "paper",
+        "pride-record"
+      ],
+      "evidence": "\"The following parameters were used for the database search: 25 ppm precursor mass tolerance; 1.0 Da product ion mass tolerance\" (mouse SEQUEST search of the stoichiometry data); the deposited data-processing protocol repeats the same values.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 124",
+        "pride-record": "dataProcessingProtocol"
+      },
+      "scope": {
+        "column": "comment[precursor mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 1200,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-1200",
+      "value": "1.0 Da",
+      "source_ids": [
+        "paper",
+        "pride-record"
+      ],
+      "evidence": "\"25 ppm precursor mass tolerance; 1.0 Da product ion mass tolerance\" for the SEQUEST search of the redox/stoichiometry data; repeated verbatim in the deposited data-processing protocol.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 124",
+        "pride-record": "dataProcessingProtocol"
+      },
+      "scope": {
+        "column": "comment[fragment mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 1200,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent] rows 1-1200",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "\"resuspended in labeling buffer plus 5 mM TCEP to label reversibly modified cysteines\"; the abundance workflow uses \"reduction with 5 mM TCEP\". TCEP is PRIDE:0000609.",
+      "locators": {
+        "paper": "evidence/manuscript.txt lines 109, 111"
+      }
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-1200",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "\"One half-sample was resuspended in blocking buffer (100 mM HEPES pH 8.5 ... 35 mM IAM)\" - IAM blocks the unmodified cysteines of the blocked half-sample; the abundance workflow uses \"alkylation with 10 mM IAM\". Iodoacetamide is PRIDE:0000599.",
+      "locators": {
+        "paper": "evidence/manuscript.txt lines 109, 111"
+      }
+    },
+    {
+      "id": "enrichment-process",
+      "location": "characteristics[enrichment process] rows 1-1200",
+      "value": "IMAC",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "\"Enriched cysteine-containing peptides were then fractionated ...\" - the enrichment step of the CPT workflow is IMAC (\"purified and enriched using IMAC as described above\"); IMAC is PRIDE:0000587, a child of EFO:0009090, which is the ontology the enrichment process term names. The column is a sample characteristic (TERMS.tsv registers the term as characteristics[enrichment process], EFO:0009090) and its value form is the bare value, so the ontology-backed accession is not wrapped as NT=;AC= here; sdrf-tools check resolves the cell to PRIDE:0000587.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 109"
+      }
+    },
+    {
+      "id": "fractionation-method",
+      "location": "comment[fractionation method] rows 1-1200",
+      "value": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "\"fractionated using a high pH reversed-phase peptide fractionation kit (Pierce), combined into six fractions\"; PRIDE:0000564 is High-pH reversed-phase chromatography (hpHRP).",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 109"
+      }
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] rows 1-1200",
+      "value": "NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Fixed | NT=TMT6plex;AC=UNIMOD:737;PP=Any N-term;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "paper",
+        "pride-record"
+      ],
+      "evidence": "Search of the stoichiometry data: \"Methionine oxidation (+15.9949) and cysteine 6C-CPT modification (+221.08169) were dynamic modifications, and TMT (+229.162932) on lysines and protein N-termini was static.\" The deposited protocol states the same three settings. TMT at +229.162932 is UNIMOD:737 (TMT6plex mass, used for the 10-plex reagent), written as two columns because the reagent labels every lysine and every peptide N-terminus; oxidation of methionine is UNIMOD:35. The 6C-CPT cysteine modification (+221.08169) has no Unimod or PSI-MOD term (sdrf-tools ols '6C-CPT' returns no match) and is not written as a cell: a free-text modification cell would make sdrf-tools check report a hallucinated term, so the modification is carried as a documented gap (see limitations 2) rather than as an invented accession.",
+      "locators": {
+        "paper": "evidence/manuscript.txt lines 125, 126",
+        "pride-record": "dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-1200",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "SDRF 2.0.0 is declared as required by the annotation request; the installed sdrf-tools/sdrf-pipelines 2.0.0 write the same version string.",
+      "locators": {
+        "spec": "sdrf-templates/templates.yaml; sdrf-pipelines 2.0.0"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-1200",
+      "value": "NT=ms-proteomics;VV=v2.0.0 | NT=sample-metadata;VV=v2.0.0 | NT=vertebrates;VV=v1.1.0 | NT=base;VV=v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "templates.yaml lists ms-proteomics latest 2.0.0, sample-metadata latest 2.0.0 and base latest 2.0.0 (the core templates, declared at latest), and vertebrates latest 1.1.0 (not a core template, so declared at its released version). build fills these four declarations from the templates passed to it.",
+      "locators": {
+        "spec": "sdrf-templates/templates.yaml lines for base, ms-proteomics, sample-metadata, vertebrates"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-1200",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The table was generated by the sdrf-skills bundle's sdrf-tools (pyproject version 0.1.0) from samples.tsv and technical.tsv; all values were curated by hand from the sources cited here.",
+      "locators": {
+        "spec": "/opt/sdrf-skills/pyproject.toml version = \"0.1.0\""
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-1200",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec",
+        "pride-record"
+      ],
+      "evidence": "build fills technology type from the declared templates (ms-proteomics + base); PRIDE classifies the deposit as shotgun proteomics (PRIDE:0000429).",
+      "locators": {
+        "spec": "sdrf-templates/ms-proteomics/2.0.0/ms-proteomics.yaml",
+        "pride-record": "experimentTypes[0]"
+      }
+    },
+    {
+      "id": "factor-values",
+      "location": "factor value[organism part], factor value[age] rows 1-1200",
+      "value": "factor value[organism part] mirrors characteristics[organism part]; factor value[age] is 16W or 80W",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The study compares cysteine oxidation across \"ten organs\" and between \"16-week-old and 80-week-old\" mice, \"five biological replicates ... for each tissue at each age\"; organism part and age are therefore the two experimental variables, and each is mirrored from its characteristic column.",
+      "locators": {
+        "paper": "evidence/manuscript.txt lines 47, 66"
+      }
+    }
+  ],
+  "limitations": [
+    "Channel-to-mouse and half-sample map (open): the paper and the deposit state the plex composition - each TMT10 plex holds the ten half-samples of five mice of one tissue and age, one IAM-blocked 'fully labelled' half and one CPT-labelled 'oxidized' half per mouse (manuscript lines 47, 109, 132; PRIDE sampleProcessingProtocol) - but no source states which TMT channel holds which mouse or which of the two halves. Every channel is therefore written as its own source, named <tissue>_<age>_<channel>_halfsample, and each source is one half-sample of one unidentified mouse. Consequence for reuse: a (organism part, age) group is 10 channels = 5 mice x 2 half-samples, so the effective biological replication is five mice per group, not ten animals; the two channels of one mouse are not paired by any column, so the paper's per-mouse % oxidation cannot be recomputed from the SDRF alone. characteristics[biological replicate] and comment[technical replicate] are left out rather than filled: TERMS.tsv permits only 'integer' or 'pooled' for characteristics[biological replicate] (allow_not_available and allow_not_applicable are false), so an identifier could only be invented. Sources checked for the map: the manuscript and Methods, the PRIDE project record and file list, the deposited site tables All_old_sites.xlsx / All_young_sites.xlsx (site-level % oxidation, no channel column), and the RAW instrument-method sample names (hp_oxi<tissue>_<y|o><n>, where n is the fraction, not the mouse). The PRIDE FTP host was unreachable from this environment, so the two site tables could not be re-inspected in this round.",
+    "6C-CPT (+221.08169) on cysteine (open): the study-defining dynamic modification has no Unimod or PSI-MOD term (sdrf-tools ols: no match for '6C-CPT'), so it cannot be written as a comment[modification parameters] cell without inventing an accession, and a free-text cell would make sdrf-tools check report a hallucinated term. The paper (lines 125-126) and the deposited data-processing protocol state it; the SDRF carries the ontology-terminated modifications only (TMT6plex fixed on K and on the peptide N-terminus, oxidation of M variable).",
+    "Fraction numbers of two plexes: all six heart 16W files carry the sample name 'hp_oxiheart2_y1' (JM1285.raw, JM1286.raw, JM1287.raw, JM1288.raw, JM1289.raw) and three of the six subQ 80W files carry 'hp_oxisubQ_o1' (c06440.raw, c06441.raw), so their sample names do not encode the fraction. comment[fraction identifier] 1-6 there is the file's position within its plex (deposited file-number order), not a value stated by the deposit; the six-fraction structure itself is stated by the paper and the deposited sampleProcessingProtocol.",
+    "Proteome Discoverer / MaxQuant parameter files, mzTab and any per-run search output are absent from the deposit (120 .raw files and the two site tables All_old_sites.xlsx / All_young_sites.xlsx only), so mass tolerances, enzyme specificity and modifications rest on the manuscript and on the deposited data-processing protocol text, not on a deposited parameter file.",
+    "Only the redox (% oxidation) experiment is in this deposit. The paper's protein-abundance experiment (TMT-11plex with a pooled bridge channel) is a separate acquisition and is not annotated here.",
+    "comment[dissociation method] is single-valued while the acquisition uses two activation types: MS2 in the ion trap with CID at 35 % (the spectra that were identified and searched, matching the 1.0 Da product-ion tolerance) and SPS-MS3 in the Orbitrap with HCD at 65 %, which produces the TMT reporter ions used for quantification. The column carries CID. HCD is not written as a second value: comment[dissociation method] is a single-valued column and sdrf-tools build refuses two values for it (build: 'takes one value, got 2'). PRIDE:0000590 'HCD' would be the term if a second column were ever accepted.",
+    "characteristics[strain or breed] 'C57BL/6J' is the strain name used by the paper and by the mouse community; it is not a label in the NCBITaxon ontology, which parse_sdrf reports as a warning. The column is free text per TERMS.tsv (GENO:0000112).",
+    "characteristics[cell type] is not written (recommended column): each sample is a whole tissue homogenate of mixed cell types and no source gives a per-sample cell-type composition, so any value would be invented."
+  ],
+  "uncertainties": [
+    {
+      "column": "source name / comment[label] (channel-to-mouse and half-sample map)",
+      "reason": "Which of the ten TMT channels of a plex holds the IAM-blocked half and which the CPT-labelled half of which mouse is stated by no source in the record, so the per-channel biological identity is unresolved even though the plex composition (five mice x two half-samples = ten channels) is stated. The SDRF writes one source per channel (a half-sample), names it as such and records the gap here rather than inventing a pairing; characteristics[biological replicate] cannot absorb it because that term admits only an integer or 'pooled'.",
+      "candidate_sources": [
+        "evidence/manuscript.txt (Methods, CPT workflow lines 109 and 132; Figure 1A legend line 158)",
+        "PMC8164166 supplementary files (Tables S1-S5) - Europe PMC reports 'not open access'; the PMC OA package was not retrievable",
+        "the deposited site tables All_old_sites.xlsx / All_young_sites.xlsx - PRIDE FTP (ftp.pride.ebi.ac.uk) was unreachable from this environment in this round; the earlier record of them is site-level % oxidation with no channel column",
+        "the authors' project page http://oximouse.hms.harvard.edu and the GitHub repositories cited in the Code Availability statement (mammmals/oximouse, gygilab/oximouse hold the web app, no channel layout)"
+      ]
+    }
+  ]
+}

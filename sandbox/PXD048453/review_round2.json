@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD048453/PXD048453.sdrf.tsv",
+  "artifact_sha256": "74b79b0ad312f9c5e3175bf07a7c87f87e4d00cc6ad087931c3256f8293c22e1",
+  "verdict": "FAIL",
+  "summary": "The SDRF passes template validation and maps all eight raw WIFF files, but source names split two biological samples into four apparent samples. Approval withheld.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated subagent; did not read producer transcript or reasoning."
+  },
+  "evidence_manifest": "sandbox/PXD048453/evidence_manifest.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "fail",
+      "evidence": "Base v1.1.0 defines source name as unique identifier for a biological sample. Rows 2-5 and 6-9 each use separate source names for IDA and SWATH preparations from the same condition."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official parse_sdrf validator accepted ms-proteomics and vertebrates with only a C57BL/6 local cache warning; offline sdrf-tools check found no hallucinated terms in its 5 checked values. Mus musculus and TripleTOF accession are confirmed by the PRIDE project record; trypsin, acquisition methods and acrylamide alkylation match the paper. C57BL/6 is explicit in the paper."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE project PXD048453 title/accession and all file projectAccessions verified; PMC10912310 Methods lines 314-316 and 417-425 support donor origin, fractionation, DDA/SWATH, instrument, trypsin, and acrylamide. Paper line 634 reports one independent proteomics experiment."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 8 SDRF data files are distinct deposited WIFF raw files and all 8 associated .wiff.scan files have matching basenames; 25 accession-verified repository files contain exactly those 16 raw/companion files plus 9 derived files."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "Two condition samples (M1 and M2c), 3 identification gel fractions plus one pooled SWATH quantification run each; four distinct source names incorrectly imply separate biological samples for each acquisition mode."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No per-donor sex/age or replicate counts beyond one independent proteomics experiment invented; A/B/C gel position order is not asserted. Omitted DIA window details and mass tolerances are optional/recommended, not required."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates --use_ols_cache_only exit 0 with C57BL/6 cache warning; sdrf-tools check --offline exit 0 CLEAN (5 terms checked); sdrf-tools score exit 0, 84/100. Online sdrf-tools check could not run because DNS for EBI unavailable."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "source name, rows 2-9",
+      "message": "IDA fractions and pooled SWATH runs of each condition have different source names, which presents each preparation as a separate biological sample.",
+      "evidence": "Base template source-name definition requires one identifier per biological sample; PMC10912310 Methods states three gel fractions per lane were analyzed separately for identification, then fractions from each sample were combined for one quantification run. PRIDE filenames show one M1 series and one M2C series.",
+      "correction_criterion": "Use one source name for all four M1 assays and one source name for all four M2c assays, while preserving distinct assay names, acquisition methods, and fraction identifiers."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[strain or breed], rows 2-9",
+      "message": "C57BL/6 has a local ncbitaxon cache warning.",
+      "evidence": "The paper explicitly identifies C57BL/6 mice, but the cached validator did not resolve that label.",
+      "correction_criterion": "Retain the evidence-backed strain; optionally resolve it against current NCBITaxon or document the exact accession if available."
+    }
+  ]
+}

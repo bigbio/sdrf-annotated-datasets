@@ -1,0 +1,618 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD082859.sdrf.tsv",
+  "artifact_sha256": "8a36be2c21b05020e7b8b63e3be32c948e610753e8f2caba1391a661dfbb6d0e",
+  "dataset": "PXD082859",
+  "sources": [
+    {
+      "id": "pride-record",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD082859 (local copy: evidence/pride.json)"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD082859/ (file list: evidence/files.json)"
+    },
+    {
+      "id": "manuscript-abstract",
+      "kind": "publication",
+      "location": "https://doi.org/10.1021/jacs.6c17455 (abstract only; local copy: evidence/manuscript.txt). Full text and supporting information are inaccessible, see limitations."
+    },
+    {
+      "id": "diann-neut-probes",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD082859/diann_2.6.1_neut_probes.zip (extracted: evidence/diann-neut_probes/report.log.txt, report.manifest.txt, report.stats.tsv)"
+    },
+    {
+      "id": "raw-11242",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD082859/20260806_Paula_PMA_CatG_pos_5_R5_s1-f4_1_11242.d.zip (extracted: evidence/raw-11242/analysis.tdf, microTOFQImpacTemAcquisition.method, submethods.xml, DIAParameters.txt, SampleInfo.xml)"
+    },
+    {
+      "id": "raw-bruker-dia",
+      "kind": "raw-file",
+      "location": "analysis.tdf (DiaFrameMsMsWindows, GlobalMetadata) of all ten deposited .d.zip archives, read with 'sdrf-tools bruker-dia' (one report per run: evidence/bruker-dia/)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4 and https://www.unimod.org/obo/unimod.obo, queried with 'sdrf-tools verify' and 'sdrf-tools ols'"
+    },
+    {
+      "id": "sdrf-spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (README.adoc :spec-version:, sdrf-templates/templates.yaml, TERMS.tsv); tool version from /opt/sdrf-skills/tools/__init__.py"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-name",
+      "location": "source name rows 1-10",
+      "value": "neutrophil_PMA_CatG_R1 ... neutrophil_PMA_dual_pos_R5 (ten names, one per deposited run)",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "Each source name is the deposited run base name without the date prefix (kept in comment[sample preparation batch]): '20260806_Paula_PMA_CatG_pos_5_R5_s1-f4_1_11242.d' -> 'neutrophil_PMA_CatG_pos_R5'. The material (neutrophil), the probe token (CatG / dual), the unexplained token 'pos' and the replicate token R1-R5 are all kept verbatim.",
+      "locators": {
+        "pride-files": "files[] entries of evidence/files.json"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-10",
+      "value": "study sample",
+      "source_ids": [
+        "pride-record",
+        "diann-neut-probes"
+      ],
+      "evidence": "The deposit holds one group of ten investigated samples; neither the title, the project description, the sample names nor the deposited DIA-NN report names a control, reference, carrier or QC arm, so every row is a study sample (child of PRIDE:0000895).",
+      "locators": {
+        "pride-record": "title, projectDescription, sampleProcessingProtocol",
+        "diann-neut-probes": "report.stats.tsv File.Name column (ten study files)"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-10",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride-record",
+        "manuscript-abstract",
+        "ols"
+      ],
+      "evidence": "The record lists NCBITaxon:9606 and the description says the neutrophils come 'from peripheral blood of human donors'; 'sdrf-tools verify NCBITaxon:9606 --label 'Homo sapiens'' confirms the name.",
+      "locators": {
+        "pride-record": "organisms[0] = Homo sapiens (NCBITaxon:9606)",
+        "manuscript-abstract": "project description / abstract sentence on human donors"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-10",
+      "value": "blood",
+      "source_ids": [
+        "manuscript-abstract",
+        "pride-record",
+        "ols"
+      ],
+      "evidence": "Project description: probes selective for activated neutrophils 'from peripheral blood of human donors' -> UBERON:0000178 blood, confirmed by 'sdrf-tools verify UBERON:0000178 --label blood'. The record's organismParts field instead says 'Neutrophil', which is a cell type (CL:0000775) and is recorded in characteristics[cell type]; see conflict.",
+      "locators": {
+        "manuscript-abstract": "project description ('peripheral blood of human donors')",
+        "pride-record": "organismParts[0] = Neutrophil"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride-record",
+            "locator": "organismParts",
+            "value": "Neutrophil"
+          },
+          {
+            "source_id": "manuscript-abstract",
+            "locator": "project description",
+            "value": "peripheral blood of human donors"
+          }
+        ],
+        "chosen": "blood",
+        "rejected": [
+          {
+            "source_id": "pride-record",
+            "value": "Neutrophil"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The record's structured organismParts value is a submitter dropdown naming a cell type, not an anatomical part; the description places the cells in peripheral blood, so the tissue of origin is blood and Neutrophil moves to characteristics[cell type]."
+      }
+    },
+    {
+      "id": "cell-type",
+      "location": "characteristics[cell type] rows 1-10",
+      "value": "neutrophil",
+      "source_ids": [
+        "pride-record",
+        "manuscript-abstract",
+        "ols"
+      ],
+      "evidence": "Title ('Activity-Guided Identification of Pro-inflammatory Neutrophils...') and the record's structured organismParts value 'Neutrophil'; 'sdrf-tools verify CL:0000775 --label neutrophil' confirms CL:0000775 = neutrophil. The cells are purified blood neutrophils, not a cell line.",
+      "locators": {
+        "pride-record": "title, organismParts",
+        "manuscript-abstract": "title"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-10",
+      "value": "1, 2, 3 (batch 20260709) and 4, 5 (batch 20260806); CatG and dual share the replicate number of the same R token",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "Every run name ends in an 'R<n>' token (R1-R5); the numbering continues across the two preparation batches (01-03 -> 4-5), so the five tokens are five independent biological samples, each measured once per probe: CatG R1-R5 (rows 1,2,3,7,8) and dual R1-R5 (rows 4,5,6,9,10).",
+      "locators": {
+        "pride-files": "files[] names ...CatG_01_R1..., ...dual_01_R1..., ...CatG_pos_4_R4..., ...dual_pos_5_R5... (ten names)"
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-10",
+      "value": "cell",
+      "source_ids": [
+        "pride-record",
+        "manuscript-abstract"
+      ],
+      "evidence": "The analysed material is purified neutrophils (CL:0000775) from peripheral blood that were probed in suspension/culture and digested - single cells, not a tissue block, not a cell line, not a whole organism.",
+      "locators": {
+        "pride-record": "title, projectDescription",
+        "manuscript-abstract": "abstract"
+      }
+    },
+    {
+      "id": "probe-characteristic",
+      "location": "characteristics[probe] rows 1-10",
+      "value": "CatG (rows 1,2,3,7,8) / dual (rows 4,5,6,9,10)",
+      "source_ids": [
+        "pride-files",
+        "manuscript-abstract"
+      ],
+      "evidence": "The run names carry the tokens 'CatG' and 'dual'; the abstract states the study identifies activated neutrophils 'with Dual Enzyme- and Metabolite-Activatable Fluorescent Probes', i.e. the two tokens name the probe(s) applied to the cells (cathepsin-G-activatable probe vs dual-activatable probe). The exact probe chemistry is in the inaccessible paper, see uncertainties.",
+      "locators": {
+        "pride-files": "files[] names containing 'CatG' or 'dual'",
+        "manuscript-abstract": "abstract ('Dual Enzyme- and Metabolite-Activatable Fluorescent Probes')"
+      }
+    },
+    {
+      "id": "factor-probe",
+      "location": "factor value[probe] rows 1-10",
+      "value": "CatG (rows 1,2,3,7,8) / dual (rows 4,5,6,9,10)",
+      "source_ids": [
+        "pride-files",
+        "manuscript-abstract"
+      ],
+      "evidence": "The only variable that splits the ten runs is the probe: five biological replicates measured once with the CatG probe and once with the dual probe. Nothing else varies between the runs that is supported by a source, so this is the single factor value column.",
+      "locators": {
+        "pride-files": "files[] names",
+        "manuscript-abstract": "abstract"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-10",
+      "value": "deposited run base name without the .d suffix (e.g. 20260709_Paula_PMA_CatG_01_R1_s1-a6_1_11194)",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "Assay name is the build default: the file stem of each run; no run holds more than one assay, so nothing has to be overridden.",
+      "locators": {
+        "pride-files": "files[] entries of evidence/files.json"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-10",
+      "value": "the ten run files listed in evidence/files.json 'files' (e.g. 20260806_Paula_PMA_dual_pos_5_R5_s1-f3_1_11241.d)",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "The ten names are the run files of the deposit (the .d directories inside the deposited .d.zip archives); the other two deposited files (diann_2.6.1_neut_probes.zip, diann_2.6.1_howden_proteomes.zip) are search results, not runs.",
+      "locators": {
+        "pride-files": "files[] (10) vs other_files[] (2)"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-10",
+      "value": "v2.0.0",
+      "source_ids": [
+        "sdrf-spec"
+      ],
+      "evidence": "SDRF-Proteomics specification README.adoc declares ':spec-version: 2.0.0'; a new SDRF declares v2.0.0.",
+      "locators": {
+        "sdrf-spec": "spec/sdrf-proteomics/README.adoc :spec-version:"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] (five columns) rows 1-10",
+      "value": "NT=base;VV=v2.0.0 | NT=sample-metadata;VV=v2.0.0 | NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0 | NT=dia-acquisition;VV=v1.1.0",
+      "source_ids": [
+        "sdrf-spec"
+      ],
+      "evidence": "templates.yaml: base, sample-metadata and ms-proteomics latest = 2.0.0 (core templates declared at the released 2.0.0); human latest = 1.1.0 and dia-acquisition latest = 1.1.0. Selection: MS technology -> ms-proteomics; Homo sapiens -> human (mutually exclusive with vertebrates); data-independent acquisition -> dia-acquisition; no cell line, single cell, crosslinking, immunopeptidome, top-down or clinical arm.",
+      "locators": {
+        "sdrf-spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml (latest/versions per template)"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-10",
+      "value": "sdrf-tools v0.1.0",
+      "source_ids": [
+        "sdrf-spec"
+      ],
+      "evidence": "The table was produced by the installed sdrf-tools package; /opt/sdrf-skills/tools/__init__.py declares __version__ = '0.1.0', and build writes comment[sdrf template] and the column order.",
+      "locators": {
+        "sdrf-spec": "/opt/sdrf-skills/tools/__init__.py __version__"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-10",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": [
+        "pride-record",
+        "raw-bruker-dia",
+        "ols"
+      ],
+      "evidence": "The record's experimentTypes says 'Data-independent acquisition' (PRIDE:0000450, confirmed with 'sdrf-tools ols'), and 'sdrf-tools bruker-dia' reports 'acquisition: DIA, variable windows (diaPASEF)' for all ten analysis.tdf files, i.e. a diaPASEF DIA scheme (12 window groups x 2 windows).",
+      "locators": {
+        "pride-record": "experimentTypes[0]",
+        "raw-bruker-dia": "line 'acquisition:' of evidence/bruker-dia/bruker-dia_*.txt (10 files)"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-10",
+      "value": "NT=timsTOF SCP;AC=MS:1003231",
+      "source_ids": [
+        "raw-bruker-dia",
+        "raw-11242",
+        "pride-record",
+        "ols"
+      ],
+      "evidence": "RAW header: analysis.tdf GlobalMetadata of all ten runs gives InstrumentName 'timsTOF SCP' (InstrumentVendor Bruker) and 'sdrf-tools bruker-dia' prints 'instrument: timsTOF SCP' for each of the ten archives; the record's instruments field and the sampleProcessingProtocol ('timsTOF SCP (Bruker)') agree, and 'sdrf-tools verify MS:1003231 --label timsTOF SCP' confirms the accession. No disagreement between RAW, record and Methods statement.",
+      "locators": {
+        "raw-bruker-dia": "line 'instrument:' of evidence/bruker-dia/bruker-dia_*.txt (10 files)",
+        "raw-11242": "analysis.tdf GlobalMetadata InstrumentName",
+        "pride-record": "instruments[0], sampleProcessingProtocol",
+        "ols": "MS:1003231 = timsTOF SCP"
+      },
+      "scope": {
+        "column": "comment[instrument]",
+        "all_rows": true,
+        "expected_rows": 10,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-10",
+      "value": "NT=Trypsin/P;AC=MS:1001313",
+      "source_ids": [
+        "diann-neut-probes",
+        "ols"
+      ],
+      "evidence": "The deposited DIA-NN command line specifies '--cut K*,R* --missed-cleavages 2' and the log states 'In silico digest will involve cuts at K*,R*', i.e. cleavage after K or R even before proline = Trypsin/P (MS:1001313, confirmed with 'sdrf-tools verify'); 'sdrf-tools search-params' on the same log prints exactly this row. The record itself does not describe the digest (sdrf-tools reconcile MINOR cleavage_agent_unsupported), so the search output is the primary source.",
+      "locators": {
+        "diann-neut-probes": "report.log.txt line 9 (diann.exe command line) and line 24 ('cuts at K*,R*')"
+      },
+      "scope": {
+        "column": "comment[cleavage agent details]",
+        "all_rows": true,
+        "expected_rows": 10,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-10",
+      "value": "label free sample",
+      "source_ids": [
+        "pride-record",
+        "diann-neut-probes"
+      ],
+      "evidence": "Nothing in the record, the protocol or the DIA-NN run describes chemical labelling or multiplexing: the run has no channel definition, the report holds one quantification per run and the ten runs are separate injections, so the samples are label free (metadata accession MS:1002038).",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol (Evotips/Evosep One, no labelling step)",
+        "diann-neut-probes": "report.log.txt line 9 (no --channel/--plex arguments), report.stats.tsv"
+      }
+    },
+    {
+      "id": "fraction",
+      "location": "comment[fraction identifier] rows 1-10",
+      "value": "1",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "One .d per biological sample and probe; no fraction token in any run name and no repeat injection of the same sample, so each run is fraction 1 of its own sample.",
+      "locators": {
+        "pride-files": "files[] (ten names, no F<n>/fraction token)"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-10",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": [
+        "raw-11242",
+        "raw-bruker-dia",
+        "ols"
+      ],
+      "evidence": "Basis raw (neither the record nor the accessible abstract names an activation type). The deposited Bruker method of run 11242 (microTOFQImpacTemAcquisition.method) configures fragmentation only through collision-cell CID parameters: MSMSManual_ListCollisionEnergy, MSMSManual_ListFragmentationMode = 0 for every step, MSMS_BBCIDEnergyCollision/MSMS_ISCIDEnergy* and Transfer_ISCIDEnergy_Offset_Set; there is no HCD or ETD parameter set (MSMS_BBCIDSwitchActive = 0, MSMS_ISCIDSwitchActive = 0). 'sdrf-tools bruker-dia' confirms a collision-energy ramp of 24.4-48.2 eV across the 24 diaPASEF windows in all ten runs, i.e. precursor ions are fragmented by CID in the collision cell; MS:1000133 = collision-induced dissociation (verified with 'sdrf-tools verify').",
+      "locators": {
+        "raw-11242": "evidence/raw-11242/microTOFQImpacTemAcquisition.method lines 1677-1719 (ListCollisionEnergy, ListFragmentationMode, BBCID/ISCID energies)",
+        "raw-bruker-dia": "line 'collision energy:' of evidence/bruker-dia/bruker-dia_*.txt",
+        "ols": "MS:1000133"
+      },
+      "scope": {
+        "column": "comment[dissociation method]",
+        "all_rows": true,
+        "expected_rows": 10,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-10",
+      "value": "not available",
+      "source_ids": [
+        "diann-neut-probes"
+      ],
+      "evidence": "DIA-NN was run with '--individual-mass-acc'; the log states 'DIA-NN will automatically optimise the mass accuracy for each acquisition' and reports per-run optima ('Recommended MS1 mass accuracy setting: 13 ppm', 'Calibrating with mass accuracies 25 (MS1), 25 (MS2)'); report.stats.tsv gives per-run Median.Mass.Acc.MS1 1.8-2.4 ppm. No fixed precursor tolerance exists for this search, so no number is written; 'sdrf-tools search-params' on the same log prints the note 'mass accuracy was auto-optimised per run; the log carries no fixed tolerance'.",
+      "locators": {
+        "diann-neut-probes": "report.log.txt line 9 (--individual-mass-acc), line 31, per-run 'Recommended MS1 mass accuracy setting'; report.stats.tsv Median.Mass.Acc.* columns"
+      },
+      "scope": {
+        "column": "comment[precursor mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 10,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-10",
+      "value": "not available",
+      "source_ids": [
+        "diann-neut-probes"
+      ],
+      "evidence": "Same search as precursor-tolerance: the MS2 mass accuracy is calibrated per acquisition and reported as a per-run observed median (report.stats.tsv Median.Mass.Acc.MS2 ~4.3-4.8 ppm), not as a search setting, so no fragment tolerance value is written.",
+      "locators": {
+        "diann-neut-probes": "report.log.txt line 9 and 31; report.stats.tsv Median.Mass.Acc.MS2 column"
+      },
+      "scope": {
+        "column": "comment[fragment mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 10,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "modification-parameters",
+      "location": "comment[modification parameters] rows 1-10",
+      "value": "not available",
+      "source_ids": [
+        "diann-neut-probes"
+      ],
+      "evidence": "The DIA-NN command line carries no --fixed-mod and no --var-mod, and the library is 'D:\\predicted_libraries\\diann\\no_unimod4\\human_350_1200_7_35_nocarba.speclib' (no carbamidomethyl), so the search used no modification at all. SDRF has no reserved word for 'no modification searched', so the value is the permitted sentinel; the absence itself is recorded here and in limitations.",
+      "locators": {
+        "diann-neut-probes": "report.log.txt line 9 (full diann.exe command line, no modification flag), line 34 (library path '_nocarba')"
+      },
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 10,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "prep-batch-20260709",
+      "location": "comment[sample preparation batch] rows 1-6",
+      "value": "20260709",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "The first six run names share the prefix '20260709_'; the date-like prefix is the only batch marker in the deposit and is kept verbatim rather than interpreted further.",
+      "locators": {
+        "pride-files": "files[] names 20260709_Paula_PMA_{CatG_01_R1,CatG_02_R2,CatG_03_R3,dual_01_R1,dual_02_R2,dual_03_R3}_*"
+      },
+      "scope": {
+        "column": "comment[sample preparation batch]",
+        "runs": [
+          {
+            "data_file": "20260709_Paula_PMA_CatG_01_R1_s1-a6_1_11194.d"
+          },
+          {
+            "data_file": "20260709_Paula_PMA_CatG_02_R2_s1-a7_1_11195.d"
+          },
+          {
+            "data_file": "20260709_Paula_PMA_CatG_03_R3_s1-a8_1_11196.d"
+          },
+          {
+            "data_file": "20260709_Paula_PMA_dual_01_R1_s1-a3_1_11191.d"
+          },
+          {
+            "data_file": "20260709_Paula_PMA_dual_02_R2_s1-a4_1_11192.d"
+          },
+          {
+            "data_file": "20260709_Paula_PMA_dual_03_R3_s1-a5_1_11193.d"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "prep-batch-20260806",
+      "location": "comment[sample preparation batch] rows 7-10",
+      "value": "20260806",
+      "source_ids": [
+        "pride-files",
+        "raw-11242"
+      ],
+      "evidence": "The last four run names share the prefix '20260806_' and the extra token 'pos'; the prefix is kept verbatim as the batch identifier. SampleInfo.xml of run 11242 shows the acquisition path '20260806_Gabriela_depth_neutrophils\\input\\...', so this prefix is a project/preparation folder, not an acquisition date (the same run was acquired 2026-08-12, see limitations).",
+      "locators": {
+        "pride-files": "files[] names 20260806_Paula_PMA_{CatG_pos_4_R4,CatG_pos_5_R5,dual_pos_4_R4,dual_pos_5_R5}_*",
+        "raw-11242": "SampleInfo.xml DataPath element"
+      },
+      "scope": {
+        "column": "comment[sample preparation batch]",
+        "runs": [
+          {
+            "data_file": "20260806_Paula_PMA_CatG_pos_4_R4_s1-f2_1_11240.d"
+          },
+          {
+            "data_file": "20260806_Paula_PMA_CatG_pos_5_R5_s1-f4_1_11242.d"
+          },
+          {
+            "data_file": "20260806_Paula_PMA_dual_pos_4_R4_s1-f1_1_11239.d"
+          },
+          {
+            "data_file": "20260806_Paula_PMA_dual_pos_5_R5_s1-f3_1_11241.d"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "scan-window-lower",
+      "location": "comment[scan window lower limit] rows 1-10",
+      "value": "301.84",
+      "source_ids": [
+        "raw-bruker-dia"
+      ],
+      "evidence": "'sdrf-tools bruker-dia' reads DiaFrameMsMsWindows of each analysis.tdf and reports 'm/z coverage: 301.84 - 1199.55' for all ten runs (lowest isolation_mz - width/2 = 301.84), identical in both preparation batches; the widest low-m/z window (1100.51 +/- 198.07/2 -> 1011.5-1200.5 area grouped with 612.07) is why the coverage starts below the 400 m/z of the DIAParameters.txt draft scheme.",
+      "locators": {
+        "raw-bruker-dia": "line 'm/z coverage:' of evidence/bruker-dia/bruker-dia_*.txt (10 files, identical)"
+      },
+      "scope": {
+        "column": "comment[scan window lower limit]",
+        "all_rows": true,
+        "expected_rows": 10,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "scan-window-upper",
+      "location": "comment[scan window upper limit] rows 1-10",
+      "value": "1199.55",
+      "source_ids": [
+        "raw-bruker-dia"
+      ],
+      "evidence": "Same measurement: highest isolation_mz + width/2 over the 24 windows of each run = 1199.55 m/z, identical for all ten runs.",
+      "locators": {
+        "raw-bruker-dia": "line 'm/z coverage:' of evidence/bruker-dia/bruker-dia_*.txt"
+      },
+      "scope": {
+        "column": "comment[scan window upper limit]",
+        "all_rows": true,
+        "expected_rows": 10,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "isolation-window-width",
+      "location": "comment[isolation window width] rows 1-10",
+      "value": "not available",
+      "source_ids": [
+        "raw-bruker-dia"
+      ],
+      "evidence": "The measured diaPASEF scheme has 24 windows in 12 groups with 24 distinct widths between 17.03 and 198.07 m/z (e.g. 198.07 for the 1100.51 window next to 19.47 for 612.07 in the same group). The column takes a single scalar, so no number is correct; 'sdrf-tools bruker-dia' prints 'comment[isolation window width] -> not available' and the measured table is in the report.",
+      "locators": {
+        "raw-bruker-dia": "window tables and the closing note of evidence/bruker-dia/bruker-dia_*.txt"
+      },
+      "scope": {
+        "column": "comment[isolation window width]",
+        "all_rows": true,
+        "expected_rows": 10,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-10",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "sdrf-spec"
+      ],
+      "evidence": "build fills technology type from the templates passed: the base/sample-metadata layer defines this fixed value for an MS proteomics experiment.",
+      "locators": {
+        "sdrf-spec": "spec/sdrf-proteomics/sdrf-templates/base, sample-metadata, ms-proteomics"
+      }
+    }
+  ],
+  "limitations": [
+    "Full text and supporting information of the publication (DOI 10.1021/jacs.6c17455, PMID 42913587) could not be read: Europe PMC reports no PMCID, no OA copy and no supplementary files; pubs.acs.org returned HTTP 403 for the article and ja6c17455_si_001.pdf; the only green OA copy (research.ed.ac.uk/files/693586150/...pdf) is behind Cloudflare 403 for direct fetch and for every text-extraction proxy tried; Wayback has no snapshot and the ChemRxiv preprint DOI is blocked the same way. Only the abstract (evidence/manuscript.txt) and the PRIDE record were available, so no sample-preparation method, incubation times, donor information or probe chemistry could be taken from the paper.",
+    "'PMA' is part of all ten deposited run names ('Paula_PMA_...') but no accessible source defines it. Since it does not split the runs it is not encoded as characteristics[treatment]; the token is preserved in source name.",
+    "The token 'pos' distinguishes the four 20260806 runs (CatG_pos / dual_pos) from the six 20260709 runs, but no accessible source explains it (it could be a probe/sorting variant, a control, or a preparation folder marker; SampleInfo.xml shows the folder '20260806_Gabriela_depth_neutrophils\\input'). It is preserved in source name and in comment[sample preparation batch] and is listed as an uncertainty.",
+    "comment[modification parameters] is 'not available' because the deposited search used no modification at all (no --fixed-mod/--var-mod in the DIA-NN command line; library '..._nocarba.speclib'). SDRF 2.0.0 has no reserved word for 'no modification searched', so the absence cannot be stated in the cell; it is recorded in the manifest claim 'modification-parameters'.",
+    "comment[precursor mass tolerance] and comment[fragment mass tolerance] are 'not available' because DIA-NN determines the mass accuracy per acquisition (--individual-mass-acc; the log reports per-run optima of 13-17 ppm MS1 and observed MS2 medians ~4.3-4.8 ppm) and no fixed tolerance was set. Consequence: 'parse_sdrf convert-openms -t2' aborts with 'ValueError: Error: Cannot read precursor mass tolerance: not available' - a converter limitation, not a wrong value.",
+    "comment[dissociation method] is CID inferred from the deposited Bruker method and the collision-energy ramp: no accessible source states an activation type, and microTOFQImpacTemAcquisition.method encodes the fragmentation mode as the integer MSMSManual_ListFragmentationMode = 0 without a legend.",
+    "comment[acquisition date] is left out of the table: analysis.tdf GlobalMetadata carries AcquisitionDateTime only for run 11242 (2026-08-12T19:06:47.661+01:00); the other nine analysis.tdf files were only read through 'sdrf-tools bruker-dia', which reports instrument, windows and collision energy but not the acquisition timestamp. The date prefixes in the run names are preparation/project folder names (SampleInfo.xml), not acquisition days.",
+    "Donor health status is not stated: the description says 'peripheral blood of human donors' while the title speaks of 'pro-inflammatory neutrophils'. characteristics[disease], [age], [sex], [ancestry category] and [individual] are therefore 'not available'.",
+    "Run 20260806_Paula_PMA_CatG_pos_5_R5_s1-f4_1_11242.d was acquired (analysis.tdf holds 12 window groups, ClosedProperly = 1) but the deposited DIA-NN report identifies 0 precursors in it (evidence/diann-neut-probes/report.stats.tsv); the row is kept because the run is in the deposit.",
+    "The deposit holds two DIA-NN result archives; only diann_2.6.1_neut_probes.zip concerns these ten runs (diann_2.6.1_howden_proteomes.zip is a different 'howden_human_bulk' analysis). All search settings are cited from the neut_probes log.",
+    "sdrf-tools reconcile reports one MINOR item: cleavage_agent_unsupported - the record does not describe the digest, so Trypsin/P rests on the deposited DIA-NN search output (--cut K*,R*).",
+    "parse_sdrf warns that comment[technical replicate] is missing. SDRF 2.0.0 forbids writing a placeholder 1 and the deposit gives one injection per sample, so the column is left out rather than filled."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[dissociation method]",
+      "reason": "No source states the activation type. CID is inferred from the Bruker method (only collision-cell CID energy parameters; MSMSManual_ListFragmentationMode = 0 for all steps, no HCD/ETD active) and from the 24.4-48.2 eV collision-energy ramp read from analysis.tdf; the integer fragmentation mode has no legend in the deposited files.",
+      "candidate_sources": [
+        "paper Methods of DOI 10.1021/jacs.6c17455 (inaccessible)",
+        "a vendor method legend for MSMSManual_ListFragmentationMode",
+        "the timsTOF instrument method PDF from Bruker"
+      ]
+    },
+    {
+      "column": "comment[modification parameters]",
+      "reason": "'not available' stands for 'no modification searched', read from the DIA-NN command line (no --fixed-mod/--var-mod) and the library name '..._nocarba.speclib'. A reader who expects a fixed carbamidomethyl must know the search assumed none; SDRF has no reserved word for it.",
+      "candidate_sources": [
+        "diann-neut-probes (report.log.txt line 9 and 34)",
+        "the sample preparation method in the paper (inaccessible)"
+      ]
+    },
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "The 1-5 numbering is taken from the R<n> tokens and from the continuation 01-03 -> 4-5. Whether R4/R5 are new donors or further cultures from the same donors as R1-R3 is not stated anywhere accessible.",
+      "candidate_sources": [
+        "paper Methods (donor numbers, inaccesssible)",
+        "BioSamples records for PXD082859 (none linked)"
+      ]
+    },
+    {
+      "column": "characteristics[probe]",
+      "reason": "The 'CatG' / 'dual' tokens are read as the two probe conditions because the abstract describes 'Dual Enzyme- and Metabolite-Activatable Fluorescent Probes'; which probe chemistry each token denotes, and whether the probe is the compared variable or only a detection reagent, is stated only in the paper.",
+      "candidate_sources": [
+        "paper Results/Methods (inaccessible)",
+        "supporting information ja6c17455_si_001.pdf (HTTP 403)"
+      ]
+    },
+    {
+      "column": "source name",
+      "reason": "Contains the unexplained token 'pos' for the four 20260806 runs; the name keeps it so nothing is lost, but its meaning (condition, sorting, control, folder marker) is unknown.",
+      "candidate_sources": [
+        "paper Methods (inaccessible)",
+        "SampleInfo.xml / HyStarMetadata.xml of the 20260806 runs (folder '20260806_Gabriela_depth_neutrophils\\input')"
+      ]
+    },
+    {
+      "column": "comment[sample preparation batch]",
+      "reason": "The date-like prefixes 20260709 / 20260806 are used as batch identifiers, but SampleInfo.xml shows the prefix is also a project folder name ('20260806_Gabriela_depth_neutrophils') and run 11242 was acquired on 2026-08-12, so the prefix may not be the preparation day.",
+      "candidate_sources": [
+        "analysis.tdf AcquisitionDateTime of the other nine runs",
+        "paper Methods (inaccessible)"
+      ]
+    }
+  ]
+}

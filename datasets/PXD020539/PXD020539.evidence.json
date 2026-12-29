@@ -1,0 +1,717 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD020539.sdrf.tsv",
+ "dataset": "PXD020539",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD020539 (local copy: evidence/pride.json); raw file list https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD020539/files (local copy: evidence/files_all_raw.json)"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "Felipe Cabral-Miranda et al, EMBO J 2022;41:e111952, doi:10.15252/embj.2022111952, PMC9670206 (local text: evidence/manuscript.txt)"
+  },
+  {
+   "id": "msf-workflow",
+   "kind": "search-output",
+   "location": "evidence/msf_workflow_params.json - Workflows.WorkflowXML of the four deposited .msf files (20190303/20190304/20190306/20190307 ...TMT11_.msf), read through a ranged SQLite page walk"
+  },
+  {
+   "id": "msf-design",
+   "kind": "search-output",
+   "location": "evidence/channel_map.json - AnalysisDefinitionXML of the four deposited .msf files (SampleFileSetNumber, Sample/@QuanChannelId, Sample/@SampleType, factor Treatment/Months/Mouse); the File/@FractionNumber of the same design is not part of this extract"
+  },
+  {
+   "id": "xlsx",
+   "kind": "supplementary",
+   "location": "evidence/UPR_XBP1s_aging_proteomics_quantification.xlsx - deposited PRIDE supplementary workbook, channel columns of the quantification sheet (F<plex>: <channel>, Sample|Control, <group>, <age>, <sample id>)"
+  },
+  {
+   "id": "raw-qc",
+   "kind": "raw-file",
+   "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD020539 - header scan of the 48 deposited .raw files; the per-file prideQC summary is the 'Raw-file QC comparison (prideQC)' section of PXD020539.checks.md (48/48 data files QC'd, no SDRF value contradicted)"
+  },
+  {
+   "id": "unimod",
+   "kind": "ontology",
+   "location": "https://www.unimod.org/obo/unimod.obo"
+  },
+  {
+   "id": "pride-ontology",
+   "kind": "ontology",
+   "location": "PRIDE ontology; PRIDE:0000599 Iodoacetamide (IAA) and PRIDE:0000609 Tris(2-carboxyethyl)phosphine (TCEP), checked with sdrf-tools verify / sdrf-tools ols --ontology pride"
+  },
+  {
+   "id": "efo",
+   "kind": "ontology",
+   "location": "EFO:0001272 adult (https://www.ebi.ac.uk/ols4/ontologies/efo), checked with sdrf-tools verify EFO:0001272"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc and TERMS.tsv (SDRF 2.0.0, ms-proteomics 2.0.0, vertebrates 1.1.0)"
+  },
+  {
+   "id": "sdrf-tools",
+   "kind": "code-repository",
+   "location": "/opt/sdrf-skills (sdrf-tools build/validate wrapper; sdrf-pipelines 2.0.0)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "source_name",
+   "location": "source name, rows 1-528",
+   "value": "one source name per biological sample: '<group>_<age>M_<mouse id>' for each of the 33 animals (e.g. non-Tg_3M_1-Hipp, AAV-mock_18M_9126) and reference_pool_plex1..reference_pool_plex4 for the four pooled-reference channels",
+   "source_ids": [
+    "msf-design",
+    "xlsx",
+    "spec"
+   ],
+   "evidence": "The deposited design names every channel of every file set (Sample/@SampleType plus the factor values Treatment, Months and Mouse) and the deposited workbook names the same samples in its channel columns, so the mouse ID is the biological sample. The seven animals labelled in two plexes (1-Hipp, 2-Hipp, 9-Hipp, 11F, 13F, 26F, 27F) therefore carry ONE source name each, which is why the earlier '_plex<n>' suffix on study samples was dropped; the plex of a row is still recorded per file in comment[sample preparation batch]. Counting source names now gives the animals the paper counts (3M non-Tg 4 / XBP1s-Tg 4, 12M 3 / 4, 18M 4 / 4, AAV-mock 5, AAV-XBP1s 5). The pooled reference - the paper's 'common pooled sample', deposited as the Control/ref channel of every plex - keeps one name per plex because a single name would repeat (source name, comment[label]=TMT126, comment[fraction identifier]) four times and the separating comment[technical replicate] column cannot be written for this design (see limitations): the structure rules require it to be constant within a data file and to run 1..n per source, which no plex assignment can satisfy when the reference spans all four plexes and the animals span arbitrary subsets of them.",
+   "locators": {
+    "msf-design": "AnalysisDefinitionXML: Sample/@SampleType=Sample|Control and factor values Treatment/Months/Mouse per QuanChannelId, SampleFileSetNumber 1-4 (e.g. plex1 127N = non-Tg/3/1-Hipp, plex3 128C = non-Tg/3/1-Hipp, plex1-4 126 = ref/0/ref)",
+    "xlsx": "quantification sheet header: 'F1: 127N, Sample, non-Tg, 3, 1-Hipp' ... 'F4: 131C, Sample, AAV-XBP1s, 18, 9109'",
+    "spec": "README.adoc, Uniqueness constraints: one source name per biological sample; runs differ by assay name, comment[data file] and the replicate columns"
+   }
+  },
+  {
+   "id": "sample_type",
+   "location": "characteristics[sample type], rows 1-528",
+   "value": "study sample for the 480 study-sample rows; reference for the 48 pooled-reference rows",
+   "source_ids": [
+    "msf-design",
+    "xlsx"
+   ],
+   "evidence": "The deposited design marks the TMT126 channel of every plex as Control and the other ten channels as Sample; the workbook header gives the same Sample/Control split. PRIDE:0000895 has no narrower child that the deposit or the paper uses, so the default 'study sample' applies to the ten channels and 'reference' to the pooled channel.",
+   "locators": {
+    "msf-design": "Sample/@SampleType: Control on QuanChannelId 1 (126) of every file set; Sample on 2-11",
+    "xlsx": "header columns 'F1: 126, Control, ref, 0, ref' vs 'F1: 127N, Sample, non-Tg, 3, 1-Hipp'"
+   }
+  },
+  {
+   "id": "organism",
+   "location": "characteristics[organism], rows 1-528",
+   "value": "Mus musculus",
+   "source_ids": [
+    "paper",
+    "pride",
+    "msf-workflow"
+   ],
+   "evidence": "The paper's proteomics Methods work on mouse hippocampus; the PRIDE record gives Mus musculus as species and the search database in the deposited workflow is 'Mus musculus (SwissProt TaxID=10090).fasta'.",
+   "locators": {
+    "paper": "Materials and Methods, Quantitative proteomic analysis: 'The hippocampi of male mice transgenic, nontransgenic, or transduced with AAV2 (Mock or XBP1s) were homogenized in TEN buffer'",
+    "pride": "project organism = Mus musculus",
+    "msf-workflow": "IseNode FastaDatabase = Mus musculus (SwissProt TaxID=10090).fasta"
+   }
+  },
+  {
+   "id": "organism_part",
+   "location": "characteristics[organism part], rows 1-528",
+   "value": "hippocampus",
+   "source_ids": [
+    "paper",
+    "xlsx"
+   ],
+   "evidence": "The paper dissects hippocampus for the proteomics and the deposited supplementary workbook is titled 'UPR_XBP1s_aging_proteomics_quantification' of hippocampal samples; the design has no other tissue.",
+   "locators": {
+    "paper": "Abstract: 'Proteomic profiling of hippocampal tissue showed that XBP1 ...'; Methods: 'The hippocampi of male mice ... were homogenized'",
+    "xlsx": "workbook title and sheet naming of the hippocampal proteomics quantification"
+   }
+  },
+  {
+   "id": "material_type",
+   "location": "characteristics[material type], rows 1-528",
+   "value": "tissue",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Dissected hippocampal tissue was homogenized for the proteomic samples; no cell line or single-cell preparation is involved.",
+   "locators": {
+    "paper": "Materials and Methods: 'The hippocampi of male mice ... were homogenized in TEN buffer'"
+   }
+  },
+  {
+   "id": "disease",
+   "location": "characteristics[disease], rows 1-528",
+   "value": "normal",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "The animals are an aging series of wild-type, TgXBP1s and AAV-injected mice; the paper describes no disease model or pathological diagnosis for the donors, so the samples are healthy/normal.",
+   "locators": {
+    "paper": "Animals: 'C57BL/6 mice were employed ... Cohorts of aged, middle-aged, and young animals were directly obtained from the Jackson's Laboratory'"
+   }
+  },
+  {
+   "id": "sex",
+   "location": "characteristics[sex], rows 1-528",
+   "value": "male",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "The proteomic samples are explicitly male: the proteomics Methods use hippocampi of male mice, and the AAV arm used only males.",
+   "locators": {
+    "paper": "Quantitative proteomic analysis: 'The hippocampi of male mice transgenic, nontransgenic, or transduced with AAV2 (Mock or XBP1s)'; Behavioral assessment design: 'For AAV-based experiments, only males were used'"
+   }
+  },
+  {
+   "id": "strain",
+   "location": "characteristics[strain or breed], rows 1-528",
+   "value": "C57BL/6",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "The mouse colony is C57BL/6, the transgenic lines are maintained on that background. TERMS.tsv declares strain or breed as free text, so no accession is attached.",
+   "locators": {
+    "paper": "Animals: 'C57BL/6 mice were employed ... Different colonies of transgenic mice were generated in house (all in the C57BL/6 background)'"
+   }
+  },
+  {
+   "id": "age",
+   "location": "characteristics[age], rows 1-528",
+   "value": "3M / 12M / 18M (from the deposited design factor Months); 'not available' on the 48 pooled-reference rows, which mix all ages",
+   "source_ids": [
+    "msf-design",
+    "paper"
+   ],
+   "evidence": "The deposited PD design carries the age of every channel as the factor Months (3, 12, 18; 0 on the pooled reference channel). The paper describes the same cohorts as young (3-6 months), middle-aged (12-14 months) and aged (18-20 months); the deposit's exact months are used per sample and the pooled reference has no single age.",
+   "locators": {
+    "msf-design": "factor Months per channel: 3, 12, 18 and 0 (ref)",
+    "paper": "Results: 'we assessed young (3-6 months old), middle-aged (12-14 months old), and aged (18-20 months old) mice'"
+   }
+  },
+  {
+   "id": "developmental_stage",
+   "location": "characteristics[developmental stage], rows 1-528",
+   "value": "adult",
+   "source_ids": [
+    "paper",
+    "efo"
+   ],
+   "evidence": "Every animal is a 3, 12 or 18 month old adult mouse (sexually mature, full growth), so EFO:0001272 adult holds for all rows; the age detail is in characteristics[age].",
+   "locators": {
+    "paper": "Stereotaxic injections: 'Young (3-month-old), middle-aged (12 month-old), and aged (18 month-old) mice'",
+    "efo": "EFO:0001272 'adult' - a maturity quality inhering in an individual by virtue of the individual having attained sexual maturity and full growth"
+   }
+  },
+  {
+   "id": "cell_type",
+   "location": "characteristics[cell type], rows 1-528",
+   "value": "not applicable",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "The samples are bulk hippocampal tissue, not sorted cells, so no cell type is annotated; the reserved word states that rather than leaving the recommended column out.",
+   "locators": {
+    "paper": "Materials and Methods: whole hippocampi were dissected and homogenized"
+   }
+  },
+  {
+   "id": "genotype",
+   "location": "characteristics[genotype], rows 1-528",
+   "value": "wild type (non-Tg, AAV-mock, AAV-XBP1s rows) / Xbp1s transgenic (XBP1s-Tg rows) / not applicable (pooled reference)",
+   "source_ids": [
+    "paper",
+    "msf-design"
+   ],
+   "evidence": "The paper compares TgXBP1s mice with non-transgenic littermates, and treats aged wild-type animals with AAV2-Mock or AAV2-XBP1s; the deposited design's Treatment factor separates the same groups. The pooled reference is a mixture and carries no genotype.",
+   "locators": {
+    "paper": "Results: TgXBP1s under the PrP promoter vs Non-Tg littermates; AAV arm: AAV2-Mock vs AAV2-XBP1s in aged mice",
+    "msf-design": "factor Treatment = non-Tg | XBP1s-Tg | AAV-mock | AAV-XBP1s | ref"
+   }
+  },
+  {
+   "id": "treatment_char",
+   "location": "characteristics[treatment], rows 1-528",
+   "value": "non-Tg / XBP1s-Tg / AAV-mock / AAV-XBP1s / reference",
+   "source_ids": [
+    "msf-design",
+    "paper"
+   ],
+   "evidence": "The group labels are the deposited design's factor Treatment, mapped to the paper's arms: non-transgenic littermates, TgXBP1s, AAV2-Mock-injected aged wild type, AAV2-XBP1s-injected aged wild type, and the pooled reference. No EFO or NCIT term names these genotypes or viral-vector interventions, so the labels are free text (parse_sdrf reports them as unresolved terms).",
+   "locators": {
+    "msf-design": "factor Treatment per channel",
+    "paper": "Animals / Stereotaxic injections and Results: TgXBP1s vs Non-Tg; AAV2-Mock vs AAV2-XBP1s in aged WT mice"
+   }
+  },
+  {
+   "id": "bio_rep",
+   "location": "characteristics[biological replicate], rows 1-528",
+   "value": "1..n within each (treatment, age) group of distinct animals (4-5 animals per group); 'pooled' on the 48 pooled-reference rows",
+   "source_ids": [
+    "msf-design",
+    "xlsx"
+   ],
+   "evidence": "Biological replicates are counted over the distinct mouse IDs of the deposited design, per group: non-Tg 3M 1-4, XBP1s-Tg 3M 1-4, non-Tg 12M 1-3, XBP1s-Tg 12M 1-4, non-Tg 18M 1-4, XBP1s-Tg 18M 1-4, AAV-mock 1-5, AAV-XBP1s 1-5. The pooled reference is one pooled material, not a replicate, so it carries 'pooled'. The four AAV arms follow the deposit: the design assigns five AAV-Mock animals (9126-9130) and five AAV-XBP1s animals (9105-9109), while the paper reports AAV-Mock n = 4 and AAV-XBP1s n = 5; the deposit's five mock channels are kept because dropping one would leave the 11-plex design incomplete, and the disagreement is recorded under uncertainties.",
+   "locators": {
+    "msf-design": "factor Mouse per channel of each file set",
+    "xlsx": "sample IDs per F<n> channel column"
+   }
+  },
+  {
+   "id": "pooled_sample",
+   "location": "characteristics[pooled sample], rows 1-528",
+   "value": "pooled on the 48 TMT126 channels; not pooled on the 480 study-sample rows",
+   "source_ids": [
+    "paper",
+    "msf-design"
+   ],
+   "evidence": "The paper states that each TMT set was normalised to a common pooled sample; the deposited design makes that pooled sample the Control (126) channel of all four plexes.",
+   "locators": {
+    "paper": "Quantitative proteomic analysis: 'TMT ratios for each identified protein were calculated in reference to a common pooled sample'",
+    "msf-design": "Sample/@SampleType=Control on QuanChannelId 1 of every file set, Treatment=ref, Months=0"
+   }
+  },
+  {
+   "id": "assay_name",
+   "location": "assay name, rows 1-528",
+   "value": "the stem of comment[data file] for every row",
+   "source_ids": [
+    "spec",
+    "pride"
+   ],
+   "evidence": "One assay per injection: the eleven channels of a multiplexed file share the assay name and are told apart by comment[label] (spec, Uniqueness constraints). The stems come from the 48 deposited .raw file names.",
+   "locators": {
+    "spec": "README.adoc, Uniqueness constraints and comment[label]",
+    "pride": "48 .raw file names in the deposit file list"
+   }
+  },
+  {
+   "id": "technology_type",
+   "location": "technology type, rows 1-528",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Fixed value of the ms-proteomics template for MS-based proteomics data; the file declares ms-proteomics v2.0.0.",
+   "locators": {
+    "spec": "TERMS.tsv / ms-proteomics template: technology type is fixed to 'proteomic profiling by mass spectrometry'"
+   }
+  },
+  {
+   "id": "data_file",
+   "location": "comment[data file], rows 1-528",
+   "value": "the 48 deposited .raw file names, twelve MudPIT fractions per plex",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Every comment[data file] value is a name from the deposit's file list (48 .raw, plus four .msf and one .xlsx that are not acquisition files).",
+   "locators": {
+    "pride": "projects/PXD020539/files: 48 .raw files named 20190303/04/06/07_CPS-Hetz-Tg_AAV-aged-Run<n>-TMT11_<step>.raw"
+   }
+  },
+  {
+   "id": "sdrf_version",
+   "location": "comment[sdrf version], rows 1-528",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The file follows SDRF specification 2.0.0: the core templates are 2.0.0 and the technology template is ms-proteomics 2.0.0.",
+   "locators": {
+    "spec": "README.adoc: 'The core templates base, sample-metadata and ms-proteomics are now version 2.0.0'"
+   }
+  },
+  {
+   "id": "sdrf_template",
+   "location": "comment[sdrf template], rows 1-528",
+   "value": "NT=ms-proteomics;VV=v2.0.0 and NT=vertebrates;VV=v1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The technology template (ms-proteomics) and the organism template (vertebrates, for a non-human vertebrate) are declared, one column each; base and sample-metadata are implied and are not listed, as the specification requires.",
+   "locators": {
+    "spec": "README.adoc: 'A file declares its technology template and each sample and experiment template it follows ... while base and sample-metadata are implied and are not listed'; vertebrates v1.1.0"
+   }
+  },
+  {
+   "id": "annotation_tool",
+   "location": "comment[sdrf annotation tool], rows 1-528",
+   "value": "NT=sdrf-tools;VV=v2.0.0",
+   "source_ids": [
+    "sdrf-tools"
+   ],
+   "evidence": "The table was written by sdrf-tools build on top of sdrf-pipelines 2.0.0; the tool version string is the installed sdrf-pipelines release the templates come from.",
+   "locators": {
+    "sdrf-tools": "sdrf-tools build ... ; sdrf-pipelines __version__ = 2.0.0"
+   }
+  },
+  {
+   "id": "acquisition_method",
+   "location": "comment[proteomics data acquisition method], rows 1-528",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "paper",
+    "raw-qc"
+   ],
+   "evidence": "The paper states data-dependent acquisition of MS/MS spectra; the raw-file QC infers DDA for 41 of 48 runs (the export marks that inference as not for write-back, so the paper is the direct evidence).",
+   "locators": {
+    "paper": "Quantitative proteomic analysis: 'Data-dependent acquisition of MS/MS spectra was performed with the following settings'",
+    "raw-qc": "acquisition method: Data-dependent acquisition, 41/48 runs (inferred)"
+   }
+  },
+  {
+   "id": "instrument",
+   "location": "comment[instrument], rows 1-528",
+   "value": "NT=Q Exactive HF;AC=MS:1002523",
+   "source_ids": [
+    "raw-qc",
+    "pride",
+    "paper"
+   ],
+   "evidence": "All 48 raw headers report the model Q Exactive HF Orbitrap (observed, outranks the record), the PRIDE record says Q Exactive HF and the paper says Q-Exactive HF - the same Thermo model, written as MS:1002523.",
+   "locators": {
+    "raw-qc": "instrument model: Q Exactive HF Orbitrap, 48/48 (observed)",
+    "pride": "instrument = Q Exactive HF",
+    "paper": "Quantitative proteomic analysis: 'performed using a Q-Exactive HF mass spectrometer equipped with an Ultimate 3000 nLC 1000'"
+   }
+  },
+  {
+   "id": "enzyme",
+   "location": "comment[cleavage agent details], rows 1-528",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "msf-workflow",
+    "paper"
+   ],
+   "evidence": "The deposited Proteome Discoverer workflow (all four .msf files) searches with Enzyme 'Trypsin (Full)', cleavage sites KR, cleavage inhibitor P, specific at both ends; the paper states trypsin cleavage with at most 2 missed cleavages.",
+   "locators": {
+    "msf-workflow": "IseNode Enzyme='Trypsin (Full)', CleavageSites=KR, CleavageInhibitors=P, CleavageSpecificity=SpecificAtBothEnds, MaxMissedCleavages=2",
+    "paper": "Data availability: 'trypsin cleavage (maximum 2 missed cleavage events)'"
+   }
+  },
+  {
+   "id": "label",
+   "location": "comment[label], rows 1-528",
+   "value": "one bare channel per row: TMT126, TMT127N, TMT127C, TMT128N, TMT128C, TMT129N, TMT129C, TMT130N, TMT130C, TMT131N, TMT131C",
+   "source_ids": [
+    "msf-design",
+    "xlsx"
+   ],
+   "evidence": "The label of each row is the channel the deposited design assigns to that sample: the quantification method 'TMT-11plex_Lot-TG266999_20181114' lists the eleven channels and Sample/@QuanChannelId points 2-11 at 127N..131C and 1 at 126, and the workbook's channel columns name the same channel for the same mouse. The plex itself is not a label, so the values are the bare channels.",
+   "locators": {
+    "msf-design": "QuanMethod 'TMT-11plex_Lot-TG266999_20181114' channel list 126,127N,...,131C with Sample/@QuanChannelId per sample",
+    "xlsx": "per-plex channel columns 'F1: 127N ...', 'F2: 128C ...'"
+   }
+  },
+  {
+   "id": "fraction",
+   "location": "comment[fraction identifier], rows 1-528",
+   "value": "1..12, the MudPIT step of the data file (0C1=1 ... 90C10=10, 100C11=11, 90C10B12=12)",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Every deposited file name ends in the MudPIT step it was acquired at (0C1, 10C2, ... 90C10, then 100C11 and the final 90C10B12), and the paper performs sequential injections of 0, 10, ... , 100% buffer C followed by a final step of 90% buffer C / 10% buffer B, i.e. 100% C is step 11 and the 90C/10B wash is step 12. File-name step and paper order agree, so the step number is the fraction identifier. An earlier round wrote the order of the Proteome Discoverer File/@FractionNumber instead, which put 90C10B12 at 11 and 100C11 at 12; that extract is not part of the shipped evidence and contradicted both the file names and the paper, so it is not used.",
+   "locators": {
+    "pride": "48 .raw file names: 2019030<n>_CPS-Hetz-Tg_AAV-aged-Run<n>-TMT11_{0C1,10C2,...,90C10,100C11,90C10B12}.raw",
+    "paper": "Quantitative proteomic analysis: 'MudPIT experiments were performed by 10 ll sequential injections of 0, 10, 20, 30, . . ., 100% buffer C (500 mM ammonium acetate in buffer A) and a final step of 90% buffer C/10% buffer B'"
+   }
+  },
+  {
+   "id": "dissociation",
+   "location": "comment[dissociation method], rows 1-528",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "raw-qc",
+    "paper"
+   ],
+   "evidence": "44 of 48 raw headers name beam-type collision-induced dissociation (MS:1000422) as the activation; the paper describes higher-energy collisional dissociation (HCD), which is beam-type CID in the PSI-MS vocabulary.",
+   "locators": {
+    "raw-qc": "dissociation: beam-type collision-induced dissociation (MS:1000422), 44/48 runs (observed)",
+    "paper": "Quantitative proteomic analysis: 'The top 15 peaks for each full scan were fragmented by higher energy collisional dissociation (HCD)'"
+   }
+  },
+  {
+   "id": "collision_energy",
+   "location": "comment[collision energy], rows 1-528",
+   "value": "38 NCE",
+   "source_ids": [
+    "raw-qc",
+    "paper"
+   ],
+   "evidence": "The raw headers report 38 eV collision energy for 44 of 48 runs and the paper states a normalized collision energy of 38%.",
+   "locators": {
+    "raw-qc": "collision energy: 38 eV, 44/48 runs (observed)",
+    "paper": "'using a normalized collision energy of 38%'"
+   }
+  },
+  {
+   "id": "precursor_tolerance",
+   "location": "comment[precursor mass tolerance], rows 1-528",
+   "value": "20 ppm",
+   "source_ids": [
+    "msf-workflow",
+    "paper"
+   ],
+   "evidence": "The search node of the deposited Proteome Discoverer workflow (identical in all four .msf files) sets PeptideTolerance 20 ppm; the paper's data-availability paragraph says 10 ppm. The deposited parameter file is the closer record of the search that produced the deposited results, so 20 ppm is written and the paper's 10 ppm is recorded as rejected.",
+   "locators": {
+    "msf-workflow": "IseNode PeptideTolerance='20 ppm' (SpectrumRecalibrationNode also carries 20 ppm)",
+    "paper": "Data availability: 'the following settings: 10 ppm peptide precursor tolerance'"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "msf-workflow",
+      "locator": "Workflows.WorkflowXML, IseNode/@PeptideTolerance",
+      "value": "20 ppm"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Data availability paragraph, PD search settings",
+      "value": "10 ppm"
+     }
+    ],
+    "chosen": "20 ppm",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "10 ppm"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "For search parameters the deposited parameter file outranks the paper Methods (gather-context source order); the paper's rounded 10 ppm is kept in the manifest, not in the table."
+   }
+  },
+  {
+   "id": "fragment_tolerance",
+   "location": "comment[fragment mass tolerance], rows 1-528",
+   "value": "0.02 Da",
+   "source_ids": [
+    "msf-workflow"
+   ],
+   "evidence": "The search node of the deposited workflow sets FragmentTolerance 0.02 Da in all four .msf files; the paper states no fragment tolerance. (SpectrumRecalibrationNode's stale 0.5 Da is not the search setting.)",
+   "locators": {
+    "msf-workflow": "IseNode FragmentTolerance='0.02 Da'"
+   }
+  },
+  {
+   "id": "reduction",
+   "location": "comment[reduction reagent], rows 1-528",
+   "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+   "source_ids": [
+    "paper",
+    "pride-ontology"
+   ],
+   "evidence": "The paper reduces with 5 mM Tris(2-carboxyethyl)phosphine hydrochloride; PRIDE:0000609 names that reagent (TCEP). sdrf-tools check requires NT to repeat the ontology label verbatim (the acronym TCEP alone is reported as a label mismatch), so NT holds the full PRIDE label.",
+   "locators": {
+    "paper": "Quantitative proteomic analysis: 'Proteins were reduced with 5 mM Tris(2-carboxyethyl)phosphine hydrochloride (Thermo Fisher) for 30 min'",
+    "pride-ontology": "PRIDE:0000609 = Tris(2-carboxyethyl)phosphine (TCEP); the NT value repeats that label, which sdrf-tools check requires, verified with sdrf-tools verify"
+   }
+  },
+  {
+   "id": "alkylation",
+   "location": "comment[alkylation reagent], rows 1-528",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "paper",
+    "pride-ontology"
+   ],
+   "evidence": "The paper alkylates with 10 mM iodoacetamide; PRIDE:0000599 names that reagent (Iodoacetamide (IAA)). sdrf-tools check requires NT to repeat the ontology label verbatim (the acronym IAA alone is reported as a label mismatch), so NT holds the full PRIDE label.",
+   "locators": {
+    "paper": "Quantitative proteomic analysis: 'alkylated with 10 mM iodoacetamide (Sigma-Aldrich) for 30 min at room temperature in the dark'",
+    "pride-ontology": "PRIDE:0000599 = Iodoacetamide (IAA); the NT value repeats that label, which sdrf-tools check requires, verified with sdrf-tools ols/verify"
+   }
+  },
+  {
+   "id": "mod_carbamidomethyl",
+   "location": "comment[modification parameters] (1st of six columns), rows 1-528",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+   "source_ids": [
+    "msf-workflow",
+    "paper",
+    "unimod"
+   ],
+   "evidence": "Deposited static modification 'Carbamidomethyl / +57.021 Da (C)'; the paper states a static Cys modification of 57.021517 (carbamidomethylation). UNIMOD:4 is Carbamidomethyl on C.",
+   "locators": {
+    "msf-workflow": "StaticModification1='Carbamidomethyl / +57.021 Da (C)'",
+    "paper": "'static Cys modification of 57.021517 (carbamidomethylation)'",
+    "unimod": "UNIMOD:4 Carbamidomethyl, target C"
+   }
+  },
+  {
+   "id": "mod_tmt_k",
+   "location": "comment[modification parameters] (2nd of six columns), rows 1-528",
+   "value": "NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Fixed",
+   "source_ids": [
+    "msf-workflow",
+    "paper",
+    "unimod"
+   ],
+   "evidence": "Deposited static modification 'TMT6plex / +229.163 Da (K)'; the paper states the static Lys modification of 229.1629 (TMT). UNIMOD:737 is the TMT6plex reagent, whose tag mass 229.163 Da is the one the deposited workflow and the paper give; the 11-plex kit used here shares that tag mass.",
+   "locators": {
+    "msf-workflow": "StaticModification2='TMT6plex / +229.163 Da (K)'",
+    "paper": "'static N-terminal and Lys modification of 229.1629 (TMT-sixplex)'",
+    "unimod": "UNIMOD:737 TMT6plex, target K"
+   }
+  },
+  {
+   "id": "mod_tmt_nterm",
+   "location": "comment[modification parameters] (3rd of six columns), rows 1-528",
+   "value": "NT=TMT6plex;AC=UNIMOD:737;PP=Any N-term;MT=Fixed",
+   "source_ids": [
+    "msf-workflow",
+    "paper",
+    "unimod"
+   ],
+   "evidence": "Deposited static modification 'TMT6plex / +229.163 Da (Any N-Terminus)'; the paper states the static N-terminal TMT modification of 229.1629.",
+   "locators": {
+    "msf-workflow": "StaticModificationNPeptide='TMT6plex / +229.163 Da (Any N-Terminus)'",
+    "paper": "'static N-terminal and Lys modification of 229.1629 (TMT-sixplex)'",
+    "unimod": "UNIMOD:737 TMT6plex, position Any N-term"
+   }
+  },
+  {
+   "id": "mod_oxidation",
+   "location": "comment[modification parameters] (4th of six columns), rows 1-528",
+   "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "msf-workflow",
+    "unimod"
+   ],
+   "evidence": "Deposited dynamic modification 'Oxidation / +15.995 Da (M)'; the paper does not list the variable modifications, so the deposited search workflow is the source.",
+   "locators": {
+    "msf-workflow": "DynamicModification1='Oxidation / +15.995 Da (M)'",
+    "unimod": "UNIMOD:35 Oxidation, target M"
+   }
+  },
+  {
+   "id": "mod_metloss",
+   "location": "comment[modification parameters] (5th of six columns), rows 1-528",
+   "value": "NT=Met-loss;AC=UNIMOD:765;PP=Protein N-term;MT=Variable",
+   "source_ids": [
+    "msf-workflow",
+    "unimod"
+   ],
+   "evidence": "Deposited dynamic modification 'Met-loss / -131.040 Da (M)' on the protein N-terminus (Proteome Discoverer's N-protein terminal Met loss); the paper does not list it.",
+   "locators": {
+    "msf-workflow": "DynamicModificationNProtein='Met-loss / -131.040 Da (M)'",
+    "unimod": "UNIMOD:765 Met-loss, protein N-term"
+   }
+  },
+  {
+   "id": "mod_acetyl",
+   "location": "comment[modification parameters] (6th of six columns), rows 1-528",
+   "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+   "source_ids": [
+    "msf-workflow",
+    "unimod"
+   ],
+   "evidence": "Deposited dynamic modification 'Acetyl / +42.011 Da (N-Terminus)' on the protein N-terminus; the paper does not list it.",
+   "locators": {
+    "msf-workflow": "DynamicModificationNProtein2='Acetyl / +42.011 Da (N-Terminus)'",
+    "unimod": "UNIMOD:1 Acetyl, protein N-term"
+   }
+  },
+  {
+   "id": "ms2_analyzer",
+   "location": "comment[ms2 mass analyzer], rows 1-528",
+   "value": "NT=orbitrap;AC=MS:1000484",
+   "source_ids": [
+    "paper",
+    "raw-qc"
+   ],
+   "evidence": "The paper records MS2 at a resolution of 45,000, i.e. Orbitrap detection; the raw QC reports high-resolution MS2 for 41 of 48 runs (inferred).",
+   "locators": {
+    "paper": "'a resolution of 45,000' for the MS2 scans of the Q-Exactive HF",
+    "raw-qc": "MS2 resolution: high-resolution, 41 runs (inferred)"
+   }
+  },
+  {
+   "id": "batch",
+   "location": "comment[sample preparation batch], rows 1-528",
+   "value": "plex1..plex4, one per TMT labelling / PD file set",
+   "source_ids": [
+    "msf-design"
+   ],
+   "evidence": "The deposit holds four Proteome Discoverer file sets (SampleFileSetNumber 1-4) with different run dates (20190303, 20190304, 20190306, 20190307), i.e. four separate TMT labellings and LC-MS/MS batches; each data file is assigned the batch of its file set.",
+   "locators": {
+    "msf-design": "SampleFileSetNumber 1-4 and the four run dates in the .raw file names"
+   }
+  },
+  {
+   "id": "fv_treatment",
+   "location": "factor value[treatment], rows 1-528",
+   "value": "non-Tg / XBP1s-Tg / AAV-mock / AAV-XBP1s / reference - the same levels as characteristics[treatment]",
+   "source_ids": [
+    "msf-design",
+    "paper"
+   ],
+   "evidence": "The compared groups of the study: genotype (TgXBP1s vs non-transgenic littermates) and the AAV intervention in aged mice (AAV2-Mock vs AAV2-XBP1s); the pooled reference is a level of its own because it is the channel with sample type reference.",
+   "locators": {
+    "msf-design": "factor Treatment per channel",
+    "paper": "Results: TgXBP1s vs Non-Tg at 3, 12 and 18 months; AAV2-Mock vs AAV2-XBP1s in aged mice"
+   }
+  },
+  {
+   "id": "fv_age",
+   "location": "factor value[age], rows 1-528",
+   "value": "3M / 12M / 18M; 'not available' on the 48 pooled-reference rows",
+   "source_ids": [
+    "msf-design",
+    "paper"
+   ],
+   "evidence": "Age is the second compared variable (young vs middle-aged vs aged). The deposited design's Months factor gives the per-sample value; the pooled reference mixes all ages, so it has no level and carries the reserved word.",
+   "locators": {
+    "msf-design": "factor Months per channel (3, 12, 18; 0 on the reference channel)",
+    "paper": "Results: young (3-6 months), middle-aged (12-14 months) and aged (18-20 months) cohorts"
+   }
+  }
+ ],
+ "limitations": [
+  "sdrf-tools fetch failed: Europe PMC returned HTTP 500 (PXD020539.prefill.json holds the error), so the project record, the file list and the paper were gathered manually (PRIDE archive v3 API, Europe PMC PDF render of PMC9670206). Nothing in this manifest relies on the failed prefetch.",
+  "The paper's supplementary files (Dataset EV1/EV2, Appendix) are not openly available: the EMBO Press links returned HTTP 503, so no supplementary material other than the deposited quantification workbook was read.",
+  "comment[technical replicate] is absent because no value satisfies the structure rules for this design. `sdrf-tools structure` requires the value to be identical on every row of one data file (technical-replicate-varies-within-file) and to run 1..n without gaps per source name (technical-replicate-not-contiguous). A plex index does satisfy the first rule - the TMT126 reference needs four distinct values, one per plex - but then the samples acquired in one later plex carry 3 or 4 and the contiguity rule fails (measured: 29 samples, e.g. non-Tg_3M_1-Hipp has [1, 3]); numbering 1..n per sample satisfies contiguity but puts two values into the same file (measured: 36 data files). Both were built and both are reported as structure problems, so the plex is carried only by comment[sample preparation batch] (plex1-plex4, one value per file) and by the four reference source names.",
+  "The deposited design assigns five AAV-Mock animals (9126-9130); the paper reports AAV-Mock n = 4 (AAV-XBP1s n = 5). The table keeps the five channels the deposit labels, because a plex must account for every channel; neither the paper nor the deposit says which animal the published n excludes, or whether one mock sample was dropped after quantification.",
+  "comment[fraction identifier] is the MudPIT step written in the deposited file names, which agrees with the paper's injection order: 100C11 = 11 and the final 90C10B12 = 12. An earlier round used the Proteome Discoverer File/@FractionNumber (90C10B12 = 11, 100C11 = 12); that value came from a per-file extract that is not part of the shipped evidence and it contradicts both the file names and the paper, so it was replaced.",
+  "The per-file prideQC extract written in the earlier annotation round (PXD020539.sheet.md) is not part of this working directory. The same raw-header observations are summarised in PXD020539.checks.md ('48 of 48 SDRF data files have QC', 'No SDRF value checked here is contradicted by the raw files') and the headers stay readable from the deposited .raw files at PRIDE.",
+  "parse_sdrf reports characteristics[strain or breed] C57BL/6 as an unresolved NCBITaxon term. NCBITaxon has no strain-level taxon for C57BL/6 and TERMS.tsv declares the column as free text, so the value stays as written.",
+  "parse_sdrf reports the four characteristics[treatment] labels (non-Tg, XBP1s-Tg, AAV-mock, AAV-XBP1s) as unresolved in NCIT/EFO. No ontology term names these genotypes or the AAV2 interventions; the labels are the deposited design's own group names.",
+  "The paper states no fragment mass tolerance; 0.02 Da comes from the deposited Proteome Discoverer workflow only.",
+  "4 of the 48 raw headers carry no dissociation/collision-energy field (reported 44/48) and 7 carry no inferred acquisition method (41/48); the single value written for all runs rests on the paper's global Methods plus the majority header evidence.",
+  "The two runs without reporter-ion signal (Run2_70C8.raw, Run1_90C10B12.raw) stay in the table: they are documented acquisitions of the same plexes, and dropping them would break the eleven-channel design."
+ ],
+ "uncertainties": [
+  {
+   "column": "source name",
+   "reason": "The four TMT126 pooled-reference channels keep four source names (reference_pool_plex1..4) instead of one, because a single name repeats (source name, comment[label], comment[fraction identifier]) four times and no comment[technical replicate] value can separate them under the structure rules (see limitations). The paper describes one 'common pooled sample', so a reuser should read the four names as four labelings of one material.",
+   "candidate_sources": [
+    "paper",
+    "msf-design",
+    "xlsx",
+    "spec (structure rules for comment[technical replicate])"
+   ]
+  },
+  {
+   "column": "characteristics[biological replicate]",
+   "reason": "The deposit labels five AAV-Mock animals (9126-9130) while the paper reports AAV-Mock n = 4; nothing states which channel the published n excludes.",
+   "candidate_sources": [
+    "paper",
+    "msf-design",
+    "xlsx",
+    "Dataset EV2 (not openly available)"
+   ]
+  },
+  {
+   "column": "comment[label]",
+   "reason": "The plex is an 11-channel TMT kit (QuanMethod 'TMT-11plex_Lot-TG266999_20181114', raw names 'TMT11'), but UNIMOD has no TMT11plex term (sdrf-tools ols --ontology unimod 'TMT' lists only TMT, TMT2plex, TMT6plex, TMTpro and relatives): the reagent is annotated as UNIMOD:737 TMT6plex, the accession the deposited workflow names and whose tag mass 229.163 Da the 11-plex shares. A reader may expect a TMT10/11-specific accession.",
+   "candidate_sources": [
+    "msf-workflow",
+    "msf-design",
+    "unimod"
+   ]
+  },
+  {
+   "column": "characteristics[age]",
+   "reason": "The pooled reference channel spans all three ages; the deposited design encodes that as Months=0, which was written as the reserved word 'not available' instead of '0M' to avoid reading as newborn mice.",
+   "candidate_sources": [
+    "msf-design",
+    "xlsx"
+   ]
+  }
+ ],
+ "artifact_sha256": "16183793923d18d2c02f0f68ef95a7bf1e2febf1d04040688cda6ceb546cde57"
+}

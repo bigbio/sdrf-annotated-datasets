@@ -1,0 +1,860 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD072222.sdrf.tsv",
+ "dataset": "PXD072222",
+ "sources": [
+  {
+   "id": "pride-record",
+   "kind": "repository",
+   "location": "evidence/pride.json (PRIDE project record of PXD072222: title, description, sample processing, organisms, instruments, identified PTMs)",
+   "sha256": "f0c90a84f5dad38d87365faeb753f3fc249132173286b9b768571a74270b77e0"
+  },
+  {
+   "id": "pride-files",
+   "kind": "repository",
+   "location": "evidence/files.json (deposited file list of PXD072222: 2313 .raw files under https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/02/PXD072222/, 36 other files)",
+   "sha256": "0def19e74798ebb9c3ad799f6fe67c426c9df78dca76c078bcdfc63db687faa5"
+  },
+  {
+   "id": "supp-table",
+   "kind": "supplementary",
+   "location": "evidence/20251217_supplemantary_Table_MS_raw_files_scaffold.xlsx - the deposited supplementary table \"MS raw files scaffold\" (PRIDE file, 178891 bytes), sheet \"Scaffold\" exported to evidence/supp_table_scaffold_sheet.tsv (2313 data rows, one per raw file), sheet \"overview\" to evidence/supp_table_overview_sheet.tsv",
+   "sha256": "578433642b656fbfa4f67bedbc19953004b97763a8144ecaf9712968cbede474"
+  },
+  {
+   "id": "manuscript",
+   "kind": "publication",
+   "location": "PMC13171630 (the dataset paper, text in evidence/manuscript.txt)",
+   "sha256": "9c3f1d557930367dc725760416e1a99688bc6e5e289bc2922c6175c650fb243c"
+  },
+  {
+   "id": "raw-method",
+   "kind": "raw-file",
+   "location": "instrument method embedded in the RAW headers of https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/02/PXD072222/230204_O1_P1_ATS_PG_PBFS3_1.raw and https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/02/PXD072222/190125_OV3_P2_ChW_IM_3FP2_07.raw"
+  },
+  {
+   "id": "prefill",
+   "kind": "derived",
+   "location": "PXD072222.prefill.json (record and RAW-header facts extracted for this task)"
+  },
+  {
+   "id": "name-repairs",
+   "kind": "derived",
+   "location": "evidence/raw-file-name-repairs.tsv (the 11 deposited-table file names that had to be corrected to reach the deposited PRIDE file list)",
+   "sha256": "b05065dca70ccffc0720f99e41015f46f606d96b1ef0a2436c7d588c6f8c5963"
+  },
+  {
+   "id": "build",
+   "kind": "derived",
+   "location": "samples.tsv, technical.tsv, runs.tsv (written by make_tables.py) and `sdrf-tools build --samples samples.tsv --technical technical.tsv --runs runs.tsv --files evidence/files.json -t ms-proteomics@2.0.0`"
+  },
+  {
+   "id": "spec",
+   "kind": "reference",
+   "location": "SDRF-Proteomics specification 2.0.0: spec/sdrf-proteomics/README.adoc (:spec-version: 2.0.0), TEMPLATES.adoc (ms-proteomics 2.0.0), SAMPLE-GUIDELINES.adoc"
+  },
+  {
+   "id": "ols",
+   "kind": "reference",
+   "location": "OLS4 term lookups with `sdrf-tools ols` (ncbitaxon, ms, pride, unimod), labels re-checked with `sdrf-tools check`"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name rows 1-2313",
+   "value": "276 source names = the deposited Sample ID without its trailing fraction index (e.g. \"P. ruminicola SC_FP1\", \"PCC_Prum_Bfib_FP2\", \"Artificial_cow_consortium_FP1\", \"Grown_human_consortium_HS3\"), which keeps pellet/supernatant and replicate apart",
+   "source_ids": [
+    "supp-table",
+    "build"
+   ],
+   "evidence": "The sheet has one row per raw file and its Sample ID encodes composition (species or consortium code), carbon source letter (F/O), fraction (P/S) and replicate number; the last number is the fraction index, which sdrf-tools build moves to comment[fraction identifier]. Dropping it leaves 276 distinct sources, each with a contiguous 1..n fraction set.",
+   "locators": {
+    "supp-table": "supp_table_scaffold_sheet.tsv columns 'Sample ID', 'type of cultivation', 'carbon source', 'fraction', 'number of replicate', 'number of fraction'"
+   }
+  },
+  {
+   "location": "comment[data file] rows 1-2313",
+   "value": "the 2313 deposited .raw file names of PXD072222, each claimed by exactly one source",
+   "source_ids": [
+    "pride-files",
+    "supp-table",
+    "name-repairs"
+   ],
+   "evidence": "Every value of comment[data file] is a name in the PRIDE file list (2313 .raw files, no duplicates); 2313 = 276 sources x their fraction counts. 11 sheet names were wrong and were replaced by the deposited PRIDE names: 3 carry a stray trailing underscore before .raw (230210_..._P_B_FP2_1_2_.raw -> ..._FP2_1_2.raw etc.) and 8 rows of PHC_Rint_Mfor_OP3/FP3 repeat the E_hal_M_for file names of another source while PRIDE holds 220305_..._R_int_M_for_OP3_* and 220306_..._R_int_M_for_FP3_*; the corrections are listed in name-repairs. No PRIDE file is left unclaimed.",
+   "locators": {
+    "pride-files": "files[] (2313 entries) and urls{} (ftp.pride.ebi.ac.uk/.../PXD072222/)",
+    "supp-table": "column 'Rawfile' of sheet 'Scaffold'",
+    "name-repairs": "11 rows: name_in_deposited_table -> pride_file_name"
+   }
+  },
+  {
+   "location": "assay name rows 1-2313",
+   "value": "one assay name per run, the raw-file stem",
+   "source_ids": [
+    "build"
+   ],
+   "evidence": "sdrf-tools build assigns assay name from the data-file stem unless samples.tsv sets it; one assay per run.",
+   "locators": {
+    "build": "runs.tsv / files.json: one assay named after its own raw file"
+   }
+  },
+  {
+   "location": "characteristics[sample type] rows 1-945, 1066-1185, 1306-2313",
+   "value": "study sample (2073 rows: single cultures, pairwise consortia, grown full consortia)",
+   "source_ids": [
+    "spec",
+    "supp-table"
+   ],
+   "evidence": "'study sample' is the specification's default sample type (PRIDE:0000895 child) and these rows are cultivated samples of the study itself, not the mixed-isolate controls.",
+   "locators": {
+    "spec": "SAMPLE-GUIDELINES.adoc / TEMPLATES.adoc: characteristics[sample type] defaults to \"study sample\"",
+    "supp-table": "column 'type of cultivation' of these rows"
+   }
+  },
+  {
+   "location": "characteristics[sample type] rows 946-1065, 1186-1305",
+   "value": "control sample (240 rows: artificial full cow/human consortia, 24 sources)",
+   "source_ids": [
+    "manuscript",
+    "supp-table"
+   ],
+   "evidence": "Methods: \"our experimental design included a dedicated control that mirrors the consortia but lacks biological interactions. Specifically, we generated mixed isolates by physically mixing protein extracts of the single species consortia based on summed normalized spectral abundance factor (NSAF) percentages\" - i.e. the artificial (mixed-isolate) communities are the control arm.",
+   "locators": {
+    "manuscript": "evidence/manuscript.txt line 77",
+    "supp-table": "column 'type of cultivation' = 'artificial full cow/human consortia'"
+   }
+  },
+  {
+   "location": "characteristics[organism] rows 1-120",
+   "value": "Xylanibacter ruminicola (single cultures of P. ruminicola, 12 sources)",
+   "source_ids": [
+    "pride-record",
+    "supp-table",
+    "ols"
+   ],
+   "evidence": "The PRIDE record lists Xylanibacter ruminicola as NCBITaxon:839 (NEWT organism); the sheet marks P. ruminicola with an \"x\" as the only organism of these rows.",
+   "locators": {
+    "pride-record": "organisms[] entry NCBITaxon:839",
+    "supp-table": "columns 'P. ruminicola' and 'type of cultivation' = 'single cultures'",
+    "ols": "ncbitaxon label 'Xylanibacter ruminicola' (exact match)"
+   }
+  },
+  {
+   "location": "characteristics[organism] rows 121-225",
+   "value": "Megasphaera elsdenii DSM 20460 (single cultures of M. elsdenii, 12 sources)",
+   "source_ids": [
+    "pride-record",
+    "supp-table",
+    "ols"
+   ],
+   "evidence": "The PRIDE record lists Megasphaera elsdenii DSM 20460 as NCBITaxon:1064535 (NEWT organism); the sheet marks M. elsdenii with an \"x\" as the only organism of these rows.",
+   "locators": {
+    "pride-record": "organisms[] entry NCBITaxon:1064535",
+    "supp-table": "columns 'M. elsdenii' and 'type of cultivation' = 'single cultures'",
+    "ols": "ncbitaxon label 'Megasphaera elsdenii DSM 20460' (exact match)"
+   }
+  },
+  {
+   "location": "characteristics[organism] rows 226-345",
+   "value": "Butyrivibrio fibrisolvens DSM 3071 (single cultures of B. fibrisolvens, 12 sources)",
+   "source_ids": [
+    "pride-record",
+    "supp-table",
+    "ols"
+   ],
+   "evidence": "The PRIDE record lists Butyrivibrio fibrisolvens DSM 3071 as NCBITaxon:1121131 (NEWT organism); the sheet marks B. fibrisolvens with an \"x\" as the only organism of these rows.",
+   "locators": {
+    "pride-record": "organisms[] entry NCBITaxon:1121131",
+    "supp-table": "columns 'B. fibrisolvens' and 'type of cultivation' = 'single cultures'",
+    "ols": "ncbitaxon label 'Butyrivibrio fibrisolvens DSM 3071' (exact match)"
+   }
+  },
+  {
+   "location": "characteristics[organism] rows 346-465",
+   "value": "Anaerobutyricum hallii DSM 3353 (single cultures of E. hallii, 12 sources)",
+   "source_ids": [
+    "pride-record",
+    "supp-table",
+    "ols"
+   ],
+   "evidence": "The PRIDE record lists Anaerobutyricum hallii DSM 3353 as NCBITaxon:411469 (NEWT organism); the sheet marks E. hallii with an \"x\" as the only organism of these rows.",
+   "locators": {
+    "pride-record": "organisms[] entry NCBITaxon:411469",
+    "supp-table": "columns 'E. hallii' and 'type of cultivation' = 'single cultures'",
+    "ols": "ncbitaxon label 'Anaerobutyricum hallii DSM 3353' (exact match)"
+   }
+  },
+  {
+   "location": "characteristics[organism] rows 466-585",
+   "value": "Roseburia intestinalis L1-82 (single cultures of R. intestinalis, 12 sources)",
+   "source_ids": [
+    "pride-record",
+    "supp-table",
+    "ols"
+   ],
+   "evidence": "The PRIDE record lists Roseburia intestinalis L1-82 as NCBITaxon:536231 (NEWT organism); the sheet marks R. intestinalis with an \"x\" as the only organism of these rows.",
+   "locators": {
+    "pride-record": "organisms[] entry NCBITaxon:536231",
+    "supp-table": "columns 'R. intestinalis' and 'type of cultivation' = 'single cultures'",
+    "ols": "ncbitaxon label 'Roseburia intestinalis L1-82' (exact match)"
+   }
+  },
+  {
+   "location": "characteristics[organism] rows 586-705",
+   "value": "Marvinbryantia formatexigens DSM 14469 (single cultures of M. formatexigens, 12 sources)",
+   "source_ids": [
+    "pride-record",
+    "supp-table",
+    "ols"
+   ],
+   "evidence": "The PRIDE record lists Marvinbryantia formatexigens DSM 14469 as NCBITaxon:478749 (NEWT organism); the sheet marks M. formatexigens with an \"x\" as the only organism of these rows.",
+   "locators": {
+    "pride-record": "organisms[] entry NCBITaxon:478749",
+    "supp-table": "columns 'M. formatexigens' and 'type of cultivation' = 'single cultures'",
+    "ols": "ncbitaxon label 'Marvinbryantia formatexigens DSM 14469' (exact match)"
+   }
+  },
+  {
+   "location": "characteristics[organism] rows 706-825",
+   "value": "Faecalibacterium prausnitzii (single cultures of F. prausnitzii, 12 sources)",
+   "source_ids": [
+    "pride-record",
+    "supp-table",
+    "ols"
+   ],
+   "evidence": "The PRIDE record lists Faecalibacterium prausnitzii as NCBITaxon:853 (NEWT organism); the sheet marks F. prausnitzii with an \"x\" as the only organism of these rows.",
+   "locators": {
+    "pride-record": "organisms[] entry NCBITaxon:853",
+    "supp-table": "columns 'F. prausnitzii' and 'type of cultivation' = 'single cultures'",
+    "ols": "ncbitaxon label 'Faecalibacterium prausnitzii' (exact match)"
+   }
+  },
+  {
+   "location": "characteristics[organism] rows 826-2313",
+   "value": "Bacteria (1488 rows: the 192 two- or four-species consortium sources)",
+   "source_ids": [
+    "supp-table",
+    "ols",
+    "spec"
+   ],
+   "evidence": "These rows are consortia of 2 or 4 of the seven strains, marked by \"x\" in the species columns of the sheet; characteristics[organism] is single-valued in ms-proteomics 2.0.0 and a comma-separated species list is rejected by the validator, so the shared taxon is written at superkingdom rank (NCBITaxon:2 Bacteria) and the exact per-row species list is kept in characteristics[community composition].",
+   "locators": {
+    "supp-table": "the seven species columns of sheet 'Scaffold'",
+    "ols": "NCBITaxon:2 Bacteria",
+    "spec": "TEMPLATES.adoc: ms-proteomics characteristics[organism] cardinality single, validators ontology(ncbitaxon)"
+   }
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-2313",
+   "value": "1, 2, 3 (2313 rows, 771 per replicate)",
+   "source_ids": [
+    "supp-table",
+    "manuscript"
+   ],
+   "evidence": "The sheet's 'number of replicate' column gives the biological replicate number of each culture (1-3); Methods: \"Biological triplicate cultures were performed for each experiment.\"",
+   "locators": {
+    "supp-table": "column 'number of replicate'",
+    "manuscript": "evidence/manuscript.txt line 77"
+   }
+  },
+  {
+   "location": "characteristics[carbon source] rows 1-2313 (23 non-contiguous blocks; the file-to-value mapping is the Rawfile column of supp-table, one row per data file)",
+   "value": "wheat fiber (1149 rows, mirrored in factor value[carbon source])",
+   "source_ids": [
+    "supp-table",
+    "manuscript"
+   ],
+   "evidence": "The sheet has a carbon-source column with the values \"wheat fiber\" and \"fructose\"; Methods: bacteria \"were grown anaerobically in Hungate tubes containing yeast casitone fatty acids (YCFA) medium, supplemented with 0.5%% wheat straw fibre ... or 0.5%% fructose as carbon sources for 24 h at 37 \u00b0C\".",
+   "locators": {
+    "supp-table": "column 'carbon source'",
+    "manuscript": "evidence/manuscript.txt line 77"
+   }
+  },
+  {
+   "location": "factor value[carbon source] rows 1-2313 (23 non-contiguous blocks; the file-to-value mapping is the Rawfile column of supp-table, one row per data file)",
+   "value": "wheat fiber (1149 rows) - the compared carbon source, copied from characteristics[carbon source]",
+   "source_ids": [
+    "supp-table",
+    "manuscript"
+   ],
+   "evidence": "Same evidence as characteristics[carbon source]; the study compares growth on wheat straw fibre versus fructose.",
+   "locators": {
+    "supp-table": "column 'carbon source'",
+    "manuscript": "evidence/manuscript.txt line 77"
+   }
+  },
+  {
+   "location": "characteristics[carbon source] rows 1-2313 (23 non-contiguous blocks; the file-to-value mapping is the Rawfile column of supp-table, one row per data file)",
+   "value": "fructose (1164 rows, mirrored in factor value[carbon source])",
+   "source_ids": [
+    "supp-table",
+    "manuscript"
+   ],
+   "evidence": "The sheet has a carbon-source column with the values \"wheat fiber\" and \"fructose\"; Methods: bacteria \"were grown anaerobically in Hungate tubes containing yeast casitone fatty acids (YCFA) medium, supplemented with 0.5%% wheat straw fibre ... or 0.5%% fructose as carbon sources for 24 h at 37 \u00b0C\".",
+   "locators": {
+    "supp-table": "column 'carbon source'",
+    "manuscript": "evidence/manuscript.txt line 77"
+   }
+  },
+  {
+   "location": "factor value[carbon source] rows 1-2313 (23 non-contiguous blocks; the file-to-value mapping is the Rawfile column of supp-table, one row per data file)",
+   "value": "fructose (1164 rows) - the compared carbon source, copied from characteristics[carbon source]",
+   "source_ids": [
+    "supp-table",
+    "manuscript"
+   ],
+   "evidence": "Same evidence as characteristics[carbon source]; the study compares growth on wheat straw fibre versus fructose.",
+   "locators": {
+    "supp-table": "column 'carbon source'",
+    "manuscript": "evidence/manuscript.txt line 77"
+   }
+  },
+  {
+   "location": "characteristics[cultivation type] rows 1-825",
+   "value": "single cultures (825 rows, mirrored in factor value[cultivation type]) - single strains grown alone",
+   "source_ids": [
+    "supp-table",
+    "manuscript"
+   ],
+   "evidence": "The sheet's \"type of cultivation\" column carries exactly this value for these rows; Methods: \"Strains were cultivated as single cultures, in pairwise cultures and in full consortia which were combined by species typically found in the bovine rumen (P. ruminicola, M. elsdenii, B. fibrisolvens, E. hallii) and in the human gut (E. hallii, R. intestinalis, M. formatexigens, F. prausnitzii)\", and mixed isolates were made as the interaction-free control.",
+   "locators": {
+    "supp-table": "columns 'type of cultivation' and the seven species columns",
+    "manuscript": "evidence/manuscript.txt line 77"
+   }
+  },
+  {
+   "location": "factor value[cultivation type] rows 1-825",
+   "value": "single cultures (825 rows) - the compared cultivation type, copied from characteristics[cultivation type]",
+   "source_ids": [
+    "supp-table",
+    "manuscript"
+   ],
+   "evidence": "Same evidence as characteristics[cultivation type].",
+   "locators": {
+    "supp-table": "column 'type of cultivation'"
+   }
+  },
+  {
+   "location": "characteristics[cultivation type] rows 1306-2313",
+   "value": "pairwise consortia (1008 rows, mirrored in factor value[cultivation type]) - 12 pairs of two strains grown together",
+   "source_ids": [
+    "supp-table",
+    "manuscript"
+   ],
+   "evidence": "The sheet's \"type of cultivation\" column carries exactly this value for these rows; Methods: \"Strains were cultivated as single cultures, in pairwise cultures and in full consortia which were combined by species typically found in the bovine rumen (P. ruminicola, M. elsdenii, B. fibrisolvens, E. hallii) and in the human gut (E. hallii, R. intestinalis, M. formatexigens, F. prausnitzii)\", and mixed isolates were made as the interaction-free control.",
+   "locators": {
+    "supp-table": "columns 'type of cultivation' and the seven species columns",
+    "manuscript": "evidence/manuscript.txt line 77"
+   }
+  },
+  {
+   "location": "factor value[cultivation type] rows 1306-2313",
+   "value": "pairwise consortia (1008 rows) - the compared cultivation type, copied from characteristics[cultivation type]",
+   "source_ids": [
+    "supp-table",
+    "manuscript"
+   ],
+   "evidence": "Same evidence as characteristics[cultivation type].",
+   "locators": {
+    "supp-table": "column 'type of cultivation'"
+   }
+  },
+  {
+   "location": "characteristics[cultivation type] rows 826-945",
+   "value": "grown full cow consortia (120 rows, mirrored in factor value[cultivation type]) - the 4 bovine-rumen strains grown together",
+   "source_ids": [
+    "supp-table",
+    "manuscript"
+   ],
+   "evidence": "The sheet's \"type of cultivation\" column carries exactly this value for these rows; Methods: \"Strains were cultivated as single cultures, in pairwise cultures and in full consortia which were combined by species typically found in the bovine rumen (P. ruminicola, M. elsdenii, B. fibrisolvens, E. hallii) and in the human gut (E. hallii, R. intestinalis, M. formatexigens, F. prausnitzii)\", and mixed isolates were made as the interaction-free control.",
+   "locators": {
+    "supp-table": "columns 'type of cultivation' and the seven species columns",
+    "manuscript": "evidence/manuscript.txt line 77"
+   }
+  },
+  {
+   "location": "factor value[cultivation type] rows 826-945",
+   "value": "grown full cow consortia (120 rows) - the compared cultivation type, copied from characteristics[cultivation type]",
+   "source_ids": [
+    "supp-table",
+    "manuscript"
+   ],
+   "evidence": "Same evidence as characteristics[cultivation type].",
+   "locators": {
+    "supp-table": "column 'type of cultivation'"
+   }
+  },
+  {
+   "location": "characteristics[cultivation type] rows 1066-1185",
+   "value": "grown full human consortia (120 rows, mirrored in factor value[cultivation type]) - the 4 human-gut strains grown together",
+   "source_ids": [
+    "supp-table",
+    "manuscript"
+   ],
+   "evidence": "The sheet's \"type of cultivation\" column carries exactly this value for these rows; Methods: \"Strains were cultivated as single cultures, in pairwise cultures and in full consortia which were combined by species typically found in the bovine rumen (P. ruminicola, M. elsdenii, B. fibrisolvens, E. hallii) and in the human gut (E. hallii, R. intestinalis, M. formatexigens, F. prausnitzii)\", and mixed isolates were made as the interaction-free control.",
+   "locators": {
+    "supp-table": "columns 'type of cultivation' and the seven species columns",
+    "manuscript": "evidence/manuscript.txt line 77"
+   }
+  },
+  {
+   "location": "factor value[cultivation type] rows 1066-1185",
+   "value": "grown full human consortia (120 rows) - the compared cultivation type, copied from characteristics[cultivation type]",
+   "source_ids": [
+    "supp-table",
+    "manuscript"
+   ],
+   "evidence": "Same evidence as characteristics[cultivation type].",
+   "locators": {
+    "supp-table": "column 'type of cultivation'"
+   }
+  },
+  {
+   "location": "characteristics[cultivation type] rows 946-1065",
+   "value": "artificial full cow consortia (120 rows, mirrored in factor value[cultivation type]) - mixed isolates of the 4 bovine-rumen strains (control)",
+   "source_ids": [
+    "supp-table",
+    "manuscript"
+   ],
+   "evidence": "The sheet's \"type of cultivation\" column carries exactly this value for these rows; Methods: \"Strains were cultivated as single cultures, in pairwise cultures and in full consortia which were combined by species typically found in the bovine rumen (P. ruminicola, M. elsdenii, B. fibrisolvens, E. hallii) and in the human gut (E. hallii, R. intestinalis, M. formatexigens, F. prausnitzii)\", and mixed isolates were made as the interaction-free control.",
+   "locators": {
+    "supp-table": "columns 'type of cultivation' and the seven species columns",
+    "manuscript": "evidence/manuscript.txt line 77"
+   }
+  },
+  {
+   "location": "factor value[cultivation type] rows 946-1065",
+   "value": "artificial full cow consortia (120 rows) - the compared cultivation type, copied from characteristics[cultivation type]",
+   "source_ids": [
+    "supp-table",
+    "manuscript"
+   ],
+   "evidence": "Same evidence as characteristics[cultivation type].",
+   "locators": {
+    "supp-table": "column 'type of cultivation'"
+   }
+  },
+  {
+   "location": "characteristics[cultivation type] rows 1186-1305",
+   "value": "artificial full human consortia (120 rows, mirrored in factor value[cultivation type]) - mixed isolates of the 4 human-gut strains (control)",
+   "source_ids": [
+    "supp-table",
+    "manuscript"
+   ],
+   "evidence": "The sheet's \"type of cultivation\" column carries exactly this value for these rows; Methods: \"Strains were cultivated as single cultures, in pairwise cultures and in full consortia which were combined by species typically found in the bovine rumen (P. ruminicola, M. elsdenii, B. fibrisolvens, E. hallii) and in the human gut (E. hallii, R. intestinalis, M. formatexigens, F. prausnitzii)\", and mixed isolates were made as the interaction-free control.",
+   "locators": {
+    "supp-table": "columns 'type of cultivation' and the seven species columns",
+    "manuscript": "evidence/manuscript.txt line 77"
+   }
+  },
+  {
+   "location": "factor value[cultivation type] rows 1186-1305",
+   "value": "artificial full human consortia (120 rows) - the compared cultivation type, copied from characteristics[cultivation type]",
+   "source_ids": [
+    "supp-table",
+    "manuscript"
+   ],
+   "evidence": "Same evidence as characteristics[cultivation type].",
+   "locators": {
+    "supp-table": "column 'type of cultivation'"
+   }
+  },
+  {
+   "location": "characteristics[subcellular fraction] rows 1-2313 (46 non-contiguous blocks; the file-to-value mapping is the Rawfile column of supp-table, one row per data file)",
+   "value": "cell pellet (948 rows, mirrored in factor value[subcellular fraction]) - the cell pellet of the culture (intracellular proteome)",
+   "source_ids": [
+    "supp-table",
+    "manuscript"
+   ],
+   "evidence": "The sheet's \"fraction\" column carries this value; Methods: pellet and supernatant were processed separately (\"the pellet ... and the supernatant ...\"), and pellet and supernatant each have their own digestion protocol (S-Trap for pairwise pellets, StrataClean + in-gel for supernatants) so they are distinct compared materials.",
+   "locators": {
+    "supp-table": "column 'fraction'",
+    "manuscript": "evidence/manuscript.txt lines 84-88"
+   }
+  },
+  {
+   "location": "factor value[subcellular fraction] rows 1-2313 (46 non-contiguous blocks; the file-to-value mapping is the Rawfile column of supp-table, one row per data file)",
+   "value": "cell pellet (948 rows) - the compared subcellular fraction",
+   "source_ids": [
+    "supp-table",
+    "manuscript"
+   ],
+   "evidence": "Same evidence as characteristics[subcellular fraction].",
+   "locators": {
+    "supp-table": "column 'fraction'"
+   }
+  },
+  {
+   "location": "characteristics[subcellular fraction] rows 1-2313 (46 non-contiguous blocks; the file-to-value mapping is the Rawfile column of supp-table, one row per data file)",
+   "value": "supernatant (1365 rows, mirrored in factor value[subcellular fraction]) - the culture supernatant (secreted/extracellular proteome)",
+   "source_ids": [
+    "supp-table",
+    "manuscript"
+   ],
+   "evidence": "The sheet's \"fraction\" column carries this value; Methods: pellet and supernatant were processed separately (\"the pellet ... and the supernatant ...\"), and pellet and supernatant each have their own digestion protocol (S-Trap for pairwise pellets, StrataClean + in-gel for supernatants) so they are distinct compared materials.",
+   "locators": {
+    "supp-table": "column 'fraction'",
+    "manuscript": "evidence/manuscript.txt lines 84-88"
+   }
+  },
+  {
+   "location": "factor value[subcellular fraction] rows 1-2313 (46 non-contiguous blocks; the file-to-value mapping is the Rawfile column of supp-table, one row per data file)",
+   "value": "supernatant (1365 rows) - the compared subcellular fraction",
+   "source_ids": [
+    "supp-table",
+    "manuscript"
+   ],
+   "evidence": "Same evidence as characteristics[subcellular fraction].",
+   "locators": {
+    "supp-table": "column 'fraction'"
+   }
+  },
+  {
+   "location": "characteristics[community composition] rows 1-2313",
+   "value": "the 21 distinct species combinations of the design, written as the NCBITaxon labels joined with \" + \" (1 for each single culture, the 12 pairs, and the 4-species cow and human consortia shared by grown and artificial rows)",
+   "source_ids": [
+    "supp-table",
+    "ols"
+   ],
+   "evidence": "The seven species columns of the sheet mark which strains each sample contains (\"x\"), which gives exactly 21 combinations: 7 single strains, 12 pairs and 2 four-member communities. Labels and accessions are the NCBITaxon terms named in the claim set for characteristics[organism].",
+   "locators": {
+    "supp-table": "the seven species columns of sheet 'Scaffold'",
+    "ols": "ncbitaxon labels: NCBITaxon:839, 1064535, 1121131, 411469, 536231, 478749, 853"
+   }
+  },
+  {
+   "location": "comment[instrument] rows 1-2313 (24 non-contiguous blocks; the file-to-value mapping is the Rawfile column of supp-table, one row per data file)",
+   "value": "NT=Orbitrap Elite;AC=MS:1001910 (768 rows, 768 files, 120 sources)",
+   "source_ids": [
+    "supp-table",
+    "pride-record",
+    "manuscript",
+    "ols"
+   ],
+   "evidence": "The deposited supplementary table has one row per raw file and names the mass spectrometer of that file: the sheet's 'Mass spectrometer' column value 'LTQ Orbitrap Elite'; the label/accession pair is the OLS label of that instrument in the PSI-MS ontology. The PRIDE record agrees for this instrument in its sample-processing protocol: \"Peptides of the single cultivation pellet samples were ... injected into an LTQ Orbitrap Velos Pro\"; \"Peptides of the single cultivation supernatants and pairwise cultivation supernatants were ... analyzed on either an LTQ Orbitrap or on an LTQ Orbitrap XL\"; \"peptides were measured on an LTQ Orbitrap Elite\" (full consortia and pairwise pellets). Methods: \"injected into different Orbitrap-based mass spectrometers ... All instruments and settings used are listed in Supplementary Table.\" The record's controlled instruments field names only three of them (see limitations).",
+   "locators": {
+    "supp-table": "columns 'Rawfile' and 'Mass spectrometer' (one row per data file)",
+    "pride-record": "sampleProcessingProtocol, LC-MS/MS measurement paragraph",
+    "manuscript": "evidence/manuscript.txt line 90",
+    "ols": "ms ontology label of NT=Orbitrap Elite;AC=MS:1001910"
+   }
+  },
+  {
+   "location": "comment[instrument] rows 1-2313 (25 non-contiguous blocks; the file-to-value mapping is the Rawfile column of supp-table, one row per data file)",
+   "value": "NT=LTQ Orbitrap XL;AC=MS:1000556 (740 rows, 740 files, 74 sources)",
+   "source_ids": [
+    "supp-table",
+    "pride-record",
+    "manuscript",
+    "ols"
+   ],
+   "evidence": "The deposited supplementary table has one row per raw file and names the mass spectrometer of that file: the sheet's 'Mass spectrometer' column value 'LTQ Orbitrap XL'; the label/accession pair is the OLS label of that instrument in the PSI-MS ontology. The PRIDE record agrees for this instrument in its sample-processing protocol: \"Peptides of the single cultivation pellet samples were ... injected into an LTQ Orbitrap Velos Pro\"; \"Peptides of the single cultivation supernatants and pairwise cultivation supernatants were ... analyzed on either an LTQ Orbitrap or on an LTQ Orbitrap XL\"; \"peptides were measured on an LTQ Orbitrap Elite\" (full consortia and pairwise pellets). Methods: \"injected into different Orbitrap-based mass spectrometers ... All instruments and settings used are listed in Supplementary Table.\" The record's controlled instruments field names only three of them (see limitations).",
+   "locators": {
+    "supp-table": "columns 'Rawfile' and 'Mass spectrometer' (one row per data file)",
+    "pride-record": "sampleProcessingProtocol, LC-MS/MS measurement paragraph",
+    "manuscript": "evidence/manuscript.txt line 90",
+    "ols": "ms ontology label of NT=LTQ Orbitrap XL;AC=MS:1000556"
+   }
+  },
+  {
+   "location": "comment[instrument] rows 1-2313 (14 non-contiguous blocks; the file-to-value mapping is the Rawfile column of supp-table, one row per data file)",
+   "value": "NT=Orbitrap Velos Pro;AC=MS:1003096 (420 rows, 420 files, 42 sources)",
+   "source_ids": [
+    "supp-table",
+    "pride-record",
+    "manuscript",
+    "ols"
+   ],
+   "evidence": "The deposited supplementary table has one row per raw file and names the mass spectrometer of that file: the sheet's 'Mass spectrometer' column value 'LTQ Orbitrap Velos Pro'; the label/accession pair is the OLS label of that instrument in the PSI-MS ontology. The PRIDE record agrees for this instrument in its sample-processing protocol: \"Peptides of the single cultivation pellet samples were ... injected into an LTQ Orbitrap Velos Pro\"; \"Peptides of the single cultivation supernatants and pairwise cultivation supernatants were ... analyzed on either an LTQ Orbitrap or on an LTQ Orbitrap XL\"; \"peptides were measured on an LTQ Orbitrap Elite\" (full consortia and pairwise pellets). Methods: \"injected into different Orbitrap-based mass spectrometers ... All instruments and settings used are listed in Supplementary Table.\" The record's controlled instruments field names only three of them (see limitations).",
+   "locators": {
+    "supp-table": "columns 'Rawfile' and 'Mass spectrometer' (one row per data file)",
+    "pride-record": "sampleProcessingProtocol, LC-MS/MS measurement paragraph",
+    "manuscript": "evidence/manuscript.txt line 90",
+    "ols": "ms ontology label of NT=Orbitrap Velos Pro;AC=MS:1003096"
+   }
+  },
+  {
+   "location": "comment[instrument] rows 1-2313 (14 non-contiguous blocks; the file-to-value mapping is the Rawfile column of supp-table, one row per data file)",
+   "value": "NT=LTQ Orbitrap;AC=MS:1000449 (385 rows, 385 files, 40 sources)",
+   "source_ids": [
+    "supp-table",
+    "pride-record",
+    "manuscript",
+    "ols"
+   ],
+   "evidence": "The deposited supplementary table has one row per raw file and names the mass spectrometer of that file: the sheet's 'Mass spectrometer' column value 'LTQ Orbitrap'; the label/accession pair is the OLS label of that instrument in the PSI-MS ontology. The PRIDE record agrees for this instrument in its sample-processing protocol: \"Peptides of the single cultivation pellet samples were ... injected into an LTQ Orbitrap Velos Pro\"; \"Peptides of the single cultivation supernatants and pairwise cultivation supernatants were ... analyzed on either an LTQ Orbitrap or on an LTQ Orbitrap XL\"; \"peptides were measured on an LTQ Orbitrap Elite\" (full consortia and pairwise pellets). Methods: \"injected into different Orbitrap-based mass spectrometers ... All instruments and settings used are listed in Supplementary Table.\" The record's controlled instruments field names only three of them (see limitations).",
+   "locators": {
+    "supp-table": "columns 'Rawfile' and 'Mass spectrometer' (one row per data file)",
+    "pride-record": "sampleProcessingProtocol, LC-MS/MS measurement paragraph",
+    "manuscript": "evidence/manuscript.txt line 90",
+    "ols": "ms ontology label of NT=LTQ Orbitrap;AC=MS:1000449"
+   }
+  },
+  {
+   "location": "comment[fractionation method] rows 1-2313 (25 non-contiguous blocks; the file-to-value mapping is the Rawfile column of supp-table, one row per data file)",
+   "value": "NT=Gel electrophoresis;AC=PRIDE:0000567 (2025 rows: all in-gel digested samples)",
+   "source_ids": [
+    "supp-table",
+    "manuscript",
+    "ols"
+   ],
+   "evidence": "These samples were separated by SDS-PAGE and the lane cut into pieces before in-gel digestion: \"each gel lane was cut into 10 pieces and further into small 2 x 2 mm cubes\" (Methods), and the sheet's 'number of fraction' is 10 for them (5 for the one M. elsdenii single-culture wheat-fibre supernatant). PRIDE:0000567 Gel electrophoresis is a child of PRIDE:0000550 Fractionation method.",
+   "locators": {
+    "manuscript": "evidence/manuscript.txt lines 84-86",
+    "supp-table": "columns 'fraction', 'number of fraction', 'type of cultivation'",
+    "ols": "PRIDE:0000567 Gel electrophoresis"
+   }
+  },
+  {
+   "location": "comment[fractionation method] rows 1-2313 (24 non-contiguous blocks; the file-to-value mapping is the Rawfile column of supp-table, one row per data file)",
+   "value": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564 (288 rows: the 72 pairwise cell-pellet sources, 4 fractions each)",
+   "source_ids": [
+    "supp-table",
+    "manuscript",
+    "ols"
+   ],
+   "evidence": "Methods: \"Protein cell extracts of pairwise cultivation pellets were processed using S-Trap micro spin columns (Protifi), followed by basic pH reversed-phase fractionation\", with 4 fractions collected - the sheet's 'number of fraction' is 4 for these rows. PRIDE:0000564 is the high-pH/basic reversed-phase term under PRIDE:0000550 Fractionation method.",
+   "locators": {
+    "manuscript": "evidence/manuscript.txt line 87",
+    "supp-table": "columns 'fraction' = 'cell pellet', 'type of cultivation' = 'pairwise consortia', 'number of fraction' = 4",
+    "ols": "PRIDE:0000564 High-pH reversed-phase chromatography (hpHRP)"
+   }
+  },
+  {
+   "location": "comment[modification parameters] rows 1306-2313",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=fixed (1008 rows: the pairwise-consortium samples only, both search engines)",
+   "source_ids": [
+    "manuscript"
+   ],
+   "evidence": "Methods, Mascot search: \"fixed modification (pairwise cultures only): cysteine carbamidomethylation (+57 Da)\"; Methods, FragPipe search: \"fixed modification cysteine carbamidomethylation (+57.02146) for the pairwise cultivation samples\". The pairwise samples are also the only ones with an explicit reduction (DTT) and alkylation (iodoacetamide) step (\"additional reduction ... and alkylation (100 \u00b5l 55 mM iodoacetamide ...)\") before digestion.",
+   "locators": {
+    "manuscript": "evidence/manuscript.txt lines 88, 91 and 92"
+   }
+  },
+  {
+   "location": "comment[modification parameters] rows 1-2313",
+   "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=variable and NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=variable (2313 rows: every run)",
+   "source_ids": [
+    "manuscript"
+   ],
+   "evidence": "Methods, Mascot search: \"variable modification: methionine oxidation (+16 Da)\"; Methods, FragPipe search: \"maximum of three variable modifications including oxidation M (+15.9949) and N-terminal acetylation (+42.0106)\". UNIMOD:35 and UNIMOD:1 are the corresponding ontology terms; the N-terminal position is written with PP=Protein N-term rather than in TA, as the specification requires.",
+   "locators": {
+    "manuscript": "evidence/manuscript.txt lines 91 and 92"
+   }
+  },
+  {
+   "location": "comment[modification parameters] rows 1-2313",
+   "value": "no further modification (1305 cells of the third comment[modification parameters] column hold the reserved word \"not applicable\")",
+   "source_ids": [
+    "manuscript"
+   ],
+   "evidence": "The third comment[modification parameters] column exists only because the pairwise rows carry the additional carbamidomethyl modification; it holds the reserved word \"not applicable\" on the other 1305 rows because neither search reported a further modification (\"maximum of three variable modifications including oxidation M and N-terminal acetylation\"; only the pairwise samples have a fixed modification).",
+   "locators": {
+    "manuscript": "evidence/manuscript.txt lines 91 and 92"
+   }
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows 1-2313",
+   "value": "10 ppm (2313 rows)",
+   "source_ids": [
+    "manuscript"
+   ],
+   "evidence": "Methods, Mascot search branch of the deposited results: \"precursor mass tolerance \u00b110 ppm; fragment mass tolerance \u00b10.5 Da\". This is the search behind the deposited Scaffold files named in the sheet's 'Scaffold file *.sf3' column; the paper's second, FragPipe LFQ branch used \"precursor mass tolerance -20 to 20 PPM; fragment mass tolerance 0.2 Da\" (see uncertainties).",
+   "locators": {
+    "manuscript": "evidence/manuscript.txt lines 91 and 92"
+   }
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows 1-2313",
+   "value": "0.5 Da (2313 rows)",
+   "source_ids": [
+    "manuscript"
+   ],
+   "evidence": "Methods, Mascot search: \"fragment mass tolerance \u00b10.5 Da\" (kept separate from the precursor tolerance; the FragPipe branch used 0.2 Da, see uncertainties).",
+   "locators": {
+    "manuscript": "evidence/manuscript.txt line 91"
+   }
+  },
+  {
+   "location": "comment[dissociation method] rows 1-2313",
+   "value": "NT=collision-induced dissociation;AC=MS:1000133 (2313 rows)",
+   "source_ids": [
+    "raw-method",
+    "pride-record",
+    "prefill"
+   ],
+   "evidence": "The instrument method embedded in the RAW headers of the deposited files states \"Activation Type: CID\" (extracted for this task from 230204_O1_P1_ATS_PG_PBFS3_1.raw and 190125_OV3_P2_ChW_IM_3FP2_07.raw, basis \"raw\", confidence high, not ambiguous). The PRIDE record's protocol agrees for every instrument (\"followed by CID fragmentation ... in the linear ion trap\"); no other activation type is reported anywhere in the record or the paper.",
+   "locators": {
+    "raw-method": "RAW header instrument method, field \"Activation Type\"",
+    "pride-record": "sampleProcessingProtocol, LC/MS-MS measurement paragraph",
+    "prefill": "PXD072222.prefill.json -> dissociation_method[0].evidence"
+   }
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-2313",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627 (2313 rows)",
+   "source_ids": [
+    "pride-record",
+    "manuscript",
+    "raw-method"
+   ],
+   "evidence": "The PRIDE record's sample-processing protocol describes a data-dependent method for every instrument: \"A full MS scan was acquired in the Orbitrap (resolution: 30,000; scan range: 300-2,000 m/z), followed by CID fragmentation (normalized collision energy: 35) of the 20 most intense precursor ions in the linear ion trap\" (Velos Pro), the same with \"the five most intense precursor ions\" (LTQ Orbitrap / XL) and with r = 60,000 on the Elite; single-charged and undetermined charge states were excluded from MS/MS acquisition. A survey scan followed by MS/MS of the most intense precursors is data-dependent acquisition.",
+   "locators": {
+    "pride-record": "sampleProcessingProtocol, LC-MS/MS measurement paragraph",
+    "manuscript": "evidence/manuscript.txt line 90",
+    "raw-method": "\"Activation Type: CID\" in the embedded instrument method"
+   }
+  },
+  {
+   "location": "comment[collision energy] rows 1-2313 (38 non-contiguous blocks; the file-to-value mapping is the Rawfile column of supp-table, one row per data file)",
+   "value": "35 NCE (1188 rows: the LTQ Orbitrap Velos Pro and LTQ Orbitrap Elite methods)",
+   "source_ids": [
+    "pride-record",
+    "supp-table"
+   ],
+   "evidence": "The PRIDE record's protocol states the normalised collision energy for exactly these two instruments: \"followed by CID fragmentation (normalized collision energy: 35) of the 20 most intense precursor ions\" (LTQ Orbitrap Velos Pro, single-culture pellets) and the same sentence for the LTQ Orbitrap Elite method (full consortia and pairwise pellets). The LTQ Orbitrap / XL methods are described as \"followed by CID fragmentation of the five most intense precursor ions\" without an energy, so those 1125 rows carry the permitted value \"not available\".",
+   "locators": {
+    "pride-record": "sampleProcessingProtocol, LC-MS/MS measurement paragraph",
+    "supp-table": "column 'Mass spectrometer'"
+   }
+  },
+  {
+   "location": "comment[label] rows 1-2313",
+   "value": "label free sample (2313 rows)",
+   "source_ids": [
+    "manuscript",
+    "supp-table"
+   ],
+   "evidence": "No stable-isotope or isobaric labelling is described: the study quantifies by spectral counts (NSAF) and label-free MaxLFQ (\"Protein abundances were quantified using IonQuant ... based on MaxLFQ values\"), and the deposited table has no label/channel column.",
+   "locators": {
+    "manuscript": "evidence/manuscript.txt line 92",
+    "supp-table": "no label or channel column in sheet 'Scaffold'"
+   }
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-2313",
+   "value": "NT=Trypsin;AC=MS:1001251 (2313 rows)",
+   "source_ids": [
+    "manuscript",
+    "pride-record"
+   ],
+   "evidence": "Methods: in-gel digestion with \"120 \u00b5l of trypsin solution (2 \u00b5g ml\u22121, Promega)\" and S-Trap digestion with \"25 \u00b5l of 1:25 trypsin solution\"; both searches specify tryptic digestion with up to two missed cleavages. The PRIDE record's protocol lists trypsin only, so a single comment[cleavage agent details] column is correct (no co-digestion).",
+   "locators": {
+    "manuscript": "evidence/manuscript.txt lines 86, 87 and 91",
+    "pride-record": "sampleProcessingProtocol / protocol digest sentences"
+   }
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-2313",
+   "value": "1-10 (in-gel samples), 1-4 (pairwise cell pellets, basic pH RP fractions) and 1-5 (the M. elsdenii single-culture wheat-fibre supernatant) - 2313 rows",
+   "source_ids": [
+    "supp-table",
+    "manuscript"
+   ],
+   "evidence": "The sheet's 'number of fraction' column numbers the fractions of each source and agrees with the file-name suffix; the fraction count follows the documented protocols (10 gel pieces per lane, 4 collected basic pH RP fractions for S-Trap pellets; the M. elsdenii single-culture wheat-fibre supernatant was measured in 5 fractions only).",
+   "locators": {
+    "supp-table": "columns 'number of fraction' and 'Rawfile'",
+    "manuscript": "evidence/manuscript.txt lines 86 and 87"
+   }
+  },
+  {
+   "location": "technology type rows 1-2313",
+   "value": "proteomic profiling by mass spectrometry (2313 rows)",
+   "source_ids": [
+    "build",
+    "spec"
+   ],
+   "evidence": "Filled by sdrf-tools build from the ms-proteomics template: the dataset is a bottom-up LC-MS/MS proteomics experiment (PRIDE experiment type Bottom-up proteomics, PRIDE:0000428).",
+   "locators": {
+    "build": "build output for -t ms-proteomics@2.0.0",
+    "spec": "TEMPLATES.adoc ms-proteomics 2.0.0"
+   }
+  },
+  {
+   "location": "comment[sdrf version] rows 1-2313",
+   "value": "v2.0.0 (2313 rows)",
+   "source_ids": [
+    "spec",
+    "build"
+   ],
+   "evidence": "Declared SDRF-Proteomics specification version: the :spec-version: of README.adoc is 2.0.0, and the file is validated against the 2.0.0 ms-proteomics template.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/README.adoc :spec-version:",
+    "build": "technical.tsv"
+   }
+  },
+  {
+   "location": "comment[sdrf template] rows 1-2313",
+   "value": "NT=ms-proteomics;VV=v2.0.0 (2313 rows)",
+   "source_ids": [
+    "build",
+    "spec"
+   ],
+   "evidence": "The only template applied is ms-proteomics at its 2.0.0 release (with its base and sample-metadata parents); no sample-specific template applies to bacterial cultures.",
+   "locators": {
+    "build": "build -t ms-proteomics@2.0.0",
+    "spec": "TEMPLATES.adoc template index"
+   }
+  },
+  {
+   "location": "comment[sdrf annotation tool] rows 1-2313",
+   "value": "NT=sdrf-tools;VV=v0.1.0 (2313 rows)",
+   "source_ids": [
+    "build"
+   ],
+   "evidence": "The file was generated with the sdrf-skills annotation tools (\"sdrf-skills-tools 0.1.0\", command sdrf-tools): samples.tsv/technical.tsv/runs.tsv were written by make_tables.py and built with sdrf-tools build, then validated, reconciled and checked with the same tool set.",
+   "locators": {
+    "build": "sdrf-tools build (sdrf-skills-tools 0.1.0)"
+   }
+  }
+ ],
+ "limitations": [
+  "The deposited supplementary table lists four mass spectrometers (LTQ Orbitrap Elite 768 files, LTQ Orbitrap XL 740, LTQ Orbitrap Velos Pro 420, LTQ Orbitrap 385) while the PRIDE record names only three in its controlled instruments field (LTQ Orbitrap Elite MS:1001910, LTQ Orbitrap MS:1000449, LTQ Orbitrap Velos MS:1001742), although its free-text sample-processing protocol names \"an LTQ Orbitrap Velos Pro\" and \"an LTQ Orbitrap or on an LTQ Orbitrap XL\" exactly as the deposited table does. The per-file statement of the deposited table plus the protocol was used (MS:1003096 Orbitrap Velos Pro, MS:1000556 LTQ Orbitrap XL); raw headers were not downloaded to arbitrate the Velos / Velos Pro wording of the controlled field.",
+  "The paper describes two search branches with different tolerances: Mascot (precursor \u00b110 ppm, fragment \u00b10.5 Da, no fragment isotope error) and FragPipe/MSFragger (precursor \u00b120 ppm, fragment 0.2 Da). The annotated tolerances are the Mascot ones, because the deposited identification and NSAF results are the Scaffold files built on the Mascot search (sheet column \"Scaffold file *.sf3\"); no per-file search-parameter export of either branch is deposited, so the assignment to individual runs is by study-wide protocol, not per file.",
+  "The deposited supplementary table has 11 wrong raw-file names: 3 with a stray trailing underscore before \".raw\" and 8 rows of PHC_Rint_Mfor_OP3/FP3 that repeat the E_hal_M_for file names of another source. They were mapped to the deposited PRIDE names (evidence/raw-file-name-repairs.tsv). For the 3 trailing-underscore names the meaning of the final \"_2\" in the deposited name is unknown; the fraction number follows the sheet's \"number of fraction\".",
+  "characteristics[organism] is single-valued in ms-proteomics 2.0.0 and the validator rejects a comma-separated species list, so the 192 consortium rows carry the superkingdom Bacteria (NCBITaxon:2); their exact species composition is in characteristics[community composition].",
+  "No per-file or per-lane technical-replicate information exists: the multiple runs of a source are its peptide fractions (comment[fraction identifier]), so comment[technical replicate] is omitted (validator warning).",
+  "comment[proteomics data acquisition method] = data-dependent acquisition is inferred from the shotgun LC-MS/MS design and the CID MS/MS method embedded in the RAW files; neither the record nor the paper states the acquisition mode explicitly.",
+  "The samples were spiked with 1x Biognosys iRT standard (10-11 \u00b5l solvent A) before LC-MS/MS; this is not annotated because no spiked-compound quantity is reported and the iRT peptides are not a study variable.",
+  "The record's controlled instruments field omits LTQ Orbitrap XL and names LTQ Orbitrap Velos where the deposited table and the protocol say Velos Pro; sdrf-tools reconcile reports this as \"instrument_contradicted (comment[instrument]): the protocol names 'LTQ Orbitrap XL', the annotation says 'Orbitrap Velos Pro'\". It is a join artefact of the tool: the protocol names all four instruments, and per-file instrument values come from the deposited table.",
+  "The curated SDRF lookup (sdrf-tools curated PXD072222) failed with \"HTTP Error 403: rate limit exceeded\", so no existing community annotation of this dataset was available for comparison (evidence/curated.txt).",
+  "RAW files (2313, each >500 MB total deposit) were not downloaded; instrument and method facts come from the RAW-header extraction recorded in PXD072222.prefill.json (dissociation method) and from the deposited supplementary table (instrument per file).",
+  "The search databases deposited with the dataset include a Triticum aestivum (wheat) ORF database next to the seven bacterial ones, reflecting the wheat-straw carbon source; the samples themselves are the seven bacterial strains, so wheat is not annotated as an organism."
+ ],
+ "uncertainties": [
+  {
+   "column": "comment[instrument]",
+   "reason": "The deposited per-file table and the paper say \"LTQ Orbitrap Velos Pro\" for 420 files, the PRIDE record says \"LTQ Orbitrap Velos\" (MS:1001742); the two are different PSI-MS terms (MS:1003096 vs MS:1001742).",
+   "candidate_sources": [
+    "RAW headers of the 420 files (instrument model string)",
+    "evidence/pride.json instruments[]",
+    "evidence/supp_table_scaffold_sheet.tsv column 'Mass spectrometer'"
+   ]
+  },
+  {
+   "column": "characteristics[organism]",
+   "reason": "A two- or four-species consortium cannot be expressed in the single-valued characteristics[organism] column; Bacteria (NCBITaxon:2) plus characteristics[community composition] is a lossy encoding of the composition.",
+   "candidate_sources": [
+    "the seven species columns of evidence/supp_table_scaffold_sheet.tsv",
+    "evidence/manuscript.txt line 77 (consortium membership)"
+   ]
+  },
+  {
+   "column": "comment[precursor mass tolerance]",
+   "reason": "Two search branches with different tolerances (Mascot 10 ppm / 0.5 Da, FragPipe 20 ppm / 0.2 Da); the Mascot values are annotated, the FragPipe search may be the source of the reported LFQ values.",
+   "candidate_sources": [
+    "evidence/manuscript.txt lines 91-92",
+    "deposited Scaffold *.sf3 files (sheet column \"Scaffold file *.sf3\")",
+    "FragPipe parameter files, not deposited"
+   ]
+  },
+  {
+   "column": "characteristics[sample type]",
+   "reason": "The artificial (mixed-isolate) consortia are annotated as \"control sample\" on the strength of the paper calling them a dedicated control, but they are also a compared condition; a reviewer may prefer \"study sample\" with the control role left in factor value[cultivation type].",
+   "candidate_sources": [
+    "evidence/manuscript.txt line 77",
+    "evidence/supp_table_scaffold_sheet.tsv column \"type of cultivation\""
+   ]
+  }
+ ]
+}

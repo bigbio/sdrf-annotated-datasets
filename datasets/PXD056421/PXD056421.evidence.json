@@ -1,0 +1,515 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD056421.sdrf.tsv",
+  "artifact_sha256": "9c9072b22dbca4c011bbf3784cc67272cf1b47a80db17e2ca21697af50f157db",
+  "dataset": "PXD056421",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json",
+      "sha256": "9e1a37d2c57844f78b41a8ec88398d9655818d31809198704c84d67391661b90"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json",
+      "sha256": "20f7746c76143a3e008b425a2abf051b725976d05221fbdd00b1ebe27e572624"
+    },
+    {
+      "id": "samplesheet",
+      "kind": "search-output",
+      "location": "evidence/Sample_description_QL-BPTF-6.xlsx",
+      "sha256": "c849d29704e986c3001498bde1cfbc69a0e09e7060e40bd0b9f3a65f11025da7"
+    },
+    {
+      "id": "rawqc",
+      "kind": "raw-file",
+      "location": "PXD056421.sheet.md"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "sdrf-tools cellline lookup HEK293 (Cellosaurus CVCL_0045)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/api (PRIDE, UBERON, NCIT, PATO lookups via sdrf-tools ols)"
+    },
+    {
+      "id": "unimod",
+      "kind": "ontology",
+      "location": "evidence/unimod.obo"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/TERMS.tsv"
+    }
+  ],
+  "claims": [
+    {
+      "id": "design-rows",
+      "location": "source name, assay name and comment[data file], rows 1-10",
+      "value": "ten rows: four QL-BPTF-6 replicates (230720_EX1_sabkeller_CRBN_QL6_1..4.raw), four DMSO replicates (230720_EX1_sabkeller_CRBN_DMSO_1..4.raw), one QL-BPTF-6 pooled library run (230720_EX1_sabkeller_CRBN_QL6_Lib.raw) and one DMSO pooled library run (230720_EX1_sabkeller_CRBN_DMSO_Lib.raw)",
+      "source_ids": [
+        "samplesheet",
+        "files",
+        "pride"
+      ],
+      "evidence": "The deposited sample sheet lists every raw file with its description: '..._QL6_1.raw | T-Rex-HEK293 Flp-In containing miniTurbo-CRBN insert ... 1uM QL-BPTF-6 for 4h. Replicate 1. Measured in data-independend acquisition mode'; '..._QL6_Lib.raw | pooled QL-BPTF-6 sample from all the replicates (1-4). Measured in data-dependent acquisition mode for library generation'; '..._DMSO_1' ... '0.01% DMSO for 4h. Replicate 1'. The same ten raw files are the deposit's file list. One row per run, no run collapsed.",
+      "locators": {
+        "samplesheet": "Sheet1, columns 'File' and 'description', rows 2-11",
+        "files": "files[0..9]"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism], rows 1-10",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "samplesheet",
+        "spec"
+      ],
+      "evidence": "PRIDE organisms: NEWT:9606 'Homo sapiens (human)'; the sample sheet names the material 'T-Rex-HEK293 Flp-In', i.e. a human cell line. NCBITaxon:9606 is the term of the column's ontology.",
+      "locators": {
+        "pride": "organisms[0]",
+        "samplesheet": "Sheet1 column 'description', rows 2-11"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part], rows 1-10",
+      "value": "kidney",
+      "source_ids": [
+        "pride",
+        "cellosaurus",
+        "ols"
+      ],
+      "evidence": "The samples are the HEK293 cell line; Cellosaurus HEK293 (CVCL_0045) gives 'Tissue: Kidney', so the part is the tissue of origin. OLS: UBERON:0002113 'kidney'. The PRIDE dropdown 'Cell culture' (BTO:0000214) is a sample-preparation condition, not an organism part, and is rejected.",
+      "locators": {
+        "pride": "organismParts[0] (dropdown value, rejected)",
+        "cellosaurus": "cellline lookup HEK293 -> Tissue: Kidney",
+        "ols": "UBERON:0002113"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "organismParts / sampleAttributes[EFO:0000635]",
+            "value": "Cell culture (BTO:0000214)"
+          },
+          {
+            "source_id": "cellosaurus",
+            "locator": "Cellosaurus CVCL_0045, field 'Tissue'",
+            "value": "kidney"
+          }
+        ],
+        "chosen": "kidney",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Cell culture (BTO:0000214)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The archive structured field is the lowest source for sample metadata; 'cell culture' is not an organism part at all. Cellosaurus (the vocabulary of the cell line named by the deposit) gives the tissue of origin, kidney."
+      }
+    },
+    {
+      "id": "cell-line",
+      "location": "characteristics[cell line], characteristics[cellosaurus accession], characteristics[cellosaurus name], rows 1-10",
+      "value": "HEK293 / CVCL_0045 / HEK293",
+      "source_ids": [
+        "samplesheet",
+        "pride",
+        "cellosaurus"
+      ],
+      "evidence": "Sample sheet: 'T-Rex-HEK293 Flp-In containing miniTurbo-CRBN insert'; PRIDE sampleProcessingProtocol: 'miniTurboID-CRBN HEK293 Flp-In cell lines'. Cellosaurus lookup HEK293: exact match CVCL_0045, Homo sapiens.",
+      "locators": {
+        "samplesheet": "Sheet1 column 'description', rows 2-11",
+        "pride": "sampleProcessingProtocol, sentence 1",
+        "cellosaurus": "cellline lookup HEK293"
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type], rows 1-10",
+      "value": "cell line",
+      "source_ids": [
+        "samplesheet",
+        "spec"
+      ],
+      "evidence": "The analysed material is the HEK293 Flp-In cell line; 'cell line' is one of the fixed values of the column.",
+      "locators": {
+        "spec": "TERMS.tsv, material type: fixed: tissue, cell, cell line, organism part, whole organism, synthetic"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease], rows 1-10",
+      "value": "normal",
+      "source_ids": [
+        "cellosaurus",
+        "spec",
+        "ols"
+      ],
+      "evidence": "Cellosaurus HEK293 (CVCL_0045) carries no disease (field 'Disease: not available'); the deposit names no disease. TERMS.tsv instructs 'use normal from PATO for healthy samples'; OLS: PATO:0000461 'normal'.",
+      "locators": {
+        "cellosaurus": "cellline lookup HEK293 -> Disease: not available",
+        "spec": "TERMS.tsv disease description"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex], rows 1-10",
+      "value": "female",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus HEK293 (CVCL_0045): 'Sex: Female' - the donor sex of the cell line used for every sample.",
+      "locators": {
+        "cellosaurus": "cellline lookup HEK293 -> Sex: Female"
+      }
+    },
+    {
+      "id": "age",
+      "location": "characteristics[age], rows 1-10",
+      "value": "not available",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus HEK293 gives 'Age: not available'; no per-sample age exists for a cell line. The column permits 'not available'.",
+      "locators": {
+        "cellosaurus": "cellline lookup HEK293 -> Age: not available"
+      }
+    },
+    {
+      "id": "culture-medium",
+      "location": "characteristics[culture medium], rows 1-10",
+      "value": "Dulbecco's Modified Eagle Medium",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "PRIDE sampleProcessingProtocol: 'miniTurboID-CRBN HEK293 Flp-In cell lines were grown in DMEM with 10% dialyzed FBS (BioConcept) and 99.0 U/mL Penicillin-Streptomycin (15140-122, GIBCO)'. OLS (NCIT): NCIT:C185409 'Dulbecco's Modified Eagle Medium'.",
+      "locators": {
+        "pride": "sampleProcessingProtocol, sentence 1",
+        "ols": "NCIT:C185409"
+      }
+    },
+    {
+      "id": "storage-temperature",
+      "location": "characteristics[sample storage temperature], rows 1-10",
+      "value": "-80 °C",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PRIDE sampleProcessingProtocol: 'the cells were flash-frozen in liquid nitrogen, and stored at -80°C'.",
+      "locators": {
+        "pride": "sampleProcessingProtocol, cell-harvest sentence"
+      }
+    },
+    {
+      "id": "treatment",
+      "location": "characteristics[treatment] and factor value[treatment], rows 1-4 and 9 (1 uM QL-BPTF-6), rows 5-8 and 10 (0.01% DMSO)",
+      "value": "1 uM QL-BPTF-6 versus 0.01% DMSO (4 h)",
+      "source_ids": [
+        "samplesheet",
+        "pride"
+      ],
+      "evidence": "Sample sheet: '... treated with 1.3 ug/ml doxycycline, 10uM MG132, 50uM biotin and 1uM QL-BPTF-6 for 4h. Replicate 1.' and '... and 0.01% DMSO for 4h. Replicate 1.'; PRIDE sampleProcessingProtocol: 'fresh culture media containing 1.3 µg/mL doxycycline, 50 μM Biotin (Sigma), 10 μM MG132 and 1 μM of QL-BPTF-6 or DMSO was added to the cells. After 4h of treatment'. The free-text values are not NCIT/EFO terms (OLS search for the compound returns nothing), so they are written as text.",
+      "locators": {
+        "samplesheet": "Sheet1 column 'description', rows 2-11",
+        "pride": "sampleProcessingProtocol, labelling paragraph"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type], rows 1-8 (study sample), rows 9-10 (pooled)",
+      "value": "study sample / pooled",
+      "source_ids": [
+        "samplesheet",
+        "spec"
+      ],
+      "evidence": "Rows 1-8 are the four replicates of each condition (sample sheet: 'Replicate 1' ... 'Replicate 4'). Rows 9-10 are the library runs, described as 'pooled QL-BPTF-6 sample from all the replicates (1-4)' and 'pooled DMSO sample from all the replicates (1-4)'; 'pooled' is a child of PRIDE:0000895 in TERMS.tsv.",
+      "locators": {
+        "samplesheet": "Sheet1 rows 2-11",
+        "spec": "TERMS.tsv sample type values"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate], rows 1-8 (1-4 per condition), rows 9-10 (pooled)",
+      "value": "1,2,3,4 / pooled",
+      "source_ids": [
+        "samplesheet"
+      ],
+      "evidence": "Sample sheet: 'Replicate 1' to 'Replicate 4' for the QL-BPTF-6 runs and for the DMSO runs; the library runs are 'pooled ... from all the replicates (1-4)' so they are 'pooled'.",
+      "locators": {
+        "samplesheet": "Sheet1 column 'description', rows 2-11"
+      }
+    },
+    {
+      "id": "pooled-sample",
+      "location": "characteristics[pooled sample], rows 1-8 (not pooled), rows 9-10 (SN= lists)",
+      "value": "not pooled / SN=PXD056421_QL6_R1;... / SN=PXD056421_DMSO_R1;...",
+      "source_ids": [
+        "samplesheet",
+        "spec"
+      ],
+      "evidence": "Rows 9-10 are the two library runs, each a pool of the four replicates of one condition; the SN= list names the sources it pools. Rows 1-8 are single biological samples ('not pooled').",
+      "locators": {
+        "samplesheet": "Sheet1 rows 10-11",
+        "spec": "TERMS.tsv pooled sample: fixed not pooled/pooled or pattern SN=sample1;SN=sample2"
+      }
+    },
+    {
+      "id": "spiked-compound",
+      "location": "characteristics[spiked compound], rows 1-10",
+      "value": "CT=mixture;CN=iRT peptides;CV=Biognosys;QY=0.2 x",
+      "source_ids": [
+        "pride",
+        "spec"
+      ],
+      "evidence": "PRIDE sampleProcessingProtocol: 'The samples were resuspended in 20 µL 2% ACN, 0.1% FA containing 0.2x iRT peptides (Biognosys)'. Keys follow SAMPLE-GUIDELINES.adoc: CT (compound type), QY (quantity), CN (name), CV (vendor, required for mixtures).",
+      "locators": {
+        "pride": "sampleProcessingProtocol, desalting paragraph",
+        "spec": "SAMPLE-GUIDELINES.adoc, Spiked-in Samples"
+      }
+    },
+    {
+      "id": "labelling",
+      "location": "comment[label], rows 1-10",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "rawqc",
+        "samplesheet",
+        "ols"
+      ],
+      "evidence": "No reagent is named anywhere: the PRIDE record has no quantification method and no labelling step, the sample sheet describes no channel, and the raw-file QC found 'No reporter-ion signal in any of 10 runs with reporter evidence (TMT6, TMT10, TMT11, TMTpro16, TMTpro18 checked)' and a SILAC-like mass difference in only 1 of 10 runs. 'label free sample' = MS:1002038.",
+      "locators": {
+        "rawqc": "section 'Experimental design hints from the raw files' -> Isobaric reporter ions",
+        "pride": "quantificationMethods: []"
+      }
+    },
+    {
+      "id": "acquisition-method-dia",
+      "location": "comment[proteomics data acquisition method], rows 1-8",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": [
+        "samplesheet",
+        "pride",
+        "rawqc"
+      ],
+      "evidence": "Sample sheet, rows 2-9: 'Measured in data-independend acquisition mode'; PRIDE experimentTypes: PRIDE:0000450 Data-independent acquisition; PRIDE sampleProcessingProtocol: 'The data was acquired in data independent acquisition mode.'; raw-file QC: Data-independent acquisition inferred for 8 of 10 runs.",
+      "locators": {
+        "samplesheet": "Sheet1 column 'description', rows 2-9",
+        "pride": "experimentTypes[0]",
+        "rawqc": "Raw-file QC table, row 'acquisition method'"
+      }
+    },
+    {
+      "id": "acquisition-method-dda",
+      "location": "comment[proteomics data acquisition method], rows 9-10 (230720_EX1_sabkeller_CRBN_QL6_Lib.raw, 230720_EX1_sabkeller_CRBN_DMSO_Lib.raw)",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "samplesheet",
+        "pride",
+        "rawqc",
+        "ols"
+      ],
+      "evidence": "Sample sheet, rows 10-11: 'Measured in data-dependent acquisition mode for library generation'; PRIDE sampleProcessingProtocol: 'Pooled condition samples were used to acquire library data in data dependent acquisition mode.'; raw-file QC lists exactly these two runs as Data-dependent acquisition. OLS (PRIDE): PRIDE:0000627 'Data-dependent acquisition', a descendant of PRIDE:0000659.",
+      "locators": {
+        "samplesheet": "Sheet1 column 'description', rows 10-11",
+        "pride": "sampleProcessingProtocol, last sentence",
+        "rawqc": "section 'Runs that differ from the majority'"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "experimentTypes[0]",
+            "value": "Data-independent acquisition (whole project)"
+          },
+          {
+            "source_id": "samplesheet",
+            "locator": "Sheet1 rows 10-11",
+            "value": "data-dependent acquisition mode for library generation"
+          }
+        ],
+        "chosen": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Data-independent acquisition (whole project)"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The project-level experiment type is a single dropdown value; the per-run description and the raw-file QC (which outranks it for acquisition) both say these two library runs were acquired in DDA. The rest of the runs are DIA."
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument], rows 1-10",
+      "value": "NT=Orbitrap Exploris 480;AC=MS:1003028",
+      "source_ids": [
+        "pride",
+        "rawqc",
+        "ols"
+      ],
+      "evidence": "Raw-file QC: 'instrument model | Orbitrap Exploris 480 | 10/10 | observed'; PRIDE instruments: MS:1003028 Orbitrap Exploris 480. The raw header (highest source) and the record agree; no publication is linked to the record to contradict them.",
+      "locators": {
+        "rawqc": "Raw-file QC table, row 'instrument model'",
+        "pride": "instruments[0]"
+      }
+    },
+    {
+      "id": "dissociation",
+      "location": "comment[dissociation method], rows 1-10",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "rawqc",
+        "ols"
+      ],
+      "evidence": "Raw-file QC (read from the instrument method in the deposited RAW files): 'dissociation | beam-type collision-induced dissociation (MS:1000422) | 10/10 | observed'. No publication states another method.",
+      "locators": {
+        "rawqc": "Raw-file QC table, row 'dissociation'"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy], rows 1-10",
+      "value": "30 eV",
+      "source_ids": [
+        "rawqc"
+      ],
+      "evidence": "Raw-file QC: 'collision energy | 30 eV | 10/10 | observed' - one value for all ten runs.",
+      "locators": {
+        "rawqc": "Raw-file QC table, row 'collision energy'"
+      }
+    },
+    {
+      "id": "tolerances",
+      "location": "comment[precursor mass tolerance] and comment[fragment mass tolerance], rows 1-10",
+      "value": "not available",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "No source states a mass tolerance. The data-processing protocol names the search tool ('Spectronaut software (v 17.0.221202.55965)'), the enzymes, the fixed and variable modifications, 'only fully tryptic peptides with maximum four missed cleavages' and the precursor Q-value cutoff 0.01, but no precursor or fragment mass tolerance; Spectronaut sets these itself (calibration/Data Extraction strategies). No publication is linked to PXD056421, so nothing else can state them. The raw-file QC mass-error values (11 ppm / 8.46 ppm) are measured instrument precision, not a search tolerance, and are not written here.",
+      "locators": {
+        "pride": "dataProcessingProtocol, whole text"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] (two columns), rows 1-10",
+      "value": "NT=Trypsin;AC=MS:1001251 and NT=Lys-C;AC=MS:1001309",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "PRIDE sampleProcessingProtocol: 'The beads were resuspended in 203 µL NH4CO3 (100 mM) containing 1 µg Trypsin (V5113, Promega) and 0.5 µg LysC (Wako, 121-05063)'; dataProcessingProtocol: 'Trypsin/P and LysC/P were selected as the digestion enzymes'. A co-digestion needs one column per enzyme. OLS (MS): MS:1001251 Trypsin, MS:1001309 Lys-C.",
+      "locators": {
+        "pride": "sampleProcessingProtocol, digestion sentence; dataProcessingProtocol sentence 2"
+      }
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] (five columns), rows 1-10",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Biotin;AC=UNIMOD:3;TA=K;MT=Variable | NT=GG;AC=UNIMOD:121;TA=K;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "pride",
+        "unimod"
+      ],
+      "evidence": "PRIDE dataProcessingProtocol: 'Carbamidomethyl (C) was set as fixed peptide modification and biotin, GlyGly (K), Acetyl (protein N-term) and Oxidation (M) as variable modifications.' Unimod: UNIMOD:4 Carbamidomethyl (site C), UNIMOD:35 Oxidation (site M), UNIMOD:3 Biotin (site K), UNIMOD:121 GG 'Ubiquitinylation residue' (site K), UNIMOD:1 Acetyl (site N-term, position Protein N-term; written in PP, not TA). The PRIDE identifiedPTMStrings agree (MOD:00397 iodoacetamide derivatized residue = carbamidomethyl, MOD:00425 monohydroxylated residue = oxidation, MOD:00394 acetylated residue, MOD:01885 biotinylated residue, MOD:00492 ubiquitination signature dipeptidyl lysine).",
+      "locators": {
+        "pride": "dataProcessingProtocol sentence 3; identifiedPTMStrings",
+        "unimod": "Term blocks UNIMOD:1, UNIMOD:3, UNIMOD:4, UNIMOD:35, UNIMOD:121"
+      }
+    },
+    {
+      "id": "reduction-alkylation",
+      "location": "comment[reduction reagent] and comment[alkylation reagent], rows 1-10",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609 and NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "PRIDE sampleProcessingProtocol: 'Reduction of disulfide bonds was performed with 9.8 mM Tris-(2-carboxyethyl)phosphine (TCEP-HCl, 20490, Thermo Fisher Scientific) for 30 min at 37°C followed by alkylation with 18.9 mM iodoacetamide (I1149-5G, Sigma)'. OLS (PRIDE): PRIDE:0000609 'Tris(2-carboxyethyl)phosphine (TCEP)', PRIDE:0000599 'Iodoacetamide (IAA)'.",
+      "locators": {
+        "pride": "sampleProcessingProtocol, reduction/alkylation sentence"
+      }
+    },
+    {
+      "id": "fraction",
+      "location": "comment[fraction identifier], rows 1-10",
+      "value": "1",
+      "source_ids": [
+        "samplesheet",
+        "files"
+      ],
+      "evidence": "Each raw file is a single unfractionated injection; neither the sample sheet nor the file list describes fractions.",
+      "locators": {
+        "samplesheet": "Sheet1, one row per raw file",
+        "files": "files[0..9]"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type, rows 1-10",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Value written by `sdrf-tools build` from the ms-proteomics@2.0.0 template; the runs are LC-MS/MS acquisitions on an Orbitrap Exploris 480.",
+      "locators": {
+        "spec": "sdrf-templates/ms-proteomics/2.0.0 (technology type default)"
+      }
+    },
+    {
+      "id": "sdrf-metadata",
+      "location": "comment[sdrf version], comment[sdrf template] (five columns), comment[sdrf annotation tool], rows 1-10",
+      "value": "v2.0.0; base v2.0.0, sample-metadata v2.0.0, ms-proteomics v2.0.0, human v1.1.0, cell-lines v1.1.0; sdrf-pipelines v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The SDRF-Proteomics specification is at v2.0.0 (spec/sdrf-proteomics/README.adoc :spec-version:), and the core templates base/sample-metadata/ms-proteomics are released at 2.0.0 in sdrf-templates/templates.yaml while human and cell-lines are released at 1.1.0. The file was written by `sdrf-tools build` on sdrf-pipelines 2.0.0.",
+      "locators": {
+        "spec": "templates.yaml (latest versions); README.adoc :spec-version:"
+      }
+    }
+  ],
+  "limitations": [
+    "No publication is linked to PXD056421: evidence/pride.json has an empty 'doi' and an empty 'references' list, evidence/manuscript.txt does not exist, and Europe PMC searches for the compound ('QL-BPTF-6', 'QL-BPTF'), the dataset title ('ChemBioID', 'chemical biology workflow') and the author/CRBN/BPTF combinations returned no record of this study. All methods facts therefore come from the PRIDE protocols, the deposited sample sheet and the raw-file QC. For a revision, the paper (if one appears) should be read for mass tolerances and for the biotin modification site.",
+    "comment[precursor mass tolerance] and comment[fragment mass tolerance] are 'not available': the Spectronaut search protocol states no mass tolerance (it gives only the precursor Q-value cutoff 0.01), and Spectronaut determines calibration/Data Extraction tolerances itself. As a consequence `parse_sdrf convert-openms -t2` fails with 'Cannot read precursor mass tolerance: not available' (recorded in PXD056421.validation.txt). The measured mass errors of the raw-file QC (11 ppm precursor, 8.46 ppm fragment) are instrument precision and were deliberately not written as search tolerances.",
+    "The deposited Spectronaut files were not parsed: 20230816_082009_20230815_sabkeller_CRBN_QL-BPTF-6_Ox.sne is 4.6 GB (above the 500 MB download limit) and 20230815_135046_20230815_sabkeller_QL6_Ox_Lib.kit is 161 MB. A 2 MB range read of the .sne shows only the Spectronaut setting documentation (tooltips), not the numeric tolerances, so nothing could be confirmed from them.",
+    "The file mixes acquisition methods: 8 DIA runs and 2 DDA library-generation runs. `sdrf-tools structure` reports 'mixed-acquisition-methods ... annotate each acquisition method in its own SDRF'. The dataset was kept as one SDRF (one row per run, each run's real method) because splitting the deposit would break the one-file-per-accession contract; the dia-acquisition@1.1.0 template was therefore not used, since it accepts only DIA values for comment[proteomics data acquisition method].",
+    "characteristics[treatment] and factor value[treatment] are free text ('1 uM QL-BPTF-6', '0.01% DMSO'): OLS has no NCIT/EFO term for the compound QL-BPTF-6, and parse_sdrf reports the values as 'not found in the given ontology list ncit;efo' (warning only).",
+    "characteristics[age] is 'not available': Cellosaurus gives no donor age for HEK293 and no per-sample age exists for a cell line.",
+    "characteristics[spiked compound] records the iRT peptides with the vendor and the relative amount stated ('0.2x iRT peptides (Biognosys)'); QY is written as '0.2 x' because the protocol gives a relative amount, not a mass.",
+    "Step 0.5 (existing-annotation audit) could not read the community repository: the GitHub API returned 'API rate limit exceeded' for both the code search and the contents lookup of bigbio/sdrf-annotated-datasets. The request already answered the question with 'reannotate'."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[proteomics data acquisition method]",
+      "reason": "The run-level DIA/DDA split rests on the deposited sample sheet and the raw-file QC; the PRIDE experiment type is DIA for the whole project, and sdrf-tools structure asks for one acquisition method per SDRF.",
+      "candidate_sources": "evidence/Sample_description_QL-BPTF-6.xlsx (Sheet1 description column); RAW-file method sections of the two *_Lib.raw runs"
+    },
+    {
+      "column": "comment[modification parameters]",
+      "reason": "The protocol names the variable modification 'biotin' without a residue; TA=K was taken from the Unimod definition of UNIMOD:3 (site K) and from biotin proximity labelling, not from an explicit statement of the search.",
+      "candidate_sources": "Spectronaut method/PTM settings in 20230816_082009_20230815_sabkeller_CRBN_QL-BPTF-6_Ox.sne (not parsed: 4.6 GB); 20230815_135046_20230815_sabkeller_QL6_Ox_Lib.kit"
+    },
+    {
+      "column": "characteristics[enrichment process]",
+      "reason": "The samples are enriched on StrepTactin beads after biotin labelling, but the column's value list (children of EFO:0009090, e.g. 'enrichment of phosphorylated protein') has no term for biotin/streptavidin enrichment, so the column was left out rather than filled with a term of the wrong role.",
+      "candidate_sources": "EFO:0009090 children; the study's methods (unpublished)"
+    }
+  ]
+}

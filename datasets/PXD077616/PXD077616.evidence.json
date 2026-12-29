@@ -1,0 +1,966 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD077616.sdrf.tsv",
+  "artifact_sha256": "39ea4f003e572b476776aaebb6880b735220bd73debe4a33f53f3e680dfc21fd",
+  "dataset": "PXD077616",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD077616 (local copy: evidence/pride.json)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1016/j.mcpro.2026.101656 (PMID 42722292, PMCID PMC13682224; local copy: evidence/manuscript.txt)"
+    },
+    {
+      "id": "files",
+      "kind": "data-repository",
+      "location": "evidence/files.json (PRIDE file listing of the 71 deposited .raw files and 4 other files)"
+    },
+    {
+      "id": "tmt-sheet",
+      "kind": "supplementary",
+      "location": "evidence/TMT_labeling.xlsx, deposited sample sheet 'Run 1 (7/24/24) / Run 2 (9/25/24) / Run 3 (12/13/24)' with its channel key"
+    },
+    {
+      "id": "mmc6",
+      "kind": "supplementary",
+      "location": "PMC13682224 supplementary mmc6.xlsx (published TMT channel layout; local copy scratchpad/PXD077616/supp/mmc6.xlsx)"
+    },
+    {
+      "id": "mmc4",
+      "kind": "supplementary",
+      "location": "PMC13682224 supplementary mmc4.xlsx (Proteome Discoverer protein/TMT export; local copy scratchpad/PXD077616/supp/mmc4.xlsx)"
+    },
+    {
+      "id": "mmc1",
+      "kind": "supplementary",
+      "location": "PMC13682224 supplementary mmc1.xlsx (DIA global protein matrix, 1167/2711/3363 x 1-8; local copy scratchpad/PXD077616/supp/mmc1.xlsx)"
+    },
+    {
+      "id": "terms",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/TERMS.tsv and sdrf-templates/ (SDRF 2.0.0 specification bundled with the skill)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/api and `sdrf-tools verify` (label/accession lookup for every NT=/AC= value)"
+    },
+    {
+      "id": "tool",
+      "kind": "code-repository",
+      "location": "sdrf-tools 0.1.0 (`sdrf-tools build` produced the SDRF from samples.tsv/technical.tsv/runs.tsv)"
+    }
+  ],
+  "analyses": [
+    {
+      "id": "ap-ms-tmt",
+      "description": "AP-MS arm: 3 x 18-plex TMTpro DDA runs of Kv11.1 immunoprecipitates and bead-only controls (30 MudPIT files)"
+    },
+    {
+      "id": "global-dia",
+      "description": "Global proteomics arm: 41 label-free DIA single-shot runs"
+    }
+  ],
+  "claims": [
+    {
+      "location": "characteristics[organism] rows 1-581",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "The hiPSC-CM lines were derived from human donors (Fig. 1A, 'cell line generation'); the record's organism field is Homo sapiens (NEWT:9606).",
+      "locators": {
+        "pride": "organisms[0] = NEWT:9606 Homo sapiens (human)",
+        "paper": "Results, Fig. 1 legend: 'hiPSC, human induced pluripotent stem cells were derived from patients'"
+      },
+      "scope": {
+        "column": "characteristics[organism]",
+        "all_rows": true,
+        "expected_rows": 581,
+        "basis": "direct"
+      },
+      "id": "claim-1"
+    },
+    {
+      "location": "characteristics[organism part] rows 1-581",
+      "value": "heart",
+      "source_ids": [
+        "paper",
+        "pride",
+        "terms"
+      ],
+      "evidence": "The analysed material is human induced pluripotent stem cell-derived cardiomyocytes; the tissue of origin of a cardiomyocyte is heart (UBERON:0000948, verified in OLS). The record's 'organism part' value 'Cell culture' is a cultivation method, not a part, and is rejected (TERMS.tsv lists 'cell culture'/'cell line'/'cell' as non-parts).",
+      "locators": {
+        "paper": "Experimental Procedures > Differentiation into Cardiomyocytes and Maturation Protocols",
+        "pride": "organismParts[1] = BTO:0000214 'Cell culture'",
+        "terms": "spec/sdrf-proteomics/TERMS.tsv: organism part must not be a cultivation placeholder"
+      },
+      "scope": {
+        "column": "characteristics[organism part]",
+        "all_rows": true,
+        "expected_rows": 581,
+        "basis": "inferred"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "project field organismParts",
+            "value": "Cell culture"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Fig. 1A; Differentiation into Cardiomyocytes",
+            "value": "hiPSC-derived cardiomyocytes (cardiac muscle)"
+          }
+        ],
+        "chosen": "heart",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Cell culture"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The paper names the cells (cardiomyocytes) and therefore their tissue of origin; 'cell culture' is not an organism part in the SDRF specification, so the record's value cannot be kept."
+      },
+      "id": "claim-2"
+    },
+    {
+      "location": "characteristics[cell type] rows 1-581",
+      "value": "cardiac muscle cell",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "All runs analyse hiPSC-derived cardiomyocytes (CL:0000746, verified in OLS); the record lists the same accession among its organism parts.",
+      "locators": {
+        "paper": "Experimental Procedures > Differentiation into Cardiomyocytes and Maturation Protocols",
+        "pride": "organismParts[0] = CL:0000746 'Cardiac muscle cell'"
+      },
+      "scope": {
+        "column": "characteristics[cell type]",
+        "all_rows": true,
+        "expected_rows": 581,
+        "basis": "direct"
+      },
+      "id": "claim-3"
+    },
+    {
+      "location": "characteristics[sample type] rows 1-50, 71-190, 221-360, 391-581",
+      "value": "study sample",
+      "source_ids": [
+        "paper",
+        "terms"
+      ],
+      "evidence": "These rows are the labelled hiPSC-CM lysates and eluates analysed in the study; 'study sample' is a child of PRIDE:0000895 in TERMS.tsv."
+    },
+    {
+      "location": "characteristics[sample type] rows 51-70, 191-220, 361-390",
+      "value": "negative control",
+      "source_ids": [
+        "tmt-sheet",
+        "mmc6",
+        "terms"
+      ],
+      "evidence": "These channels are labelled 'Beads' in the deposited TMT sheet and mmc6; mmc6 legend: 'Beads - Bead only control for affinity purification - no antibody'. 'control sample' is not a child of PRIDE:0000895, 'negative control' is, so the bead-only control is annotated with the latter.",
+      "locators": {
+        "tmt-sheet": "key row: 'Beads  bead-only, no antibody'; channels 129N/129C (Run 1), 127N/127C/128N (Run 2), 126/127N/127C (Run 3)",
+        "mmc6": "legend column: 'Beads - Bead only control for affinity purification - no antibody'"
+      }
+    },
+    {
+      "location": "characteristics[disease] rows 1-581",
+      "value": "normal",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "'Low- and high-QT-PGS individuals were non-Latino, white males over 65 without ventricular arrhythmia-related phenotypes. The reference line was a non-Latino, white female over 65.' The donors therefore have no arrhythmia phenotype, so PATO:0000461 'normal' is annotated.",
+      "locators": {
+        "paper": "Methods, cell line generation paragraph",
+        "pride": "diseases[0] = SYMP:0000287 'Arrhythmia'"
+      },
+      "scope": {
+        "column": "characteristics[disease]",
+        "all_rows": true,
+        "expected_rows": 581,
+        "basis": "direct"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "project field diseases",
+            "value": "Arrhythmia (SYMP:0000287)"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, cell line generation",
+            "value": "donors without ventricular arrhythmia-related phenotypes"
+          }
+        ],
+        "chosen": "normal",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Arrhythmia (SYMP:0000287)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The deposited disease value describes the research topic (a repolarisation phenotype), not the donors; the paper states the donors have no arrhythmia-related phenotype."
+      },
+      "id": "claim-6"
+    },
+    {
+      "location": "characteristics[material type] rows 1-50, 71-190, 221-360, 391-581",
+      "value": "cell",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The analysed material is lysed/digested hiPSC-CMs (Experimental Procedures, differentiation and sample preparation)."
+    },
+    {
+      "location": "characteristics[material type] rows 51-70, 191-220, 361-390",
+      "value": "not applicable",
+      "source_ids": [
+        "tmt-sheet",
+        "mmc6"
+      ],
+      "evidence": "The bead-only control sample is the affinity matrix itself (no antibody, no cells), so a material type does not apply."
+    },
+    {
+      "location": "characteristics[ancestry category] rows 71-180, 241-360, 431-540, 542-566",
+      "value": "European ancestry",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "'Low- and high-QT-PGS individuals were non-Latino, white males over 65 ... The reference line was a non-Latino, white female over 65.' The three QT-PGS donors (and the variant lines derived from them) are white, non-Latino, i.e. of European ancestry (HANCESTRO:0005, verified in OLS).",
+      "locators": {
+        "paper": "Methods, cell line generation paragraph"
+      },
+      "id": "claim-9"
+    },
+    {
+      "location": "characteristics[ancestry category] rows 1-70, 181-240, 361-430, 541, 567-581",
+      "value": "not available",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The control line C2, the KCNH2-Y447X line and the single 'EC' run are not described by donor in the paper or in the deposited sheet, so no ancestry can be taken from a source."
+    },
+    {
+      "location": "characteristics[sex] rows 131-150, 301-320, 481-500, 542-550",
+      "value": "female",
+      "source_ids": [
+        "paper",
+        "mmc6"
+      ],
+      "evidence": "'The reference line was a non-Latino, white female over 65.' The reference line is 1167 (middle QT-PGS, mmc6 legend).",
+      "locators": {
+        "paper": "Methods, cell line generation paragraph",
+        "mmc6": "legend: '1167 - Middle PGS'"
+      }
+    },
+    {
+      "location": "characteristics[sex] rows 71-130, 151-180, 241-300, 321-360, 431-480, 501-540, 551-566",
+      "value": "male",
+      "source_ids": [
+        "paper",
+        "mmc6"
+      ],
+      "evidence": "'Low- and high-QT-PGS individuals were non-Latino, white males over 65'. The low line is 2711 and the high line is 3363 (mmc6 legend), and the variant lines are named after them.",
+      "locators": {
+        "paper": "Methods, cell line generation paragraph",
+        "mmc6": "legend: '3363 - High PGS', '2711 - Low PGS'"
+      }
+    },
+    {
+      "location": "characteristics[sex] rows 1-70, 181-240, 361-430, 541, 567-581",
+      "value": "not available",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "No source states the sex of the C2 control line, the KCNH2-Y447X line or the 'EC' sample."
+    },
+    {
+      "location": "characteristics[individual] rows 131-150, 301-320, 481-500, 542-550",
+      "value": "1167",
+      "source_ids": [
+        "paper",
+        "tmt-sheet",
+        "pride"
+      ],
+      "evidence": "One hiPSC line per donor was generated ('hiPSCs were derived from one individual at each extreme of the QT-PGS distribution, plus one mid-range reference donor'); the deposit names the lines by donor code, 1167 being the middle-QT-PGS reference line (mmc6 legend, file names).",
+      "locators": {
+        "paper": "Results, Fig. 1 legend",
+        "tmt-sheet": "channel key '1167 Middle'"
+      }
+    },
+    {
+      "location": "characteristics[individual] rows 101-130, 151-160, 271-300, 331-340, 351-360, 431-450, 501-510, 521-530, 551-558",
+      "value": "2711",
+      "source_ids": [
+        "paper",
+        "tmt-sheet",
+        "mmc6"
+      ],
+      "evidence": "Donor code of the low-QT-PGS line; the R148W/R823W variant lines carry the same codes because they are the same donors' lines (mmc6 groups them with '2711 - Low PGS').",
+      "locators": {
+        "tmt-sheet": "channel key '2711 Low'; labelled samples '2711-1 ... 2711-R823W-2'",
+        "mmc6": "legend: '2711 - Low PGS'"
+      }
+    },
+    {
+      "location": "characteristics[individual] rows 71-100, 161-180, 241-270, 321-330, 341-350, 451-480, 511-520, 531-540, 559-566",
+      "value": "3363",
+      "source_ids": [
+        "paper",
+        "tmt-sheet",
+        "mmc6"
+      ],
+      "evidence": "Donor code of the high-QT-PGS line; the R148W/R823W variant lines carry the same codes (mmc6 groups them with '3363 - High PGS').",
+      "locators": {
+        "tmt-sheet": "channel key '3363 High'; labelled samples '3363-1 ... 3363-R823W-3'",
+        "mmc6": "legend: '3363 - High PGS'"
+      }
+    },
+    {
+      "location": "characteristics[individual] rows 1-70, 181-240, 361-430, 541, 567-581",
+      "value": "not available",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "No donor identifier is given for the C2 control line, the KCNH2-Y447X line or the 'EC' sample in any source read."
+    },
+    {
+      "location": "characteristics[age] rows 1-581",
+      "value": "not available",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The paper says the donors were 'over 65'; that is not a number with a unit, which is the form the column takes, and no exact age is given anywhere else.",
+      "locators": {
+        "paper": "Methods, cell line generation paragraph: 'males over 65', 'female over 65'"
+      },
+      "scope": {
+        "column": "characteristics[age]",
+        "all_rows": true,
+        "expected_rows": 581,
+        "basis": "direct"
+      },
+      "id": "claim-18"
+    },
+    {
+      "location": "characteristics[genotype] rows 151-160, 171-180, 321-340, 501-520",
+      "value": "KCNH2-R148W",
+      "source_ids": [
+        "tmt-sheet",
+        "mmc4"
+      ],
+      "evidence": "The deposited TMT sheet labels these channels '<line>-R148W' (e.g. 134N = 2711-R148W-1); the variant identity is the only genotype information the deposit carries and the paper does not describe these lines.",
+      "locators": {
+        "tmt-sheet": "Run 1 134N/135N = 2711-R148W-1 / 3363-R148W-1; Run 2 133C/134N; Run 3 133C/134N",
+        "mmc4": "column 'Sample' carries the same names"
+      }
+    },
+    {
+      "location": "characteristics[genotype] rows 161-170, 341-360, 521-540",
+      "value": "KCNH2-R823W",
+      "source_ids": [
+        "tmt-sheet",
+        "mmc4"
+      ],
+      "evidence": "The deposited TMT sheet labels these channels '<line>-R823W' (e.g. 134C = 3363-R823W-1); the variant identity is the only genotype information the deposit carries.",
+      "locators": {
+        "tmt-sheet": "Run 1 134C = 3363-R823W-1; Run 2 134C/135N; Run 3 134C/135N",
+        "mmc4": "column 'Sample' carries the same names"
+      }
+    },
+    {
+      "location": "characteristics[genotype] rows 21-50, 221-240, 411-430, 575-581",
+      "value": "KCNH2-Y447X (homozygous)",
+      "source_ids": [
+        "tmt-sheet",
+        "mmc4"
+      ],
+      "evidence": "Deposited TMT sheet key: 'KO  KCNH2-Y447X homozygous'; mmc4 names the same samples 'C2-Y447X', i.e. the Y447X knock-in in the C2 background. The DIA file names use the token 'KO'.",
+      "locators": {
+        "tmt-sheet": "key row: 'KO  KCNH2-Y447X homozygous'",
+        "mmc4": "Sample column: 'C2-Y447X'"
+      }
+    },
+    {
+      "location": "characteristics[genotype] rows 1-20, 71-150, 181-190, 241-320, 391-410, 431-500, 541-574",
+      "value": "not available",
+      "source_ids": [
+        "paper",
+        "tmt-sheet"
+      ],
+      "evidence": "The parental lines and the C2 control are not genotyped for KCNH2 in any source read; 'not available' rather than an assumed wild type."
+    },
+    {
+      "location": "characteristics[genotype] rows 51-70, 191-220, 361-390",
+      "value": "not applicable",
+      "source_ids": [
+        "tmt-sheet"
+      ],
+      "evidence": "The bead-only control contains no cells, so no genotype applies."
+    },
+    {
+      "location": "characteristics[sample group] and factor value[sample group] rows 101-130, 151-160, 271-300, 331-340, 351-360, 431-450, 501-510, 521-530, 551-558",
+      "value": "low QT-PGS",
+      "source_ids": [
+        "paper",
+        "mmc6",
+        "mmc4"
+      ],
+      "evidence": "The paper compares 'low-', 'middle-' and 'high-QT-PGS' lines; mmc6 legend '2711 - Low PGS' and mmc4 group 'Low'. Rows are line 2711 and its R148W/R823W derivatives.",
+      "locators": {
+        "paper": "Methods/Results: 'n = 8 low-PGS', 'low-, middle-, and high-QT-PGS'",
+        "mmc6": "legend: '2711 - Low PGS'",
+        "mmc4": "column 'Abundance: F1: <channel>, Sample, <line>, <group>' group field 'Low'"
+      }
+    },
+    {
+      "location": "characteristics[sample group] and factor value[sample group] rows 131-150, 301-320, 481-500, 542-550",
+      "value": "middle QT-PGS",
+      "source_ids": [
+        "paper",
+        "mmc6",
+        "mmc4"
+      ],
+      "evidence": "mmc6 legend '1167 - Middle PGS'; mmc4 group 'Medium'; the paper calls the third line the middle/intermediate-QT-PGS line.",
+      "locators": {
+        "mmc6": "legend: '1167 - Middle PGS'",
+        "mmc4": "group field 'Medium'"
+      }
+    },
+    {
+      "location": "characteristics[sample group] and factor value[sample group] rows 71-100, 161-180, 241-270, 321-330, 341-350, 451-480, 511-520, 531-540, 559-566",
+      "value": "high QT-PGS",
+      "source_ids": [
+        "paper",
+        "mmc6",
+        "mmc4"
+      ],
+      "evidence": "mmc6 legend '3363 - High PGS'; mmc4 group 'High'; rows are line 3363 and its R148W/R823W derivatives.",
+      "locators": {
+        "mmc6": "legend: '3363 - High PGS'",
+        "mmc4": "group field 'High'"
+      }
+    },
+    {
+      "location": "characteristics[sample group] and factor value[sample group] rows 1-20, 181-190, 391-410, 567-574",
+      "value": "control cell line",
+      "source_ids": [
+        "tmt-sheet",
+        "mmc4"
+      ],
+      "evidence": "TMT sheet key: 'C2  control cell line'; mmc4 lists the C2 samples under the group 'Control'.",
+      "locators": {
+        "tmt-sheet": "key row: 'C2  control cell line'",
+        "mmc4": "group field 'Control'"
+      }
+    },
+    {
+      "location": "characteristics[sample group] and factor value[sample group] rows 21-50, 221-240, 411-430, 575-581",
+      "value": "KCNH2-Y447X",
+      "source_ids": [
+        "tmt-sheet",
+        "mmc4"
+      ],
+      "evidence": "The Y447X knock-in line is annotated as its own group (frame-shift KCNH2-Y447X homozygous per the deposited key) because mmc4 also groups it under 'Control' while it is a distinct genotype.",
+      "locators": {
+        "tmt-sheet": "key row: 'KO  KCNH2-Y447X homozygous'",
+        "mmc4": "Sample 'C2-Y447X', group 'Control'"
+      }
+    },
+    {
+      "location": "characteristics[sample group] and factor value[sample group] rows 51-70, 191-220, 361-390",
+      "value": "beads-only control",
+      "source_ids": [
+        "tmt-sheet",
+        "mmc6",
+        "paper"
+      ],
+      "evidence": "The bead-only control is the background against which every pulldown is compared ('each protein pulled down with Kv11.1 was compared to the corresponding log2 TMT intensity ... pulled down in protein A/G beads without antibody')."
+    },
+    {
+      "location": "characteristics[sample group] and factor value[sample group] rows 541",
+      "value": "not available",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "The single DIA run named '..._hIPSCCM_EC_KCNH2_...' has no group assignment in any source; only the file-name token 'EC' identifies it."
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-581",
+      "value": "replicate number of the labelled sample (1-9)",
+      "source_ids": [
+        "tmt-sheet",
+        "files",
+        "paper"
+      ],
+      "evidence": "The number after the line name in the deposited TMT sheet (e.g. '3363-9', '2711-R148W-3') and in the DIA file names (e.g. '..._KCNH2_2711_4_21Apr2025.raw') identify independent samples; the paper defines biological replicates as cardiomyocytes matured in separate wells.",
+      "locators": {
+        "tmt-sheet": "channel key of Runs 1-3",
+        "files": "the 41 DIA .raw file names",
+        "paper": "Statistics: 'All biological replicates, defined as cardiomyocytes matured in separate wells'"
+      }
+    },
+    {
+      "location": "comment[technical replicate] rows 1-540, 542-549, 551-581",
+      "value": "1",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "One injection per file and one file set per labelled sample; the DIA runs are separate samples."
+    },
+    {
+      "location": "comment[technical replicate] rows 550",
+      "value": "2",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Exp01_CE_DIA_hIPSCCM_KCNH2_1167_8_21Apr2025_6ul.raw is a second injection of the sample analysed in ..._1167_8_21Apr2025.raw (same line and replicate, 6 ul load); annotated as technical replicate 2 of the same source.",
+      "locators": {
+        "files": "both files are listed among the 71 deposited raw files"
+      }
+    },
+    {
+      "location": "comment[data file] rows 1-581",
+      "value": "one of the 71 deposited .raw file names",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Every value is a file name from the deposit's file listing; no file is invented and no file is used twice (build refuses that).",
+      "locators": {
+        "files": "files[] of evidence/files.json"
+      }
+    },
+    {
+      "location": "assay name rows 1-581",
+      "value": "file stem of comment[data file]",
+      "source_ids": [
+        "files",
+        "tool"
+      ],
+      "evidence": "sdrf-tools build derives assay name from the data file; one assay per injected file."
+    },
+    {
+      "location": "comment[label] rows 1-540",
+      "value": "TMT126, TMT127N, TMT127C, TMT128N, TMT128C, TMT129N, TMT129C, TMT130N, TMT130C, TMT131N, TMT131C, TMT132N, TMT132C, TMT133N, TMT133C, TMT134N, TMT134C, TMT135N",
+      "source_ids": [
+        "paper",
+        "tmt-sheet",
+        "ols"
+      ],
+      "evidence": "The AP-MS samples were labelled with TMT 18-plex reagent A52045 ('reacted with tandem mass tag (TMT) 18-plex reagents (Thermo Fisher Scientific, A52045)'); each channel is the one the deposited sheet assigns to that sample. Channel names are the PRIDE TMTpro labels (126 = PRIDE:0000516 ... 135N = PRIDE:0000670), verified with sdrf-tools verify/OLS.",
+      "locators": {
+        "paper": "Methods, AP-MS sample preparation",
+        "tmt-sheet": "channel rows 126 ... 135N of Runs 1-3",
+        "ols": "sdrf-tools verify PRIDE:0000516 ... PRIDE:0000670"
+      }
+    },
+    {
+      "location": "comment[label] rows 541-581",
+      "value": "label free sample",
+      "source_ids": [
+        "paper",
+        "mmc1"
+      ],
+      "evidence": "The global proteomics arm is label-free DIA ('analyzed by label-free data-independent acquisition mass spectrometry', Fig. 1 legend); the channel count is 1 per run."
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-540",
+      "value": "1-10",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "Per TMT experiment the MudPIT column was loaded and desalted (file 0C_1, fraction 1) and peptides were eluted from the SCX phase at 10, 20, 40, 60, 80 and 100% buffer C (files 10C_2 ... 100C_7, fractions 2-7), with a final 10% B / 90% buffer C elution (file 10B_8, fraction 8); the two 'column_wash1/2' injections of the same pooled sample are annotated as fractions 9 and 10.",
+      "locators": {
+        "paper": "Methods, MudPIT LC-MS/MS Analysis: '10 \u03bcl injections of 10, 20, 40, 60, 80, and 100% buffer C ... The final fraction was eluted with 10% buffer B and 90% buffer C'",
+        "files": "file names ..._0C_1, 10C_2, 20C_3, 40C_4, 60C_5, 80C_6, 100C_7, 10B_8 and ..._column_wash1/2"
+      }
+    },
+    {
+      "location": "comment[fraction identifier] rows 541-581",
+      "value": "1",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Each DIA file is one single-shot injection of one sample (no fractionation in the global proteomics arm)."
+    },
+    {
+      "location": "comment[instrument] rows 1-581",
+      "value": "NT=Orbitrap Exploris 480;AC=MS:1003028",
+      "source_ids": [
+        "paper",
+        "pride",
+        "ols"
+      ],
+      "evidence": "'LC-MS/MS analysis was performed using an Exploris480 mass spectrometer (Thermo Fisher Scientific)' in both arms; the record lists MS:1003028 Orbitrap Exploris 480. The accession resolves in OLS.",
+      "locators": {
+        "paper": "Methods, LC-MS/MS analysis (global) and MudPIT LC-MS/MS Analysis (AP-MS)",
+        "pride": "instruments[0] = MS:1003028"
+      },
+      "scope": {
+        "column": "comment[instrument]",
+        "all_rows": true,
+        "expected_rows": 581,
+        "basis": "direct"
+      },
+      "id": "claim-40"
+    },
+    {
+      "location": "comment[dissociation method] rows 1-581",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "Both arms fragment in the HCD cell: 'normalized HCD collision energy of 36' (AP-MS) and '27% normalized collision energy' (DIA); HCD is beam-type CID (MS:1000422, verified in OLS).",
+      "locators": {
+        "paper": "Methods, MudPIT LC-MS/MS Analysis; DIA method paragraph"
+      },
+      "scope": {
+        "column": "comment[dissociation method]",
+        "all_rows": true,
+        "expected_rows": 581,
+        "basis": "direct"
+      },
+      "id": "claim-41"
+    },
+    {
+      "location": "comment[ms2 mass analyzer] rows 1-581",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "MS2 spectra were acquired in the orbitrap in both arms ('MS2 orbitrap resolution of 45,000' for TMT; '30,000 resolution' MS/MS scan events for DIA).",
+      "locators": {
+        "paper": "Methods, MudPIT LC-MS/MS Analysis; DIA method paragraph"
+      },
+      "scope": {
+        "column": "comment[ms2 mass analyzer]",
+        "all_rows": true,
+        "expected_rows": 581,
+        "basis": "direct"
+      },
+      "id": "claim-42"
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-540",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "paper",
+        "pride",
+        "files"
+      ],
+      "evidence": "'LC-MS/MS data-dependent acquisition was performed for 18-plex TMT samples'; the record lists PRIDE:0000627 among its experiment types and the file names carry '18plex'.",
+      "locators": {
+        "paper": "Methods, MudPIT LC-MS/MS Analysis",
+        "pride": "experimentTypes contains PRIDE:0000627 Data-dependent acquisition",
+        "files": "the 30 ..._18plex_... / ..._column_wash_... files"
+      }
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 541-581",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": [
+        "paper",
+        "pride",
+        "files"
+      ],
+      "evidence": "'Our data independent acquisition mass spectrometry method consisted of 62 MS/MS scan events ...'; the record lists PRIDE:0000450 and the file names carry 'DIA'.",
+      "locators": {
+        "paper": "Methods, DIA method paragraph",
+        "pride": "experimentTypes contains PRIDE:0000450 Data-independent acquisition",
+        "files": "the 41 Exp01_CE_DIA_... files"
+      }
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-540",
+      "value": "NT=Trypsin;AC=MS:1001251 (second position: not applicable)",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The AP-MS eluates were digested with trypsin only ('0.5 ug of trypsin (Sequencing Grade, Promega, or Pierce) was added and incubated for 16 to 18 h'); the second cleavage-agent column therefore holds 'not applicable' for these rows.",
+      "locators": {
+        "paper": "Methods, AP-MS in-gel/solution digestion paragraph"
+      }
+    },
+    {
+      "location": "comment[cleavage agent details] rows 541-581",
+      "value": "NT=Trypsin;AC=MS:1001251 | NT=Lys-C;AC=MS:1001309",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "The global arm was digested with the Trypsin/Lys-C mix ('Proteins were then digested with Trypsin/Lys-C (Promega; 1:40 protease to protein ratio)'); both enzymes are recorded in the repeated column.",
+      "locators": {
+        "paper": "Methods, DIA whole-lysate sample preparation",
+        "pride": "sampleProcessingProtocol: 'digested with Trypsin/Lys-C (1:40 ratio)'"
+      }
+    },
+    {
+      "location": "comment[precursor mass tolerance] rows 1-540",
+      "value": "20 ppm",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "'20 ppm peptide precursor tolerance' (SEQUEST-HT search in Proteome Discoverer 2.4).",
+      "locators": {
+        "paper": "Methods, protein identification paragraph",
+        "pride": "dataProcessingProtocol (AP-MS section)"
+      }
+    },
+    {
+      "location": "comment[fragment mass tolerance] rows 1-540",
+      "value": "0.02 Da",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "'0.02 Da fragment mass tolerance'.",
+      "locators": {
+        "paper": "Methods, protein identification paragraph",
+        "pride": "dataProcessingProtocol (AP-MS section)"
+      }
+    },
+    {
+      "location": "comment[precursor mass tolerance] rows 541-581",
+      "value": "10 ppm",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "'A precursor mass accuracy of 10 ppm and a fragment mass tolerance of 15 ppm were applied.' (DIA-NN 1.8.1)",
+      "locators": {
+        "paper": "Methods, DIA data analysis paragraph",
+        "pride": "dataProcessingProtocol (DIA section)"
+      }
+    },
+    {
+      "location": "comment[fragment mass tolerance] rows 541-581",
+      "value": "15 ppm",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Same sentence: fragment mass tolerance 15 ppm (DIA-NN).",
+      "locators": {
+        "paper": "Methods, DIA data analysis paragraph",
+        "pride": "dataProcessingProtocol (DIA section)"
+      }
+    },
+    {
+      "location": "comment[collision energy] rows 541-581",
+      "value": "27 NCE",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "'27% normalized collision energy' for the DIA MS/MS scan events.",
+      "locators": {
+        "paper": "Methods, DIA method paragraph"
+      }
+    },
+    {
+      "location": "comment[collision energy] rows 1-540",
+      "value": "36 NCE",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "'MS/MS spectra were collected with a normalized HCD collision energy of 36'.",
+      "locators": {
+        "paper": "Methods, MudPIT LC-MS/MS Analysis"
+      }
+    },
+    {
+      "location": "comment[reduction reagent] rows 1-540",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "'Samples were reduced with 5 mM tris(2-carboxyethyl)phosphine Sigma' (AP-MS).",
+      "locators": {
+        "paper": "Methods, AP-MS TMT labelling paragraph"
+      }
+    },
+    {
+      "location": "comment[reduction reagent] rows 541-581",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "'Proteins were first reduced with fresh DTT; 5 mM, Sigma for 30 min at 37 C' (global proteomics).",
+      "locators": {
+        "paper": "Methods, DIA whole-lysate sample preparation"
+      }
+    },
+    {
+      "location": "comment[alkylation reagent] rows 1-581",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "Both arms alkylate with iodoacetamide ('alkylated with fresh iodoacetamide (20 mM)' for the global arm, 'alkylated with 10 mM iodoacetamide' for AP-MS).",
+      "locators": {
+        "paper": "Methods, DIA whole-lysate sample preparation; AP-MS TMT labelling paragraph"
+      },
+      "scope": {
+        "column": "comment[alkylation reagent]",
+        "all_rows": true,
+        "expected_rows": 581,
+        "basis": "direct"
+      },
+      "id": "claim-55"
+    },
+    {
+      "location": "comment[modification parameters] rows 1-540",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=TMTpro;AC=UNIMOD:2016;TA=K;MT=Fixed | NT=TMTpro;AC=UNIMOD:2016;PP=Any N-term;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Met-loss;AC=UNIMOD:765;PP=Protein N-term;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable | NT=Met-loss+Acetyl;AC=UNIMOD:766;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "paper",
+        "pride",
+        "ols"
+      ],
+      "evidence": "'dynamic modifications of Met oxidation (+15.995 Da), protein N-terminal Met loss (-131.040 Da), protein N-terminal acetylation (+42.011 Da), protein N-terminal Met loss and acetylation (+89.030), and static modifications of Cys carbamidomethylation (+57.021 Da) and TMTPro (N-terminus/Lys, +304.207 Da)'.",
+      "locators": {
+        "paper": "Methods, protein identification paragraph",
+        "pride": "dataProcessingProtocol (AP-MS section)",
+        "ols": "UNIMOD:4/35/765/1/766/2016 verified with sdrf-tools verify"
+      }
+    },
+    {
+      "location": "comment[modification parameters] rows 541-581",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable | NT=Met-loss;AC=UNIMOD:765;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "paper",
+        "pride",
+        "ols"
+      ],
+      "evidence": "'a maximum of one variable modification (Met oxidation or N-terminal acetylation). N-terminal Met excision was enabled and cysteine carbamidomethylation was included as a fixed modification'; the remaining three modification columns hold 'not applicable'.",
+      "locators": {
+        "paper": "Methods, DIA data analysis paragraph",
+        "pride": "dataProcessingProtocol (DIA section)"
+      }
+    },
+    {
+      "location": "comment[sdrf version] rows 1-581",
+      "value": "v2.0.0",
+      "source_ids": [
+        "terms"
+      ],
+      "evidence": "The file follows the SDRF 2.0.0 specification (column `comment[sdrf version]` is mandatory at 2.0.0).",
+      "locators": {
+        "terms": "spec/sdrf-proteomics (SDRF 2.0.0, templates.yaml)"
+      },
+      "id": "claim-58"
+    },
+    {
+      "location": "comment[sdrf template] rows 1-581",
+      "value": "NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0",
+      "source_ids": [
+        "terms"
+      ],
+      "evidence": "ms-proteomics is the MS-proteomics core template at 2.0.0 and human@1.1.0 the organism template. dia-acquisition is not declared: it restricts comment[proteomics data acquisition method] to a single DIA value, which the TMT-DDA arm of this deposit contradicts.",
+      "locators": {
+        "terms": "spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+      },
+      "id": "claim-59"
+    },
+    {
+      "location": "comment[sdrf annotation tool] rows 1-581",
+      "value": "sdrf-tools v0.1.0",
+      "source_ids": [
+        "tool"
+      ],
+      "evidence": "The file was produced by `sdrf-tools build` from samples.tsv, technical.tsv and runs.tsv.",
+      "locators": {
+        "tool": "sdrf-tools 0.1.0"
+      }
+    },
+    {
+      "location": "technology type rows 1-581",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "terms",
+        "tool"
+      ],
+      "evidence": "All 71 runs are LC-MS/MS acquisitions; build writes the technology type for the ms-proteomics template.",
+      "locators": {
+        "terms": "base/sample-metadata/ms-proteomics templates"
+      }
+    }
+  ],
+  "limitations": [
+    "The 'EC' DIA run (Exp01_CE_DIA_hIPSCCM_EC_KCNH2_21Apr2025.raw) is not described in the paper, the deposited TMT sheet, mmc1 (which holds only 1167/2711/3363), mmc5 or mmc6; its cell line, donor, group and replicate are unknown, so ancestry/sex/individual/age/sample group are reserved words and the line is recorded only through the file-name token.",
+    "The identity of the lysate behind the 8 bead-only channels is not stated; the bead controls are annotated with organism/organism part/cell type of the cardiac lysates they were incubated with, but no cell line.",
+    "The two 'column_wash1/2' files per TMT experiment are annotated as fractions 9 and 10 of the same pooled 18-plex sample; the paper describes a 45-min column wash between DIA injections but does not explain these AP-MS wash runs, and their peptide content was not verified.",
+    "The R148W and R823W lines appear only in the deposited sample sheet (TMT_labeling.xlsx) and in mmc4; the paper does not mention them, so their construction, zygosity and use are not documented and only the variant name is recorded (characteristics[genotype]).",
+    "No source gives an exact donor age ('over 65' only), the sex/ancestry of the C2 and KCNH2-Y447X lines, or a Cellosaurus identifier for any of the ten lines; sdrf-tools cellline lookup finds none of '1167', '2711', '3363', '2711-R148W', '2711-R823W', '3363-R148W', '3363-R823W' in Cellosaurus, so no accession can be given.",
+    "comment[scan window lower limit], comment[scan window upper limit] and comment[isolation window width] are not in the file: they are defined only by the dia-acquisition template, which cannot be declared alongside the DDA arm (it restricts the acquisition method to DIA). The published values are 380-1000 m/z with 10 m/z windows (DIA) and 375-1500 m/z with 0.7 m/z isolation windows (TMT).",
+    "characteristics[cell line] could not be kept: reserved words are not allowed in that column (sdrf-tools structure) and the bead-only rows have no cell line. The line identity is carried by `source name` (e.g. 2711-R148W-TMT-2) and characteristics[genotype].",
+    "'control sample' is not a child of PRIDE:0000895, so the bead-only channels use `negative control`.",
+    "curated.txt in the prefetched record is the placeholder text 'HTTP Error 403: rate limit exceeded'; no PRIDE curation output was available."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[proteomics data acquisition method]",
+      "reason": "The deposit contains two arms - 30 TMT DDA MudPIT runs and 41 label-free DIA runs - and sdrf-tools structure reports 'file mixes DDA AND DIA runs; annotate each acquisition method in its own SDRF'. One PXD produces one SDRF, so both values are kept per row; splitting the dataset into two SDRFs would settle it.",
+      "candidate_sources": [
+        "paper",
+        "pride",
+        "files"
+      ]
+    },
+    {
+      "column": "comment[collision energy]",
+      "reason": "The manuscript gives one value per arm (27% NCE for DIA, 36 for TMT) and no run-level collision energy could be read from the deposit without a Thermo raw reader (the raw header carries only the LC instrument method; no ThermoRawFileParser/pyopenms is installed here). The published value is used for every run of an arm.",
+      "candidate_sources": [
+        "deposited .raw file scan headers (ThermoRawFileParser)",
+        "the .msf files in other_files"
+      ]
+    },
+    {
+      "column": "characteristics[sample group]",
+      "reason": "mmc6 marks several channels '*' (not used) that the deposited TMT sheet and mmc4 assign to C2/KO/variant samples; the TMT sheet was followed because mmc4's Proteome Discoverer export lists those samples per run. mmc6 looks like a draft that was later extended.",
+      "candidate_sources": [
+        "mmc6",
+        "tmt-sheet",
+        "mmc4"
+      ]
+    },
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "Replicate numbers are taken from the sample names in the deposited sheet and the file names; the paper reports n = 8 low, 9 high and 6 middle PGS samples and the elimination of replicates 1 and 7 (low) and 7 (high), which the file names alone cannot confirm.",
+      "candidate_sources": [
+        "tmt-sheet",
+        "paper",
+        "mmc4"
+      ]
+    },
+    {
+      "column": "comment[fraction identifier]",
+      "reason": "The two 'column_wash' injections per TMT experiment are treated as fractions 9 and 10 of the same pooled sample; whether they belong to the same MudPIT gradient is not stated anywhere.",
+      "candidate_sources": [
+        "paper",
+        "files"
+      ]
+    }
+  ]
+}

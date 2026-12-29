@@ -1,0 +1,513 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD033143.sdrf.tsv",
+  "artifact_sha256": "c108cb9c506d88333894ae6c591f217be539aa958d635475d9559e738ab330f3",
+  "dataset": "PXD033143",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD033143 (evidence/pride.json: title, sampleProcessingProtocol, organisms, organismParts, instruments)"
+    },
+    {
+      "id": "pride-dataproc",
+      "kind": "repository",
+      "location": "evidence/pride.json: dataProcessingProtocol field (Proteome Discoverer 2.2 / Sequest HT settings as deposited by the submitters)"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/08/PXD033143/ (evidence/files.json: 24 .raw run files, 2 .pdResult, 1 .fasta)"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "doi:10.1021/acs.jproteome.2c00274, PMID 35771142 (evidence/manuscript.txt: ABSTRACT ONLY, Europe PMC holds no open full text)"
+    },
+    {
+      "id": "raw-qc",
+      "kind": "raw-file",
+      "location": "instrument method embedded in the 24 deposited RAW files (211106_singleWorm_DMF-SP3_*_R*.raw, 211109_singleWorm_tube-SP3_*_R*.raw), read by the pipeline's raw-file QC (PXD033143.prefill.json basis 'raw' and the raw-QC table of PXD033143.sheet.md); the .raw files are 1.3-1.8 GB each and were not downloaded"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4 and sdrf-tools verify (PRIDE, MS, UBERON, EFO, PATO, UNIMOD term labels and accessions)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "SDRF-Proteomics v2.0.0 specification and templates base v2.0.0, sample-metadata v2.0.0, ms-proteomics v2.0.0, invertebrates v1.1.0 (sdrf-tools contract and build)"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name rows 1-24",
+      "value": "singleWorm_DMF_control_R1 ... singleWorm_tube_heat_R6 (one source name per deposited run)",
+      "source_ids": [
+        "pride-files",
+        "pride"
+      ],
+      "evidence": "The 24 deposited run names encode the preparation (DMF-SP3 vs tube-SP3), the condition (control vs heat) and the replicate (R1-R6); each run is one single nematode, so each run is one biological sample and gets its own source name. 'Isolation of single specimens in 1 uL M9 buffer' (PRIDE sample protocol) confirms one animal per sample.",
+      "locators": {
+        "pride-files": "evidence/files.json files[] - 24 names of the form <yymmdd>_singleWorm_{DMF,tube}-SP3_Aurora_120min_OTIT_1p5s_35ms_200nL_2CVs_5uL_{control,heat}_R{1..6}.raw",
+        "pride": "sampleProcessingProtocol: 'Isolation of single specimens in 1 uL M9 buffer and flash-freezing in liquid nitrogen'"
+      }
+    },
+    {
+      "location": "characteristics[sample type] rows 1-24",
+      "value": "study sample",
+      "source_ids": [
+        "pride",
+        "spec"
+      ],
+      "evidence": "The deposit describes 24 study samples (single heat-treated or control nematodes); no sample is declared a blank, calibrator, quality-control or pooled sample, so the default child of PRIDE:0000895 applies.",
+      "locators": {
+        "pride": "title and projectDescription: quantitative comparison of heat-treated vs untreated single C. elegans"
+      }
+    },
+    {
+      "location": "characteristics[organism] rows 1-24",
+      "value": "Caenorhabditis elegans",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "PRIDE organisms: Caenorhabditis elegans (NEWT:6239); title 'Quantitative Proteome Analysis of Single Caenorhabditis elegans Nematodes'.",
+      "locators": {
+        "pride": "organisms[0] NEWT:6239 Caenorhabditis elegans",
+        "manuscript": "title line of evidence/manuscript.txt"
+      }
+    },
+    {
+      "location": "characteristics[organism part] rows 1-24",
+      "value": "multicellular organism",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "The sample is a whole single nematode (paper title, PRIDE protocol 'Isolation of single specimens'); SDRF 2.0.0 writes 'multicellular organism' (UBERON:0000468) as the organism part of a whole organism. The archive dropdown says 'Whole body' (BTO:0001489), which names the same whole animal; the finer author-level statement wins under rule 'sample'.",
+      "locators": {
+        "pride": "sampleProcessingProtocol: 'Isolation of single specimens in 1 uL M9 buffer'; organismParts[0] BTO:0001489 Whole body",
+        "manuscript": "title: '... of Single Caenorhabditis elegans Nematodes'",
+        "ols": "UBERON:0000468 multicellular organism (sdrf-tools verify)"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "organismParts / sampleAttributes (EFO:0000635 organism part)",
+            "value": "Whole body (BTO:0001489)"
+          },
+          {
+            "source_id": "manuscript",
+            "locator": "title and abstract: single nematodes / single model organisms",
+            "value": "a whole single animal per sample"
+          }
+        ],
+        "chosen": "multicellular organism",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Whole body (BTO:0001489)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The archive organism-part field is a submitter dropdown (BTO:0001489 whole body); the paper and the sample protocol state that each sample is one whole animal, and the SDRF convention for a whole organism is UBERON:0000468 multicellular organism."
+      }
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-24",
+      "value": "1-6 within each of the four groups (DMF control, DMF heat, tube control, tube heat)",
+      "source_ids": [
+        "pride-files",
+        "pride"
+      ],
+      "evidence": "The R1-R6 token of every run name numbers six independent single animals per group; six replicates per group x two preparations x two conditions = the 24 deposited runs, and the abstract reports 'lower standard deviations between replicates' and 6-replicate quantification.",
+      "locators": {
+        "pride-files": "run names token _R1 ... _R6",
+        "pride": "projectDescription: 'label-free quantification ... yielded 45 differentially abundant proteins'"
+      }
+    },
+    {
+      "location": "characteristics[disease] rows 1-24",
+      "value": "normal",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "No disease is described: the animals are synchronized wild-type L4 nematodes compared as heat-stimulated vs untreated control; nothing in the record names a disease or a disease model.",
+      "locators": {
+        "pride": "sampleProcessingProtocol: 'Synchronized Caenorhabditis elegans (C. elegans) at L4 stage of development'",
+        "manuscript": "abstract: 'single Caenorhabditis elegans treated with a heat stimulus ... compared to the untreated control'"
+      }
+    },
+    {
+      "location": "characteristics[material type] rows 1-24",
+      "value": "whole organism",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "Each sample is one whole nematode, not a tissue, cell or cell line.",
+      "locators": {
+        "pride": "sampleProcessingProtocol: 'Isolation of single specimens'",
+        "manuscript": "title: 'Single Caenorhabditis elegans Nematodes'"
+      }
+    },
+    {
+      "location": "characteristics[developmental stage] rows 1-24",
+      "value": "L4 larva",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "The sample protocol states the animals were synchronized at the L4 stage of development; EFO:0005509 is the ontology term for that stage.",
+      "locators": {
+        "pride": "sampleProcessingProtocol bullet 1: 'Synchronized Caenorhabditis elegans (C. elegans) at L4 stage of development'",
+        "ols": "EFO:0005509 L4 larva (sdrf-tools verify)"
+      }
+    },
+    {
+      "location": "characteristics[treatment] rows 1-24",
+      "value": "heat stress / control",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "Two conditions: one hour at 33 degC ('heat treatment') vs one hour at 20 degC ('control'); the abstract calls the comparison 'treated with a heat stimulus ... compared to the untreated control'. No exact NCIT/EFO term exists for a 1 h 33 degC heat stimulus (nearest EFO:0000470 'environmental stress treatment' is broader), so the record's specific wording is kept and parse_sdrf reports it as a non-ontology term (warning, not an error).",
+      "locators": {
+        "pride": "sampleProcessingProtocol bullet 2: 'Incubation at 33 degC (heat treatment) or 20 degC (control) for one hour'",
+        "manuscript": "abstract"
+      }
+    },
+    {
+      "location": "characteristics[sample preparation method] rows 1-24",
+      "value": "digital microfluidics (DMF) SP3 / in-tube SP3",
+      "source_ids": [
+        "pride",
+        "pride-files"
+      ],
+      "evidence": "The study compares a DMF-based single-pot SP3 workflow with a manual in-tube SP3 workflow; the run names carry DMF-SP3 or tube-SP3, so the assignment is file-specific.",
+      "locators": {
+        "pride": "sampleProcessingProtocol: 'Sample preparation via digital microfluidics (DMF) or in-tube, using highly similar protocols'",
+        "pride-files": "run names: *_DMF-SP3_* (12 files) and *_tube-SP3_* (12 files)"
+      }
+    },
+    {
+      "location": "assay name rows 1-24",
+      "value": "file stem of each run (assigned by sdrf-tools build)",
+      "source_ids": [
+        "spec",
+        "pride-files"
+      ],
+      "evidence": "One assay per run; the default of sdrf-tools build is the file stem, and each run name is unique.",
+      "locators": {
+        "pride-files": "evidence/files.json files[]"
+      }
+    },
+    {
+      "location": "technology type rows 1-24",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec",
+        "pride"
+      ],
+      "evidence": "Shotgun LC-MS/MS (PRIDE experimentTypes: PRIDE:0000429 Shotgun proteomics); the value is the ms-proteomics template default written by sdrf-tools build.",
+      "locators": {
+        "pride": "experimentTypes[0] PRIDE:0000429"
+      }
+    },
+    {
+      "location": "comment[data file] rows 1-24",
+      "value": "the 24 deposited .raw file names, one per row",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "Every row names exactly one of the 24 run files listed by PRIDE; the two .pdResult files and the .fasta are result/parameter files and are not runs.",
+      "locators": {
+        "pride-files": "evidence/files.json files[] (24 .raw); other_files[] holds the 2 .pdResult and 1 .fasta"
+      }
+    },
+    {
+      "location": "comment[sdrf version] rows 1-24",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "SDRF-Proteomics specification version declared for a new annotation.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc :spec-version:"
+      }
+    },
+    {
+      "location": "comment[sdrf template] rows 1-24",
+      "value": "NT=base;VV=v2.0.0 | NT=sample-metadata;VV=v2.0.0 | NT=ms-proteomics;VV=v2.0.0 | NT=invertebrates;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Core templates at their released 2.0.0 versions; invertebrates v1.1.0 is the organism template for a non-vertebrate animal (C. elegans).",
+      "locators": {
+        "spec": "templates.yaml: base latest 2.0.0, sample-metadata latest 2.0.0, ms-proteomics latest 2.0.0, invertebrates latest 1.1.0"
+      }
+    },
+    {
+      "location": "comment[sdrf annotation tool] rows 1-24",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The tables samples.tsv / technical.tsv / runs.tsv were expanded into this SDRF by sdrf-tools build (sdrf-skills-tools 0.1.0); no cell was edited by hand.",
+      "locators": {
+        "spec": "/opt/sdrf-skills/pyproject.toml: name sdrf-skills-tools, version 0.1.0"
+      }
+    },
+    {
+      "location": "comment[instrument] rows 1-24",
+      "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+      "source_ids": [
+        "raw-qc",
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "All three sources agree: the instrument method in every deposited RAW names the Orbitrap Fusion Lumos (24/24 observed by the raw-file QC), PRIDE instruments lists MS:1002732, and the sample protocol says 'MS/MS on Orbitrap Fusion Lumos mass spectrometer'; the abstract only says 'Orbitrap tribrid'.",
+      "locators": {
+        "raw-qc": "raw QC table of PXD033143.sheet.md: instrument model Orbitrap Fusion Lumos, 24/24, observed",
+        "pride": "instruments[0] MS:1002732; sampleProcessingProtocol: 'MS/MS on Orbitrap Fusion Lumos mass spectrometer ...'",
+        "manuscript": "abstract: 'Orbitrap tribrid MS system'"
+      }
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-24",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "pride",
+        "raw-qc"
+      ],
+      "evidence": "The sample protocol describes precursor selection with fragments detected in the linear ion trap (OTIT), and the raw-file QC infers data-dependent acquisition for all 24 runs; nothing in the deposit describes DIA.",
+      "locators": {
+        "pride": "sampleProcessingProtocol: 'Precursor ions selected in orbitrap (OT), fragments detected in linear ion trap (IT); operation in OTIT mode'",
+        "raw-qc": "raw QC table: acquisition method Data-dependent acquisition, 24/24, inferred"
+      }
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-24 (two columns: Trypsin and Lys-C)",
+      "value": "NT=Trypsin;AC=MS:1001251 and NT=Lys-C;AC=MS:1001309",
+      "source_ids": [
+        "pride",
+        "pride-dataproc",
+        "ols"
+      ],
+      "evidence": "The deposited sample protocol digests with a trypsin/Lys-C mix ('Overnight digestion using trypsin/Lys. C mix at 4 ng/uL'), a co-digestion, so one column per enzyme is written (preparation class: archive sample protocol). The Sequest HT search in the data-processing protocol used the rule 'Enzyme: Trypsin [full]' only; that is a search rule for the same digest, not a different enzyme, and is recorded under uncertainties. sdrf-tools reconcile reports it as a MINOR cleavage_agent_unsupported note for the same reason.",
+      "locators": {
+        "pride": "sampleProcessingProtocol: 'Overnight digestion using trypsin/Lys. C mix at 4 ng/uL'",
+        "pride-dataproc": "dataProcessingProtocol: 'Sequest HT parameters: Enzyme: Trypsin [full]'",
+        "ols": "MS:1001251 Trypsin, MS:1001309 Lys-C"
+      }
+    },
+    {
+      "location": "comment[label] rows 1-24",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "raw-qc",
+        "pride-dataproc"
+      ],
+      "evidence": "No labelling reagent is named anywhere in the deposit; quantification is 'Precursor Ions Quantifier ... Precursor Abundance Based On: Intensity' with pairwise ratios, i.e. label-free; the raw-file QC finds no isobaric reporter ions in any of the 24 runs and only minority SILAC-like mass shifts, consistent with label-free data.",
+      "locators": {
+        "pride-dataproc": "dataProcessingProtocol: 'Precursor Ions Quantifier: Peptides To Use: Unique, Precursor Abundance Based On: Intensity'",
+        "raw-qc": "sheet section 'Isobaric reporter ions': no reporter-ion signal in any of 24 runs"
+      }
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-24",
+      "value": "1",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "Single-shot LC-MS/MS: 24 runs for 24 samples, no fraction pooling or fraction series in the file names, so every run is fraction 1.",
+      "locators": {
+        "pride-files": "evidence/files.json files[] (24 runs, no F01/F02-style fraction token)"
+      }
+    },
+    {
+      "location": "comment[dissociation method] rows 1-24",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw-qc"
+      ],
+      "evidence": "The instrument method embedded in the deposited RAW files sets 'ActivationType = HCD' (prefill basis 'raw', checked in 211106_..._control_R2.raw and 211106_..._heat_R5.raw), i.e. beam-type CID; the raw-file QC observes beam-type collision-induced dissociation in 24/24 runs, and the record does not state another method.",
+      "locators": {
+        "raw-qc": "PXD033143.prefill.json dissociation_method evidence: 'ActivationType = HCD'; sheet raw QC: dissociation beam-type collision-induced dissociation (MS:1000422), 24/24, observed"
+      }
+    },
+    {
+      "location": "comment[collision energy] rows 1-24",
+      "value": "30 eV",
+      "source_ids": [
+        "raw-qc"
+      ],
+      "evidence": "The raw-file QC reads a collision energy of 30 eV (HCD) in 24/24 runs; no source states a stepped or per-run energy. Candidate uncertainty: frame-level energies were not inspected file by file.",
+      "locators": {
+        "raw-qc": "raw QC table of PXD033143.sheet.md: collision energy 30 eV, 24/24, observed"
+      }
+    },
+    {
+      "location": "comment[precursor mass tolerance] rows 1-24",
+      "value": "10 ppm",
+      "source_ids": [
+        "pride-dataproc"
+      ],
+      "evidence": "The deposited Sequest HT parameters state 'Precursor Mass Tolerance: 10 ppm'; the PRIDE feature-mapper mass tolerance is also 10 ppm. Not taken from the raw-file mass-error estimate.",
+      "locators": {
+        "pride-dataproc": "dataProcessingProtocol: 'Sequest HT parameters: Enzyme: Trypsin [full], Precursor Mass Tolerance: 10 ppm, Fragment Mass Tolerance: 0.6 Da ...'"
+      }
+    },
+    {
+      "location": "comment[fragment mass tolerance] rows 1-24",
+      "value": "0.6 Da",
+      "source_ids": [
+        "pride-dataproc"
+      ],
+      "evidence": "The same Sequest HT sentence gives the fragment tolerance in Da ('Fragment Mass Tolerance: 0.6 Da'), consistent with the low-resolution linear ion trap MS2 detection.",
+      "locators": {
+        "pride-dataproc": "dataProcessingProtocol: 'Fragment Mass Tolerance: 0.6 Da'"
+      }
+    },
+    {
+      "location": "comment[reduction reagent] rows 1-24",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "The sample protocol reduces with dithiothreitol ('Lysis and reduction ... using 6 mg/mL dithiothreitol'); PRIDE:0000608 is the PRIDE reagent term, label 'Dithiothreitol (DTT)' (OLS and sdrf-tools verify).",
+      "locators": {
+        "pride": "sampleProcessingProtocol: 'Lysis and reduction for 50 min. at room temperature using 6 mg/mL dithiothreitol ...'",
+        "ols": "PRIDE:0000608 Dithiothreitol (DTT)"
+      }
+    },
+    {
+      "location": "comment[alkylation reagent] rows 1-24",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "The sample protocol alkylates with iodoacetamide ('Alkylation for 50 min. at room temperature in the dark using 25 mmol/L iodoacetamide'); PRIDE:0000599 is the PRIDE reagent term (OLS).",
+      "locators": {
+        "pride": "sampleProcessingProtocol: 'Alkylation ... using 25 mmol/L iodoacetamide ...'",
+        "ols": "PRIDE:0000599 Iodoacetamide (IAA)"
+      }
+    },
+    {
+      "location": "comment[modification parameters] rows 1-24 (two columns)",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "pride-dataproc",
+        "pride"
+      ],
+      "evidence": "The Sequest HT parameters state 'Fixed modification: Carbamidomethyl, Dynamic modification: Oxidation', and the Spectrum-Files-RC node gives the residues 'Fixed modification: Carbamidomethyl, Dynamic Modification: Oxidation [M]'; carbamidomethyl is the iodoacetamide alkylation of cysteine (PRIDE identifiedPTMStrings: MOD:00397 iodoacetamide derivatized residue) and oxidation is on methionine. No other modification is in the search.",
+      "locators": {
+        "pride-dataproc": "dataProcessingProtocol: 'Fixed modification: Carbamidomethyl, Dynamic modification: Oxidation [O]' and 'Spectrum Files RC parameters: Dynamic Modification: Oxidation [M], Fixed modification: Carbamidomethyl'",
+        "pride": "identifiedPTMStrings[0] MOD:00397 iodoacetamide derivatized residue"
+      }
+    },
+    {
+      "location": "comment[ms2 mass analyzer] rows 1-24",
+      "value": "NT=linear ion trap;AC=MS:1000291",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "The sample protocol states fragments were detected in the linear ion trap ('Precursor ions selected in orbitrap (OT), fragments detected in linear ion trap (IT)'); MS:1000291 is 'linear ion trap'.",
+      "locators": {
+        "pride": "sampleProcessingProtocol: '... fragments detected in linear ion trap (IT); operation in OTIT mode'",
+        "ols": "MS:1000291 linear ion trap"
+      }
+    },
+    {
+      "location": "comment[sample preparation batch] rows 1-24",
+      "value": "211106 (12 DMF runs) / 211109 (12 tube runs)",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "The shared prefix of each run name splits the deposit into two preparation batches, which coincide with the two preparation methods; the prefix is written verbatim as the batch id rather than interpreted as a date.",
+      "locators": {
+        "pride-files": "run names: 211106_singleWorm_DMF-SP3_* (12) and 211109_singleWorm_tube-SP3_* (12)"
+      }
+    },
+    {
+      "location": "factor value[treatment] rows 1-24",
+      "value": "heat stress / control",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "The compared variable of the study: one hour at 33 degC vs 20 degC, reported as 45 differentially abundant proteins between heat-stimulated and untreated single nematodes.",
+      "locators": {
+        "pride": "sampleProcessingProtocol bullet 2; projectDescription: 'label-free quantification of protein changes ... treated with a heat stimulus'",
+        "manuscript": "abstract"
+      }
+    },
+    {
+      "location": "factor value[sample preparation method] rows 1-24",
+      "value": "digital microfluidics (DMF) SP3 / in-tube SP3",
+      "source_ids": [
+        "pride",
+        "manuscript",
+        "pride-files"
+      ],
+      "evidence": "The second compared variable: the DMF workflow is benchmarked against the manual in-tube SP3 workflow ('Compared to a manual in-tube SP3-supported sample preparation, the numbers of identified peptides and proteins were markedly increased'); the run names assign each file to one of the two workflows.",
+      "locators": {
+        "pride": "projectDescription: 'Compared to a manual in-tube SP3-supported sample preparation ...'",
+        "manuscript": "abstract: 'Compared to a manual in-tube SP3-supported sample preparation, the numbers of identified peptides and proteins were markedly increased'",
+        "pride-files": "run names *_DMF-SP3_* and *_tube-SP3_*"
+      }
+    }
+  ],
+  "limitations": [
+    "The publication is closed access: Europe PMC holds no full text for PMID 35771142 (abstract only) and the ACS Supporting Information URL returned HTTP 403, so no Methods section, supplementary table or design file of the paper could be read; all manuscript-level facts come from the abstract and the PRIDE protocols.",
+    "The two deposited .pdResult files (23.7 GB and 24.3 GB) exceed the 524288000-byte download limit, so the exact search parameters (enzyme rule, tolerances, fixed/variable modifications) could not be read from the deposit and are taken from the record's dataProcessingProtocol text.",
+    "The 24 .raw files are 1.3-1.8 GB each and were not downloaded; instrument model, dissociation method and collision energy come from the RAW-header QC the pipeline already ran (prefill basis 'raw' plus the raw-QC table of PXD033143.sheet.md), and were not re-read file by file.",
+    "comment[technical replicate] is not written: each single-nematode sample was injected once and a placeholder 1 is forbidden by the specification, so the column is left out (parse_sdrf and convert-openms warn about it).",
+    "characteristics[strain or breed] is 'not available': neither the PRIDE record nor the abstract names the C. elegans strain and the paper's Methods could not be read.",
+    "characteristics[treatment] holds the record's wording 'heat stress' / 'control'; no NCIT/EFO term describes a 1 h 33 degC heat stimulus exactly (nearest EFO:0000470 'environmental stress treatment' is broader), so parse_sdrf reports it as a non-ontology term (warning, not an error).",
+    "sdrf-tools reconcile reports one MINOR finding, cleavage_agent_unsupported: the record's digest names Trypsin but not Lys-C. The sample protocol states a trypsin/Lys-C mix, so both enzymes are written; the Sequest HT search rule was 'Trypsin [full]' (recorded under uncertainties)."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[cleavage agent details]",
+      "reason": "The digest is a trypsin/Lys-C mix (archive sample protocol) but the deposited Sequest HT search states 'Enzyme: Trypsin [full]' only; the exact search enzyme rule and whether Lys-C cleavage was allowed cannot be read from the record text.",
+      "candidate_sources": [
+        "the deposited .pdResult search parameters (23-24 GB, above the download limit)",
+        "the paper's Supporting Information (ACS, HTTP 403)"
+      ]
+    },
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "Replicate numbers 1-6 are taken from the R1-R6 token of the run file names; no authors' design or sample table could be read to confirm which animals are the six biological replicates.",
+      "candidate_sources": [
+        "the paper's Supporting Information (ACS, HTTP 403)",
+        "the study-design table inside the deposited .pdResult files"
+      ]
+    },
+    {
+      "column": "comment[sample preparation batch]",
+      "reason": "The batch ids 211106 / 211109 are the shared file-name prefixes (probably preparation dates), not a deposited batch field; the prefix is written verbatim without interpreting it as a date, and it coincides exactly with the preparation method, so batch and workflow are confounded.",
+      "candidate_sources": [
+        "the paper's Supporting Information (ACS, HTTP 403)",
+        "the RAW file acquisition timestamps (files above the download limit)"
+      ]
+    },
+    {
+      "column": "comment[collision energy]",
+      "reason": "30 eV is the value the raw-file QC observed for all 24 runs; a stepped or per-run HCD energy (which the method block could contain frame by frame) was not inspected.",
+      "candidate_sources": [
+        "the instrument method blocks of the 24 .raw files (1.3-1.8 GB each)"
+      ]
+    }
+  ]
+}

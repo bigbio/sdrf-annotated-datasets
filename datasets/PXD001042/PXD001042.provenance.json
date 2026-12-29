@@ -1,0 +1,260 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD001042",
+  "artifact": "PXD001042.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "import",
+      "recorded_at": "2026-12-27T11:07:52Z",
+      "actor": {
+        "kind": "pipeline",
+        "name": "sdrf-agentic-annotator",
+        "version": "0.1.0dev",
+        "role": "maintainer"
+      },
+      "sha256_before": null,
+      "sha256_after": "6a312f8e4cd39d6c63942b1a72594ef5ea8e6f084cb31c0bad7cd7b574d54823",
+      "note": "the existing SDRF that refine mode starts from"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-27T11:07:52Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.1.0dev",
+        "model": "openai/embl-ebi/deepseek-v4.1-flash",
+        "role": "producer"
+      },
+      "sha256_before": "6a312f8e4cd39d6c63942b1a72594ef5ea8e6f084cb31c0bad7cd7b574d54823",
+      "sha256_after": "252bec66b6bfa9e5193c9947f5cb24feafdeb010d87e8e7580847ad18d90f709",
+      "evidence_sha256": "faccba4749215bab1e687de05079f5ec730f45b8a16072c9cb4887637a097498",
+      "changes": {
+        "columns": [
+          "source name",
+          "characteristics[organism]",
+          "characteristics[organism part]",
+          "characteristics[cell type]",
+          "characteristics[disease]",
+          "comment[sdrf version]",
+          "comment[sdrf template]",
+          "comment[instrument]",
+          "comment[fraction identifier]",
+          "comment[fractionation method]",
+          "comment[collision energy]",
+          "comment[modification parameters]",
+          "comment[ms2 mass analyzer]",
+          "comment[ms1 scan range]",
+          "comment[technical replicate]"
+        ],
+        "cells_changed": 150,
+        "runs": [
+          "T1.raw",
+          "T2.raw",
+          "T3.raw",
+          "T4.raw",
+          "T5.raw",
+          "T6.raw",
+          "T7.raw",
+          "T8.raw"
+        ]
+      },
+      "note": "refine mode: the existing SDRF re-annotated (existing annotation: fix)"
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-27T11:07:52Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.1.0dev",
+        "model": "openai/embl-ebi/deepseek-v4.1-flash-max",
+        "role": "reviewer"
+      },
+      "sha256_before": "252bec66b6bfa9e5193c9947f5cb24feafdeb010d87e8e7580847ad18d90f709",
+      "sha256_after": "252bec66b6bfa9e5193c9947f5cb24feafdeb010d87e8e7580847ad18d90f709",
+      "evidence_sha256": "faccba4749215bab1e687de05079f5ec730f45b8a16072c9cb4887637a097498",
+      "review": {
+        "verdict": "FAIL",
+        "independent": true,
+        "report_sha256": "51bd4224951639e50a69e13d760677463a2447d95dedb27ec696ef55aed03d68",
+        "findings": [
+          {
+            "severity": "important",
+            "category": "search_settings",
+            "location": "comment[precursor mass tolerance] rows 1-8 (all eight runs)",
+            "error_class": "weaker-source",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "modifications",
+            "location": "comment[modification parameters] rows 1-8 (the three mods that stand in no column)",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "modifications",
+            "location": "comment[modification parameters] columns 4 and 5, rows 1-8 (Gln->pyro-Glu UNIMOD:28, Glu->pyro-Glu UNIMOD:27)",
+            "error_class": "spec-format",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-28T10:32:00Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.1.0dev",
+        "model": "openai/embl-ebi/deepseek-v4.1-flash",
+        "role": "producer"
+      },
+      "sha256_before": "252bec66b6bfa9e5193c9947f5cb24feafdeb010d87e8e7580847ad18d90f709",
+      "sha256_after": "a29c61dce08404f336c233183cc46d8b7da62b024b1c4135890566225823ec5a",
+      "evidence_sha256": "44ea84026d48b57e799cb38974463e2e3c42981b66dcb27bc8a93ec4353953ea",
+      "changes": {
+        "columns": [
+          "comment[precursor mass tolerance]",
+          "comment[modification parameters]"
+        ],
+        "cells_changed": 48,
+        "runs": [
+          "T1.raw",
+          "T2.raw",
+          "T3.raw",
+          "T4.raw",
+          "T5.raw",
+          "T6.raw",
+          "T7.raw",
+          "T8.raw"
+        ],
+        "reason": {
+          "note": "revise acting on the open review findings 2:0, 2:1, 2:2; what changed for which finding is in PXD001042.revision.md"
+        },
+        "values": [
+          {
+            "column": "comment[precursor mass tolerance]",
+            "from": "5 ppm",
+            "to": "5 Da",
+            "cells": 8
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 3,
+            "from": "NT=Gln->pyro-Glu;AC=UNIMOD:28;PP=Any N-term;MT=Variable",
+            "to": "NT=Gln->pyro-Glu;AC=UNIMOD:28;TA=Q;PP=Any N-term;MT=Variable",
+            "cells": 8
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 4,
+            "from": "NT=Glu->pyro-Glu;AC=UNIMOD:27;PP=Any N-term;MT=Variable",
+            "to": "NT=Glu->pyro-Glu;AC=UNIMOD:27;TA=E;PP=Any N-term;MT=Variable",
+            "cells": 8
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 5,
+            "header": true,
+            "from": null,
+            "to": "comment[modification parameters]",
+            "cells": 0
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 5,
+            "from": null,
+            "to": "NT=Ammonia-loss;AC=UNIMOD:385;TA=C;MT=Variable",
+            "cells": 8
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 6,
+            "header": true,
+            "from": null,
+            "to": "comment[modification parameters]",
+            "cells": 0
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 6,
+            "from": null,
+            "to": "NT=Trimethyl;AC=UNIMOD:37;TA=A;MT=Variable",
+            "cells": 8
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 7,
+            "header": true,
+            "from": null,
+            "to": "comment[modification parameters]",
+            "cells": 0
+          },
+          {
+            "column": "comment[modification parameters]",
+            "occurrence": 7,
+            "from": null,
+            "to": "NT=Gly->Val;AC=UNIMOD:575;TA=G;MT=Variable",
+            "cells": 8
+          }
+        ]
+      },
+      "addresses": [
+        {
+          "entry": 2,
+          "finding": 0
+        },
+        {
+          "entry": 2,
+          "finding": 1
+        },
+        {
+          "entry": 2,
+          "finding": 2
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-28T10:32:00Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.1.0dev",
+        "model": "openai/embl-ebi/deepseek-v4.1-flash-max",
+        "role": "reviewer"
+      },
+      "sha256_before": "a29c61dce08404f336c233183cc46d8b7da62b024b1c4135890566225823ec5a",
+      "sha256_after": "a29c61dce08404f336c233183cc46d8b7da62b024b1c4135890566225823ec5a",
+      "evidence_sha256": "44ea84026d48b57e799cb38974463e2e3c42981b66dcb27bc8a93ec4353953ea",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "2bd491a98911c3b9d9a7a220264dc1b931d6126129f5b89094032420e840dadc",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "pooled_sample",
+            "location": "characteristics[pooled sample] rows 1-8",
+            "error_class": "source-misread",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

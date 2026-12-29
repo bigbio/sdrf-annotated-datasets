@@ -1,0 +1,432 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD057049.sdrf.tsv",
+  "dataset": "PXD057049",
+  "sources": [
+    {
+      "id": "pride-record",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD057049 (local copy: evidence/pride.json)"
+    },
+    {
+      "id": "deposited-files",
+      "kind": "repository",
+      "location": "evidence/files.json (PRIDE file list of PXD057049)"
+    },
+    {
+      "id": "raw-header",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD057049/20240819-BSA_SA113-WCC_1-1-1_1.raw (header, bytes 0-800000, HTTP range read)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/ (checked with `sdrf-tools verify` / `sdrf-tools ols`)"
+    },
+    {
+      "id": "sdrf-spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml and TERMS.tsv"
+    },
+    {
+      "id": "europepmc-search",
+      "kind": "publication",
+      "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22albumin-interacting%22"
+    }
+  ],
+  "claims": [
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-30",
+      "value": "Staphylococcus aureus",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "The deposit states the organism as NEWT:1280 Staphylococcus aureus; the title and the sample processing protocol describe sortase wild-type and srtA deletion-mutant Staphylococcus aureus pull-downs.",
+      "locators": {
+        "pride-record": "organisms[0] = {cvLabel: NEWT, accession: NEWT:1280, name: Staphylococcus aureus}; title"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-30",
+      "value": "not applicable",
+      "source_ids": [
+        "pride-record",
+        "ols"
+      ],
+      "evidence": "Staphylococcus aureus is a bacterium (NCBITaxon:1280), and a bacterial culture and its pull-down eluate have no anatomical organism part, so `not applicable` is the correct value. The PRIDE submitter dropdown instead states organism part `Biofilm` (BTO:0002690); BTO:0002690 is a real term ('a thin usually resistant layer of microorganisms ... that form on and coat various surfaces') but it names a growth state of the culture, not an anatomical part of the organism.",
+      "locators": {
+        "pride-record": "organismParts[0] = {cvLabel: BTO, accession: BTO:0002690, name: Biofilm}",
+        "ols": "BTO:0002690 = biofilm; NCBITaxon:1280 = Staphylococcus aureus"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride-record",
+            "value": "Biofilm",
+            "locator": "organismParts[0], BTO:0002690"
+          },
+          {
+            "source_id": "ols",
+            "value": "not applicable",
+            "locator": "NCBITaxon:1280 lineage = Bacteria; no anatomical part exists for a unicellular organism"
+          }
+        ],
+        "chosen": "not applicable",
+        "rejected": [
+          {
+            "source_id": "pride-record",
+            "value": "Biofilm"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-30",
+      "value": "study sample",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "All 30 runs are the albumin pull-down samples under study (sortase wild type versus srtA deletion mutant); the deposit declares no control, calibration, blank, single-cell, multiplex or environmental sample class.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol ('Pull-down experiment was performed with albumin-conjugated beads using protein extracts from sortase (srtA) wild-type and deletion-mutant Staphylococcus aureus')"
+      }
+    },
+    {
+      "id": "cell-type",
+      "location": "characteristics[cell type] rows 1-30",
+      "value": "not applicable",
+      "source_ids": [
+        "pride-record",
+        "ols"
+      ],
+      "evidence": "The samples are cultures of Staphylococcus aureus, a prokaryote; the cell-type ontologies the column names (CL, BTO, CLO) describe eukaryotic cell types, and the deposit declares no cell type. `not applicable` is therefore the value, not `not available`.",
+      "locators": {
+        "pride-record": "organisms[0] = NEWT:1280 Staphylococcus aureus",
+        "ols": "NCBITaxon:1280 lineage = Bacteria"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-30",
+      "value": "not applicable",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "The deposit declares no disease (diseases: []) and the samples are in vitro bacterial pull-down eluates, not host tissue, so no disease state applies to them.",
+      "locators": {
+        "pride-record": "diseases = []; sampleProcessingProtocol ('Pull-down experiment was performed with albumin-conjugated beads using protein extracts from ... Staphylococcus aureus')"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-30",
+      "value": "1, 2, 3 (one value per strain, repeated over its 5 gel slices)",
+      "source_ids": [
+        "deposited-files",
+        "pride-record"
+      ],
+      "evidence": "The last numeric token of every run name is the replicate index 1-3 (`..._WCC_1-1-<slice>_<rep>.raw`, `..._WCC_1-2-<slice>_<rep>.raw`), and the deposit holds one Mascot result file per strain and replicate (SA113-WCC_rep1..rep3, srtA-WCC_rep1..rep3). The data processing protocol computes fold changes over 'replicates', so each strain was prepared in three replicates.",
+      "locators": {
+        "deposited-files": "files[] = 20240819-BSA_SA113-WCC_1-1-{1..5}_{1..3}.raw and 20240819-BSA_srtA-WCC_1-2-{1..5}_{1..3}.raw; other_files[] = *_WCC_rep1.msf .. *_WCC_rep3.msf",
+        "pride-record": "dataProcessingProtocol ('missing values in replicates', 'the mean NSC in the deletion-mutant group')"
+      }
+    },
+    {
+      "id": "genotype",
+      "location": "characteristics[genotype] and factor value[genotype] rows 1-30",
+      "value": "wild type (SA113) / sortase A (srtA) deletion mutant",
+      "source_ids": [
+        "pride-record",
+        "deposited-files"
+      ],
+      "evidence": "The record states the pull-down was performed with protein extracts from sortase (srtA) wild-type and deletion-mutant Staphylococcus aureus, and quantifies the difference between the control wild-type and the deletion-mutant group; the run names carry the strain token SA113 (wild type) or srtA (mutant).",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol ('sortase (srtA) wild-type and deletion-mutant Staphylococcus aureus'); dataProcessingProtocol ('between the pull-down products of the control wild-type and deletion-mutant groups'); title ('with expression or deletion of sortase gene')",
+        "deposited-files": "files[] token 3 = SA113 | srtA"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-30",
+      "value": "the 30 deposited .raw file names",
+      "source_ids": [
+        "deposited-files"
+      ],
+      "evidence": "Every comment[data file] value is a name from the deposit's raw file list; the SDRF uses the deposited names unchanged.",
+      "locators": {
+        "deposited-files": "files[] (30 entries)"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-30",
+      "value": "file stem of each run (assigned by sdrf-tools build)",
+      "source_ids": [
+        "deposited-files"
+      ],
+      "evidence": "assay name defaults to the run's file stem, which is unique per deposited file; no other assay naming is stated by the deposit.",
+      "locators": {
+        "deposited-files": "files[]"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-30",
+      "value": "1, 2, 3, 4, 5 (one per gel slice of a replicate)",
+      "source_ids": [
+        "pride-record",
+        "deposited-files"
+      ],
+      "evidence": "The stained gel lanes were cut into 5 slices, each digested and run separately; the run names carry the slice number as the second-to-last numeric token, so slices 1-5 of one strain replicate are the fractions of that sample.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol ('The stained gel lanes were cut into 5 slices and subjected to in-gel tryptic digestion')",
+        "deposited-files": "files[] token 7 = 1..5 (slice), token 8 = 1..3 (replicate)"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-30",
+      "value": "NT=Orbitrap Elite;AC=MS:1001910",
+      "source_ids": [
+        "raw-header",
+        "pride-record",
+        "ols"
+      ],
+      "evidence": "The RAW header of the deposited run names the instrument 'Orbitrap Elite ETD' / 'ORBITRAPELITE' (Thermo Finnigan LTQ, Xcalibur), i.e. the LTQ Orbitrap Elite; the PRIDE record states MS:1001910 LTQ Orbitrap Elite, which agrees. The PRIDE protocol prose is vaguer ('two-dimensional linear ion trap mass spectrometer (LTQ-Orbitrap, Thermo Fisher)') and does not name the Elite model, so it neither adds nor contradicts the header. MS:1001910 has the label 'Orbitrap Elite' and the synonym 'LTQ Orbitrap Elite'.",
+      "locators": {
+        "raw-header": "header strings: 'Creator: Orbitrap Elite ETD', 'ORBITRAPELITE', 'Orbitrap Elite MS'",
+        "pride-record": "instruments[0] = {accession: MS:1001910, name: LTQ Orbitrap Elite}; sampleProcessingProtocol ('two-dimensional linear ion trap mass spectrometer (LTQ-Orbitrap)')",
+        "ols": "MS:1001910 = Orbitrap Elite, synonym LTQ Orbitrap Elite"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-30",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "pride-record",
+        "ols"
+      ],
+      "evidence": "The protocol states a data-dependent procedure that alternated between one MS scan and six MS/MS scans for the six most abundant precursor ions, with dynamic exclusion; no DIA or targeted method is described. PRIDE:0000627 is 'Data-dependent acquisition'.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol ('we used a data-dependent procedure that alternated between one MS scan and six MS/MS scans for the six most abundant precursor ions')",
+        "ols": "PRIDE:0000627 = Data-dependent acquisition"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-30",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pride-record",
+        "ols"
+      ],
+      "evidence": "One enzyme only: the proteins were digested by sequencing-grade modified porcine trypsin overnight at 37 C, and the search used trypsin with up to one missing cleavage. No second enzyme (Lys-C, Glu-C, chymotrypsin) is described, so a single cleavage-agent column is correct.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol ('proteins were digested by sequencing-grade modified porcine trypsin (20 ug/mL; Promega) overnight at 37 C'); dataProcessingProtocol ('Trypsin was used as the digestion enzyme, and up to one missing cleavage was allowed')",
+        "ols": "MS:1001251 = Trypsin"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-30",
+      "value": "label free sample",
+      "source_ids": [
+        "pride-record",
+        "deposited-files"
+      ],
+      "evidence": "No labelling reagent appears anywhere in the protocols (no SILAC medium, no TMT/iTRAQ reagent); quantification was by spectral counting between the two groups, and the PRIDE quantification method is 'Spectrum counting'. The runs are therefore label free.",
+      "locators": {
+        "pride-record": "quantificationMethods[0] = PRIDE:0000436 Spectrum counting; dataProcessingProtocol ('a spectral counting-based quantification approach'); keywords ('Label-free quantification')",
+        "deposited-files": "each run is a separate .raw file, not a multiplexed channel set"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-30",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": [
+        "raw-header",
+        "ols"
+      ],
+      "evidence": "The instrument method embedded in the deposited RAW file lists only `Activation Type: CID` (Activation Q 0.250, Activation Time 10.000 ms) for the MS/MS scan events, and the Xcalibur method name in the same header is '300nL-70-min-3_2-DDA-20CID-R2E40T3k-uP_2DRF.meth'; no HCD or ETD activation appears in the header. The PRIDE record states no fragmentation method.",
+      "locators": {
+        "raw-header": "header of 20240819-BSA_SA113-WCC_1-1-1_1.raw: 'Activation Type: CID', method path '...DDA-20CID-R2E40T3k-uP_2DRF.meth'",
+        "ols": "MS:1000133 = collision-induced dissociation"
+      }
+    },
+    {
+      "id": "ms2-analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-30",
+      "value": "NT=linear ion trap;AC=MS:1000291",
+      "source_ids": [
+        "pride-record",
+        "ols"
+      ],
+      "evidence": "Precursors were detected in the Orbitrap (resolution 30,000) and the MS/MS spectra were 'resolved in the ion trap' of the two-dimensional linear ion trap instrument; the LTQ Orbitrap Elite acquires MS/MS in its linear ion trap.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol ('Intact peptides were detected in the Orbitrap at a resolution of 30,000'; 'For the generation of MS/MS spectra, 50,000 ions were accumulated and resolved in the ion trap'; 'a two-dimensional linear ion trap mass spectrometer')",
+        "ols": "MS:1000291 = linear ion trap"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-30",
+      "value": "10 ppm",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "The data processing protocol states: 'Mass tolerances of the parent ion and fragment ion were set to 10 ppm and 0.5 Da, respectively.' The first value of the respectively-sentence is the parent (precursor) tolerance.",
+      "locators": {
+        "pride-record": "dataProcessingProtocol, Mascot search settings sentence"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-30",
+      "value": "0.5 Da",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "Same sentence: the second value, 0.5 Da, is the fragment ion tolerance (a CID spectrum recorded in the linear ion trap, so Da rather than ppm).",
+      "locators": {
+        "pride-record": "dataProcessingProtocol, Mascot search settings sentence"
+      }
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] rows 1-30 (two columns)",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed and NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "pride-record",
+        "ols"
+      ],
+      "evidence": "The search set the oxidation of methionine (+15.9994 Da) as a variable and the carbamidomethylation of cysteine (+57.0215 Da) as a fixed modification; these are the two PTM strings the deposit reports (MOD:00425 monohydroxylated residue, MOD:00397 iodoacetamide derivatized residue), which match UNIMOD:35 and UNIMOD:4. No other modification is described in the record or in the Mascot search settings.",
+      "locators": {
+        "pride-record": "dataProcessingProtocol ('The oxidation of methionine (+15.9994 Da) and carbamidomethylation of cysteine (+57.0215 Da) were set as variable and fixed modifications, respectively'); identifiedPTMStrings[0..1]",
+        "ols": "UNIMOD:4 = Carbamidomethyl, UNIMOD:35 = Oxidation"
+      }
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent] rows 1-30",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": [
+        "pride-record",
+        "ols"
+      ],
+      "evidence": "The proteins were reduced with 25 mM ammonium bicarbonate containing 10 mM dithiothreitol at 60 C for 30 min.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol ('The proteins were reduced with 25 mM ammonium bicarbonate containing 10 mM dithiothreitol ... at 60 C for 30 min')",
+        "ols": "PRIDE:0000608 = Dithiothreitol (DTT)"
+      }
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-30",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "pride-record",
+        "ols"
+      ],
+      "evidence": "The proteins were alkylated with 55 mM iodoacetamide at room temperature for 30 min, which is the source of the fixed carbamidomethyl modification.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol ('alkylated with 55 mM iodoacetamide (Amersham Biosciences, UK) at room temperature for 30 min')",
+        "ols": "PRIDE:0000599 = Iodoacetamide (IAA)"
+      }
+    },
+    {
+      "id": "ms1-scan-range",
+      "location": "comment[ms1 scan range] rows 1-30",
+      "value": "350m/z-2000m/z",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "For the MS scans the m/z scan range was set at 350-2,000.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol ('For the MS scans, the m/z scan range was set at 350-2,000 Da')"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-30",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "pride-record",
+        "sdrf-spec"
+      ],
+      "evidence": "The samples were analysed by LC-MS/MS with a data-dependent method on an Orbitrap Elite; technology type is filled by `sdrf-tools build` from the ms-proteomics template.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol ('Reverse-phase LC-MS/MS analysis')",
+        "sdrf-spec": "templates.yaml: ms-proteomics (technology layer)"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-30",
+      "value": "v2.0.0",
+      "source_ids": [
+        "sdrf-spec"
+      ],
+      "evidence": "The SDRF-Proteomics specification version declared for new files is v2.0.0; the three templates are pinned to their released versions base v2.0.0, sample-metadata v2.0.0, ms-proteomics v2.0.0.",
+      "locators": {
+        "sdrf-spec": "spec/sdrf-proteomics/README.adoc (:spec-version:) and sdrf-templates/templates.yaml (latest)"
+      }
+    },
+    {
+      "id": "sdrf-templates",
+      "location": "comment[sdrf template] rows 1-30 (three columns)",
+      "value": "NT=base;VV=v2.0.0, NT=sample-metadata;VV=v2.0.0, NT=ms-proteomics;VV=v2.0.0",
+      "source_ids": [
+        "sdrf-spec"
+      ],
+      "evidence": "Base + sample-metadata + ms-proteomics are the templates for a bacterial (non-human, non-plant, non-metaproteomics) LC-MS/MS proteomics study; no organism, experiment-type or clinical layer applies, so no further template is added.",
+      "locators": {
+        "sdrf-spec": "templates.yaml latest: base 2.0.0, sample-metadata 2.0.0, ms-proteomics 2.0.0"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-30",
+      "value": "sdrf-tools v0.1.0",
+      "source_ids": [
+        "sdrf-spec"
+      ],
+      "evidence": "The file was built with sdrf-tools (version reported by the installed package: 0.1.0) from samples.tsv and technical.tsv by the annotation pipeline.",
+      "locators": {
+        "sdrf-spec": "tool version of the installed sdrf-tools (`python3 -c 'import tools; print(tools.__version__)'` = 0.1.0)"
+      }
+    }
+  ],
+  "limitations": [
+    "No publication: the PRIDE record lists no reference (references: [], doi: empty) and a Europe PMC search for the study title / 'albumin-interacting' returned no matching article, so no manuscript and no supplementary tables were available. Every method value in this SDRF therefore comes from the PRIDE protocols (sampleProcessingProtocol, dataProcessingProtocol) and the deposited RAW header.",
+    "The six deposited Mascot result files (.msf, 642,293,760 bytes each) were not downloaded or searched: they exceed the 500 MB download limit and the search settings they would confirm (Mascot 2.2.0, tryptic, 10 ppm / 0.5 Da, Met oxidation variable, Cys carbamidomethyl fixed) are already stated in the data processing protocol. Search engine and database (SwissProt S. aureus NCTC 8325, 2960 entries) are not SDRF columns here.",
+    "comment[technical replicate] is not written: the deposit does not state whether the three replicates per strain are independent sample preparations or repeat injections, so no technical-replicate index is asserted (SDRF 2.0.0 forbids a placeholder 1). parse_sdrf and convert-openms emit a warning about the missing recommended column.",
+    "No BioSamples, sample sheet or design table is deposited, so the run-to-sample map (strain, replicate, gel slice) is taken from the deposited file names, which follow one consistent pattern for all 30 runs, together with the six Mascot result files named rep1-rep3.",
+    "Repository hosts: ftp.pride.ebi.ac.uk, www.ebi.ac.uk and OLS were reachable; `sdrf-tools curated` had failed earlier with HTTP 403 (rate limit), so the curated-corpus comparison has no entry for this dataset (the evidence sheet also reports no similar SDRF).",
+    "comment[fractionation method] is not written: the record states SDS-PAGE with 5 gel slices (captured in comment[fraction identifier]), but the PRIDE fractionation-method branch (children of PRIDE:0000550) could not be resolved offline to a checked accession, so no ontology value is asserted."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "The three replicates per strain are inferred to be biological replicates from the run-name token 1-3 and the three deposited Mascot result files (rep1-rep3); the PRIDE record speaks of 'replicates' without stating whether they are independent preparations or repeat injections.",
+      "candidate_sources": "a publication or supplement for PXD057049 (none linked); the deposited .msf search results"
+    },
+    {
+      "column": "characteristics[organism part]",
+      "reason": "The PRIDE submitter dropdown states organism part 'Biofilm' (BTO:0002690) while Staphylococcus aureus is a bacterium with no anatomical part; `not applicable` was written and the deposit's value rejected as a growth state rather than an organism part.",
+      "candidate_sources": "pride-record (organismParts), ols (NCBITaxon:1280), organisms/"
+    },
+    {
+      "column": "comment[instrument]",
+      "reason": "The RAW header and the PRIDE record agree on the LTQ Orbitrap Elite (MS:1001910), but the protocol prose says only 'LTQ-Orbitrap'; no source names a different model, so the value is settled but the prose is less specific.",
+      "candidate_sources": "raw-header, pride-record"
+    }
+  ],
+  "artifact_sha256": "9cdba99e5cf436d376e47c162f3bf660098c0c8244f900ff9e3a2900f9e7ab73"
+}

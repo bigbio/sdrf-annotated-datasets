@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD046499.sdrf.tsv",
+  "dataset": "PXD046499",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json (PRIDE project record PXD046499, https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD046499)"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json (deposited file list of PXD046499; 48 .wiff runs, https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/01/PXD046499/)"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt (Desiderato CK et al., Microb Cell Fact 2022;21:236, PMID 36368990, DOI 10.1186/s12934-022-01952-9, PMC9652874 - the reference linked in the PRIDE record, not the study that produced these runs)"
+    },
+    {
+      "id": "ontology",
+      "kind": "ontology",
+      "location": "OLS4 lookups via `sdrf-tools ols` (NCBITaxon, MS, PRIDE, CHEBI); offline table spec/sdrf-proteomics/TERMS.tsv"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "spec/sdrf-proteomics (SDRF-Proteomics 2.0.0) and templates ms-proteomics@2.0.0, dia-acquisition@1.1.0"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c-organism",
+      "location": "characteristics[organism] rows 1-48",
+      "value": "Corynebacterium glutamicum ATCC 13032",
+      "source_ids": ["pride", "ontology"],
+      "evidence": "The deposit names the organism 'Corynebacterium glutamicum atcc 13032' in organisms[] and sampleAttributes[] (NEWT:196627); the label was checked against NCBITaxon:196627 ('Corynebacterium glutamicum ATCC 13032').",
+      "locators": {"pride": "organisms[0].name / sampleAttributes[0].value[0].name"}
+    },
+    {
+      "id": "c-sample-type",
+      "location": "characteristics[sample type] rows 1-48",
+      "value": "study sample",
+      "source_ids": ["pride", "spec"],
+      "evidence": "All 48 runs are C. glutamicum bioreactor proteome samples ('Bioreactor cultivations were carried out with Corynebacterium glutamicum ATCC13032 in order to obtain proteome samples'); the deposit names no control, blank, calibration, pooled or single-cell role, so the default child of PRIDE:0000895 'study sample' applies.",
+      "locators": {"pride": "sampleProcessingProtocol, first sentence"}
+    },
+    {
+      "id": "c-bio-replicate",
+      "location": "characteristics[biological replicate] rows 1-48",
+      "value": "1 or 2",
+      "source_ids": ["pride", "files"],
+      "evidence": "'Cultivations were carried out in biological duplicates.' The second index of every run name (.1. or .2.) splits the two independent cultivations; each value occurs for exactly one row per (condition, time point) and covers 6 runs.",
+      "locators": {"pride": "sampleProcessingProtocol, 'Cultivations were carried out in biological duplicates.'", "files": "run names, e.g. pH_8_7h.1.1.1.wiff vs pH_8_7h.2.1.1.wiff"}
+    },
+    {
+      "id": "c-sampling-time",
+      "location": "characteristics[sampling time] rows 1-48",
+      "value": "8 hour, 22 hour (pH 7 -> pH 5 runs) and 7 hour, 22 hour (pH 8 runs)",
+      "source_ids": ["files", "pride"],
+      "evidence": "The time point is the last token of the run-name prefix: 'pH_7_shift_pH_5_8h', 'pH_7_shift_pH_5_22h', 'pH_8_7h', 'pH_8_22h' (12 runs each). The deposit states that samples were taken at two points of the cultivation ('proteome samples were obtained both during the exponential and stationary growth phase') but does not map 7/8/22 h to a growth phase, so only the time is annotated.",
+      "locators": {"files": "run-name prefixes"}
+    },
+    {
+      "id": "c-ph-condition",
+      "location": "characteristics[pH condition] rows 1-48",
+      "value": "pH 7 shifted to pH 5 (24 runs); pH 8 (24 runs)",
+      "source_ids": ["files", "pride"],
+      "evidence": "The run names split the dataset into 'pH_7_shift_pH_5_*' (24 runs) and 'pH_8_*' (24 runs); the title of the record is 'Proteome of Corynebacterium glutamicum at different pH values' and the protocol states that the pH was controlled during the bioreactor cultivation. The exact setpoint history is not described further anywhere in the deposit.",
+      "locators": {"files": "run-name prefixes", "pride": "title; sampleProcessingProtocol 'The pH-value was controlled using 4 M KOH and 6 M H3PO4.'"}
+    },
+    {
+      "id": "c-source-name",
+      "location": "source name rows 1-48",
+      "value": "pH_7_shift_pH_5_8h_b1 ... pH_8_22h_b2 (8 sources)",
+      "source_ids": ["files"],
+      "evidence": "One source name per (pH condition, time point, biological replicate) - the three name fields that are constant over the 6 runs of one biological sample; the 6 runs of a source differ only in the two trailing technical indices.",
+      "locators": {"files": "run names"}
+    },
+    {
+      "id": "c-assay-name",
+      "location": "assay name rows 1-48",
+      "value": "file stem, e.g. pH_7_shift_pH_5_8h.1.1.1",
+      "source_ids": ["files"],
+      "evidence": "`sdrf-tools build` sets assay name to the file stem of the run in comment[data file] (default, no override given); one file per assay, no multiplexing.",
+      "locators": {"files": "run names"}
+    },
+    {
+      "id": "c-technology-type",
+      "location": "technology type rows 1-48",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["spec", "pride"],
+      "evidence": "Filled by `sdrf-tools build` from the ms-proteomics@2.0.0 template; the deposit is an LC-MS/MS proteomics dataset (Q-ToF with SWATH acquisition).",
+      "locators": {"spec": "templates.yaml ms-proteomics"}
+    },
+    {
+      "id": "c-technical-replicate",
+      "location": "comment[technical replicate] rows 1-48",
+      "value": "1-6 within each source name",
+      "source_ids": ["files", "pride"],
+      "evidence": "Each biological sample contributes exactly 6 runs: three values of the third index (1,2,3) times two values of the fourth index (1,2). The deposit states that technical triplicates were taken ('For each sample, technical triplicates were taken'), so the six runs are technical repeats of the same sample. The meaning of the fourth index is not stated anywhere in the deposit; it was folded into the technical-replicate number so that every run keeps a distinct row coordinate (see limitations).",
+      "locators": {"files": "run names, e.g. pH_8_7h.1.1.1.wiff ... pH_8_7h.1.3.2.wiff", "pride": "sampleProcessingProtocol, 'For each sample, technical triplicates were taken.'"}
+    },
+    {
+      "id": "c-data-file",
+      "location": "comment[data file] rows 1-48",
+      "value": "the 48 deposited .wiff run names",
+      "source_ids": ["files"],
+      "evidence": "Every comment[data file] value is one of the 48 run files listed in the deposited file list, verbatim (each run also ships a .wiff.scan companion, which is not a run).",
+      "locators": {"files": "files[]"}
+    },
+    {
+      "id": "c-acquisition",
+      "location": "comment[proteomics data acquisition method] rows 1-48",
+      "value": "NT=SWATH MS;AC=PRIDE:0000447",
+      "source_ids": ["pride"],
+      "evidence": "The record's experimentTypes[] is 'SWATH MS' (PRIDE:0000447) and the protocol describes SWATH acquisition: 'the variable width Q1 windows were monitored in a non-scheduled manner. SWATH window width was calculated with SWATH Variable Wondow Calculator_V1.0.' - i.e. data-independent acquisition.",
+      "locators": {"pride": "experimentTypes[0]; sampleProcessingProtocol, SWATH sentences"}
+    },
+    {
+      "id": "c-instrument",
+      "location": "comment[instrument] rows 1-48",
+      "value": "NT=TripleTOF 6600;AC=MS:1002533",
+      "source_ids": ["pride", "ontology"],
+      "evidence": "The submitter's protocol prose names the instrument twice: 'using an Infinity 1260 HPLC (Agilent Technologies) coupled to a Q-ToF 6600 mass spectrometer (Sciex, Darmstadt, Germany)' and 'The TripleTOF6600 was operated with CUR: 35, GS1: 50, GS2: 50, IS: 5500, TEM: 450, DP:120.' The structured instruments[] field of the same record says 'TripleTOF 5600' (MS:1000932); the prose outranks the submitter dropdown and is the value written. MS:1002533 was verified as 'TripleTOF 6600' in the MS ontology.",
+      "locators": {"pride": "sampleProcessingProtocol (Q-ToF 6600 / TripleTOF6600 sentences) vs instruments[0]", "ontology": "sdrf-tools ols 'TripleTOF 6600' --ontology ms -> MS:1002533"}
+    },
+    {
+      "id": "c-cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-48",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["pride", "ontology"],
+      "evidence": "Only trypsin is described for these samples: 'Crude extract were digested together with 1 μg trypsin in a total volume of 100 μl for 5 h at 42 °C as recommended by the supplier (T7575, Sigma Aldrich).' No second enzyme is mentioned, so there is a single cleavage-agent column.",
+      "locators": {"pride": "sampleProcessingProtocol, tryptic-digestion sentence"}
+    },
+    {
+      "id": "c-label",
+      "location": "comment[label] rows 1-48",
+      "value": "label free sample",
+      "source_ids": ["pride", "files"],
+      "evidence": "No reagent names a label: the record holds no labelling keyword, the protocol describes unlabelled tryptic digests of crude extracts, and all 48 runs are single-injection .wiff files (no channel/plex structure in the run names). Hence label-free, one row per run.",
+      "locators": {"pride": "sampleProcessingProtocol; quantificationMethods[] empty", "files": "run names"}
+    },
+    {
+      "id": "c-fraction",
+      "location": "comment[fraction identifier] rows 1-48",
+      "value": "1",
+      "source_ids": ["pride", "files"],
+      "evidence": "Every run is a separate single-shot LC-MS injection of a crude extract ('Peptide mixtures were separated by reversed phase HPLC prior to ESI-MS-TOF measurements'); the deposit describes one 90-min gradient and no fractionation, and one file belongs to each row, so each row is fraction 1.",
+      "locators": {"pride": "sampleProcessingProtocol, RP-HPLC gradient sentence"}
+    },
+    {
+      "id": "c-dissociation",
+      "location": "comment[dissociation method] rows 1-48",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": ["pride", "ontology"],
+      "evidence": "Inferred: the method is not named in words in any source. The runs are SWATH (data-independent) acquisitions on a quadrupole time-of-flight instrument, whose only fragmentation stage is the collision cell, and the record specifies collision-cell parameters ('DP:120'; the protocol belongs to the same Sciex Q-ToF platform). The alternatives (ETD, HCD on an ion trap/orbitrap, PQD) are impossible on this instrument type; MS:1000133 'collision-induced dissociation' is used as the parent term for beam-type CID in the collision cell.",
+      "locators": {"pride": "sampleProcessingProtocol, 'Q-ToF 6600' and 'DP:120'", "ontology": "sdrf-tools ols 'collision-induced dissociation' --ontology ms -> MS:1000133"}
+    },
+    {
+      "id": "c-reduction",
+      "location": "comment[reduction reagent] rows 1-48",
+      "value": "NT=1,4-dithiothreitol;AC=CHEBI:18320",
+      "source_ids": ["pride", "ontology"],
+      "evidence": "'The cell pellets were suspended in lysis buffer containing 50 Mm potassium phosphate buffer (pH 8.0), 2mM EDTA, 2mM DTT and supplemented with complete protease inhibitor cocktail' - the reducing agent is DTT; written with the label parse_sdrf resolves (1,4-dithiothreitol, CHEBI:18320).",
+      "locators": {"pride": "sampleProcessingProtocol, lysis-buffer sentence"}
+    },
+    {
+      "id": "c-factor-ph",
+      "location": "factor value[pH condition] rows 1-48",
+      "value": "pH 7 shifted to pH 5 (24 runs); pH 8 (24 runs)",
+      "source_ids": ["files", "pride"],
+      "evidence": "The compared variable of the study ('Proteome of Corynebacterium glutamicum at different pH values'): the run names split 24/24 into the pH-shift culture (pH 7 -> pH 5) and the pH 8 culture, and the same values are carried in characteristics[pH condition].",
+      "locators": {"files": "run-name prefixes", "pride": "title"}
+    },
+    {
+      "id": "c-factor-time",
+      "location": "factor value[sampling time] rows 1-48",
+      "value": "8 hour / 7 hour / 22 hour",
+      "source_ids": ["files", "pride"],
+      "evidence": "Second variable of the design: every pH condition was sampled at an early and a late time point (8 h and 22 h for the pH-shift culture, 7 h and 22 h for the pH 8 culture; 12 runs per time point). Mirrors characteristics[sampling time].",
+      "locators": {"files": "run-name prefixes"}
+    },
+    {
+      "id": "c-sdrf-version",
+      "location": "comment[sdrf version] rows 1-48",
+      "value": "v2.0.0",
+      "source_ids": ["spec"],
+      "evidence": "SDRF 2.0.0 is declared for this new annotation; the spec version line of spec/sdrf-proteomics/README.adoc.",
+      "locators": {"spec": "spec/sdrf-proteomics/README.adoc :spec-version:"}
+    },
+    {
+      "id": "c-sdrf-template",
+      "location": "comment[sdrf template] rows 1-48",
+      "value": "NT=ms-proteomics;VV=v2.0.0 and NT=dia-acquisition;VV=v1.1.0",
+      "source_ids": ["spec", "pride"],
+      "evidence": "ms-proteomics@2.0.0 (core, latest) because the dataset is LC-MS/MS proteomics; dia-acquisition@1.1.0 (latest release of that template) because the acquisitions are SWATH/data-independent. base and sample-metadata are inherited implicitly. No organism template applies: human/vertebrates/invertebrates/plants cover no bacterium.",
+      "locators": {"spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml"}
+    },
+    {
+      "id": "c-annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-48",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": ["spec"],
+      "evidence": "The file was written by `sdrf-tools build` (version 0.1.0) from samples.tsv, technical.tsv and the deposited file list; the columns and their order come from the contract of the two templates.",
+      "locators": {"spec": "sdrf-tools build --samples --technical --files -t ms-proteomics@2.0.0 -t dia-acquisition@1.1.0"}
+    }
+  ],
+  "limitations": [
+    "Precursor and fragment mass tolerances: no source states a search tolerance for this dataset. The record has no search-parameter export (no mqpar.xml, FragPipe params or DIA-NN log; only Coryne_180216.fasta and a ProteinPilot Coryne_190506.group result file are deposited) and the protocol prose gives instrument settings only. Both columns therefore read 'not available', and `parse_sdrf convert-openms -t2` consequently aborts with 'Cannot read precursor mass tolerance: not available'; omitting the columns instead made OpenMS assume 10 ppm / 20 ppm, which no source supports, so the explicit sentinel is kept.",
+    "Search modifications: PRIDE declares 'No PTMs are included in the dataset' (identifiedPTMStrings) and the protocol describes reduction with 2 mM DTT but no alkylating agent, so carbamidomethyl cannot be asserted; the modification set the ProteinPilot search actually used is only inside the binary Coryne_190506.group file, which could not be read (PRIDE FTP unreachable from this environment, and no parameter export is deposited). comment[modification parameters] and comment[alkylation reagent] are 'not available'.",
+    "The linked publication (Desiderato CK et al., Microb Cell Fact 2022, PMID 36368990, DOI 10.1186/s12934-022-01952-9) is a garvicin Q study that is cited by this deposit; it is not the publication of these 48 runs. Its statements (DDA acquisition, TripleTOF6600, 25 ppm mass tolerance, 5 V collision-energy spread) belong to the bacteriocin purification experiment and were deliberately NOT used for this SWATH/Q-ToF proteome dataset.",
+    "Instrument disagreement inside the PRIDE record: instruments[] says 'TripleTOF 5600' (MS:1000932) while the submitter's own protocol prose says 'Q-ToF 6600' / 'The TripleTOF6600 was operated with ...'. The prose was used (MS:1002533). No RAW/WIFF header could be inspected to settle it: the vendor files are on PRIDE FTP, which was unreachable from this environment, and techsdrf was not run.",
+    "Technical design of the run names: the third index (1,2,3) matches the stated technical triplicates, but the meaning of the fourth index (.1/.2) is not documented anywhere in the deposit. It may be a second injection of each triplicate or a pellet/supernatant split (the protocol freezes both a pellet and the supernatant of every 1.6 mL aliquot). To keep one row per run with a unique row coordinate, the six runs of a biological sample carry comment[technical replicate] 1-6 and no fractionation claim.",
+    "The record states that samples were taken in the exponential and in the stationary growth phase, but nothing maps the 7 h / 8 h / 22 h time points in the run names to a growth phase, so only the numeric time is annotated.",
+    "`sdrf-tools curated PXD046499` (community-repository audit for Step 0.5) failed with 'HTTP Error 403: rate limit exceeded'; evidence/curated.txt holds that message. The instruction was 'reannotate', so the audit did not change the plan.",
+    "No orthogonal validation of the acquisition settings from the raw files: file sizes could not be checked and no scan headers were read (PRIDE FTP unreachable, no network tool for WIFF headers).",
+    "comment[dissociation method] is CID by inference (Q-ToF collision-cell fragmentation of a SWATH acquisition), not by an explicit statement in the sources."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[dissociation method]",
+      "reason": "The method is never named in words. CID is inferred from the quadrupole time-of-flight platform and its collision-cell parameters; beam-type CID (MS:1000422) is the more specific term for a QqTOF collision cell and may be preferred.",
+      "candidate_sources": "PRIDE sampleProcessingProtocol (Q-ToF 6600, DP:120, SWATH Q1 windows); a WIFF header would state the MS/MS fragmentation mode"
+    },
+    {
+      "column": "comment[instrument]",
+      "reason": "The structured PRIDE field says TripleTOF 5600 and the submitter's protocol prose says TripleTOF 6600; only a RAW header can settle the disagreement.",
+      "candidate_sources": "evidence/pride.json instruments[0] vs sampleProcessingProtocol; any of the 48 .wiff headers"
+    },
+    {
+      "column": "comment[modification parameters]",
+      "reason": "The modification set of the ProteinPilot search is not written in any text source; it is only stored in the deposited result file.",
+      "candidate_sources": "Coryne_190506.group (ProteinPilot group file, https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/01/PXD046499/Coryne_190506.group)"
+    },
+    {
+      "column": "comment[technical replicate]",
+      "reason": "The fourth index of the run names is undocumented; if it is a pellet/supernatant split rather than a reinjection, the six runs per sample should instead be three technical replicates x two sample fractions.",
+      "candidate_sources": "run names of the 48 .wiff files; PRIDE sampleProcessingProtocol ('For each sample, technical triplicates were taken', 'Both pellet and supernatant were then frozen')"
+    }
+  ]
+}

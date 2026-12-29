@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD065805.sdrf.tsv",
+  "dataset": "PXD065805",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json (PRIDE project PXD065805, https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD065805)",
+      "sha256": "3834372990665ce03f6611d1b6aa4429a1d04f301950497c17dd896dd22a33db"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json (PRIDE file list, https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD065805/)",
+      "sha256": "bd039f9733396688fd45a00c753239448bb0e8da87879254fda13fa75491f6b2"
+    },
+    {
+      "id": "raw-headers",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD065805/20240406_Z01.wiff ... 20240406_Z14.wiff (SCIEX OLE/CFB header, UTF-16 string tables); extracted strings: evidence/raw-header-extract.txt"
+    },
+    {
+      "id": "diann",
+      "kind": "supplementary",
+      "location": "evidence/20240406_mouse_DIA.xlsx (deposited DIA-NN mouse protein matrix)",
+      "sha256": "dca1da4b6c021041f2682d780d41b4d1860a7cab2cebf4e762a79cf668731bbb"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/api/search (EBI OLS4), UNIMOD via https://www.unimod.org/obo/unimod.obo"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (SDRF-Proteomics 2.0.0, templates.yaml, TERMS.tsv)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-name",
+      "location": "source name rows 1-14",
+      "value": "mouse_non13, mouse_non15, mouse_non29, mouse_non31, mouse_rec3, mouse_rec18, mouse_rec22",
+      "source_ids": [
+        "raw-headers"
+      ],
+      "evidence": "The SCIEX batch sample name stored in each .wiff header names the animal: 20240406_Z01.wiff = '*Wang CZ_mouse_non13-1', Z02 'mouse_non13-2', Z03 'mouse_non13-3', Z04 'mouse_non15-1', Z05 'mouse_non15-2', Z06 'mouse_non29-1', Z07 'mouse_non29-2', Z08 'mouse_non31-1', Z09 'mouse_non31-2', Z10 'mouse_non31-3', Z11 'mouse_rec3-2', Z12 'mouse_rec18-1', Z13 'mouse_rec18-2', Z14 'mouse_rec22-2'. The mouse identifier ('non13', 'rec18', ...) is the source name; runs sharing it are one biological sample.",
+      "locators": {
+        "raw-headers": "sample-name string in the Wiff2SampleInfo block of each of the 14 .wiff headers"
+      }
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate] rows 1-14",
+      "value": "1..n within each source name",
+      "source_ids": [
+        "raw-headers",
+        "spec"
+      ],
+      "evidence": "The per-run suffix of the RAW sample name carries the acquisition order of the replicate (non13-1/-2/-3, non31-1/-2/-3, rec18-1/-2). Renumbered 1..n inside each source name as sdrf-tools structure requires (mouse_rec3 and mouse_rec22 have only the run whose RAW suffix is -2, so their single run is replicate 1).",
+      "locators": {
+        "raw-headers": "sample-name strings listed under source-name",
+        "spec": "sdrf-tools structure: technical replicates run 1..n within one sample"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-14",
+      "value": "study sample",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "The deposit describes a study of murine distant normal tissues in an HCC recurrence model ('Protein samples from seven Non-rec and seven Rec cases', projectDescription); nothing in the record or the files marks a control, calibration, blank, single-cell, multiplex or environmental sample.",
+      "locators": {
+        "pride": "projectDescription, sampleProcessingProtocol, title"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-14",
+      "value": "Mus musculus",
+      "source_ids": [
+        "pride",
+        "diann",
+        "ols"
+      ],
+      "evidence": "PRIDE organisms: 'Mus musculus (mouse)', NEWT:10090; the deposited DIA-NN matrix reports mouse UniProt accessions (e.g. P06745 Gpi, Q64459 Cyp3a11); OLS resolves NCBITaxon:10090 to Mus musculus.",
+      "locators": {
+        "pride": "organisms[0]; sampleAttributes organism",
+        "diann": "sheet mouse_DIA, columns Entry/Accession (mouse UniProt IDs)",
+        "ols": "NCBITaxon:10090"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-14",
+      "value": "liver",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "PRIDE organismParts: Liver (BTO:0000759) and keywords include 'Liver'; the project description analyses 'murine DNTs' (distant normal tissue) of a mouse HCC recurrence model and the protein matrix is dominated by hepatocyte proteins (Cyp3a11, Aox2, Gpi). OLS: BTO:0000759 = liver, an ontology the contract accepts for this column.",
+      "locators": {
+        "pride": "organismParts[0] BTO:0000759; sampleAttributes 'organism part'; keywords",
+        "ols": "BTO:0000759 liver"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-14",
+      "value": "1,2,3,4 for the non-recurrent animals; 5,6,7 for the recurrent animals",
+      "source_ids": [
+        "raw-headers"
+      ],
+      "evidence": "Seven distinct animal identifiers appear in the RAW sample names (non13, non15, non29, non31, rec3, rec18, rec22); each is one biological sample, numbered 1..7 so no number is shared by two sources.",
+      "locators": {
+        "raw-headers": "sample-name strings listed under source-name"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-14",
+      "value": "hepatocellular carcinoma",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "Title: 'Proteomic signatures in distant normal tissues in mice demonstrate superior predictive value for hepatocellular carcinoma recurrence'; projectDescription: 'we innovatively established an HCC recurrence mouse model'. Both arms (Non-rec, Rec) come from that HCC model; no tumour-free control arm is described. OLS: MONDO:0007256 = hepatocellular carcinoma.",
+      "locators": {
+        "pride": "title; projectDescription",
+        "ols": "MONDO:0007256"
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-14",
+      "value": "tissue",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "'Tissues were lysed in RIPA buffer supplemented with protease and phosphatase inhibitor' (sampleProcessingProtocol); organism part is liver tissue, not a cell line or cells.",
+      "locators": {
+        "pride": "sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "recurrence-status",
+      "location": "characteristics[recurrence status] rows 1-14; factor value[recurrence status]",
+      "value": "non-recurrent (rows 1-10), recurrent (rows 11-14)",
+      "source_ids": [
+        "raw-headers",
+        "diann",
+        "pride"
+      ],
+      "evidence": "The RAW sample names carry the group: 'mouse_non\u2026' for 20240406_Z01-Z10 (10 runs) and 'mouse_rec\u2026' for Z11-Z14 (4 runs). The deposited DIA-NN matrix separates the same two classes ('Non-rec1..7', 'Rec1..7') and the description names 'seven Non-rec and seven Rec cases'.",
+      "locators": {
+        "raw-headers": "sample-name strings listed under source-name",
+        "diann": "sheet mouse_DIA header row, columns D-J 'Non-rec1..7' and K-Q 'Rec1..7'"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw-headers",
+            "locator": "sample-name string in each .wiff header",
+            "value": "10 runs labelled non (Z01-Z10), 4 runs labelled rec (Z11-Z14)"
+          },
+          {
+            "source_id": "diann",
+            "locator": "sheet mouse_DIA, columns D-Q",
+            "value": "7 'Non-rec' and 7 'Rec' sample columns"
+          },
+          {
+            "source_id": "pride",
+            "locator": "sampleProcessingProtocol",
+            "value": "seven Non-rec and seven Rec cases"
+          }
+        ],
+        "chosen": "non-recurrent (rows 1-10), recurrent (rows 11-14)",
+        "rejected": [
+          {
+            "source_id": "diann",
+            "value": "7 'Non-rec' and 7 'Rec' sample columns"
+          },
+          {
+            "source_id": "pride",
+            "value": "seven Non-rec and seven Rec cases"
+          }
+        ],
+        "rule": "design",
+        "status": "resolved",
+        "note": "The per-run acquisition name in the RAW header is the primary per-run evidence and gives 10 non-recurrent and 4 recurrent runs across 7 animals; the 7+7 counts in the DIA-NN column names and in the PRIDE protocol sentence are not run-level and cannot be mapped to individual files, so they are not used for row assignment."
+      }
+    },
+    {
+      "id": "factor-recurrence",
+      "location": "factor value[recurrence status] rows 1-14",
+      "value": "non-recurrent (rows 1-10), recurrent (rows 11-14)",
+      "source_ids": [
+        "raw-headers",
+        "pride"
+      ],
+      "evidence": "The compared variable of the study is HCC recurrence (title, projectDescription: Non-rec vs Rec); each run's group is taken from its RAW sample name.",
+      "locators": {
+        "raw-headers": "sample-name strings listed under source-name",
+        "pride": "title; projectDescription"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-14",
+      "value": "file stem of each run (20240406_Z01 ... 20240406_Z14)",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "build derives assay name from the deposited raw file stem; one run per assay, no multiplexing.",
+      "locators": {
+        "files": "files[] 20240406_Z01.wiff ... 20240406_Z14.wiff"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-14",
+      "value": "20240406_Z01.wiff ... 20240406_Z14.wiff",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "All 14 raw files of the deposit, one row per run; the .wiff.scan, .wiff2, .timeseries.data and .xlsx files are companion or result files and are not runs.",
+      "locators": {
+        "files": "files[]"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-14",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec",
+        "pride"
+      ],
+      "evidence": "Template value written by build for the ms-proteomics template; the deposit is LC-MS/MS DIA proteomics ('LC-MS/MS analysis was performed using a Waters Microscale LC system coupled to an AB SCIEX Zeno TOF 7600').",
+      "locators": {
+        "spec": "ms-proteomics template, technology type",
+        "pride": "sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-14",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": [
+        "pride",
+        "spec"
+      ],
+      "evidence": "PRIDE experimentTypes: 'Data-independent acquisition' (PRIDE:0000450); protocol: 'performed data-independent acquisition (DIA) proteomics' and 'SWATH acquisition covering 85 variable windows'; dia-acquisition template declared.",
+      "locators": {
+        "pride": "experimentTypes[0]; sampleProcessingProtocol",
+        "spec": "PRIDE:0000450 in the contract for comment[proteomics data acquisition method]"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-14",
+      "value": "NT=ZenoTOF 7600;AC=MS:1003293",
+      "source_ids": [
+        "raw-headers",
+        "pride",
+        "ols"
+      ],
+      "evidence": "RAW header of every .wiff: 'Mass Spectrometer: ZenoTOF 7600 System, ... Manufacturer: AB Sciex Instruments, Serial Number: FC22852208'. Protocol: 'coupled to an AB SCIEX Zeno TOF 7600 mass spectrometer'. OLS: MS:1003293 = ZenoTOF 7600 (SCIEX ZenoTOF 7600).",
+      "locators": {
+        "raw-headers": "instrument block of the .wiff header (all 14 files)",
+        "pride": "sampleProcessingProtocol",
+        "ols": "MS:1003293 ZenoTOF 7600"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw-headers",
+            "locator": "Mass Spectrometer field, all 14 .wiff headers",
+            "value": "ZenoTOF 7600 System (AB Sciex)"
+          },
+          {
+            "source_id": "pride",
+            "locator": "instruments[0] (submitter dropdown)",
+            "value": "Q TRAP (MS:1000187)"
+          },
+          {
+            "source_id": "pride",
+            "locator": "sampleProcessingProtocol",
+            "value": "AB SCIEX Zeno TOF 7600"
+          }
+        ],
+        "chosen": "NT=ZenoTOF 7600;AC=MS:1003293",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Q TRAP (MS:1000187)"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The RAW header outranks the PRIDE instrument dropdown, and the protocol prose agrees with the header; the dropdown value 'Q TRAP' (MS:1000187) is a submitter mis-selection kept only as the rejected observation."
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-14",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "'Trypsin digestion was performed at a 1:50 enzyme-to-protein ratio in 0.5 M TEAB at 37\u00b0C' (sampleProcessingProtocol); no second enzyme is described. OLS: MS:1001251 = Trypsin.",
+      "locators": {
+        "pride": "sampleProcessingProtocol",
+        "ols": "MS:1001251 Trypsin"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-14",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "The protocol describes no isotopic, TMT or iTRAQ labelling, PRIDE quantificationMethods is empty, and the study is a label-free SWATH-DIA experiment with DIA-NN quantification; OLS: MS:1002038 label free sample. Basis: absence of any labelling reagent in the record.",
+      "locators": {
+        "pride": "sampleProcessingProtocol; quantificationMethods (empty)",
+        "ols": "MS:1002038 label free sample"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-14",
+      "value": "1",
+      "source_ids": [
+        "pride",
+        "files"
+      ],
+      "evidence": "One injection per sample: 'Peptide samples (0.1 \u03bcg/\u03bcL) were loaded (4 \u03bcL per injection)' with a single 46-min gradient; no fractionation step is described and the deposit holds exactly one run per sample.",
+      "locators": {
+        "pride": "sampleProcessingProtocol",
+        "files": "one .wiff per sample"
+      }
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent] rows 1-14",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "'50 \u03bcg of protein was reduced with 50 mM TCEP at 55\u00b0C for 1 h'; OLS/PRIDE:0000609 = Tris(2-carboxyethyl)phosphine (TCEP).",
+      "locators": {
+        "pride": "sampleProcessingProtocol",
+        "ols": "PRIDE:0000609 Tris(2-carboxyethyl)phosphine (TCEP)"
+      }
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-14",
+      "value": "NT=Methyl methanethiosulfonate (MMTS);AC=PRIDE:0000605",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "'followed by alkylation with 50 mM MMTs in the dark at room temperature for 30 min'; OLS/PRIDE:0000605 = Methyl methanethiosulfonate (MMTS).",
+      "locators": {
+        "pride": "sampleProcessingProtocol",
+        "ols": "PRIDE:0000605 Methyl methanethiosulfonate (MMTS)"
+      }
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] rows 1-14",
+      "value": "NT=Methylthio;AC=UNIMOD:39;TA=C;MT=Fixed",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "The only chemical modification the record states is the MMTS alkylation of cysteine (reduced with TCEP, alkylated with 50 mM MMTs), which adds a methylthio group to C (UNIMOD:39 Methylthio, 'beta-methylthiolation'). No variable modification is stated: PRIDE identifiedPTMStrings = 'No PTMs are included in the dataset'. The DIA-NN search settings were not deposited, so no other modification is claimed.",
+      "locators": {
+        "pride": "sampleProcessingProtocol; identifiedPTMStrings",
+        "ols": "UNIMOD:39 Methylthio (site C)"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "identifiedPTMStrings[0]",
+            "value": "No PTMs are included in the dataset (MS:1002864)"
+          },
+          {
+            "source_id": "pride",
+            "locator": "sampleProcessingProtocol",
+            "value": "reduced with 50 mM TCEP ... alkylation with 50 mM MMTs"
+          }
+        ],
+        "chosen": "NT=Methylthio;AC=UNIMOD:39;TA=C;MT=Fixed",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "No PTMs are included in the dataset (MS:1002864)"
+          }
+        ],
+        "rule": "preparation",
+        "status": "resolved",
+        "note": "The PRIDE PTM field reports biological PTMs of the search, while the sample-processing protocol states a cysteine alkylation that every searched peptide carries; the preparation rule makes the protocol the source for a chemical artefact modification. The alkylation is written as fixed because it was applied to all samples."
+      }
+    },
+    {
+      "id": "acquisition-date",
+      "location": "comment[acquisition date] rows 1-14",
+      "value": "2024-04-09 (Z01-Z05), 2024-04-10 (Z06-Z11), 2024-04-11 (Z12-Z14)",
+      "source_ids": [
+        "raw-headers"
+      ],
+      "evidence": "Each .wiff header records its acquisition: '[Checksum Time: Tuesday, April 09, 2024 05:58:13]' for Z01 ... '[Checksum Time: Thursday, April 11, 2024 12:59:05]' for Z14; dates converted to ISO 8601.",
+      "locators": {
+        "raw-headers": "Checksum Time string in each of the 14 .wiff headers"
+      }
+    },
+    {
+      "id": "swath-window-range",
+      "location": "comment[scan window lower limit] and comment[scan window upper limit] rows 1-14",
+      "value": "400 / 900",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "'The mass spectrometer operated in positive-ion mode, with SWATH acquisition covering 85 variable windows (m/z 400\u2013900)'.",
+      "locators": {
+        "pride": "sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "sdrf-metadata",
+      "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] rows 1-14",
+      "value": "v2.0.0; base v2.0.0, sample-metadata v2.0.0, ms-proteomics v2.0.0, vertebrates v1.1.0, dia-acquisition v1.1.0; sdrf-tools v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "SDRF-Proteomics spec-version 2.0.0 (spec/sdrf-proteomics/README.adoc) with the core templates at their latest 2.0.0 release and vertebrates/dia-acquisition at their released 1.1.0; written by sdrf-tools (sdrf-skills-tools 0.1.0) build.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc :spec-version:; sdrf-templates/templates.yaml"
+      }
+    }
+  ],
+  "limitations": [
+    "No publication is linked to the deposit: pride.json has no DOI and an empty references list, and a Europe PMC title search for the manuscript returned no record, so no Methods, figure legend or supplement of the paper could be read. All values come from the PRIDE protocols, the deposited files and the RAW headers.",
+    "The DIA-NN search settings were not deposited (no mqpar.xml, parameters file or DIA-NN log; files.json lists only .wiff/.wiff.scan/.wiff2/.timeseries.data and the protein matrix). Precursor and fragment mass tolerances are therefore 'not available' and parse_sdrf convert-openms stops on the precursor tolerance.",
+    "Only the MMTS cysteine alkylation is stated as a modification; any further fixed/variable modification the DIA-NN search used (e.g. methionine oxidation) is not recorded anywhere in the deposit and is not claimed.",
+    "No dissociation method is stated by the record, the protocol or the .wiff header (no CID/HCD/MS2 activation string in the SCIEX header string tables), so comment[dissociation method] is 'not available'.",
+    "Per-sample demographics (sex, age/developmental stage, strain) are not stated in the deposit; those columns are 'not available'.",
+    "The run-to-DIA-NN-column mapping is unknown; the protein matrix labels its 14 columns 'Non-rec1..7' and 'Rec1..7' while the RAW headers label 10 runs non-recurrent and 4 recurrent, so group membership per row comes from the RAW headers, not from the matrix column names."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[technical replicate]",
+      "reason": "The numeric suffix of the RAW sample name (mouse_non13-1/-2/-3) is read as the replicate index of one biological sample, which is also why runs of one animal share a source name. The deposit never states whether these are re-injections, repeated digests or separate tissue pieces of the same animal.",
+      "candidate_sources": [
+        "the study's own Methods (no DOI or publication linked to PXD065805)",
+        "authors' DIA-NN report/log, which was not deposited"
+      ]
+    },
+    {
+      "column": "characteristics[recurrence status]",
+      "reason": "Group membership per run rests on the group token in the SCIEX batch sample name (non/rec); the deposited DIA-NN matrix gives 7+7 sample columns, which does not match the 10+4 run split, so the matrix columns cannot be mapped to files.",
+      "candidate_sources": [
+        "evidence/20240406_mouse_DIA.xlsx (column names only)",
+        "the study's Methods/sample sheet"
+      ]
+    },
+    {
+      "column": "comment[dissociation method]",
+      "reason": "Neither the record nor the protocol names the activation type used for the SWATH MS2 scans on the ZenoTOF 7600.",
+      "candidate_sources": [
+        "the acquisition method file ZenoSWATH_30min.msm named in the .wiff header, which is not deposited",
+        "the study's Methods"
+      ]
+    }
+  ]
+}

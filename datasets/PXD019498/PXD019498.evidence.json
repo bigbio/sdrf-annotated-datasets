@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD019498.sdrf.tsv",
+  "dataset": "PXD019498",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD019498 (local copy: evidence/pride.json)"
+    },
+    {
+      "id": "pride-protocol-1",
+      "kind": "repository",
+      "location": "evidence/pride.json -> sampleProcessingProtocol (PRIDE PXD019498 sample processing protocol)"
+    },
+    {
+      "id": "pride-protocol-2",
+      "kind": "repository",
+      "location": "evidence/pride.json -> dataProcessingProtocol (PRIDE PXD019498 data processing protocol)"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json (PRIDE file list for PXD019498, url template https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/07/PXD019498/<name>)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "DOI:10.1242/jcs.259500; PMID:35796018 (local copy: evidence/manuscript.txt; abstract only, Europe PMC full text not open access)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "database",
+      "location": "Cellosaurus CVCL_0598 via `sdrf-tools cellline lookup \"MCF 10A\"` (https://www.cellosaurus.org/CVCL_0598)"
+    },
+    {
+      "id": "mgf-run",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/07/PXD019498/A1_1.1.mgf and .../B1_1.1.mgf (deposited PeakView MGF conversions of the .wiff runs)"
+    },
+    {
+      "id": "wiff-run",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/07/PXD019498/A1_1.1.wiff (SCIEX Analyst acquisition method embedded in the RAW container)"
+    },
+    {
+      "id": "terms",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/TERMS.tsv and sdrf-templates/templates.yaml (SDRF-Proteomics 2.0.0 column contract)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "row-design",
+      "location": "source name, comment[data file], comment[fraction identifier], comment[technical replicate], comment[label] rows 1-320",
+      "value": "one row per (data file x iTRAQ channel): 40 .wiff runs x 8 channels = 320 rows; 16 source names = 2 plexes x 4 sample types (T1/T5 x untreated/peptide seeds/core fibrils)",
+      "source_ids": ["files", "pride-protocol-1", "mgf-run"],
+      "evidence": "files.json lists exactly 40 run files A1_1.1..A10_1.2 and B1_1.1..B10_1.2 (.wiff). The protocol labels one 8-plex: \"In the T1 generation, control, peptide treated, and core fibril treated samples were labeled with mass tags 113 and 115, 114, and 116 respectively. Similarly, in the T5 generation, control, peptide treated, and core fibril treated samples were labeled with 117 and 119, 118, and 121 respectively. ... All labeled peptides were pooled together and fractionated by basic reverse phase chromatography. The fractions were combined into 10 pools\". Reporter ions 113.1-121.1 are present with comparable intensity in both the A and the B run of fraction 1 (mean reporter intensity over the 5% most intense MS2 spectra, A1_1.1: 113=960, 114=1026, 115=1171, 116=956, 117=1282, 118=1168, 119=1308, 121=1978; B1_1.1: 113=701, 114=448, 115=606, 116=525, 117=419, 118=357, 119=333, 121=727), so every run carries all eight channels of one 8-plex, i.e. both the T1 (113-116) and the T5 (117-121) samples. The 10 pools A1..A10 / B1..B10 give comment[fraction identifier] 1-10 and the two injections per pool (_1.1, _1.2) give comment[technical replicate] 1-2.",
+      "locators": {
+        "files": "files[0..39]",
+        "pride-protocol-1": "sampleProcessingProtocol, sentences 1-6",
+        "mgf-run": "reporter-ion intensities at m/z 113.1058/114.1101/115.1071/116.1105/117.1128/118.1096/119.1139/121.1198"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-320",
+      "value": "study sample",
+      "source_ids": ["pride-protocol-1", "files"],
+      "evidence": "All 40 runs are experimental MCF 10A samples; the deposit describes no control/calibration/blank/standard material: \"Proteins were extracted from p53 core fibril and peptide seeds treated, and untreated (control) MCF 10A cells\". The untreated samples are a treatment arm of the study, not a sample-type control.",
+      "locators": {"pride-protocol-1": "sampleProcessingProtocol, sentence 1"}
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-320",
+      "value": "Homo sapiens",
+      "source_ids": ["pride", "pride-protocol-1"],
+      "evidence": "Project record organisms: NEWT:9606 Homo sapiens (human); the protocol states the material is MCF 10A cells, a human cell line.",
+      "locators": {"pride": "organisms[0] = NEWT:9606", "pride-protocol-1": "sampleProcessingProtocol, sentence 1"}
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-320",
+      "value": "breast",
+      "source_ids": ["cellosaurus", "terms"],
+      "evidence": "Cellosaurus CVCL_0598 (MCF-10A), as reported by `sdrf-tools cellline lookup \"MCF 10A\"`: \"Tissue: Breast\". The deposit's organismParts dropdown carries CL:0002327 mammary gland epithelial cell, a cell-type term; TERMS.tsv restricts characteristics[organism part] to UBERON/BTO and characteristics[cell type] to CL, so that term is written under characteristics[cell type] instead (see claim cell-type).",
+      "locators": {"cellosaurus": "Tissue field", "terms": "TERMS.tsv rows 'organism part' (UBERON, BTO) and 'cell type' (CL, BTO, CLO)"}
+    },
+    {
+      "id": "cell-type",
+      "location": "characteristics[cell type] rows 1-320",
+      "value": "mammary gland epithelial cell",
+      "source_ids": ["pride"],
+      "evidence": "Project record sampleAttributes: key 'organism part' (EFO:0000635) -> CL:0002327 'mammary gland epithelial cell'. Kept verbatim, moved to the column whose ontology (CL) TERMS.tsv names for it.",
+      "locators": {"pride": "sampleAttributes[0].value[0] = CL:0002327"}
+    },
+    {
+      "id": "cell-line",
+      "location": "characteristics[cell line], characteristics[cellosaurus accession], characteristics[cellosaurus name] rows 1-320",
+      "value": "MCF-10A / CVCL_0598 / MCF-10A",
+      "source_ids": ["pride-protocol-1", "cellosaurus"],
+      "evidence": "Protocol: \"Proteins were extracted from p53 core fibril and peptide seeds treated, and untreated (control) MCF 10A cells\". `sdrf-tools cellline lookup \"MCF 10A\"` returns Cellosaurus name MCF-10A, accession CVCL_0598, organism Homo sapiens (exact match, confidence 1.00).",
+      "locators": {"pride-protocol-1": "sampleProcessingProtocol, sentence 1", "cellosaurus": "Cellosaurus name/accession lines of the lookup output"}
+    },
+    {
+      "id": "age",
+      "location": "characteristics[age] rows 1-320",
+      "value": "36Y",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus CVCL_0598 donor data as reported by `sdrf-tools cellline lookup \"MCF 10A\"`: \"Age: 36Y\" (donor age of the MCF-10A line).",
+      "locators": {"cellosaurus": "Age field"}
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-320",
+      "value": "female",
+      "source_ids": ["cellosaurus"],
+      "evidence": "Cellosaurus CVCL_0598 donor data as reported by `sdrf-tools cellline lookup \"MCF 10A\"`: \"Sex: Female\".",
+      "locators": {"cellosaurus": "Sex field"}
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-320",
+      "value": "not available",
+      "source_ids": ["pride", "cellosaurus", "paper"],
+      "evidence": "The PRIDE submitter dropdown says 'Breast cancer' (DOID:1612), but that is a project-level dropdown, not a property of these samples: Cellosaurus CVCL_0598 gives \"Disease: not available\" for MCF-10A, the paper's abstract describes MCF 10A as the non-transformed starting material that is made oncogenic by p53 amyloids (\"in cellulo model of full-length p53 amyloid formation ... oncogenic gain of function\"), and no row of this deposit is a tumour sample. Asserting 'breast cancer' on every row would misstate the samples, so the sentinel is written.",
+      "locators": {"pride": "diseases[0] = DOID:1612 (submitter dropdown)", "cellosaurus": "Disease field", "paper": "abstract, sentences 3-5"}
+    },
+    {
+      "id": "treatment",
+      "location": "characteristics[treatment] and factor value[treatment] rows 1-320",
+      "value": "untreated | p53 peptide seeds | p53 core fibrils",
+      "source_ids": ["pride-protocol-1", "pride"],
+      "evidence": "Protocol: \"Proteins were extracted from p53 core fibril and peptide seeds treated, and untreated (control) MCF 10A cells by using RIPA buffer.\" and the tag map \"control, peptide treated, and core fibril treated samples were labeled with mass tags 113 and 115, 114, and 116\" / \"117 and 119, 118, and 121\". The three treatment arms are therefore the compared variable; every row's value follows its iTRAQ channel (113/115/117/119 = untreated, 114/118 = p53 peptide seeds, 116/121 = p53 core fibrils). No NCIT/EFO term exists for p53 amyloid seeds or fibrils, so the values are free text (validate-sdrf warns that they are not in ncit/efo).",
+      "locators": {"pride-protocol-1": "sampleProcessingProtocol, sentences 1-3"}
+    },
+    {
+      "id": "generation",
+      "location": "characteristics[generation] rows 1-320",
+      "value": "T1 | T5",
+      "source_ids": ["pride-protocol-1"],
+      "evidence": "Protocol: \"In the T1 generation, control, peptide treated, and core fibril treated samples were labeled with mass tags 113 and 115, 114, and 116 respectively. Similarly, in the T5 generation, control, peptide treated, and core fibril treated samples were labeled with 117 and 119, 118, and 121 respectively.\" Channels 113-116 are the T1 generation and 117-121 the T5 generation of the same 8-plex. No released template column names this variable, so it is a free-text characteristics column ('generation', the protocol's own word).",
+      "locators": {"pride-protocol-1": "sampleProcessingProtocol, sentences 2-3"}
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-320",
+      "value": "1 (A1_*.wiff .. A10_*.wiff), 2 (B1_*.wiff .. B10_*.wiff)",
+      "source_ids": ["files", "pride-protocol-1"],
+      "evidence": "The deposit holds two parallel 8-plex experiments of 10 bRP pools x 2 injections each: file prefix A (A1..A10) and prefix B (B1..B10), and the deposit also carries two ProteinPilot group files named BiolA.group and BiolB.group, i.e. two independent labelling replicates of the same design. The protocol describes a single 8-plex chemistry per experiment (\"For 8plex iTRAQ isobaric mass tag labeling ... All labeled peptides were pooled together and fractionated ... combined into 10 pools\"). Basis: inferred from the file names and the two group files; nothing in the record states which prefix is replicate 1.",
+      "locators": {"files": "files[0..39]; other_files BiolA.group, BiolB.group", "pride-protocol-1": "sampleProcessingProtocol, sentences 1-5"}
+    },
+    {
+      "id": "pooled-sample",
+      "location": "characteristics[pooled sample] rows 1-320",
+      "value": "not pooled",
+      "source_ids": ["pride-protocol-1"],
+      "evidence": "Every channel is a separate sample: \"40 μg of each sample was reduced ... Protein digestion ... was performed overnight ... In the T1 generation, control, peptide treated, and core fibril treated samples were labeled ...\". The pooling described in the protocol is the iTRAQ multiplex pooling of labelled peptides after labelling, not a pool of several biological samples in one channel.",
+      "locators": {"pride-protocol-1": "sampleProcessingProtocol, sentences 1-5"}
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-320",
+      "value": "the 40 deposited .wiff run names (A1_1.1.wiff .. B10_1.2.wiff)",
+      "source_ids": ["files"],
+      "evidence": "evidence/files.json lists the 40 run files of PXD019498 (.wiff only; the .mgf and .wiff.scan files are secondary conversions of the same runs). Every name used in comment[data file] is one of them.",
+      "locators": {"files": "files[0..39]"}
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-320",
+      "value": "iTRAQ113, iTRAQ114, iTRAQ115, iTRAQ116, iTRAQ117, iTRAQ118, iTRAQ119, iTRAQ121 (PRIDE:0000531-0000538)",
+      "source_ids": ["pride", "pride-protocol-1", "mgf-run"],
+      "evidence": "The record's quantification method is iTRAQ (PRIDE:0000313) and its identified PTM is MOD:01549 'iTRAQ8plex-116 reporter+balance reagent acylated residue'; the protocol assigns the 8-plex tags per generation (113, 115 = T1 control; 114 = T1 peptide; 116 = T1 core fibril; 117, 119 = T5 control; 118 = T5 peptide; 121 = T5 core fibril). All eight reporter channels carry comparable signal in the deposited MGF of an A run and of a B run, so each file is a full 8-plex (see claim row-design). Channel names are the PRIDE label terms ITRAQ113..ITRAQ121 (PRIDE:0000531, 0000532, 0000533, 0000534, 0000535, 0000536, 0000537, 0000538; verified with `sdrf-tools ols \"iTRAQ\" --ontology pride`); sdrf-tools build writes comment[label] as the bare channel name and refuses the NT=name;AC=accession form in samples.tsv.",
+      "locators": {"pride": "quantificationMethods[0], identifiedPTMStrings[0]", "pride-protocol-1": "sampleProcessingProtocol, sentences 2-3", "mgf-run": "first MGF spectrum shows reporter ions 113.1058-121.1198"}
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-320",
+      "value": "NT=TripleTOF 5600;AC=MS:1000932",
+      "source_ids": ["pride", "pride-protocol-1"],
+      "evidence": "Project record instruments: MS:1000932 TripleTOF 5600; protocol: \"The mass spectrometric data were acquired using TripleTOF 5600 (SCIEX).\". The .wiff container is a SCIEX Analyst file, consistent with the record; no disagreement between record and raw format.",
+      "locators": {"pride": "instruments[0]", "pride-protocol-1": "sampleProcessingProtocol, last sentence"}
+    },
+    {
+      "id": "cleavage",
+      "location": "comment[cleavage agent details] rows 1-320",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["pride-protocol-2", "pride-protocol-1"],
+      "evidence": "Data processing protocol: \"The search parameters were set as follows: iTRAQ 8plex (peptide labeled); IAA Cysteine alkylation; digestion enzyme Trypsin.\"; sample processing: \"Protein digestion (trypsin-to-substrate ratio of 1:20) was performed overnight at 37 °C\". A single enzyme, so one column.",
+      "locators": {"pride-protocol-2": "dataProcessingProtocol, search parameters sentence", "pride-protocol-1": "sampleProcessingProtocol, sentence 2"}
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] (three repeated columns) rows 1-320",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=iTRAQ8plex;AC=UNIMOD:730;TA=K;MT=Fixed | NT=iTRAQ8plex;AC=UNIMOD:730;PP=Any N-term;MT=Fixed",
+      "source_ids": ["pride-protocol-2", "pride-protocol-1", "pride"],
+      "evidence": "Data processing protocol: \"The search parameters were set as follows: iTRAQ 8plex (peptide labeled); IAA Cysteine alkylation; digestion enzyme Trypsin.\" - iTRAQ 8-plex labels the lysines and the peptide N-terminus (two columns, as the reagent-sites rule requires) and IAA alkylation gives carbamidomethyl cysteine. Sample processing: \"reduced with 5 mM DTT at 37 °C for 60 min, and alkylated with 20 mM IAA at room temperature for 30 min in dark\". The record's identified PTM strings (MOD:01549 iTRAQ8plex acylated residue, MOD:00397 iodoacetamide derivatized residue) name the same two chemistries. No other modification is stated in any source and no search parameter file is deposited, so no further modification column is written.",
+      "locators": {"pride-protocol-2": "dataProcessingProtocol, search parameters sentence", "pride-protocol-1": "sampleProcessingProtocol, sentence 2", "pride": "identifiedPTMStrings[0..1]"}
+    },
+    {
+      "id": "reduction-alkylation",
+      "location": "comment[reduction reagent], comment[alkylation reagent] rows 1-320",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608 | NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": ["pride-protocol-1"],
+      "evidence": "Protocol: \"40 μg of each sample was reduced with 5 mM DTT at 37 °C for 60 min, and alkylated with 20 mM IAA at room temperature for 30 min in dark\".",
+      "locators": {"pride-protocol-1": "sampleProcessingProtocol, sentence 2"}
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-320",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": ["pride", "mgf-run", "pride-protocol-2"],
+      "evidence": "Basis: inferred. The project record's experiment type is 'Shotgun proteomics' (PRIDE:0000429); the deposited MS/MS is a PeakView MGF conversion (\"All raw files (.wiff) were converted to Mascot generic file (mgf) format using Peak View\") and every MGF spectrum carries exactly one precursor (TITLE=Locus:.../PEPMASS/CHARGE, e.g. \"TITLE=Locus:1.1.1.2325.2 File:\\\"A1_1.1.wiff\\\"\"), the structure of data-dependent MS/MS on a TripleTOF 5600. No source states DIA and the run count/format is incompatible with a DIA library-free workflow.",
+      "locators": {"pride": "experimentTypes[0]", "mgf-run": "first 40 lines of A1_1.1.mgf", "pride-protocol-2": "dataProcessingProtocol, sentence 1"}
+    },
+    {
+      "id": "dissociation",
+      "location": "comment[dissociation method] rows 1-320",
+      "value": "not available",
+      "source_ids": ["wiff-run", "paper"],
+      "evidence": "No source states the activation type. The .wiff holds only an empty SCIEX Analyst method stub (\"<SCIEX_ANALYST_ACQUISITION_METHOD ...><version_1/></SCIEX_ANALYST_ACQUISITION_METHOD>\") - no collision energy or activation record is readable; the MGF carries no instrument-method header; the manuscript is abstract only (Europe PMC: isOpenAccess N, inPMC N) and the PRIDE protocols name no activation method. Recorded as a limitation rather than guessed.",
+      "locators": {"wiff-run": "embedded SCIEX_ANALYST_ACQUISITION_METHOD stream, record 36033", "paper": "evidence/manuscript.txt header 'ABSTRACT ONLY'"}
+    },
+    {
+      "id": "tolerances",
+      "location": "comment[precursor mass tolerance], comment[fragment mass tolerance] rows 1-320",
+      "value": "not available",
+      "source_ids": ["pride-protocol-2", "files"],
+      "evidence": "The data processing protocol names the search engine and its settings without tolerances: \"ProteinPilot (version 4.5, SCIEX) with the Paragon algorithm was used for protein identification and relative iTRAQ quantification ... The search parameters were set as follows: iTRAQ 8plex (peptide labeled); IAA Cysteine alkylation; digestion enzyme Trypsin.\" Paragon derives its tolerances from the selected instrument type, and no search parameter file is deposited (files.json lists no mqpar.xml, parameters.txt, .apar or .xml parameter export; the ProteinPilot .group files are 1.98 GB and 1.84 GB, above the 524 MB download limit). No sentence states a precursor or fragment tolerance, so both sentinels are written and the file therefore cannot be converted with convert-openms.",
+      "locators": {"pride-protocol-2": "dataProcessingProtocol, sentence 2 and the search parameters sentence", "files": "other_files (BiolA.group, BiolB.group, *.xlsx, *.fasta only)"}
+    },
+    {
+      "id": "fractionation",
+      "location": "comment[fraction identifier] rows 1-320, comment[fractionation method] rows 1-320",
+      "value": "fraction identifier 1-10 per plex; NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564",
+      "source_ids": ["pride-protocol-1", "files"],
+      "evidence": "Protocol: \"All labeled peptides were pooled together and fractionated by basic reverse phase chromatography. The fractions were combined into 10 pools, vacuum dried followed by desalted using C18 fast-flow tips.\" - basic/high-pH reversed phase. The 10 pools are A1..A10 and B1..B10 in the file names, so each pool is one fraction identifier 1-10.",
+      "locators": {"pride-protocol-1": "sampleProcessingProtocol, sentence 5", "files": "file names A1..A10, B1..B10"}
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate] rows 1-320",
+      "value": "1 for *_1.1.wiff, 2 for *_1.2.wiff",
+      "source_ids": ["files"],
+      "evidence": "Each of the 10 pools per plex was injected twice: the deposit holds A1_1.1.wiff and A1_1.2.wiff ... B10_1.1.wiff and B10_1.2.wiff (40 files = 2 plexes x 10 pools x 2 injections). The second index of the file name is the injection, the first is the pool. Both injections keep the same fraction identifier.",
+      "locators": {"files": "files[0..39]"}
+    },
+    {
+      "id": "template-columns",
+      "location": "comment[sdrf version], comment[sdrf template] (three columns), technology type rows 1-320",
+      "value": "v2.0.0; NT=ms-proteomics;VV=v2.0.0, NT=human;VV=v1.1.0, NT=cell-lines;VV=v1.1.0; proteomic profiling by mass spectrometry",
+      "source_ids": ["terms"],
+      "evidence": "SDRF-Proteomics 2.0.0: the specification version is v2.0.0 while the core templates (base, sample-metadata, ms-proteomics) are at their 2.0.0 release in templates.yaml; human and cell-lines are at their released 1.1.0. Templates chosen: ms-proteomics (MS-based bottom-up shotgun), human (Homo sapiens), cell-lines (MCF-10A, Cellosaurus-annotated). technology type is filled by sdrf-tools build from the template.",
+      "locators": {"terms": "templates.yaml: base/sample-metadata/ms-proteomics latest 2.0.0; human 1.1.0; cell-lines 1.1.0"}
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-320",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": ["terms"],
+      "evidence": "The table was produced with `sdrf-tools build` (package version 0.1.0, /opt/sdrf-skills/tools/__init__.py) from samples.tsv and technical.tsv; the column takes the NT=name;VV=version form.",
+      "locators": {"terms": "TERMS.tsv row 'sdrf annotation tool', value form pattern NT=name;VV=vX.Y.Z"}
+    }
+  ],
+  "limitations": [
+    "No manuscript Methods: Europe PMC holds no open full text for DOI 10.1242/jcs.259500 (isOpenAccess N, inPMC N, hasSuppl N) and the journal article is not open access; every method value therefore comes from the PRIDE sample/data processing protocols.",
+    "No deposited search parameter file: ProteinPilot (Paragon) was used and only its .group result databases (1.98 GB BiolA.group, 1.84 GB BiolB.group) and two FDR workbooks are deposited, both above or without the parameter export; precursor and fragment mass tolerances are therefore written as 'not available' and parse_sdrf convert-openms cannot read the file (it stops on 'Cannot read precursor mass tolerance: not available').",
+    "Dissociation method unknown: the SCIEX Analyst acquisition method embedded in the .wiff files is an empty version_1 stub, the MGF exports carry no method header, and neither the PRIDE protocols nor the abstract state an activation type.",
+    "The two control channels of each 8-plex (113/115 in T1, 117/119 in T5) are the same untreated sample labelled twice per the protocol; because parse_sdrf requires (source name, assay name) to be unique, each channel got its own source name ('...-iTRAQ113' / '...-iTRAQ115') instead of one shared source name, so the file does not itself express that the two controls are one digest.",
+    "The assignment of the A/B file prefixes to biological replicate 1/2 follows the two parallel 10-pool series and the deposited BiolA.group/BiolB.group names; nothing in the record states which prefix is replicate 1.",
+    "characteristics[disease] is the sentinel 'not available': the PRIDE submitter dropdown says 'Breast cancer' (DOID:1612) but Cellosaurus CVCL_0598 lists no disease for MCF-10A and these are the non-transformed starting cells of a transformation model, so no disease is asserted per sample.",
+    "Free-text characteristics: 'generation' (T1/T5) is not a released template column, and the treatment values ('p53 peptide seeds', 'p53 core fibrils') and cell line name ('MCF-10A') have no NCIT/EFO/CLO term - validate-sdrf reports four ontology warnings for them."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[dissociation method]",
+      "reason": "No readable source states the activation type: the .wiff Analyst method is an empty stub and the paper is paywalled; a curator with the raw files could read the MS/MS experiment record (CID on a TripleTOF 5600 is likely but is not evidence).",
+      "candidate_sources": "A1_1.1.wiff/.wiff.scan Analyst experiment records; journal article methods (DOI 10.1242/jcs.259500)"
+    },
+    {
+      "column": "comment[precursor mass tolerance]",
+      "reason": "ProteinPilot/Paragon derives tolerances from the instrument type and no parameter export is deposited; the value could be recovered from the .group databases (BiolA.group/BiolB.group) which exceed the download limit.",
+      "candidate_sources": "BiolA.group / BiolB.group ProteinPilot group databases (search parameters section)"
+    },
+    {
+      "column": "comment[fragment mass tolerance]",
+      "reason": "Same as the precursor tolerance: no source states a fragment tolerance and the deposited ProteinPilot databases are too large to download.",
+      "candidate_sources": "BiolA.group / BiolB.group ProteinPilot group databases (search parameters section)"
+    },
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "Two parallel 8-plex experiments (A and B prefixes, BiolA.group/BiolB.group) are the replicates, but no source states which prefix is replicate 1; the numbering follows file order.",
+      "candidate_sources": "BiolA.group/BiolB.group sample tables; manuscript figure legends"
+    },
+    {
+      "column": "characteristics[disease]",
+      "reason": "The PRIDE dropdown (breast cancer, DOID:1612) and the cell line's Cellosaurus record (disease not available, MCF-10A is non-tumorigenic) disagree; the sentinel was chosen, but a curator may prefer to keep the submitter's dropdown value.",
+      "candidate_sources": "PRIDE sampleAttributes; Cellosaurus CVCL_0598; manuscript Methods"
+    }
+  ]
+}

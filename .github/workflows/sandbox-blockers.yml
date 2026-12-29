@@ -1,0 +1,45 @@
+# A new sandbox/ folder has to say why it is there: `blockers` in its evidence manifest.
+# See sandbox/README.md, "Why a dataset is here". Runs PR code, so read-only and without secrets.
+#
+# No `paths` filter: a required check whose workflow is filtered out stays pending and blocks the
+# merge. A pull request without a new sandbox folder passes after the first step.
+name: Sandbox blockers
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  blockers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Find new sandbox folders
+        id: new
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          count=$(python .github/scripts/sandbox_blockers_check.py --base "$BASE" --count)
+          echo "New sandbox folders: $count"
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+
+      # `sdrf-tools blockers` is standard-library only.
+      - name: Install sdrf-skills tools (no dependencies)
+        if: steps.new.outputs.count != '0'
+        run: python -m pip install --no-deps "git+https://github.com/bigbio/sdrf-skills.git@main"
+
+      - name: Check new sandbox folders
+        if: steps.new.outputs.count != '0'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: python .github/scripts/sandbox_blockers_check.py --base "$BASE"

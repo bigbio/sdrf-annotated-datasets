@@ -1,0 +1,481 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD062358.sdrf.tsv",
+  "dataset": "PXD062358",
+  "sources": [
+    {
+      "id": "pride_record",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD062358 (local copy: evidence/pride.json)"
+    },
+    {
+      "id": "pride_files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/10/PXD062358/ (deposited file list: evidence/files.json)"
+    },
+    {
+      "id": "pride_sample_protocol",
+      "kind": "repository",
+      "location": "evidence/pride.json field sampleProcessingProtocol (PRIDE 'Sample processing protocol')"
+    },
+    {
+      "id": "pride_data_protocol",
+      "kind": "repository",
+      "location": "evidence/pride.json field dataProcessingProtocol (PRIDE 'Data processing protocol')"
+    },
+    {
+      "id": "msstats_csv",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/10/PXD062358/msstats.csv (deposited FragPipe/MSstats design table; header plus first 120000 bytes read by HTTP range request, covering Condition/BioReplicate/Run for all 255 runs)"
+    },
+    {
+      "id": "raw_method",
+      "kind": "raw-file",
+      "location": "instrument method embedded in the deposited Thermo raw files, e.g. 20171206_exp0846_Christopher_podocyte_phospho_0min_16.raw and 20171222_exp0846_Christopher_podocyte_phospho_0min_rep3_02.raw"
+    },
+    {
+      "id": "raw_qc",
+      "kind": "raw-file",
+      "location": "PXD062358.sheet.md sections 'Raw-file QC (prideQC)' and 'Experimental design hints from the raw files' (255/255 runs)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "sdrf-proteomics specification 2.0.0 and templates.yaml (ms-proteomics 2.0.0, human 1.1.0)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c-source-name",
+      "location": "source name, rows 1-255 (one row per run; one source per 15-fraction sample)",
+      "value": "podocyte_Nephrin_clustering_<time>min_rep<n> / podocyte_control_<time>min_rep<n> (17 sources)",
+      "source_ids": ["msstats_csv", "pride_files"],
+      "evidence": "The deposited MSstats table gives one Condition and one BioReplicate per run: 0_A, 0_B, 0_C, 0_CTRL_A/B/C, 3_A/B/C, 3_CTRL_A/B, 5_A/B/C, 5_CTRL_A/B/C (17 conditions, 15 runs each). The source names are minted from those condition tokens (stimulated vs control, minutes, replicate letter A/B/C = 1/2/3) and are not values from a source.",
+      "locators": {
+        "msstats_csv": "columns Condition, BioReplicate, Run",
+        "pride_files": "files[] run names"
+      }
+    },
+    {
+      "id": "c-sample-type",
+      "location": "characteristics[sample type], rows 1-255",
+      "value": "study sample",
+      "source_ids": ["pride_record"],
+      "evidence": "The deposit describes an experimental phospho-proteome study of cultured podocytes; no control/calibration/blank/single-cell/environmental sample type is stated, so the default child of PRIDE:0000895 applies.",
+      "locators": {"pride_record": "title, projectDescription"}
+    },
+    {
+      "id": "c-organism",
+      "location": "characteristics[organism], rows 1-255",
+      "value": "Homo sapiens",
+      "source_ids": ["pride_record", "pride_data_protocol"],
+      "evidence": "organisms = NEWT:9606 'Homo sapiens (human)'; the data processing protocol searches the human UniProtKB database UP000005640_9606.fasta.",
+      "locators": {
+        "pride_record": "organisms[0]",
+        "pride_data_protocol": "sentence 2 ('the human uniprotKB database (UP000005640_9606.fasta ...)')"
+      }
+    },
+    {
+      "id": "c-organism-part",
+      "location": "characteristics[organism part], rows 1-255",
+      "value": "kidney",
+      "source_ids": ["pride_record"],
+      "evidence": "organismParts lists BTO:0000671 'Kidney' and CL:0002518 'Kidney epithelial cell'. Kidney is the tissue; the second value names a cell type and is recorded in characteristics[cell type] instead.",
+      "locators": {"pride_record": "organismParts"},
+      "conflict": {
+        "observations": [
+          {"source_id": "pride_record", "locator": "organismParts[1] (BTO:0000671)", "value": "kidney"},
+          {"source_id": "pride_record", "locator": "organismParts[0] (CL:0002518)", "value": "kidney epithelial cell"}
+        ],
+        "chosen": "kidney",
+        "rejected": [{"source_id": "pride_record", "value": "kidney epithelial cell"}],
+        "rule": "sample",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "c-cell-type",
+      "location": "characteristics[cell type], rows 1-255",
+      "value": "podocyte",
+      "source_ids": ["pride_record", "pride_files", "pride_sample_protocol"],
+      "evidence": "The project description speaks of transducing 'podocyte culture' and every run name contains the token 'podocyte'; CL:0000653 'podocyte' (a specialised kidney epithelial cell within a glomerulus).",
+      "locators": {
+        "pride_record": "projectDescription ('... in podocyte culture')",
+        "pride_files": "run names, token 4",
+        "pride_sample_protocol": "sentence 1 ('lysates were harvested using a cell scraper') confirms cultured cells"
+      }
+    },
+    {
+      "id": "c-material-type",
+      "location": "characteristics[material type], rows 1-255",
+      "value": "cell",
+      "source_ids": ["pride_sample_protocol"],
+      "evidence": "The samples are cultured cells lysed in the culture dish ('Cells were washed twice in ice cold PBS and then lysed within the culture dish'), i.e. cell material. The record does not name a cell line, so 'cell line' is not claimed.",
+      "locators": {"pride_sample_protocol": "sentence 1"}
+    },
+    {
+      "id": "c-biological-replicate",
+      "location": "characteristics[biological replicate], rows 1-255",
+      "value": "1, 2, 3",
+      "source_ids": ["msstats_csv", "pride_files"],
+      "evidence": "The MSstats table assigns BioReplicate 1/2/3 to the A/B/C replicates of each arm (e.g. 0_A=1, 0_B=2, 0_C=3; 0_CTRL_A=4, 0_CTRL_B=5, 0_CTRL_C=6 — the deposited numbering is global, the per-arm letter is the replicate). The run names mark replicates as unsuffixed (A), '_rep2' (B) and '_rep3' (C), in agreement.",
+      "locators": {
+        "msstats_csv": "columns Condition, BioReplicate",
+        "pride_files": "run names containing '_rep2' / '_rep3'"
+      }
+    },
+    {
+      "id": "c-disease",
+      "location": "characteristics[disease], rows 1-255",
+      "value": "not available",
+      "source_ids": ["pride_record"],
+      "evidence": "The deposit's diseases field says 'Nephrotic syndrome' (DOID:1184) and the project description says the work models Minimal Change Disease, but no source states that the cultured podocytes are themselves patient-derived or diseased; the study disease is asserted nowhere else as a sample property, so the per-sample value is left unspecified instead of broadcasting the project-level disease onto every row.",
+      "locators": {"pride_record": "diseases[0]; projectDescription sentence 4"},
+      "conflict": {
+        "observations": [
+          {"source_id": "pride_record", "locator": "diseases[0]", "value": "nephrotic syndrome"},
+          {"source_id": "pride_record", "locator": "projectDescription ('a model of MCD with antibody-mediated clustering of Nephrin ... in podocyte culture')", "value": "no per-sample disease stated"}
+        ],
+        "chosen": "not available",
+        "rule": "sample",
+        "status": "unresolved"
+      }
+    },
+    {
+      "id": "c-age",
+      "location": "characteristics[age], rows 1-255",
+      "value": "not available",
+      "source_ids": ["pride_record"],
+      "evidence": "Neither the deposit nor any deposited file states the age of the donor or of the culture; the record carries no demographic field.",
+      "locators": {"pride_record": "no age attribute"}
+    },
+    {
+      "id": "c-sex",
+      "location": "characteristics[sex], rows 1-255",
+      "value": "not available",
+      "source_ids": ["pride_record"],
+      "evidence": "No source states the sex of the donor of the podocytes; the record carries no demographic field.",
+      "locators": {"pride_record": "no sex attribute"}
+    },
+    {
+      "id": "c-sampling-time",
+      "location": "characteristics[sampling time], rows 1-255",
+      "value": "0 minute, 3 minute, 5 minute",
+      "source_ids": ["msstats_csv", "pride_files"],
+      "evidence": "Every run name and every MSstats Condition carries the stimulus duration ('0min', '3min', '5min'), so the sampling time is 0, 3 or 5 minutes after the start of the treatment.",
+      "locators": {
+        "msstats_csv": "Condition values 0_A, 0_B, 0_C, 0_CTRL_*, 3_*, 3_CTRL_*, 5_*, 5_CTRL_*",
+        "pride_files": "run names, token 5"
+      }
+    },
+    {
+      "id": "c-treatment",
+      "location": "characteristics[treatment], rows 1-255",
+      "value": "antibody-mediated Nephrin clustering / control",
+      "source_ids": ["pride_record", "msstats_csv", "pride_files"],
+      "evidence": "The project description states 'We employed a model of MCD with antibody-mediated clustering of Nephrin leading to tyrosine phosphorylation-dependent signal transduction in podocyte culture' and 'Phospho-proteome analysis after antibody-mediated Nephrin clustering'. The runs whose name and MSstats Condition contain 'ctrl'/'CTRL' (0_CTRL_*, 3_CTRL_*, 5_CTRL_*) are the unstimulated controls; all others receive the clustering antibody.",
+      "locators": {
+        "pride_record": "projectDescription sentences 4 and 5",
+        "msstats_csv": "Condition tokens with and without CTRL",
+        "pride_files": "run names containing 'ctrl' / 'CTRL'"
+      }
+    },
+    {
+      "id": "c-enrichment-process",
+      "location": "characteristics[enrichment process], rows 1-255",
+      "value": "TiO2",
+      "source_ids": ["pride_sample_protocol"],
+      "evidence": "'Phosphopeptides in each pool were resuspended in 80 % ACN, 5 % TFA and enriched then by using TiO2 beads (peptide-bead ratio 1:2)'; TiO2 is PRIDE:0000588.",
+      "locators": {"pride_sample_protocol": "sentence starting 'Phosphopeptides in each pool'"}
+    },
+    {
+      "id": "c-factor-treatment",
+      "location": "factor value[treatment], rows 1-255",
+      "value": "antibody-mediated Nephrin clustering / control",
+      "source_ids": ["pride_record", "msstats_csv"],
+      "evidence": "The compared variable of the study is Nephrin-clustering stimulation vs. control ('Phospho-proteome analysis after antibody-mediated Nephrin clustering revealed approx. 180 differentially phosphorylated peptides'); the arm of each run is given by the MSstats Condition and the run name.",
+      "locators": {
+        "pride_record": "projectDescription sentence 5",
+        "msstats_csv": "Condition"
+      }
+    },
+    {
+      "id": "c-factor-sampling-time",
+      "location": "factor value[sampling time], rows 1-255",
+      "value": "0 minute, 3 minute, 5 minute",
+      "source_ids": ["msstats_csv", "pride_files"],
+      "evidence": "The runs are a 0/3/5-minute time course: all 17 groups carry the duration token and the deposited MSstats Conditions are analysed per duration (0_*, 3_*, 5_*), so the duration is an experimental variable of the table.",
+      "locators": {
+        "msstats_csv": "Condition",
+        "pride_files": "run names, token 5"
+      }
+    },
+    {
+      "id": "c-assay-name",
+      "location": "assay name, rows 1-255",
+      "value": "run file stem (e.g. 20171206_exp0846_Christopher_podocyte_phospho_0min_16)",
+      "source_ids": ["pride_files"],
+      "evidence": "sdrf-tools build derives assay name from the file stem; each assay is one LC-MS injection of one fraction.",
+      "locators": {"pride_files": "files[]"}
+    },
+    {
+      "id": "c-technology-type",
+      "location": "technology type, rows 1-255",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["pride_record", "spec"],
+      "evidence": "experimentTypes = PRIDE:0000428 'Bottom-up proteomics' with PRIDE:0000627 'Data-dependent acquisition'; the value is the one build fills from the ms-proteomics template.",
+      "locators": {
+        "pride_record": "experimentTypes",
+        "spec": "ms-proteomics 2.0.0, base technology type"
+      }
+    },
+    {
+      "id": "c-data-file",
+      "location": "comment[data file], rows 1-255",
+      "value": "the 255 deposited .raw run names",
+      "source_ids": ["pride_files", "pride_record"],
+      "evidence": "The deposit holds exactly 255 Thermo raw files and no other vendor files; each is listed once, so every file is claimed by exactly one row. The five deposited result tables (combined_peptide.tsv, combined_protein.tsv, combined_site_STY_79.9663.tsv, msstats.csv, msstats_ptm.csv) are not MS runs and are not SDRF data files.",
+      "locators": {
+        "pride_files": "files[] (255 entries)",
+        "pride_record": "file list"
+      }
+    },
+    {
+      "id": "c-sdrf-version",
+      "location": "comment[sdrf version], rows 1-255",
+      "value": "v2.0.0",
+      "source_ids": ["spec"],
+      "evidence": "New SDRF written against the released SDRF-Proteomics specification 2.0.0.",
+      "locators": {"spec": "spec/sdrf-proteomics/README.adoc :spec-version: v2.0.0"}
+    },
+    {
+      "id": "c-sdrf-template",
+      "location": "comment[sdrf template], rows 1-255",
+      "value": "NT=ms-proteomics;VV=v2.0.0 and NT=human;VV=v1.1.0",
+      "source_ids": ["spec"],
+      "evidence": "Templates chosen: ms-proteomics 2.0.0 (bottom-up LC-MS/MS) and human 1.1.0 (organism Homo sapiens). No cell-lines template: the record names no cell line. No dia-acquisition (DDA data) and no phospho-specific template exists.",
+      "locators": {"spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml (latest: ms-proteomics 2.0.0, human 1.1.0)"}
+    },
+    {
+      "id": "c-annotation-tool",
+      "location": "comment[sdrf annotation tool], rows 1-255",
+      "value": "NT=sdrf-tools;VV=v2.0.0",
+      "source_ids": ["spec"],
+      "evidence": "The file was written by `sdrf-tools build` from samples.tsv and technical.tsv; the installed sdrf-pipelines/sdrf-tools version is 2.0.0.",
+      "locators": {"spec": "sdrf-tools build (sdrf-pipelines 2.0.0)"}
+    },
+    {
+      "id": "c-acquisition-method",
+      "location": "comment[proteomics data acquisition method], rows 1-255",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": ["pride_record", "pride_sample_protocol", "raw_qc"],
+      "evidence": "experimentTypes include PRIDE:0000627 'Data-dependent acquisition'; the sample protocol states the instrument switched 'in a data-dependent fashion between a survey scan ... and MS/MS fragment spectra acquisition of the 10 most intense ion peaks'; the raw-file QC infers DDA for 255/255 runs.",
+      "locators": {
+        "pride_record": "experimentTypes[1]",
+        "pride_sample_protocol": "sentence starting 'The mass spectrometer was operated in positive ion mode'",
+        "raw_qc": "acquisition method, data-dependent acquisition, 255/255"
+      }
+    },
+    {
+      "id": "c-instrument",
+      "location": "comment[instrument], rows 1-255",
+      "value": "NT=Q Exactive;AC=MS:1001911",
+      "source_ids": ["raw_qc", "pride_record", "pride_sample_protocol"],
+      "evidence": "The raw-file QC read the instrument model from all 255 raw headers as 'Q Exactive Orbitrap' (observed). The raw header outranks the submitter's dropdown and the methods text; both of those say HF instead, and the disagreement is recorded here.",
+      "locators": {
+        "raw_qc": "table row 'instrument model', value 'Q Exactive Orbitrap', 255/255, evidence observed",
+        "pride_record": "instruments[0] = MS:1002523 Q Exactive HF",
+        "pride_sample_protocol": "'online coupled via a Nanoflex electrospray ion source to an Orbitrap HF mass spectrometer'"
+      },
+      "conflict": {
+        "observations": [
+          {"source_id": "raw_qc", "locator": "instrument model, 255/255 runs (observed)", "value": "Q Exactive Orbitrap"},
+          {"source_id": "pride_record", "locator": "instruments[0]", "value": "Q Exactive HF (MS:1002523)"},
+          {"source_id": "pride_sample_protocol", "locator": "paragraph 1, last sentence", "value": "Orbitrap HF mass spectrometer"}
+        ],
+        "chosen": "NT=Q Exactive;AC=MS:1001911",
+        "rejected": [
+          {"source_id": "pride_record", "value": "Q Exactive HF (MS:1002523)"},
+          {"source_id": "pride_sample_protocol", "value": "Orbitrap HF mass spectrometer"}
+        ],
+        "rule": "acquisition",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "c-cleavage-agent-1",
+      "location": "comment[cleavage agent details] (first column), rows 1-255",
+      "value": "NT=Lys-C;AC=MS:1001309",
+      "source_ids": ["pride_sample_protocol"],
+      "evidence": "'1.5 mg of each sample were then digested, first with endoproteinase LysC (1:100, w/w, Worthington) for 3 h at 30 degrees C' — a co-digestion, so Lys-C and trypsin get one column each.",
+      "locators": {"pride_sample_protocol": "sentence 3"}
+    },
+    {
+      "id": "c-cleavage-agent-2",
+      "location": "comment[cleavage agent details] (second column), rows 1-255",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["pride_sample_protocol", "pride_data_protocol"],
+      "evidence": "'followed by an overnight incubation with MS-grade Trypsin (1:50, w/w; Promega) at 37 degrees C'; the data processing protocol adds 'Trypsin was defined as the digesting enzyme, allowing a maximum of two missed cleavages'.",
+      "locators": {
+        "pride_sample_protocol": "sentence 3",
+        "pride_data_protocol": "sentence 4"
+      }
+    },
+    {
+      "id": "c-label",
+      "location": "comment[label], rows 1-255",
+      "value": "label free sample",
+      "source_ids": ["pride_record", "raw_qc", "pride_data_protocol"],
+      "evidence": "quantificationMethods = EFO:0030054 'label-free quantification'; the raw-file QC found no isobaric reporter ions in any of the 255 runs (TMT6/TMT10/TMT11/TMTpro16/TMTpro18 checked) and the data processing protocol quantifies with MaxLFQ/IonQuant.",
+      "locators": {
+        "pride_record": "quantificationMethods[0]",
+        "raw_qc": "section 'Isobaric reporter ions'",
+        "pride_data_protocol": "'For label-free quantification normalized intensity (MaxLFQ) values were log2-transformed'"
+      }
+    },
+    {
+      "id": "c-fraction-identifier",
+      "location": "comment[fraction identifier], rows 1-255",
+      "value": "1-15 (each source's 15 runs numbered in ascending run-name order)",
+      "source_ids": ["pride_sample_protocol", "pride_files", "msstats_csv"],
+      "evidence": "'Concatenation resulted in 15 pools per sample, which were lyophilized prior to phosphopeptide enrichment. ... each peptide pool ... was separated on an in-house packed fused silica capillary column'. Each of the 17 samples has exactly 15 runs, one per pool; the numeric suffix in the run name is a global injection counter (01-15 for the first sample, 16-30 for the next, ...), so the within-sample injection order is used as fraction 1-15.",
+      "locators": {
+        "pride_sample_protocol": "sentence 5 (15 pools per sample)",
+        "pride_files": "run names, numeric suffix",
+        "msstats_csv": "Run per Condition (15 runs each)"
+      }
+    },
+    {
+      "id": "c-dissociation-method",
+      "location": "comment[dissociation method], rows 1-255",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": ["raw_method", "raw_qc"],
+      "evidence": "The instrument method embedded in the deposited raw files specifies HCD fragmentation with normalised collision energy 28: '<Fragmentation_HCD FullInternalName=\"decimal?\" EnergyType=\"normalized\">28</Fragmentation_HCD>'; the raw-file QC marks beam-type collision-induced dissociation (MS:1000422) as observed in 255/255 runs. The method is not ambiguous (one activation type).",
+      "locators": {
+        "raw_method": "e.g. 20171222_exp0846_Christopher_podocyte_phospho_0min_rep3_02.raw and 20171206_exp0846_Christopher_podocyte_phospho_3min_CTRL_36.raw, Fragmentation_HCD element",
+        "raw_qc": "table row 'dissociation', 255/255 runs, evidence observed"
+      }
+    },
+    {
+      "id": "c-collision-energy",
+      "location": "comment[collision energy], rows 1-255",
+      "value": "28 NCE",
+      "source_ids": ["raw_method", "raw_qc"],
+      "evidence": "The embedded instrument method sets EnergyType='normalized' with value 28 for Fragmentation_HCD; the raw-file QC reports 28 eV/NCE for 255/255 runs (observed).",
+      "locators": {
+        "raw_method": "Fragmentation_HCD element of the embedded method",
+        "raw_qc": "table row 'collision energy', 28 eV, 255/255"
+      }
+    },
+    {
+      "id": "c-fractionation-method",
+      "location": "comment[fractionation method], rows 1-255",
+      "value": "NT=reversed-phase chromatography;AC=CHMO:0002302",
+      "source_ids": ["pride_sample_protocol"],
+      "evidence": "'offline fractionated in a concatenated fashion by high-pH reversed-phase chromatography (Knauer Platin Blue HPLC system; XBridge BEH C18 column ...)'.",
+      "locators": {"pride_sample_protocol": "sentence 4"}
+    },
+    {
+      "id": "c-precursor-tolerance",
+      "location": "comment[precursor mass tolerance], rows 1-255",
+      "value": "20 ppm",
+      "source_ids": ["pride_data_protocol"],
+      "evidence": "'The maximum allowed mass deviation was 20 ppm for MS and MS/MS scans.' The sentence gives one value for both scan levels, so precursor and fragment tolerance are the same 20 ppm (FragPipe/MSFragger search).",
+      "locators": {"pride_data_protocol": "sentence 5"}
+    },
+    {
+      "id": "c-fragment-tolerance",
+      "location": "comment[fragment mass tolerance], rows 1-255",
+      "value": "20 ppm",
+      "source_ids": ["pride_data_protocol"],
+      "evidence": "Same sentence: 'The maximum allowed mass deviation was 20 ppm for MS and MS/MS scans.' No separate fragment value is stated anywhere; the raw-file QC's measured mass errors (11-12 ppm median) are instrument precision, not the search tolerance, and are not used.",
+      "locators": {"pride_data_protocol": "sentence 5"}
+    },
+    {
+      "id": "c-mod-carbamidomethyl",
+      "location": "comment[modification parameters] (column 1), rows 1-255",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": ["pride_data_protocol"],
+      "evidence": "'Carbamidomethylation on cysteine residues was set as fixed modification for the search in the database'.",
+      "locators": {"pride_data_protocol": "sentence 3"}
+    },
+    {
+      "id": "c-mod-oxidation",
+      "location": "comment[modification parameters] (column 2), rows 1-255",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": ["pride_data_protocol"],
+      "evidence": "'while oxidation at methionine and acetylation of the protein N-termini were set as variable modifications'.",
+      "locators": {"pride_data_protocol": "sentence 3"}
+    },
+    {
+      "id": "c-mod-acetyl",
+      "location": "comment[modification parameters] (column 3), rows 1-255",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": ["pride_data_protocol"],
+      "evidence": "'acetylation of the protein N-termini were set as variable modifications' — a protein N-terminal modification, hence PP=Protein N-term and UNIMOD:1 (not UNIMOD:21).",
+      "locators": {"pride_data_protocol": "sentence 3"}
+    },
+    {
+      "id": "c-mod-phospho",
+      "location": "comment[modification parameters] (column 4), rows 1-255",
+      "value": "NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable",
+      "source_ids": ["pride_data_protocol", "pride_record", "pride_sample_protocol"],
+      "evidence": "'For the identification of phospho-peptides, phosphorylation at serine, threonine and tyrosine were allowed as variable modifications in addition'; identifiedPTMStrings = MOD:00696 'phosphorylated residue'; the protocol enriches phosphopeptides with TiO2.",
+      "locators": {
+        "pride_data_protocol": "sentence 4",
+        "pride_record": "identifiedPTMStrings[0]",
+        "pride_sample_protocol": "TiO2 enrichment sentences"
+      }
+    },
+    {
+      "id": "c-ms2-mass-analyzer",
+      "location": "comment[ms2 mass analyzer], rows 1-255",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": ["pride_sample_protocol", "raw_qc"],
+      "evidence": "'MS/MS fragment spectra acquisition of the 10 most intense ion peaks (resolution R=35000; AGC target value=1E5, Maximum IT 108 ms)' — a resolution setting at R=35000 means an Orbitrap analyzer; the raw-file QC marks MS2 resolution as high-resolution for 255/255 runs.",
+      "locators": {
+        "pride_sample_protocol": "sentence starting 'The mass spectrometer was operated in positive ion mode'",
+        "raw_qc": "section 'Experimental design hints from the raw files': MS2 resolution high-resolution, 255 runs"
+      }
+    }
+  ],
+  "limitations": [
+    "No publication: the PRIDE record has an empty doi field and an empty references list, and a Europe PMC search for the title ('Nephrin-associated phospho-protein network') and for the study terms returned no record. evidence/manuscript.txt therefore does not exist and no Methods section, supplementary table or data-availability statement beyond the PRIDE protocols could be read. All values come from the PRIDE record, its two protocols and the deposited files.",
+    "The podocyte cell line (or primary podocyte preparation) is never named in the record or in any deposited file, so characteristics[cell line] and the Cellosaurus columns are absent and characteristics[material type] is 'cell' rather than 'cell line'.",
+    "The sample names (and therefore the treatment arm, the 0/3/5-minute duration and the replicate letter) come from the deposited run names and from the Condition/BioReplicate/Run columns of the deposited msstats.csv; the FragPipe experiment-design file (fp-manifest / work dir) that produced them is not deposited.",
+    "The 3-minute control arm has only two replicates (3_CTRL_A and 3_CTRL_B): no run named '*3min*CTRL*rep3*' is deposited and msstats.csv has no Condition 3_CTRL_C. The table therefore has 17 samples, not 18.",
+    "The number in each run name is a global injection counter (01-15 first sample, 16-30 next, ... 255), not a per-sample fraction index; comment[fraction identifier] is the within-sample injection order (see the uncertainty entry).",
+    "comment[technical replicate] is not written: every run is a distinct fraction of one sample, not a repeated injection, and SDRF 2.0.0 forbids a placeholder 1. parse_sdrf and convert-openms report this as an advisory warning.",
+    "sdrf-tools reconcile reports a BLOCKER 'organism_contradicted: the record names only Mus musculus and never Homo sapiens'. This is a heuristic false positive: the record's organisms field is NEWT:9606 Homo sapiens (confirmed against the live PRIDE API), and the mouse and Drosophila mentions in the project description belong to the in vivo validation experiments of the same study, not to the deposited samples. The organism was not changed.",
+    "characteristics[disease] is left 'not available': the deposit's diseases dropdown says 'nephrotic syndrome' but it describes the disease model the study works on, and nothing states that the cultured podocytes themselves are diseased or patient-derived.",
+    "characteristics[treatment] is free text ('antibody-mediated Nephrin clustering'), which the validator reports as a warning because no NCIT/EFO term exists for this stimulus.",
+    "The record names the instrument 'Q Exactive HF' (PRIDE dropdown and the methods text say 'Orbitrap HF'), while the raw-file headers read 'Q Exactive Orbitrap'. The SDRF follows the raw observation (Q Exactive, MS:1001911); the disagreement is recorded as a conflict on comment[instrument]."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[instrument]",
+      "reason": "The raw-file headers, the PRIDE dropdown and the methods text disagree (Q Exactive Orbitrap vs Q Exactive HF vs 'Orbitrap HF mass spectrometer'). The raw observation was followed, but the exact Thermo model string could not be read independently: range reads of the head, tail and middle of 20171206_exp0846_Christopher_podocyte_phospho_0min_16.raw returned only the embedded Xcalibur LC method text, no instrument-model field.",
+      "candidate_sources": ["a full parse of a deposited .raw header with ThermoRawFileParser/RawFileReader", "the manuscript Methods, once the paper is published"]
+    },
+    {
+      "column": "comment[fraction identifier]",
+      "reason": "The run-name number is a global injection counter, so the per-sample fraction number is the ascending order of the 15 runs of that sample; the deposit does not state which concatenated pool each run is.",
+      "candidate_sources": ["the FragPipe experiment-design file (not deposited)", "the manuscript supplementary table of fractions"]
+    },
+    {
+      "column": "characteristics[disease]",
+      "reason": "The record's diseases dropdown says 'nephrotic syndrome' (the modelled Minimal Change Disease) while the samples are cultured podocytes; it is unresolved whether the cells are patient-derived.",
+      "candidate_sources": ["the manuscript Methods (podocyte source and cell line)", "a BioSample record for the samples"]
+    },
+    {
+      "column": "characteristics[treatment]",
+      "reason": "Read from the project description and the ctrl/CTRL token in the run names; the record does not say which antibody was used for the clustering or what the control arm received (no antibody, or control IgG).",
+      "candidate_sources": ["the manuscript Methods", "the FragPipe experiment-design file"]
+    },
+    {
+      "column": "factor value[sampling time]",
+      "reason": "The 0/3/5-minute durations are recorded as an experimental variable because every group carries a duration token, but the deposit never states that the time course itself was compared; the described comparison is clustering vs control.",
+      "candidate_sources": ["the manuscript Results/figures"]
+    }
+  ]
+}

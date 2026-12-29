@@ -1,0 +1,764 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD033973.sdrf.tsv",
+  "artifact_sha256": "226fc8ec81f6df4f0a311e85800787a319412b8c22faa7d9684258b95b55ccda",
+  "dataset": "PXD033973",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD033973 (local copy evidence/pride.json)",
+      "sha256": "a87333249bf11959f242b8eea067ba51b31c8d66e903a98ea8748b7d0dcd7d17"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "PMC10796091 / DOI 10.14336/AD.2023.0530 (local copy evidence/manuscript.txt)",
+      "sha256": "11ede492566f680adbb70b3abcd51201ecfe9f945d24aa0ed1ed44475b0a773c"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/05/PXD033973/ (file list, local copy evidence/files.json)",
+      "sha256": "9bf4ffc984f68ec4a5fcdc74d74031f65632c5f3b7b8fa6dd69a27547fe74adb"
+    },
+    {
+      "id": "raw_header",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/05/PXD033973/20210707_ApoE3AL-4AL_F1R1.raw bytes 0-5242879 and last 65536 (extract evidence/raw-header.txt)",
+      "sha256": "b38a4293b1f77a091d96ba66e93cdb66f9f06ef358b4c58f2a0a3f2cf7c77f96"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/api (PRIDE, MS, UNIMOD, BTO terms) and https://www.unimod.org/obo/unimod.obo"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "sdrf-proteomics templates base@2.0.0, sample-metadata@2.0.0, ms-proteomics@2.0.0, vertebrates@1.1.0 (TERMS.tsv)"
+    },
+    {
+      "id": "pdresult",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/05/PXD033973/20211020_ApoE_Mouse_Liver_all_Exp.pdResult (83 074 990 080 bytes, over the download limit: read as a SQLite database through HTTP Range requests, ~4 KiB at a time; the extracts are revised/downloads/pdresult-analysisdefinition.xml and revised/downloads/pdresult-filetimestamps.json)"
+    }
+  ],
+  "limitations": [
+    "characteristics[genotype] and factor value[genotype] state only what the experiment name in the file name fixes: the four prefixes pair the tokens as ApoE3AL-4AL, 3AL-3DR, 3DR-4DR and 4AL-4DR, so the two prefixes whose tokens share a genotype carry it (3AL-3DR -> APOE3, 4AL-4DR -> APOE4) and the two that mix both genotypes (20210707_ApoE3AL-4AL, 20211008_3DR-4DR) carry 'not available'. No source maps a TMT channel to a lysate: the study definition inside the deposited PD result names its samples only '<FileSet> - [126]' ... '<FileSet> - [131]' and leaves <Factors/>, <SampleGroups/> and <SampleReplicateGroups/> empty, the paper gives group sizes ('three mice per group') and not a channel sheet, and the deposited MSF/pdResult is not a sample sheet. A per-channel genotype would be a guess. Revised/downloads/pdresult-analysisdefinition.xml is that study definition, the samples section of which holds 24 SampleInfo entries, six per file set, each with only 'Quan Channel' and 'Sample Type' study variables.",
+    "characteristics[biological replicate] is omitted: the 24 channel-level source names stand for at most 12 animals. Each of the four group tokens (3AL, 3DR, 4AL, 4DR) appears in two of the four experiments, so one channel of 20210707_ApoE3AL-4AL and one of 20211008_3AL-3DR are lysates of the same three APOE3 mice (and likewise for 4AL, 3DR, 4DR), yet which channel is which animal is recorded nowhere (see the entry above). A replicate number could only be invented; parse_sdrf validate-sdrf warns about the missing column.",
+    "characteristics[sample group] (AL/DR) reproduces the file-name tokens verbatim; no source read expands them. The paper describes one chronic high-fat/high-sucrose feeding for every animal ('All animals developed an obese phenotype after long-term feeding with the HFSD') and no restriction or ad-libitum arm, so the record keyword 'Dietary restriction' cannot be attached to any run, and the column states the token rather than a diet.",
+    "characteristics[disease] = 'fatty liver disease' is the cohort's condition, not a per-channel finding: the title and Results report diet-induced hepatic steatosis in all animals, massive in APOE3 and less pronounced in APOE4, with steatosis score, NAS and fibrosis scored on three mice per genotype. Without a channel-to-animal map the value is the same on all 504 rows, and its severity is graded per group in the paper, not here.",
+    "comment[dissociation method] and comment[ms2 mass analyzer] rest on the instrument (a Q Exactive HF fragments by HCD only and acquires the 15k MS2 spectra in the Orbitrap); no source names the activation type or the analyzer.",
+    "The RAW header could not settle the instrument: the only readable text block of 20210707_ApoE3AL-4AL_F1R1.raw is the LC instrument method (evidence/raw-header.txt). Paper Methods and the PRIDE record agree on Q Exactive HF, so the value stands on those two.",
+    "The Europe PMC supplementary of PMC10796091 holds figure images only (g1-g6), no sample or channel table; sdrf-tools channel-evidence failed (EBI read timeout) and no design file is deposited. The channel question was therefore taken to the deposited PD result instead (sources/pdresult), whose study definition has no sample names (see the first limitation).",
+    "parse_sdrf validate-sdrf warns that C57BL/6J is not an NCBITaxon term from its bundled list; strain or breed takes free text and OLS carries the strain under Mus musculus, so the paper's wording is kept. sdrf-tools check run against live OLS reports the file CLEAN - 16 terms checked, 16 verified, 0 hallucinated, 0 label mismatches, 0 wrong ontology - so the six 'wrong ontology' findings of the earlier offline run came from the tool's cached PRIDE label map (each of PRIDE:0000516/17/20/23/26/29 is in the live PRIDE ontology and names its TMT label) and no accession was changed for them.",
+    "Four deposited RAW names differ from the names the PD result uses for the same runs, all in the 20210707_ApoE3AL-4AL experiment: 20210707_ApoE3AL-4AL_F1R2.raw / _F6R3.raw are 'F1R' / 'F6R4' in the PD result, and the two names without the date-filename underscore (20210707ApoE3AL-4AL_F2R3.raw, 20210707ApoE3AL-4AL__F3R1.raw) are 'F2R3' / 'F3R1' there. The pairing is fixed by the acquisition times: with it the seven R1 runs and the 14 R2/R3 runs each run strictly forward in time (F1R1 07-08 15:25 ... F7R1 07-10 00:04, then F1R2, F1R3, F2R2, F2R3, ... F7R2, F7R3 up to 07-13 17:19); any other pairing breaks that order. comment[acquisition date] keeps the deposited name."
+  ],
+  "uncertainties": [
+    {
+      "column": "source name",
+      "reason": "one source per (experiment, channel) is the finest identity any source supports. Checked: the study definition of the deposited PD result (read through range requests) names its samples only '<FileSet> - [126..131]' with empty Factors, SampleGroups and SampleReplicateGroups, so which lysate - which animal, which genotype, which group - sits in channel 126..131 of an experiment is stated nowhere in the deposit.",
+      "candidate_sources": [
+        "the authors' sample sheet or TMT labelling scheme",
+        "the label-check/ratio report of the search (not deposited)"
+      ]
+    },
+    {
+      "column": "comment[dissociation method]",
+      "reason": "HCD is concluded from the instrument model, not stated by a source. The SettingsValues and Workflows tables of the deposited PD result were checked and hold only sort/filter settings and the workflow name, no activation type and no MS2 analyzer.",
+      "candidate_sources": [
+        "the RAW instrument method",
+        "the PD analysis settings (checked: nothing on activation or analyzer)"
+      ]
+    },
+    {
+      "column": "characteristics[developmental stage]",
+      "reason": "the paper gives the age (9-10 months), not the stage word",
+      "candidate_sources": [
+        "manuscript > Mice and diet"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name, rows 2-505",
+      "value": "24 source names, one per TMT channel of each of the four labelling experiments (PXD033973-<experiment prefix>-TMT126 ... TMT131)",
+      "source_ids": [
+        "files",
+        "manuscript",
+        "spec"
+      ],
+      "evidence": "The 84 RAW names fall into four experiment prefixes (20210707_ApoE3AL-4AL, 20211008_3AL-3DR, 20211008_3DR-4DR, 20211008_4AL-4DR), 21 runs each = 7 fractions x 3 injections; the paper states 'The six labelled samples within an experiment were pooled equally', so every run of a prefix holds the same six TMT channels and a source is one channel of one experiment. The study definition of the deposited PD result names its samples only by file set and TMT channel (<FileSet> - [126] ... [131], 24 SampleInfo entries) and has empty Factors, SampleGroups and SampleReplicateGroups, so no finer identity exists in the deposit.",
+      "id": "source-name",
+      "locators": {
+        "files": "evidence/files.json: files[] (84 names, four prefixes)",
+        "manuscript": "MATERIAL AND METHODS > Protein digestion and TMT-labelling (proteome analysis) of liver lysates"
+      }
+    },
+    {
+      "location": "characteristics[sample type], rows 2-505",
+      "value": "study sample",
+      "source_ids": [
+        "manuscript",
+        "spec"
+      ],
+      "evidence": "Every channel is a mouse liver lysate measured in the study itself; no channel is a reference, pooled, carrier or control sample (the paper describes no such sample; the six labelled samples of an experiment are the six lysates of two genotype groups).",
+      "id": "sample-type",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Protein digestion and TMT-labelling: 'Liver lysates from three mice per group ... The six labelled samples within an experiment were pooled equally'"
+      },
+      "scope": {
+        "column": "characteristics[sample type]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 504
+      }
+    },
+    {
+      "location": "characteristics[organism], rows 2-505",
+      "value": "Mus musculus",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "Record: organisms NEWT:10090 'Mus musculus (mouse)'; paper: 'twelve male APOE3 and APOE4 targeted replacement ... mice'.",
+      "id": "organism",
+      "locators": {
+        "pride": "organisms[0] = NEWT:10090 Mus musculus (mouse)",
+        "manuscript": "MATERIAL AND METHODS > Mice and diet"
+      },
+      "scope": {
+        "column": "characteristics[organism]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 504
+      }
+    },
+    {
+      "location": "characteristics[organism part], rows 2-505",
+      "value": "liver",
+      "source_ids": [
+        "pride",
+        "manuscript"
+      ],
+      "evidence": "Record: organismParts[0] = BTO:0000759 Liver; paper: 'The liver and spleen were removed ... snap frozen' and 'Liver lysates from three mice per group containing 100 ug protein'.",
+      "id": "organism-part",
+      "locators": {
+        "pride": "organismParts[0] = BTO:0000759 Liver",
+        "manuscript": "MATERIAL AND METHODS > Mice and diet; Protein digestion and TMT-labelling"
+      },
+      "scope": {
+        "column": "characteristics[organism part]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 504
+      }
+    },
+    {
+      "location": "characteristics[developmental stage], rows 2-505",
+      "value": "adult",
+      "source_ids": [
+        "manuscript",
+        "spec"
+      ],
+      "evidence": "Paper: 'At the age of 9-10 months, all other mice were killed by cervical dislocation'; 9-10 month old mice are adult (the paper uses no stage word, so the template vocabulary word is applied to the stated age).",
+      "id": "developmental-stage",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Mice and diet"
+      },
+      "scope": {
+        "column": "characteristics[developmental stage]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 504
+      }
+    },
+    {
+      "location": "characteristics[strain or breed], rows 2-505",
+      "value": "C57BL/6J",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "Paper: 'Male mice expressing the human APOE3 or APOE4 protein isoforms on a C57BL/6J background' and 'The APOE targeted replacement has been developed on a C57Bl/6J background'; the APOE targeted-replacement mice are therefore on the C57BL/6J background.",
+      "id": "strain-or-breed",
+      "locators": {
+        "manuscript": "Abstract; MATERIAL AND METHODS > Mice and diet"
+      },
+      "scope": {
+        "column": "characteristics[strain or breed]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 504
+      }
+    },
+    {
+      "location": "characteristics[sex], rows 2-505",
+      "value": "male",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "Paper: 'twelve male APOE3 and APOE4 targeted replacement (six per APOE genotype group)'.",
+      "id": "sex",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Mice and diet"
+      },
+      "scope": {
+        "column": "characteristics[sex]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 504
+      }
+    },
+    {
+      "location": "comment[instrument], rows 2-505",
+      "value": "NT=Q Exactive HF;AC=MS:1002523",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "raw_header"
+      ],
+      "evidence": "Paper: 'coupled online to a Q Exactive HF Orbitrap mass spectrometer (Thermo)'; record: instruments[0] = MS:1002523 Q Exactive HF. The two agree, so no conflict: the RAW header was read as the highest-priority source and does not contradict them (its only readable text block is the LC instrument method, no MS model string; evidence/raw-header.txt).",
+      "id": "instrument",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Peptide fractionation, LC-MS analysis and database search",
+        "pride": "instruments[0] = MS:1002523 Q Exactive HF",
+        "raw_header": "evidence/raw-header.txt: keyword hits for 'Q Exactive', 'Orbitrap', '[Instrument]' are 0 in bytes 0-5242879 and the last 65536 bytes"
+      },
+      "scope": {
+        "column": "comment[instrument]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 504
+      }
+    },
+    {
+      "location": "comment[cleavage agent details], rows 2-505",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Paper: 'Sequencing grade modified trypsin (Promega) was added at a 1:50 protease to protein ratio and incubated overnight at 37 \u00b0C'; record sampleProcessingProtocol repeats it; MS:1001251 = Trypsin.",
+      "id": "cleavage-agent-details",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Protein digestion and TMT-labelling",
+        "pride": "sampleProcessingProtocol",
+        "ols": "MS:1001251 Trypsin"
+      },
+      "scope": {
+        "column": "comment[cleavage agent details]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 504
+      }
+    },
+    {
+      "location": "comment[proteomics data acquisition method], rows 2-505",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "Paper: 'The 10 most intense precursors were selected for fragmentation at MS2 level' - precursor-intensity driven selection is data-dependent acquisition; PRIDE:0000627 'Data-dependent acquisition' is the term of the acquisition-method branch (PRIDE:0000659). The record has no acquisitionMethods field to compare.",
+      "id": "proteomics-data-acquisition-method",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Peptide fractionation, LC-MS analysis and database search",
+        "ols": "PRIDE:0000627 Data-dependent acquisition"
+      },
+      "scope": {
+        "column": "comment[proteomics data acquisition method]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 504
+      }
+    },
+    {
+      "location": "comment[dissociation method], rows 2-505",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "No source names the activation type. Paper: 'The 10 most intense precursors were selected for fragmentation at MS2 level ... The normalized collision energy was set to 33'. A Q Exactive HF fragments only by HCD, i.e. beam-type collision-induced dissociation (MS:1000422); NCE is the HCD collision-energy scale, so no other activation is possible on this instrument. Concluded from the instrument, not stated.",
+      "id": "dissociation-method",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Peptide fractionation, LC-MS analysis and database search",
+        "ols": "MS:1000422 beam-type collision-induced dissociation"
+      },
+      "scope": {
+        "column": "comment[dissociation method]",
+        "basis": "inferred",
+        "all_rows": true,
+        "expected_rows": 504
+      }
+    },
+    {
+      "location": "comment[collision energy], rows 2-505",
+      "value": "33 NCE",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "Paper: 'The normalized collision energy was set to 33'.",
+      "id": "collision-energy",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Peptide fractionation, LC-MS analysis and database search"
+      },
+      "scope": {
+        "column": "comment[collision energy]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 504
+      }
+    },
+    {
+      "location": "comment[precursor mass tolerance], rows 2-505",
+      "value": "8 ppm",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "Paper: 'precursor mass tolerance of \u00b1 8 ppm'; record dataProcessingProtocol: 'precursor mass tolerance \u00b18 ppm'.",
+      "id": "precursor-mass-tolerance",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Database search (proteome analysis)",
+        "pride": "dataProcessingProtocol"
+      },
+      "scope": {
+        "column": "comment[precursor mass tolerance]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 504
+      }
+    },
+    {
+      "location": "comment[fragment mass tolerance], rows 2-505",
+      "value": "0.02 Da",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "Paper: 'fragment mass tolerance of \u00b1 0.02 Da'; record dataProcessingProtocol: 'fragment mass tolerance of \u00b10.02 Da'.",
+      "id": "fragment-mass-tolerance",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Database search (proteome analysis)",
+        "pride": "dataProcessingProtocol"
+      },
+      "scope": {
+        "column": "comment[fragment mass tolerance]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 504
+      }
+    },
+    {
+      "location": "comment[fractionation method], rows 2-505",
+      "value": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "Paper: 'A two-dimensional, semi-orthogonal scheme, consisting of a reversed-phase HPLC at pH 10 and an ion-pair reversed-phase HPLC at pH 2 ... the column was equilibrated at 5% B ... fractions were collected every minute ... pooled into seven fractions'; PRIDE:0000564 'High-pH reversed-phase chromatography (hpHRP)' is a child of PRIDE:0000550 'Fractionation method'.",
+      "id": "fractionation-method",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Peptide fractionation, LC-MS analysis and database search",
+        "ols": "PRIDE:0000564 High-pH reversed-phase chromatography (hpHRP)"
+      },
+      "scope": {
+        "column": "comment[fractionation method]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 504
+      }
+    },
+    {
+      "location": "comment[reduction reagent], rows 2-505",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Paper: 'Reduction of disulfide bridges was performed using 5 \u00b5l tris (2-carboxyethyl) phosphine hydrochloride at 55 \u00b0C for 1 h'; record: 'Reduction of disulfide bridges was performed using 5 \u00b5L TCEP at 55 \u00b0C for 1h'; PRIDE:0000609 = Tris(2-carboxyethyl)phosphine (TCEP).",
+      "id": "reduction-reagent",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Protein digestion and TMT-labelling",
+        "pride": "sampleProcessingProtocol",
+        "ols": "PRIDE:0000609 Tris(2-carboxyethyl)phosphine (TCEP)"
+      },
+      "scope": {
+        "column": "comment[reduction reagent]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 504
+      }
+    },
+    {
+      "location": "comment[alkylation reagent], rows 2-505",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Paper: 'alkylation with 5 \u00b5l of 375 mM IAA at room temperature in the dark for 30 minutes'; record: 'alkylation with 5 \u00b5L 375 mM IAA'; PRIDE:0000599 = Iodoacetamide (IAA).",
+      "id": "alkylation-reagent",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Protein digestion and TMT-labelling",
+        "pride": "sampleProcessingProtocol",
+        "ols": "PRIDE:0000599 Iodoacetamide (IAA)"
+      },
+      "scope": {
+        "column": "comment[alkylation reagent]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 504
+      }
+    },
+    {
+      "location": "comment[modification parameters] (one of the four modification cells), rows 2-505",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Paper: 'carbamidomethylation and TMT6plex (N-term and K) were set as static modifications'; record: 'carbamidomethylation (C) ... set as static'. UNIMOD:4 Carbamidomethyl on C.",
+      "id": "modification-parameters",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Database search (proteome analysis)",
+        "pride": "dataProcessingProtocol; identifiedPTMStrings",
+        "ols": "UNIMOD:4, UNIMOD:35, UNIMOD:737"
+      }
+    },
+    {
+      "location": "comment[modification parameters] (one of the four modification cells), rows 2-505",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Paper: 'Oxidation was set as a variable' (the record adds the residue: 'Oxidation (O) was set as a variable'). UNIMOD:35 Oxidation on M.",
+      "id": "modification-parameters-2",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Database search (proteome analysis)",
+        "pride": "dataProcessingProtocol; identifiedPTMStrings",
+        "ols": "UNIMOD:4, UNIMOD:35, UNIMOD:737"
+      }
+    },
+    {
+      "location": "comment[modification parameters] (one of the four modification cells), rows 2-505",
+      "value": "NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Fixed",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Paper: 'TMT6plex (N-term and K) were set as static modifications'; record identifiedPTMStrings = MOD:01720 TMT6plex-126 reporter+balance reagent acylated residue. UNIMOD:737 TMT6plex on K.",
+      "id": "modification-parameters-3",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Database search (proteome analysis)",
+        "pride": "dataProcessingProtocol; identifiedPTMStrings",
+        "ols": "UNIMOD:4, UNIMOD:35, UNIMOD:737"
+      }
+    },
+    {
+      "location": "comment[modification parameters] (one of the four modification cells), rows 2-505",
+      "value": "NT=TMT6plex;AC=UNIMOD:737;PP=Any N-term;MT=Fixed",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Same sentences as the TMT6plex K term: the reagent labels every peptide N-terminus after digestion, so the position is PP=Any N-term (not a protein terminus).",
+      "id": "modification-parameters-4",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Database search (proteome analysis)",
+        "pride": "dataProcessingProtocol; identifiedPTMStrings",
+        "ols": "UNIMOD:4, UNIMOD:35, UNIMOD:737"
+      }
+    },
+    {
+      "location": "comment[ms2 mass analyzer], rows 2-505",
+      "value": "NT=Orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "Paper: 'The 10 most intense precursors were selected for fragmentation at MS2 level at a resolution of 15k' - a resolution figure in the Fourier-transform sense, which on a Q Exactive HF is acquired in the Orbitrap analyzer (MS:1000484). The paper does not name the analyzer, so this is concluded from the instrument and the resolution statement.",
+      "id": "ms2-mass-analyzer",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Peptide fractionation, LC-MS analysis and database search",
+        "ols": "MS:1000484 Orbitrap"
+      },
+      "scope": {
+        "column": "comment[ms2 mass analyzer]",
+        "basis": "inferred",
+        "all_rows": true,
+        "expected_rows": 504
+      }
+    },
+    {
+      "location": "comment[label], the 84 rows whose comment[label] is NT=TMT126;AC=PRIDE:0000516",
+      "value": "NT=TMT126;AC=PRIDE:0000516",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "Paper: 'Peptides were labelled with TMT-6plex according to the vendors protocol (Thermo)'; record quantificationMethods = PRIDE:0000314 TMT. The six-channel reagent carries the reporters 126-131, so the channel term is PRIDE:0000516 (OLS label 'TMT126'). `sdrf-tools check` (online) resolves PRIDE:0000516 to 'TMT126' but lists it as wrong ontology for comment[label], because tools/column_ontology_map.py maps that column to MS while spec/sdrf-proteomics/TERMS.tsv assigns the PRIDE ontology to it (row 'label  comment  PRIDE:0000514'). The PRIDE accession names the channel, so it is kept.",
+      "id": "label",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Protein digestion and TMT-labelling",
+        "ols": "PRIDE:0000516 TMT126"
+      }
+    },
+    {
+      "location": "comment[label], the 84 rows whose comment[label] is NT=TMT127;AC=PRIDE:0000517",
+      "value": "NT=TMT127;AC=PRIDE:0000517",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "Paper: 'Peptides were labelled with TMT-6plex according to the vendors protocol (Thermo)'; record quantificationMethods = PRIDE:0000314 TMT. The six-channel reagent carries the reporters 126-131, so the channel term is PRIDE:0000517 (OLS label 'TMT127'). `sdrf-tools check` (online) resolves PRIDE:0000517 to 'TMT127' but lists it as wrong ontology for comment[label], because tools/column_ontology_map.py maps that column to MS while spec/sdrf-proteomics/TERMS.tsv assigns the PRIDE ontology to it (row 'label  comment  PRIDE:0000514'). The PRIDE accession names the channel, so it is kept.",
+      "id": "label-2",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Protein digestion and TMT-labelling",
+        "ols": "PRIDE:0000517 TMT127"
+      }
+    },
+    {
+      "location": "comment[label], the 84 rows whose comment[label] is NT=TMT128;AC=PRIDE:0000520",
+      "value": "NT=TMT128;AC=PRIDE:0000520",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "Paper: 'Peptides were labelled with TMT-6plex according to the vendors protocol (Thermo)'; record quantificationMethods = PRIDE:0000314 TMT. The six-channel reagent carries the reporters 126-131, so the channel term is PRIDE:0000520 (OLS label 'TMT128'). `sdrf-tools check` (online) resolves PRIDE:0000520 to 'TMT128' but lists it as wrong ontology for comment[label], because tools/column_ontology_map.py maps that column to MS while spec/sdrf-proteomics/TERMS.tsv assigns the PRIDE ontology to it (row 'label  comment  PRIDE:0000514'). The PRIDE accession names the channel, so it is kept.",
+      "id": "label-3",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Protein digestion and TMT-labelling",
+        "ols": "PRIDE:0000520 TMT128"
+      }
+    },
+    {
+      "location": "comment[label], the 84 rows whose comment[label] is NT=TMT129;AC=PRIDE:0000523",
+      "value": "NT=TMT129;AC=PRIDE:0000523",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "Paper: 'Peptides were labelled with TMT-6plex according to the vendors protocol (Thermo)'; record quantificationMethods = PRIDE:0000314 TMT. The six-channel reagent carries the reporters 126-131, so the channel term is PRIDE:0000523 (OLS label 'TMT129'). `sdrf-tools check` (online) resolves PRIDE:0000523 to 'TMT129' but lists it as wrong ontology for comment[label], because tools/column_ontology_map.py maps that column to MS while spec/sdrf-proteomics/TERMS.tsv assigns the PRIDE ontology to it (row 'label  comment  PRIDE:0000514'). The PRIDE accession names the channel, so it is kept.",
+      "id": "label-4",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Protein digestion and TMT-labelling",
+        "ols": "PRIDE:0000523 TMT129"
+      }
+    },
+    {
+      "location": "comment[label], the 84 rows whose comment[label] is NT=TMT130;AC=PRIDE:0000526",
+      "value": "NT=TMT130;AC=PRIDE:0000526",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "Paper: 'Peptides were labelled with TMT-6plex according to the vendors protocol (Thermo)'; record quantificationMethods = PRIDE:0000314 TMT. The six-channel reagent carries the reporters 126-131, so the channel term is PRIDE:0000526 (OLS label 'TMT130'). `sdrf-tools check` (online) resolves PRIDE:0000526 to 'TMT130' but lists it as wrong ontology for comment[label], because tools/column_ontology_map.py maps that column to MS while spec/sdrf-proteomics/TERMS.tsv assigns the PRIDE ontology to it (row 'label  comment  PRIDE:0000514'). The PRIDE accession names the channel, so it is kept.",
+      "id": "label-5",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Protein digestion and TMT-labelling",
+        "ols": "PRIDE:0000526 TMT130"
+      }
+    },
+    {
+      "location": "comment[label], the 84 rows whose comment[label] is NT=TMT131;AC=PRIDE:0000529",
+      "value": "NT=TMT131;AC=PRIDE:0000529",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "Paper: 'Peptides were labelled with TMT-6plex according to the vendors protocol (Thermo)'; record quantificationMethods = PRIDE:0000314 TMT. The six-channel reagent carries the reporters 126-131, so the channel term is PRIDE:0000529 (OLS label 'TMT131'). `sdrf-tools check` (online) resolves PRIDE:0000529 to 'TMT131' but lists it as wrong ontology for comment[label], because tools/column_ontology_map.py maps that column to MS while spec/sdrf-proteomics/TERMS.tsv assigns the PRIDE ontology to it (row 'label  comment  PRIDE:0000514'). The PRIDE accession names the channel, so it is kept.",
+      "id": "label-6",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Protein digestion and TMT-labelling",
+        "ols": "PRIDE:0000529 TMT131"
+      }
+    },
+    {
+      "location": "characteristics[cell type], rows 2-505",
+      "value": "not applicable",
+      "source_ids": [
+        "manuscript",
+        "spec"
+      ],
+      "evidence": "The samples are bulk liver tissue lysates ('Liver lysates from three mice per group containing 100 ug protein'); no cell sorting, single-cell isolation or cell line is involved, so a cell type does not apply.",
+      "id": "cell-type",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Protein digestion and TMT-labelling",
+        "spec": "sample-metadata template, cell type column"
+      }
+    },
+    {
+      "location": "comment[fraction identifier], rows 2-505",
+      "value": "1-7 (F1-F7 of the file name)",
+      "source_ids": [
+        "manuscript",
+        "files"
+      ],
+      "evidence": "Paper: 'fractions were collected every minute up to a total of 56 fractions ... pooled into seven fractions'; each run name ends in F1..F7, one injection of one pooled fraction. The digit is taken from the file name (the deposit has no fraction table).",
+      "id": "fraction-identifier",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Peptide fractionation, LC-MS analysis and database search",
+        "files": "evidence/files.json: the 21 runs of each experiment are F1R1..F7R3"
+      }
+    },
+    {
+      "location": "comment[technical replicate], rows 2-505",
+      "value": "1-3 (R1-R3 of the file name)",
+      "source_ids": [
+        "manuscript",
+        "files"
+      ],
+      "evidence": "Paper: 'Each fraction was analyzed in three technical replicates by LC-MS/MS'; every experiment has each fraction injected three times (F1R1, F1R2, F1R3 ...), so R1-R3 are the three injections of one fraction.",
+      "id": "technical-replicate",
+      "locators": {
+        "manuscript": "MATERIAL AND METHODS > Peptide fractionation, LC-MS analysis and database search",
+        "files": "evidence/files.json: 7 fractions x 3 replicates per experiment"
+      }
+    },
+    {
+      "location": "comment[sample preparation batch], rows 2-505",
+      "value": "the experiment prefix of the run (four batches)",
+      "source_ids": [
+        "files",
+        "manuscript"
+      ],
+      "evidence": "The TMT labelling/pooling experiment is the file-name prefix (20210707_ApoE3AL-4AL, 20211008_3AL-3DR, 20211008_3DR-4DR, 20211008_4AL-4DR); the paper states that the six labelled samples of an experiment were pooled equally, so the prefix is the preparation batch of every run in it.",
+      "id": "sample-preparation-batch",
+      "locators": {
+        "files": "evidence/files.json: four experiment prefixes, 21 runs each",
+        "manuscript": "MATERIAL AND METHODS > Protein digestion and TMT-labelling"
+      }
+    },
+    {
+      "location": "comment[acquisition date], rows 2-505",
+      "value": "the date of each RAW file as recorded in the deposited PD result (2021-07-08 ... 2021-07-13 for 20210707_ApoE3AL-4AL, 2021-10-08 ... 2021-10-19 for the three 20211008_* experiments); the per-file dates are in runs.tsv",
+      "source_ids": [
+        "pdresult",
+        "files"
+      ],
+      "evidence": "Read from the study definition inside the deposited PD result: every <File> element of a <FileSet> carries FileTime, e.g. 20211008_3AL-3DR_F1R1.raw = 10/8/2021 10:12:00 PM and 20210707_ApoE3AL-4AL_F1R1.raw = 7/8/2021 3:25:00 PM, i.e. the 20210707 experiment was acquired on 8-13 July and the three 20211008 experiments on 8-19 October, so the date prefix in the file name is the preparation date and not the acquisition date. The WorkflowInputFiles table of the same file gives the same days (20211008_3AL-3DR_F1R1.raw: CreationDate 10/08/2021 18:41:58). Four names were matched across a typo in the PD result (see the last limitation); the date of each deposited name comes from its own entry.",
+      "id": "acquisition-date",
+      "locators": {
+        "pdresult": "revised/downloads/pdresult-analysisdefinition.xml: FileSet/File/@FileTime; extract in revised/downloads/pdresult-filetimestamps.json",
+        "files": "evidence/files.json: the 84 deposited names"
+      }
+    },
+    {
+      "location": "comment[data file], rows 2-505",
+      "value": "the 84 deposited RAW file names",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Every value is a name in the deposit's file list, byte for byte - including the two irregular names 20210707ApoE3AL-4AL_F2R3.raw (missing underscore after the date) and 20210707ApoE3AL-4AL__F3R1.raw (double underscore), which are kept as deposited.",
+      "id": "data-file",
+      "locators": {
+        "files": "evidence/files.json: files[] (84 entries); other_files: pdResult, two FASTA files"
+      }
+    },
+    {
+      "location": "technology type, rows 2-505",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec",
+        "pride"
+      ],
+      "evidence": "The template's technology type for a shotgun LC-MS/MS proteomics experiment; the record's experimentTypes = PRIDE:0000429 Shotgun proteomics.",
+      "id": "technology-type",
+      "locators": {
+        "spec": "ms-proteomics template, technology type column",
+        "pride": "experimentTypes[0]"
+      }
+    },
+    {
+      "location": "assay name, rows 2-505",
+      "value": "the run name (file stem)",
+      "source_ids": [
+        "spec",
+        "files"
+      ],
+      "evidence": "One assay per run: the SDRF has one row per (run, channel) and the assay is the LC-MS/MS run itself, named after its RAW file stem.",
+      "id": "assay-name",
+      "locators": {
+        "spec": "base template, assay name column",
+        "files": "evidence/files.json: 84 RAW names"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease], rows 2-505",
+      "value": "fatty liver disease",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "ols"
+      ],
+      "evidence": "The paper's title ('Human APOE4 Protects High-Fat and High-Sucrose Diet Fed Targeted Replacement Mice against Fatty Liver Disease Compared to APOE3') and Results ('All animals developed an obese phenotype after long-term feeding with the HFSD'; 'massive hepatic lipid deposition in APOE3 mice, while hepatic steatosis was less pronounced in APOE4') put every animal of the cohort in the fatty-liver-disease state, which is why the earlier 'not available' was replaced; the record's description likewise speaks of an APOE3/APOE4 liver study of obese mice.",
+      "locators": {
+        "manuscript": "TITLE; RESULTS > Evidence of fatty liver disease in APOE3 compared to APOE4 mice",
+        "pride": "projectDescription",
+        "ols": "MONDO:0004790 fatty liver disease"
+      },
+      "scope": {
+        "column": "characteristics[disease]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 504
+      }
+    },
+    {
+      "id": "genotype",
+      "location": "characteristics[genotype], factor value[genotype], rows 2-505",
+      "value": "APOE3 (rows of 20211008_3AL-3DR), APOE4 (rows of 20211008_4AL-4DR), not available (rows of 20210707_ApoE3AL-4AL and 20211008_3DR-4DR), mirrored in factor value[genotype]",
+      "source_ids": [
+        "files",
+        "manuscript",
+        "spec"
+      ],
+      "evidence": "Each of the four experiment prefixes names two group tokens; where both tokens share the genotype digit the whole experiment is that genotype (3AL-3DR = APOE3, 4AL-4DR = APOE4) and where they differ (ApoE3AL-4AL, 3DR-4DR) the channel could be either, so 'not available' instead of a guess. The paper's model is 'male mice expressing the human APOE3 or APOE4 protein isoforms on a C57BL/6J background', i.e. two genotypes compared, which is the contrast the factor value column carries.",
+      "locators": {
+        "files": "evidence/files.json: prefixes 20210707_ApoE3AL-4AL, 20211008_3AL-3DR, 20211008_3DR-4DR, 20211008_4AL-4DR",
+        "manuscript": "ABSTRACT; MATERIAL AND METHODS > Mice and diet",
+        "spec": "base@2.0.0 / sample-metadata@2.0.0: characteristic mirrored by a factor value column"
+      },
+      "scope": {
+        "column": "factor value[genotype]",
+        "basis": "inferred",
+        "all_rows": true,
+        "expected_rows": 504
+      }
+    },
+    {
+      "id": "sample-group",
+      "location": "characteristics[sample group], factor value[sample group], rows 2-505",
+      "value": "AL (rows of 20210707_ApoE3AL-4AL), DR (rows of 20211008_3DR-4DR), not available (rows of 20211008_3AL-3DR and 20211008_4AL-4DR), mirrored in factor value[sample group]",
+      "source_ids": [
+        "files",
+        "manuscript",
+        "spec"
+      ],
+      "evidence": "The second token of every experiment prefix (AL or DR) splits the animals that share a genotype, so it is a second grouping dimension of the deposit; the column reproduces the token where both tokens of a prefix agree and says 'not available' where the prefix pairs one AL with one DR animal. No source read expands AL or DR and the paper describes a single high-fat/high-sucrose feeding, so the column carries the deposit's own wording and not an interpreted condition (see the limitation).",
+      "locators": {
+        "files": "evidence/files.json: tokens AL/DR in the four prefixes",
+        "manuscript": "MATERIAL AND METHODS > Mice and diet",
+        "spec": "base@2.0.0 / sample-metadata@2.0.0: characteristic mirrored by a factor value column"
+      },
+      "scope": {
+        "column": "factor value[sample group]",
+        "basis": "inferred",
+        "all_rows": true,
+        "expected_rows": 504
+      }
+    }
+  ]
+}

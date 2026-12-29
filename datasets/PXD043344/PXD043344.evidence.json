@@ -1,0 +1,437 @@
+{
+  "schema_version": 1,
+  "artifact": "revised/PXD043344.sdrf.tsv",
+  "artifact_sha256": "fc6175804058fda3c56474d1165ee80cdb18369a1e2bda1974e55543f260e2be",
+  "dataset": "PXD043344",
+  "sources": [
+    {
+      "id": "pride-record",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD043344 (local copy: evidence/pride.json)",
+      "sha256": "4be62859919058ff6a5d900b2428a64cf98cc0358e0464d7565c931d22316838"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/08/PXD043344/ (file list: evidence/files.json)",
+      "sha256": "08b48790216994f1e50a84c283b55c8cc8cdb351483d197a9dca583bd5e59d4a"
+    },
+    {
+      "id": "sample-mapping",
+      "kind": "supplementary",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/08/PXD043344/Sample_mapping.xlsx (local copy: evidence/Sample_mapping.xlsx)",
+      "sha256": "304880647c86aab2cd31a05a9c6cfe4c17a5c612599ae7e635e0ccf5b926d123"
+    },
+    {
+      "id": "peptide-table",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/08/PXD043344/peptide.tsv (read: header plus bytes 0-300000 in this revision; earlier pass also read rows at bytes 3000000-3600000 and 12000000-12600000)"
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "location": "10.1016/j.ejcb.2024.151448 (PMID 39128247); Europe PMC abstract only, local copy: evidence/manuscript.txt",
+      "sha256": "4436c4338cfa665f62a1f0980ec26786f89b846879a2b317671e7cb2148c3fda"
+    },
+    {
+      "id": "raw-method",
+      "kind": "raw-file",
+      "location": "instrument method embedded in Ernie_S2082_AM_2DTPP_Salmonella_infection_timecourse_HK_T7T8_n2_R1_F8.raw and Bert_S1976_AM_2DTPP_Salmonella_infection_timecourse_T3T4_n1_R1_F5.raw (as read into PXD043344.prefill.json, basis 'raw')"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-4800",
+      "value": "study sample",
+      "source_ids": [
+        "sample-mapping"
+      ],
+      "evidence": "Sample_mapping.xlsx gives every TMT channel of every run Sample = WT or HK, i.e. study samples; the deposit names no control, blank, calibration or reference channel.",
+      "locators": {
+        "sample-mapping": "sheet1, column Sample, all 400 channel rows"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-4800",
+      "value": "not applicable",
+      "source_ids": [
+        "publication",
+        "sample-mapping"
+      ],
+      "evidence": "The specimens are cultured macrophages (abstract 'macrophages treated with live or heat-killed STm'; characteristics[cell type] = macrophage), which have no anatomical part; neither the deposit nor the Sample_mapping.xlsx channel table names a tissue. TERMS.tsv permits both sentinels for organism part, and 'not available' would wrongly imply the part exists but is withheld, so 'not applicable' is used.",
+      "locators": {
+        "publication": "ABSTRACT paragraph 3",
+        "sample-mapping": "sheet1, columns (Time_point, Replicate, TMT_label, MS_sample_number, Temperature, Sample) - no tissue column"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-4800",
+      "value": "Mus musculus",
+      "source_ids": [
+        "peptide-table",
+        "publication",
+        "pride-record"
+      ],
+      "evidence": "The analysed material is the mouse macrophage host, not the bacterium. In the deposited result table peptide.tsv the peptides are overwhelmingly assigned to mouse proteins: in the first 300000 bytes read here, 1842 peptides carry a _MOUSE UniProt entry name, 8 a _SALTY (Salmonella) entry and 14 a _HUMAN entry (keratins/trypsin, i.e. the usual contaminant set). The publication title and abstract measure the 'host proteome' of 'macrophages treated with live or heat-killed STm', and the SDRF annotates characteristics[cell type] = macrophage (CL:0000235), a vertebrate cell type. 'Mus musculus' resolves to NCBITaxon:10090 (`sdrf-tools ols --ontology ncbitaxon --exact --rows 5 'Mus musculus'`). The pathogen is kept explicitly in characteristics[pathogen] and in characteristics[sample group].",
+      "locators": {
+        "peptide-table": "column 'Protein ID' / 'Entry Name' (UniProt entry names with organism suffix), bytes 0-300000",
+        "publication": "title; ABSTRACT paragraph 3",
+        "pride-record": "organisms[0] (the deposit names the pathogen; carried in characteristics[pathogen])"
+      }
+    },
+    {
+      "id": "cell-type",
+      "location": "characteristics[cell type] rows 1-4800",
+      "value": "macrophage",
+      "source_ids": [
+        "publication"
+      ],
+      "evidence": "Abstract: 'By comparing macrophages treated with live or heat-killed STm, we observed that most host protein abundance changes occur independently of STm viability.' The ontology term CL:0000235 macrophage was checked with `sdrf-tools ols --ontology cl`.",
+      "locators": {
+        "publication": "ABSTRACT paragraph 3"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-4800",
+      "value": "salmonellosis",
+      "source_ids": [
+        "publication",
+        "pride-record"
+      ],
+      "evidence": "Every sample is a macrophage culture exposed to Salmonella enterica during an infection time course: pride.json title 'Thermal proteome profiling of Salmonella enterica infection', keywords ['Salmonella', 'Thermal proteome profiling', 'Infection'], and the abstract 'By comparing macrophages treated with live or heat-killed STm ...'. 'salmonellosis' resolves to MONDO:0000827 (`sdrf-tools ols --ontology mondo --exact 'salmonellosis'`). One value covers both arms: the heat-killed arm is the viability control of the same exposure experiment, and no uninfected/untreated arm is deposited, so a second sentinel would assert an uninfected state no source states.",
+      "locators": {
+        "publication": "ABSTRACT paragraph 3",
+        "pride-record": "title; keywords"
+      }
+    },
+    {
+      "id": "pathogen",
+      "location": "characteristics[pathogen] rows 1-4800",
+      "value": "Salmonella enterica subsp. enterica str. xld",
+      "source_ids": [
+        "pride-record",
+        "publication"
+      ],
+      "evidence": "pride.json organisms[0] = NEWT:1320353 'Salmonella enterica subsp. enterica str. xld'; the string resolves to NCBITaxon:1320353 (`sdrf-tools ols --ontology ncbitaxon --exact 'Salmonella enterica subsp. enterica str. xld'`). The abstract names the same organism as 'Salmonella enterica subsp. Typhimurium (STm)'. The deposit value is kept verbatim so the archived organism NAME is not lost now that characteristics[organism] carries the host.",
+      "locators": {
+        "pride-record": "organisms[0]; sampleAttributes[0].value[0]",
+        "publication": "ABSTRACT paragraph 1"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-4800",
+      "value": "1, 2, 3",
+      "source_ids": [
+        "sample-mapping",
+        "pride-files"
+      ],
+      "evidence": "Sample_mapping.xlsx Replicate column: replicate 1 = S1975-S1979 (WT) and S2074-S2078 (HK), replicate 2 = S2032-S2036 (WT) and S2079-S2083 (HK), replicate 3 = S2037-S2041 (WT); no HK replicate 3 is deposited. The run names carry the same number in the token _n1/_n2/_n3.",
+      "locators": {
+        "sample-mapping": "sheet1, columns MS_sample_number and Replicate",
+        "pride-files": "file names, token _n<N>_"
+      }
+    },
+    {
+      "id": "infection-time-point",
+      "location": "characteristics[infection time point] rows 1-4800",
+      "value": "0, 1, 2, 3, 4, 5, 6, 7",
+      "source_ids": [
+        "sample-mapping"
+      ],
+      "evidence": "Sample_mapping.xlsx Time_point column runs 0-7 for all 16 channels of all 25 MS runs (8 time points x 2 temperatures per run). No unit is given in the deposit; see uncertainties.",
+      "locators": {
+        "sample-mapping": "sheet1, column Time_point"
+      }
+    },
+    {
+      "id": "sample-group",
+      "location": "characteristics[sample group] rows 1-4800",
+      "value": "live Salmonella (Sample = WT); heat-killed Salmonella (Sample = HK)",
+      "source_ids": [
+        "sample-mapping",
+        "pride-files",
+        "publication"
+      ],
+      "evidence": "Sample_mapping.xlsx Sample column has exactly two values, WT and HK. The HK runs are the only run names carrying the token 'HK' (e.g. Ernie_S2074_AM_2DTPP_Salmonella_infection_timecourse_HK_T1T2_n1_R1_F1.raw), the other runs (Bert_, Lara_) carry none. The abstract states the comparison: 'By comparing macrophages treated with live or heat-killed STm'. Inferred: WT = infection with live wild-type STm, HK = heat-killed STm.",
+      "locators": {
+        "sample-mapping": "sheet1, column Sample",
+        "pride-files": "file names",
+        "publication": "ABSTRACT paragraph 3"
+      }
+    },
+    {
+      "id": "temperature",
+      "location": "characteristics[temperature] rows 1-4800",
+      "value": "37, 40.4, 44, 46.9, 49.8, 52.9, 55.5, 58.6, 62, 66.3 (degrees C)",
+      "source_ids": [
+        "sample-mapping",
+        "pride-files"
+      ],
+      "evidence": "Sample_mapping.xlsx Temperature column: each MS run covers two temperatures (S1975 37/40.4, S1976 44/46.9, S1977 49.8/52.9, S1978 55.5/58.6, S1979 62/66.3; the same set repeats for every replicate), which is the token T1T2...T9T10 in the run names. Ten temperatures in total. Semantics: this column is the 2D-TPP heat-challenge step of the in-vitro assay (the T<N>T<N+1> pair of each run), NOT an ambient sampling temperature. The registered term 'temperature' (PRIDE:0000703) is documented in TERMS.tsv for human-gut/metaproteomics/soil/water as 'Temperature at sampling location', which a consumer could misread; the registered column is kept because it is the machine-readable form of the per-run design and the heat-challenge reading is stated here.",
+      "locators": {
+        "sample-mapping": "sheet1, columns Temperature and MS_sample_number",
+        "pride-files": "file names, token T<N>T<N+1>"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-4800",
+      "value": "TMT126, TMT127N, TMT127C, TMT128N, TMT128C, TMT129N, TMT129C, TMT130N, TMT130C, TMT131N, TMT131C, TMT132N, TMT132C, TMT133N, TMT133C, TMT134N",
+      "source_ids": [
+        "sample-mapping",
+        "peptide-table",
+        "pride-record"
+      ],
+      "evidence": "Sample_mapping.xlsx TMT_label column lists exactly these 16 channels per MS run; peptide.tsv carries the matching 16 quantification columns channel_126, channel_127N ... channel_134N, i.e. a TMTpro 16-plex (not a 6- or 10-plex). The deposit states TMT quantification (pride.json quantificationMethods PRIDE:0000314). PRIDE channel accessions, looked up with `sdrf-tools ols --ontology pride`: TMT126 PRIDE:0000516, TMT127N PRIDE:0000519, TMT127C PRIDE:0000518, TMT128N PRIDE:0000522, TMT128C PRIDE:0000521, TMT129N PRIDE:0000525, TMT129C PRIDE:0000524, TMT130N PRIDE:0000528, TMT130C PRIDE:0000527, TMT131N PRIDE:0000580, TMT131C PRIDE:0000581, TMT132N PRIDE:0000582, TMT132C PRIDE:0000583, TMT133N PRIDE:0000632, TMT133C PRIDE:0000633, TMT134N PRIDE:0000643.",
+      "locators": {
+        "sample-mapping": "sheet1, column TMT_label",
+        "peptide-table": "header, columns channel_126 ... channel_134N",
+        "pride-record": "quantificationMethods[0]"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-4800",
+      "value": "the 300 deposited .raw run files of the deposit, each written on the 16 channel rows of its run",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "evidence/files.json lists 300 .raw files named <operator>_S<number>_AM_2DTPP_Salmonella_infection_timecourse[_HK]_T<pair>_n<replicate>_R1_F<fraction>.raw; every one of them is claimed by exactly 16 rows, one per TMT channel of its run.",
+      "locators": {
+        "pride-files": "files[] (300 entries)"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-4800",
+      "value": "1-12",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "Each MS run (S-number) is deposited as 12 run files ending _F1.raw ... _F12.raw (25 runs x 12 = 300 files); the F number is written as the fraction identifier. The fractionation method itself is not stated in the deposit; see limitations.",
+      "locators": {
+        "pride-files": "file names, token _F<N>.raw"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-4800",
+      "value": "NT=Q Exactive;AC=MS:1001911",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "pride.json instruments: MS:1001911 Q Exactive; sampleProcessingProtocol: 'Shotgun proteomics using a Q-Exactive Orbitrap was then performed.' The embedded instrument method (raw-method) is an HCD method, consistent with a Q Exactive; no source names a different instrument.",
+      "locators": {
+        "pride-record": "instruments[0]; sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-4800",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "sampleProcessingProtocol: '... samples were processed with a modified SP3 protocol, digested using trypsin and labeled with TMT.' One enzyme only is named, so one cleavage agent column.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-4800",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "raw-method",
+        "pride-record"
+      ],
+      "evidence": "Inferred. The embedded instrument method defines an HCD fragmentation scan for MS2 ('<Fragmentation_HCD FullInternalName=\"decimal?\" EnergyType=\"normalized\">30</Fragmentation_HCD>'), i.e. MS2 spectra are acquired data-dependently, and dataProcessingProtocol says 'data was processed by using MSFragger with the standard workflow'. Neither the deposit nor the abstract names DDA or DIA explicitly and no DIA-specific column or library is present.",
+      "locators": {
+        "raw-method": "instrument method, Fragmentation_HCD element",
+        "pride-record": "dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-4800",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw-method"
+      ],
+      "evidence": "The instrument method embedded in the deposited RAW files configures HCD: '<Fragmentation_HCD FullInternalName=\"decimal?\" EnergyType=\"normalized\">30</Fragmentation_HCD>' in Ernie_S2082_AM_2DTPP_Salmonella_infection_timecourse_HK_T7T8_n2_R1_F8.raw and in Bert_S1976_AM_2DTPP_Salmonella_infection_timecourse_T3T4_n1_R1_F5.raw. beam-type collision-induced dissociation (MS:1000422) is the HCD term; the method lists one activation type only, so there is no ambiguity. The publication states no other method.",
+      "locators": {
+        "raw-method": "instrument method, Fragmentation_HCD element"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-4800",
+      "value": "30 NCE",
+      "source_ids": [
+        "raw-method"
+      ],
+      "evidence": "The same Fragmentation_HCD element gives EnergyType=\"normalized\" with value 30, i.e. a normalized collision energy of 30 (30 NCE).",
+      "locators": {
+        "raw-method": "instrument method, Fragmentation_HCD element"
+      }
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-4800",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "pride-record",
+        "peptide-table"
+      ],
+      "evidence": "pride.json identifiedPTMStrings contains MOD:00397 'iodoacetamide derivatized residue'; peptide.tsv assigns C(57.0214) on cysteines, which is the carbamidomethyl product of iodoacetamide alkylation. PRIDE:0000599 'Iodoacetamide (IAA)' was checked with `sdrf-tools ols --ontology pride`.",
+      "locators": {
+        "pride-record": "identifiedPTMStrings[2]",
+        "peptide-table": "column Assigned Modifications, entries C(57.0214)"
+      }
+    },
+    {
+      "id": "mod-tmtpro-lysine",
+      "location": "comment[modification parameters] column 1 rows 1-4800",
+      "value": "NT=TMTpro;AC=UNIMOD:2016;TA=K;MT=Fixed",
+      "source_ids": [
+        "peptide-table",
+        "sample-mapping"
+      ],
+      "evidence": "peptide.tsv 'Assigned Modifications' contains K(304.2071) on labelled peptides (e.g. '8K(304.2071), N-term(304.2071)'); 304.2071 Da is Unimod TMTpro (UNIMOD:2016). The 16-channel map (Sample_mapping.xlsx, and channel_126 ... channel_134N in peptide.tsv) shows a TMTpro 16-plex; the deposit's identifiedPTM MOD:01720 'TMT6plex-126' does not fit the 16-plex and is superseded by the channel map and the result table.",
+      "locators": {
+        "peptide-table": "column Assigned Modifications",
+        "sample-mapping": "sheet1, column TMT_label"
+      }
+    },
+    {
+      "id": "mod-tmtpro-nterm",
+      "location": "comment[modification parameters] column 2 rows 1-4800",
+      "value": "NT=TMTpro;AC=UNIMOD:2016;PP=Any N-term;MT=Fixed",
+      "source_ids": [
+        "peptide-table"
+      ],
+      "evidence": "peptide.tsv assigns N-term(304.2071) to essentially every TMT-labelled peptide (1666 occurrences in the sampled rows); TMTpro labels peptide N-termini as well as lysines, hence a second column with PP=Any N-term and no TA.",
+      "locators": {
+        "peptide-table": "column Assigned Modifications, entries N-term(304.2071)"
+      }
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] column 3 rows 1-4800",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "peptide-table",
+        "pride-record"
+      ],
+      "evidence": "peptide.tsv assigns C(57.0214) on cysteines (337 occurrences in the sampled rows); 57.02146 Da is UNIMOD:4 carbamidomethyl, the fixed modification produced by the iodoacetamide the deposit lists (MOD:00397).",
+      "locators": {
+        "peptide-table": "column Assigned Modifications, entries C(57.0214)",
+        "pride-record": "identifiedPTMStrings[2]"
+      }
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] column 4 rows 1-4800",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "peptide-table"
+      ],
+      "evidence": "peptide.tsv assigns M(15.9949) (291 occurrences in the sampled rows); 15.9949 Da is UNIMOD:35 oxidation. It is absent from the deposit's identifiedPTMStrings, so it is read from the deposited result table of the search.",
+      "locators": {
+        "peptide-table": "column Assigned Modifications, entries M(15.9949)"
+      }
+    },
+    {
+      "id": "mod-acetyl-nterm",
+      "location": "comment[modification parameters] column 5 rows 1-4800",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "peptide-table",
+        "pride-record"
+      ],
+      "evidence": "peptide.tsv assigns N-term(42.0106) (row AAAAAAGAASGLPGPVAQGLK, '21K(304.2071), N-term(42.0106)'); 42.0106 Da is UNIMOD:1 acetyl and pride.json identifiedPTMStrings lists MOD:00394 'acetylated residue'. Written as a protein N-terminal variable modification, the standard search setting for this modification.",
+      "locators": {
+        "peptide-table": "column Assigned Modifications, entry N-term(42.0106)",
+        "pride-record": "identifiedPTMStrings[1]"
+      }
+    },
+    {
+      "id": "factor-time-point",
+      "location": "factor value[infection time point] rows 1-4800 (mirrors characteristics[infection time point])",
+      "value": "0, 1, 2, 3, 4, 5, 6, 7",
+      "source_ids": [
+        "sample-mapping"
+      ],
+      "evidence": "The infection time course is the variable the study compares across the 8 time points of every MS run; values copied from characteristics[infection time point] (Sample_mapping.xlsx Time_point).",
+      "locators": {
+        "sample-mapping": "sheet1, column Time_point"
+      }
+    },
+    {
+      "id": "factor-sample-group",
+      "location": "factor value[sample group] rows 1-4800 (mirrors characteristics[sample group])",
+      "value": "live Salmonella; heat-killed Salmonella",
+      "source_ids": [
+        "sample-mapping",
+        "publication"
+      ],
+      "evidence": "The live versus heat-killed comparison is the contrast the study is built on ('By comparing macrophages treated with live or heat-killed STm'); values copied from characteristics[sample group] (Sample_mapping.xlsx Sample = WT/HK).",
+      "locators": {
+        "sample-mapping": "sheet1, column Sample",
+        "publication": "ABSTRACT paragraph 3"
+      }
+    },
+    {
+      "id": "factor-temperature",
+      "location": "factor value[temperature] rows 1-4800 (mirrors characteristics[temperature])",
+      "value": "37 to 66.3 degrees C, ten levels",
+      "source_ids": [
+        "sample-mapping"
+      ],
+      "evidence": "The ten temperatures are the graded treatment of the 2D-TPP design and differ between rows, so they are recorded as a factor; values copied from characteristics[temperature] (Sample_mapping.xlsx Temperature). The factor is the heat-challenge level of the 2D-TPP assay (37-66.3 degC), not an ambient sampling temperature; every row is one heating step of one plex, and the values mirror characteristics[temperature] row by row.",
+      "locators": {
+        "sample-mapping": "sheet1, column Temperature"
+      }
+    }
+  ],
+  "limitations": [
+    "No search parameter file is deposited (files.json search_parameter_files is empty) and neither the PRIDE record nor the publication states precursor or fragment mass tolerance; both columns are 'not available'. For the same reason no reduction reagent is recorded.",
+    "The publication full text is not open access; evidence/manuscript.txt is the Europe PMC abstract. The fractionation method, LC gradient, infection time-point unit, macrophage line and the search tolerances are therefore undocumented. comment[fractionation method] is 'not available' although 12 fractions per run are deposited.",
+    "The deposit's organisms[] entry names the pathogen (Salmonella enterica subsp. enterica str. xld), while the quantified proteome is the mouse macrophage host (peptide.tsv: 1842 _MOUSE versus 8 _SALTY peptides in the 300000 bytes read). characteristics[organism] therefore carries the host (Mus musculus) and the deposited pathogen string is carried in characteristics[pathogen] plus characteristics[sample group]; a consumer must read both columns to rebuild a host+pathogen database.",
+    "The deposit's identifiedPTMStrings name TMT6plex (MOD:01720), but Sample_mapping.xlsx and the 16 quantification columns of peptide.tsv (channel_126 ... channel_134N) show a TMTpro 16-plex; the SDRF follows the channel map and the result table (UNIMOD:2016).",
+    "comment[label] carries the bare channel names (TMT126 ... TMT134N), the form `sdrf-tools build` requires for its channel-map check and the form the template examples use; the PRIDE channel accessions are listed in the label claim.",
+    "No technical replicate is known: each plex was injected once and only fractions exist, so comment[technical replicate] is absent rather than filled with a placeholder (parse_sdrf warns about the missing recommended column).",
+    "parse_sdrf convert-openms fails on this file with 'Cannot read precursor mass tolerance: not available' because the converter needs a numeric tolerance; the tolerance is genuinely absent from every available source, so the value was not invented. See PXD043344.validation.txt.",
+    "runs.tsv carried no per-file variation: every run-level value in it is identical for all 300 files and equal to technical.tsv, and its repeated-column cell had collapsed comment[modification parameters] to Acetyl alone and carried a descriptive 'comment[label] (16 channels, one per source)' header and the structural fraction identifier, none of which build accepts. The file was reduced to 'data file' plus the ten constant run-level comments and passed to build again; the rebuild reproduces the previous SDRF byte for byte except for the intended changes, so no per-run value was lost.",
+    "characteristics[disease] is one value (salmonellosis) for both arms. The heat-killed arm is the viability control of the same Salmonella exposure experiment and no uninfected control arm is deposited, so no 'normal' or 'not applicable' sentinel is asserted for it; the live/heat-killed contrast stays in characteristics[sample group] and factor value[sample group].",
+    "characteristics[organism part] is 'not applicable' (cultured macrophages, no anatomical part) where the previous revision wrote 'not available'.",
+    "The infection time-point unit is still unknown: Sample_mapping.xlsx has only the columns Time_point, Replicate, TMT_label, MS_sample_number, Temperature and Sample, with no unit column, and the publication is abstract-only."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[infection time point]",
+      "reason": "Time_point 0-7 in Sample_mapping.xlsx carries no unit and the channel table has no unit column (columns: Time_point, Replicate, TMT_label, MS_sample_number, Temperature, Sample); whether it is hours post infection is stated nowhere in the deposit or the abstract, so the bare integer is kept.",
+      "candidate_sources": "manuscript Methods / figure legends, 10.1016/j.ejcb.2024.151448 (not open access: Europe PMC abstract only, Unpaywall reports no OA PDF location)"
+    },
+    {
+      "column": "comment[fractionation method]",
+      "reason": "12 fractions per MS run are deposited but neither the record nor the abstract names the fractionation method (high-pH RP is typical for 2D-TPP but is an inference).",
+      "candidate_sources": "manuscript Methods, 10.1016/j.ejcb.2024.151448"
+    },
+    {
+      "column": "comment[precursor mass tolerance]",
+      "reason": "No FragPipe/MSFragger parameter file is deposited, so the tolerance the search used is unknown; the column is 'not available'.",
+      "candidate_sources": "FragPipe/MSFragger parameter files (not deposited; files.json search_parameter_files is empty)"
+    },
+    {
+      "column": "comment[fragment mass tolerance]",
+      "reason": "Same as the precursor tolerance: no deposited search parameter file states it.",
+      "candidate_sources": "FragPipe/MSFragger parameter files (not deposited)"
+    }
+  ]
+}

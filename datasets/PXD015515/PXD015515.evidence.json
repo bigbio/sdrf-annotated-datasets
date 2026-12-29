@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD015515.sdrf.tsv",
+  "dataset": "PXD015515",
+  "sources": [
+    {
+      "id": "pride-record",
+      "kind": "repository",
+      "location": "evidence/pride.json (https://www.ebi.ac.uk/pride/archive/projects/PXD015515)"
+    },
+    {
+      "id": "deposit-files",
+      "kind": "repository",
+      "location": "evidence/files.json (https://www.ebi.ac.uk/pride/archive/projects/PXD015515/files)"
+    },
+    {
+      "id": "abstract",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt (Europe PMC abstract, PMID 31808345, DOI 10.1021/acs.jproteome.9b00420)"
+    },
+    {
+      "id": "sdrf-spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc"
+    },
+    {
+      "id": "templates-manifest",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+    },
+    {
+      "id": "tool-version",
+      "kind": "tool",
+      "location": "/opt/sdrf-skills/tools/__init__.py"
+    }
+  ],
+  "claims": [
+    {
+      "id": "data-files",
+      "location": "comment[data file] rows 1-108 (and source name, assay name, comment[fraction identifier])",
+      "value": "108 rows, one per deposited run file (e.g. OC6_6H_TR1.raw ... RT35_7d_TR3.raw); each comment[data file] is a name in the deposit's run list",
+      "source_ids": ["deposit-files"],
+      "evidence": "files.json lists exactly the 108 .raw files written to comment[data file]; the SDRF has one row per run, assay name = file stem, and every run is a single injection so comment[fraction identifier] is 1 on every row (the deposit names no fractionation).",
+      "locators": {"deposit-files": "files[0..107]"}
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-108",
+      "value": "Vitis vinifera",
+      "source_ids": ["pride-record", "abstract"],
+      "evidence": "PRIDE organism NEWT:29760 'Vitis vinifera (grape)'; the abstract describes the samples as grapevines (Thompson Seedless, Vitis vinifera).",
+      "locators": {"pride-record": "organisms[0]", "abstract": "title and abstract"}
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-108",
+      "value": "leaf",
+      "source_ids": ["pride-record"],
+      "evidence": "PRIDE organismParts BTO:0000713 'Leaf'; projectDescription: \"The young leaf samples were collected from control and treated vines at three time-points\".",
+      "locators": {"pride-record": "organismParts[0]; projectDescription"}
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-108",
+      "value": "study sample",
+      "source_ids": ["pride-record"],
+      "evidence": "All 108 runs are leaf samples of the salt-stress experiment (projectDescription); the deposit names no blank, calibration, single-cell, multiplex or environmental sample, so the default child of PRIDE:0000895 applies.",
+      "locators": {"pride-record": "projectDescription; sampleProcessingProtocol"}
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-108",
+      "value": "organism part",
+      "source_ids": ["pride-record"],
+      "evidence": "The material analysed is bulk leaf tissue from potted vines (projectDescription: \"young leaf samples\"; sampleProcessingProtocol: protein extraction from leaf samples), i.e. an organism part, not cells or a cell line.",
+      "locators": {"pride-record": "projectDescription; sampleProcessingProtocol"}
+    },
+    {
+      "id": "strain-breed",
+      "location": "characteristics[strain or breed] rows 1-108",
+      "value": "Thompson Seedless",
+      "source_ids": ["pride-record", "abstract"],
+      "evidence": "Title: \"Comparative proteomics of salt stressed own rooted and 110R grafted Thompson Seedless grapevines\"; abstract: \"own-rooted Thompson Seedless (TSOR) and 110R-grafted Thompson Seedless (TS110R)\" - Thompson Seedless is the Vitis vinifera cultivar/table-grape variety of every sample.",
+      "locators": {"pride-record": "title; projectDescription", "abstract": "abstract"}
+    },
+    {
+      "id": "rootstock",
+      "location": "characteristics[rootstock] rows 1-108 and factor value[rootstock] rows 1-108",
+      "value": "own-rooted (files OC*, OT*) or 110R (files RC*, RT*)",
+      "source_ids": ["pride-record", "abstract", "deposit-files"],
+      "evidence": "The study compares own-rooted Thompson Seedless with 110R-grafted Thompson Seedless (title; abstract TSOR vs TS110R). The mapping from the two file-name prefixes to the two vine types is inferred: the deposited merged result files split the same 108 runs into 'Mergerd_experiment_OCOT_*' (6H/48H/7D) and 'Mergerd_experiment_110R_*' (6H/48H/7D), so the O* prefixes belong to the own-rooted set and the R* prefixes to the 110R-grafted set; each set has 54 runs = 6 conditions x 3 biological replicates x 3 technical replicates.",
+      "locators": {"pride-record": "title; projectDescription", "abstract": "abstract", "deposit-files": "other_files: Mergerd_experiment_OCOT_6H/OCOT_48H/OCOT_7D, Mergerd_experiment_110R_6H/110R_48H/110R_7D"}
+    },
+    {
+      "id": "growth-condition",
+      "location": "characteristics[growth condition] rows 1-108 and factor value[growth condition] rows 1-108",
+      "value": "150 mM NaCl (files *T*_...: OT*, RT*) or tap water (files *C*_...: OC*, RC*)",
+      "source_ids": ["pride-record", "abstract"],
+      "evidence": "projectDescription: \"The grapevines were treated with 150mM NaCl solution for seven days and the control vines were irrigated with tap water.\"; abstract: \"The grapevines were subjected to salt stress by treating them with a 150 mM NaCl solution.\" The C/T letter of the file-name prefix is read as control/salt-treated respectively; that reading is inferred from the file names (each rootstock x time-point set contains exactly two groups of three vine-numbered samples) and matches the six treatments the protocol lists.",
+      "locators": {"pride-record": "projectDescription; sampleProcessingProtocol", "abstract": "abstract"}
+    },
+    {
+      "id": "sampling-time",
+      "location": "characteristics[sampling time] rows 1-108 and factor value[sampling time] rows 1-108",
+      "value": "6 hour (files *_6H_*/*_6h_*), 48 hour (files *_48H_*/*_48h_*), 7 day (files *_7D_*/*_7d_*, incl. OC32_trial3)",
+      "source_ids": ["pride-record", "abstract", "deposit-files"],
+      "evidence": "projectDescription: \"collected from control and treated vines at three time-points viz. 6 hours, 48 hours and 7 days of salt stress\"; abstract: \"at three time-points viz. 6 h, 48 h, and 7 days of salt treatment\". The time token in each deposited file name carries the same three time points.",
+      "locators": {"pride-record": "projectDescription", "abstract": "abstract", "deposit-files": "files[]"}
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-108",
+      "value": "1-3 within each of the 12 (rootstock x growth condition x sampling time) groups",
+      "source_ids": ["pride-record", "deposit-files"],
+      "evidence": "sampleProcessingProtocol: \"Leaf samples from a single vine were considered as one biological replicate. The protein samples from three biological replicates of all treatments viz. - 6 h control, 48 h control, 7 day control, 6h salt-treated, 48 h salt-treated and 7 day salt-treated vines were extracted...\". Each group holds exactly three distinct vine-numbered samples (e.g. OC6, OC8, OC9 for own-rooted control 6 hour), ranked by vine number 1-3; 12 groups x 3 = 36 source names, each with 3 runs.",
+      "locators": {"pride-record": "sampleProcessingProtocol", "deposit-files": "files[]"}
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate] rows 1-108",
+      "value": "1, 2, 3 for the three runs of each source name",
+      "source_ids": ["pride-record", "deposit-files"],
+      "evidence": "sampleProcessingProtocol: \"Each biological replicate was analyzed in three technical replicates generating a total of nine raw files per treatment.\" Every source name has exactly three runs. The integers follow the order of the runs in files.json (1..3), because the deposited TR tokens are not a uniform 1-3 sequence (OT*_6H uses TR4-TR6, RT09_6h has TR1/TR3_2/TR4 and OC32_7D has TR1/TR3/trial3); the deposited names are preserved verbatim in comment[data file].",
+      "locators": {"pride-record": "sampleProcessingProtocol", "deposit-files": "files[]"}
+    },
+    {
+      "id": "spiked-compound",
+      "location": "characteristics[spiked compound] rows 1-108",
+      "value": "CT=protein;QY=100 fmol;AC=P00924;CN=yeast enolase",
+      "source_ids": ["pride-record"],
+      "evidence": "sampleProcessingProtocol: \"The trypsin digested protein samples were spiked with 100 fmol of yeast enolase (P00924) digest\".",
+      "locators": {"pride-record": "sampleProcessingProtocol"}
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-108",
+      "value": "not available",
+      "source_ids": ["pride-record"],
+      "evidence": "The deposit describes a salt-stress experiment on healthy potted grapevines and states no disease; the column is required by the plants template but no disease is reported, and the perturbation is recorded in characteristics[growth condition] instead.",
+      "locators": {"pride-record": "projectDescription"}
+    },
+    {
+      "id": "developmental-stage",
+      "location": "characteristics[developmental stage] rows 1-108",
+      "value": "not available",
+      "source_ids": ["pride-record"],
+      "evidence": "The only age statement is projectDescription \"sixteen month old potted grapevines\"; it names no developmental-stage ontology term for the sampled leaves, so no value is asserted.",
+      "locators": {"pride-record": "projectDescription"}
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-108",
+      "value": "NT=Synapt MS;AC=MS:1001782",
+      "source_ids": ["pride-record"],
+      "evidence": "PRIDE instruments: MS:1001782 'Synapt MS'. The deposit's own protocol is more specific: \"coupled to a SYNAPT-G1 high definition mass spectrometer (Waters, USA)\". No RAW header could be read (the .raw files are not downloaded), so the PRIDE record term is used and the disagreement is recorded here and in the report.",
+      "locators": {"pride-record": "instruments[0]; sampleProcessingProtocol"}
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-108",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["pride-record"],
+      "evidence": "sampleProcessingProtocol: \"The protein samples were trypsin digested and desalted using ZipTip columns.\" A single enzyme is used, so a single cleavage-agent column is correct.",
+      "locators": {"pride-record": "sampleProcessingProtocol"}
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-108",
+      "value": "label free sample",
+      "source_ids": ["abstract", "pride-record"],
+      "evidence": "abstract: \"The stress-induced changes in protein abundance were investigated using a label-free shotgun proteomics approach\"; PRIDE keywords include \": label-free\". No reagent (TMT, iTRAQ, SILAC, dimethyl) is named anywhere in the record.",
+      "locators": {"abstract": "abstract", "pride-record": "keywords"}
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-108",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": ["pride-record"],
+      "evidence": "sampleProcessingProtocol: \"with a constant low energy of 4V for MS mode and a step from 15 to 40 V of collision energy during high energy MSE mode scans\" and dataProcessingProtocol: \"The MSE fragmentation data processing was done with ion matching parameters\". MSE acquires alternating low/high energy scans without precursor selection, i.e. data-independent acquisition (descendant of PRIDE:0000659 as the spec requires).",
+      "locators": {"pride-record": "sampleProcessingProtocol; dataProcessingProtocol"}
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-108",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": ["pride-record"],
+      "evidence": "The deposit names only the collision energy: \"a step from 15 to 40 V of collision energy during high energy MSE mode scans\" (sampleProcessingProtocol). No activation term is stated and no RAW header was read, so the fragmentation is recorded as collision-induced dissociation (inferred from the collision-energy ramp of the MSE high-energy scans on the SYNAPT G1 Q-TOF).",
+      "locators": {"pride-record": "sampleProcessingProtocol"}
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] (two columns) rows 1-108",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed and NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": ["pride-record"],
+      "evidence": "dataProcessingProtocol: \"The number of missed cleavage sites was set to 1, along with carbamidomethylated Cys (C) residues as fixed and Met (M) oxidation as variable modifications.\"; PRIDE identifiedPTMStrings: UNIMOD:4 Carbamidomethyl, UNIMOD:35 Oxidation. These are the only modifications of the search; no deposited search-parameter file exists (files.json search_parameter_files is empty).",
+      "locators": {"pride-record": "dataProcessingProtocol; identifiedPTMStrings"}
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-108",
+      "value": "not available",
+      "source_ids": ["pride-record"],
+      "evidence": "dataProcessingProtocol: \"precursor and product ion tolerance was set to automatic\" - the search engine set both itself and the deposit states no number, so no tolerance is asserted.",
+      "locators": {"pride-record": "dataProcessingProtocol"}
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-108",
+      "value": "not available",
+      "source_ids": ["pride-record"],
+      "evidence": "dataProcessingProtocol: \"precursor and product ion tolerance was set to automatic\" - no numeric fragment tolerance is stated.",
+      "locators": {"pride-record": "dataProcessingProtocol"}
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-108",
+      "value": "v2.0.0",
+      "source_ids": ["sdrf-spec"],
+      "evidence": "Specification README.adoc declares ':spec-version: 2.0.0'; every new SDRF declares v2.0.0.",
+      "locators": {"sdrf-spec": "line 12, :spec-version: 2.0.0"}
+    },
+    {
+      "id": "sdrf-templates",
+      "location": "comment[sdrf template] (two columns) rows 1-108",
+      "value": "NT=ms-proteomics;VV=v2.0.0 and NT=plants;VV=v1.1.0",
+      "source_ids": ["templates-manifest"],
+      "evidence": "templates.yaml: ms-proteomics latest 2.0.0 (MS proteomics technology) and plants latest 1.1.0 (Vitis vinifera is a plant; plants is the organism-layer template). Both are pinned to those versions and were used for validate-sdrf.",
+      "locators": {"templates-manifest": "templates.ms-proteomics.latest, templates.plants.latest"}
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-108",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": ["tool-version"],
+      "evidence": "The SDRF was written by `sdrf-tools build` (sdrf-skills bundle tool); /opt/sdrf-skills/tools/__init__.py declares __version__ = \"0.1.0\".",
+      "locators": {"tool-version": "__version__"}
+    }
+  ],
+  "limitations": [
+    "No full text: Europe PMC holds only the abstract of PMID 31808345 (evidence/manuscript.txt says 'ABSTRACT ONLY'), so the methods used here are the submitter's PRIDE protocols (sampleProcessingProtocol, dataProcessingProtocol, projectDescription) plus the file names. Method details that only the paper's Methods would give (e.g. reduction/alkylation reagents, exact search tolerances) are not available.",
+    "Mass tolerances: the deposit states that Progenesis QI used automatic precursor and product ion tolerances, so both comment[precursor mass tolerance] and comment[fragment mass tolerance] are 'not available'. Because of this, `parse_sdrf convert-openms -t2` cannot complete (it requires numeric tolerances) - the SDRF itself validates cleanly.",
+    "Instrument: PRIDE records MS:1001782 'Synapt MS' while the deposit's protocol says 'SYNAPT-G1'. No RAW header could be read (the .raw files were not downloaded), so the PRIDE record term was kept.",
+    "Dissociation method: the deposit states only the collision-energy ramp (15-40 V) of the MSE high-energy scans; no activation term or RAW header confirms CID, and comment[collision energy] itself cannot be written because the template pattern accepts only 'NCE' or 'eV' single values while the method ramps 15-40 V.",
+    "Vine-type (rootstock) and control/salt (C/T) letter of the file-name prefixes are read from the deposit's naming and from the merged result file names (OCOT vs 110R); the record does not spell the prefix codes out.",
+    "Run-name irregularities kept as deposited: OC32_7D_TR2 is absent and replaced by OC32_trial3.raw; RT09_6h has TR1/TR3_2/TR4; the OT 6H samples are numbered TR4-TR6. comment[technical replicate] is therefore numbered 1-3 per source in file order.",
+    "OC32_trial3.raw is assigned to the OC32_7D source (7-day own-rooted control, vine 32) from its name; the deposit gives no further mapping for it.",
+    "No RAW-file verification was possible (no raw downloads), so acquisition metadata rests on the PRIDE protocols."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[growth condition]; factor value[growth condition]",
+      "reason": "The control/salt-treated assignment comes from the C/T letter of the deposited file-name prefixes (OC/RC = control, OT/RT = salt-treated); the deposit does not spell the code out.",
+      "candidate_sources": "Patil et al. 2019 J Proteome Res (10.1021/acs.jproteome.9b00420) Methods/sample table, PMID 31808345 full text"
+    },
+    {
+      "column": "characteristics[rootstock]; factor value[rootstock]",
+      "reason": "The O*/R* prefix split is inferred from the merged result file names (OCOT vs 110R); the record never states which vines are own-rooted in the file names.",
+      "candidate_sources": "Patil et al. 2019 J Proteome Res supplementary sample/vine table, PMID 31808345 full text"
+    },
+    {
+      "column": "comment[dissociation method]",
+      "reason": "MSE fragmentation on a SYNAPT G1 Q-TOF is recorded as CID, but the deposit only names collision energy; MS:1000422 beam-type CID would also be defensible.",
+      "candidate_sources": "RAW file instrument method (e.g. OC6_6H_TR1.raw header) or the paper's MS methods"
+    },
+    {
+      "column": "comment[technical replicate]",
+      "reason": "The deposited TR tokens are not a uniform sequence (TR4-TR6, TR3_2, trial3); the SDRF numbers 1-3 per source in file order instead of copying the tokens.",
+      "candidate_sources": "raw-file acquisition timestamps / the paper's replicate description"
+    }
+  ]
+}

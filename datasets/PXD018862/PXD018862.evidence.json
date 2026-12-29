@@ -1,0 +1,970 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD018862.sdrf.tsv",
+ "artifact_sha256": "a0649184d0b6f06af9ef145a97a4ace0b4f52c5f768b072937da2498bff53ef1",
+ "dataset": "PXD018862",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD018862 (record copy: evidence/pride.json)",
+   "sha256": "5b93637fbac049ccb4d76b51fbd3b00a6e5e3033b8ff35d4c8e16a5d0167510f"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/files/byProject?accession=PXD018862 (copy: evidence/files.json)",
+   "sha256": "221a51b1a04780dc51806e117ffaf5cf6498013b8aa7a57441ee1013512fb183"
+  },
+  {
+   "id": "samplelist",
+   "kind": "supplementary",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/05/PXD018862/sample_list_I_P.txt (copy: evidence/sample_list_I_P.txt)",
+   "sha256": "573edbb8b5c87bd0322919026b1749090257282df26c8d8fe9162887b807256d"
+  },
+  {
+   "id": "mqpar",
+   "kind": "search-output",
+   "location": "PXD018862/txt/parameters.txt in the deposited txt.zip (copy: evidence/txt_parameters.txt)",
+   "sha256": "ca2628981934497ebb44a639bf636f5ec73696bf154ed74a186476888e2ef2da"
+  },
+  {
+   "id": "mqsummary",
+   "kind": "search-output",
+   "location": "PXD018862/txt/summary.txt in the deposited txt.zip (copy: evidence/txt_summary.txt)",
+   "sha256": "1b81d6c3b3e16b555124e3c08948851ecd5a6c54569917a3ba576572a462418d"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "Plattner et al., iScience 2023, doi:10.1016/j.isci.2023.108399 (PMID 38047086); full text copy: evidence/manuscript.txt, cited by line number",
+   "sha256": "b2fe7270cade76787335446b86096dd37391097e18c4ee1fdae55997fe6f6141"
+  },
+  {
+   "id": "rawqc",
+   "kind": "raw-file",
+   "location": "PXD018862.prefill.json and the prideQC table of PXD018862.sheet.md section 5 (raw headers of the 60 deposited .raw files, instrument and activation type read per file)"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4 and https://www.unimod.org/obo/unimod.obo (checked with `sdrf-tools verify`, `sdrf-tools ols` and `sdrf-tools check`)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics/TERMS.tsv, .../sdrf-templates/templates.yaml and skills/sdrf-annotate/references/format-rules.md"
+  }
+ ],
+ "claims": [
+  {
+   "id": "sample-type",
+   "location": "characteristics[sample type] rows 1-60",
+   "value": "study sample",
+   "source_ids": [
+    "pride",
+    "samplelist"
+   ],
+   "evidence": "All 60 deposited runs are PDO samples of the phosphoproteome library: every run in the sample list carries SAMPLE_PREPARATION = PHOSPHO_ENRICHMENT_TIO2 and a PDO identifier in the experiment column; neither the record nor the sample list names a pooled reference, blank, wash or QC injection, so every run is a study sample.",
+   "locators": {
+    "samplelist": "column SAMPLE_PREPARATION, all 60 rows",
+    "pride": "sampleProcessingProtocol (phosphopeptide enrichment of the PDO lysates)"
+   }
+  },
+  {
+   "id": "organism",
+   "location": "characteristics[organism] rows 1-60",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "The record gives organism Homo sapiens (NEWT:9606); the paper describes patient-derived colorectal cancer organoids and searched the runs against a reviewed human FASTA (line 133).",
+   "locators": {
+    "pride": "organism = Homo sapiens (NCBITaxon:9606)",
+    "paper": "line 103 (human tumour tissue), line 133 (reviewed human FASTA)"
+   }
+  },
+  {
+   "id": "organism-part",
+   "location": "characteristics[organism part] rows 1-60",
+   "value": "colon",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "The record's organism-part field holds two dropdown values, 'Cell culture' (BTO:0000214) and 'Colon' (BTO:0000269); the paper derives the PDOs from primary and metastatic colorectal tumour tissue (line 103), i.e. the colon. 'Cell culture' is a growth condition, not an organism part, so it cannot be annotated.",
+   "locators": {
+    "pride": "organismParts[1] = BTO:0000269 Colon; organismParts[0] = BTO:0000214 Cell culture",
+    "paper": "line 103"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "organismParts[0]",
+      "value": "Cell culture"
+     },
+     {
+      "source_id": "pride",
+      "locator": "organismParts[1]",
+      "value": "Colon"
+     }
+    ],
+    "chosen": "colon",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Cell culture"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "Between the two dropdown values the anatomical one wins: 'cell culture' is not an organism part (sdrf-annotate rule), and UBERON:0001155 'colon' names the tissue of origin of the colorectal PDOs stated by the paper."
+   }
+  },
+  {
+   "id": "cell-type",
+   "location": "characteristics[cell type] rows 1-60",
+   "value": "epithelial cell",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Inferred: the PDOs are epithelial organoid cultures of colorectal tumour cells (line 103 tumour dissociation; line 178 annotates the scRNA-seq clusters of the same PDOs into epithelial cell types), and the deposited lysates come from those organoids only. No immune or stromal fraction is described for these runs.",
+   "locators": {
+    "paper": "lines 103, 109, 178"
+   }
+  },
+  {
+   "id": "disease",
+   "location": "characteristics[disease] rows 1-60",
+   "value": "colorectal cancer",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "The record's disease dropdown is DOID:219 'Colon cancer', while the record title and the paper call the disease colorectal cancer ('Building spectral libraries to analyze phosphopeptides in colorectal cancer organoids'; line 103 'primary and metastatic colorectal tumor tissues'). MONDO:0005575 labels colorectal cancer and carries 'colon cancer, somatic' as a synonym, so the two describe the same disease.",
+   "locators": {
+    "pride": "diseases[0] = DOID:219 Colon cancer; title",
+    "paper": "title, line 103"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "diseases[0]",
+      "value": "Colon cancer"
+     },
+     {
+      "source_id": "paper",
+      "locator": "title and line 103",
+      "value": "colorectal cancer"
+     }
+    ],
+    "chosen": "colorectal cancer",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Colon cancer"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "The record's diseases field is a submitter dropdown; the paper's title and methods prose (colorectal tumours, including a liver metastasis) name the disease more precisely, and MONDO:0005575 covers the record's DOID:219 for these PDOs."
+   }
+  },
+  {
+   "id": "age",
+   "location": "characteristics[age] rows 1-60",
+   "value": "not available",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "No per-donor age is deposited: the paper reports adult patients only in aggregate (line 103) and the clinical details sit in a supplementary table that is not part of the deposit; the PDO identifiers in the deposit cannot be mapped to the paper's patient IDs.",
+   "locators": {
+    "paper": "line 103",
+    "pride": "sampleAttributes (no donor age)"
+   }
+  },
+  {
+   "id": "sex",
+   "location": "characteristics[sex] rows 1-60",
+   "value": "not available",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "As for age: the paper says 'adult female or male patients' for the cohort (line 103), but no per-PDO-line sex is deposited and the PDO identifiers cannot be mapped to the patient table.",
+   "locators": {
+    "paper": "line 103"
+   }
+  },
+  {
+   "id": "enrichment",
+   "location": "characteristics[enrichment process] rows 1-60",
+   "value": "immobilized metal affinity chromatography",
+   "source_ids": [
+    "samplelist",
+    "pride",
+    "paper"
+   ],
+   "evidence": "The sample list marks every run SAMPLE_PREPARATION = PHOSPHO_ENRICHMENT_TIO2; the record and the paper describe TiO2 stage-tip enrichment of the phosphopeptides (80 uL TiO2 bead slurry, elution with 0.3 M NH3OH). The value is the ontology label for that metal-oxide/metal-ion affinity enrichment (CHMO:0002255 'immobilized metal affinity chromatography', verified in OLS).",
+   "locators": {
+    "samplelist": "column SAMPLE_PREPARATION, all 60 rows",
+    "pride": "sampleProcessingProtocol ('80 ul TiO2 beads')",
+    "paper": "line 126 (TiO2 bead slurry stage tips)"
+   }
+  },
+  {
+   "id": "treatment-control",
+   "location": "characteristics[treatment] rows 1, 2, 17, 18, 21, 29, 37, 45, 53",
+   "value": "control",
+   "source_ids": [
+    "samplelist",
+    "mqsummary"
+   ],
+   "evidence": "characteristics[treatment] carries the deposited sample name of each run (sample_list_I_P.txt, column NAME): 'control' as written there (the I4 series adds a preparation-replicate suffix, e.g. 'control_1'/'control_2'). The same grouping is in the MaxQuant summary.txt Experiment column (I4, I6-I11) together with the run-name prefixes. Paper maps the label to the drug solvent control (DMSO) (Methods, inhibitor panel).",
+   "locators": {
+    "samplelist": "column NAME, rows 1, 2, 17, 18, 21, 29, 37, 45, 53",
+    "mqsummary": "column Experiment, same raw files"
+   }
+  },
+  {
+   "id": "treatment-TNFalpha",
+   "location": "characteristics[treatment] rows 3, 16, 22, 30, 38, 46, 54",
+   "value": "TNFalpha",
+   "source_ids": [
+    "samplelist",
+    "mqsummary"
+   ],
+   "evidence": "characteristics[treatment] carries the deposited sample name of each run (sample_list_I_P.txt, column NAME): 'TNFalpha' as written there (the I4 series adds a preparation-replicate suffix, e.g. 'TNFalpha_1'/'TNFalpha_2'). The same grouping is in the MaxQuant summary.txt Experiment column (I4, I6-I11) together with the run-name prefixes. Paper maps the label to the drug TNFalpha ligand (Methods, inhibitor panel).",
+   "locators": {
+    "samplelist": "column NAME, rows 3, 16, 22, 30, 38, 46, 54",
+    "mqsummary": "column Experiment, same raw files"
+   }
+  },
+  {
+   "id": "treatment-TBKi-plus-TNFalpha",
+   "location": "characteristics[treatment] rows 4, 15",
+   "value": "TBKi + TNFalpha",
+   "source_ids": [
+    "samplelist",
+    "mqsummary"
+   ],
+   "evidence": "characteristics[treatment] carries the deposited sample name of each run (sample_list_I_P.txt, column NAME): 'TBKi + TNFalpha' as written there (the I4 series adds a preparation-replicate suffix, e.g. 'TBKi + TNFalpha_1'/'TBKi + TNFalpha_2'). The same grouping is in the MaxQuant summary.txt Experiment column (I4, I6-I11) together with the run-name prefixes. Paper maps the label to the drug TBK1 inhibitor BX-795 plus TNFalpha ligand (Methods, inhibitor panel).",
+   "locators": {
+    "samplelist": "column NAME, rows 4, 15",
+    "mqsummary": "column Experiment, same raw files"
+   }
+  },
+  {
+   "id": "treatment-TBKi",
+   "location": "characteristics[treatment] rows 5, 14, 24, 32, 40, 48, 56",
+   "value": "TBKi",
+   "source_ids": [
+    "samplelist",
+    "mqsummary"
+   ],
+   "evidence": "characteristics[treatment] carries the deposited sample name of each run (sample_list_I_P.txt, column NAME): 'TBKi' as written there (the I4 series adds a preparation-replicate suffix, e.g. 'TBKi_1'/'TBKi_2'). The same grouping is in the MaxQuant summary.txt Experiment column (I4, I6-I11) together with the run-name prefixes. Paper maps the label to the drug TBK1 inhibitor BX-795 (Methods, inhibitor panel).",
+   "locators": {
+    "samplelist": "column NAME, rows 5, 14, 24, 32, 40, 48, 56",
+    "mqsummary": "column Experiment, same raw files"
+   }
+  },
+  {
+   "id": "treatment-PI3Ki",
+   "location": "characteristics[treatment] rows 6, 13, 25, 33, 41, 49, 57",
+   "value": "PI3Ki",
+   "source_ids": [
+    "samplelist",
+    "mqsummary"
+   ],
+   "evidence": "characteristics[treatment] carries the deposited sample name of each run (sample_list_I_P.txt, column NAME): 'PI3Ki' as written there (the I4 series adds a preparation-replicate suffix, e.g. 'PI3Ki_1'/'PI3Ki_2'). The same grouping is in the MaxQuant summary.txt Experiment column (I4, I6-I11) together with the run-name prefixes. Paper maps the label to the drug PI3K inhibitor AZD6482 (Methods, inhibitor panel).",
+   "locators": {
+    "samplelist": "column NAME, rows 6, 13, 25, 33, 41, 49, 57",
+    "mqsummary": "column Experiment, same raw files"
+   }
+  },
+  {
+   "id": "treatment-IKKi",
+   "location": "characteristics[treatment] rows 7, 12",
+   "value": "IKKi",
+   "source_ids": [
+    "samplelist",
+    "mqsummary",
+    "ols"
+   ],
+   "evidence": "characteristics[treatment] carries the deposited sample name of each run (sample_list_I_P.txt, column NAME): 'IKKi' as written there (the I4 series adds a preparation-replicate suffix, e.g. 'IKKi_1'/'IKKi_2'). The same grouping is in the MaxQuant summary.txt Experiment column (I4, I6-I11) together with the run-name prefixes. Paper maps the label to the drug IKK inhibitor (deposit label only) (Methods, inhibitor panel). The deposit lists an IKK inhibitor only for the I4 series and the paper's inhibitor panel does not include one; the value is kept as the deposit's treatment label. parse_sdrf warns that 'IKKi' is an exact synonym of NCIT:C147988 'IKBKE wt Allele'; an OLS lookup shows that is a gene label, not a compound, so the treatment label is kept (recorded in limitations).",
+   "locators": {
+    "samplelist": "column NAME, rows 7, 12",
+    "mqsummary": "column Experiment, same raw files",
+    "ols": "OLS lookup of 'IKKi' -> NCIT:C147988 (gene synonym, not the compound)"
+   }
+  },
+  {
+   "id": "treatment-TAKi",
+   "location": "characteristics[treatment] rows 8, 11, 27, 35, 43, 51, 59",
+   "value": "TAKi",
+   "source_ids": [
+    "samplelist",
+    "mqsummary"
+   ],
+   "evidence": "characteristics[treatment] carries the deposited sample name of each run (sample_list_I_P.txt, column NAME): 'TAKi' as written there (the I4 series adds a preparation-replicate suffix, e.g. 'TAKi_1'/'TAKi_2'). The same grouping is in the MaxQuant summary.txt Experiment column (I4, I6-I11) together with the run-name prefixes. Paper maps the label to the drug TAK1 inhibitor 5Z-7-Oxozeaenol (Methods, inhibitor panel).",
+   "locators": {
+    "samplelist": "column NAME, rows 8, 11, 27, 35, 43, 51, 59",
+    "mqsummary": "column Experiment, same raw files"
+   }
+  },
+  {
+   "id": "treatment-mTORi",
+   "location": "characteristics[treatment] rows 9, 10, 28, 36, 44, 52, 60",
+   "value": "mTORi",
+   "source_ids": [
+    "samplelist",
+    "mqsummary"
+   ],
+   "evidence": "characteristics[treatment] carries the deposited sample name of each run (sample_list_I_P.txt, column NAME): 'mTORi' as written there (the I4 series adds a preparation-replicate suffix, e.g. 'mTORi_1'/'mTORi_2'). The same grouping is in the MaxQuant summary.txt Experiment column (I4, I6-I11) together with the run-name prefixes. Paper maps the label to the drug mTOR inhibitor AZD8055 (Methods, inhibitor panel). The I4 series names it 'mTOR 1'/'mTOR 2', the other series 'mTORi'; both name the mTOR inhibitor, normalised to one factor value.",
+   "locators": {
+    "samplelist": "column NAME, rows 9, 10, 28, 36, 44, 52, 60",
+    "mqsummary": "column Experiment, same raw files"
+   }
+  },
+  {
+   "id": "treatment-BRAFi",
+   "location": "characteristics[treatment] rows 19, 23, 31, 39, 47, 55",
+   "value": "BRAFi",
+   "source_ids": [
+    "samplelist",
+    "mqsummary"
+   ],
+   "evidence": "characteristics[treatment] carries the deposited sample name of each run (sample_list_I_P.txt, column NAME): 'BRAFi' as written there (the I4 series adds a preparation-replicate suffix, e.g. 'BRAFi_1'/'BRAFi_2'). The same grouping is in the MaxQuant summary.txt Experiment column (I4, I6-I11) together with the run-name prefixes. Paper maps the label to the drug BRAF inhibitor PLX4720 (Methods, inhibitor panel).",
+   "locators": {
+    "samplelist": "column NAME, rows 19, 23, 31, 39, 47, 55",
+    "mqsummary": "column Experiment, same raw files"
+   }
+  },
+  {
+   "id": "treatment-MEKi",
+   "location": "characteristics[treatment] rows 20, 26, 34, 42, 50, 58",
+   "value": "MEKi",
+   "source_ids": [
+    "samplelist",
+    "mqsummary"
+   ],
+   "evidence": "characteristics[treatment] carries the deposited sample name of each run (sample_list_I_P.txt, column NAME): 'MEKi' as written there (the I4 series adds a preparation-replicate suffix, e.g. 'MEKi_1'/'MEKi_2'). The same grouping is in the MaxQuant summary.txt Experiment column (I4, I6-I11) together with the run-name prefixes. Paper maps the label to the drug MEK inhibitor AZD6244 (Methods, inhibitor panel).",
+   "locators": {
+    "samplelist": "column NAME, rows 20, 26, 34, 42, 50, 58",
+    "mqsummary": "column Experiment, same raw files"
+   }
+  },
+  {
+   "id": "factor-treatment",
+   "location": "factor value[treatment] rows 1-60",
+   "value": "the deposited treatment of the run: control, TNFalpha, TBKi, TBKi + TNFalpha, PI3Ki, IKKi, TAKi, mTORi, BRAFi, MEKi",
+   "source_ids": [
+    "samplelist",
+    "mqsummary",
+    "paper"
+   ],
+   "evidence": "The factor of the study is the pharmacological perturbation: the 60 runs are 7 PDO lines (I4, I6-I11) treated with DMSO/ligand or one of the kinase inhibitors listed in the paper's inhibitor panel, and factor value[treatment] repeats characteristics[treatment] row by row.",
+   "locators": {
+    "samplelist": "column NAME",
+    "paper": "Methods, inhibitor panel and perturbation experiment (lines 109, 170)"
+   }
+  },
+  {
+   "id": "individual-I4",
+   "location": "characteristics[individual] rows 1-17",
+   "value": "I4",
+   "source_ids": [
+    "samplelist",
+    "mqsummary"
+   ],
+   "evidence": "The sample list gives experiment = I4 for these raw files and MaxQuant summary.txt gives Experiment = I4 for the same files; the value is the deposited organoid-line (experiment) identifier, which is the only donor-level identifier in the deposit (it cannot be mapped to the paper's CRC IDs, see limitations).",
+   "locators": {
+    "samplelist": "column experiment",
+    "mqsummary": "column Experiment"
+   }
+  },
+  {
+   "id": "individual-I6",
+   "location": "characteristics[individual] rows 18-20",
+   "value": "I6",
+   "source_ids": [
+    "samplelist",
+    "mqsummary"
+   ],
+   "evidence": "The sample list gives experiment = I6 for these raw files and MaxQuant summary.txt gives Experiment = I6 for the same files; the value is the deposited organoid-line (experiment) identifier, which is the only donor-level identifier in the deposit (it cannot be mapped to the paper's CRC IDs, see limitations).",
+   "locators": {
+    "samplelist": "column experiment",
+    "mqsummary": "column Experiment"
+   }
+  },
+  {
+   "id": "individual-I7",
+   "location": "characteristics[individual] rows 21-28",
+   "value": "I7",
+   "source_ids": [
+    "samplelist",
+    "mqsummary"
+   ],
+   "evidence": "The sample list gives experiment = I7 for these raw files and MaxQuant summary.txt gives Experiment = I7 for the same files; the value is the deposited organoid-line (experiment) identifier, which is the only donor-level identifier in the deposit (it cannot be mapped to the paper's CRC IDs, see limitations).",
+   "locators": {
+    "samplelist": "column experiment",
+    "mqsummary": "column Experiment"
+   }
+  },
+  {
+   "id": "individual-I8",
+   "location": "characteristics[individual] rows 29-36",
+   "value": "I8",
+   "source_ids": [
+    "samplelist",
+    "mqsummary"
+   ],
+   "evidence": "The sample list gives experiment = I8 for these raw files and MaxQuant summary.txt gives Experiment = I8 for the same files; the value is the deposited organoid-line (experiment) identifier, which is the only donor-level identifier in the deposit (it cannot be mapped to the paper's CRC IDs, see limitations).",
+   "locators": {
+    "samplelist": "column experiment",
+    "mqsummary": "column Experiment"
+   }
+  },
+  {
+   "id": "individual-I9",
+   "location": "characteristics[individual] rows 37-44",
+   "value": "I9",
+   "source_ids": [
+    "samplelist",
+    "mqsummary"
+   ],
+   "evidence": "The sample list gives experiment = I9 for these raw files and MaxQuant summary.txt gives Experiment = I9 for the same files; the value is the deposited organoid-line (experiment) identifier, which is the only donor-level identifier in the deposit (it cannot be mapped to the paper's CRC IDs, see limitations).",
+   "locators": {
+    "samplelist": "column experiment",
+    "mqsummary": "column Experiment"
+   }
+  },
+  {
+   "id": "individual-I10",
+   "location": "characteristics[individual] rows 45-52",
+   "value": "I10",
+   "source_ids": [
+    "samplelist",
+    "mqsummary"
+   ],
+   "evidence": "The sample list gives experiment = I10 for these raw files and MaxQuant summary.txt gives Experiment = I10 for the same files; the value is the deposited organoid-line (experiment) identifier, which is the only donor-level identifier in the deposit (it cannot be mapped to the paper's CRC IDs, see limitations).",
+   "locators": {
+    "samplelist": "column experiment",
+    "mqsummary": "column Experiment"
+   }
+  },
+  {
+   "id": "individual-I11",
+   "location": "characteristics[individual] rows 53-60",
+   "value": "I11",
+   "source_ids": [
+    "samplelist",
+    "mqsummary"
+   ],
+   "evidence": "The sample list gives experiment = I11 for these raw files and MaxQuant summary.txt gives Experiment = I11 for the same files; the value is the deposited organoid-line (experiment) identifier, which is the only donor-level identifier in the deposit (it cannot be mapped to the paper's CRC IDs, see limitations).",
+   "locators": {
+    "samplelist": "column experiment",
+    "mqsummary": "column Experiment"
+   }
+  },
+  {
+   "id": "technical-replicate-1",
+   "location": "comment[technical replicate] rows 1, 3-60",
+   "value": "1",
+   "source_ids": [
+    "samplelist",
+    "mqsummary"
+   ],
+   "evidence": "Each of these raw files is the only injection of its own sample preparation (one identifier per parent in the sample list, one Experiment entry per raw file in summary.txt); a single injection is technical replicate 1.",
+   "locators": {
+    "samplelist": "columns identifier and parents"
+   }
+  },
+  {
+   "id": "technical-replicate-2",
+   "location": "comment[technical replicate] row 2 (peterb_D1901_108.raw)",
+   "value": "2",
+   "source_ids": [
+    "samplelist",
+    "mqsummary"
+   ],
+   "evidence": "peterb_D1901_107 and peterb_D1901_108 are two injections of one preparation: the sample list gives both the same parent PB_I4_P_01 and the same NAME (control_1), and the I4 series has exactly 16 parents (P_01-P_16) for 17 runs. They therefore share source name I4_control_1 and differ by technical replicate.",
+   "locators": {
+    "samplelist": "rows of peterb_D1901_107 and peterb_D1901_108 (parents = PB_I4_P_01, NAME = control_1)",
+    "mqsummary": "summary.txt, both raw files under Experiment I4"
+   }
+  },
+  {
+   "id": "fraction",
+   "location": "comment[fraction identifier] rows 1-60",
+   "value": "1",
+   "source_ids": [
+    "pride",
+    "samplelist"
+   ],
+   "evidence": "No fractionation: the record's dataProcessingProtocol states the 60 injections were of unfractionated peptides, and the sample list has one identifier per parent (no fraction column).",
+   "locators": {
+    "pride": "dataProcessingProtocol ('60 injections of unfractionated peptides')",
+    "samplelist": "columns identifier/parents"
+   }
+  },
+  {
+   "id": "data-file",
+   "location": "comment[data file] rows 1-60",
+   "value": "the 60 deposited .raw names (peterb_D1901_*, peterb_D1906_*, aschaefe_D1908_*, aschaefe_D1911_*)",
+   "source_ids": [
+    "files",
+    "samplelist",
+    "mqsummary"
+   ],
+   "evidence": "Every comment[data file] value is a run file of the deposit (files.json), an identifier of the sample list and an Experiment row of the MaxQuant summary; no raw file of the deposit is left unannotated (60 of 60).",
+   "locators": {
+    "files": "files[] (60 .raw entries)",
+    "samplelist": "column identifier",
+    "mqsummary": "one line per raw file"
+   }
+  },
+  {
+   "id": "acquisition-method",
+   "location": "comment[proteomics data acquisition method] rows 1-60",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Paper line 129: 'To build the spectral libraries, the samples were acquired in data-dependent acquisition (DDA) mode' (3 s cycle time precursor/product scans). The record's dataProcessingProtocol states the same DDA method for these runs, and the deposited MaxQuant search is a DDA search. The project description ('build SWATH Spectral libraries') names the library's later use and refers to the separate DIA acquisitions described in line 130.",
+   "locators": {
+    "paper": "line 129",
+    "pride": "dataProcessingProtocol ('The data dependent acquisition (DDA) method consisted of a precursor scan ... 3s cycle time')"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "projectDescription",
+      "value": "SWATH (data-independent acquisition) spectral library"
+     },
+     {
+      "source_id": "paper",
+      "locator": "line 129",
+      "value": "data-dependent acquisition (DDA)"
+     }
+    ],
+    "chosen": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "SWATH (data-independent acquisition) spectral library"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "The acquisition of these runs is DDA: the record's own dataProcessingProtocol and the paper's library paragraph both describe the DDA method, and the deposited MaxQuant output is a DDA search; SWATH/DIA belongs to the quantitation runs of the perturbation experiments (line 130, TripleTOF/40 windows), which are not part of this deposit."
+   }
+  },
+  {
+   "id": "instrument",
+   "location": "comment[instrument] rows 1-60",
+   "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+   "source_ids": [
+    "rawqc",
+    "paper",
+    "pride"
+   ],
+   "evidence": "All 60 raw headers report an Orbitrap Fusion Lumos (prideQC table, 60/60), the record's instrument is MS:1002732, and paper line 128 names the Orbitrap Fusion Lumos coupled to an Easy-nLC 1200. The three sources agree.",
+   "locators": {
+    "rawqc": "prideQC table (instrument model per raw file)",
+    "paper": "line 128",
+    "pride": "instruments[0]"
+   }
+  },
+  {
+   "id": "cleavage-lys-c",
+   "location": "comment[cleavage agent details] (1 of 2) rows 1-60",
+   "value": "NT=Lys-C;AC=MS:1001309",
+   "source_ids": [
+    "pride",
+    "paper",
+    "mqsummary"
+   ],
+   "evidence": "Paper line 123 and the record's sampleProcessingProtocol: '1 mg protein was digested with LysC (1:100) for 4 h and Trypsin (1:75) overnight', i.e. a two-enzyme digestion, so each enzyme gets its own cleavage-agent column. MaxQuant searched with Trypsin/P (summary.txt), which cleaves K and R and thus models the combined LysC+Trypsin digest.",
+   "locators": {
+    "paper": "line 123",
+    "pride": "sampleProcessingProtocol",
+    "mqsummary": "column Enzyme = Trypsin/P"
+   }
+  },
+  {
+   "id": "cleavage-trypsin",
+   "location": "comment[cleavage agent details] (2 of 2) rows 1-60",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "pride",
+    "paper",
+    "mqsummary"
+   ],
+   "evidence": "Same digest description as for Lys-C ('Trypsin (1:75) overnight'); the deposited MaxQuant search enzyme is Trypsin/P (summary.txt).",
+   "locators": {
+    "paper": "line 123",
+    "pride": "sampleProcessingProtocol",
+    "mqsummary": "column Enzyme = Trypsin/P"
+   }
+  },
+  {
+   "id": "label",
+   "location": "comment[label] rows 1-60",
+   "value": "label free sample",
+   "source_ids": [
+    "mqsummary",
+    "rawqc"
+   ],
+   "evidence": "Label-free: MaxQuant summary.txt reports Multiplicity 1 and an empty Labels column for all 60 raw files (no isobaric reagent), and the raw headers show no reporter-ion channels; the record describes no labelling step (reduction/alkylation only).",
+   "locators": {
+    "mqsummary": "columns Multiplicity and Labels, all 60 rows",
+    "rawqc": "prideQC table"
+   }
+  },
+  {
+   "id": "dissociation",
+   "location": "comment[dissociation method] rows 1-60",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "rawqc",
+    "paper",
+    "pride"
+   ],
+   "evidence": "The raw headers of the deposited files give activation type HCD (prideQC; prefill dissociation basis 'raw', ambiguous false), which is beam-type collision-induced dissociation (MS:1000422); paper line 129 and the record's dataProcessingProtocol state 'HCD activation using 27% HCD Collision Energy'.",
+   "locators": {
+    "rawqc": "prideQC table (activation type per raw file)",
+    "paper": "line 129",
+    "pride": "dataProcessingProtocol"
+   }
+  },
+  {
+   "id": "collision-energy",
+   "location": "comment[collision energy] rows 1-60",
+   "value": "27 NCE",
+   "source_ids": [
+    "paper",
+    "pride",
+    "rawqc"
+   ],
+   "evidence": "Paper line 129 and the record: 'HCD activation using 27% HCD Collision Energy'; the raw headers report 27 (prideQC collision-energy column). The value is written as 27 NCE (the unit NCE is the normalised collision energy the instrument reports).",
+   "locators": {
+    "paper": "line 129",
+    "pride": "dataProcessingProtocol",
+    "rawqc": "prideQC table (collision energy column)"
+   }
+  },
+  {
+   "id": "ms2-analyzer",
+   "location": "comment[ms2 mass analyzer] rows 1-60",
+   "value": "NT=Orbitrap;AC=MS:1000484",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "The product ion scans were detected in the Orbitrap at 30,000 resolution (paper line 129; record dataProcessingProtocol: 'The Orbitrap was used at 30,000 resolution').",
+   "locators": {
+    "paper": "line 129",
+    "pride": "dataProcessingProtocol"
+   }
+  },
+  {
+   "id": "ms1-range",
+   "location": "comment[ms1 scan range] rows 1-60",
+   "value": "350m/z-1500m/z",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Precursor scan 350-1500 m/z (paper line 129; record dataProcessingProtocol: 'Orbitrap full MS scan ... 350-1500 m/z').",
+   "locators": {
+    "paper": "line 129",
+    "pride": "dataProcessingProtocol"
+   }
+  },
+  {
+   "id": "charge-min",
+   "location": "comment[ms min charge] rows 1-60",
+   "value": "2",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "'Charge states of 2-5 were targeted' (paper line 129; record dataProcessingProtocol).",
+   "locators": {
+    "paper": "line 129",
+    "pride": "dataProcessingProtocol"
+   }
+  },
+  {
+   "id": "charge-max",
+   "location": "comment[ms max charge] rows 1-60",
+   "value": "5",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Same sentence: charge states 2-5 were targeted.",
+   "locators": {
+    "paper": "line 129",
+    "pride": "dataProcessingProtocol"
+   }
+  },
+  {
+   "id": "chrom-duration",
+   "location": "comment[chromatography duration] rows 1-60",
+   "value": "7200 s",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "'a 120 min gradient from 5 to 37% buffer B' (paper line 128; record dataProcessingProtocol); 120 min = 7200 s.",
+   "locators": {
+    "paper": "line 128",
+    "pride": "dataProcessingProtocol"
+   }
+  },
+  {
+   "id": "precursor-tolerance",
+   "location": "comment[precursor mass tolerance] rows 1-60",
+   "value": "4.5 ppm",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Paper line 133: 'Standard MaxQuant settings for Orbitrap were used (e.g., peptide tolerance 20 ppm for first search and 4.5 for main search)'; the record's dataProcessingProtocol repeats it. The main-search precursor tolerance is 4.5 ppm (the first-search 20 ppm value is the calibration search, see uncertainties).",
+   "locators": {
+    "paper": "line 133",
+    "pride": "dataProcessingProtocol"
+   }
+  },
+  {
+   "id": "fragment-tolerance",
+   "location": "comment[fragment mass tolerance] rows 1-60",
+   "value": "20 ppm",
+   "source_ids": [
+    "mqpar"
+   ],
+   "evidence": "Deposited search parameter file txt/parameters.txt (MaxQuant 1.5.2.8): 'MS/MS tol. (FTMS) 20 ppm'. Neither the paper nor the record states a fragment tolerance, so the deposited parameter dump is the only source and its value is used as is.",
+   "locators": {
+    "mqpar": "parameters.txt, line 'MS/MS tol. (FTMS)'"
+   }
+  },
+  {
+   "id": "reduction",
+   "location": "comment[reduction reagent] rows 1-60",
+   "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "'The lysate was reduced using 5 mM tris(2-carboxyethyl)phosphine (TCEP) for 30 min at 37C' (record sampleProcessingProtocol; paper line 123).",
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "paper": "line 123"
+   }
+  },
+  {
+   "id": "alkylation",
+   "location": "comment[alkylation reagent] rows 1-60",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "'alkylated using 40 mM Iodacetamide for 45 min at 25C in the dark' (record sampleProcessingProtocol; paper line 123).",
+   "locators": {
+    "pride": "sampleProcessingProtocol",
+    "paper": "line 123"
+   }
+  },
+  {
+   "id": "mod-carbamidomethyl",
+   "location": "comment[modification parameters] (1 of 4) rows 1-60",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+   "source_ids": [
+    "mqpar",
+    "mqsummary",
+    "pride",
+    "paper"
+   ],
+   "evidence": "'Fixed modifications: Carbamidomethyl (C)' (txt/parameters.txt), 'Carbamidomethyl was defined as a fixed modification' (paper line 133), iodoacetamide alkylation of the lysates (record sampleProcessingProtocol) - all agree.",
+   "locators": {
+    "mqpar": "parameters.txt, 'Fixed modifications'",
+    "paper": "line 133",
+    "pride": "dataProcessingProtocol"
+   }
+  },
+  {
+   "id": "mod-oxidation",
+   "location": "comment[modification parameters] (2 of 4) rows 1-60",
+   "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "mqsummary",
+    "mqpar",
+    "paper"
+   ],
+   "evidence": "summary.txt variable modifications of every raw file: 'Acetyl (Protein N-term);Oxidation (M);Phospho (STY)'; paper line 133: 'Oxidation (M) as variable modifications'; parameters.txt lists Oxidation (M) in the site tables.",
+   "locators": {
+    "mqsummary": "summary.txt, column Variable modifications",
+    "paper": "line 133"
+   }
+  },
+  {
+   "id": "mod-phospho",
+   "location": "comment[modification parameters] (3 of 4) rows 1-60",
+   "value": "NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable",
+   "source_ids": [
+    "mqsummary",
+    "pride",
+    "paper"
+   ],
+   "evidence": "summary.txt of all 60 raw files lists Phospho (STY) as a variable modification and parameters.txt writes the Phospho(STY)Sites table; the record states 'Oxidation (M), and Phosphorylation (STY) as variable modifications'. The paper's library paragraph mentions only Carbamidomethyl and Oxidation, but its phosphopeptide library (30,969 precursors) requires phospho as a variable modification, so the search output and the record win.",
+   "locators": {
+    "mqsummary": "summary.txt, column Variable modifications",
+    "pride": "dataProcessingProtocol",
+    "paper": "line 133 (omits phospho)"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "paper",
+      "locator": "line 133",
+      "value": "only Carbamidomethyl (fixed) and Oxidation (M) (variable) are named"
+     },
+     {
+      "source_id": "mqsummary",
+      "locator": "summary.txt, Variable modifications",
+      "value": "Acetyl (Protein N-term);Oxidation (M);Phospho (STY)"
+     },
+     {
+      "source_id": "pride",
+      "locator": "dataProcessingProtocol",
+      "value": "Oxidation (M), and Phosphorylation (STY) as variable modifications"
+     }
+    ],
+    "chosen": "NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "only Carbamidomethyl (fixed) and Oxidation (M) (variable) are named"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "The deposited search output is per-run evidence of the parameters actually used; it lists Phospho (STY), the record states it, and the phosphopeptide library of the paper could not have been built without it. The paper's sentence is an incomplete summary of the search settings."
+   }
+  },
+  {
+   "id": "mod-acetyl",
+   "location": "comment[modification parameters] (4 of 4) rows 1-60",
+   "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+   "source_ids": [
+    "mqsummary"
+   ],
+   "evidence": "summary.txt of all 60 raw files lists 'Acetyl (Protein N-term)' among the variable modifications (a MaxQuant default that was left on); the paper and the record do not mention it, but the runs were searched with it, so it belongs to the annotation. PP=Protein N-term marks the protein N-terminus as the position.",
+   "locators": {
+    "mqsummary": "summary.txt, column Variable modifications"
+   }
+  },
+  {
+   "id": "sdrf-version",
+   "location": "comment[sdrf version] rows 1-60",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "SDRF 2.0.0 is declared, as the annotation rules require; the templates are the 2.0.0 ms-proteomics/sample-metadata/base core and human v1.1.0.",
+   "locators": {
+    "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml (ms-proteomics 2.0.0, human 1.1.0)"
+   }
+  },
+  {
+   "id": "sdrf-template",
+   "location": "comment[sdrf template] (2 columns) rows 1-60",
+   "value": "NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The dataset is a human MS proteomics study, so the ms-proteomics core template (2.0.0) and the human template (1.1.0) are declared.",
+   "locators": {
+    "spec": "templates.yaml"
+   }
+  },
+  {
+   "id": "annotation-tool",
+   "location": "comment[sdrf annotation tool] rows 1-60",
+   "value": "sdrf-tools v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The table was built and checked with the sdrf-tools of the sdrf_pipelines 2.0.0 environment (build, check, structure, reconcile, rules).",
+   "locators": {
+    "spec": "sdrf-tools build/structure/check/reconcile/rules (see PXD018862.validation.txt)"
+   }
+  }
+ ],
+ "limitations": [
+  "The community-repository lookup for an existing annotated SDRF did not complete (HTTP 403 rate limit; evidence/curated.txt), so no published SDRF was audited; the reannotation was requested by the user and the table was built from the deposit itself.",
+  "characteristics[organism part]: the deposit does not say which PDO line was derived from a liver metastasis (the paper used the liver-metastasis line CRC26LM, line 163/178); the annotated part 'colon' is the tissue of origin of the colorectal PDOs, and the metastatic origin of one line cannot be expressed in this column.",
+  "characteristics[age] and [sex]: no per-donor values are deposited; the paper describes the cohort only in aggregate (adult female or male patients, line 103) and its clinical table is a separate supplementary file, so both columns are 'not available' rather than a cohort-level value copied onto every line.",
+  "characteristics[biological replicate] is absent: the deposit states preparation replicates only for the PDO I4 series (NAME control_1/control_2, parents P_01-P_16) and one run per condition for I6-I11; writing 1 for the other lines would be a placeholder, so the replicate level is only visible in the source names (I4_control_1 vs I4_control_2). parse_sdrf therefore warns that the recommended column is missing.",
+  "The paper's MaxQuant paragraph (line 133) describes 54 injections and says 'two searches'/'four searches' inconsistently, while the record's dataProcessingProtocol describes 60 injections of unfractionated peptides; all 60 deposited runs are annotated, and the 54 may refer to the subset used for one library.",
+  "The paper describes six PDOs for the perturbation experiments (CRC02, CRC03, CRC04, CRC13, CRC26, CRC26LM), while the deposit groups the 60 runs into seven experiment identifiers (I4, I6-I11); the deposit gives no mapping from I4-I11 to the paper's CRC IDs.",
+  "characteristics[enrichment process] holds the ontology label 'immobilized metal affinity chromatography' (CHMO:0002255) for the TiO2-based phosphopeptide enrichment; the column's specification asks for a child of EFO:0009090 'enrichment process', but EFO:0009090 has no descendants in OLS (checked), so no value can satisfy that constraint and the closest existing term is used.",
+  "comment[precursor mass tolerance]: only the main-search value (4.5 ppm) is annotated; the first search used 20 ppm. The deposited parameters.txt does not repeat the peptide tolerance, so no deposited search parameter file confirms either value (the manuscript and the record both state the sentence).",
+  "The IKKi treatment is the deposit's label for the I4 series only; the paper's inhibitor panel lists no IKK inhibitor. parse_sdrf validate-sdrf warns that 'IKKi' is an exact synonym of NCIT:C147988 'IKBKE wt Allele'; the OLS lookup shows that is a gene label, not a compound, so the treatment label is kept.",
+  "The sample list gives aschaefe_D1908_229 the parent 'PB_I7_P_01_02' although its experiment value is I8 (a deposit typo); the organoid group of that run was taken from the experiment column (I8), consistent with the other I8 rows and with MaxQuant summary.txt.",
+  "parse_sdrf validate-sdrf also warns that the treatment values (TNFalpha, TBKi, PI3Ki, TAKi, mTORi, BRAFi, MEKi) are not NCIT/EFO terms; they are the deposited perturbation labels (drug targets), and no ontology class exists for these inhibitor labels.",
+  "parse_sdrf convert-openms succeeds with one warning: the Acetyl modification carries PP=Protein N-term and no TA=, which the format rules prescribe for a protein N-terminal modification; the converter sets the terminus itself."
+ ],
+ "uncertainties": [
+  {
+   "column": "characteristics[individual]",
+   "reason": "I4/I6-I11 are the deposit's experiment identifiers; which of them is CRC02, CRC03, CRC04, CRC13, CRC26 or CRC26LM (and which is the liver metastasis) is not stated in the deposit.",
+   "candidate_sources": [
+    "Supplementary Table S1 of the paper (clinical information per PDO)",
+    "data repository 10.5281/zenodo.7015015 (processed data of the paper)",
+    "code repository github.com/icbi-lab/plattner_2023 (sample sheet)"
+   ]
+  },
+  {
+   "column": "characteristics[biological replicate]",
+   "reason": "Only the I4 series names two preparation replicates per condition; whether the I6-I11 conditions were prepared in duplicate (the paper's methods say perturbation samples were prepared in duplicates) and only one run deposited, or single, cannot be decided from the deposit.",
+   "candidate_sources": [
+    "data repository 10.5281/zenodo.7015015",
+    "code repository github.com/icbi-lab/plattner_2023"
+   ]
+  },
+  {
+   "column": "comment[precursor mass tolerance]",
+   "reason": "The manuscript and the record give a first-search tolerance (20 ppm) and a main-search tolerance (4.5 ppm); only the main search value is annotated, as the standard precursor tolerance of the search.",
+   "candidate_sources": [
+    "mqpar.xml inside the deposited andromeda.zip (13.5 GB, not downloaded)",
+    "txt/parameters.txt (does not repeat the peptide tolerance)"
+   ]
+  },
+  {
+   "column": "characteristics[treatment]",
+   "reason": "For the I4 series the deposit lists an IKK inhibitor that the paper's inhibitor panel does not describe; the drug behind 'IKKi' (and whether TNFalpha runs with/without an inhibitor) is only named for the other inhibitors in the paper.",
+   "candidate_sources": [
+    "code repository github.com/icbi-lab/plattner_2023",
+    "Supplementary Table of the paper describing the inhibitor panel"
+   ]
+  },
+  {
+   "column": "characteristics[enrichment process]",
+   "reason": "TiO2 enrichment is a metal-oxide affinity method; the column's allowed ontology (children of EFO:0009090) has no term for it, so the value is the closest existing label rather than a specific child term.",
+   "candidate_sources": [
+    "OLS: EFO:0009090 children (none)",
+    "OLS: CHMO:0002255 / NCIT:C161793"
+   ]
+  }
+ ]
+}

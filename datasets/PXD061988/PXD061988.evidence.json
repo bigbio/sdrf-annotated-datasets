@@ -1,0 +1,626 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD061988.sdrf.tsv",
+  "dataset": "PXD061988",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD061988 (local copy evidence/pride.json)"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD061988/files?pageSize=100&page=0 (local copy evidence/files.json)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "Haque PS et al., Cancer Lett 2025;635:218104, PMID 41167580, doi:10.1016/j.canlet.2025.218104, PMC12673786 - full text of the author manuscript fetched with NCBI efetch (Europe PMC holds no open-access XML for this PMCID); local copy evidence/manuscript.txt"
+    },
+    {
+      "id": "search-human",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD061988/Human_combined.prot.xml (local copy evidence/Human_combined.prot.xml)"
+    },
+    {
+      "id": "search-fusion",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/11/PXD061988/ATheiss_2019_combined.prot.xml (local copy evidence/ATheiss_2019_combined.prot.xml)"
+    },
+    {
+      "id": "raw-qc",
+      "kind": "raw-file",
+      "location": "PXD061988.sheet.md, section 'Raw-file QC (prideQC)': instrument model, dissociation method and collision energy read from the headers of the six deposited RAW files by prideQC (basis raw)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4, queried with `sdrf-tools ols` (UBERON, MS, PRIDE, HANCESTRO, UNIMOD); offline table /opt/sdrf-skills/spec/sdrf-proteomics/TERMS.tsv"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (SDRF-Proteomics specification 2.0.0; templates base 2.0.0, sample-metadata 2.0.0, ms-proteomics 2.0.0, human 1.1.0)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c-sample-type",
+      "location": "characteristics[sample type] rows 1-6",
+      "value": "study sample",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "All six runs are study samples: extracellular vesicles isolated from human visceral adipose tissue of non-obese and obese donors, the material the study compares. Neither the record nor the paper declares a control, blank, calibration, single-cell, multiplexed or environmental sample.",
+      "locators": {
+        "paper": "Methods, 'Mass spectrometry and proteomic analysis': 'Isolated EVs from VAT-CM of 3 non-obese (BMI<30) and 3 obese (BMI>30) patients'",
+        "pride": "projectDescription: 'we characterized human VAT-derived non-obese (N-OB) and obese (OB) EVs'"
+      }
+    },
+    {
+      "id": "c-organism",
+      "location": "characteristics[organism] rows 1-6",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "paper",
+        "search-human",
+        "search-fusion"
+      ],
+      "evidence": "PRIDE organisms = NEWT:9606 Homo sapiens (human); the paper works on human VAT donors (Table 1 patient demographics) and human CRC cell lines; both deposited search results were run against human protein databases (Human_combined.prot.xml: 2021_10_07_Homo_sapiens_reviewed.fasta; ATheiss_2019_combined.prot.xml: 2023_Apr24_Human_SwissProt.fasta), i.e. all six runs are human samples.",
+      "locators": {
+        "pride": "organisms[0] = NEWT:9606",
+        "paper": "Methods, 'Human adipose tissue and EV isolation'",
+        "search-human": "protein_summary_header/@reference_database",
+        "search-fusion": "protein_summary_header/@reference_database"
+      }
+    },
+    {
+      "id": "c-organism-part",
+      "location": "characteristics[organism part] rows 1-6",
+      "value": "visceral abdominal adipose tissue",
+      "source_ids": [
+        "paper",
+        "pride",
+        "ols"
+      ],
+      "evidence": "The paper isolates EV from human visceral adipose tissue (VAT) taken from around the abdominal organs; UBERON:0014454 is the ontology term for that tissue (label 'visceral abdominal adipose tissue'; no UBERON term is labelled exactly 'visceral adipose tissue'). The PRIDE structured field says 'cell suspension culture', which is not an organism part and is rejected in favour of the paper. `sdrf-tools reconcile` reports organism_part_contradicted on this dataset for any declared value, because its _TITLE_TISSUE heuristic fires on the title phrase 'visceral adipose' and does not compare it with the declared value (it emits the same finding when the SDRF says 'adipose tissue'); the value is kept.",
+      "locators": {
+        "paper": "Methods, 'Human adipose tissue and EV isolation': 'Fresh VAT was obtained from patients with obesity (BMI>30) or non-obese (BMI<30)'; Results: 'we obtained human VAT surrounding the abdominal organs'",
+        "pride": "title: 'Proteomics on human visceral adipose tissue derived extracellular vesicles'; sampleAttributes organismPart = BTO:0000221 cell suspension culture (rejected)",
+        "ols": "UBERON:0014454 visceral abdominal adipose tissue"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "title and Methods",
+            "value": "visceral adipose tissue"
+          },
+          {
+            "source_id": "pride",
+            "locator": "sampleAttributes/organismParts",
+            "value": "cell suspension culture"
+          }
+        ],
+        "chosen": "visceral abdominal adipose tissue",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "cell suspension culture"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "For the sample class the publication and the deposited run/sample names outrank the submitter dropdown; 'cell suspension culture' is a culture vessel, not the tissue the EVs were isolated from."
+      }
+    },
+    {
+      "id": "c-disease",
+      "location": "characteristics[disease] rows 1-6",
+      "value": "not available",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "No source gives a diagnosis for the VAT donors. Table 1 of the paper lists only BMI, age, sex and race per patient; the colon-cancer annotation in the PRIDE record is the project-level disease of the CRC cell-line/in vivo work (HCT-116, HT-29, Apcmin/+ mice), not a diagnosis of the EV donor patients, so it is not broadcast onto these rows.",
+      "locators": {
+        "paper": "Table 1 'Demographics of patients' (BMI, age, sex, race only); 'Human adipose tissue and EV isolation' (no diagnosis)",
+        "pride": "diseases = DOID:219 Colon cancer"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "diseases / sampleAttributes disease",
+            "value": "Colon cancer (DOID:219)"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Table 1 and Methods, 'Human adipose tissue and EV isolation'",
+            "value": "no donor diagnosis stated (BMI, age, sex, race only)"
+          }
+        ],
+        "chosen": "not available",
+        "rule": "sample",
+        "status": "unresolved",
+        "note": "The record's disease is a project-level tag for the CRC model used in vitro/in vivo, not a diagnosis of the adipose-tissue donors; a per-sample diagnosis would need the clinical record, which is not deposited."
+      }
+    },
+    {
+      "id": "c-age",
+      "location": "characteristics[age] rows 1-6",
+      "value": "48Y, 53Y, 63Y, 26Y, 33Y, 54Y",
+      "source_ids": [
+        "paper",
+        "pride-files"
+      ],
+      "evidence": "Table 1 gives age per patient, and each run name carries the donor's BMI, which identifies the row of Table 1: BMI 24.5 = 48 Y, 26.6 = 53 Y, 27.3 = 57 Y (not deposited), 28.3 = 63 Y (non-obese); 45 = 26 Y, 46 = 33 Y, 48 = 54 Y (obese). Run names: Fusion_..._S24-5 -> 24.5 (row 1), QEHF_..._HVNO26_6 -> 26.6 (row 2), QEHF_..._HVNO28_3 -> 28.3 (row 3), QEHF_..._HVOb45 -> 45 (row 4), QEHF_..._HVOb46 -> 46 (row 5), Fusion_..._S48 -> 48 (row 6). Each of these BMI values occurs exactly once in Table 1.",
+      "locators": {
+        "paper": "Table 1: 24.5/48/M/Caucasian, 26.6/53/M/Caucasian, 28.3/63/F/Caucasian, 45/26/M/African American, 46/33/F/Caucasian, 48/54/M/Caucasian",
+        "pride-files": "file names S24-5, HVNO26_6, HVNO28_3, HVOb45, HVOb46, S48"
+      }
+    },
+    {
+      "id": "c-sex",
+      "location": "characteristics[sex] rows 1-6",
+      "value": "male, male, female, male, female, male",
+      "source_ids": [
+        "paper",
+        "pride-files"
+      ],
+      "evidence": "Table 1 sex per patient, matched to runs through the BMI token in the run names (24.5 M, 26.6 M, 28.3 F, 45 M, 46 F, 48 M).",
+      "locators": {
+        "paper": "Table 1 sex column",
+        "pride-files": "file names carry the donor BMI"
+      }
+    },
+    {
+      "id": "c-ancestry-european",
+      "location": "characteristics[ancestry category] rows 1-3, 5-6",
+      "value": "European ancestry",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "Table 1 race 'Caucasian' for patients with BMI 24.5, 26.6, 28.3, 46 and 48; HANCESTRO:0005 is labelled 'European ancestry'. Written as the bare HANCESTRO label.",
+      "locators": {
+        "paper": "Table 1 race column: Caucasian",
+        "ols": "HANCESTRO:0005 European ancestry"
+      }
+    },
+    {
+      "id": "c-ancestry-african-american",
+      "location": "characteristics[ancestry category] row 4",
+      "value": "African American or Afro-Caribbean ancestry",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "Table 1 gives race 'African American' for the patient with BMI 45, which is run QEHF_20220826_Haque_HVOb45.raw; HANCESTRO:0016 is labelled 'African American or Afro-Caribbean ancestry'.",
+      "locators": {
+        "paper": "Table 1 race column: African American (BMI 45)",
+        "ols": "HANCESTRO:0016 African American or Afro-Caribbean ancestry"
+      }
+    },
+    {
+      "id": "c-biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-6",
+      "value": "1, 2, 3 in each obesity group",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The human EV proteomics was run in biological triplicate per group: 'biological replicate, n = 3/group' (Fig. 2A legend) and 3 non-obese + 3 obese donors. The six deposited runs are those six donors (three non-obese: BMI 24.5, 26.6, 28.3; three obese: 45, 46, 48); replicate numbers are assigned in ascending BMI order within each group.",
+      "locators": {
+        "paper": "Fig. 2 legend: 'biological replicate, n = 3/group'; Methods 'Mass spectrometry and proteomic analysis'"
+      }
+    },
+    {
+      "id": "c-factor-non-obese",
+      "location": "factor value[obesity] rows 1-3",
+      "value": "non-obese",
+      "source_ids": [
+        "paper",
+        "pride-files"
+      ],
+      "evidence": "The compared variable is donor obesity. Rows 1-3 carry the non-obese donors: run names encode BMI 24.5 (Fusion_..._S24-5), 26.6 (HVNO26_6) and 28.3 (HVNO28_3), all below the paper's BMI<30 cut-off; the paper calls this group N-OB / non-obese.",
+      "locators": {
+        "paper": "Results: 'we obtained human VAT surrounding the abdominal organs from non-obese (BMI<30) patients and patients with obesity (BMI>30)'",
+        "pride-files": "run names HVNO26_6 (26.6), HVNO28_3 (28.3), S24-5 (24.5)"
+      }
+    },
+    {
+      "id": "c-factor-obese",
+      "location": "factor value[obesity] rows 4-6",
+      "value": "obese",
+      "source_ids": [
+        "paper",
+        "pride-files"
+      ],
+      "evidence": "Rows 4-6 carry the obese donors: run names encode BMI 45 (HVOb45), 46 (HVOb46) and 48 (Fusion_..._S48), all above the paper's BMI>30 cut-off; the paper calls this group OB / obese.",
+      "locators": {
+        "paper": "Results: 'patients with obesity (BMI>30)'",
+        "pride-files": "run names HVOb45 (45), HVOb46 (46), S48 (48)"
+      }
+    },
+    {
+      "id": "c-data-file",
+      "location": "comment[data file] rows 1-6",
+      "value": "the six deposited RAW file names",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "The deposit holds exactly the six raw files listed here (files.json 'files'); the two .prot.xml search results are not runs and get no row.",
+      "locators": {
+        "pride-files": "fileName of the six RAW entries"
+      }
+    },
+    {
+      "id": "c-assay-name",
+      "location": "assay name rows 1-6",
+      "value": "file stem of comment[data file]",
+      "source_ids": [
+        "pride-files",
+        "spec"
+      ],
+      "evidence": "One injection per sample and no multiplexing, so the assay name is the deposited file stem, as `sdrf-tools build` assigns it.",
+      "locators": {
+        "pride-files": "file names",
+        "spec": "ms-proteomics template, assay name"
+      }
+    },
+    {
+      "id": "c-instrument-qehf",
+      "location": "comment[instrument] rows 2-5",
+      "value": "NT=Q Exactive HF;AC=MS:1002523",
+      "source_ids": [
+        "raw-qc",
+        "paper",
+        "pride"
+      ],
+      "evidence": "All three sources agree for the four 2022 runs: the RAW headers report a Q Exactive HF Orbitrap (prideQC, 4/6 runs), the Methods state 'an Easy nLC 1000 instrument coupled to a Q Exactive HF Mass Spectrometer', and the PRIDE instruments field is MS:1002523 Q Exactive HF.",
+      "locators": {
+        "raw-qc": "instrument model 'Q Exactive HF Orbitrap', 4/6 runs, observed",
+        "paper": "Methods, LC-MS/MS: 'coupled to a Q Exactive HF Mass Spectrometer'",
+        "pride": "instruments[0] = MS:1002523 Q Exactive HF"
+      }
+    },
+    {
+      "id": "c-instrument-fusion",
+      "location": "comment[instrument] rows 1 and 6",
+      "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+      "source_ids": [
+        "raw-qc",
+        "pride",
+        "paper"
+      ],
+      "evidence": "The RAW headers of the two 2019 runs report an Orbitrap Fusion Lumos (prideQC, 2/6 runs), while the PRIDE record and the Methods mention only the Q Exactive HF. The observed value wins for the acquisition class.",
+      "locators": {
+        "raw-qc": "instrument model 'Orbitrap Fusion Lumos', 2/6 runs, observed",
+        "pride": "instruments = MS:1002523 Q Exactive HF only",
+        "paper": "Methods, LC-MS/MS (Q Exactive HF only)"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw-qc",
+            "locator": "RAW header of Fusion_20191213_ATheiss_exosome_S24-5.raw and ..._S48.raw",
+            "value": "Orbitrap Fusion Lumos"
+          },
+          {
+            "source_id": "pride",
+            "locator": "instruments",
+            "value": "Q Exactive HF"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, LC-MS/MS",
+            "value": "Q Exactive HF"
+          }
+        ],
+        "chosen": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Q Exactive HF"
+          },
+          {
+            "source_id": "paper",
+            "value": "Q Exactive HF"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "For the acquisition class the header of the deposited RAW file outranks the record and the Methods; the paper describes only the 2022 Q Exactive HF batch and cannot account for the 2019 Fusion runs, which is the disagreement recorded here."
+      }
+    },
+    {
+      "id": "c-dissociation-hcd",
+      "location": "comment[dissociation method] rows 2-5",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw-qc"
+      ],
+      "evidence": "The instrument method embedded in the four 2022 RAW files specifies beam-type collision-induced dissociation (HCD) for MS2; the publication states no activation method.",
+      "locators": {
+        "raw-qc": "dissociation 'beam-type collision-induced dissociation (MS:1000422)', 4/6 runs, observed"
+      }
+    },
+    {
+      "id": "c-dissociation-cid",
+      "location": "comment[dissociation method] rows 1 and 6",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": [
+        "raw-qc"
+      ],
+      "evidence": "The instrument method embedded in the two 2019 Fusion RAW files specifies resonance CID for MS2; the publication states no activation method.",
+      "locators": {
+        "raw-qc": "dissociation 'collision-induced dissociation (MS:1000133)', 2/6 runs, observed"
+      }
+    },
+    {
+      "id": "c-collision-energy-qehf",
+      "location": "comment[collision energy] rows 2-5",
+      "value": "30 eV",
+      "source_ids": [
+        "raw-qc"
+      ],
+      "evidence": "Collision energy observed in the instrument method of the four 2022 RAW files (prideQC); the publication gives no collision energy.",
+      "locators": {
+        "raw-qc": "collision energy '30 eV', 4/6 runs, observed"
+      }
+    },
+    {
+      "id": "c-collision-energy-fusion",
+      "location": "comment[collision energy] rows 1 and 6",
+      "value": "35 eV",
+      "source_ids": [
+        "raw-qc"
+      ],
+      "evidence": "Collision energy observed in the instrument method of the two 2019 Fusion RAW files (prideQC); the publication gives no collision energy.",
+      "locators": {
+        "raw-qc": "collision energy '35 eV', 2/6 runs, observed"
+      }
+    },
+    {
+      "id": "c-acquisition-date-qehf",
+      "location": "comment[acquisition date] rows 2-5",
+      "value": "2022-08-26",
+      "source_ids": [
+        "pride-files",
+        "search-human"
+      ],
+      "evidence": "Date token of the four deposited run names (QEHF_20220826_...) and of the search batch path in Human_combined.prot.xml ('20220826__QEHF_PHaque').",
+      "locators": {
+        "pride-files": "file names QEHF_20220826_Haque_*",
+        "search-human": "source_files path 'D:\\Data\\Anthony\\20220826__QEHF_PHaque\\Human\\...'"
+      }
+    },
+    {
+      "id": "c-acquisition-date-fusion",
+      "location": "comment[acquisition date] rows 1 and 6",
+      "value": "2019-12-13",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "Date token of the two deposited run names (Fusion_20191213_ATheiss_exosome_...).",
+      "locators": {
+        "pride-files": "file names Fusion_20191213_*"
+      }
+    },
+    {
+      "id": "c-acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-6",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "paper",
+        "pride",
+        "raw-qc"
+      ],
+      "evidence": "Methods: 'The mass spectrometer was operated in data-dependent acquisition (DDA) mode with the top 15 most abundant precursors being selected for MS/MS analysis'; the PRIDE experimentTypes field says Data-dependent acquisition; the RAW-file QC infers DDA for 6/6 runs.",
+      "locators": {
+        "paper": "Methods, LC-MS/MS",
+        "pride": "experimentTypes PRIDE:0000627",
+        "raw-qc": "acquisition method 'Data-dependent acquisition', 6/6 runs, inferred"
+      }
+    },
+    {
+      "id": "c-cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-6",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "paper",
+        "pride",
+        "search-human",
+        "search-fusion"
+      ],
+      "evidence": "One protease only, trypsin: the FASP protocol digests overnight with trypsin (enzyme:substrate 1:50); the PRIDE sampleProcessingProtocol says the same; both deposited search results declare sample_enzyme=\"trypsin\".",
+      "locators": {
+        "paper": "Methods, 'Mass spectrometry and proteomic analysis'",
+        "pride": "sampleProcessingProtocol",
+        "search-human": "protein_summary_header/@sample_enzyme",
+        "search-fusion": "protein_summary_header/@sample_enzyme"
+      }
+    },
+    {
+      "id": "c-label",
+      "location": "comment[label] rows 1-6",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "raw-qc",
+        "paper"
+      ],
+      "evidence": "The record's quantification method is TIC (no isobaric or SILAC reagent), the paper describes no labelling step, and PRIDE QC found no reporter-ion signal in any of the six runs (TMT6/10/11, TMTpro16/18 checked).",
+      "locators": {
+        "pride": "quantificationMethods = PRIDE:0000323 TIC",
+        "raw-qc": "Experimental design hints: 'No reporter-ion signal in any of 6 runs'",
+        "paper": "Methods, FASP digestion and LC-MS/MS (no labelling)"
+      }
+    },
+    {
+      "id": "c-precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-6",
+      "value": "10 ppm",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "The search setting is stated: 'The precursor-ion mass tolerance and fragment-ion mass tolerance were set to 10 ppm and .2 Da, respectively'. The QC-derived 2.9 ppm is the measured mass error, not the search tolerance, and is not written.",
+      "locators": {
+        "paper": "Methods, 'Mass spectrometry and proteomic analysis' (FragPipe paragraph)",
+        "pride": "dataProcessingProtocol: 'The precursor-ion mass tolerance and fragment-ion mass tolerance were set to 10 ppm and .2 Da, respectively'"
+      }
+    },
+    {
+      "id": "c-fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-6",
+      "value": "0.2 Da",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Same sentence: fragment-ion mass tolerance .2 Da (FragPipe). The QC-derived 17 ppm / 0.43 Da are measured mass errors, not search tolerances.",
+      "locators": {
+        "paper": "Methods, 'Mass spectrometry and proteomic analysis'",
+        "pride": "dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "c-mod-carbamidomethyl",
+      "location": "comment[modification parameters] rows 1-6 (first value)",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Fixed modification carbamidomethyl on cysteine, from the alkylation with 50 mM 2-chloroacetamide in the FASP protocol and the search setting 'Fixed modifications were set as carbamidomethyl (C)'.",
+      "locators": {
+        "paper": "Methods, 'Mass spectrometry and proteomic analysis'",
+        "pride": "dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "c-mod-oxidation",
+      "location": "comment[modification parameters] rows 1-6 (second value)",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Variable modification oxidation on methionine: 'variable modifications were set as oxidation (M)'. No other modification is named in the manuscript, the record or the deposited search results (a FragPipe parameter file was not deposited).",
+      "locators": {
+        "paper": "Methods, 'Mass spectrometry and proteomic analysis'",
+        "pride": "dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "c-reduction-reagent",
+      "location": "comment[reduction reagent] rows 1-6",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+      "source_ids": [
+        "paper",
+        "pride",
+        "ols"
+      ],
+      "evidence": "The FASP protocol reduces with 5 mM tris(2-carboxyethyl)phosphine; PRIDE:0000609 carries exactly that name ('Tris(2-carboxyethyl)phosphine (TCEP)' in the PRIDE ontology, resolved with `sdrf-tools ols`). `parse_sdrf validate-sdrf` warns that its pride;ms ontology list does not contain PRIDE:0000609 - a gap in the validator's cache, not a wrong accession.",
+      "locators": {
+        "paper": "Methods, 'Mass spectrometry and proteomic analysis': 'Samples were reduced with 5mM tris(2-carboxyethyl)phosphine'",
+        "pride": "sampleProcessingProtocol",
+        "ols": "PRIDE:0000609 Tris(2-carboxyethyl)phosphine (TCEP)"
+      }
+    },
+    {
+      "id": "c-fraction",
+      "location": "comment[fraction identifier] rows 1-6",
+      "value": "1",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "No fractionation: one injection per sample ('Peptides were loaded on a C18 column ... separated at a flow rate of 0.4 ul/min'), one RAW file per donor, no fraction numbers in the run names or the deposit.",
+      "locators": {
+        "paper": "Methods, LC-MS/MS"
+      }
+    },
+    {
+      "id": "c-sdrf-version",
+      "location": "comment[sdrf version] rows 1-6",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The SDRF-Proteomics specification at /opt/sdrf-skills/spec/sdrf-proteomics declares ':spec-version: 2.0.0'; the core templates base, sample-metadata and ms-proteomics are at their latest version 2.0.0 and the organism template human stays at its released 1.1.0.",
+      "locators": {
+        "spec": "README.adoc ':spec-version: 2.0.0'; sdrf-templates/templates.yaml"
+      }
+    },
+    {
+      "id": "c-sdrf-template",
+      "location": "comment[sdrf template] rows 1-6",
+      "value": "NT=base;VV=v2.0.0, NT=sample-metadata;VV=v2.0.0, NT=ms-proteomics;VV=v2.0.0, NT=human;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "MS-based bottom-up proteomics of human tissue samples: ms-proteomics (technology) + human (organism) on the core base and sample-metadata layers. No DIA, cell-line, single-cell, crosslinking, top-down or targeted template applies, and no patient diagnosis is annotated, so clinical/oncology metadata was not added.",
+      "locators": {
+        "spec": "templates.yaml; `sdrf-tools contract -t base@2.0.0 -t sample-metadata@2.0.0 -t ms-proteomics@2.0.0 -t human@1.1.0`"
+      }
+    },
+    {
+      "id": "c-technology-type",
+      "location": "technology type rows 1-6",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec",
+        "pride"
+      ],
+      "evidence": "Filled by `sdrf-tools build` from the ms-proteomics template; the record's experimentTypes are Bottom-up proteomics and Data-dependent acquisition.",
+      "locators": {
+        "spec": "ms-proteomics template",
+        "pride": "experimentTypes PRIDE:0000428, PRIDE:0000627"
+      }
+    },
+    {
+      "id": "c-annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-6",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The SDRF was written by `sdrf-tools build` (sdrf-skills bundle, version 0.1.0) from samples.tsv, technical.tsv and runs.tsv, then validated.",
+      "locators": {
+        "spec": "sdrf-tools contract format for comment[sdrf annotation tool]"
+      }
+    }
+  ],
+  "limitations": [
+    "The publication's supplementary files (Table S1-S4, supplementary figures) could not be obtained: the PMC record PMC12673786 is an author manuscript that is not open access, Europe PMC returned 'Article ... is not open access' for fullTextXML and supplementaryFiles, and the pmc.ncbi.nlm.nih.gov/bin/ downloads returned an HTML interstitial. The run-to-donor assignment therefore rests on the BMI token in the run names plus Table 1 of the main text.",
+    "The deposit's dataProcessingProtocol and the paper Methods say the spectra were searched against the UniProt MOUSE proteome (UP000000589), but both deposited search results name human databases (Human_combined.prot.xml: 2021_10_07_Homo_sapiens_reviewed.fasta.fas; ATheiss_2019_combined.prot.xml: 2023_Apr24_Human_SwissProt.fasta.fas). No SDRF column carries the database, so the disagreement is recorded here only; it does not change the sample organism, which all sources and the run names support as human.",
+    "A FragPipe/MSFragger parameter file was not deposited, so the modification list, enzyme specificity and tolerances come from the manuscript and the PRIDE protocols; the deposited .prot.xml files carry no modification or tolerance fields.",
+    "No fractionation, labelling or spike-in is described anywhere, so no labelling channel, fractionation method or spiked-compound column was written.",
+    "comment[number of missed cleavages] (two missed tryptic cleavages are stated in the manuscript) is not a column of the 2.0.0 templates, so it could not be recorded in the SDRF.",
+    "parse_sdrf validate-sdrf warns that PRIDE:0000609 (Tris(2-carboxyethyl)phosphine (TCEP), comment[reduction reagent]) is not found in its pride;ms ontology list. The accession exists in the PRIDE ontology (`sdrf-tools ols` resolves it) and was kept; the warning is a gap in the validator's cache.",
+    "`sdrf-tools reconcile` reports BLOCKER organism_part_contradicted for characteristics[organism part] on this dataset whatever the declared value: its title heuristic fires on the phrase 'visceral adipose' and never compares it with the declaration (verified by re-running reconcile on a copy whose organism part is 'adipose tissue', which yields the same finding). UBERON:0014454 'visceral abdominal adipose tissue' is kept as the tissue the title and Methods name.",
+    "comment[alkylation reagent] was not written: the protocol alkylates with 50 mM 2-chloroacetamide, but no PRIDE or PSI-MS accession exists for that reagent (only ChEBI:234507/NCIT:C161899), and the column's ontology is PRIDE/MS; the alkylation is still recorded through the fixed Carbamidomethyl modification.",
+    "The community corpus could not be enumerated before annotating (github.com API rate limit for this host); a raw.githubusercontent.com probe of annotated-projects/PXD061988/PXD061988.sdrf.tsv returned 404 on both master and main, so this is treated as a new annotation for a dataset published in 2026."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[age]",
+      "reason": "Age (and sex/ancestry) per run is taken from Table 1 by matching the donor BMI token in the run name (S24-5=24.5, HVNO26_6=26.6, HVNO28_3=28.3, HVOb45=45, HVOb46=46, S48=48). Each BMI occurs once in Table 1, but the deposit itself has no sample sheet that states the patient for a run.",
+      "candidate_sources": "a deposited sample/design sheet or the study's Table S1-S4 (not obtainable: PMC author manuscript, not open access)"
+    },
+    {
+      "column": "factor value[obesity]",
+      "reason": "The two 2019 Orbitrap Fusion Lumos runs (Fusion_20191213_ATheiss_exosome_S24-5 and _S48) are assigned to the non-obese and obese groups through the BMI token in their names and the paper's n=3/group design; they were acquired and searched in a separate batch from the four 2022 Q Exactive HF runs, which also makes batch and group partly confounded.",
+      "candidate_sources": "the study's supplementary proteomics tables (Table S1-S4) or the corresponding author's sample sheet; not deposited"
+    },
+    {
+      "column": "comment[instrument]",
+      "reason": "The PRIDE record and the Methods name only the Q Exactive HF, while the RAW headers of the two 2019 runs report an Orbitrap Fusion Lumos. The observed header value is written, but why two instruments were used for one comparison is not explained by any source.",
+      "candidate_sources": "the 2019 raw-file headers (already used) and the Mass Spectrometry Shared Resource records; the publication's supplementary methods"
+    }
+  ]
+}

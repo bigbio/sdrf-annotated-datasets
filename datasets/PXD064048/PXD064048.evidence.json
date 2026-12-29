@@ -1,0 +1,621 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD064048.sdrf.tsv",
+ "dataset": "PXD064048",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "evidence/pride.json (PRIDE project PXD064048, https://www.ebi.ac.uk/pride/archive/projects/PXD064048)"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "evidence/files.json (PRIDE file list of PXD064048, https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/07/PXD064048/)"
+  },
+  {
+   "id": "manuscript",
+   "kind": "publication",
+   "location": "evidence/manuscript.txt (Ceroni et al., Communications Biology, doi:10.1038/s42003-025-08460-7, Europe PMC PMC12238561, PMID 40629168)"
+  },
+  {
+   "id": "suppl-table1",
+   "kind": "supplementary",
+   "location": "evidence/supplement/42003_2025_8460_MOESM2_ESM.xlsx, sheet 'Supplementary Table 1.' (sample table: compound, concentration, incubation time, sample name)"
+  },
+  {
+   "id": "suppl-scaffold",
+   "kind": "supplementary",
+   "location": "evidence/supplement/42003_2025_8460_MOESM2_ESM.xlsx, per-sample sheets 'IDs S01_LF_C1_3h' ... 'IDs S33_SFD_C2_24h' (Scaffold 5.0.0 export of the Mascot 2.8.2 search parameters)"
+  },
+  {
+   "id": "prefill-raw",
+   "kind": "raw-file",
+   "location": "PXD064048.prefill.json, dissociation_method (instrument method embedded in S28_OPN_C2_24h.raw and S33_SFD_C2_24h.raw) and files.run_files"
+  },
+  {
+   "id": "qc",
+   "kind": "raw-file",
+   "location": "PXD064048.sheet.md, section 'Raw-file QC (prideQC)' (33 raw files read by prideQC)"
+  },
+  {
+   "id": "spec",
+   "kind": "specification",
+   "location": "/opt/sdrf-skills/spec/sdrf-proteomics (SDRF-Proteomics v2.0.0, sdrf-templates/templates.yaml)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "source-name",
+   "location": "source name rows 1-33",
+   "value": "the deposited run stem, e.g. S01_LF_C1_3h",
+   "source_ids": [
+    "files",
+    "suppl-table1"
+   ],
+   "evidence": "files.json lists the 33 deposited raw files S01_LF_C1_3h.raw ... S33_SFD_C2_24h.raw; Supplementary Table 1 gives the matching sample names (S1_LF_C1_3h ... S33_SFD_C2_24h). Each source name is one run of one sample, so the file stem is used unchanged.",
+   "locators": {
+    "files": "files[].name",
+    "suppl-table1": "sheet 'Supplementary Table 1.' column 'Sample Name', rows 2-34"
+   }
+  },
+  {
+   "id": "sample-type",
+   "location": "characteristics[sample type] rows 1-33",
+   "value": "study sample",
+   "source_ids": [
+    "manuscript",
+    "suppl-table1"
+   ],
+   "evidence": "Every run is an arm of the designed organoid-uptake experiment: 'Total spectral count of lactoferrin (LF) peptides detected by LC-MS/MS in organoid lysates following 3, 8, and 24 h of treatment with LF, SC, and CC at two concentrations (0.2 and 1.0 mg/mL). S.F.D. controls are shown for comparison.' The untreated and S.F.D. runs are design arms of the same experiment, not separate repository controls, so the default child of sample type is kept for all rows.",
+   "locators": {
+    "manuscript": "Results > Impact of LF, OPN, and their complexes (SC and CC) on apical-out organoids, Fig. 2 caption d",
+    "suppl-table1": "sheet 'Supplementary Table 1.' rows 2-34"
+   }
+  },
+  {
+   "id": "organism",
+   "location": "characteristics[organism] rows 1-33",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "manuscript"
+   ],
+   "evidence": "The samples are lysates of human small intestinal organoids: 'Human small intestinal organoids were harvested from Matrigel(TM) and dissociated into single cells using TrypLE' and 'Both bovine LF and OPN, along with over 3000 human proteins (derived from the human organoid source), were identified in the samples'. The deposit additionally lists Bos taurus because the bovine LF (P24627) and OPN (P31096) sequences were added to the human SwissProt database and the bovine treatment proteins are detected in the lysates; that is the origin of the bovine proteins in the sample, not a second sample organism.",
+   "locators": {
+    "pride": "organisms[], sampleAttributes[key=organism]",
+    "manuscript": "Methods > Human organoid culture in the microarrayed Gri3D(R) platform; Results > Impact of LF, OPN, and their complexes"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "pride",
+      "locator": "organisms[]",
+      "value": "Homo sapiens (human)"
+     },
+     {
+      "source_id": "pride",
+      "locator": "organisms[]",
+      "value": "Bos taurus (bovine)"
+     },
+     {
+      "source_id": "manuscript",
+      "locator": "Methods > Sample collection, tissue processing, and crypt extraction",
+      "value": "Homo sapiens"
+     }
+    ],
+    "chosen": "Homo sapiens",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "Bos taurus (bovine)"
+     }
+    ],
+    "rule": "sample",
+    "status": "resolved",
+    "note": "characteristics[organism] is the organism of the biological sample; the bovine entries describe the LF/OPN treatment proteins (see dataProcessingProtocol: 'the sequence of osteopontin (P31096) and lactoferrin (P24627) from bovine were added'). The column is single-valued in the contract, so one organism per row is written. sdrf-tools reconcile still reports a BLOCKER organism_contradicted ('the record names only Bos taurus and never Homo sapiens') because its prose sweep reads only title, projectDescription and sampleProcessingProtocol, which mention the bovine compounds and not the human organoids; the manuscript and the record's own organisms[] field settle the value."
+   }
+  },
+  {
+   "id": "organism-part",
+   "location": "characteristics[organism part] rows 1-33",
+   "value": "small intestine",
+   "source_ids": [
+    "pride",
+    "manuscript"
+   ],
+   "evidence": "'A human small intestine biopsy was obtained through the Human Tissue and Cell Research (HTCR) Foundation ... The epithelial tissue was then cut into 1 mm pieces'; the record's organism part is BTO:0000651 small intestine. Verified in OLS as UBERON:0002108 'small intestine'.",
+   "locators": {
+    "pride": "organismParts[0] (BTO:0000651)",
+    "manuscript": "Methods > Sample collection, tissue processing, and crypt extraction"
+   }
+  },
+  {
+   "id": "cell-type",
+   "location": "characteristics[cell type] rows 1-33",
+   "value": "intestinal epithelial cell",
+   "source_ids": [
+    "manuscript"
+   ],
+   "evidence": "The cultures are epithelial: 'The epithelial tissue was then cut into 1 mm pieces', 'the isolated crypts were seeded into solidified drops of extracellular matrix', and the platform 'closely mimics the human intestinal epithelium'. CL:0002563 'intestinal epithelial cell' is the cell type of the organoid epithelium. Inferred (an organoid is a multi-lineage epithelial culture, not a single sorted cell type): no source names one cell type.",
+   "locators": {
+    "manuscript": "Methods > Sample collection, tissue processing, and crypt extraction; Abstract"
+   }
+  },
+  {
+   "id": "material-type",
+   "location": "characteristics[material type] rows 1-33",
+   "value": "cell",
+   "source_ids": [
+    "manuscript"
+   ],
+   "evidence": "'Human small intestinal organoids were harvested from Matrigel(TM) and dissociated into single cells using TrypLE (12605028, Thermo Fisher Scientific) for 10 min at 37 degrees C. The cells were then resuspended in an organoid medium and seeded into microwells' - the analysed material is cultured cells, not the original tissue.",
+   "locators": {
+    "manuscript": "Methods > Human organoid culture in the microarrayed Gri3D(R) platform"
+   }
+  },
+  {
+   "id": "sampling-time",
+   "location": "characteristics[sampling time] rows 1-33",
+   "value": "3 hour (rows 1-11), 8 hour (rows 12-22), 24 hour (rows 23-33)",
+   "source_ids": [
+    "suppl-table1",
+    "manuscript"
+   ],
+   "evidence": "Supplementary Table 1 column 'Incubation time (hours)' gives 3, 8 and 24 for the three blocks of eleven runs; the manuscript describes 'exposure to the intact LF, OPN, SC, and CC compounds over different periods (3, 8, and 24 h)'.",
+   "locators": {
+    "suppl-table1": "sheet 'Supplementary Table 1.' column 'Incubation time (hours)', rows 2-34",
+    "manuscript": "Results > Impact of LF, OPN, and their complexes"
+   }
+  },
+  {
+   "id": "treatment",
+   "location": "characteristics[treatment] and factor value[treatment] rows 1-33",
+   "value": "lactoferrin (LF); osteopontin (OPN); LF-OPN soluble complex (SC); LF-OPN complex coacervate (CC); untreated; substrate-free digesta control (SFD)",
+   "source_ids": [
+    "suppl-table1",
+    "manuscript"
+   ],
+   "evidence": "Supplementary Table 1 column 'Compound' gives LF, OPN, SC, CC, CTRL and 'Sub Free Digesta' for each run, and the run names carry the same tokens (e.g. S01_LF_C1_3h.raw, S11_SFD_C2_3h.raw). The manuscript defines the compounds: 'bovine LF, bovine OPN, LF-OPN SC, and LF-OPN CC powders' and 'A substrate-free digesta (S.F.D.) (S.F.D. - 10%) ... and untreated organoids served as controls'.",
+   "locators": {
+    "suppl-table1": "sheet 'Supplementary Table 1.' columns 'Compound' and 'Sample labelling', rows 2-34",
+    "manuscript": "Methods > Compound and protein complex preparations; Results > Impact of LF, OPN, and their complexes"
+   }
+  },
+  {
+   "id": "concentration",
+   "location": "characteristics[concentration] and factor value[concentration] rows 1-33",
+   "value": "1 mg/mL (C1), 0.2 mg/mL (C2), 1:10 dilution (SFD C1), 1:20 dilution (SFD C2), 0 mg/mL (CTRL)",
+   "source_ids": [
+    "suppl-table1",
+    "manuscript"
+   ],
+   "evidence": "Supplementary Table 1 column 'Concentration (mg/mL)' gives 1 for every C1 run, 0.2 for every C2 run, 1:10 / 1:20 for the S.F.D. runs and 0 for the untreated CTRL runs; the manuscript reports 'two concentrations (0.2 and 1.0 mg/mL)' for the LF, OPN and complex treatments.",
+   "locators": {
+    "suppl-table1": "sheet 'Supplementary Table 1.' column 'Concentration (mg/mL)', rows 2-34",
+    "manuscript": "Results > Impact of LF, OPN, and their complexes, Fig. 2 caption d"
+   }
+  },
+  {
+   "id": "exposure-time",
+   "location": "factor value[exposure time] rows 1-33",
+   "value": "3 hour, 8 hour, 24 hour",
+   "source_ids": [
+    "suppl-table1",
+    "manuscript"
+   ],
+   "evidence": "Same source as characteristics[sampling time]: Supplementary Table 1 'Incubation time (hours)' and the manuscript's '3, 8, and 24 h' treatment periods.",
+   "locators": {
+    "suppl-table1": "sheet 'Supplementary Table 1.' column 'Incubation time (hours)'",
+    "manuscript": "Results > Impact of LF, OPN, and their complexes"
+   }
+  },
+  {
+   "id": "assay-name",
+   "location": "assay name rows 1-33",
+   "value": "the run stem (S01_LF_C1_3h ... S33_SFD_C2_24h)",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "sdrf-tools build sets assay name from the stem of the run in comment[data file]; each run is a separate sample preparation, so one assay per run.",
+   "locators": {
+    "files": "files[]"
+   }
+  },
+  {
+   "id": "technology-type",
+   "location": "technology type rows 1-33",
+   "value": "proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "manuscript",
+    "pride"
+   ],
+   "evidence": "'A bottom-up proteomic analysis ... using liquid chromatography with tandem mass spectrometry (LC-MS/MS)'; the record's experimentTypes are 'Bottom-up proteomics' (PRIDE:0000428) and 'Data-dependent acquisition' (PRIDE:0000627).",
+   "locators": {
+    "manuscript": "Results > Impact of LF, OPN, and their complexes",
+    "pride": "experimentTypes[]"
+   }
+  },
+  {
+   "id": "data-file",
+   "location": "comment[data file] rows 1-33",
+   "value": "the 33 deposited raw files S01_LF_C1_3h.raw ... S33_SFD_C2_24h.raw",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "files.json lists exactly these 33 raw files; the MGF and .xls files deposited alongside them are search input/result files and are not runs.",
+   "locators": {
+    "files": "files[] (33 entries == rows)"
+   }
+  },
+  {
+   "id": "sdrf-version",
+   "location": "comment[sdrf version] rows 1-33",
+   "value": "v2.0.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "SDRF-Proteomics specification version written for the file (:spec-version: of spec/sdrf-proteomics/README.adoc); core templates at their 2.0.0 release.",
+   "locators": {
+    "spec": "README.adoc :spec-version:, sdrf-templates/templates.yaml"
+   }
+  },
+  {
+   "id": "sdrf-template",
+   "location": "comment[sdrf template] rows 1-33",
+   "value": "NT=ms-proteomics;VV=v2.0.0 and NT=human;VV=v1.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "Templates chosen: ms-proteomics (bottom-up DDA LC-MS/MS) and human (Homo sapiens); both at the released version in templates.yaml (ms-proteomics latest 2.0.0, human latest 1.1.0). Cell-lines, dia-acquisition, single-cell and clinical/oncology metadata do not apply: primary organoid culture, DDA, bulk samples.",
+   "locators": {
+    "spec": "sdrf-templates/templates.yaml (ms-proteomics: latest 2.0.0; human: latest 1.1.0)"
+   }
+  },
+  {
+   "id": "annotation-tool",
+   "location": "comment[sdrf annotation tool] rows 1-33",
+   "value": "sdrf-tools v0.1.0",
+   "source_ids": [
+    "spec"
+   ],
+   "evidence": "The tables were written by hand and expanded with `sdrf-tools build` (tools/__init__.py __version__ = 0.1.0) on sdrf-pipelines 2.0.0; values were resolved and verified with sdrf-tools ols/verify and the manuscript, supplement and record.",
+   "locators": {
+    "spec": "SDRF_SKILLS_ROOT/tools/__init__.py"
+   }
+  },
+  {
+   "id": "acquisition-method",
+   "location": "comment[proteomics data acquisition method] rows 1-33",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "manuscript",
+    "pride",
+    "qc"
+   ],
+   "evidence": "'MS data were acquired using data-dependent acquisition in positive mode with a spray voltage of 1900 V'; the record's experimentTypes include Data-dependent acquisition (PRIDE:0000627); prideQC infers DDA for 33/33 raw files. PRIDE:0000627 verified as 'Data-dependent acquisition'.",
+   "locators": {
+    "manuscript": "Methods > Proteomics analysis with LC-MS/MS",
+    "pride": "experimentTypes[1]",
+    "qc": "section 'Raw-file QC', acquisition method 33/33"
+   }
+  },
+  {
+   "id": "instrument",
+   "location": "comment[instrument] rows 1-33",
+   "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+   "source_ids": [
+    "qc",
+    "manuscript",
+    "pride"
+   ],
+   "evidence": "All three sources agree: the instrument method in the RAW headers reads Orbitrap Fusion Lumos for 33/33 files (observed), the Methods state 'coupled to an Orbitrap Fusion Lumos Tribrid mass spectrometer (Thermo Fisher Scientific)', and the record's instruments[] is MS:1002732. MS:1002732 verified as 'Orbitrap Fusion Lumos'.",
+   "locators": {
+    "qc": "section 'Raw-file QC', instrument model 33/33 observed",
+    "manuscript": "Methods > Proteomics analysis with LC-MS/MS",
+    "pride": "instruments[0]"
+   }
+  },
+  {
+   "id": "cleavage-agent",
+   "location": "comment[cleavage agent details] rows 1-33 (two columns: Trypsin, Lys-C)",
+   "value": "Trypsin and Lys-C (NT=Trypsin;AC=MS:1001251 and NT=Lys-C;AC=MS:1001309)",
+   "source_ids": [
+    "manuscript",
+    "suppl-scaffold",
+    "pride"
+   ],
+   "evidence": "The digestion is a co-digestion: 'A volume of 10 uL of 0.25 ug/uL trypsin/Lys-C (V5073, Promega) was added, and protein digestion was performed overnight at 37 degrees C' (also in the record's sampleProcessingProtocol). The Mascot search itself declares only trypsin ('Digestion Enzyme: Trypsin','Max Missed Cleavages: 2'), which is the search specificity, not the preparation. Both accessions verified (MS:1001251 Trypsin, MS:1001309 Lys-C).",
+   "locators": {
+    "manuscript": "Methods > Proteomics analysis with LC-MS/MS",
+    "suppl-scaffold": "sheet 'IDs S01_LF_C1_3h', rows 22-23",
+    "pride": "sampleProcessingProtocol"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "manuscript",
+      "locator": "Methods > Proteomics analysis with LC-MS/MS",
+      "value": "trypsin/Lys-C (V5073, Promega)"
+     },
+     {
+      "source_id": "suppl-scaffold",
+      "locator": "sheet 'IDs S01_LF_C1_3h' row 22",
+      "value": "Digestion Enzyme: Trypsin"
+     }
+    ],
+    "chosen": "Trypsin and Lys-C (NT=Trypsin;AC=MS:1001251 and NT=Lys-C;AC=MS:1001309)",
+    "rejected": [
+     {
+      "source_id": "suppl-scaffold",
+      "value": "Digestion Enzyme: Trypsin"
+     }
+    ],
+    "rule": "preparation",
+    "status": "resolved",
+    "note": "comment[cleavage agent details] describes the sample preparation; the deposited search export states the database-search specificity (trypsin only, 2 missed cleavages), which is recorded here and in the report rather than replacing the preparation enzymes."
+   }
+  },
+  {
+   "id": "label",
+   "location": "comment[label] rows 1-33",
+   "value": "NT=label free sample;AC=MS:1002038",
+   "source_ids": [
+    "pride",
+    "manuscript",
+    "qc"
+   ],
+   "evidence": "No labelling reagent is described anywhere: the record's quantificationMethods is 'Spectrum counting' (PRIDE:0000436) and the Methods say 'Total spectral counting was used as a quantitative value'. prideQC found no TMT/iTAB reporter-ion signal in any of the 33 runs. MS:1002038 verified as 'label free sample'.",
+   "locators": {
+    "pride": "quantificationMethods[0]",
+    "manuscript": "Methods > Proteomics analysis with LC-MS/MS",
+    "qc": "section 'Raw-file QC', Isobaric reporter ions"
+   }
+  },
+  {
+   "id": "fraction-identifier",
+   "location": "comment[fraction identifier] rows 1-33",
+   "value": "1",
+   "source_ids": [
+    "files",
+    "manuscript"
+   ],
+   "evidence": "Each sample was analysed in a single LC-MS run (one raw file per sample in files.json); the reversed-phase and strong cation-exchange purifications described before LC-MS/MS were clean-up steps, and no fractionated series of runs exists in the deposit.",
+   "locators": {
+    "files": "files[] (one raw file per sample)",
+    "manuscript": "Methods > Proteomics analysis with LC-MS/MS"
+   }
+  },
+  {
+   "id": "dissociation-method",
+   "location": "comment[dissociation method] rows 1-33",
+   "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+   "source_ids": [
+    "prefill-raw",
+    "manuscript",
+    "qc"
+   ],
+   "evidence": "The instrument method embedded in the deposited RAW files reads 'ActivationType = HCD' (S28_OPN_C2_24h.raw, S33_SFD_C2_24h.raw; basis raw, not ambiguous), prideQC observes 'beam-type collision-induced dissociation (MS:1000422)' for 33/33 runs, and the Methods state 'The MS/MS was performed with higher-energy collisional dissociation (HCD) at 30% of the normalized collision energy'. The raw header is the highest-ranked source and agrees. MS:1000422 verified as 'beam-type collision-induced dissociation'.",
+   "locators": {
+    "prefill-raw": "dissociation_method[0] (evidence: ActivationType = HCD)",
+    "manuscript": "Methods > Proteomics analysis with LC-MS/MS",
+    "qc": "section 'Raw-file QC', dissociation 33/33 observed"
+   }
+  },
+  {
+   "id": "collision-energy",
+   "location": "comment[collision energy] rows 1-33",
+   "value": "30% NCE",
+   "source_ids": [
+    "manuscript",
+    "qc"
+   ],
+   "evidence": "'The MS/MS was performed with higher-energy collisional dissociation (HCD) at 30% of the normalized collision energy'. prideQC reports the header value as '30 eV' for 33/33 runs; the header stores the number 30 without a unit, and the Methods state it is a normalized collision energy.",
+   "locators": {
+    "manuscript": "Methods > Proteomics analysis with LC-MS/MS",
+    "qc": "section 'Raw-file QC', collision energy 33/33 observed"
+   },
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "qc",
+      "locator": "section 'Raw-file QC', collision energy",
+      "value": "30 eV"
+     },
+     {
+      "source_id": "manuscript",
+      "locator": "Methods > Proteomics analysis with LC-MS/MS",
+      "value": "30% of the normalized collision energy"
+     }
+    ],
+    "chosen": "30% NCE",
+    "rejected": [
+     {
+      "source_id": "qc",
+      "value": "30 eV"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved",
+    "note": "Both name the number 30; the unit comes from the Methods (NCE). The pattern permitted by the contract is '{value} {unit}' with unit NCE or eV, so 30% NCE is written."
+   }
+  },
+  {
+   "id": "precursor-tolerance",
+   "location": "comment[precursor mass tolerance] rows 1-33",
+   "value": "10 ppm",
+   "source_ids": [
+    "manuscript",
+    "suppl-scaffold"
+   ],
+   "evidence": "'Peptide ion tolerance was set to 10 ppm and fragment ion tolerance to 0.6 Da' and the deposited search export states 'Parent Tolerance: 10.0 PPM (Monoisotopic)'.",
+   "locators": {
+    "manuscript": "Methods > Proteomics analysis with LC-MS/MS",
+    "suppl-scaffold": "sheet 'IDs S01_LF_C1_3h' row 18"
+   }
+  },
+  {
+   "id": "fragment-tolerance",
+   "location": "comment[fragment mass tolerance] rows 1-33",
+   "value": "0.6 Da",
+   "source_ids": [
+    "manuscript",
+    "suppl-scaffold"
+   ],
+   "evidence": "'Peptide ion tolerance was set to 10 ppm and fragment ion tolerance to 0.6 Da' and the deposited search export states 'Fragment Tolerance: 0.60 Da (Monoisotopic)'.",
+   "locators": {
+    "manuscript": "Methods > Proteomics analysis with LC-MS/MS",
+    "suppl-scaffold": "sheet 'IDs S01_LF_C1_3h' row 17"
+   }
+  },
+  {
+   "id": "reduction-reagent",
+   "location": "comment[reduction reagent] rows 1-33",
+   "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+   "source_ids": [
+    "manuscript",
+    "pride"
+   ],
+   "evidence": "'Protein disulfide bridges were reduced with 5 uL of tris (2 carboxyethyl) phosphine hydrochloride 200 mM (in H2O) for 1 hour at 55 degrees C' (Methods and the record's sampleProcessingProtocol). PRIDE:0000609 verified as 'Tris(2-carboxyethyl)phosphine (TCEP)'.",
+   "locators": {
+    "manuscript": "Methods > Proteomics analysis with LC-MS/MS",
+    "pride": "sampleProcessingProtocol"
+   }
+  },
+  {
+   "id": "alkylation-reagent",
+   "location": "comment[alkylation reagent] rows 1-33",
+   "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+   "source_ids": [
+    "manuscript",
+    "pride"
+   ],
+   "evidence": "'Free thiols were then alkylated with 5 uL iodoacetamide 370 mM (in TEAB 100 mM) for 30 minutes in the dark' (Methods and the record's sampleProcessingProtocol). PRIDE:0000599 verified as 'Iodoacetamide (IAA)'.",
+   "locators": {
+    "manuscript": "Methods > Proteomics analysis with LC-MS/MS",
+    "pride": "sampleProcessingProtocol"
+   }
+  },
+  {
+   "id": "mod-carbamidomethyl",
+   "location": "comment[modification parameters] rows 1-33 (first column)",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+   "source_ids": [
+    "manuscript",
+    "suppl-scaffold",
+    "pride"
+   ],
+   "evidence": "'Carbamidomethylation of cysteine was set as a fixed modification'; the deposited search export states 'Fixed Modifications: +57 on C (Carbamidomethyl)'; the record's identifiedPTMStrings is 'iodoacetamide derivatized residue' (MOD:00397), the same cysteine modification. UNIMOD:4 verified as 'Carbamidomethyl'.",
+   "locators": {
+    "manuscript": "Methods > Proteomics analysis with LC-MS/MS",
+    "suppl-scaffold": "sheet 'IDs S01_LF_C1_3h' row 19",
+    "pride": "identifiedPTMStrings[0]"
+   }
+  },
+  {
+   "id": "mod-oxidation",
+   "location": "comment[modification parameters] rows 1-33 (second column)",
+   "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "source_ids": [
+    "manuscript",
+    "suppl-scaffold"
+   ],
+   "evidence": "'oxidized methionine ... set as variable modifications'; the search export states 'Variable Modifications: +1 on NQ (Deamidated), +16 on M (Oxidation)'. UNIMOD:35 verified as 'Oxidation'.",
+   "locators": {
+    "manuscript": "Methods > Proteomics analysis with LC-MS/MS",
+    "suppl-scaffold": "sheet 'IDs S01_LF_C1_3h' row 20"
+   }
+  },
+  {
+   "id": "mod-deamidated",
+   "location": "comment[modification parameters] rows 1-33 (third column)",
+   "value": "NT=Deamidated;AC=UNIMOD:7;TA=N,Q;MT=Variable",
+   "source_ids": [
+    "manuscript",
+    "suppl-scaffold"
+   ],
+   "evidence": "'deamidated asparagine/glutamine were set as variable modifications'; the search export states 'Variable Modifications: +1 on NQ (Deamidated)'. UNIMOD:7 verified as 'Deamidated'.",
+   "locators": {
+    "manuscript": "Methods > Proteomics analysis with LC-MS/MS",
+    "suppl-scaffold": "sheet 'IDs S01_LF_C1_3h' row 20"
+   }
+  },
+  {
+   "id": "ms2-analyzer",
+   "location": "comment[ms2 mass analyzer] rows 1-33",
+   "value": "NT=ion trap;AC=MS:1000264",
+   "source_ids": [
+    "manuscript",
+    "qc"
+   ],
+   "evidence": "'the ion trap acquiring in centroid mode' / 'a maximum injection time of 300 ms with the ion trap acquiring in centroid mode'; prideQC reports low-resolution MS2 for 33/33 runs, consistent with ion-trap MS2. MS:1000264 verified as 'ion trap'.",
+   "locators": {
+    "manuscript": "Methods > Proteomics analysis with LC-MS/MS",
+    "qc": "section 'Raw-file QC', MS2 resolution"
+   }
+  },
+  {
+   "id": "chromatography-duration",
+   "location": "comment[chromatography duration] rows 1-33",
+   "value": "10800 s",
+   "source_ids": [
+    "manuscript",
+    "pride"
+   ],
+   "evidence": "'Peptide separation was obtained at a flow rate of 300 nL/min over 180 minutes' (180 min = 10800 s).",
+   "locators": {
+    "manuscript": "Methods > Proteomics analysis with LC-MS/MS",
+    "pride": "sampleProcessingProtocol"
+   }
+  },
+  {
+   "id": "ms1-scan-range",
+   "location": "comment[ms1 scan range] rows 1-33",
+   "value": "300m/z-1500m/z",
+   "source_ids": [
+    "manuscript",
+    "pride"
+   ],
+   "evidence": "'with a m/z scan range from 300 to 1500'. The unit m/z is the one the contract's pattern requires.",
+   "locators": {
+    "manuscript": "Methods > Proteomics analysis with LC-MS/MS",
+    "pride": "sampleProcessingProtocol"
+   }
+  }
+ ],
+ "limitations": [
+  "No replicate runs exist in the deposit: Supplementary Table 1 lists three culture wells per sample but only one LC-MS run per condition, so comment[technical replicate] and characteristics[biological replicate] are omitted rather than filled with a placeholder 1 (parse_sdrf reports both as missing recommended columns).",
+  "characteristics[treatment] values are free text: NCIT/EFO have no term for the LF-OPN soluble complex, the complex coacervate or the substrate-free digesta, and no NCIT/EFO term was found for lactoferrin (osteopontin is NCIT:C46082). parse_sdrf therefore warns 'not found in the given ontology list ncit;efo' for these values; the descriptive values from Supplementary Table 1 are kept rather than forcing partial ontology annotation.",
+  "sdrf-tools reconcile reports BLOCKER organism_contradicted ('the record names only Bos taurus and never Homo sapiens'): its prose sweep reads only title, projectDescription and sampleProcessingProtocol, which describe the bovine LF/OPN compounds; the manuscript and the record's organisms[] field both name Homo sapiens for the organoid samples (see the organism claim's conflict note). The blocker was not resolved by changing the correct value.",
+  "Donor age, sex and disease are not stated for the human small intestine biopsy (HTCR donor); characteristics[age], [sex] and [disease] are written as 'not available'.",
+  "The search parameters were read from the per-sample Scaffold 5.0.0 exports in Supplementary Data (MOESM2); no separate Mascot parameter file is deposited in PRIDE (files.json lists only raw, MGF, .xls Scaffold exports and the FASTA).",
+  "sdrf-tools curated could not be run in the prefetch step ('curated lookup failed: HTTP Error 403: rate limit exceeded'), so no curated.txt content was available.",
+  "Mascot used the fixed specificity 'Trypsin' (max 2 missed cleavages) while the preparation used trypsin/Lys-C; comment[cleavage agent details] records the preparation enzymes in two columns and the report states the search specificity."
+ ],
+ "uncertainties": [
+  {
+   "column": "factor value[concentration]",
+   "reason": "The compound runs use mg/mL (1 and 0.2 mg/mL) but the S.F.D. control runs are given as a digesta dilution (1:10 and 1:20) in the same 'Concentration (mg/mL)' column of Supplementary Table 1, and the untreated control as 0 mg/mL; the column therefore mixes units, faithful to the supplement.",
+   "candidate_sources": [
+    "suppl-table1",
+    "manuscript (Methods > Compound and protein complex preparations)"
+   ]
+  },
+  {
+   "column": "characteristics[sample type]",
+   "reason": "The untreated (CTRL) and substrate-free digesta (SFD) runs are called controls by the paper; they were written as 'study sample' because they are design arms of the same uptake experiment, but the PRIDE children 'negative control' / 'buffer control' could apply.",
+   "candidate_sources": [
+    "manuscript Results > Impact of LF, OPN, and their complexes; Fig. 2 caption",
+    "suppl-table1 column 'Compound'"
+   ]
+  },
+  {
+   "column": "characteristics[cell type]",
+   "reason": "The organoid is a multi-lineage epithelial culture; 'intestinal epithelial cell' (CL:0002563) is inferred from the epithelial origin of the cultures, no source names a single cell type.",
+   "candidate_sources": [
+    "manuscript Methods > Sample collection, tissue processing, and crypt extraction",
+    "supplementary figure 1 (organoid characterisation)"
+   ]
+  }
+ ]
+}

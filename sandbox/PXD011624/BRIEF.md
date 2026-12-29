@@ -1,0 +1,5 @@
+# PXD011624 — sandbox SDRF
+
+Nine deposited PRM `.raw` files are coded A1–A3, B1–B3, and C1–C3. The [PRIDE record](https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD011624) states triplicate protein extracts, Q Exactive, and trypsin. The [paper](https://doi.org/10.1128/msystems.00853-19) associates the project with ampicillin adaptation, but it does not explicitly map the A/B/C filename codes to parental, 400-generation, or 1600-generation samples. The SDRF preserves A/B/C as *deposited group codes* and makes no treatment assignment. This is a sandbox annotation pending source key and independent review.
+
+The deposited [Skyline project](https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/01/PXD011624/P17258_zhengshi.sky) names the same nine RAW files and records `<model>Q Exactive</model>` for each. This supports PRIDE's Q Exactive entry despite the paper saying Q-Exactive Plus. Skyline does not supply the A/B/C treatment key. `parse_sdrf validate-sdrf` passed with the offline ontology cache and `sdrf-tools check` verified 5/5 ontology terms with network access.

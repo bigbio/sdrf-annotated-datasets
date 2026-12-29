@@ -1,0 +1,456 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD070262.sdrf.tsv",
+  "dataset": "PXD070262",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD070262 (local copy: evidence/pride.json)",
+      "sha256": "2c60467bd1b9c85b123444e4739f2b37c11d4e2dca9cf2c621f894392f524213"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "PRIDE file list https://www.ebi.ac.uk/pride/ws/archive/v2/files/byProject?accession=PXD070262 (local copy: evidence/files.json)",
+      "sha256": "ff79efdf1102a55b6bf85263937c3c92bc46303fd8e57cca0a920a8e6f9145d7"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "Eze UU et al., Proteomes 2025;13(4):66, doi:10.3390/proteomes13040066, PMID 41441337, PMCID PMC12736986 (local text: evidence/manuscript.txt)",
+      "sha256": "e55ea2790cf069e3a3ae24ca32ec2e8dc758d7d4ca8ca77c4af4d7bc3e809d1b"
+    },
+    {
+      "id": "supplement",
+      "kind": "supplementary",
+      "location": "https://mdpi-res.com/d_attachment/proteomes/proteomes-13-00066/article_deploy/proteomes-13-00066-s001.zip (Table S1; local text: evidence/proteomes-13-00066-s001.txt)",
+      "sha256": "d5f2d47337262cb5874c300805dc51f5c2a71fe398a56411255e00a349ce2896"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "EBI OLS4 REST API https://www.ebi.ac.uk/ols4 (lookups: UBERON, BTO, NCBITaxon, MONDO, PATO, PRIDE, MS, UNIMOD)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "sdrf-proteomics specification, templates ms-proteomics v2.0.0 / vertebrates v1.1.0 / dia-acquisition v1.1.0, TERMS.tsv (SDRF_SKILLS_ROOT/spec/sdrf-proteomics)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-name-per-dog-and-tissue",
+      "location": "source name rows 1-60",
+      "value": "one source name per dog and sample type (BT<id>P/N, CSF<id>P/N, SR<id>P/N), 20 dogs x 3 sample types = 60 sources",
+      "source_ids": ["files", "paper", "pride"],
+      "evidence": "Every deposited run is named '<sample type><dog tag><P|N>_S2-<Evosep position>_1_<run id>.d', so the first token of each file name is the sample identity. The manuscript states that each sample set was labelled with the identification tag of the dog it came from ('Each sample set was labelled using the corresponding identification tag assigned to each dog at the time of sampling'), and that BT, CSF and SR are three different materials taken from the same animals. The 60 deposited runs are therefore 3 materials from each of 20 dogs; a brain, a CSF and a serum sample are different biological samples, so they get different source names. The dog tag in the run names is consistent across the three materials (20 tags, each appearing once as BT, once as CSF and once as SR, with the same P/N status).",
+      "locators": {
+        "files": "evidence/files.json: files[0-59]",
+        "paper": "evidence/manuscript.txt line 81 (sample tagging), line 85 (40 replicates per sample type)",
+        "pride": "evidence/pride.json: title; projectDescription"
+      }
+    },
+    {
+      "id": "run-count-10-plus-10-per-material",
+      "location": "source name rows 1-60 and comment[data file] rows 1-60 (60 rows for 60 deposited runs)",
+      "value": "60 rows: 10 rabies-positive and 10 rabies-negative runs for each of brain, cerebrospinal fluid and serum",
+      "source_ids": ["files", "paper", "pride"],
+      "evidence": "The Methods open with 'A total of 40 experimental replicates were analyzed for each of the BT, CSF, and SR sample types, comprising 20 positive and 20 negative samples', but then narrow it down: 'only samples containing at least 20 µg of protein were selected for further analysis. As a result, 10 rabies-infected and -uninfected samples from each sample type were utilized for sample preparation'. The deposit holds 60 runs, 20 per sample type, 10 with the P tag and 10 with the N tag, which matches the narrower statement.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 85 (40 replicates) and line 89 (10 + 10 selected)",
+        "pride": "evidence/pride.json: projectDescription, 'only 10 rabies-infected and -uninfected samples were selected from each sample type'",
+        "files": "evidence/files.json: files[0-59]"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "evidence/manuscript.txt line 85",
+            "value": "A total of 40 experimental replicates were analyzed for each of the BT, CSF, and SR sample types, comprising 20 positive and 20 negative samples"
+          },
+          {
+            "source_id": "paper",
+            "locator": "evidence/manuscript.txt line 89",
+            "value": "10 rabies-infected and -uninfected samples from each sample type were utilized for sample preparation"
+          },
+          {
+            "source_id": "pride",
+            "locator": "evidence/pride.json: projectDescription",
+            "value": "only 10 rabies-infected and -uninfected samples were selected from each sample type as they had sufficient protein quantity"
+          }
+        ],
+        "chosen": "60 rows: 10 rabies-positive and 10 rabies-negative runs for each of brain, cerebrospinal fluid and serum",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "A total of 40 experimental replicates were analyzed for each of the BT, CSF, and SR sample types, comprising 20 positive and 20 negative samples"
+          }
+        ],
+        "rule": "design",
+        "status": "resolved",
+        "note": "The 40-per-type sentence describes the samples analysed by DFA before protein quantification; the deposit itself holds 10 + 10 runs per sample type, and the design follows the deposited runs, as the design rule requires."
+      }
+    },
+    {
+      "id": "sample-type-study-sample",
+      "location": "characteristics[sample type] rows 1-60",
+      "value": "study sample",
+      "source_ids": ["paper", "pride"],
+      "evidence": "The deposit is one field study of dog brain tissue, cerebrospinal fluid and serum; the record and the manuscript describe no control-sample, calibration-sample, blank, single-cell, multiplex or environmental arm, so the default child of PRIDE:0000895 applies.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 81-85 (sample collection)",
+        "pride": "evidence/pride.json: title, projectDescription"
+      }
+    },
+    {
+      "id": "organism-dog",
+      "location": "characteristics[organism] rows 1-60",
+      "value": "Canis lupus familiaris",
+      "source_ids": ["pride", "paper", "ols"],
+      "evidence": "The samples are dog brain tissue, cerebrospinal fluid and serum ('Proteome profiling of rabies-infected and uninfected dog brain tissues, cerebrospinal fluids and serum samples'; 'A total of 231 samples, each of BT, SR and CSF, were collected from dogs'). The record lists the organism as 'Canis familiaris (dog) (Canis lupus familiaris)' with NEWT:9615 and, separately, the virus Lyssavirus rabies; NCBITaxon:9615 resolves in OLS to the label 'Canis lupus familiaris', the label written here.",
+      "locators": {
+        "pride": "evidence/pride.json: organisms[0] (NEWT:9615), sampleAttributes organism values",
+        "paper": "evidence/manuscript.txt line 73 (231 samples from dogs), title",
+        "ols": "NCBI Taxonomy NCBITaxon:9615 label 'Canis lupus familiaris'"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "evidence/pride.json: organisms[0]",
+            "value": "Canis familiaris (dog) (Canis lupus familiaris) (NEWT:9615)"
+          },
+          {
+            "source_id": "pride",
+            "locator": "evidence/pride.json: organisms[1]",
+            "value": "Lyssavirus rabies (NCBITaxon:11292)"
+          }
+        ],
+        "chosen": "Canis lupus familiaris",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Canis familiaris (dog) (Canis lupus familiaris) (NEWT:9615)"
+          },
+          {
+            "source_id": "pride",
+            "value": "Lyssavirus rabies (NCBITaxon:11292)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The submitter lists the virus as a second organism because the dogs are rabies-infected; the annotated material is dog, so Lyssavirus rabies is carried in characteristics[disease] instead. 'Canis familiaris' and 'Canis lupus familiaris' are the same taxon (NCBITaxon:9615); the NCBI label is written."
+      }
+    },
+    {
+      "id": "organism-part-brain",
+      "location": "characteristics[organism part] rows 1-20",
+      "value": "brain",
+      "source_ids": ["paper", "pride", "files", "ols"],
+      "evidence": "The deposit calls this material 'BT' / brain: the record lists the organism part 'brain' (BTO:0000142) and the manuscript says 'Protein extraction from brain tissue was carried out using the TRIzol reagent method' and 'Of the 231 brain tissue samples tested'. Rows 1-20 are the runs whose names start with BT. UBERON:0000955 'brain' is used instead of the submitter's BTO term; both ontologies are allowed for this column and UBERON is preferred in the corpus.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 82 (231 brain tissue samples), line 85 (Protein extraction from BT)",
+        "pride": "evidence/pride.json: organismParts 'Brain' (BTO:0000142)",
+        "files": "evidence/files.json: files with the BT prefix",
+        "ols": "UBERON:0000955 brain"
+      }
+    },
+    {
+      "id": "organism-part-csf",
+      "location": "characteristics[organism part] rows 21-40",
+      "value": "cerebrospinal fluid",
+      "source_ids": ["paper", "pride", "files", "ols"],
+      "evidence": "The record lists the organism part 'Cerebrospinal fluid' (BTO:0000237); the manuscript reports CSF as one of the three sampled materials ('A total of 231 samples, each of BT, SR and CSF'; 'For CSF and SR, proteins were extracted using the acetone precipitation method'). Rows 21-40 are the runs whose names start with CSF. UBERON:0001359 'cerebrospinal fluid'.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 73, line 85",
+        "pride": "evidence/pride.json: organismParts 'Cerebrospinal fluid' (BTO:0000237)",
+        "files": "evidence/files.json: files with the CSF prefix",
+        "ols": "UBERON:0001359 cerebrospinal fluid"
+      }
+    },
+    {
+      "id": "organism-part-serum",
+      "location": "characteristics[organism part] rows 41-60",
+      "value": "blood serum",
+      "source_ids": ["paper", "pride", "files", "ols"],
+      "evidence": "The record lists the organism part 'Blood serum' (BTO:0000133); the manuscript reports serum as the third material and states that this fraction was separated from blood ('SR'; 'Blood serum'). Rows 41-60 are the runs whose names start with SR. UBERON:0001977 'blood serum'.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 73, line 85",
+        "pride": "evidence/pride.json: organismParts 'Blood serum' (BTO:0000133)",
+        "files": "evidence/files.json: files with the SR prefix",
+        "ols": "UBERON:0001977 blood serum"
+      }
+    },
+    {
+      "id": "disease-rabies",
+      "location": "characteristics[disease] rows 1-10, 21-30, 41-50",
+      "value": "rabies",
+      "source_ids": ["paper", "pride", "ols", "files"],
+      "evidence": "The lyssavirus status of each animal was established by direct fluorescent antibody test on its brain: 'Of the 231 brain tissue samples tested, 8.7% (n = 20) were confirmed positive for lyssavirus antigen. The corresponding CSF and SR samples from these positive cases were also categorized as lyssavirus-positive.' The record states 'Samples were grouped into positive and negative categories based on their lyssavirus status' and calls the study 'rabies-infected and uninfected'. The runs carrying the P tag are the positive cases. MONDO:0019173 'rabies'.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 82 (DFA positives), line 93 (grouped by lyssavirus status)",
+        "pride": "evidence/pride.json: projectDescription, dataProcessingProtocol",
+        "ols": "MONDO:0019173 rabies",
+        "files": "evidence/files.json: run names with the P tag"
+      }
+    },
+    {
+      "id": "disease-normal-controls",
+      "location": "characteristics[disease] rows 11-20, 31-40, 51-60",
+      "value": "normal",
+      "source_ids": ["paper", "pride", "ols", "files"],
+      "evidence": "'For comparative purposes, 20 lyssavirus-negative samples were randomly selected from each sample type (BT CSF, and SR) to serve as controls.' The dogs were apparently healthy at sampling and negative in the DFA test, so the disease state is the healthy state; the specification prescribes PATO 'normal' for healthy samples. The runs carrying the N tag are the negative controls. The deposit lists no disease term at all (diseases: []).",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 83 (lyssavirus-negative controls), line 81 (apparently healthy dogs)",
+        "pride": "evidence/pride.json: diseases []",
+        "ols": "PATO:0000461 normal",
+        "files": "evidence/files.json: run names with the N tag"
+      }
+    },
+    {
+      "id": "factor-disease",
+      "location": "factor value[disease] rows 1-60",
+      "value": "rabies (positive runs) vs normal (negative runs)",
+      "source_ids": ["paper", "pride"],
+      "evidence": "The compared variable is the lyssavirus status: 'An unpaired t-test was performed to compare identified protein groups ... between the rabies-infected and uninfected BT, CSF, and SR samples'. Each sample type was analysed as its own positive-versus-negative comparison (54/299/280 differentially abundant proteins for BT/CSF/SR).",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 62 (abstract: unpaired t-test), line 93 (grouping)",
+        "pride": "evidence/pride.json: projectDescription"
+      }
+    },
+    {
+      "id": "factor-organism-part",
+      "location": "factor value[organism part] rows 1-60",
+      "value": "brain (rows 1-20) / cerebrospinal fluid (rows 21-40) / blood serum (rows 41-60)",
+      "source_ids": ["paper", "pride"],
+      "evidence": "The three materials are compared with each other in the study: separate differential-abundance and enrichment analyses were run for the BT, CSF and SR groups (54, 299 and 280 differentially abundant proteins; 'Functional enrichment analysis revealed that pathways associated with CSF ...'), and the overlap of candidates between materials is a reported result (45 proteins overlap between CSF and SR).",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 62 (abstract results per group), line 127",
+        "pride": "evidence/pride.json: projectDescription"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-60",
+      "value": "the deposited run name without its .d extension",
+      "source_ids": ["files"],
+      "evidence": "Each row is one injection, so the assay name is the stem of the file it names; this is the builder's default and keeps the assay traceable to the deposited .d directory.",
+      "locators": {
+        "files": "evidence/files.json: files[0-59]"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-60",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": ["spec", "paper"],
+      "evidence": "The study is bottom-up LC-MS/MS on a timsTOF HT; 'proteomic profiling by mass spectrometry' is the fixed value of this column for the ms-proteomics template.",
+      "locators": {
+        "spec": "TERMS.tsv: technology type, fixed values",
+        "paper": "evidence/manuscript.txt line 91 (LC-MS/MS on the timsTOF HT)"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-60",
+      "value": "the 60 .d run directories of the deposit, e.g. BT119P_S2-D11_1_4653.d",
+      "source_ids": ["files"],
+      "evidence": "Every value is a name from the deposit's run list; the deposit packs each Bruker .d directory as a .d.zip, and the 60 names listed inside those archives are used.",
+      "locators": {
+        "files": "evidence/files.json: files[0-59] (one row per file)"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-60",
+      "value": "1",
+      "source_ids": ["files", "paper"],
+      "evidence": "There is one run per sample and no fractionation step: the peptide mixture of each sample was loaded on an Evotip and measured in a single 21-minute 60 SPD injection. Nothing in the deposit or the paper describes fractionation.",
+      "locators": {
+        "files": "evidence/files.json: one file per sample",
+        "paper": "evidence/manuscript.txt line 90-91 (single Evotip injection per sample)"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-60",
+      "value": "NT=diaPASEF;AC=PRIDE:0000650",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "The manuscript: 'Data was acquired using the standard dia-PASEF short gradient method, across a mass range of 100-1700 m/z and an ion mobility range of 0.85-1.30 V s/cm2 with 21 ion mobility windows.' The record declares the experiment type diaPASEF (PRIDE:0000650) and 'using the standard dia-PASEF short gradient data acquisition method'. OLS: PRIDE:0000650 'diaPASEF', a descendant of PRIDE:0000659 'Proteomics data acquisition method'.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 91",
+        "pride": "evidence/pride.json: experimentTypes[1] (PRIDE:0000650 diaPASEF), sampleProcessingProtocol",
+        "ols": "PRIDE:0000650 diaPASEF; ancestors include PRIDE:0000659 and PRIDE:0000450"
+      }
+    },
+    {
+      "id": "instrument-timstof-ht",
+      "location": "comment[instrument] rows 1-60",
+      "value": "NT=timsTOF HT;AC=MS:1003404",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "The Methods: 'Samples were analyzed on the Evosep One LC system (EV-1000), coupled to a timsTOF HT mass spectrometer (Bruker Daltonics, Billerica, MA, USA)'. The PRIDE dropdown says the same (MS:1003404 timsTOF HT). The deposited runs are Bruker .d directories, which is consistent with a Bruker instrument. A check against the RAW header was not possible: every .d.zip is larger than the 500 MB download cap and ftp.pride.ebi.ac.uk was unreachable from this environment, so the record and the Methods (which agree) are the highest sources available.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 91",
+        "pride": "evidence/pride.json: instruments[0] MS:1003404",
+        "ols": "MS:1003404 timsTOF HT"
+      }
+    },
+    {
+      "id": "cleavage-agent-trypsin",
+      "location": "comment[cleavage agent details] rows 1-60",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "'tryptic digestion of proteins was performed at a 1:20 (enzyme: protein) ratio for 2 h at 47 °C' and 'enzyme specificity set to trypsin/P, allowing up to two missed cleavages'. One enzyme only, so one cleavage-agent column; the record's digest protocol describes the same single tryptic digestion.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 89 (tryptic digestion), line 93 (trypsin/P specificity)",
+        "pride": "evidence/pride.json: sampleProcessingProtocol, dataProcessingProtocol",
+        "ols": "MS:1001251 Trypsin"
+      }
+    },
+    {
+      "id": "label-free",
+      "location": "comment[label] rows 1-60",
+      "value": "label free sample",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "'Label-free quantification (LFQ) was conducted based on area under the curve (AUC) of fragment ion intensities, without imputation.' Neither the record, the paper nor the supplement names a labelling reagent (no TMT/iTRAQ/SILAC), and the runs are single injections, not multiplexed. MS:1002038 'label free sample' is the term behind the value.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 93",
+        "pride": "evidence/pride.json: quantificationMethods (PRIDE:0000652 Relative quantification), dataProcessingProtocol",
+        "ols": "MS:1002038 label free sample"
+      }
+    },
+    {
+      "id": "reduction-reagent-dtt",
+      "location": "comment[reduction reagent] rows 1-60",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "'20 µg of total protein from each sample was reduced with dithiothreitol (DTT; 10 mM, 30 min at 60 °C)'. OLS4 lookup: PRIDE:0000608 is labelled 'Dithiothreitol (DTT)' in the PRIDE ontology, so the label is written exactly as the ontology has it. validate-sdrf first reported NT=Dithiothreitol;AC=PRIDE:0000608 as 'not found in the given ontology list pride;ms' and pointed at the CHEBI synonym '1,4-dithiothreitol' (CHEBI:18320); the accession itself exists and names DTT, so it was kept and the ontology label was used.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 89",
+        "pride": "evidence/pride.json: sampleProcessingProtocol ('reduction with dithiothreitol (DTT; 10 mM, 30 min at 60°C)')",
+        "ols": "https://www.ebi.ac.uk/ols4/api/search?q=dithiothreitol&ontology=pride -> PRIDE:0000608 Dithiothreitol (DTT)"
+      }
+    },
+    {
+      "id": "alkylation-reagent-iaa",
+      "location": "comment[alkylation reagent] rows 1-60",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "'alkylated using iodoacetamide (IAA; 40 mM, 30 min at room temperature in the dark)'. OLS4 lookup: PRIDE:0000599 is labelled 'Iodoacetamide (IAA)' in the PRIDE ontology. validate-sdrf first reported NT=Iodoacetamide;AC=PRIDE:0000599 as 'not found in the given ontology list pride;ms'; the accession exists and names IAA (the ontology label carries the abbreviation), so it was kept and the ontology label written.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 89",
+        "pride": "evidence/pride.json: sampleProcessingProtocol ('alkylation using iodoacetamide (IAA; 40 mM, 30 min at room temperature in the dark)')",
+        "ols": "https://www.ebi.ac.uk/ols4/api/search?q=iodoacetamide&ontology=pride -> PRIDE:0000599 Iodoacetamide (IAA)"
+      }
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] rows 1-60",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "'Fixed modification was carbamidomethylation of cysteine'. The record's identified PTM list has MOD:00397 'iodoacetamide derivatized residue', the same cysteine alkylation from the IAA step. UNIMOD:4 Carbamidomethyl.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 93",
+        "pride": "evidence/pride.json: identifiedPTMStrings MOD:00397; sampleProcessingProtocol (IAA)",
+        "ols": "UNIMOD:4 Carbamidomethyl (Iodoacetamide derivative)"
+      }
+    },
+    {
+      "id": "mod-acetyl-nterm",
+      "location": "comment[modification parameters] rows 1-60",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "'variable modifications included N-terminal acetylation and methionine oxidation'. The paper places the acetylation on the protein N-terminus, so it is written as a position (PP=Protein N-term) and not as a residue. UNIMOD:1 Acetyl.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 93",
+        "pride": "evidence/pride.json: identifiedPTMStrings MOD:00394 'acetylated residue'",
+        "ols": "UNIMOD:1 Acetyl"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "evidence/pride.json: identifiedPTMStrings MOD:00394",
+            "value": "acetylated residue (position not specified)"
+          },
+          {
+            "source_id": "paper",
+            "locator": "evidence/manuscript.txt line 93",
+            "value": "N-terminal acetylation"
+          }
+        ],
+        "chosen": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "acetylated residue (position not specified)"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "The submitter's free-text PTM string does not state a position; the search description in the Methods does, and the search description ranks above the submitter's PTM list for modification parameters."
+      }
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] rows 1-60",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": ["paper", "pride", "ols"],
+      "evidence": "'variable modifications included N-terminal acetylation and methionine oxidation'. The record's identified PTM list has MOD:00425 'monohydroxylated residue', i.e. the same oxidation. UNIMOD:35 Oxidation (Oxidation or Hydroxylation).",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 93",
+        "pride": "evidence/pride.json: identifiedPTMStrings MOD:00425",
+        "ols": "UNIMOD:35 Oxidation"
+      }
+    },
+    {
+      "id": "chromatography-duration",
+      "location": "comment[chromatography duration] rows 1-60",
+      "value": "1260 s",
+      "source_ids": ["paper", "pride"],
+      "evidence": "'The standard 60 SPD method had peptides eluted over a 21 min gradient' - 21 min = 1260 s. The record's protocol repeats the 21-minute gradient of the standard 60SPD method.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 91",
+        "pride": "evidence/pride.json: sampleProcessingProtocol ('peptides eluted over a 21-minute gradient')"
+      }
+    },
+    {
+      "id": "ion-mobility-range",
+      "location": "comment[ms min im] and comment[ms max im] rows 1-60",
+      "value": "0.85 and 1.3 (V s/cm2)",
+      "source_ids": ["paper", "pride"],
+      "evidence": "'across a mass range of 100-1700 m/z and an ion mobility range of 0.85-1.30 V s/cm2 with 21 ion mobility windows'. The record's protocol states the same ion mobility range for the dia-PASEF method.",
+      "locators": {
+        "paper": "evidence/manuscript.txt line 91",
+        "pride": "evidence/pride.json: sampleProcessingProtocol ('ion mobility range of 0.85-1.30 V s/cm2 with 21 ion mobility windows')"
+      }
+    }
+  ],
+  "limitations": [
+    "comment[dissociation method] is not available: neither the publication (Spectronaut 19 directDIA+, 'Default settings were applied'), the PRIDE record, nor the deposited files state the fragmentation method, and the instrument method embedded in the raw files could not be read because every deposited .d.zip is larger than the 500 MB download cap and ftp.pride.ebi.ac.uk was unreachable from this environment (connection refused).",
+    "comment[precursor mass tolerance] and comment[fragment mass tolerance] are not available: no source states them. The Methods say only that Spectronaut 19 directDIA+ was run with 'Default settings', in which the tool derives the tolerances itself; the only deposited analysis output is the Spectronaut .sne file (4.7 GB), which is above the download cap and which no search-parameter reader supports. No tolerance was invented.",
+    "The RAW header check of the instrument could not be done: all 60 deposited .d.zip archives are between 0.3 GB and 3.5 GB, above the 500 MB download cap, and the PRIDE FTP host was unreachable. The instrument comes from the manuscript Methods and agrees with the PRIDE dropdown (timsTOF HT, MS:1003404); the deposited .d (Bruker) directories are consistent with it.",
+    "characteristics[developmental stage], characteristics[strain or breed] and characteristics[sex] are not available: the age, breed and sex of the dogs are not reported in the publication, in supplementary Table S1 (which lists only the 45 overlapping proteins) or in the PRIDE record.",
+    "No fractionation, technical-replicate or biological-replicate metadata is reported: one injection per sample, so comment[technical replicate] and characteristics[biological replicate] are left out rather than filled with the placeholder 1.",
+    "sdrf-tools curated failed for this dataset ('HTTP Error 403: rate limit exceeded', evidence/curated.txt), so the submission-level curation output of the record could not be consulted.",
+    "The SDRF cannot be converted with `parse_sdrf convert-openms -t2`: the converter stops on comment[precursor mass tolerance] = not available ('Cannot read precursor mass tolerance: not available'). That is the price of not inventing a tolerance; the file itself validates."
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[dissociation method]",
+      "reason": "dia-PASEF fragments peptides in the timsTOF collision cell, but no consulted source names the activation method; the sentinel was written instead of inferring CID.",
+      "candidate_sources": "The Bruker instrument method inside any deposited .d directory (analysis.tdf 'Properties'/'Method' tables), e.g. https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/01/PXD070262/BT119P_S2-D11_1_4653.d.zip - needs a host that serves the archive and a reader for analysis.tdf"
+    },
+    {
+      "column": "comment[precursor mass tolerance]",
+      "reason": "Spectronaut 19 directDIA+ ran with default settings, which fix the tolerances inside the tool; nothing states them.",
+      "candidate_sources": "The deposited Spectronaut output 20250106_093332_20240601Ukamaka_BT_CSF_SR.sne (4.7 GB; its experiment/analysis settings record the used tolerances), or a Spectronaut report exported by the authors"
+    },
+    {
+      "column": "characteristics[disease]",
+      "reason": "The positive/negative status is taken from the P/N tag in the deposited run names, which the Methods back only indirectly (the DFA result and 'Samples were grouped into positive and negative categories'); the paper does not print a per-animal result table.",
+      "candidate_sources": "paper (Methods), the deposited Spectronaut output, which groups the runs into positive and negative categories"
+    }
+  ]
+}

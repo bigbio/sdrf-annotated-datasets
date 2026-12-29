@@ -1,9 +1,0 @@
-Reason: no-sample-map (with replicates-unknown / metadata-missing)
-Unblock: The submitters (or a supplementary sample sheet) must state, for each of the 96 deposited .d runs, the sample it belongs to: cell line genotype (WT / ISG15 KO / "USP_mut"), the virus strain or mock for each strain code (MEFs, USA, NY, WRAIR, 7-61), and which runs are total lysate versus phospho-enriched; plus the DIA-NN/search parameters (variable modifications).
-
-What was checked (public sources):
-- PRIDE API https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD068865 and /files/all (129 files: 96 RAW .d.zip, one DIA-NN pg_matrix, one checksum list). PRIDE metadata says Homo sapiens, but the paper uses murine embryonic fibroblasts (MEFs); the pipeline library is mouse + MPXV (contradicting PRIDE organism).
-- Paper PMC13864702 (doi 10.1038/s42003-026-10867-9): MEFs WT and ISG15 KO, four MPXV strains (2024 Clade Ib, 2022 Clade IIb, USA 2003, WRAIR), MOI 1, 21 hpi, four biological replicates, timsTOF Pro2 diaPASEF, DIA-NN v1.8.1, trypsin, carbamidomethyl-C. It never mentions a "USP_mut" genotype, never defines the file-name codes (MEFs, USA, NY, WRAIR, 7-61), never states which strain code is the 2024/2022 strain or mock, and gives no mapping between the 16 "Core_McGrail_TOTAL_1..16" or "Mcgrail_Phos_1..16" runs and samples (these 32 runs have no biological information in their names at all).
-- Deposited pg_matrix (Mcgrail_Phos_Rerun_082025_report.pg_matrix.tsv) only covers the 16 Mcgrail_Phos runs; it has no sample annotation. No DIA-NN log/parameter file is deposited, so variable modifications (phospho) are not established from a search output.
-- Mapping of file-name tokens to genotype, strain and mock status would be inference from names alone; the brief forbids that. Mod list and the total-vs-phospho assignment of the 48 "Garcia_DIA_P" and 16 "TOTAL" runs are likewise not documented.
-- Not a duplicate: no PXD068865 entries in origin/main.

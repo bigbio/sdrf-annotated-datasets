@@ -48,6 +48,11 @@
       "id": "spec",
       "kind": "specification",
       "location": "spec/sdrf-proteomics/sdrf-templates (ms-proteomics v2.0.0, human v1.1.0)"
+    },
+    {
+      "id": "mzid-overlap",
+      "kind": "search-output",
+      "location": "PRIDE PXD007085: all 27 Scaffold mzIdentML exports (*.rawF0045xx.mzid.gz), https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/11/PXD007085/"
     }
   ],
   "analyses": [],
@@ -59,9 +64,10 @@
       "source_ids": [
         "paper",
         "pride",
-        "pride-files"
+        "pride-files",
+        "mzid-overlap"
       ],
-      "evidence": "Three conditions (PSCA-28t28Z second-generation CAR, PSCA-8t28BBZ third-generation CAR, GFP-transduced control) and three biological replicates per condition are described in the paper and PRIDE protocol; each raw file prefix names the condition (CAR2, CAR3, Untransduced) and the replicate/fraction pair. Source names were constructed per condition and first filename index; see uncertainties on filename indices."
+      "evidence": "Three conditions (PSCA-28t28Z second-generation CAR, PSCA-8t28BBZ third-generation CAR, GFP-transduced control) and three biological replicates per condition are described in the paper and PRIDE protocol; each raw file prefix names the condition (CAR2, CAR3, Untransduced) and the replicate/fraction pair. Source names were constructed per condition and first filename index. Protein accessions of PSMs with passThreshold=true (decoys excluded) were compared between the files of each condition. Files that share the second index overlap with Jaccard 0.55-0.61; files that share the first index, or neither, 0.06-0.14. This holds in all three conditions (CAR2, CAR3, Untransduced). In the CAR2 files, second index 1 is led by high-mass proteins (MYH9, MYH10, TLN1), so the second index separates gel pieces by protein mass and the first index separates the three parallel preparations."
     },
     {
       "id": "organism",
@@ -98,9 +104,10 @@
       "value": "1, 2, 3 (one per biological replicate within each condition)",
       "source_ids": [
         "paper",
-        "pride-files"
+        "pride-files",
+        "mzid-overlap"
       ],
-      "evidence": "Paper Methods: three biological replicates were prepared for each second-generation CAR, third-generation CAR, or GFP-transduced control; raw filenames carry two 1-3 indices. Assigned the first index to biological replicate and the second to gel-band fraction as stated in uncertainties."
+      "evidence": "Paper Methods: three biological replicates were prepared for each second-generation CAR, third-generation CAR, or GFP-transduced control; raw filenames carry two 1-3 indices. Protein accessions of PSMs with passThreshold=true (decoys excluded) were compared between the files of each condition. Files that share the second index overlap with Jaccard 0.55-0.61; files that share the first index, or neither, 0.06-0.14. This holds in all three conditions (CAR2, CAR3, Untransduced). In the CAR2 files, second index 1 is led by high-mass proteins (MYH9, MYH10, TLN1), so the second index separates gel pieces by protein mass and the first index separates the three parallel preparations."
     },
     {
       "id": "material-type",
@@ -303,9 +310,10 @@
       "value": "1, 2, 3 (second filename index)",
       "source_ids": [
         "paper",
-        "pride-files"
+        "pride-files",
+        "mzid-overlap"
       ],
-      "evidence": "Paper Methods states stacked gel bands from each lane were excised and digested; filenames have a final -1/-2/-3 index; assigned that index as gel-band fraction (see uncertainties)."
+      "evidence": "Paper Methods states stacked gel bands from each lane were excised and digested; filenames have a final -1/-2/-3 index; assigned that index as gel-band fraction. Protein accessions of PSMs with passThreshold=true (decoys excluded) were compared between the files of each condition. Files that share the second index overlap with Jaccard 0.55-0.61; files that share the first index, or neither, 0.06-0.14. This holds in all three conditions (CAR2, CAR3, Untransduced). In the CAR2 files, second index 1 is led by high-mass proteins (MYH9, MYH10, TLN1), so the second index separates gel pieces by protein mass and the first index separates the three parallel preparations."
     },
     {
       "id": "dissociation-method",
@@ -505,28 +513,11 @@
       }
     }
   ],
-  "uncertainties": [
-    {
-      "column": "characteristics[biological replicate]",
-      "reason": "PRIDE/paper raw filenames Fraction{1-3}-{1-3} do not state whether the first or second index is the biological replicate; the paper reports three biological replicates and excision of stacked gel bands per lane. Assumed first index = biological replicate (source grouping) and second = gel-band fraction; file-size patterns are consistent with the second index as gel fraction.",
-      "candidate_sources": [
-        "paper",
-        "pride-files"
-      ]
-    },
-    {
-      "column": "comment[fraction identifier]",
-      "reason": "Same filename-index ambiguity as characteristics[biological replicate]; second index assigned as fraction 1-3.",
-      "candidate_sources": [
-        "paper",
-        "pride-files"
-      ]
-    }
-  ],
+  "uncertainties": [],
   "limitations": [
     "No publication supplement contains a sample/donor table: NIHMS1025334-supplement-1.pdf contains Figures S1-S11 and Table S1 (candidate interaction partners) only; no donor age, sex, ethnicity or individual metadata are reported. characteristics[age], [sex] and [disease] are therefore 'not available'.",
     "PRIDE structured disease is 'Cancer', but the measured T cells are primary T cells from de-identified buffy coats; no per-donor disease was stated, so 'not available' was chosen and the disagreement is recorded as a conflict.",
-    "Raw filenames 'Fraction{1-3}-{1-3}' do not explicitly define which index is biological replicate vs gel-band fraction; grouping uses first index as replicate and second as fraction (see uncertainties). All 27 raw files were used once.",
+    "Raw filenames 'Fraction{1-3}-{1-3}' do not define the two indices, and the paper's wording (10 min run, 'the stacked gel bands from each lane') does not state how many pieces were cut per lane. The identifications settle it: the second index is the gel piece, the first the replicate (source mzid-overlap). All 27 raw files were used once.",
     "PRIDE raw filenames name the control condition 'Untransduced', whereas the paper and PRIDE sampleProcessingProtocol describe GFP-transduced/mock-transduced controls; GFP-transduced control was chosen by design precedence and the disagreement is a conflict.",
     "Mascot parameter headers are present only in 12 of 27 .dat files (F004545-F004556); the other 15 runs have only Scaffold mzIdentML exports, so their search settings could not be independently read from a parameter file. No MaxQuant mqpar.xml/parameters file is deposited even though the PRIDE/paper data-processing protocol mentions MaxQuant 1.2.2.5 quantification.",
     "Europe PMC fullTextXML returned HTTP 500 and supplementaryFiles timed out; full text was recovered from the PMC open-access S3 package (PMC6506216.1.xml/.txt) and the supplement from BioStudies S-EPMC6506216. PubMed/Unpaywall resolved PMCID PMC6506216.",

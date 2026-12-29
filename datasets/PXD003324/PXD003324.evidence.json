@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD003324.sdrf.tsv",
-  "artifact_sha256": "1b1abc3b23c5f77c8dd73c1213d4bb5991e2842b3dc655f81121a40eae784c87",
+  "artifact_sha256": "58db3345cc67f8e9fe93731cfa727f45b2829c19d7b7f3bb8c7d7a3ba025355c",
   "dataset": "PXD003324",
   "sources": [
     {
@@ -27,7 +27,7 @@
     {
       "id": "supp2",
       "kind": "supplementary",
-      "location": "https://www.ebi.ac.uk/biostudies/files/S-EPMC5013304/10.1074_M115.057695_mcp.M115.057695-2.xlsx (Supplemental Tables S1-S10; no run or sample list)"
+      "location": "https://www.ebi.ac.uk/biostudies/files/S-EPMC5013304/10.1074_M115.057695_mcp.M115.057695-2.xlsx (Supplemental Tables S1-S10; Table S4 lists the 15 quantification peptides; no run or sample list)"
     },
     {
       "id": "raw",
@@ -59,7 +59,7 @@
         "msf",
         "paper"
       ],
-      "evidence": "Names composed here from the run names. The search results confirm the content: each recombinant run identifies the named kallikrein(s), and 08101112 is KLK8, KLK10, KLK11 and KLK12.",
+      "evidence": "Names composed here from the run names. The search results confirm the content: the searched recombinant runs identify the named kallikrein(s), and 08101112 is KLK8, KLK10, KLK11 and KLK12. Three runs rest on the file name alone: 100fmol_KLK2_012 and 100fmol_KLK2_013 have no search file, and the search of 100fmolProPSA_B2 has no confident peptide.",
       "id": "source-name-ALL-1"
     },
     {
@@ -180,7 +180,7 @@
         "msf",
         "paper"
       ],
-      "evidence": "Content of each run.",
+      "evidence": "Content of each run, from the run name; confirmed by the search results except for 100fmol_KLK2_012, 100fmol_KLK2_013 and 100fmolProPSA_B2.",
       "id": "sample-material-13"
     },
     {
@@ -195,12 +195,41 @@
     },
     {
       "location": "characteristics[spiked compound] rows 27",
-      "value": "CT=peptide;PS=LDESVSESDTIR;CN=heavy isotope-labeled KLK4 peptide",
+      "value": "not available",
       "source_ids": [
         "paper",
-        "msf"
+        "msf",
+        "supp2"
       ],
-      "evidence": "Methods, Quantification of Kallikrein 4 by Immunoenrichment-SRM: the heavy peptide was added to all samples. The search of this run did not allow heavy labels; scan 5417 (22.81 min, SpectrumID 2315) in SP_immunoMS_KLK4.msf shows y ions of LDESVSESDTIR shifted by +10.008 Da.",
+      "evidence": "What was added to this sample is not settled. The Methods name one heavy peptide, the run holds the heavy forms of all 15 quantification peptides of Table S4.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "Methods, Quantification of Kallikrein 4 by Immunoenrichment-SRM",
+            "value": "one heavy peptide with a quantitation tag, 500 fmol"
+          },
+          {
+            "source_id": "msf",
+            "locator": "SP_immunoMS_KLK4.msf, MS2 spectra at the heavy precursor masses (8 ppm)",
+            "value": "heavy peptides of all 15 kallikreins"
+          }
+        ],
+        "chosen": "not available",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "one heavy peptide with a quantitation tag, 500 fmol"
+          },
+          {
+            "source_id": "msf",
+            "value": "heavy peptides of all 15 kallikreins"
+          }
+        ],
+        "rule": "sample",
+        "status": "unresolved",
+        "note": "Best scan per heavy peptide (y ions shifted by +8.014 on K or +10.008 on R, matched within 0.01 Da): KLK1 8529, KLK2 7399, KLK3 8612, KLK4 5417, KLK5 8671, KLK6 14280, KLK7 6500, KLK8 8746, KLK9 10865, KLK10 8638, KLK11 10749, KLK12 6349, KLK13 7271, KLK14 13322, KLK15 6707. The same search at masses 3 Da higher finds no spectrum. The precursor intensity recorded for heavy KLK4 (1.8e5) is about 100 times lower than for KLK3 (2.0e7) and KLK6 (2.9e7). Whether the 15-peptide mixture was added to this sample or carried over from another run cannot be told from the data; the paper reports carry-over of 0.2 to 3.1% for its SRM platform."
+      },
       "id": "spiked-compound-15"
     },
     {
@@ -465,6 +494,8 @@
     }
   ],
   "limitations": [
+    "SP_immunoMS_KLK4.raw: spiked compound is not available, see the unresolved conflict. A reanalysis should expect heavy Lys and Arg versions of the 15 quantification peptides in this run.",
+    "SP_immunoMS_KLK4.raw: reduction and alkylation reagents are not available, because the immunoenrichment section of the Methods does not describe these steps. For alkylation with iodoacetamide speak the general PRIDE sample protocol (10 mM DTT, 20 mM iodoacetamide) and 90 confident peptides of this run with carbamidomethylated cysteine, 21 of them from lactotransferrin.",
     "The searches of the three Shotgun runs also allow Label:13C(6)15N(2) (K) and Label:13C(6)15N(4) (R) as variable modifications. They mark the added heavy peptide standards, not the samples. The columns leave them out, because the curation rules of sdrf-annotated-datasets reject a label-free SDRF that lists them: sdrf-tools rules reports a blocker (label rule, \"the SDRF lists a SILAC labelling\") and .github/scripts/sdrf_review.py fails with label_free_with_label_modification. Both were run on a version with the two modifications. A reanalysis of these three runs should add them.",
     "The biological replicate column is left out. The paper pooled 10 seminal plasma and 10 sweat samples for method development, but does not say whether the three fluid runs of this deposit are pools or single donors. For the recombinant proteins there is no biological replicate.",
     "Age of the donors: only group medians are given.",
@@ -472,10 +503,32 @@
     "Methods give 500 fmol of heavy peptides per sample, the run names say 1pmol; the amount is therefore not written.",
     "Shotgun_1pmol_IS_digestged_01.raw was searched twice (trypsin, and no enzyme with an empty result); both searches use the same modifications and tolerances. 100fmolProPSA_B2 has a search file without confident peptides.",
     "The PRIDE record lists the search of Oxidation, Acetyl, Carbamidomethyl and Deamidated only.",
-    "The expression host of each recombinant protein is not given.",
-    "Open review findings: (important) the spiked compound of SP_immunoMS_KLK4.raw, see blockers; (minor) reduction and alkylation of the same run are not available, although PRIDE describes DTT and iodoacetamide for the samples in general and the reviewer found carbamidomethylated cysteine in scans 8671, 8746 and 10749."
+    "The expression host of each recombinant protein is not given."
   ],
   "uncertainties": [
+    {
+      "column": "characteristics[spiked compound]",
+      "reason": "One heavy peptide (paper) or 15 (spectra) in SP_immunoMS_KLK4.raw.",
+      "candidate_sources": [
+        "paper",
+        "msf"
+      ]
+    },
+    {
+      "column": "comment[alkylation reagent]",
+      "reason": "Not described for SP_immunoMS_KLK4.raw; the general protocol and the search result point to iodoacetamide.",
+      "candidate_sources": [
+        "pride",
+        "msf"
+      ]
+    },
+    {
+      "column": "comment[reduction reagent]",
+      "reason": "Not described for SP_immunoMS_KLK4.raw; the general protocol names dithiothreitol.",
+      "candidate_sources": [
+        "pride"
+      ]
+    },
     {
       "column": "comment[technical replicate]",
       "reason": "Methods speak of three analytical replicates that included the digestion step. Which run comes from which digest (01/02, A1-B2, D1/D2) is not defined, so a replicate here can include a separate digest.",
@@ -494,7 +547,7 @@
     },
     {
       "column": "characteristics[sample material]",
-      "reason": "Assignment by run name, confirmed by the identified proteins.",
+      "reason": "Assignment by run name, confirmed by the identified proteins except for 100fmol_KLK2_012, 100fmol_KLK2_013 and 100fmolProPSA_B2.",
       "candidate_sources": [
         "files",
         "msf"
@@ -520,37 +573,5 @@
       "reason": "other",
       "note": "GitHub truncated the repository listing; checked in a fresh clone instead."
     }
-  ],
-  "blockers": [
-    {
-      "reason": "failed-review",
-      "detail": "Two independent reviews failed. Open finding of the second review: characteristics[spiked compound] of SP_immunoMS_KLK4.raw names only the heavy KLK4 peptide LDESVSESDTIR, but the reviewer matched MS2 spectra of that run to the heavy quantification peptides of all 15 kallikreins (for example KLK1 scan 8529, KLK2 scan 7399, KLK3 scan 8612, KLK5 scan 8671, KLK11 scan 10749). The Methods describe one heavy peptide for the immunoenrichment assay. Added mixture or carry-over from another run cannot be told apart.",
-      "unblock": "Write the KLK peptide mixture with the disagreement recorded as a conflict, or not available with this evidence under limitations; then a new independent review.",
-      "unblock_by": "curator",
-      "source_ids": [
-        "msf",
-        "paper"
-      ],
-      "files": [
-        "SP_immunoMS_KLK4.raw"
-      ]
-    }
-  ],
-  "blocked_note": [
-    "# PXD003324 - BLOCKED (failed independent review)",
-    "",
-    "\"Multiplex selected reaction monitoring assay for quantification of 15 human tissue kallikreins in biological samples\" (PRIDE; doi:10.1074/mcp.M115.057695). 29 Q Exactive Plus shotgun runs: 25 of recombinant kallikreins, 1 of heavy peptide standards, 3 of seminal plasma and sweat.",
-    "",
-    "The draft SDRF passes `parse_sdrf` and the curation rules, but two independent reviews failed it.",
-    "",
-    "## Open findings",
-    "",
-    "1. Important: `characteristics[spiked compound]` of `SP_immunoMS_KLK4.raw` names only the heavy KLK4 peptide. The run also has MS2 spectra of the heavy peptides of the other 14 kallikreins, while the Methods describe one heavy peptide for this assay. An added mixture and carry-over from another run cannot be told apart.",
-    "2. Minor: reduction and alkylation of the same run are `not available`; PRIDE's general protocol and carbamidomethylated cysteine in the run speak for DTT and iodoacetamide.",
-    "",
-    "## Needed to unblock",
-    "",
-    "Either name the 15-peptide mixture and record the disagreement as a conflict, or write `not available` and give the evidence; then a new independent review. Everything else was confirmed by both reviewers.",
-    ""
   ]
 }

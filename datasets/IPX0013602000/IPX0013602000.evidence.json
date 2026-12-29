@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "artifact": "D:\\github\\sdrf-skills\\annotations\\iprox-liang\\t4\\scratchpad\\IPX0013602000\\IPX0013602000.sdrf.tsv",
+  "artifact_sha256": "30965f4765599d4332b430f9727ad5656e8a27ed17dbb0cd05ce7726d48d4ee3",
+  "dataset": "IPX0013602000",
+  "sources": [
+    {
+      "id": "iprox_xml",
+      "kind": "repository",
+      "location": "https://download.iprox.cn/IPX0013602000/IPX0013602001/IPX0013602001.xml",
+      "sha256": "d4fa10f4bcd77e81e7a842bbff840dca0382a8f73368219bdee80c76543705ac"
+    },
+    {
+      "id": "iprox_record",
+      "kind": "repository",
+      "location": "record.json (iProX record prefetched from the IPX0013602000 API)",
+      "sha256": "69a33677f5cebc95537578edcbf3b2422ef609e3e6eae7d01f66a13f5a4f49d5"
+    },
+    {
+      "id": "iprox_subproject",
+      "kind": "repository",
+      "location": "https://www.iprox.cn/PMD009Controller/findBySubProjectId.jsonp (subProjectId=IPX0013602001, language=en)",
+      "sha256": "8bd36b99ff24c783cef6f2400e88f82663d392cde71942e83d8980a12d635774"
+    },
+    {
+      "id": "pxd_record",
+      "kind": "repository",
+      "location": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD069238&outputMode=json",
+      "sha256": "07eb3e3c64c4277919e8093d873b406270562504f36f1fc4c1a76e6640fbfdbb"
+    },
+    {
+      "id": "protein_groups",
+      "kind": "search-output",
+      "location": "https://download.iprox.cn/IPX0013602000/IPX0013602001/proteinGroups.txt",
+      "sha256": "8425fb8a7382ec643a3931dd9247b74f64d583e05933493e0cca850a48b414ed"
+    },
+    {
+      "id": "raw_files",
+      "kind": "raw-file",
+      "location": "https://download.iprox.cn/IPX0013602000/IPX0013602001/WCL-NLS-1.raw, WCL-NLS-2.raw, WCL-NLS-3.raw, WCL-STRBP-1.raw, WCL-STRBP-2.raw, WCL-STRBP-3.raw (UTF-16LE headers bytes 0-2097151 read by HTTP Range for all six)"
+    },
+    {
+      "id": "uniprot",
+      "kind": "ontology",
+      "location": "https://rest.uniprot.org/uniprotkb/O43592.fasta and https://rest.uniprot.org/uniprotkb/P46013.fasta (sequence checks of biotin site positions)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-6",
+      "value": "WCL-NLS-1.raw, WCL-NLS-2.raw, WCL-NLS-3.raw, WCL-STRBP-1.raw, WCL-STRBP-2.raw, WCL-STRBP-3.raw",
+      "source_ids": ["iprox_xml", "pxd_record", "raw_files"],
+      "evidence": "IPX0013602001.xml DatasetFileList and PXD069238 datasetFiles list exactly these six RAW files; all six were range-read and carry the same Lumos method."
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-6",
+      "value": "Homo sapiens",
+      "source_ids": ["iprox_xml", "pxd_record", "iprox_subproject", "protein_groups"],
+      "evidence": "iProX XML SpeciesList and PXD069238 species give Homo sapiens (NCBITaxon 9606); iProX subProjectDetailInfo object Homo sapiens (NCBITaxon:9606); proteinGroups.txt lists UniProt human proteins."
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-6",
+      "value": "liver",
+      "source_ids": ["iprox_subproject"],
+      "evidence": "iProX subProjectDetailInfo annotates the subproject as cell culture (BTO:0000214), obsolete immortal cell line cell (CL:0000002) and liver cancer (DOID:3571); the tissue of origin of a liver-cancer cell line is liver (UBERON:0002107). No paper (publication pending) or protocol prose names a cell line or tissue; this is the lowest-tier archive structured annotation, recorded under uncertainties.",
+      "locators": {"iprox_subproject": "subProjectDetailInfo objectType 4 liver cancer DOID:3571; objectType 3 CL:0000002; objectType 2 BTO:0000214"}
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-6",
+      "value": "liver cancer",
+      "source_ids": ["iprox_subproject"],
+      "evidence": "iProX subProjectDetailInfo objectType 4 is liver cancer (DOID:3571); no paper (publication pending) or protocol prose names a disease; recorded under uncertainties as archive structured annotation only.",
+      "locators": {"iprox_subproject": "subProjectDetailInfo objectType 4, objectValue 'liver cancer', objectId DOID:3571"}
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-6",
+      "value": "1, 2, 3 within each bait group",
+      "source_ids": ["raw_files", "protein_groups"],
+      "evidence": "Three raw files per bait (WCL-NLS-1..3, WCL-STRBP-1..3) and proteinGroups.txt experiment columns NLS-1..3, STRBP-1..3 (plus a STRBP-2.5 column with no deposited raw, see limitations); biological replicate 1-3 follows the deposited file numbering within each bait."
+    },
+    {
+      "id": "bait",
+      "location": "characteristics[bait] rows 1-6",
+      "value": "NLS (rows 1-3, WCL-NLS-*); STRBP (rows 4-6, WCL-STRBP-*)",
+      "source_ids": ["iprox_subproject", "raw_files", "protein_groups"],
+      "evidence": "Deposited raw filenames and proteinGroups experiment columns map per file: WCL-NLS-1..3 = NLS-1..3 columns, WCL-STRBP-1..3 = STRBP-1..3 columns. iProx subproject otherinfoEn: 'STRBP is fused with biotin ligase and its adjacent proteins are biotinylated in live cells. Biotinylated proteins are then enriched with streptavidin beads, and then analyzed by ... LC-MS/MS to obtain a proximity interaction network'; NLS is kept as the deposited comparator label."
+    },
+    {
+      "id": "factor-bait",
+      "location": "factor value[bait] rows 1-6",
+      "value": "NLS (rows 1-3); STRBP (rows 4-6)",
+      "source_ids": ["raw_files", "protein_groups", "iprox_subproject"],
+      "evidence": "Mirrors characteristics[bait]; the comparison is STRBP PhastID proximity-labeling bait vs the deposited NLS comparator arm, with three runs each (file names and proteinGroups experiment columns)."
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-6",
+      "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+      "source_ids": ["raw_files", "iprox_xml", "pxd_record"],
+      "evidence": "All six raw headers name Orbitrap Fusion Lumos ('Orbitrap Fusion Lumos Method Summary', serial MININT-60BJ7KU); iProX XML InstrumentList and PXD069238 instruments are MS:1002732 Orbitrap Fusion Lumos."
+    },
+    {
+      "id": "cleavage",
+      "location": "comment[cleavage agent details] rows 1-6",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": ["iprox_record", "iprox_subproject"],
+      "evidence": "record.json sampleProcessingProtocol: 'The samples were reduced alkylated by DTT and IAA and digested with trypsin for 16 hrs'; iProX subProjectDetailInfo objectType 6 is Trypsin (MS:1001251)."
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-6",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": ["raw_files"],
+      "evidence": "All six raw headers: 'Data Dependent Mode= Cycle Time', Scan Event 1 ddMSnScan MSn Level = 2 (DDA)."
+    },
+    {
+      "id": "dissociation",
+      "location": "comment[dissociation method] rows 1-6",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": ["raw_files"],
+      "evidence": "All six raw headers: Collision Energy Mode = Fixed, ActivationType = HCD (MS:1000422)."
+    },
+    {
+      "id": "ms2-analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-6",
+      "value": "NT=Orbitrap;AC=MS:1000484",
+      "source_ids": ["raw_files"],
+      "evidence": "All six raw MS2 scan events: Detector Type = Orbitrap, Orbitrap Resolution = 15K."
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-6",
+      "value": "30 NCE",
+      "source_ids": ["raw_files"],
+      "evidence": "All six raw headers: Collision Energy Mode = Fixed, ActivationType = HCD, Collision Energy (%) = 30."
+    },
+    {
+      "id": "reduction",
+      "location": "comment[reduction reagent] rows 1-6",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": ["iprox_record"],
+      "evidence": "record.json sampleProcessingProtocol: 'The samples were reduced alkylated by DTT and IAA'."
+    },
+    {
+      "id": "alkylation",
+      "location": "comment[alkylation reagent] rows 1-6",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": ["iprox_record"],
+      "evidence": "record.json sampleProcessingProtocol: 'The samples were reduced alkylated by DTT and IAA'."
+    },
+    {
+      "id": "mod-ox",
+      "location": "comment[modification parameters] rows 1-6 (Oxidation, first column)",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": ["protein_groups"],
+      "evidence": "proteinGroups.txt carries an 'Oxidation (M) site IDs' column (nonempty for 59 proteins) and 'Oxidation (M) site positions' with MaxQuant modification tokens; the deposited MaxQuant search output reports Oxidation (M) as a variable modification."
+    },
+    {
+      "id": "mod-biotin",
+      "location": "comment[modification parameters] rows 1-6 (Biotin, second column)",
+      "value": "NT=Biotin;AC=UNIMOD:3;TA=K;MT=Variable",
+      "source_ids": ["protein_groups", "uniprot"],
+      "evidence": "proteinGroups.txt carries 'biotin site IDs' (nonempty for 32 proteins) and 'biotin site positions'; across UniProt sequences the listed positions are lysines (XPOT O43592 positions 369, 381, 382; MKI67 P46013 position 2441), matching UNIMOD:3 Biotin on K (Anywhere) / N-term, so TA=K variable."
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-6",
+      "value": "label free sample",
+      "source_ids": ["protein_groups", "iprox_record"],
+      "evidence": "proteinGroups.txt reports LFQ intensity and iBAQ per sample with no reporter-channel columns; record.json dataProcessingProtocol describes MaxQuant FOT/iBAQ label-free quantification; no isobaric/SILAC label is present in the deposit."
+    },
+    {
+      "id": "fraction",
+      "location": "comment[fraction identifier] rows 1-6",
+      "value": "1",
+      "source_ids": ["iprox_xml", "raw_files"],
+      "evidence": "The deposit lists one raw file per sample (WCL-NLS-1..3, WCL-STRBP-1..3) and no fraction files; each row is a single fraction."
+    }
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[organism part]",
+      "reason": "Only the lowest-tier iProX structured annotation (liver cancer DOID:3571 + immortal cell line cell CL:0000002 + cell culture BTO:0000214) is available; the publication is pending and protocols are silent; liver is inferred as the tissue of origin of a liver-cancer cell line.",
+      "candidate_sources": ["submitter cell line/tissue information", "future publication"]
+    },
+    {
+      "column": "characteristics[disease]",
+      "reason": "Only the iProX subProjectDetailInfo objectType 4 'liver cancer' (DOID:3571) names a disease; the publication is pending and no protocol prose mentions a disease or cell line.",
+      "candidate_sources": ["submitter sample metadata", "future publication"]
+    }
+  ],
+  "limitations": [
+    "Publication is pending (iProX XML PublicationList MS:1002858; PXD069238 publication pending); Europe PMC/PubMed/web searches found no linked paper, so organism part and disease rest only on the iProX subproject structured annotation (liver cancer, immortal cell line cell, cell culture); the cell line name is not given, so the cell-lines template was not applied (characteristics[cell line] is required there and allows no reserved word).",
+    "proteinGroups.txt contains experiment columns for seven runs (NLS-1, NLS-2, NLS-3, STRBP-1, STRBP-2, STRBP-2.5, STRBP-3) while only six raw files are deposited (WCL-NLS-1..3, WCL-STRBP-1..3); STRBP-2.5 has no deposited raw file and is not represented in the SDRF; the deposit does not explain it.",
+    "MaxQuant 1.6.2.10 parameter files (mqpar.xml, parameters.txt, summary.txt) are not deposited; only proteinGroups.txt. Modifications declared are the ones evidenced by proteinGroups site columns: Oxidation (M) and biotin (K). Carbamidomethyl fixed modification is not asserted because the only support would be DTT/IAA sample prep plus MaxQuant default, and repository rules forbid asserting fixed Carbamidomethyl from a MaxQuant default; the modification list may therefore understate the search.",
+    "No precursor or fragment mass tolerance is deposited (no MaxQuant parameter/summary file); those optional columns are omitted and parse_sdrf convert-openms assumes defaults (10 ppm / 20 ppm, warnings).",
+    "NLS and STRBP are kept as deposited arm labels (file names and proteinGroups experiment columns); iProX otherinfoEn describes STRBP-biotin ligase proximity labeling and streptavidin enrichment, but no paper defines NLS further.",
+    "All six raw file headers were range-read (bytes 0-2097151) and share the same 75-min HCD method; no paper/supplement was available to cross-check sample metadata.",
+    "No technical replicates are documented (one raw per biological sample); comment[technical replicate] is omitted per SDRF 2.0.0."
+  ]
+}

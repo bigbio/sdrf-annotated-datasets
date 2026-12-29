@@ -12,7 +12,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          # Only .github at first: the corpus is several GB. The changed folders follow below.
+          sparse-checkout: .github
+          filter: blob:none
+          # On a pull request HEAD is the merge commit: HEAD^1 is the base branch, HEAD^2 the PR.
+          fetch-depth: 2
+
+      - name: Check out the changed dataset folders
+        run: |
+          git rev-parse --verify --quiet HEAD^2 > /dev/null  # HEAD must be the PR's merge commit
+          python3 .github/scripts/sparse_add_changed.py HEAD^1
 
       - uses: actions/setup-python@v5
         with:
@@ -28,13 +37,9 @@ jobs:
       - name: Collect changed SDRF files
         id: changed
         run: |
-          base="${{ github.event.pull_request.base.sha }}"
-          head="${{ github.event.pull_request.head.sha }}"
-          # Three-dot diff: changes introduced by this PR relative to the merge-base,
-          # NOT every file that differs between the two branch tips. A two-dot diff
-          # ("$base" "$head") reports files changed on the base branch since the PR
-          # branched as if the PR changed them, re-reviewing the whole corpus.
-          git diff --name-only --diff-filter=AM "$base...$head" \
+          # HEAD^1..HEAD is what merging the PR changes on the base branch. Files changed on
+          # the base branch since the PR branched are on both sides, so they do not show up.
+          git diff --name-only --diff-filter=AM HEAD^1 HEAD \
             | grep -E 'datasets/.*\.sdrf(\.tsv)?$' > changed.txt || true
           echo "count=$(wc -l < changed.txt)" >> "$GITHUB_OUTPUT"
           echo "Changed SDRF files:"; cat changed.txt
@@ -42,7 +47,7 @@ jobs:
       - name: Snapshot base versions of changed files
         if: steps.changed.outputs.count != '0'
         run: |
-          base="${{ github.event.pull_request.base.sha }}"
+          base=HEAD^1
           mkdir -p .base
           while IFS= read -r f; do
             [ -n "$f" ] || continue

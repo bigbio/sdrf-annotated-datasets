@@ -34,23 +34,32 @@ jobs:
       - uses: actions/checkout@v4
         if: ${{ !contains(github.event.pull_request.labels.*.name, 'provenance-exempt') }}
         with:
-          fetch-depth: 0
+          # Only .github at first: the corpus is several GB. The changed folders follow below.
+          sparse-checkout: .github
+          filter: blob:none
+          # HEAD is the PR's merge commit: HEAD^1 is the base branch, HEAD^2 the PR.
+          fetch-depth: 2
+
+      - name: Check out the changed dataset folders
+        if: ${{ !contains(github.event.pull_request.labels.*.name, 'provenance-exempt') }}
+        run: |
+          git rev-parse --verify --quiet HEAD^2 > /dev/null  # HEAD must be the PR's merge commit
+          python3 .github/scripts/sparse_add_changed.py HEAD^1
 
       - name: Collect changed SDRF and sidecar files
         id: changed
         if: ${{ !contains(github.event.pull_request.labels.*.name, 'provenance-exempt') }}
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
+          BASE: HEAD^1
         run: |
           set -euo pipefail
-          # Three-dot diff: only what the PR introduces relative to the merge-base. -z keeps every
+          # What merging the PR changes on the base branch. -z keeps every
           # path verbatim (git quotes paths with quotes, backslashes or control characters), and
           # the gate script, not a grep, decides which paths count. T (type change, such as a
           # regular file replaced by a symbolic link) is selected so the gate can reject it;
           # --no-renames turns renames and copies into A and D.
           git diff -z --name-status --no-renames --diff-filter=AMDT \
-            "$BASE...$HEAD" > "$RUNNER_TEMP/name-status.z"
+            "$BASE" HEAD > "$RUNNER_TEMP/name-status.z"
           count=$(python3 .github/scripts/sdrf_provenance_gate.py count --name-status "$RUNNER_TEMP/name-status.z")
           echo "count=$count" >> "$GITHUB_OUTPUT"
           echo "Dataset SDRF and sidecar files changed: $count"
@@ -61,7 +70,7 @@ jobs:
       - name: Snapshot base versions of the SDRFs and sidecars
         if: steps.changed.outputs.count != '0' && steps.changed.outputs.count != ''
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
+          BASE: HEAD^1
         run: |
           set -euo pipefail
           base_dir="$RUNNER_TEMP/base"

@@ -24,7 +24,36 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          # Only .github at first: the corpus is several GB. The changed folders follow below.
+          sparse-checkout: .github
+          filter: blob:none
+          fetch-depth: 2
+
+      - name: Check out the files to validate
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          case "$EVENT" in
+            pull_request)
+              git rev-parse --verify --quiet HEAD^2 > /dev/null  # HEAD must be the PR's merge commit
+              base=HEAD^1
+              ;;
+            push)
+              base=HEAD^1
+              if [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+                git fetch --no-tags --depth=1 --filter=blob:none origin "$BEFORE"
+                base="$BEFORE"
+              fi
+              ;;
+            workflow_dispatch)
+              git sparse-checkout add datasets
+              exit 0
+              ;;
+          esac
+          echo "BASE_COMMIT=$base" >> "$GITHUB_ENV"
+          python3 .github/scripts/sparse_add_changed.py "$base"
 
       - uses: actions/setup-python@v5
         with:
@@ -45,20 +74,11 @@ jobs:
 
           list_candidates() {
             case "${{ github.event_name }}" in
-              pull_request)
-                git diff --name-only \
-                  "${{ github.event.pull_request.base.sha }}" \
-                  "${{ github.event.pull_request.head.sha }}"
+              pull_request|push)
+                git diff --name-only "$BASE_COMMIT" HEAD
                 ;;
               workflow_dispatch)
                 git ls-files | grep -E '^datasets/.+\.sdrf\.tsv$'
-                ;;
-              push)
-                if [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then
-                  git show --pretty="" --name-only "${{ github.sha }}"
-                else
-                  git diff --name-only "${{ github.event.before }}" "${{ github.event.after }}"
-                fi
                 ;;
               *)
                 echo "Unsupported event: ${{ github.event_name }}" >&2

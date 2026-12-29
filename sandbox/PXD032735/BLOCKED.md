@@ -1,0 +1,3 @@
+Reason: contradicting-evidence. The PRIDE record states iTRAQ, but the publication and the deposited search summary show a label-free analysis (uninfected, MY1 and MY1 hcp-deletion infected duck granulosa cells, 3 hpi, n=3). The complete partial SDRF (9 rows) is label free; `sdrf-tools rules` still reports a label blocker from the record field.
+Unblock: a curator or the submitter confirms the runs were not isobarically labelled. The SDRF then needs an independent review.
+Also note: biological replicates rest on the paper's "biological reproducibility" wording; donors and pooling are not described.

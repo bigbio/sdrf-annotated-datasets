@@ -1,6 +1,6 @@
 BLOCKED (sandbox draft preserved): PXD063479 — TMT channel-to-sample map incomplete.
 
-A best-effort sandbox DRAFT SDRF/evidence/provenance set now exists for preservation (NOT for datasets/, no review/approval, no PASS claim). The depot remains blocked for full annotation.
+A best-effort sandbox DRAFT SDRF/evidence/provenance set now exists for preservation (NOT for datasets/, an independent review recorded FAIL; no approval, no PASS). The depot remains blocked for full annotation.
 
 Blockers / conflicts
 - MaxQuant reports 4 active reporter channels per raw file (`Experiment=TMT_4Plex_JZ`, `Reporter intensity corrected 1-4` in `summary.txt`/`evidence.txt`/Supplementary Table 4).
@@ -22,8 +22,9 @@ Needed to unblock
 - Authors' MaxQuant `mqpar.xml`/`experimentalDesignTemplate.txt` and a sample-to-channel key naming all 4 (or 6 if TMT6plex) TMT channels, the real TMT channel labels, the identity/role of reporter 4, and the kit/plex used.
 
 Draft artifacts (sandbox only)
+- Note: only the SDRF, evidence manifest and provenance record are committed. The validation, report, `evidence/` and `support/` files named here and in the manifest are not in this folder.
 - `PXD063479.sdrf.tsv` — 48 rows x 41 columns; templates `ms-proteomics@2.0.0`, `human@1.1.0`, `cell-lines@1.1.0`; built via `support/build_draft.py` calling `sdrf-tools` build function from `support/tables/samples.tsv` + `technical.tsv` (placeholder channel regex relaxed at runtime only; never hand-edited).
 - `PXD063479.evidence.json` — schema-valid manifest with scoped claims, 3 conflicts (1 unresolved label/plex), uncertainties, unavailable sources, limitations.
-- `PXD063479.provenance.json` — single initial `annotate` entry (agent sdrf-annotate, producer, model deepseek-v4.1-flash) with QC; no review entry.
+- `PXD063479.provenance.json` — single initial `annotate` entry (agent sdrf-annotate, producer, model deepseek-v4.1-flash) with QC; the independent review added afterwards records FAIL.
 - `PXD063479.validation.txt` — exact validation commands/outputs/exits including expected placeholder/precursor/chromatography advisories.
 - `PXD063479.report.md` — detailed report; `evidence/` and `support/` hold sources, tables, scripts and analysis.

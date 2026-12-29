@@ -1,0 +1,4 @@
+Reason: no-sample-map. Raw files cannot be assigned to constructs, treatments, doses, times or replicates from any readable source.
+Unblock: submitters (Weidong Cui / Weikai Li groups) provide a raw-file-to-condition table; Supplementary Data Set 1 / Supplementary Note of Nat Struct Mol Biol 2017;24:69 (PMID 27918545) may contain it (Nature and PMC supplement downloads were not reachable).
+
+Details: PXD003774, human T-REx-293 cells stably expressing FLAG-tagged hVKOR wild type and Cys->Ala mutants, d0-NEM/d5-NEM differential alkylation, chymotrypsin, LTQ Orbitrap XL, Mascot (peptide tol 15 ppm, fragment 0.8 Da, up to 0 missed cleavages per result headers; variable NEM, NEM-d5, hydrolyzed NEM(-d5), Met oxidation). 94 raw files, names only. Sources read: PRIDE record and file list, PMC5533293 full text (efetch), 3 Mascot report XML and 3 pride.xml results. Nothing was written as an SDRF.

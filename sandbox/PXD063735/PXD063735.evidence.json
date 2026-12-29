@@ -1,0 +1,106 @@
+{
+ "schema_version": 1,
+ "artifact": "sandbox/PXD063735/PXD063735.sdrf.tsv",
+ "dataset": "PXD063735",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD063735"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD063735/files/all"
+  },
+  {
+   "id": "desc",
+   "kind": "supplementary",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/08/PXD063735/DescriptionOfRawDataFiles.xlsx"
+  },
+  {
+   "id": "supp1",
+   "kind": "supplementary",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/08/PXD063735/Supplementary_Data_1.xlsx"
+  },
+  {
+   "id": "header",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/08/PXD063735/Dataset1_220214_HX_097_Tb_State3.zip"
+  },
+  {
+   "id": "plgs",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/08/PXD063735/Dataset1_220214_HX_097_Tb_PLGS.zip"
+  }
+ ],
+ "claims": [
+  {
+   "location": "comment[data file] all rows",
+   "value": "12 zip archives, 18 runs each",
+   "source_ids": [
+    "files",
+    "desc",
+    "header"
+   ],
+   "evidence": "File list has 12 RAW zips; the description sheet lists the .raw runs per state and HDX time."
+  },
+  {
+   "location": "comment[instrument] all rows",
+   "value": "SYNAPT G2-Si",
+   "source_ids": [
+    "header",
+    "plgs"
+   ],
+   "evidence": "_HEADER.TXT and PLGS workflow.xml give SYNAPTG2-Si."
+  },
+  {
+   "location": "comment[cleavage agent details] all rows",
+   "value": "unspecific cleavage",
+   "source_ids": [
+    "plgs",
+    "pride"
+   ],
+   "evidence": "PLGS digestor is Non-specific; digestion was on an immobilised pepsin column.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "plgs",
+      "value": "unspecific cleavage"
+     },
+     {
+      "source_id": "pride",
+      "value": "pepsin"
+     }
+    ],
+    "chosen": "unspecific cleavage",
+    "rejected": [
+     {
+      "source_id": "pride",
+      "value": "pepsin"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "The searched specificity follows the search output."
+   }
+  },
+  {
+   "location": "comment[technical replicate] all rows",
+   "value": "1-3",
+   "source_ids": [
+    "supp1",
+    "desc"
+   ],
+   "evidence": "Three separate H/D exchange reactions per state and time, described as technical replicates."
+  }
+ ],
+ "blockers": [
+  {
+   "reason": "spec-limitation",
+   "detail": "HDX-MS of purified Myxococcus xanthus ParA/ParA-D60A. The 12 deposited raw files are zip archives, one per dataset and protein state, each holding 18 Waters .raw runs (HDX 0, 10, 30, 100, 1000, 10000 s in triplicate; ZIP listings read for 10 of 12, names for all in DescriptionOfRawDataFiles.xlsx). A one-row-per-run table needs 216 rows that repeat the archive name with distinct assay names; sdrf-tools build refuses a label-free data file claimed by more than one row. A 12-row table would drop exchange time and replicate, and mix HDMSE and MS-only runs in one row.",
+   "unblock": "Allow sdrf-tools build to emit several assay names per archive (then build from samples.tsv), or have the submitter deposit each .raw run as its own file.",
+   "unblock_by": "curator"
+  }
+ ]
+}

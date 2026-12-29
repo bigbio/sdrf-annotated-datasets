@@ -1,6 +1,6 @@
 # PXD008107
 
-Reason: no-channel-map. The TMT10plex channel of each of the ten participants is not given in any public source read; the deposited .msf has only default channel sample names.
+Reason: no-sample-map. The TMT10plex channel of each of the ten participants is not given in any public source read; the deposited .msf has only default channel sample names.
 
 Unblock: a channel-to-participant table from the submitters (or a .pdResult with sample names). Possible second route, not completed: match per-channel reporter-ion abundances of the Plasmodium peptides in the deposited .msf to Table 8 of the paper (PMC5806893).
 

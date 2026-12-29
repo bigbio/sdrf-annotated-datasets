@@ -72,6 +72,32 @@
       "id": "sdrf-templates-ms-proteomics-2.0.0",
       "kind": "specification",
       "location": "https://github.com/bigbio/sdrf-templates/tree/main/ms-proteomics/2.0.0"
+    },
+    {
+      "id": "paper-PMC11162064",
+      "kind": "publication",
+      "location": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11162064/"
+    },
+    {
+      "id": "pride-PXD006458-files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD006458/files/all"
+    },
+    {
+      "id": "pride-txt207-Class",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/06/PXD006458/txt207.zip :: promec/Animesh/Aida/txt207/Class.txt",
+      "sha256": "58b4161dc9b5fa741f62775a7b248945ee6e15dbf29aa18aee8bcf77989645a6"
+    },
+    {
+      "id": "sdrf-templates-sample-metadata-2.0.0",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/sdrf-templates/tree/main/sample-metadata/2.0.0 (characteristics[biological replicate]: integer from 1, or 'pooled' for pooled reference samples; allow_pooled: true)"
+    },
+    {
+      "id": "bigbio-super-silac-precedents",
+      "kind": "repository",
+      "location": "https://github.com/bigbio/sdrf-annotated-datasets/tree/main/datasets (PXD000438, PXD000690, PXD009868, PXD012000, PXD021428: SILAC heavy super-SILAC rows carry characteristics[biological replicate] = pooled)"
     }
   ],
   "claims": [
@@ -129,7 +155,38 @@
         "sdrf-templates-ms-proteomics-2.0.0"
       ],
       "evidence": "The current add-on templates extend sample-metadata and ms-proteomics 2.0.0; the SDRF declares spec version v2.0.0 and ms-proteomics v2.0.0. Other templates keep their declared versions."
+    },
+    {
+      "id": "heavy-spike-per-sample",
+      "location": "source name, all 207 'SILAC heavy' rows",
+      "value": "super-SILAC_standard_<light sample>_<light biological replicate>",
+      "source_ids": [
+        "paper-PMC11162064",
+        "pride-txt207-Class"
+      ],
+      "evidence": "Paper (PMC11162064, PRIDE PXD006458) Methods: 25 ug of protein from each patient sample was mixed 1:1 with the heavy super-SILAC library before methanol/chloroform precipitation and trypsin digestion; all samples analysed in at least three technical replicates. Each RAW is one injection of one light sample + its heavy spike-in (deposited MaxQuant txt207 Class.txt lists every run under one 'Sample' with a 'Tech' index). The heavy channel of a run is therefore the library aliquot spiked into that light sample, so one heavy source is used per spiked sample, i.e. per light (source, biological replicate) pair (the light biological replicate appears in the heavy name only to keep names unique per spiked sample), which keeps (source, biological replicate, technical replicate, fraction, label) unique without a per-run counter. No mixture count or new replicate structure is inferred: the grouping is exactly the light rows' existing source and biological replicate."
+    },
+    {
+      "id": "heavy-techrep-equals-run",
+      "location": "comment[technical replicate], all 207 'SILAC heavy' rows",
+      "value": "the technical replicate of the light row of the same data file",
+      "source_ids": [
+        "paper-PMC11162064",
+        "pride-txt207-Class"
+      ],
+      "evidence": "Both SILAC channels of one RAW are one LC-MS/MS injection, so they share one technical replicate; the light rows' numbering (run1-3, and 4-6 for the 2017 re-runs) is kept unchanged and copied to the heavy row of the same file. The published heavy rows carried a dataset-wide counter 1..207 that differed from the light row in 204 files."
+    },
+    {
+      "id": "heavy-biorep-pooled",
+      "location": "characteristics[biological replicate], all 207 'SILAC heavy' rows",
+      "value": "pooled",
+      "source_ids": [
+        "sdrf-templates-sample-metadata-2.0.0",
+        "bigbio-super-silac-precedents",
+        "paper-PMC11162064"
+      ],
+      "evidence": "The heavy channel is the super-SILAC library, a pool of eight cell lines (IH-1, INA-6, KJON, OH-2, VOLIN, RPMI-8226-LR5, Karpas-422, Ramos; characteristics[pooled sample]) mixed 1:1 into each sample (paper Methods). The sample-metadata 2.0.0 template reserves 'pooled' for pooled reference samples, and the BigBio super-SILAC datasets PXD000438, PXD000690, PXD009868, PXD012000 and PXD021428 encode the heavy standard as biological replicate 'pooled'. The published value 1 asserted a biological replicate number for a pool."
     }
   ],
-  "artifact_sha256": "93158244b66c0968fa35b572a580d27a5e91cc7facb79991305099352627a11f"
+  "artifact_sha256": "1bd8454c7af637722b00a9c4cd69a7daf2b1701ca3ca699da0545338c3d71f0d"
 }

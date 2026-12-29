@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "PXD045573-aggregates.sdrf.tsv",
- "artifact_sha256": "cddf7750e7245b74895c6128b190f4eb009e1546c306b60831f4519e470decf7",
+ "artifact_sha256": "b564e222c3d89557accaefc8c2697cc15804c579516e027d7e593163ad5dd0c7",
  "dataset": "PXD045573",
  "sources": [
   {
@@ -47,6 +47,11 @@
    "id": "st4",
    "kind": "supplementary",
    "location": "Supplementary data file 43587_2026_1253_MOESM8_ESM.xlsx of the paper"
+  },
+  {
+   "id": "fragpipe",
+   "kind": "code-repository",
+   "location": "https://github.com/Nesvilab/FragPipe/blob/19.0/MSFragger-GUI/workflows/TMT10.workflow"
   },
   {
    "id": "spec",
@@ -127,7 +132,7 @@
     "files",
     "paper"
    ],
-   "evidence": "Labelled peptides were eluted stepwise from C18 at pH 8 in ammonium bicarbonate and combined into five fractions; file suffix 1-5. The paper describes the fractionation for the cysteine samples and says the others were processed in the same way."
+   "evidence": "Labelled peptides were eluted stepwise from C18 at pH 8 in ammonium bicarbonate and combined into five fractions; file suffix 1-5. The paper describes this for the cysteine samples and says that the total protein samples were processed in the same way. For the aggregates it only says labeled, combined and desalted; that their five files are also high-pH fractions is an inference from the file numbers and the common scheme."
   },
   {
    "id": "c8",
@@ -195,13 +200,51 @@
   {
    "id": "c12",
    "location": "comment[modification parameters] rows 1-40",
-   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed; NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Fixed; NT=TMT6plex;AC=UNIMOD:737;PP=Any N-term;MT=Fixed; NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+   "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed; NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Fixed; NT=TMT6plex;AC=UNIMOD:737;PP=Any N-term;MT=Variable; NT=TMT6plex;AC=UNIMOD:737;TA=S;MT=Variable; NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable; NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
    "source_ids": [
     "paper",
-    "pride",
-    "table1"
+    "fragpipe",
+    "table1",
+    "table2"
    ],
-   "evidence": "FragPipe settings: Carbamidomethyl C and TMT (+229.1629) on Lys and peptide N-terminus static, Oxidation M variable."
+   "evidence": "The paper and the record name the built-in FragPipe workflow TMT10 for the aggregate samples. In FragPipe 19.0 it has Carbamidomethyl C and TMT on Lys static, and Oxidation M, acetylation of the protein N-terminus, TMT on the peptide N-terminus and TMT on Ser variable. The deposited tables agree: +42.0106 at the N-terminus in 112 of 1,846 aggregate and 114 of 3,501 lysate proteins, in 3 and 8 of them without N-terminal TMT. TMT on Ser is in the workflow and does not occur in the tables.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "fragpipe",
+      "locator": "TMT10.workflow, tag 19.0, variable modifications",
+      "value": "N-terminal TMT and protein N-terminal acetylation variable"
+     },
+     {
+      "source_id": "table1",
+      "locator": "Razor Assigned Modifications",
+      "value": "N-term(42.0106) without N-term(229.1629) occurs"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Methods, SLC-ABPP search of the DBIA samples",
+      "value": "N-terminal TMT static, no acetylation"
+     },
+     {
+      "source_id": "paper",
+      "locator": "Methods, real-time search of the aggregate samples during acquisition",
+      "value": "N-terminal TMT static, Oxidation M variable, no acetylation"
+     }
+    ],
+    "chosen": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed; NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Fixed; NT=TMT6plex;AC=UNIMOD:737;PP=Any N-term;MT=Variable; NT=TMT6plex;AC=UNIMOD:737;TA=S;MT=Variable; NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable; NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+    "rejected": [
+     {
+      "source_id": "paper",
+      "value": "N-terminal TMT static, no acetylation"
+     },
+     {
+      "source_id": "paper",
+      "value": "N-terminal TMT static, Oxidation M variable, no acetylation"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved"
+   }
   },
   {
    "id": "c13",
@@ -253,7 +296,7 @@
   }
  ],
  "limitations": [
-  "No source gives the precursor and fragment tolerances (built-in FragPipe workflow with adjustments); they are not available and the file cannot be converted for quantms as is.",
+  "The tolerances used are not stated. The built-in TMT10 workflow of FragPipe 19.0 has defaults of 20 ppm for both, but MSFragger optimises them at run time, so they are not available and the file cannot be converted for quantms as is.",
   "comment[technical replicate] is left out: one run per fraction.",
   "The mass spectrometry of the dimethyl-labelled cysteine profiling (Exploris 480) described in the paper is not in this record.",
   "The passage on real-time search gives DBIA as +296.1843, which is the final search mass (+239.1628) plus carbamidomethyl.",
@@ -264,6 +307,14 @@
   "Reduction and alkylation of the aggregate and lysate samples are not described separately."
  ],
  "uncertainties": [
+  {
+   "column": "comment[fractionation method]",
+   "reason": "For the aggregate runs the paper does not describe the peptide fractionation; high-pH fractions are inferred.",
+   "candidate_sources": [
+    "paper",
+    "files"
+   ]
+  },
   {
    "column": "characteristics[sampling time]",
    "reason": "The 24 h rows (TMT131 of the aggregate runs, TMT129N of the lysate runs) rest on the original run name in the raw headers and on elimination; the deposited tables and the paper leave this sample out.",

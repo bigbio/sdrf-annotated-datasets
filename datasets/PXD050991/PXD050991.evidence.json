@@ -1,0 +1,624 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD050991.sdrf.tsv",
+  "artifact_sha256": "556038201f331796da8691781dbf5eb624345c4b860081036e9fe606c2ef153b",
+  "dataset": "PXD050991",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "PMC11474371"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/api/search"
+    },
+    {
+      "id": "maxquant-mqpar",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/09/PXD050991/dataset_1_dia.zip#mqpar.xml",
+      "sha256": "22fec13a73e748b3f60c5d93d9b6d636a2b5cb2420aae39050600408a7faa2d3"
+    },
+    {
+      "id": "maxquant-design",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/09/PXD050991/dataset_1_dia.zip#experimentalDesignTemplate.txt",
+      "sha256": "0edef4e01049a11d5e94d1aefca82ae89f45f7fadfac5cc4532facbf30a6c313"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source-names",
+      "location": "source name rows 1-27",
+      "value": "PXD050991-Sample-1 (rows 1-9), PXD050991-Sample-2 (rows 10-18), PXD050991-Sample-3 (rows 19-27)",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "One source name per biological replicate: the 27 deposited runs carry Rep1/Rep2/Rep3 in their names, and the paper states that all experiments were performed in biological triplicates, each an independent differentiation of iPSC-derived hDaNs (Experimental Design and Statistical Rationale; Results, first paragraph: three independent hDaN differentiations).",
+      "locators": {
+        "paper": "Experimental Procedures > Experimental Design and Statistical Rationale; Results > The Proteome of iPSC-Derived hDaNs",
+        "files": "evidence/files.json: 27 run files, 9 per Rep"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-27",
+      "value": "study sample",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "All 27 deposited runs are the study samples of the DIA dataset (three differentiations x nine hpHRP fractions); the deposit holds no blank, wash or QC arm.",
+      "locators": {
+        "paper": "Results > The Proteome of iPSC-Derived hDaNs: 'Healthy hDaNs were bulk-harvested at day 23 from three independent hDaN differentiations'",
+        "files": "evidence/files.json: 27 files, all *_DIA_Rep[1-3]_F[1-9].raw"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-27",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "Human iPSC-derived neurons; the PRIDE organism field is NEWT:9606 Homo sapiens (human) and the paper title/abstract name human dopaminergic neurons.",
+      "locators": {
+        "pride": "organisms[0] = NEWT:9606 Homo sapiens (human)",
+        "paper": "Title and Abstract"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-27",
+      "value": "midbrain",
+      "source_ids": [
+        "paper",
+        "pride",
+        "ols"
+      ],
+      "evidence": "The paper names the anatomical identity of the cells throughout: 'human mid-brain-specific dopaminergic neurons' (Abstract), 'mid-brain-specific dopaminergic neurons' differentiated via neural progenitors (Generation of neural progenitor cells and Differentiation to hDaNs). UBERON:0001891 = midbrain. The PRIDE structured field instead carries BTO:0000214 'Cell culture', which is a material class, not an organism part, and the numbers in the deposit are not from a patient tissue.",
+      "locators": {
+        "paper": "Abstract; Experimental Procedures > Human Dopaminergic Neuron Differentiation; Results > first paragraph",
+        "pride": "organismParts[0] = BTO:0000214 Cell culture",
+        "ols": "UBERON:0001891 midbrain"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "Abstract: 'human mid-brain-specific dopaminergic neurons'",
+            "value": "midbrain"
+          },
+          {
+            "source_id": "pride",
+            "locator": "organismParts[0] / sampleAttributes 'organism part'",
+            "value": "Cell culture (BTO:0000214)"
+          }
+        ],
+        "chosen": "midbrain",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Cell culture (BTO:0000214)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "Sample-metadata order: the paper outranks the archive's structured field, which is a submitter dropdown; 'Cell culture' is not an organism part. The iPSC donor tissue is not stated, so no Cellosaurus site of origin can be given (see limitations)."
+      }
+    },
+    {
+      "id": "cell-type",
+      "location": "characteristics[cell type] rows 1-27",
+      "value": "midbrain dopaminergic neuron",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "The paper's cell model is midbrain-specific dopaminergic neurons differentiated from iPSCs (Abstract, Results); CL:2000097 = midbrain dopaminergic neuron. This is more specific than the baseline's 'dopaminergic neuron' (CL:0000700) and is the identity the paper states.",
+      "locators": {
+        "paper": "Abstract; Results > first paragraph",
+        "ols": "CL:2000097 midbrain dopaminergic neuron"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-27",
+      "value": "1 (rows 1-9), 2 (rows 10-18), 3 (rows 19-27)",
+      "source_ids": [
+        "paper",
+        "files",
+        "maxquant-design"
+      ],
+      "evidence": "Three independent differentiations of the same iPSC line (n = 3), one per source name. The deposited MaxQuant experimentalDesignTemplate.txt assigns each raw file an Experiment: the nine *_Rep1_F* files DIA_Rep1, the nine *_Rep2_F* files DIA_Rep2, the nine *_Rep3_F* files DIA_Rep3, so the run-to-replicate map is stated by the deposit itself and not only by the file-name tokens.",
+      "locators": {
+        "paper": "Experimental Procedures > Experimental Design and Statistical Rationale",
+        "files": "run names *_Rep1_*, *_Rep2_*, *_Rep3_*",
+        "maxquant-design": "experimentalDesignTemplate.txt: columns Name / Experiment, 27 rows, DIA_Rep1/2/3"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-27",
+      "value": "normal",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "The iPSC line was derived from a healthy female donor (Methods, Human Dopaminergic Neuron Differentiation); the PRIDE record lists no disease (diseases = []). PATO:0000461 = normal.",
+      "locators": {
+        "paper": "Methods: 'An iPSC line derived from a healthy female donor'",
+        "pride": "diseases = []"
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-27",
+      "value": "cell",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The samples are cultured iPSC-derived neurons; for the DIA and turnover datasets, cell pellets were lysed in urea lysis buffer (6 M urea, 2 M thiourea, 60 mM Tris pH 8.0). The contract's fixed vocabulary for cultured cells is 'cell'.",
+      "locators": {
+        "paper": "Experimental Procedures > Sample Preparation for Mass Spectrometry Analysis > Cell Lysis"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-27",
+      "value": "female",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The paper states the iPSC line comes from a healthy female donor; no sample in this deposit comes from another donor.",
+      "locators": {
+        "paper": "Methods: 'An iPSC line derived from a healthy female donor'"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-27",
+      "value": "<file stem of comment[data file]>",
+      "source_ids": [
+        "files",
+        "spec"
+      ],
+      "evidence": "Assay names are the run-file stems assigned by `sdrf-tools build`, one assay per data file; this keeps the nine fractions of a replicate distinguishable while sharing the source name.",
+      "locators": {
+        "files": "evidence/files.json",
+        "spec": "build assigns assay name from the file stem"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-27",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Fixed value `build` writes for the ms-proteomics template.",
+      "locators": {
+        "spec": "ms-proteomics@2.0.0 template default"
+      }
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate] rows 1-27",
+      "value": "1",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "One digestion and one hpHRP fractionation per biological sample, split into nine fractions that were each measured once: the nine files are fractions of one sample, not repeated injections. Hence technical replicate 1 for every fraction row and fraction identifiers 1-9.",
+      "locators": {
+        "paper": "Experimental Procedures > High pH Reverse-Phase Chromatography: 'separated into nine fractions'",
+        "files": "per replicate exactly one file per fraction F1-F9"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-27",
+      "value": "the 27 deposited raw file names",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Every run file of the deposit appears exactly once, in fraction order within its replicate; no file was renamed, dropped or added.",
+      "locators": {
+        "files": "evidence/files.json: 27 run files, 1 other file (dataset_1_dia.zip, not a raw file)"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-27",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The SDRF specification version, from the :spec-version: line of the spec README; v1.1.0/v1.2.0 were pre-release drafts and are not released versions.",
+      "locators": {
+        "spec": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc"
+      }
+    },
+    {
+      "id": "template-ms-proteomics",
+      "location": "comment[sdrf template] (ms-proteomics) rows 1-27",
+      "value": "NT=ms-proteomics;VV=v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "ms-proteomics is a core template and is declared at its released version 2.0.0.",
+      "locators": {
+        "spec": "templates.yaml: ms-proteomics latest 2.0.0"
+      }
+    },
+    {
+      "id": "template-human",
+      "location": "comment[sdrf template] (human) rows 1-27",
+      "value": "NT=human;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The organism template human is at its released version 1.1.0.",
+      "locators": {
+        "spec": "templates.yaml: human latest 1.1.0"
+      }
+    },
+    {
+      "id": "template-dia",
+      "location": "comment[sdrf template] (dia-acquisition) rows 1-27",
+      "value": "NT=dia-acquisition;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The experiment template dia-acquisition is at its released version 1.1.0; it carries the scan-window and isolation-window columns used below.",
+      "locators": {
+        "spec": "templates.yaml: dia-acquisition latest 1.1.0"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-27",
+      "value": "NT=sdrf-agentic-annotator;VV=v0.1.0dev",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The table was written by `sdrf-tools build` inside the sdrf-agentic-annotator pipeline; the tool string follows the contract's NT=;VV= form.",
+      "locators": {
+        "spec": "comment[sdrf annotation tool] pattern (NT=name;VV=vX.Y.Z)"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-27",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": [
+        "paper",
+        "pride",
+        "ols"
+      ],
+      "evidence": "The paper describes the DIA workflow for this dataset ('For data-independent acquisition (DIA) and turnover dataset ... 40 DIA windows'), the PRIDE experiment type is PRIDE:0000450 Data-independent acquisition, and every run file is named *_DIA_*.",
+      "locators": {
+        "paper": "Experimental Procedures > LC-MS Measurement, DIA paragraph",
+        "pride": "experimentTypes[0] = PRIDE:0000450 Data-independent acquisition",
+        "ols": "PRIDE:0000450 Data-independent acquisition"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-27",
+      "value": "NT=Orbitrap Exploris 480;AC=MS:1003028",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "The paper measures all samples on an Exploris 480 coupled to an Easy-nLC 1200; the PRIDE instrument field is the same model.",
+      "locators": {
+        "paper": "Experimental Procedures > LC-MS Measurement: 'measured on an Exploris 480 mass spectrometer'",
+        "pride": "instruments[0] = MS:1003028 Orbitrap Exploris 480"
+      }
+    },
+    {
+      "id": "cleavage-agents",
+      "location": "comment[cleavage agent details] rows 1-27 (two columns)",
+      "value": "NT=Lys-C;AC=MS:1001309 then NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Two-step in-solution digest: Lys-C for 3 h at room temperature, then trypsin overnight (same wording in the paper and the PRIDE sample protocol).",
+      "locators": {
+        "paper": "Experimental Procedures > Protein In-Solution Digestion",
+        "pride": "sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-27",
+      "value": "label free sample",
+      "source_ids": [
+        "paper",
+        "pride",
+        "maxquant-mqpar"
+      ],
+      "evidence": "This deposit is the DIA dataset of the study and was searched label-free: the deposited MaxDIA parameter export sets multiplicity 1, an empty labelMods entry, empty isobaricLabels and neucodeLabels, lcmsRunType MaxDIA and lfqMode 1, and the paper's MS Data Processing paragraph enables 'Label-free quantification'. The SILAC/medium-heavy/heavy wording belongs to the two companion deposits (PXD051015 turnover, PXD051016 microfluidic) and sits in the study-level projectDescription of PXD050991; its sampleProcessingProtocol and dataProcessingProtocol contain no SILAC wording (dataProcessingProtocol states 'Label-free quantification' was enabled). The paper's Data availability section maps PXD050991 to the DIA dataset only, and all 27 deposited runs are named *_DIA_*.",
+      "locators": {
+        "paper": "MS Data Processing, DIA paragraph: 'MaxDIA ... Label-free quantification was enabled'; Data availability: PXD050991 (DIA dataset)",
+        "pride": "quantificationMethods[0] = PRIDE:0000425 MS1 intensity based label-free quantification method; projectDescription (study-level) carries the SILAC wording",
+        "maxquant-mqpar": "parameterGroup: multiplicity 1, labelMods (one empty string), isobaricLabels/neucodeLabels empty, lcmsRunType MaxDIA, lfqMode 1, maxLabeledAa 0"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "Experimental Procedures > MS Data Processing (DIA dataset paragraph); Data availability",
+            "value": "label free (Label-free quantification enabled; no SILAC labels in the DIA search)"
+          },
+          {
+            "source_id": "pride",
+            "locator": "projectDescription (study-level project description shared by PXD050991, PXD051015 and PXD051016: 'use dynamic SILAC to measure the half-life of more than 4300 proteins'); sampleProcessingProtocol and dataProcessingProtocol contain no SILAC wording and dataProcessingProtocol states 'Label-free quantification' was enabled",
+            "value": "SILAC"
+          }
+        ],
+        "chosen": "label free sample",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "SILAC"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "Search-settings order: the paper's Methods and the deposited MaxQuant parameter export outrank the study-level projectDescription, which describes the turnover and microfluidic parts of the study. Facts about this deposit agree with label-free: it is the DIA part of the study, all runs are DIA acquisitions, PRIDE's quantificationMethods says MS1 intensity based label-free, and the search export sets multiplicity 1 with no label modification. No Label: modification appears in the search settings."
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-27",
+      "value": "1,2,3,4,5,6,7,8,9 (repeated for each of the three replicates)",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "Nine hpHRP fractions per sample, measured separately; the file names end in F1..F9 and the fraction identifier follows the file order.",
+      "locators": {
+        "paper": "Experimental Procedures > High pH Reverse-Phase Chromatography: 'separated into nine fractions according to the hydrophobicity'",
+        "files": "run names *_F1.raw ... *_F9.raw"
+      }
+    },
+    {
+      "id": "fractionation-method",
+      "location": "comment[fractionation method] rows 1-27",
+      "value": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "Pierce High pH Reversed-Phase Peptide Fractionation Kit, nine fractions eluted with a 5-50% ACN gradient in 10 mM NH4OH.",
+      "locators": {
+        "paper": "Experimental Procedures > High pH Reverse-Phase Chromatography",
+        "ols": "PRIDE:0000564 High-pH reversed-phase chromatography (hpHRP)"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-27",
+      "value": "4.5 ppm",
+      "source_ids": [
+        "paper",
+        "maxquant-mqpar"
+      ],
+      "evidence": "Search setting of the DIA (MaxDIA) search: 'For MS and MS/MS, the peptide mass tolerance was set at 4.5 ppm and 20 ppm'. The deposited MaxQuant parameter export gives the same value.",
+      "locators": {
+        "paper": "Experimental Procedures > MS Data Processing, DIA dataset paragraph",
+        "maxquant-mqpar": "parameterGroup: mainSearchTol 4.5 with searchTolInPpm True"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-27",
+      "value": "20 ppm",
+      "source_ids": [
+        "paper",
+        "maxquant-mqpar"
+      ],
+      "evidence": "Search setting of the DIA (MaxDIA) search: 20 ppm for MS/MS. The deposited MaxQuant parameter export gives the same value.",
+      "locators": {
+        "paper": "Experimental Procedures > MS Data Processing, DIA dataset paragraph",
+        "maxquant-mqpar": "msmsParamsArray > msmsParams (Name FTMS): MatchTolerance 20, MatchToleranceInPpm True"
+      }
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent] rows 1-27",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Proteins reduced with 10 mM DTT for 1 h.",
+      "locators": {
+        "paper": "Experimental Procedures > Protein In-Solution Digestion",
+        "pride": "sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-27",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Alkylation with 55 mM iodoacetamide for 1 h.",
+      "locators": {
+        "paper": "Experimental Procedures > Protein In-Solution Digestion",
+        "pride": "sampleProcessingProtocol"
+      }
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] rows 1-27 (three columns)",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "paper",
+        "pride",
+        "maxquant-mqpar"
+      ],
+      "evidence": "Search modifications of the DIA search: 'Carbamidomethylation on cysteine was set as a fixed modification, while N-terminal acetylation and methionine oxidation were selected as variable modifications'. The deposited MaxQuant parameter export lists the same set: Carbamidomethyl (C) fixed, Oxidation (M) and Acetyl (Protein N-term) variable.",
+      "locators": {
+        "paper": "Experimental Procedures > MS Data Processing, DIA dataset paragraph",
+        "pride": "identifiedPTMStrings[0] = 'No PTMs are included in the dataset'",
+        "maxquant-mqpar": "parameterGroup: fixedModifications = Carbamidomethyl (C); variableModifications = Oxidation (M), Acetyl (Protein N-term)"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "MS Data Processing, DIA dataset paragraph",
+            "value": "Carbamidomethyl fixed (C); N-terminal acetylation and methionine oxidation variable"
+          },
+          {
+            "source_id": "pride",
+            "locator": "identifiedPTMStrings",
+            "value": "No PTMs are included in the dataset"
+          }
+        ],
+        "chosen": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "No PTMs are included in the dataset"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "The archive's modification field is a submitter dropdown that routinely says 'No PTMs' while the search applied several; the paper's search paragraph outranks it."
+      }
+    },
+    {
+      "id": "ms2-analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-27",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Fragment ions were analyzed at a resolution of 30,000, i.e. in the orbitrap, for the DIA measurements.",
+      "locators": {
+        "paper": "Experimental Procedures > LC-MS Measurement, DIA paragraph: 'Fragment ions were analyzed in 40 DIA windows ... at a resolution of 30,000'"
+      }
+    },
+    {
+      "id": "chromatography-duration",
+      "location": "comment[chromatography duration] rows 1-27",
+      "value": "not available",
+      "source_ids": [
+        "spec",
+        "paper"
+      ],
+      "evidence": "The column is defined as the observed raw-run retention-time span (maximum minus minimum finite spectrum retention time; MS:4000053), explicitly 'not the planned gradient length'. The paper gives only the planned 90 min gradient of the DIA method, and no observed span could be obtained for these runs: each raw file is 2.7 GB (over the 524,288,000-byte fetch limit) and the prideQC annotation files that would carry the measured span are symbolic links into an unmounted path (/gpfs/research/juan/singj/prideQC/...). The planned gradient is therefore not written, and the column carries the permitted reserved word 'not available'.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/TERMS.tsv line 144 (MS:4000053); ms-proteomics@2.0.0 comment[chromatography duration]: 'not a programmed LC gradient length'",
+        "paper": "Experimental Procedures > LC-MS Measurement, DIA paragraph: 'samples were measured using 90 min LC gradient' (planned gradient, not an observed span)"
+      }
+    },
+    {
+      "id": "ms-mz-range",
+      "location": "comment[ms min mz], comment[ms max mz] rows 1-27",
+      "value": "400m/z / 1000m/z",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Full scan range of the DIA method: 400 to 1000 m/z at a resolution of 120k.",
+      "locators": {
+        "paper": "Experimental Procedures > LC-MS Measurement, DIA paragraph"
+      }
+    },
+    {
+      "id": "scan-window",
+      "location": "comment[scan window lower limit], comment[scan window upper limit] rows 1-27",
+      "value": "400 / 1000",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The 40 DIA windows with an isolation width of 15 Th (1 Th overlap) span the full-scan range 400-1000 m/z of this method.",
+      "locators": {
+        "paper": "Experimental Procedures > LC-MS Measurement, DIA paragraph: 'full scan range was set to 400-1000 m/z ... 40 DIA windows, with an isolation window of 15 Th'"
+      }
+    },
+    {
+      "id": "isolation-window",
+      "location": "comment[isolation window width] rows 1-27",
+      "value": "15",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "DIA isolation window of 15 Th (1 Th overlap).",
+      "locators": {
+        "paper": "Experimental Procedures > LC-MS Measurement, DIA paragraph"
+      }
+    },
+    {
+      "id": "individual",
+      "location": "characteristics[individual] rows 1-27",
+      "value": "anonymized",
+      "source_ids": [
+        "paper",
+        "spec"
+      ],
+      "evidence": "All 27 runs come from one iPSC line derived from a single healthy female donor who is not named in the paper or the PRIDE record; 'anonymized' is the human template's special value for a donor that may not be identified and records the single-donor fact without inventing an identifier. Three differentiations of that one line are three biological replicates of one donor, so the value is the same on every row.",
+      "locators": {
+        "paper": "Experimental Procedures > Human Dopaminergic Neuron Differentiation: 'An iPSC line derived from a healthy female donor'",
+        "spec": "sdrf-templates/human/1.1.0/human.yaml: characteristics[individual] special_values [anonymized, pooled]"
+      }
+    }
+  ],
+  "limitations": [
+    "The deposited MaxQuant/MaxDIA parameter export was read as three small members of dataset_1_dia.zip (585,144,146 bytes, over the single-file fetch limit) with HTTP range requests: mqpar.xml, txt/parameters.txt and experimentalDesignTemplate.txt, saved in revised/downloads/. The large result tables (evidence.txt, msms.txt, peptides.txt) were not read.",
+    "The paper's supplementary items are Figs S1-S7 plus Datasets 1-3. The Europe PMC supplementary bundle for PMC11474371 holds only figure images, the supplementary captions in the full text are empty, and Datasets 1-3 are the PRIDE deposits themselves (Data availability maps PXD050991/PXD051015/PXD051016). No supplementary table gives a per-run sample map, so the run-to-replicate map rests on the Rep1/Rep2/Rep3 tokens in the deposited file names plus the paper's statement that all experiments were performed in biological triplicates of independent differentiations.",
+    "characteristics[age] is 'not available': neither the paper nor the PRIDE record gives the iPSC donor's age. The Methods cite Schwarz et al. 2021 for the line, but the reference list is not part of the Europe PMC full text fetched here (references are stripped, shown only as empty parentheses) and no supplementary table gives donor data, so no age could be recovered or cited.",
+    "characteristics[ancestry category] and characteristics[developmental stage] are 'not available': no source gives the donor's ancestry, and 'day 23 post-differentiation' is not an EFO developmental-stage term.",
+    "comment[dissociation method] is 'not available': the paper states HCD for the DDA turnover and microfluidic measurements but does not name the activation method of the DIA method; MaxDIA defaults to HCD, but a software default is not a source for these runs.",
+    "No factor value column is declared: this deposit is a single-condition proteome-coverage dataset (day-23 hDaNs, three independent differentiations, label-free DIA). The three source names are biological replicates of that one condition, not levels of a compared variable, so declaring a factor value would assert a comparison the study does not make. sdrf-tools audit-existing/score report this as no_factor_value / Design 50, which is expected here.",
+    "comment[chromatography duration] is 'not available': the column records the observed retention-time span of each raw run (MS:4000053), and no observed span could be obtained - the raw files are 2.7 GB each (over the fetch limit) and the prideQC annotations holding the measured values are symlinks into an unmounted /gpfs path. The paper's 90 min LC gradient is a planned method parameter and is deliberately not written into this column.",
+    "comment[dissociation method] is 'not available': the paper states HCD only for the DDA turnover and microfluidic measurements, and the deposited MaxQuant parameter export (mqpar.xml) records no activation type for the MaxDIA search (its fragmentationParamsArray merely lists the fragmentation models MaxQuant supports, HCD first). A software default is not a source for these runs.",
+    "characteristics[individual] is 'anonymized' on every row: the iPSC line and the donor are not identified in the paper or the record (only 'a healthy female donor'), so the template's reserved value for an unnamed donor is used instead of a per-donor identifier.",
+    "The study-level projectDescription of PXD050991 describes dynamic SILAC, which belongs to the companion deposits PXD051015 (turnover) and PXD051016 (microfluidic); the SIP and data-processing protocols of this deposit describe the label-free DIA work. sdrf-tools reconcile still reports 'labelled_annotated_as_label_free' because it reads that projectDescription - answered by the paper's DIA paragraph, PRIDE's label-free quantificationMethods and the deposited MaxQuant export (multiplicity 1, no label modification).",
+    "sdrf-tools reconcile reports 'organism_part_from_cultured_material' (MAJOR): the record and title contain 'iPSC', i.e. engineered material whose anatomical identity the paper states as midbrain. No source gives the iPSC line's donor tissue, so midbrain is kept rather than replaced by a placeholder; the corpus curation rules (sdrf-tools rules) report no blocker."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[organism part]",
+      "reason": "midbrain is the anatomical identity the paper states for these iPSC-derived neurons; the iPSC line is not named in the paper or the record, so its Cellosaurus entry (and the donor's tissue of origin) could not be looked up. A reviewer wanting a source tissue would need the line name from the authors.",
+      "candidate_sources": [
+        "paper",
+        "pride"
+      ]
+    },
+    {
+      "column": "comment[dissociation method]",
+      "reason": "not stated for the DIA method. Both candidate sources were checked: the deposited MaxQuant parameter export (mqpar.xml in dataset_1_dia.zip) records no activation type, and the raw files (2.7 GB each) are over the fetch limit. Only a raw-file header read, or the authors, could settle it.",
+      "candidate_sources": [
+        "raw-file header of a *_DIA_*.raw (files are 2.7 GB, over the fetch limit)",
+        "dataset_1_dia.zip mqpar.xml (checked: records no activation type)"
+      ]
+    }
+  ]
+}

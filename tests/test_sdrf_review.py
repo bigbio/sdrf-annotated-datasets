@@ -156,6 +156,14 @@ class TestInstrumentVendorCheck:
     def test_vendor_and_format(self, gate, instrument, files, expected):
         assert gate.instrument_vendor_check({instrument}, files) == expected
 
+    def test_verified_container_is_limited_to_its_dataset(self, gate):
+        files = ["a.raw"]
+        assert gate.instrument_vendor_check({"timsTOF Pro 2"}, files, "PXD079851") == 0
+        assert gate.instrument_vendor_check({"timsTOF Pro 2"}, files, "PXD000001") == 1
+        assert gate.instrument_vendor_check({"timsTOF Pro 2"}, files) == 1
+        # The exception covers the vendor whose container was found, not every vendor.
+        assert gate.instrument_vendor_check({"ZenoTOF 7600"}, files, "PXD079851") == 1
+
     def test_several_instruments_any_may_match(self, gate):
         assert gate.instrument_vendor_check({"Q Exactive", "timsTOF Pro"},
                                             ["a.raw", "b.d.zip"]) == 0

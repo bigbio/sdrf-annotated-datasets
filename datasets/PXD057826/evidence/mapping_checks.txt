@@ -1,0 +1,49 @@
+Checks linking deposited archives, search results, supplement replicates and TMT channels.
+Raw files are inside 1.zip/2.zip/3.zip (ZIP method 9, deflate64); only the first part of member 1.raw of each
+archive was range-downloaded and decompressed. Scripts: corr.py, scan.py, match2.py, match3.py (work directory).
+
+1) Search result -> Data set S1 replicate and reporter index -> strain
+Per-site reporter intensities of RESULTn 'Acetyl (K)Sites.txt' (median-normalised over channels, scaled to mean 1)
+against the Ca1..Ca17 values of Data set S1 sheets a, b, c, matched on peptide sequence and acetyl position.
+r = Pearson correlation of log values with reporter index 0 1 2 3 4; mederr = median absolute difference.
+rep a 1-Biological repetition a RESULT1 supp sites 942 matched 407
+Ca1 r 0.998 0.028 -0.616 0.077 -0.342 | mederr 0.0216 0.1323 0.1659 0.1376 0.1570
+Ca2 r 0.017 0.997 0.268 -0.732 -0.557 | mederr 0.1330 0.0111 0.1063 0.1833 0.1425
+Ca8 r -0.623 0.266 0.992 -0.434 -0.134 | mederr 0.1633 0.1107 0.0226 0.1380 0.1282
+Ca14 r 0.077 -0.729 -0.438 0.996 0.270 | mederr 0.1194 0.1723 0.1490 0.0439 0.1262
+Ca17 r -0.357 -0.563 -0.132 0.244 0.999 | mederr 0.1592 0.1670 0.1539 0.1288 0.0773
+rep b 2-Biological repetition b RESULT2 supp sites 863 matched 405
+Ca1 r 0.993 0.168 -0.620 0.042 -0.293 | mederr 0.0047 0.1388 0.1671 0.1427 0.1504
+Ca2 r 0.139 0.997 0.158 -0.636 -0.515 | mederr 0.1487 0.0707 0.1114 0.1696 0.1289
+Ca8 r -0.614 0.169 0.997 -0.386 -0.139 | mederr 0.1875 0.1065 0.0474 0.1650 0.1426
+Ca14 r 0.066 -0.620 -0.379 0.999 0.151 | mederr 0.1356 0.1832 0.1823 0.0877 0.1413
+Ca17 r -0.288 -0.501 -0.150 0.118 0.994 | mederr 0.1596 0.1586 0.1397 0.1296 0.0690
+rep c 3-Biological repetition c RESULT3 supp sites 1008 matched 475
+Ca1 r 0.988 0.126 -0.578 -0.072 -0.475 | mederr 0.0087 0.1348 0.1827 0.1278 0.1488
+Ca2 r 0.092 0.995 0.210 -0.692 -0.528 | mederr 0.1487 0.0803 0.1230 0.1735 0.1475
+Ca8 r -0.562 0.213 0.996 -0.440 0.004 | mederr 0.1783 0.1250 0.0407 0.1634 0.1327
+Ca14 r -0.046 -0.667 -0.438 0.996 0.193 | mederr 0.1341 0.1811 0.1586 0.0744 0.1160
+Ca17 r -0.465 -0.496 0.011 0.165 0.994 | mederr 0.1485 0.1671 0.1250 0.1031 0.0443
+
+2) Archive -> search result (raw member 1.raw of each archive)
+Fragment m/z and intensity pairs of the MS/MS spectra in RESULTn msms.txt (raw file 1, scan < 4500) searched in
+the decompressed raw bytes (>=60% of the peaks within 30 kB; intensity ratio raw/msms in brackets).
+zip 1: RESULT1 95/96 found (ratios constant ~0.25); RESULT2 83/101 and RESULT3 66/84 (ratios scattered)
+zip 2: RESULT2 101/101 (constant ~0.26); RESULT1 76/96 and RESULT3 66/84 (scattered)
+zip 3: RESULT3 84/84 (constant ~0.24); RESULT1 73/96 and RESULT2 75/101 (scattered)
+(Scattered ratios are chance m/z matches; only the constant ratio identifies the source spectrum.)
+
+3) Reporter ion masses present in the raw bytes (float32 m/z within 4 ppm, intensity 100..1e9).
+Counts from the first ~75 MB of each decompressed 1.raw:
+zip1: 126:277 127N:18 127C:37 128N:1 128C:262 129N:221 129C:4 130N:4 130C:235 131:272
+zip2: 126:510 127N:13 127C:54 128N:2 128C:485 129N:435 129C:1 130N:1 130C:445 131:476
+zip3: 126:177 127N:20 127C:11 128N:2 128C:158 129N:135 129C:0 130N:1 130C:153 131:175
+TMT6plex masses: 126.127726, 127.124761, 128.134436, 129.131471, 130.141145, 131.138180.
+
+4) Reporter index -> mass
+For matched spectra, the five peaks at 126.1277, 128.1344, 129.1315, 130.1411, 131.1382 of the same raw scan
+compared (ratios) with msms.txt 'Reporter intensity not corrected 0..4' over all 120 orderings:
+zip1: 94 spectra, 84 with a close ordering, 65 of them ascending-mass (next best 4)
+zip2: 99 spectra, 90 close, 70 ascending-mass (next best 3)
+zip3: 83 spectra, 79 close, 68 ascending-mass (next best 3)
+median error of the ascending ordering 0.008-0.010 (log units).

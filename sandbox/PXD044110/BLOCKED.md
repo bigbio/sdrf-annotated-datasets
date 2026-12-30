@@ -1,14 +1,7 @@
-# PXD044110 — BLOCKED
+# PXD044110 blocked
 
-`PXD044110` is held in `sandbox/PXD044110/` (CI-exempt) because its annotation is blocked or did not complete independent review, and is not ready for contribution to `datasets/`.
+Reason: contradicting-evidence (also files-missing). Four assay 1 SWATH runs have a header sample name that states the opposite condition to the deposited file name, and two files named as DDA runs are byte-identical copies of SWATH runs.
 
-## Reason
+Unblock: the submitter supplies a run-to-condition table for the ten SWATH runs and the two missing DDA runs (or confirms they do not exist).
 
-- Reason: mixed 32 DDA + 10 SWATH/DIA runs; structure exits 1 mixed-acquisition-methods; one SDRF cannot truthfully represent both. Held in sandbox.
-
-## Files
-
-- `sandbox/PXD044110/BLOCKED.md` — this note
-- `sandbox/PXD044110/PXD044110.sdrf.tsv` — local draft artifact, preserved for reference only
-- `sandbox/PXD044110/PXD044110.evidence.json` — local draft artifact, preserved for reference only
-- `sandbox/PXD044110/PXD044110.provenance.json` — local draft artifact, preserved for reference only
+Per-run details: evidence/wiff_headers.tsv

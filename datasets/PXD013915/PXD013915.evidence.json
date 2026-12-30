@@ -1,0 +1,733 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD013915.sdrf.tsv",
+  "artifact_sha256": "fca1fafa70cd30789a5ba07cd00fe2fda890b39f9a4ae074ed2a9515aa5ce821",
+  "dataset": "PXD013915",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json"
+    },
+    {
+      "id": "jpost",
+      "kind": "data-repository",
+      "location": "https://repository.jpostdb.org/entry/JPST000600"
+    },
+    {
+      "id": "jpost_xml",
+      "kind": "data-repository",
+      "location": "evidence/jpost_JPST000600.xml"
+    },
+    {
+      "id": "profiles",
+      "kind": "biosample",
+      "location": "evidence/jpost_profiles.tsv"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "PMC7211957"
+    },
+    {
+      "id": "raw_dia",
+      "kind": "raw-file",
+      "location": "https://storage.jpostdb.org/JPST000600/180406_Tsukuba1.wiff"
+    },
+    {
+      "id": "raw_dda",
+      "kind": "raw-file",
+      "location": "https://storage.jpostdb.org/JPST000600/180406_TsukubaMix1-3.wiff"
+    },
+    {
+      "id": "protein_summary",
+      "kind": "search-output",
+      "location": "evidence/180406_TsukubaMix-all-rat_ProteinSummary.txt"
+    },
+    {
+      "id": "peptide_summary",
+      "kind": "search-output",
+      "location": "https://storage.jpostdb.org/JPST000600/180406_TsukubaMix-all-rat_PeptideSummary.txt"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "spec/sdrf-proteomics/TERMS.tsv"
+    }
+  ],
+  "claims": [
+    {
+      "id": "source_name",
+      "location": "source name rows 1-9",
+      "value": "rat vascular SMC CM static rep1-3, rat vascular SMC CM stretch rep1-3, rat vascular SMC CM stretch+BFA rep1-3",
+      "source_ids": [
+        "profiles",
+        "paper"
+      ],
+      "evidence": "One source per DIA run, named after the study condition of the deposit's sample profile (static / stretch / stretch+BFA) and the replicate number of the experiment; the paper states the secretome experiments were performed three times (n = 3)."
+    },
+    {
+      "id": "sample_type",
+      "location": "characteristics[sample type] rows 1-9",
+      "value": "study sample",
+      "source_ids": [
+        "profiles"
+      ],
+      "evidence": "All nine DIA runs belong to the three study conditions of the deposit's sample profiles (S0000001435 static, S0000001434 stretch, S0000001436 stretch+BFA); no QC, reference or standard run is deposited.",
+      "scope": {
+        "column": "characteristics[sample type]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-9",
+      "value": "Rattus norvegicus",
+      "source_ids": [
+        "paper",
+        "protein_summary",
+        "pride",
+        "profiles",
+        "jpost_xml"
+      ],
+      "evidence": "Paper Methods (Cell culture): the SMCs are 'isolated from the aorta of 150 to 200 g adult male Sprague-Dawley rats', i.e. Rattus norvegicus; the deposited ProteinPilot ProteinSummary reports the database hits as 'OS=Rattus norvegicus OX=10116'. The jPOST/PRIDE record carries the Newt entry 'Rattus rattus (Black rat)' NEWT:10117. The jPOST search settings additionally carry the preset taxonomy 'Homo sapiens (Human)' (9606) inside the Enzyme_Mod block 'Lys-C/Trypsin_Human', which is rejected as a species statement (see conflict).",
+      "scope": {
+        "column": "characteristics[organism]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "direct"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "Methods, Cell culture paragraph",
+            "value": "Sprague-Dawley rat (Rattus norvegicus)"
+          },
+          {
+            "source_id": "protein_summary",
+            "locator": "column Name, row 1: 'Fibronectin OS=Rattus norvegicus OX=10116'",
+            "value": "Rattus norvegicus OX=10116"
+          },
+          {
+            "source_id": "pride",
+            "locator": "organisms[]",
+            "value": "Rattus rattus (Black rat), NEWT:10117"
+          },
+          {
+            "source_id": "profiles",
+            "locator": "species column of S0000001434/1435/1436",
+            "value": "Rattus rattus"
+          },
+          {
+            "source_id": "jpost_xml",
+            "locator": "Enzyme_Mod E0000000111, '<title>Lys-C/Trypsin_Human</title>' with '<taxonomy id=\"9606\">Homo sapiens (Human)</taxonomy>'",
+            "value": "Homo sapiens (taxonomy 9606) as the database-search species preset"
+          }
+        ],
+        "chosen": "Rattus norvegicus",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Rattus rattus (Black rat), NEWT:10117"
+          },
+          {
+            "source_id": "profiles",
+            "value": "Rattus rattus"
+          },
+          {
+            "source_id": "jpost_xml",
+            "value": "Homo sapiens (taxonomy 9606) as the database-search species preset"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "Paper text outranks the archive's structured organism field, and the deposited search database names the same taxon (OX=10116). Newt 10117 is the Newt 'rat' entry used by the archive mapping, not the species of the Sprague-Dawley primary cells. The jPOST search-settings block names the ProteinPilot enzyme/modification preset 'Lys-C/Trypsin_Human' with taxonomy 9606; that is the preset label chosen in the search software, not the sample species (the same block is the source of the Lys-C/Trypsin and modification settings, and the deposited ProteinSummary reports every identified protein as OS=Rattus norvegicus OX=10116). It is recorded as a search-setting caveat for reanalysis."
+      }
+    },
+    {
+      "id": "organism_part",
+      "location": "characteristics[organism part] rows 1-9",
+      "value": "aorta",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Paper Methods: 'Rat vascular SMCs (Lonza, R-ASM-580, isolated from the aorta of 150 to 200 g adult male Sprague-Dawley rats)'. The record's only organism part is 'cell culture' (BTO:0000214).",
+      "scope": {
+        "column": "characteristics[organism part]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "direct"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "Methods, Cell culture paragraph",
+            "value": "aorta of adult male Sprague-Dawley rats"
+          },
+          {
+            "source_id": "pride",
+            "locator": "organismParts[]",
+            "value": "cell culture (BTO:0000214)"
+          }
+        ],
+        "chosen": "aorta",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "cell culture (BTO:0000214)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The record term describes how the cells were grown, not the anatomical part they come from, and 'cell culture' is not a usable organism part; the paper names the aorta."
+      }
+    },
+    {
+      "id": "cell_type",
+      "location": "characteristics[cell type] rows 1-9",
+      "value": "aortic smooth muscle cell",
+      "source_ids": [
+        "paper",
+        "profiles"
+      ],
+      "evidence": "Paper Methods: 'Rat vascular SMCs (Lonza, R-ASM-580, isolated from the aorta of 150 to 200 g adult male Sprague-Dawley rats)'; the deposit's sample profiles give cell type 'Smooth Muscle Cells'. CL:0002539 aortic smooth muscle cell is the term that matches 'isolated from the aorta' (OLS4: CL:0002539 = aortic smooth muscle cell; its parent CL:0000192 = smooth muscle cell, the earlier, coarser value).",
+      "scope": {
+        "column": "characteristics[cell type]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "material_type",
+      "location": "characteristics[material type] rows 1-9",
+      "value": "cell",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "The fixed vocabulary of characteristics[material type] (tissue, cell, cell line, organism part, whole organism, synthetic) has no term for a secretion; 'cell' records that primary rat aortic SMCs kept in culture (passages 7-12) are the biological material the specimen was collected from. The identity of the measured specimen (conditioned medium) is carried by characteristics[sample material].",
+      "scope": {
+        "column": "characteristics[material type]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "sample_material",
+      "location": "characteristics[sample material] rows 1-9",
+      "value": "conditioned medium",
+      "source_ids": [
+        "paper",
+        "pride",
+        "profiles",
+        "jpost_xml"
+      ],
+      "evidence": "The material that was measured is the conditioned medium (CM) of the stretched/SMC cultures, not the cells themselves: paper Results 'Conditioned media (CM) were analyzed using quantitative mass spectrometry'; the record title 'Secretome of rat smooth muscle cells with stretch' and the end of the record projectDescription repeat the same sentence; the deposit's sample profiles S0000001434/1435/1436 name the fractionation 'Conditioned Medium' and their sample names read 'conditioned medium with static', 'conditioned medium with stretch' and 'conditioned medium with stretch+BFA'; the jPOST sample preparation states 'conditioned media (CM) were collected and concentrated to 300 μl by using Amicon Ultra-3K ... from which 200 μl was enriched by acetone precipitation'. A descriptive characteristic is used because characteristics[material type] has no allowed value for a secretion.",
+      "scope": {
+        "column": "characteristics[sample material]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "biological_replicate",
+      "location": "characteristics[biological replicate] rows 1-9",
+      "value": "1, 2, 3 within each study condition",
+      "source_ids": [
+        "profiles",
+        "files",
+        "paper"
+      ],
+      "evidence": "Three independent experiments (paper: 'The experiments were performed three times to prepare for proteomics (n=3)'), one DIA run each: the deposit's three sample profiles list the DIA files Tsukuba1-3 (static), Tsukuba4-6 (stretch) and Tsukuba7-9 (stretch+BFA). The replicate index follows the run order inside each condition; the deposit does not number the replicates itself."
+    },
+    {
+      "id": "pooled_sample",
+      "location": "characteristics[pooled sample] rows 1-9",
+      "value": "not pooled",
+      "source_ids": [
+        "profiles",
+        "paper"
+      ],
+      "evidence": "Each DIA run measures one dish of one experiment (one conditioned-medium preparation per run); the three pooled IDA library runs of the deposit are annotated in the companion file PXD013915-DDA.sdrf.tsv.",
+      "scope": {
+        "column": "characteristics[pooled sample]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-9",
+      "value": "normal",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Primary cells from healthy 150-200 g Sprague-Dawley rats; no disease model, patient material or pathological condition is described, and the record's diseases[] is empty.",
+      "scope": {
+        "column": "characteristics[disease]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "developmental_stage",
+      "location": "characteristics[developmental stage] rows 1-9",
+      "value": "adult",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Paper Methods: the SMCs were 'isolated from the aorta of 150 to 200 g adult male Sprague-Dawley rats'.",
+      "scope": {
+        "column": "characteristics[developmental stage]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-9",
+      "value": "male",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Paper Methods: '150 to 200 g adult male Sprague-Dawley rats'.",
+      "scope": {
+        "column": "characteristics[sex]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "strain",
+      "location": "characteristics[strain or breed] rows 1-9",
+      "value": "Sprague-Dawley",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Paper Methods: 'adult male Sprague-Dawley rats'.",
+      "scope": {
+        "column": "characteristics[strain or breed]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "biorepository",
+      "location": "characteristics[biorepository] rows 1-9",
+      "value": "Lonza R-ASM-580",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Paper Methods: 'Rat vascular SMCs (Lonza, R-ASM-580, isolated from the aorta ...)'; catalogue number of the primary cell lot from Lonza.",
+      "scope": {
+        "column": "characteristics[biorepository]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "passage_number",
+      "location": "characteristics[passage number] rows 1-9",
+      "value": "7-12",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Paper Methods: the SMCs were 'used between passages 7 and 12'.",
+      "scope": {
+        "column": "characteristics[passage number]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "sample_group",
+      "location": "characteristics[sample group] and factor value[sample group] rows 1-9",
+      "value": "static | cyclic stretch (1.0 Hz, 20% strain, 20 h) | cyclic stretch (1.0 Hz, 20% strain, 20 h) + brefeldin A (1 uM)",
+      "source_ids": [
+        "paper",
+        "pride",
+        "profiles"
+      ],
+      "evidence": "Record projectDescription: 'we performed cyclic stretch experiments (1 Hz; 20% strain) using rat vascular SMCs for 20 hours (h) with or without Brefeldin A (BFA)'; the record's sample profiles are titled static, with stretch, and with stretch + BFA, and the paper Methods give 1.0 Hz, 20% strain, 20 h and 1 uM BFA."
+    },
+    {
+      "id": "compound",
+      "location": "characteristics[compound] rows 1-9",
+      "value": "brefeldin A on rows 7-9; not applicable on rows 1-6",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Only the third condition is treated: 'with or without 1 uM BFA' (brefeldin A, CHEBI:48080); the static and stretch conditions receive no compound."
+    },
+    {
+      "id": "assay_name",
+      "location": "assay name rows 1-9",
+      "value": "180406_Tsukuba1 ... 180406_Tsukuba9 (one assay per run, named after its data file)",
+      "source_ids": [
+        "files",
+        "profiles"
+      ],
+      "evidence": "Each .wiff run of JPST000600 is one injection in one condition, so the data-file stem identifies the assay."
+    },
+    {
+      "id": "technology_type",
+      "location": "technology type rows 1-9",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Fixed value of the base template for a bottom-up LC-MS proteomics experiment; the runs are SWATH/DIA acquisitions on a TripleTOF 5600."
+    },
+    {
+      "id": "data_file",
+      "location": "comment[data file] rows 1-9",
+      "value": "180406_Tsukuba1.wiff ... 180406_Tsukuba9.wiff",
+      "source_ids": [
+        "files",
+        "profiles"
+      ],
+      "evidence": "files.json lists the twelve deposited .wiff runs of JPST000600; jpost_profiles.tsv maps the nine Tsukuba1-9 runs to the three sample profiles. The three pooled TsukubaMix runs are the IDA library runs and are annotated in PXD013915-DDA.sdrf.tsv."
+    },
+    {
+      "id": "sdrf_version",
+      "location": "comment[sdrf version] rows 1-9",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The SDRF specification version declared for this file; core templates are taken at their 2.0.0 release."
+    },
+    {
+      "id": "templates",
+      "location": "comment[sdrf template] rows 1-9",
+      "value": "NT=base;VV=v2.0.0, NT=sample-metadata;VV=v2.0.0, NT=ms-proteomics;VV=v2.0.0, NT=vertebrates;VV=v1.1.0, NT=dia-acquisition;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "base, sample-metadata and ms-proteomics are the required core; vertebrates supplies the organism part / cell type / strain columns of a rat cell sample; dia-acquisition is declared because every run in this file is a SWATH/DIA acquisition."
+    },
+    {
+      "id": "annotation_tool",
+      "location": "comment[sdrf annotation tool] rows 1-9",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The tool that wrote this SDRF (sdrf-tools 0.1.0, sdrf-pipelines 2.0.0)."
+    },
+    {
+      "id": "acquisition_method",
+      "location": "comment[proteomics data acquisition method] rows 1-9",
+      "value": "NT=Data-independent acquisition;AC=PRIDE:0000450",
+      "source_ids": [
+        "raw_dia",
+        "pride"
+      ],
+      "evidence": "RAW header of 180406_Tsukuba1.wiff carries the acquisition method vSWATH-300-1250-73w-40ms.dam with 'SWATHMethod' and 73 'SWATH Exp' experiments; the record's dataProcessingProtocol gives 'MS profile: title: SWATH-5600; instrument: TripleTOF 5600; acquisition: DIA; purpose: Relative quantification' for the nine Tsukuba1-9 runs.",
+      "scope": {
+        "column": "comment[proteomics data acquisition method]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-9",
+      "value": "NT=TripleTOF 5600;AC=MS:1000932",
+      "source_ids": [
+        "raw_dia",
+        "jpost_xml",
+        "pride"
+      ],
+      "evidence": "RAW header: 'Analyst TF 1.7.1', 'Mass Spectrometer: TripleTOF 5600 ... Hybrid Quadrupole-TOF LC/MS/MS ... AB Sciex'; jPOST XML: <instrument id=\"MS:1000932\">TripleTOF 5600</instrument>; the record's instruments[] and the PRIDE dropdown agree, and the paper Methods name the same instrument.",
+      "scope": {
+        "column": "comment[instrument]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cleavage_agents",
+      "location": "comment[cleavage agent details] (two columns) rows 1-9",
+      "value": "NT=Lys-C;AC=MS:1001309 and NT=Trypsin;AC=MS:1001251 in two columns",
+      "source_ids": [
+        "jpost_xml",
+        "pride",
+        "paper"
+      ],
+      "evidence": "jPOST search settings: <Enzyme_Mod> lists <enzyme id=\"MS:1001309\">Lys-C and <enzyme id=\"MS:1001251\">Trypsin; the record's digest profile states 'Digested with Lys-C and Trypsin'; the PeptideSummary 'cleaved' annotations fit tryptic/Lys-C peptides."
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] (three columns) rows 1-9",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed, NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable, NT=Phospho;AC=UNIMOD:21;TA=S,T;MT=Variable",
+      "source_ids": [
+        "jpost_xml",
+        "pride",
+        "peptide_summary"
+      ],
+      "evidence": "jPOST search settings: fixedModification MOD:01060 'S-carboxamidomethyl-L-cysteine' (Carbamidomethyl (C)); variableModification MOD:00719 'L-methionine sulfoxide' (Oxidation (M)), MOD:00046 'O-phospho-L-serine' (Phospho (S)), MOD:00047 'O-phospho-L-threonine' (Phospho (T)). The record's identifiedPTMStrings list the same four. The PeptideSummary 'Modifications' column shows Carbamidomethyl(C) on the identified library peptides."
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-9",
+      "value": "label free sample",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Record quantificationMethods[]: 'Fragment ion (label-free)' with plex '-', i.e. label-free fragment-ion quantification of the SWATH runs; no labelling reagent is described anywhere in the deposit or the paper."
+    },
+    {
+      "id": "fraction_identifier",
+      "location": "comment[fraction identifier] rows 1-9",
+      "value": "1",
+      "source_ids": [
+        "profiles",
+        "paper"
+      ],
+      "evidence": "Each run is a single injection of one conditioned-medium preparation; neither the record's file profiles nor the paper describe fractionation or an off-line separation.",
+      "scope": {
+        "column": "comment[fraction identifier]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "precursor_mass_tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-9",
+      "value": "not available",
+      "source_ids": [
+        "peptide_summary",
+        "protein_summary",
+        "jpost_xml",
+        "paper"
+      ],
+      "evidence": "No search-parameter file is deposited: the ProteinPilot ProteinSummary and PeptideSummary start directly at their result tables (no Paragon/parameter preamble), the jPOST entry has no tolerance field, and the paper's MS acquisition and search settings are in the SI Appendix, which could not be read. Nothing states the value.",
+      "scope": {
+        "column": "comment[precursor mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "fragment_mass_tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-9",
+      "value": "not available",
+      "source_ids": [
+        "peptide_summary",
+        "protein_summary",
+        "jpost_xml",
+        "paper"
+      ],
+      "evidence": "Same search as above: no deposited parameter export gives the fragment tolerance, and the paper's settings are in the unreachable SI Appendix.",
+      "scope": {
+        "column": "comment[fragment mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "dissociation_method",
+      "location": "comment[dissociation method] rows 1-9",
+      "value": "not available",
+      "source_ids": [
+        "raw_dia",
+        "jpost_xml",
+        "paper"
+      ],
+      "evidence": "The RAW header does carry a collision-energy parameter: the last column of the 73-row SWATH window table is 'CES' (collision energy spread) with 5.000 V for windows 3-69, 6.000 V for windows 1-2 and 70-72, and 7.000 V for window 73; the file also names 'Analyst TF 1.7.1' and 'Triple TOF 5600'. The header never names the activation/dissociation method, and the jPOST entry, the paper text and the deposited search outputs are silent; the Methods section with the MS settings is in the unavailable SI Appendix. The value therefore stays 'not available' while the CID-type collision cell of the qTOF and the CES values make CID the likely activation.",
+      "scope": {
+        "column": "comment[dissociation method]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "ms2_mass_analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-9",
+      "value": "NT=time-of-flight;AC=MS:1000084",
+      "source_ids": [
+        "raw_dia",
+        "jpost_xml"
+      ],
+      "evidence": "RAW header: 'Mass Spectrometer: TripleTOF 5600 ... Hybrid Quadrupole-TOF LC/MS/MS', so the second-stage analyser is a time-of-flight analyser; the jPOST instrument id MS:1000932 (TripleTOF 5600) names the same instrument.",
+      "scope": {
+        "column": "comment[ms2 mass analyzer]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "ms1_scan_range",
+      "location": "comment[ms1 scan range] rows 1-9",
+      "value": "not available",
+      "source_ids": [
+        "raw_dia"
+      ],
+      "evidence": "No source states the MS1 (TOF-MS survey) scan range. The deposited RAW header of 180406_Tsukuba1.wiff names the Analyst methods 'vSWATH-300-1250-73w-40ms.dam' and 'IDA for SWATH_300-1250_90min.dam' and carries the 73-row SWATH window table (start/stop/CES, 300.00-1247.00 m/z), i.e. only the precursor/DIA window range, which is recorded in comment[scan window lower/upper limit]; the pride.json, jPOST XML/profiles, ProteinSummary/PeptideSummary, MGF and ion-library headers give no MS1 range, and the only source with MS settings (the PNAS SI Appendix) is unavailable. The earlier value '300m/z-1250m/z' was the precursor range and was removed.",
+      "scope": {
+        "column": "comment[ms1 scan range]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "scan_window_lower",
+      "location": "comment[scan window lower limit] rows 1-9",
+      "value": "300",
+      "source_ids": [
+        "raw_dia"
+      ],
+      "evidence": "The RAW header of 180406_Tsukuba1.wiff names the method 'vSWATH-300-1250-73w-40ms.dam' and its 73-row SWATH window table starts at 300.00 m/z (SWATH Exp 1, 300.00-344.00); both agree on the lower limit 300.",
+      "scope": {
+        "column": "comment[scan window lower limit]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "scan_window_upper",
+      "location": "comment[scan window upper limit] rows 1-9",
+      "value": "1250",
+      "source_ids": [
+        "raw_dia"
+      ],
+      "evidence": "The method name 'vSWATH-300-1250-73w-40ms.dam' gives 1250 as the upper limit of the DIA range, which is the declared method range and the value recorded here. The SWATH window table in the same RAW header ends at 1247.00 m/z (SWATH Exp 73, 1186.00-1247.00), 3 m/z short of the method label; see the limitation.",
+      "scope": {
+        "column": "comment[scan window upper limit]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "isolation_window_width",
+      "location": "comment[isolation window width] rows 1-9",
+      "value": "not available",
+      "source_ids": [
+        "raw_dia"
+      ],
+      "evidence": "The method is a 73-window variable SWATH method ('vSWATH-300-1250-73w-40ms.dam'). The window table is readable in the deposited raw file itself: the UTF-16 method block of 180406_Tsukuba1.wiff carries the header 'SWATH Exp Index / Start Mass (Da) / Stop Mass (Da) / CES' followed by the 73 windows, 300.00-1247.00 m/z, whose widths run from 8 Da to 61 Da (most frequent 9 Da). No single width therefore applies, and the column takes one numeric m/z value, so it stays 'not available'.",
+      "scope": {
+        "column": "comment[isolation window width]",
+        "all_rows": true,
+        "expected_rows": 9,
+        "basis": "direct"
+      }
+    }
+  ],
+  "limitations": [
+    "The SI Appendix of the paper (pnas.1919702117.sapp.pdf) is the only place with the detailed MS acquisition and search settings and it could not be downloaded (Europe PMC reports the article is not open access, the PNAS suppl URL returns 403 and the PMC copy is behind a reCAPTCHA), so dissociation method and both mass tolerances had to stay 'not available'.",
+    "No search-parameter export is deposited: the ProteinPilot ProteinSummary and PeptideSummary start at their result tables and the MGF and ion-library headers carry no tolerances, so precursor and fragment mass tolerance could not be recovered; for that reason `parse_sdrf convert-openms` stops on this file ('Cannot read precursor mass tolerance: not available') and the file cannot be converted to OpenMS as is.",
+    "This file annotates 9 of the deposit's 12 runs: the three pooled IDA/DDA library runs (180406_TsukubaMix1-3/4-6/7-9.wiff) would give the file two acquisition methods, which `sdrf-tools structure` rejects, and are annotated in the companion PXD013915-DDA.sdrf.tsv. The two files must be contributed together for the deposit to be fully covered (coverage 9/12 in this file alone).",
+    "The replicate index of characteristics[biological replicate] follows the run order inside each condition (Tsukuba1-3 static, 4-6 stretch, 7-9 stretch+BFA); the deposit numbers neither the experiments nor the replicate-to-run mapping.",
+    "The record's organism (NEWT:10117 Rattus rattus) and organism part (BTO:0000214 cell culture) were replaced by the paper's rat strain and aorta; the disagreement is recorded as a conflict on both claims.",
+    "The corpus check `sdrf-tools curated` could not be consulted for an existing community annotation (GitHub truncated the bigbio/sdrf-annotated-datasets listing), so this SDRF was written from the primary sources only.",
+    "comment[ms1 scan range] is 'not available': the deposited raw file, the record and the paper give only the precursor/DIA window range (300.00-1247.00 m/z, recorded in comment[scan window lower/upper limit]); the TOF-MS survey range would only come from the method export or the unreachable SI Appendix.",
+    "comment[scan window upper limit] is 1250 from the deposited method name 'vSWATH-300-1250-73w-40ms.dam'; the SWATH window table inside 180406_Tsukuba1.wiff ends at 1247.00 m/z (last window 1186.00-1247.00), so the last 3 m/z of the declared range are not covered by a window.",
+    "The jPOST search settings carry the ProteinPilot preset 'Lys-C/Trypsin_Human' with taxonomy id 9606 (Homo sapiens), although the sample is rat (paper, and every ProteinSummary hit OS=Rattus norvegicus OX=10116). It is a search-preset label, not the sample species; it is recorded as a conflict observation on characteristics[organism] and as a caveat for anyone repeating the search."
+  ],
+  "unavailable": [
+    {
+      "location": "https://pmc.ncbi.nlm.nih.gov/articles/instance/7211957/bin/pnas.1919702117.sapp.pdf",
+      "reason": "captcha",
+      "http_status": 403,
+      "attempts": 3,
+      "columns": [
+        "comment[dissociation method]",
+        "comment[isolation window width]",
+        "comment[precursor mass tolerance]",
+        "comment[fragment mass tolerance]"
+      ],
+      "fallback": "not available",
+      "note": "The proof-of-work page was solved and the server then served a reCAPTCHA; the PNAS suppl URL (https://www.pnas.org/doi/suppl/10.1073/pnas.1919702117/suppl_file/pnas.1919702117.sapp.pdf) returned 403 and Europe PMC supplementaryFiles reports the article is not open access."
+    },
+    {
+      "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7211957/fullTextXML",
+      "reason": "server-error",
+      "http_status": 500,
+      "attempts": 1,
+      "columns": [
+        "comment[precursor mass tolerance]",
+        "comment[dissociation method]"
+      ],
+      "fallback": "paper",
+      "note": "Used the PMC HTML rendering (evidence/PMC7211957.txt) instead, which carries the main text but not the SI Appendix."
+    },
+    {
+      "location": "sdrf-tools curated PXD013915",
+      "reason": "other",
+      "attempts": 1,
+      "columns": [
+        "characteristics[sample group]",
+        "factor value[sample group]"
+      ],
+      "fallback": "pride",
+      "note": "Lookup failed with 'GitHub truncated the bigbio/sdrf-annotated-datasets listing' and was not retried (the task forbids re-running sdrf-tools curated); no community annotation was compared against."
+    }
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[dissociation method]",
+      "reason": "The SWATH window table in the deposited .wiff gives the collision-energy spread (CES 5-7 V) but the header never names the activation method; the paper's MS settings are in the unavailable SI Appendix, so CID stays an inference rather than a documented value.",
+      "candidate_sources": [
+        "SI Appendix Methods (pnas.1919702117.sapp.pdf)",
+        "the .dam SWATH method file / Analyst method export"
+      ]
+    },
+    {
+      "column": "comment[precursor mass tolerance]",
+      "reason": "No deposited parameter file states it (ProteinPilot summaries have no parameter preamble) and the paper's settings are in the unreachable SI Appendix.",
+      "candidate_sources": [
+        "SI Appendix Methods",
+        "a ProteinPilot/Paragon parameter export from the authors"
+      ]
+    },
+    {
+      "column": "comment[fragment mass tolerance]",
+      "reason": "Same as the precursor tolerance: only the paper's MS/search settings would give it.",
+      "candidate_sources": [
+        "SI Appendix Methods",
+        "a ProteinPilot/Paragon parameter export from the authors"
+      ]
+    },
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "The replicate number of each run was inferred from the run order within a condition; the deposit does not number the three experiments.",
+      "candidate_sources": [
+        "the authors' sample sheet",
+        "SI Appendix Methods"
+      ]
+    }
+  ]
+}

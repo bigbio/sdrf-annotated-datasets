@@ -1,0 +1,4 @@
+Reason: contradicting-evidence, failed-review. The PRM run's embedded inclusion list targets only unmodified or cysteinylated (+119.004) Cys with phospho S and K acylation/methylation, but the PRM row lists carbamidomethyl, oxidation and phospho T and omits cysteinyl. The paper's Methods describe iodoacetamide alkylation. The manifest also presents a Skyline document from a different run as the assay's target panel.
+Unblock: Take the PRM row's modifications from the run's own target list, record the conflict with the iodoacetamide step (or have the submitter resolve it), cite the raw inclusion list instead of the Skyline document, and review again.
+
+The SDRF here is a draft that did not pass independent review twice; the findings are in its provenance record. Do not use it as it stands. The histone and IP analyses of this accession passed review and are submitted to datasets/ separately.

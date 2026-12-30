@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "datasets/PXD031630/PXD031630.sdrf.tsv",
-  "artifact_sha256": "4af20de9e2d0b25f16c8fd9dc9fa5638c304c79d02666e6654cb3166a44a9aba",
+  "artifact_sha256": "3eb040243b188d6bd6f30bf5bfd0b1e204c287438c4b6450582cfb974abced65",
   "dataset": "PXD031630",
   "sources": [
     {
@@ -48,6 +48,16 @@
       "id": "pmc",
       "kind": "publication",
       "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9529790.1/PMC9529790.1.txt"
+    },
+    {
+      "id": "supp3",
+      "kind": "supplementary",
+      "location": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41589-022-01048-w/MediaObjects/41589_2022_1048_MOESM5_ESM.xlsx (Supplementary Data Set 3, sheet Annotation and Analysis)"
+    },
+    {
+      "id": "atcc",
+      "kind": "repository",
+      "location": "https://www.atcc.org/products/ccl-228"
     }
   ],
   "claims": [
@@ -140,9 +150,34 @@
       "location": "characteristics[age] rows 1-40",
       "value": "51Y",
       "source_ids": [
-        "cello"
+        "cello",
+        "atcc"
       ],
-      "evidence": "Cellosaurus CVCL_0546, version 52: age at sampling 51Y. ATCC CCL-228 gives 50 years; Cellosaurus is the source of the other donor fields."
+      "evidence": "Cellosaurus CVCL_0546, version 52: age at sampling 51Y. ATCC CCL-228 gives 50 years; Cellosaurus is the source of the other donor fields.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "cello",
+            "locator": "CVCL_0546, age at sampling",
+            "value": "51Y"
+          },
+          {
+            "source_id": "atcc",
+            "locator": "CCL-228",
+            "value": "50 years"
+          }
+        ],
+        "chosen": "51Y",
+        "rejected": [
+          {
+            "source_id": "atcc",
+            "value": "50 years"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "Cellosaurus is the source of the other donor fields."
+      }
     },
     {
       "id": "c11",
@@ -211,7 +246,7 @@
         "plan",
         "methods"
       ],
-      "evidence": "TMT plan sheet: channel to temperature, identical in the four series"
+      "evidence": "TMT plan sheet: channel to temperature, printed for series 1 only. The other three series list the same channels for samples 01 to 10; the methods give one set of ten temperatures."
     },
     {
       "id": "c18",
@@ -238,18 +273,43 @@
       "location": "comment[label] rows 1-40",
       "value": "TMT126 ... TMT131",
       "source_ids": [
-        "plan"
+        "plan",
+        "supp3"
       ],
-      "evidence": "TMT plan sheet: 126=37.3, 127N=40.9, 127C=45.1, 128N=48.2, 128C=50.5, 129N=53.4, 129C=55.9, 130N=59.5, 130C=64.0, 131=67.9 C; series r1 D, r1 I, r2 D, r2 I (series to raw file by treatment and replicate in the file name)"
+      "evidence": "TMT plan sheet: 126=37.3, 127N=40.9, 127C=45.1, 128N=48.2, 128C=50.5, 129N=53.4, 129C=55.9, 130N=59.5, 130C=64.0, 131=67.9 C; series r1 D, r1 I, r2 D, r2 I (series to raw file by treatment and replicate in the file name)",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "plan",
+            "locator": "sheet TMT plan",
+            "value": "TMT126 ... TMT131"
+          },
+          {
+            "source_id": "supp3",
+            "locator": "sheet Annotation and Analysis, rows 2 and 3",
+            "value": "40.9 C over 127H and 45.1 C over 127L, and likewise for 128 to 130"
+          }
+        ],
+        "chosen": "TMT126 ... TMT131",
+        "rejected": [
+          {
+            "source_id": "supp3",
+            "value": "40.9 C over 127H and 45.1 C over 127L, and likewise for 128 to 130"
+          }
+        ],
+        "rule": "design",
+        "status": "resolved",
+        "note": "The plan is the laboratory sheet. In the review the published melting points fitted the plan order in all four series (median deviation 0.3 C, against 1.1 to 1.2 C in the reversed order)."
+      }
     },
     {
       "id": "c21",
       "location": "comment[data file] rows 1-40",
       "value": "4 raw files",
       "source_ids": [
-        "proxi"
+        "byonic"
       ],
-      "evidence": "Deposited raw files"
+      "evidence": "No public file listing was read: the PROXI record has no file list and MassIVE is rate limited. The path of the Byonic parameter file names DMSO_Replicate_1. The other three names come from the first annotation round."
     },
     {
       "id": "c22",
@@ -429,38 +489,69 @@
     {
       "id": "c38",
       "location": "comment[collision energy] rows 1-40",
-      "value": "35% NCE",
+      "value": "not available",
       "source_ids": [
         "raw"
       ],
-      "evidence": "Embedded instrument method: ion-trap MS2 with ActivationType CID, CID Collision Energy (%) = 35, one fixed value. The HCD Collision Energy (%) = 55 in the same method belongs to the separate SPS-MS3 reporter scan; it is not a stepped MS2 energy and is therefore not written in this column."
+      "evidence": "The first annotation round read 35 % (CID, ion trap MS2) from the embedded method of DMSO replicate 1. It could not be confirmed, because the raw files answered HTTP 429, and the headers of the other three files were never read. No other source gives an energy."
     }
   ],
   "limitations": [
     "Biological replicate 1/2 follows the deposited plan and file names; the paper states two biological replicates for TPP.",
-    "MS3 reporter scan: SPS with HCD at 55% (embedded method). comment[dissociation method] and comment[collision energy] describe the MS2 scan only (CID, 35% NCE).",
-    "The embedded method was read from one of the four raw files (DMSO replicate 1); the other three share its method group by file name (210909_..._TMT10_MS3_180min) and by the deposited written methods, but their headers were not read."
+    "The Byonic parameter file belongs to the search of DMSO replicate 1. Its settings, Acetyl included, are applied to all four runs; the written methods describe one search for all and do not name Acetyl."
+  ],
+  "unavailable": [
+    {
+      "location": "https://massive.ucsd.edu/ProteoSAFe/DownloadResultFile?file=f.MSV000088824/raw/",
+      "reason": "rate-limited",
+      "http_status": 429,
+      "note": "raw files only; the TMT plan, the methods and the Byonic parameters were read on 2026-12-30"
+    }
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[collision energy]",
+      "reason": "35 % was read once from the embedded method of DMSO replicate 1 (HCD 55 % in the MS3 reporter scan) and could not be confirmed. The instrument methods of the four raw files would settle it.",
+      "candidate_sources": [
+        "raw"
+      ]
+    },
+    {
+      "column": "comment[data file]",
+      "reason": "The four file names were not compared with a public file listing, and it is open whether other raw files are deposited. The file list of MSV000088824 at MassIVE would settle it.",
+      "candidate_sources": [
+        "proxi",
+        "raw"
+      ]
+    },
+    {
+      "column": "comment[modification parameters]",
+      "reason": "The Acetyl setting was read for DMSO replicate 1 only. The other three Byonic parameter files would settle it.",
+      "candidate_sources": [
+        "byonic"
+      ]
+    },
+    {
+      "column": "characteristics[temperature]",
+      "reason": "DMSO replicate 2: samples 08 and 09 (59.5 and 64.0 C) are out of order in peptide amount (31.9 and 50.3 ug in the plan), which could mean swapped tubes. The authors analysed them as labelled, and so does this file.",
+      "candidate_sources": [
+        "plan",
+        "authors"
+      ]
+    }
   ],
   "blockers": [
     {
       "reason": "source-inaccessible",
-      "detail": "All file downloads from MassIVE (MSV000088824) answered HTTP 429 on 2026-12-30, so an independent reviewer could not check the TMT plan (channel to temperature map), the Byonic parameter file, the file list and the raw headers. The values from these files were read by the earlier annotation round.",
-      "unblock": "Open the deposited TMT plan, methods, Byonic parameter file and the headers of the four raw files at MassIVE.",
+      "detail": "Raw files and file listing of MSV000088824 at MassIVE: every raw file request answered HTTP 429 (2026-12-30, last try 15:32 UTC). The TMT plan, the methods and the Byonic parameters of one run were read that day and agree with this file.",
+      "unblock": "Compare the four raw file names with the file listing at MassIVE and read the instrument method of the four raw files.",
       "unblock_by": "curator"
     },
     {
       "reason": "review-pending",
-      "detail": "The last review failed on the donor age (50Y, Cellosaurus 51Y). Age, medium and the Acetyl conflict are corrected; the corrected draft is not reviewed.",
-      "unblock": "One independent review with the deposited files at hand.",
+      "detail": "The last review failed on the collision energy, which was read from one file only, and on the file names without a public listing. The energy is now not available; the file names are still open.",
+      "unblock": "One independent review after the file listing was read.",
       "unblock_by": "curator"
-    }
-  ],
-  "unavailable": [
-    {
-      "location": "https://massive.ucsd.edu/ProteoSAFe/DownloadResultFile?file=f.MSV000088824",
-      "reason": "rate-limited",
-      "http_status": 429,
-      "note": "every file download on 2026-12-30"
     }
   ]
 }

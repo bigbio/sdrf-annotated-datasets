@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD074049.sdrf.tsv",
+  "dataset": "PXD074049",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD074049"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD074049/files?pageSize=500"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "PMC13293952 (doi:10.1016/j.xcrm.2026.102800); full text read via https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC13293952/unicode"
+    },
+    {
+      "id": "design",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD074049/experimental_design_Global.tsv"
+    },
+    {
+      "id": "pdanalysis",
+      "kind": "repository",
+      "location": "ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD074049/PD_output.zip member PD_output/P59_R1634_Final_analysis.pdAnalysis (HTTP range read)"
+    },
+    {
+      "id": "psms",
+      "kind": "repository",
+      "location": "PD_output.zip member PD_output/..._PSMs.txt (first 3 MB compressed, HTTP range read)"
+    },
+    {
+      "id": "published",
+      "kind": "repository",
+      "location": "bigbio/sdrf-annotated-datasets main 6978df88620c68001a9b327591cd76d2b3958dfe datasets/PXD074049/PXD074049.sdrf.tsv (sha256 af3bc161db3cdf07bb614dc067ebdbedefd9a3d00ac6c9b26e37a11ffce91e5e)"
+    }
+  ],
+  "claims": [
+    {
+      "location": "comment[label], source name, factor value[treatment], factor value[laterality]",
+      "value": "32 channels TMT126..TMT135ND in each RAW; 16 sources (GCN4/tdT x ipsi/contra, replicates 1-4); each D_<group> n channel is the deuterated-label copy of the submitter's sample <group> n and shares its source name",
+      "source_ids": [
+        "design",
+        "paper"
+      ],
+      "evidence": "experimental_design_Global.tsv rows 0-31 name every channel '<group>, n' or 'D_<group>, n_' (e.g. 126 'GCN4_ipsi, 1', 127D 'D_GCN4_ipsi, 1'); paper Data availability: 'Each deposit datasets comprise two technical replicates, using either deuterated or non-deuterated labels'",
+      "id": "channels-1"
+    },
+    {
+      "id": "techrep-1",
+      "location": "comment[technical replicate], all 512 rows",
+      "value": "1",
+      "source_ids": [
+        "design",
+        "files",
+        "paper"
+      ],
+      "evidence": "All 32 channels (16 non-deuterated + 16 deuterated) are in the same 16 RAW files (one TMT32 injection per HpH fraction, Fr1-Fr16; file names carry no repeat token). The deuterated/non-deuterated duplicate is a labelling duplicate inside one multiplexed injection, not a repeated measurement, so every row of a RAW is injection 1; the two copies of one sample are distinguished by comment[label]. The published value 2 on the deuterated channels put two technical-replicate values inside one RAW (sdrf-tools structure: technical-replicate-varies-within-file) and made convert-openms assign every RAW to Fraction_Group 2 only."
+    },
+    {
+      "id": "laterality-1",
+      "location": "characteristics[laterality], all 512 rows",
+      "value": "ipsilateral to SNI / contralateral to SNI (same value as factor value[laterality] on each row)",
+      "source_ids": [
+        "design",
+        "paper"
+      ],
+      "evidence": "design file group names *_ipsi / *_contra; paper Results: 'L3-L5 DRGs from both lesioned (ipsilateral) and intact (contralateral) sides of SNI mice'"
+    },
+    {
+      "location": "comment[fraction identifier], comment[data file]",
+      "value": "16 RAW, Fr1-Fr16 from file name",
+      "source_ids": [
+        "files",
+        "paper"
+      ],
+      "evidence": "_FrN token; paper: 16 HpH fractions"
+    },
+    {
+      "location": "characteristics[organism], organism part, sex, strain, treatment",
+      "value": "Mus musculus; dorsal root ganglion (L3-L5); male; strain not available; AAV8-Di-C5 vs AAV8-tdTomato",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "paper TMT MS methods; PRIDE organism"
+    },
+    {
+      "location": "comment[instrument], acquisition, dissociation, collision energy, ms2 mass analyzer",
+      "value": "Orbitrap Ascend; DDA; CID; 34 NCE; ion trap",
+      "source_ids": [
+        "paper",
+        "pride",
+        "psms"
+      ],
+      "evidence": "paper LC-MS methods; PSM Activation Type CID"
+    },
+    {
+      "location": "comment[precursor/fragment mass tolerance], modification parameters, cleavage agent",
+      "value": "10 ppm; 0.6 Da; Carbamidomethyl C fixed; Oxidation M, Phospho STY, TMTpro K and peptide N-terminus (PP=Any N-term) variable; Trypsin",
+      "source_ids": [
+        "pdanalysis",
+        "paper"
+      ],
+      "evidence": "Sequest HT node parameters in pdAnalysis (DynamicModificationNPeptide, Any_N_Terminus)"
+    },
+    {
+      "location": "comment[reduction reagent], alkylation reagent, fractionation method",
+      "value": "TCEP; chloroacetamide; high-pH RP",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "sample preparation protocol"
+    }
+  ],
+  "limitations": [
+    "GCN4 group = AAV8-Di-C5 is inferred; deposit only names GCN4",
+    "Deuterated TMTpro labels produced by two-pass build plus scripted relabel because sdrf-tools build regex lacks D suffix",
+    "Dissociation CID for MS2; HCD MS3 quant not encoded",
+    "reconcile flags cleavage agent and organism part are false positives; PRIDE disease (leukemia) ignored",
+    "Validation: only the known 'study sample not in pride' cache error; free-text treatment/strain warnings",
+    "RAW headers not checked; PD_output.zip msf not fully read",
+    "developmental stage not available; sampling time omitted: paper gives 73-74 days after injection (methods) and 84-85 days post-SNI (results), both ranges",
+    "strain or breed not available: paper lists C57BL/6NRj, C57BL/6JRj, C57BL/6JBomTac and writes c57BL6/J for this cohort",
+    "Cleavage: paper digests with Trypsin and Lys-C; comment[cleavage agent details] is single-valued so only Trypsin is recorded",
+    "PRIDE structured disease (leukemia) overridden by neuropathic pain; contralateral DRGs also labelled neuropathic pain (all mice SNI)",
+    "comment[label] accessions taken from the vocabulary used in sibling annotation PXD073925",
+    "Strain left not available although the paper's TMT methods write 'c57BL6/J' for these mice; Methods list several WT substrains",
+    "Deuterated channels share the source of the same-named non-deuterated sample (D_<group> n with <group> n, by the submitter's group and number in experimental_design_Global.tsv, not by file order); paper Data availability supports two label-type technical replicates per sample; PRIDE data processing text says instead 'One sample was labeled with both non- and deuterated labels and used to normalize' (unresolved, paper and design file followed)",
+    "Within-plex duplicate is encoded as the same source on two labels with technical replicate 1, because the two labels are one injection; OpenMS therefore gives each sample two label channels in one fraction group",
+    "characteristics[laterality] is a custom column (not in the declared templates); BigBio main uses it in PXD060879",
+    "Sibling phospho dataset PXD073925 in BigBio main carries the same technical replicate 2 encoding; not changed here (out of scope)",
+    "sdrf-tools check reports 32 'wrong ontology' items, unchanged from the published file (the TMTpro comment[label] PRIDE accessions); parse_sdrf accepts them"
+  ],
+  "artifact_sha256": "6960130e0303436f75c1b6cdfc8ae6c65469bf8644c8c153b3863f8d983dbcb8"
+}

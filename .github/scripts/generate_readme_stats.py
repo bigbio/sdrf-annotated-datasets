@@ -45,6 +45,7 @@ PROXI_DATASETS_URL = (
     "https://proteomecentral.proteomexchange.org/api/proxi/v0.1/datasets"
 )
 PRIDE_COUNT_URL = "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/count"
+JPOST_RECORD_URL = "https://repository.jpostdb.org/xml/{accession}.{revision}.xml"
 HTTP_UA = (
     "sdrf-annotated-datasets-stats/1.0 "
     "(+https://github.com/bigbio/sdrf-annotated-datasets)"
@@ -769,6 +770,32 @@ def _load_previous_coverage() -> dict:
     return cov if isinstance(cov, dict) else {}
 
 
+def _announced_as(accession: str) -> str:
+    """ProteomeXchange accession of a jPOST (JPST) accession, from its jPOST record; '' when it has none.
+
+    Only the current revision of a jPOST record is served, the other revision numbers answer 404."""
+    for revision in range(16):
+        try:
+            record = _http_get(JPOST_RECORD_URL.format(accession=accession, revision=revision), timeout=60)
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                continue
+            raise
+        found = re.search(rb'<Project\b[^>]*\bpxid="([^"]+)"', record)
+        return found.group(1).decode("ascii").upper() if found else ""
+    return ""
+
+
+def jpost_annotated(local: set[str], catalogue: set[str]) -> int:
+    """Curated jPOST datasets, counting one that is curated under both its JPST and its PXD accession once."""
+    annotated = local & catalogue
+    for accession in sorted(name for name in local if name.startswith("JPST")):
+        announced = _announced_as(accession)
+        if not announced.startswith("RPXD"):
+            annotated.add(announced or accession)
+    return len(annotated)
+
+
 def fetch_repository_coverage(accessions: set[str]) -> dict:
     """Compare curated accessions to live ProteomeXchange and PRIDE catalogues."""
     local = {name.upper() for name in accessions}
@@ -791,6 +818,8 @@ def fetch_repository_coverage(accessions: set[str]) -> dict:
         "massive_annotated": int(previous.get("massive_annotated") or 0),
         "iprox_public": int(previous.get("iprox_public") or 0),
         "iprox_annotated": int(previous.get("iprox_annotated") or 0),
+        "jpost_public": int(previous.get("jpost_public") or 0),
+        "jpost_annotated": int(previous.get("jpost_annotated") or 0),
         "source_px": PROXI_DATASETS_URL,
         "source_pride": PRIDE_COUNT_URL,
     }
@@ -846,6 +875,7 @@ def fetch_repository_coverage(accessions: set[str]) -> dict:
     for key, repo, prefixes in (
         ("massive", "MassIVE", ("MSV",)),
         ("iprox", "iProX", ("IPX",)),
+        ("jpost", "jPOST", ("JPST",)),
     ):
         native = {name for name in local if name.startswith(prefixes)}
         try:
@@ -855,15 +885,17 @@ def fetch_repository_coverage(accessions: set[str]) -> dict:
                     timeout=180,
                 )
             )
+            # RPXD accessions are reprocessed data of other datasets, not datasets to annotate
             ids = {
                 str(row[0]).upper()
                 for row in payload.get("datasets") or []
-                if row
+                if row and not str(row[0]).upper().startswith("RPXD")
             }
             print(f"  ProteomeCentral {repo} datasets: {len(ids):,}")
             if ids:
+                annotated = jpost_annotated(local, ids) if key == "jpost" else len((local & ids) | native)
                 coverage[f"{key}_public"] = len(ids)
-                coverage[f"{key}_annotated"] = len((local & ids) | native)
+                coverage[f"{key}_annotated"] = annotated
                 coverage["fetched_at"] = fetched_at
         except (OSError, urllib.error.URLError, json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
             print(f"  warning: could not fetch {repo} accessions from ProteomeCentral ({exc})")
@@ -2811,20 +2843,20 @@ def render_coverage_figure(path: Path, coverage: dict) -> None:
     px_tot = int(coverage.get("proteomexchange_public") or 0)
     pride_ann = int(coverage.get("pride_annotated") or 0)
     pride_tot = int(coverage.get("pride_public") or 0)
-    if not px_tot and not pride_tot:
+    if not any(coverage.get(key) for key in coverage if key.endswith("_public")):
         _empty_figure(path, "Annotation coverage")
         return
 
     fetched = str(coverage.get("fetched_at") or "")
     when = f" Catalogue totals fetched {fetched[:10]}." if fetched else ""
     fig, axes = _make_figure(
-        nrows=4,
+        nrows=5,
         ncols=1,
-        figsize=(10.4, 9.0),
+        figsize=(10.4, 11.0),
         title="How much of public proteomics is annotated?",
         subtitle=(
-            "Share of public ProteomeXchange, PRIDE, MassIVE and iProX datasets "
-            f"with a curated SDRF in this repository. Open a PR to move the bar.{when}"
+            "Share of public datasets with a curated SDRF in this repository, "
+            f"overall and by archive. Open a PR to move the bar.{when}"
         ),
         hspace=0.75,
         left=0.06,
@@ -2848,6 +2880,13 @@ def render_coverage_figure(path: Path, coverage: dict) -> None:
             int(coverage.get("iprox_annotated") or 0),
             int(coverage.get("iprox_public") or 0),
             "#C2571A",
+        ),
+        (
+            "E",
+            "jPOST",
+            int(coverage.get("jpost_annotated") or 0),
+            int(coverage.get("jpost_public") or 0),
+            "#B08900",
         ),
     )
     for ax, (letter, title, ann, tot, color) in zip(axes, panels, strict=True):
@@ -3960,6 +3999,11 @@ def build_readme_section(stats: dict, plot_paths: dict[str, str]) -> str:
                     "iProX",
                     int(coverage.get("iprox_annotated") or 0),
                     int(coverage.get("iprox_public") or 0),
+                ),
+                (
+                    "jPOST",
+                    int(coverage.get("jpost_annotated") or 0),
+                    int(coverage.get("jpost_public") or 0),
                 ),
             )
             if tot

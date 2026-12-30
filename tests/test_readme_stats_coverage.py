@@ -21,7 +21,7 @@ _spec.loader.exec_module(g)
 CATALOGUE = {"PRIDE": ["PXD000001"], "MassIVE": ["PXD000002"], "iProX": ["PXD000003"],
              "jPOST": ["PXD000010", "PXD000011", "PXD000012", "RPXD000013"]}
 # JPST id -> (current revision, ProteomeXchange accession)
-JPOST = {"JPST000010": (0, "PXD000010"), "JPST000011": (3, "PXD000011"), "JPST000099": (0, None)}
+JPOST = {"JPST000010": (0, "PXD000010"), "JPST000011": (3, "PXD000011"), "JPST000099": (0, None), "JPST000013": (0, "RPXD000013")}
 
 
 @pytest.fixture
@@ -62,6 +62,10 @@ def test_a_dataset_curated_under_both_accessions_counts_once(web):
 
 def test_a_jpost_dataset_without_a_px_accession_counts(web):
     assert g.fetch_repository_coverage({"JPST000099", "PXD000012"})["jpost_annotated"] == 2
+
+
+def test_a_curated_reanalysis_is_not_counted(web):
+    assert g.fetch_repository_coverage({"JPST000013", "PXD000010"})["jpost_annotated"] == 1
 
 
 def test_an_unreachable_repository_keeps_the_last_counts(web, monkeypatch):

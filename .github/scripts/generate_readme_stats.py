@@ -790,7 +790,9 @@ def jpost_annotated(local: set[str], catalogue: set[str]) -> int:
     """Curated jPOST datasets, counting one that is curated under both its JPST and its PXD accession once."""
     annotated = local & catalogue
     for accession in sorted(name for name in local if name.startswith("JPST")):
-        annotated.add(_announced_as(accession) or accession)
+        announced = _announced_as(accession)
+        if not announced.startswith("RPXD"):
+            annotated.add(announced or accession)
     return len(annotated)
 
 
@@ -2841,7 +2843,7 @@ def render_coverage_figure(path: Path, coverage: dict) -> None:
     px_tot = int(coverage.get("proteomexchange_public") or 0)
     pride_ann = int(coverage.get("pride_annotated") or 0)
     pride_tot = int(coverage.get("pride_public") or 0)
-    if not px_tot and not pride_tot:
+    if not any(coverage.get(key) for key in coverage if key.endswith("_public")):
         _empty_figure(path, "Annotation coverage")
         return
 

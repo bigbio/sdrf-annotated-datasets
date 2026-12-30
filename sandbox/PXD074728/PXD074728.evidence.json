@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD074728.sdrf.tsv",
+  "artifact_sha256": "cc6f43d9c6e6f07c47f54373452ea1e740c166daf09ab38a68420573367315b0",
   "dataset": "PXD074728",
   "sources": [
     {
@@ -62,6 +63,11 @@
       "id": "ols",
       "kind": "ontology",
       "location": "https://www.ebi.ac.uk/ols4 (label/accession lookups for PRIDE/MS/NCBITaxon/UBERON/BTO/mondo/NCIT terms)"
+    },
+    {
+      "id": "raw_methods",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/10/PXD074728/ (one middle fraction of each of the 56 TMT sets; first 1.2 MB: embedded instrument method)"
     }
   ],
   "claims": [
@@ -410,8 +416,8 @@
           }
         ],
         "rule": "design",
-        "status": "resolved",
-        "note": "Intact-cell rows follow the paper intact-cell Methods (higher design source for this experiment): 4-fold series starting at 10 mM with DMSO control. The paper lysate section, S11 25-compound header and ITDRMS cipargamin vignette describe the separate lysate/25-compound screen or a different experiment and do not settle the intact-cell dose; lysate rows use the 100 uM series from those sources."
+        "status": "unresolved",
+        "note": "Intact-cell rows follow the paper intact-cell Methods (higher design source for this experiment): 4-fold series starting at 10 mM with DMSO control. The paper lysate section, S11 25-compound header and ITDRMS cipargamin vignette describe the separate lysate/25-compound screen or a different experiment and do not settle the intact-cell dose; lysate rows use the 100 uM series from those sources. The vignette of the authors (top.conc=100) speaks against the 10 mM of the text, so the question stays open."
       }
     },
     {
@@ -1137,7 +1143,9 @@
     "Four deposited .msf search-result files have no matching deposited .raw files in files.json and are not represented in the SDRF: 20221230_incell_SP4opti_A_37_Full20Fracs.msf, 20221231_incell_SP4opti_A_65_Full20Fracs.msf, 20230223_SP_incell_Pyrimethamine_SP4optD_ITDR_65_F.msf, 20230303_incell_SP4optC_ITDR_65_BR2_F.msf. Conversely all 1121 deposited .raw files are mapped.",
     "Fractionation/technical replicate treatment of irregular files: 20231013_SP4_InCell_Atovaquone_ITDR_53 has both F9.raw and F9_Re.raw; both carry all ten channels, F9 is technical replicate 1 and F9_Re is technical replicate 2 (paper statement \"No technical replicates were performed in any experiments\" is recorded as a resolved design conflict on the tech-rep-2 claim, since F9_Re is a deposited raw file in files.json). 20240608_Lysate_MMV_2024_4_ITDR_37 deposits F1_Re..F11_Re and F12..F20 (20 files; nominal fractions 1-20); 20230328 F18_20230330182614 and 20240610 F9_20240615040244 retain nominal fractions 18 and 9. Extraction protocol for the four named drug sets was assigned from Methods (DDM/CHS for lysate, NP40 for intact cell); S7/S11 give no per-run extraction field; optimization sets are not available.",
     "S11 protein quantification data contains 56 sample/format/replicate/condition combinations matching the 56 deposited TMT sets, but it identifies optimization samples by Original/NP40/DDMCHS/BeadsControl and drugs by atovaquone/cipargamin/DSM265/DSM705 without linking raw-set option letters or MMV_2024 codes; it was used for count/design cross-checks and not to assert those unresolved mappings.",
-    "characteristics[temperature] uses PRIDE:0000703 (TERMS description \"Temperature at sampling location\", usage human-gut/metaproteomics/soil/water, pattern number + °C) as a study-specific thermal-challenge temperature extension in ms-proteomics; PRIDE:0000703 is the registered temperature ontology term available and no ms-proteomics-specific temperature column exists, so the semantic mismatch is documented here. The values 37/53/59/65 C are directly supported by deposited filenames, paper Methods thermal challenge and the S11 daCETSA condition column."
+    "characteristics[temperature] uses PRIDE:0000703 (TERMS description \"Temperature at sampling location\", usage human-gut/metaproteomics/soil/water, pattern number + °C) as a study-specific thermal-challenge temperature extension in ms-proteomics; PRIDE:0000703 is the registered temperature ontology term available and no ms-proteomics-specific temperature column exists, so the semantic mismatch is documented here. The values 37/53/59/65 C are directly supported by deposited filenames, paper Methods thermal challenge and the S11 daCETSA condition column.",
+    "The embedded instrument method of one middle fraction of each of the 56 TMT sets was read. It confirms Orbitrap Exploris 480 for the four intact-cell atovaquone sets and Q Exactive HF for the other 52, and gives a normalized HCD energy of 36 in all of them; comment[collision energy] = 36 NCE can be added when the dataset is finished.",
+    "The Zenodo record 22101893 (S11_MS_Data.xlsx) answered 404 (\"persistent identifier is not registered\") on 2026-12-30."
   ],
   "uncertainties": [
     {
@@ -1200,32 +1208,43 @@
   ],
   "blockers": [
     {
-      "reason": "review-pending",
-      "detail": "The draft was repaired after a failed independent review round 1 and awaits re-review.",
-      "unblock": "Complete an independent (re-)review of the draft.",
-      "unblock_by": "curator"
+      "reason": "no-channel-map",
+      "detail": "No source assigns the ten TMT channels to the ten doses. The draft assumes TMT126 = highest dose down to TMT131 = DMSO, taken from the default arguments of the authors' R function ITDRMS.load (direction, control.tube) and a vignette example, which users can change. The Proteome Discoverer files name the channels only [126] to [131].",
+      "unblock": "The channel-to-dose layout of the 56 TMT sets.",
+      "unblock_by": "submitter",
+      "source_ids": [
+        "paper",
+        "itdrms",
+        "msf_workflow"
+      ]
+    },
+    {
+      "reason": "no-sample-map",
+      "detail": "12 sets (Lysate_MMV_2024_2, _4 and _6, 2160 rows) have no drug: no source links these codes to atovaquone, DSM265 or DSM705. 32 pyrimethamine sets (6400 rows) have no extraction protocol, the variable these sets compare: no source links the letters optA to optE to Original, NP40, DDM/CHS and beads control. The two redo sets SP4C and SP4D do not say whether they are lysate or intact cells.",
+      "unblock": "A key for the codes MMV_2024_2, _4, _6 and optA to optE, and the format of the two redo sets.",
+      "unblock_by": "submitter",
+      "source_ids": [
+        "paper",
+        "supp_table_s4",
+        "supp_table_s7"
+      ]
+    },
+    {
+      "reason": "contradicting-evidence",
+      "detail": "The top dose of the intact-cell series is 10 mM in the paper text, but 100 uM in the authors' vignette for cipargamin (top.conc=100), as in the lysate series. The draft uses 10 mM for 4810 rows and marks the conflict resolved; it is open.",
+      "unblock": "The top dose of the intact-cell experiments.",
+      "unblock_by": "submitter",
+      "source_ids": [
+        "paper",
+        "itdrms"
+      ]
     }
   ],
   "blocked_note": [
-    "# PXD074728 — BLOCKED",
+    "# PXD074728 - BLOCKED (no channel map, no sample map)",
     "",
-    "`PXD074728` is held in `sandbox/PXD074728/` (CI-exempt) because its annotation is blocked or did not complete independent review, and is not ready for contribution to `datasets/`.",
+    "All 1121 raw files are rows of the draft and the technical values are supported, but the draft rests on an assumed TMT channel order, and the drug of 12 sets and the extraction protocol of 32 sets are unknown. See `blockers`.",
     "",
-    "## Reason",
-    "",
-    "**Status:** **ANNOTATED (draft; repaired after independent review round 1 FAIL)** — Step 9.5 items 1–2 completed and independent review round 1 was recorded (`entries[1]`, FAIL: 2 important + 6 minor findings). This producer repaired all findings in `scratchpad/PXD074728/samples.tsv`/manifest, rebuilt/re-validated, and appended `entries[2]` (`revise`). Independent re-review, review-gate tracking, commit/push and PR are **pending the maintainer review**. This producer did not dispatch a reviewer, did not run `review-gate track`, did not commit/push and did not open a PR.",
-    "",
-    "## 9. Uncertain values and open items / limitations (unattended mode)",
-    "",
-    "1. **Optimization option letter → condition name mapping (unresolved).** `optA`–`optE` / `SP4optA`–`optE` / redo `SP4A`–`E` filenames do not map in any source to the final condition names `Original`/`NP40`/`DDMCHS`/`BeadsControl` used in Supplementary Tables S4/S7/S11 or Figure 4. After repair round 1, `characteristics[extraction protocol]` and `factor value[extraction protocol]` are `not available` on all 32 optimization TMT sets (rows 1–6400) rather than presenting a filename token as protocol identity; S11/S4/S7 give only the four condition names without a letter key. Option E appears only in Dec 2022/Feb 2023 raw sets and is absent from the final S11 sheet.",
-    "2. **`Lysate_MMV_2024_2/4/6` treatment (unresolved).** The 12 May–Jun 2024 lysate TMT sets cannot be linked to the three single lysate drug datasets listed in",
-    "",
-    "## Files",
-    "",
-    "- `sandbox/PXD074728/BLOCKED.md` — this note",
-    "- `sandbox/PXD074728/PXD074728.sdrf.tsv` — local draft artifact, preserved for reference only",
-    "- `sandbox/PXD074728/PXD074728.evidence.json` — local draft artifact, preserved for reference only",
-    "- `sandbox/PXD074728/PXD074728.provenance.json` — local draft artifact, preserved for reference only",
-    ""
+    "Two independent review rounds failed (dose and column names; dissociation method accession). Those findings are small compared with the missing maps, so no new review was run."
   ]
 }

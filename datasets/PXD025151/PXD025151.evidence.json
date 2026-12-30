@@ -1,0 +1,1616 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD025151.sdrf.tsv",
+  "artifact_sha256": "31e105e7e1eb540cfdba69513e5e33b3eea576e585b542ec485d5219182a4e2d",
+  "dataset": "PXD025151",
+  "sources": [
+    {
+      "id": "jpost-record",
+      "kind": "repository",
+      "location": "https://repository.jpostdb.org/xml/JPST001122.1.xml (local copy evidence/pride.json)"
+    },
+    {
+      "id": "jpost-file-list",
+      "kind": "repository",
+      "location": "evidence/files.json (jPOST JPST001122 file list, https://repository.jpostdb.org/entry/JPST001122)"
+    },
+    {
+      "id": "jpost-file-profiles",
+      "kind": "repository",
+      "location": "evidence/jpost_profiles.tsv (per-file profiles of the jPOST XML record)"
+    },
+    {
+      "id": "publication-abstract",
+      "kind": "publication",
+      "location": "https://doi.org/10.1021/acs.analchem.1c00645 (PMID 33973768; local evidence/manuscript.txt, ABSTRACT ONLY)"
+    },
+    {
+      "id": "pglyco-identification",
+      "kind": "search-output",
+      "location": "https://storage.jpostdb.org/JPST001122/<run>-Identification.txt for the 30 runs (extract in evidence/pglyco-identification-extract.txt, original raw names in evidence/raw_names_mapping.tsv)"
+    },
+    {
+      "id": "raw-instrument-method",
+      "kind": "raw-file",
+      "location": "https://storage.jpostdb.org/JPST001122/<run>.raw - instrument-method XML in the first 600 kB (HTTP range read 0-600000) of PancreaticCancer-1.raw, automated-day1-sample1.raw and manual-sample1.raw; local copies under revised/downloads/<run>.head"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/api via sdrf-tools ols"
+    },
+    {
+      "id": "sdrf-spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/sdrf-templates/templates.yaml and /opt/sdrf-skills/spec/sdrf-proteomics/README.adoc"
+    },
+    {
+      "id": "sdrf-tools-bundle",
+      "kind": "code-repository",
+      "location": "/opt/sdrf-skills/tools/__init__.py (__version__ = 0.1.0)"
+    },
+    {
+      "id": "supporting-info",
+      "kind": "publication",
+      "location": "https://ndownloader.figshare.com/files/27965798 (ACS Supporting Information of doi:10.1021/acs.analchem.1c00645, open on figshare)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-30",
+      "value": "study sample",
+      "source_ids": [
+        "jpost-record",
+        "jpost-file-profiles"
+      ],
+      "evidence": "The deposit gives every run the same protein sample profile ('title: automated method', 30 file profiles) and no control, blank, calibrator or QC role; the eleven clinical runs are serum samples of the two study groups, so every row is a study sample.",
+      "scope": {
+        "column": "characteristics[sample type]",
+        "all_rows": true,
+        "expected_rows": 30,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-30",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "jpost-record",
+        "ols"
+      ],
+      "evidence": "pride.json organisms: 'Homo sapiens (Human)', NEWT:9606; every per-file profile gives species 'Homo sapiens (Human)' (evidence/jpost_profiles.tsv). Organism taken from the record (prefill basis record), not re-looked-up.",
+      "locators": {
+        "jpost-record": "project.organisms[0]",
+        "ols": "NCBITaxon:9606"
+      },
+      "scope": {
+        "column": "characteristics[organism]",
+        "all_rows": true,
+        "expected_rows": 30,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-30",
+      "value": "blood serum",
+      "source_ids": [
+        "jpost-record",
+        "jpost-file-profiles",
+        "ols"
+      ],
+      "evidence": "pride.json organismParts: 'blood serum' (BTO:0000133); sample processing protocol: 'species: Homo sapiens (Human); tissue: blood serum'; per-file profiles give tissue 'blood serum'; the abstract works on serum throughout. UBERON:0001977 blood serum (sdrf-tools ols).",
+      "locators": {
+        "jpost-record": "project.organismParts[0]; sampleProcessingProtocol",
+        "ols": "UBERON:0001977"
+      },
+      "scope": {
+        "column": "characteristics[organism part]",
+        "all_rows": true,
+        "expected_rows": 30,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-30",
+      "value": "1..7 (HealthyControl-1..7); 1..4 (PancreaticCancer-1..4); 1 for all other rows",
+      "source_ids": [
+        "jpost-file-list",
+        "pglyco-identification",
+        "supporting-info"
+      ],
+      "evidence": "HealthyControl-N and PancreaticCancer-N are distinct donors. The automated-day and manual runs are repeat enrichments of one serum digest, so they are biological replicate 1. Supporting Information: Figure S5 'intra- and inter-batch experiments in the automated enrichment method ... The peak area of three glycopeptides from 9 technical replicates'; Figure S3 'the manual method in three technical replicates'; Figure S2 'These two methods performed N-glycopeptide enrichment using the same batch of tryptic-digested human serum'. Each automated-starting-<volume>ul run is written as its own source name with biological replicate 1.",
+      "locators": {
+        "jpost-file-list": "files[]",
+        "pglyco-identification": "RawName column of each *-Identification.txt (evidence/raw_names_mapping.tsv)",
+        "supporting-info": "legends of Figures S2, S3 and S5"
+      }
+    },
+    {
+      "id": "disease-normal",
+      "location": "characteristics[disease] rows 1-7",
+      "value": "normal",
+      "source_ids": [
+        "publication-abstract",
+        "pglyco-identification",
+        "jpost-file-list"
+      ],
+      "evidence": "Abstract: 'the serum site-specific N-glycosylation changes between four patients with pancreatic cancer and seven healthy controls.' The seven HealthyControl-1..7 runs carry the original raw names lly_QE_20201114_hplc_hc_1..7 ('hc'); 'normal' is the PATO term for a healthy sample.",
+      "locators": {
+        "publication-abstract": "ABSTRACT (evidence/manuscript.txt)",
+        "pglyco-identification": "RawName of HealthyControl-1..7-Identification.txt"
+      },
+      "scope": {
+        "column": "characteristics[disease]",
+        "runs": [
+          {
+            "data_file": "HealthyControl-1.raw"
+          },
+          {
+            "data_file": "HealthyControl-2.raw"
+          },
+          {
+            "data_file": "HealthyControl-3.raw"
+          },
+          {
+            "data_file": "HealthyControl-4.raw"
+          },
+          {
+            "data_file": "HealthyControl-5.raw"
+          },
+          {
+            "data_file": "HealthyControl-6.raw"
+          },
+          {
+            "data_file": "HealthyControl-7.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "disease-cancer",
+      "location": "characteristics[disease] rows 8-11",
+      "value": "pancreatic cancer",
+      "source_ids": [
+        "publication-abstract",
+        "pglyco-identification",
+        "jpost-file-list"
+      ],
+      "evidence": "Abstract names 'four patients with pancreatic cancer'; PancreaticCancer-1..4 carry the original raw names lly_QE_20201114_hplc_pc_a..d ('pc'), matching those four patients.",
+      "locators": {
+        "publication-abstract": "ABSTRACT (evidence/manuscript.txt)",
+        "pglyco-identification": "RawName of PancreaticCancer-1..4-Identification.txt"
+      },
+      "scope": {
+        "column": "characteristics[disease]",
+        "runs": [
+          {
+            "data_file": "PancreaticCancer-1.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-2.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-3.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-4.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "disease-na",
+      "location": "characteristics[disease] rows 12-30",
+      "value": "not available",
+      "source_ids": [
+        "jpost-record"
+      ],
+      "evidence": "No source states the health status of the serum used for the method-evaluation runs: the deposit gives all 30 runs one sample profile (sample id S0000002478) with an empty disease field, and the full text and Supporting Information are closed access.",
+      "scope": {
+        "column": "characteristics[disease]",
+        "runs": [
+          {
+            "data_file": "automated-day1-sample1.raw"
+          },
+          {
+            "data_file": "automated-day2-sample1.raw"
+          },
+          {
+            "data_file": "automated-day3-sample1.raw"
+          },
+          {
+            "data_file": "automated-day1-sample2.raw"
+          },
+          {
+            "data_file": "automated-day2-sample2.raw"
+          },
+          {
+            "data_file": "automated-day3-sample2.raw"
+          },
+          {
+            "data_file": "automated-day1-sample3.raw"
+          },
+          {
+            "data_file": "automated-day2-sample3.raw"
+          },
+          {
+            "data_file": "automated-day3-sample3.raw"
+          },
+          {
+            "data_file": "manual-sample1.raw"
+          },
+          {
+            "data_file": "manual-sample2.raw"
+          },
+          {
+            "data_file": "manual-sample3.raw"
+          },
+          {
+            "data_file": "automated-starting-0.05ul.raw"
+          },
+          {
+            "data_file": "automated-starting-0.1ul.raw"
+          },
+          {
+            "data_file": "automated-starting-0.2ul.raw"
+          },
+          {
+            "data_file": "automated-starting-0.5ul.raw"
+          },
+          {
+            "data_file": "automated-starting-1ul.raw"
+          },
+          {
+            "data_file": "automated-starting-2ul.raw"
+          },
+          {
+            "data_file": "automated-starting-5ul.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "age-na",
+      "location": "characteristics[age] rows 1-30",
+      "value": "not available",
+      "source_ids": [
+        "jpost-record",
+        "publication-abstract"
+      ],
+      "evidence": "Neither the deposit nor the abstract (the only open part of the paper) gives the donors' age; per-patient clinical data are in the closed-access article.",
+      "scope": {
+        "column": "characteristics[age]",
+        "all_rows": true,
+        "expected_rows": 30,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "sex-na",
+      "location": "characteristics[sex] rows 1-30",
+      "value": "not available",
+      "source_ids": [
+        "jpost-record",
+        "publication-abstract"
+      ],
+      "evidence": "Neither the deposit nor the abstract gives the donors' sex.",
+      "scope": {
+        "column": "characteristics[sex]",
+        "all_rows": true,
+        "expected_rows": 30,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "individual-clinical",
+      "location": "characteristics[individual] rows 1-11",
+      "value": "HealthyControl-1..7 / PancreaticCancer-1..4 (one identifier per donor)",
+      "source_ids": [
+        "jpost-file-list",
+        "pglyco-identification"
+      ],
+      "evidence": "Each clinical run is one donor; the identifier is the deposited sample name and the original raw names (hc_1..7, pc_a..d) show one acquisition per donor.",
+      "locators": {
+        "pglyco-identification": "RawName column (evidence/raw_names_mapping.tsv)"
+      }
+    },
+    {
+      "id": "individual-na",
+      "location": "characteristics[individual] rows 12-30",
+      "value": "not available",
+      "source_ids": [
+        "jpost-record"
+      ],
+      "evidence": "The method-evaluation runs share one deposit sample id (S0000002478) and no source identifies their donors.",
+      "scope": {
+        "column": "characteristics[individual]",
+        "runs": [
+          {
+            "data_file": "automated-day1-sample1.raw"
+          },
+          {
+            "data_file": "automated-day2-sample1.raw"
+          },
+          {
+            "data_file": "automated-day3-sample1.raw"
+          },
+          {
+            "data_file": "automated-day1-sample2.raw"
+          },
+          {
+            "data_file": "automated-day2-sample2.raw"
+          },
+          {
+            "data_file": "automated-day3-sample2.raw"
+          },
+          {
+            "data_file": "automated-day1-sample3.raw"
+          },
+          {
+            "data_file": "automated-day2-sample3.raw"
+          },
+          {
+            "data_file": "automated-day3-sample3.raw"
+          },
+          {
+            "data_file": "manual-sample1.raw"
+          },
+          {
+            "data_file": "manual-sample2.raw"
+          },
+          {
+            "data_file": "manual-sample3.raw"
+          },
+          {
+            "data_file": "automated-starting-0.05ul.raw"
+          },
+          {
+            "data_file": "automated-starting-0.1ul.raw"
+          },
+          {
+            "data_file": "automated-starting-0.2ul.raw"
+          },
+          {
+            "data_file": "automated-starting-0.5ul.raw"
+          },
+          {
+            "data_file": "automated-starting-1ul.raw"
+          },
+          {
+            "data_file": "automated-starting-2ul.raw"
+          },
+          {
+            "data_file": "automated-starting-5ul.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cell-type-na",
+      "location": "characteristics[cell type] rows 1-30",
+      "value": "not applicable",
+      "source_ids": [
+        "jpost-record",
+        "ols"
+      ],
+      "evidence": "Serum is a cell-free body fluid (UBERON:0001977 blood serum); no cells were analysed, so a cell type does not apply.",
+      "scope": {
+        "column": "characteristics[cell type]",
+        "all_rows": true,
+        "expected_rows": 30,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "enrichment-automated-clinical",
+      "location": "characteristics[enrichment protocol] rows 1-30",
+      "value": "automated enrichment",
+      "source_ids": [
+        "jpost-file-list",
+        "publication-abstract",
+        "jpost-record"
+      ],
+      "evidence": "Run names automated-starting-<volume>ul.raw and the deposit's 'automated method' sample profile; the abstract states the automated method was applied to the clinical sera: 'We further applied this method to investigate the serum site-specific N-glycosylation changes between four patients with pancreatic cancer and seven healthy controls.' The automation of these runs is recorded in the study-specific extension column characteristics[enrichment protocol] (the label of EFO:0009089 'enrichment protocol'), because no active template defines a column for the automated vs manual enrichment device (see limitations).",
+      "locators": {
+        "publication-abstract": "ABSTRACT (evidence/manuscript.txt)"
+      },
+      "scope": {
+        "column": "characteristics[enrichment protocol]",
+        "runs": [
+          {
+            "data_file": "HealthyControl-1.raw"
+          },
+          {
+            "data_file": "HealthyControl-2.raw"
+          },
+          {
+            "data_file": "HealthyControl-3.raw"
+          },
+          {
+            "data_file": "HealthyControl-4.raw"
+          },
+          {
+            "data_file": "HealthyControl-5.raw"
+          },
+          {
+            "data_file": "HealthyControl-6.raw"
+          },
+          {
+            "data_file": "HealthyControl-7.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-1.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-2.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-3.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-4.raw"
+          },
+          {
+            "data_file": "automated-starting-0.05ul.raw"
+          },
+          {
+            "data_file": "automated-starting-0.1ul.raw"
+          },
+          {
+            "data_file": "automated-starting-0.2ul.raw"
+          },
+          {
+            "data_file": "automated-starting-0.5ul.raw"
+          },
+          {
+            "data_file": "automated-starting-1ul.raw"
+          },
+          {
+            "data_file": "automated-starting-2ul.raw"
+          },
+          {
+            "data_file": "automated-starting-5ul.raw"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "enrichment-automated-days",
+      "location": "characteristics[enrichment protocol] rows 12-20",
+      "value": "automated enrichment",
+      "source_ids": [
+        "jpost-file-list",
+        "jpost-record"
+      ],
+      "evidence": "The nine automated-day*-sample*.raw runs belong to the deposit's 'automated method' sample profile; their original raw names share the token 'h_n_a/b/c' plus a sample number, i.e. the automated processing days. Recorded in characteristics[enrichment protocol]; the automated device is the method the deposit's sample profile names.",
+      "scope": {
+        "column": "characteristics[enrichment protocol]",
+        "runs": [
+          {
+            "data_file": "automated-day1-sample1.raw"
+          },
+          {
+            "data_file": "automated-day2-sample1.raw"
+          },
+          {
+            "data_file": "automated-day3-sample1.raw"
+          },
+          {
+            "data_file": "automated-day1-sample2.raw"
+          },
+          {
+            "data_file": "automated-day2-sample2.raw"
+          },
+          {
+            "data_file": "automated-day3-sample2.raw"
+          },
+          {
+            "data_file": "automated-day1-sample3.raw"
+          },
+          {
+            "data_file": "automated-day2-sample3.raw"
+          },
+          {
+            "data_file": "automated-day3-sample3.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "enrichment-manual",
+      "location": "characteristics[enrichment protocol] rows 21-23",
+      "value": "manual enrichment",
+      "source_ids": [
+        "jpost-file-list",
+        "publication-abstract"
+      ],
+      "evidence": "Runs named manual-sample1..3.raw; the abstract contrasts the automated method with 'the traditional manual method using microtip enrichment devices'.",
+      "locators": {
+        "publication-abstract": "ABSTRACT (evidence/manuscript.txt)"
+      },
+      "scope": {
+        "column": "characteristics[enrichment protocol]",
+        "runs": [
+          {
+            "data_file": "manual-sample1.raw"
+          },
+          {
+            "data_file": "manual-sample2.raw"
+          },
+          {
+            "data_file": "manual-sample3.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "starting-volume-series",
+      "location": "characteristics[starting sample volume] rows 24-30",
+      "value": "0.05 uL / 0.1 uL / 0.2 uL / 0.5 uL / 1 uL / 2 uL / 5 uL",
+      "source_ids": [
+        "jpost-file-list",
+        "pglyco-identification"
+      ],
+      "evidence": "The deposited run names automated-starting-<volume>ul.raw give the starting serum volume of each run; the original raw names of the same seven runs are lly_QE_20210313_auto_ngp_7 (0.05 uL) down to _ngp_1 (5 uL), i.e. one volume series acquired in reverse order.",
+      "locators": {
+        "jpost-file-list": "files[]",
+        "pglyco-identification": "RawName of automated-starting-*-identification.txt (evidence/raw_names_mapping.tsv)"
+      }
+    },
+    {
+      "id": "starting-volume-na",
+      "location": "characteristics[starting sample volume] rows 1-23",
+      "value": "not available",
+      "source_ids": [
+        "jpost-file-list"
+      ],
+      "evidence": "These runs are not part of the starting-volume series and their names carry no volume: the volume of serum they were prepared from is unrecorded ('not available'), not inapplicable. The mirrored factor value[starting sample volume] stays 'not applicable', because the volume is not a compared variable of those runs.",
+      "scope": {
+        "column": "characteristics[starting sample volume]",
+        "runs": [
+          {
+            "data_file": "HealthyControl-1.raw"
+          },
+          {
+            "data_file": "HealthyControl-2.raw"
+          },
+          {
+            "data_file": "HealthyControl-3.raw"
+          },
+          {
+            "data_file": "HealthyControl-4.raw"
+          },
+          {
+            "data_file": "HealthyControl-5.raw"
+          },
+          {
+            "data_file": "HealthyControl-6.raw"
+          },
+          {
+            "data_file": "HealthyControl-7.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-1.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-2.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-3.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-4.raw"
+          },
+          {
+            "data_file": "automated-day1-sample1.raw"
+          },
+          {
+            "data_file": "automated-day2-sample1.raw"
+          },
+          {
+            "data_file": "automated-day3-sample1.raw"
+          },
+          {
+            "data_file": "automated-day1-sample2.raw"
+          },
+          {
+            "data_file": "automated-day2-sample2.raw"
+          },
+          {
+            "data_file": "automated-day3-sample2.raw"
+          },
+          {
+            "data_file": "automated-day1-sample3.raw"
+          },
+          {
+            "data_file": "automated-day2-sample3.raw"
+          },
+          {
+            "data_file": "automated-day3-sample3.raw"
+          },
+          {
+            "data_file": "manual-sample1.raw"
+          },
+          {
+            "data_file": "manual-sample2.raw"
+          },
+          {
+            "data_file": "manual-sample3.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "techrep-days",
+      "location": "comment[technical replicate] rows 12-23",
+      "value": "1-9 for the automated runs (day 1 samples 1-3, day 2 samples 1-3, day 3 samples 1-3); 1-3 for the manual runs",
+      "source_ids": [
+        "supporting-info",
+        "jpost-file-list"
+      ],
+      "evidence": "Supporting Information: Figure S5 'intra- and inter-batch experiments in the automated enrichment method ... The peak area of three glycopeptides from 9 technical replicates'; Figure S3 'the manual method in three technical replicates'; Figure S2 'These two methods performed N-glycopeptide enrichment using the same batch of tryptic-digested human serum'. The automated and the manual enrichment have one source name each because the enrichment protocol differs.",
+      "locators": {
+        "supporting-info": "legends of Figures S2, S3 and S5",
+        "jpost-file-list": "file names automated-day1..3-sample1..3 and manual-sample1..3"
+      }
+    },
+    {
+      "id": "techrep-single",
+      "location": "comment[technical replicate] rows 1-11, 24-30",
+      "value": "1",
+      "source_ids": [
+        "jpost-file-list"
+      ],
+      "evidence": "One injection per sample: the deposit lists exactly one run file for each of these samples, so that injection is replicate 1.",
+      "scope": {
+        "column": "comment[technical replicate]",
+        "runs": [
+          {
+            "data_file": "HealthyControl-1.raw"
+          },
+          {
+            "data_file": "HealthyControl-2.raw"
+          },
+          {
+            "data_file": "HealthyControl-3.raw"
+          },
+          {
+            "data_file": "HealthyControl-4.raw"
+          },
+          {
+            "data_file": "HealthyControl-5.raw"
+          },
+          {
+            "data_file": "HealthyControl-6.raw"
+          },
+          {
+            "data_file": "HealthyControl-7.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-1.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-2.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-3.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-4.raw"
+          },
+          {
+            "data_file": "manual-sample1.raw"
+          },
+          {
+            "data_file": "manual-sample2.raw"
+          },
+          {
+            "data_file": "manual-sample3.raw"
+          },
+          {
+            "data_file": "automated-starting-0.05ul.raw"
+          },
+          {
+            "data_file": "automated-starting-0.1ul.raw"
+          },
+          {
+            "data_file": "automated-starting-0.2ul.raw"
+          },
+          {
+            "data_file": "automated-starting-0.5ul.raw"
+          },
+          {
+            "data_file": "automated-starting-1ul.raw"
+          },
+          {
+            "data_file": "automated-starting-2ul.raw"
+          },
+          {
+            "data_file": "automated-starting-5ul.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-30",
+      "value": "file stem of the deposited run name",
+      "source_ids": [
+        "jpost-file-list"
+      ],
+      "evidence": "build derives assay name from the deposited file name; each run is one assay of one sample."
+    },
+    {
+      "id": "tech-type",
+      "location": "technology type rows 1-30",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "sdrf-spec",
+        "jpost-record"
+      ],
+      "evidence": "All runs are LC-MS/MS DDA acquisitions on a Q Exactive ('MS profile: title: LC-MS/MS by QE'), so the technology type of the ms-proteomics template applies.",
+      "locators": {
+        "sdrf-spec": "ms-proteomics template"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-30",
+      "value": "the 30 deposited run files",
+      "source_ids": [
+        "jpost-file-list"
+      ],
+      "evidence": "Every comment[data file] value is one of the 30 raw files of the jPOST/PRIDE file list (evidence/files.json); the 53 deposited result tables are not raw files and are not annotated."
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-30",
+      "value": "v2.0.0",
+      "source_ids": [
+        "sdrf-spec"
+      ],
+      "evidence": "SDRF-Proteomics specification version v2.0.0 (README.adoc :spec-version:); a new SDRF declares v2.0.0.",
+      "locators": {
+        "sdrf-spec": "spec/sdrf-proteomics/README.adoc"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-30",
+      "value": "NT=base;VV=v2.0.0 | NT=sample-metadata;VV=v2.0.0 | NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0",
+      "source_ids": [
+        "sdrf-spec"
+      ],
+      "evidence": "Template selection: the core templates base, sample-metadata and ms-proteomics at their latest released version (2.0.0) plus human v1.1.0 (Homo sapiens, MS experiment). No DIA, top-down, immunopeptidomics, crosslinking, single-cell, plant or microbiome layer applies.",
+      "locators": {
+        "sdrf-spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-30",
+      "value": "NT=sdrf-agentic-annotator;VV=v0.1.0dev",
+      "source_ids": [
+        "sdrf-tools-bundle"
+      ],
+      "evidence": "Name and version of the tool that wrote the table, as recorded in the column."
+    },
+    {
+      "id": "acquisition",
+      "location": "comment[proteomics data acquisition method] rows 1-30",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "jpost-record",
+        "ols"
+      ],
+      "evidence": "Data processing protocol: 'MS profile: title: LC-MS/MS by QE; instrument: Q Exactive; acquisition: DDA-high res.; purpose: Qualification; quantification: Precursor ion label free'. PRIDE:0000627 Data-dependent acquisition (sdrf-tools ols).",
+      "locators": {
+        "jpost-record": "project.dataProcessingProtocol",
+        "ols": "PRIDE:0000627"
+      },
+      "scope": {
+        "column": "comment[proteomics data acquisition method]",
+        "all_rows": true,
+        "expected_rows": 30,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-30",
+      "value": "NT=Q Exactive;AC=MS:1001911",
+      "source_ids": [
+        "jpost-record",
+        "pglyco-identification",
+        "ols"
+      ],
+      "evidence": "pride.json instruments: 'Q Exactive' MS:1001911 and the data processing protocol states 'instrument: Q Exactive'; the original raw names of all 30 runs begin 'lly_QE_'. The manuscript Methods and an analyser-model raw header could not be read (closed access; the header evidence available covers fragmentation), so the record is the highest source available and no source disagrees.",
+      "locators": {
+        "jpost-record": "project.instruments[0]; dataProcessingProtocol",
+        "pglyco-identification": "RawName column (evidence/raw_names_mapping.tsv)",
+        "ols": "MS:1001911"
+      },
+      "scope": {
+        "column": "comment[instrument]",
+        "all_rows": true,
+        "expected_rows": 30,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cleavage",
+      "location": "comment[cleavage agent details] rows 1-30",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "jpost-record",
+        "jpost-file-profiles",
+        "ols"
+      ],
+      "evidence": "Sample processing protocol: 'Digested with Trypsin. Digest profile: title: tryptic digestion'; data processing protocol search settings: 'enzyme Trypsin'; every per-file profile gives enzyme 'Trypsin'. MS:1001251 Trypsin (sdrf-tools ols).",
+      "locators": {
+        "jpost-record": "project.sampleProcessingProtocol; dataProcessingProtocol",
+        "ols": "MS:1001251"
+      },
+      "scope": {
+        "column": "comment[cleavage agent details]",
+        "all_rows": true,
+        "expected_rows": 30,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-30",
+      "value": "label free sample",
+      "source_ids": [
+        "jpost-record",
+        "ols"
+      ],
+      "evidence": "pride.json quantificationMethods: 'Precursor ion label free' with plex '-'; no labelling reagent appears in the deposit or in the file profiles, so no channel row exists. The SDRF cell is the bare value 'label free sample' (the specification writes comment[label] bare in its own example table); MS:1002038 'label free sample' is the term behind that bare value (sdrf-tools verify).",
+      "locators": {
+        "jpost-record": "project.quantificationMethods[0]",
+        "ols": "MS:1002038"
+      }
+    },
+    {
+      "id": "fraction",
+      "location": "comment[fraction identifier] rows 1-30",
+      "value": "1",
+      "source_ids": [
+        "jpost-file-list",
+        "jpost-file-profiles"
+      ],
+      "evidence": "One run file per sample and no fractionation: the per-file profiles leave the fractionation fields empty, so each sample is a single fraction.",
+      "scope": {
+        "column": "comment[fraction identifier]",
+        "all_rows": true,
+        "expected_rows": 30,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "dissociation",
+      "location": "comment[dissociation method] rows 1-30",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw-instrument-method",
+        "ols"
+      ],
+      "evidence": "The instrument method embedded in the deposited Thermo raw files contains '<Fragmentation_HCD FullInternalName=\"decimal?\" EnergyType=\"normalized\">30</Fragmentation_HCD>' (read from automated-starting-0.1ul.raw and PancreaticCancer-1.raw; prefill basis raw, ambiguous=false), i.e. HCD = beam-type CID; MS:1000422 (sdrf-tools ols).",
+      "locators": {
+        "raw-instrument-method": "PXD025151.prefill.json dissociation_method.evidence[0..1]",
+        "ols": "MS:1000422"
+      },
+      "scope": {
+        "column": "comment[dissociation method]",
+        "all_rows": true,
+        "expected_rows": 30,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-30",
+      "value": "20 NCE;30 NCE;40 NCE",
+      "source_ids": [
+        "raw-instrument-method"
+      ],
+      "evidence": "Stepped HCD: in all three raw files that were range-read - PancreaticCancer-1.raw (clinical series), automated-day1-sample1.raw (automated method-evaluation series) and manual-sample1.raw (manual series) - the embedded InstrumentSetupMethod XML sets <Fragmentation_HCD EnergyType=\"normalized\">30</Fragmentation_HCD> together with <Stepped_HCD_factors>[0.6666..., 1, 1.3333...]</Stepped_HCD_factors>, i.e. 20/30/40 NCE across successive MS2 scans of scan event id=2. The three files carry the same ScanEvent GUID and the same method block, so the stepped series is written for every run; the remaining 27 raw files (0.3-1.0 GB) were not range-read (see limitations).",
+      "locators": {
+        "raw-instrument-method": "InstrumentSetupMethod XML, scan event id=2, in the first 600 kB of PancreaticCancer-1.raw, automated-day1-sample1.raw and manual-sample1.raw (revised/downloads/*.head)"
+      },
+      "scope": {
+        "column": "comment[collision energy]",
+        "all_rows": true,
+        "expected_rows": 30,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-30",
+      "value": "10 ppm",
+      "source_ids": [
+        "jpost-record"
+      ],
+      "evidence": "Data processing protocol (search settings of the result files, pGlyco): 'precursor tolerance 10 ppm; fragment tolerance 20 ppm'. Stated by the deposit; not a default.",
+      "locators": {
+        "jpost-record": "project.dataProcessingProtocol"
+      },
+      "scope": {
+        "column": "comment[precursor mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 30,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-30",
+      "value": "20 ppm",
+      "source_ids": [
+        "jpost-record"
+      ],
+      "evidence": "Data processing protocol, same sentence: 'fragment tolerance 20 ppm' - the pGlyco fragment setting, kept apart from the 10 ppm precursor tolerance.",
+      "locators": {
+        "jpost-record": "project.dataProcessingProtocol"
+      },
+      "scope": {
+        "column": "comment[fragment mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 30,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] rows 1-30",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "jpost-record",
+        "pglyco-identification",
+        "ols"
+      ],
+      "evidence": "pride.json identifiedPTMStrings 'Carbamidomethyl (C)' and digest profile 'fixed: Carbamidomethyl (C)'; the deposited pGlyco Mod column carries 'Carbamidomethyl[C]' on 7185 residues of HealthyControl-1-Identification.txt. UNIMOD:4 Carbamidomethyl (sdrf-tools ols).",
+      "locators": {
+        "jpost-record": "project.identifiedPTMStrings[0]; dataProcessingProtocol",
+        "pglyco-identification": "Mod column (evidence/pglyco-identification-extract.txt)",
+        "ols": "UNIMOD:4"
+      },
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 30,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] rows 1-30",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "jpost-record",
+        "pglyco-identification",
+        "ols"
+      ],
+      "evidence": "pride.json identifiedPTMStrings 'Oxidation (M)' and digest profile 'variable: Oxidation (M)'; the pGlyco Mod column carries 'Oxidation[M]' on 2569 residues of HealthyControl-1. UNIMOD:35 Oxidation (sdrf-tools ols). No other modification is reported by the deposit or found in the search output; the N-glycans are searched through pGlyco's glycan database (Glycan(H,N,A,G,F) column), not as peptide modifications.",
+      "locators": {
+        "jpost-record": "project.identifiedPTMStrings[1]; dataProcessingProtocol",
+        "pglyco-identification": "Mod column (evidence/pglyco-identification-extract.txt)",
+        "ols": "UNIMOD:35"
+      },
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 30,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "prep-batch-days",
+      "location": "comment[sample preparation batch] rows 12-20",
+      "value": "day 1 / day 2 / day 3",
+      "source_ids": [
+        "jpost-file-list",
+        "pglyco-identification"
+      ],
+      "evidence": "The day token of automated-day1/2/3-sampleN.raw is the processing batch of that run; the original raw names (lly_QE_20201013_h_n_a/b/c) show three batches of the same three serum samples.",
+      "locators": {
+        "pglyco-identification": "RawName column (evidence/raw_names_mapping.tsv)"
+      }
+    },
+    {
+      "id": "prep-batch-na",
+      "location": "comment[sample preparation batch] rows 1-30",
+      "value": "not available",
+      "source_ids": [
+        "jpost-file-list"
+      ],
+      "evidence": "No processing batch is stated for these runs: the deposit gives one preparation profile for all 30 runs and their run names carry no batch token.",
+      "scope": {
+        "column": "comment[sample preparation batch]",
+        "runs": [
+          {
+            "data_file": "HealthyControl-1.raw"
+          },
+          {
+            "data_file": "HealthyControl-2.raw"
+          },
+          {
+            "data_file": "HealthyControl-3.raw"
+          },
+          {
+            "data_file": "HealthyControl-4.raw"
+          },
+          {
+            "data_file": "HealthyControl-5.raw"
+          },
+          {
+            "data_file": "HealthyControl-6.raw"
+          },
+          {
+            "data_file": "HealthyControl-7.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-1.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-2.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-3.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-4.raw"
+          },
+          {
+            "data_file": "manual-sample1.raw"
+          },
+          {
+            "data_file": "manual-sample2.raw"
+          },
+          {
+            "data_file": "manual-sample3.raw"
+          },
+          {
+            "data_file": "automated-starting-0.05ul.raw"
+          },
+          {
+            "data_file": "automated-starting-0.1ul.raw"
+          },
+          {
+            "data_file": "automated-starting-0.2ul.raw"
+          },
+          {
+            "data_file": "automated-starting-0.5ul.raw"
+          },
+          {
+            "data_file": "automated-starting-1ul.raw"
+          },
+          {
+            "data_file": "automated-starting-2ul.raw"
+          },
+          {
+            "data_file": "automated-starting-5ul.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "fv-disease-normal",
+      "location": "factor value[disease] rows 1-7",
+      "value": "normal",
+      "source_ids": [
+        "publication-abstract",
+        "pglyco-identification"
+      ],
+      "evidence": "The compared variable is the disease group of the clinical sera (seven healthy controls vs four pancreatic cancer patients); rows 1-7 are the seven healthy controls.",
+      "scope": {
+        "column": "factor value[disease]",
+        "runs": [
+          {
+            "data_file": "HealthyControl-1.raw"
+          },
+          {
+            "data_file": "HealthyControl-2.raw"
+          },
+          {
+            "data_file": "HealthyControl-3.raw"
+          },
+          {
+            "data_file": "HealthyControl-4.raw"
+          },
+          {
+            "data_file": "HealthyControl-5.raw"
+          },
+          {
+            "data_file": "HealthyControl-6.raw"
+          },
+          {
+            "data_file": "HealthyControl-7.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "fv-disease-cancer",
+      "location": "factor value[disease] rows 8-11",
+      "value": "pancreatic cancer",
+      "source_ids": [
+        "publication-abstract",
+        "pglyco-identification"
+      ],
+      "evidence": "Rows 8-11 are the four pancreatic cancer patients of the abstract.",
+      "scope": {
+        "column": "factor value[disease]",
+        "runs": [
+          {
+            "data_file": "PancreaticCancer-1.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-2.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-3.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-4.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "fv-disease-na",
+      "location": "factor value[disease] rows 12-30",
+      "value": "not available",
+      "source_ids": [
+        "jpost-record"
+      ],
+      "evidence": "The method-evaluation runs have no stated donor group, so the factor carries the missing value there.",
+      "scope": {
+        "column": "factor value[disease]",
+        "runs": [
+          {
+            "data_file": "automated-day1-sample1.raw"
+          },
+          {
+            "data_file": "automated-day2-sample1.raw"
+          },
+          {
+            "data_file": "automated-day3-sample1.raw"
+          },
+          {
+            "data_file": "automated-day1-sample2.raw"
+          },
+          {
+            "data_file": "automated-day2-sample2.raw"
+          },
+          {
+            "data_file": "automated-day3-sample2.raw"
+          },
+          {
+            "data_file": "automated-day1-sample3.raw"
+          },
+          {
+            "data_file": "automated-day2-sample3.raw"
+          },
+          {
+            "data_file": "automated-day3-sample3.raw"
+          },
+          {
+            "data_file": "manual-sample1.raw"
+          },
+          {
+            "data_file": "manual-sample2.raw"
+          },
+          {
+            "data_file": "manual-sample3.raw"
+          },
+          {
+            "data_file": "automated-starting-0.05ul.raw"
+          },
+          {
+            "data_file": "automated-starting-0.1ul.raw"
+          },
+          {
+            "data_file": "automated-starting-0.2ul.raw"
+          },
+          {
+            "data_file": "automated-starting-0.5ul.raw"
+          },
+          {
+            "data_file": "automated-starting-1ul.raw"
+          },
+          {
+            "data_file": "automated-starting-2ul.raw"
+          },
+          {
+            "data_file": "automated-starting-5ul.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "fv-enrichment-automated",
+      "location": "factor value[enrichment protocol] rows 1-30",
+      "value": "automated enrichment",
+      "source_ids": [
+        "publication-abstract",
+        "jpost-file-list"
+      ],
+      "evidence": "Second compared variable: automated device vs traditional manual microtip enrichment (abstract); these rows are automated (run names automated-*, and the clinical sera were analysed with this method per the abstract).",
+      "locators": {
+        "publication-abstract": "ABSTRACT (evidence/manuscript.txt)"
+      },
+      "scope": {
+        "column": "factor value[enrichment protocol]",
+        "runs": [
+          {
+            "data_file": "HealthyControl-1.raw"
+          },
+          {
+            "data_file": "HealthyControl-2.raw"
+          },
+          {
+            "data_file": "HealthyControl-3.raw"
+          },
+          {
+            "data_file": "HealthyControl-4.raw"
+          },
+          {
+            "data_file": "HealthyControl-5.raw"
+          },
+          {
+            "data_file": "HealthyControl-6.raw"
+          },
+          {
+            "data_file": "HealthyControl-7.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-1.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-2.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-3.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-4.raw"
+          },
+          {
+            "data_file": "automated-day1-sample1.raw"
+          },
+          {
+            "data_file": "automated-day2-sample1.raw"
+          },
+          {
+            "data_file": "automated-day3-sample1.raw"
+          },
+          {
+            "data_file": "automated-day1-sample2.raw"
+          },
+          {
+            "data_file": "automated-day2-sample2.raw"
+          },
+          {
+            "data_file": "automated-day3-sample2.raw"
+          },
+          {
+            "data_file": "automated-day1-sample3.raw"
+          },
+          {
+            "data_file": "automated-day2-sample3.raw"
+          },
+          {
+            "data_file": "automated-day3-sample3.raw"
+          },
+          {
+            "data_file": "automated-starting-0.05ul.raw"
+          },
+          {
+            "data_file": "automated-starting-0.1ul.raw"
+          },
+          {
+            "data_file": "automated-starting-0.2ul.raw"
+          },
+          {
+            "data_file": "automated-starting-0.5ul.raw"
+          },
+          {
+            "data_file": "automated-starting-1ul.raw"
+          },
+          {
+            "data_file": "automated-starting-2ul.raw"
+          },
+          {
+            "data_file": "automated-starting-5ul.raw"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "fv-enrichment-manual",
+      "location": "factor value[enrichment protocol] rows 21-23",
+      "value": "manual enrichment",
+      "source_ids": [
+        "publication-abstract",
+        "jpost-file-list"
+      ],
+      "evidence": "Rows 21-23 are the manual microtip runs (manual-sample1..3.raw).",
+      "locators": {
+        "publication-abstract": "ABSTRACT (evidence/manuscript.txt)"
+      },
+      "scope": {
+        "column": "factor value[enrichment protocol]",
+        "runs": [
+          {
+            "data_file": "manual-sample1.raw"
+          },
+          {
+            "data_file": "manual-sample2.raw"
+          },
+          {
+            "data_file": "manual-sample3.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "fv-starting-volume",
+      "location": "factor value[starting sample volume] rows 24-30",
+      "value": "0.05 uL / 0.1 uL / 0.2 uL / 0.5 uL / 1 uL / 2 uL / 5 uL",
+      "source_ids": [
+        "jpost-file-list",
+        "pglyco-identification"
+      ],
+      "evidence": "Third variable: the starting serum volume of the seven-run optimisation series automated-starting-<volume>ul.raw (original names lly_QE_20210313_auto_ngp_1..7).",
+      "locators": {
+        "pglyco-identification": "RawName column (evidence/raw_names_mapping.tsv)"
+      }
+    },
+    {
+      "id": "fv-starting-volume-na",
+      "location": "factor value[starting sample volume] rows 1-23",
+      "value": "not applicable",
+      "source_ids": [
+        "jpost-file-list"
+      ],
+      "evidence": "Rows 1-23 are not part of the starting-volume series.",
+      "scope": {
+        "column": "factor value[starting sample volume]",
+        "runs": [
+          {
+            "data_file": "HealthyControl-1.raw"
+          },
+          {
+            "data_file": "HealthyControl-2.raw"
+          },
+          {
+            "data_file": "HealthyControl-3.raw"
+          },
+          {
+            "data_file": "HealthyControl-4.raw"
+          },
+          {
+            "data_file": "HealthyControl-5.raw"
+          },
+          {
+            "data_file": "HealthyControl-6.raw"
+          },
+          {
+            "data_file": "HealthyControl-7.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-1.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-2.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-3.raw"
+          },
+          {
+            "data_file": "PancreaticCancer-4.raw"
+          },
+          {
+            "data_file": "automated-day1-sample1.raw"
+          },
+          {
+            "data_file": "automated-day2-sample1.raw"
+          },
+          {
+            "data_file": "automated-day3-sample1.raw"
+          },
+          {
+            "data_file": "automated-day1-sample2.raw"
+          },
+          {
+            "data_file": "automated-day2-sample2.raw"
+          },
+          {
+            "data_file": "automated-day3-sample2.raw"
+          },
+          {
+            "data_file": "automated-day1-sample3.raw"
+          },
+          {
+            "data_file": "automated-day2-sample3.raw"
+          },
+          {
+            "data_file": "automated-day3-sample3.raw"
+          },
+          {
+            "data_file": "manual-sample1.raw"
+          },
+          {
+            "data_file": "manual-sample2.raw"
+          },
+          {
+            "data_file": "manual-sample3.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "enrichment-process",
+      "location": "characteristics[enrichment process] rows 1-30",
+      "value": "enrichment of glycopeptides",
+      "source_ids": [
+        "jpost-record",
+        "jpost-file-profiles",
+        "publication-abstract"
+      ],
+      "evidence": "All 30 runs analyse intact N-glycopeptides enriched from serum: the deposit's sample profile note on every file is 'an automated enrichment method for serum N-glycoproteomic analysis' (evidence/jpost_profiles.tsv, sample_note), the record keywords are 'intact glycopeptide' and 'serum N-glycoproteome', and the abstract describes intact glycopeptide enrichment as the step this dataset studies. The value is the example the sample-metadata 2.0.0 template gives for characteristics[enrichment process] (EFO:0009090); EFO and PRIDE hold no glycopeptide-enrichment child term (OLS searched: 'glycopeptide', 'glycopeptide enrichment', 'glycan enrichment'), so parse_sdrf warns that the value does not resolve (see limitations).",
+      "locators": {
+        "jpost-file-profiles": "sample_note column, all 30 rows"
+      },
+      "scope": {
+        "column": "characteristics[enrichment process]",
+        "all_rows": true,
+        "expected_rows": 30,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "ancestry-category-na",
+      "location": "characteristics[ancestry category] rows 1-30",
+      "value": "not available",
+      "source_ids": [
+        "jpost-record",
+        "publication-abstract"
+      ],
+      "evidence": "No source gives the ancestry of the donors: the deposit carries no per-donor clinical attributes (diseases empty, one sample profile for all runs), the paper is closed access with no open full text or supplement, and the run names carry only hc_/pc_ tokens and sample numbers. HANCESTRO:0004 allows 'not available'.",
+      "scope": {
+        "column": "characteristics[ancestry category]",
+        "all_rows": true,
+        "expected_rows": 30,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "reduction-reagent",
+      "location": "comment[reduction reagent] rows 1-30",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": [
+        "supporting-info"
+      ],
+      "evidence": "Supporting Information, Chemical and reagents: 'Urea, NH4HCO3, dithiothreitol (DTT), iodoacetamide (IAA)'.",
+      "locators": {
+        "supporting-info": "page S-3, Chemical and reagents"
+      }
+    },
+    {
+      "id": "alkylation-reagent",
+      "location": "comment[alkylation reagent] rows 1-30",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "supporting-info"
+      ],
+      "evidence": "Supporting Information, Chemical and reagents: 'dithiothreitol (DTT), iodoacetamide (IAA)'; the search has carbamidomethyl cysteine as fixed modification.",
+      "locators": {
+        "supporting-info": "page S-3, Chemical and reagents"
+      }
+    },
+    {
+      "id": "ms2-analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-30",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "supporting-info"
+      ],
+      "evidence": "Supporting Information, LC-MS/MS analysis: Q-Exactive, 'Data-dependent MS/MS scans were obtained ... at a resolution of 35,000'.",
+      "locators": {
+        "supporting-info": "page S-5, LC-MS/MS analysis"
+      }
+    }
+  ],
+  "limitations": [
+    "The main text is closed access (Europe PMC holds the abstract only), so the sample preparation described there could not be read. The Supporting Information is open on figshare and was read.",
+    "The Supporting Information gives age and sex of the donors only per group (Table S1: pancreatic cancer 65 +/- 3 years, 3 F and 1 M; healthy controls 33 +/- 2 years, 4 F and 3 M), not per person, so characteristics[age] and characteristics[sex] are 'not available'; characteristics[individual] carries the donor identifier from the run names.",
+    "The Supporting Information calls the material of the method-evaluation runs (automated-day*, manual-sample*, automated-starting-*) 'human serum' and does not give the health status of the donor, so characteristics[disease] and factor value[disease] are 'not available' for rows 12-30.",
+    "The automated and manual runs come from one serum digest (Supporting Information, Figure S2). They have two source names because the enrichment protocol differs between them. For the starting-volume series the sample identity rests on the run names.",
+    "The enrichment method of the eleven clinical runs (automated) is inferred from the abstract sentence 'We further applied this method ...'; the deposit does not state it per run.",
+    "The instrument model rests on the deposit (Q Exactive) and on the 'lly_QE_' prefix of every original raw name; the manuscript Methods and an analyser-model raw-file header could not be read (the raw header evidence available covers fragmentation only).",
+    "The glycan moieties of the intact glycopeptides are not SDRF modifications: pGlyco searched them through its glycan database, so comment[modification parameters] lists the peptide modifications only (Carbamidomethyl fixed, Oxidation variable).",
+    "The stepped HCD series 20/30/40 NCE was read from the instrument-method XML of 3 of the 30 deposited raw files (PancreaticCancer-1.raw, automated-day1-sample1.raw, manual-sample1.raw; 600 kB range read each, copies in revised/downloads/). Those three cover all three run series and share the same ScanEvent GUID and stepped factors, so the series is written for all 30 runs; the other 27 files (0.3-1.0 GB each) were not downloaded, and the deposit itself states no collision energy.",
+    "The automated-vs-manual enrichment contrast - the study's method comparison - has no column in the active templates. It is carried in the study-specific extension column characteristics[enrichment protocol] (the label of EFO:0009089 'enrichment protocol', not of PRIDE:0000586, which TERMS.tsv binds to characteristics[immunopeptidome enrichment method]) and mirrored in factor value[enrichment protocol].",
+    "characteristics[enrichment process] carries the value 'enrichment of glycopeptides', the example the sample-metadata 2.0.0 template gives for that column. EFO and PRIDE hold no child term of EFO:0009090 for glycopeptide enrichment (OLS searched), so parse_sdrf validate-sdrf reports a warning that the value could not be resolved; the warning is left in place rather than writing a phospho- or crosslink-specific term that would be wrong.",
+    "Each of the seven automated-starting-<volume>ul runs is written as its own source name with biological replicate 1: no source states whether the starting-volume series was prepared from one serum or several, and the pGlyco identifications overlap uniformly little between every pair of runs (Jaccard 0.10-0.17), so the sample identity is left unresolved instead of merging the seven runs into one serum. All seven carry the same acquisition-date token in their original raw names (lly_QE_20210313_auto_ngp_1..7), which is consistent with, but does not prove, one serum measured at seven starting volumes.",
+    "characteristics[starting sample volume] is a study-specific extension column (no template term): the volumes come from the deposited run names (automated-starting-<volume>ul) and the original raw names lly_QE_20210313_auto_ngp_1..7; for the other 23 runs the volume is unrecorded and written as 'not available'."
+  ],
+  "unavailable": [
+    {
+      "location": "https://doi.org/10.1021/acs.analchem.1c00645",
+      "reason": "paywall",
+      "http_status": 403,
+      "columns": [
+        "characteristics[age]",
+        "characteristics[sex]",
+        "characteristics[disease]",
+        "characteristics[enrichment method]",
+        "characteristics[starting sample volume]"
+      ],
+      "fallback": "publication-abstract",
+      "note": "Europe PMC holds no open full text (hasSuppl=N, isOpenAccess=N) and the ACS Supporting Information URL returns HTTP 403."
+    },
+    {
+      "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:33973768",
+      "reason": "not-found",
+      "columns": [
+        "publication-abstract"
+      ],
+      "fallback": "jpost-record",
+      "note": "The record has no PMCID and no open full-text URL, so no supplementary file could be retrieved from Europe PMC."
+    },
+    {
+      "location": "sdrf-tools curated PXD025151",
+      "reason": "rate-limited",
+      "http_status": 403,
+      "fallback": "jpost-record",
+      "note": "evidence/curated.txt records 'curated lookup failed: HTTP Error 403: rate limit exceeded'; the jPOST/PRIDE record was used directly instead."
+    }
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[disease]",
+      "candidate_sources": "Methods of doi:10.1021/acs.analchem.1c00645 (closed access): which serum (healthy donor pool?) was used for the method-evaluation runs in rows 12-30",
+      "reason": "The disease group of the 19 method-evaluation runs is not stated in any open source and is 'not available'."
+    },
+    {
+      "column": "characteristics[enrichment protocol]",
+      "candidate_sources": "Methods of doi:10.1021/acs.analchem.1c00645",
+      "reason": "'automated enrichment' for the eleven clinical runs is inferred from the abstract's 'We further applied this method ...' and from the run names; the deposit does not state it per run."
+    },
+    {
+      "column": "characteristics[starting sample volume]",
+      "candidate_sources": "Methods of doi:10.1021/acs.analchem.1c00645 (volume optimisation section)",
+      "reason": "The volume is read from the run names (automated-starting-0.05ul .. 5ul) and the original raw names; the methods could not be read to confirm these are starting serum volumes."
+    },
+    {
+      "column": "source name",
+      "candidate_sources": "Methods of doi:10.1021/acs.analchem.1c00645 (closed access): whether the seven automated-starting-<volume>ul runs are one serum measured at seven starting volumes or seven separate sera",
+      "reason": "The seven starting-volume runs are kept as seven source names because their sample identity is unrecorded; if the methods show one serum, they should become one source name with the volume as the varied characteristic."
+    }
+  ]
+}

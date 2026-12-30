@@ -1,0 +1,346 @@
+{
+  "schema_version": 4,
+  "dataset": "PXD032242",
+  "artifact": "PXD032242.sdrf.tsv",
+  "entries": [
+    {
+      "index": 0,
+      "entry_version": 2,
+      "step": "annotate",
+      "recorded_at": "2026-12-30T11:14:06Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-annotate",
+        "version": "0.1.0dev",
+        "model": "openai/embl-ebi/deepseek-v4.1-flash",
+        "role": "producer"
+      },
+      "sha256_before": null,
+      "sha256_after": "ad99701837e8fbca4917903c42915b248eb36dcf61da3792ecb4330faf07f794",
+      "evidence_sha256": "9db1cb67f628962be3235cdaccc60b8be0dab0f47f8d3407f1715f1e6fe0dcc7"
+    },
+    {
+      "index": 1,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-30T11:14:06Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.1.0dev",
+        "model": "openai/embl-ebi/deepseek-v4.1-flash-max",
+        "role": "reviewer"
+      },
+      "sha256_before": "ad99701837e8fbca4917903c42915b248eb36dcf61da3792ecb4330faf07f794",
+      "sha256_after": "ad99701837e8fbca4917903c42915b248eb36dcf61da3792ecb4330faf07f794",
+      "evidence_sha256": "9db1cb67f628962be3235cdaccc60b8be0dab0f47f8d3407f1715f1e6fe0dcc7",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "e73bd27585eac6498203194be91eee73259415cd54efbf471480a93c2868afcc",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "template_declaration",
+            "location": "comment[sdrf template] columns 13-14, rows 1-4",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "column_naming",
+            "location": "characteristics[protein band] (column 7) and characteristics[sample group] (column 8), rows 1-4",
+            "error_class": "spec-format",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "provenance_record",
+            "location": "evidence manifest claims 'collision-energy' and 'dissociation-method' and the uncertainties entry for comment[collision energy]",
+            "error_class": "record",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "entry_version": 2,
+      "step": "stamp",
+      "recorded_at": "2026-12-30T11:14:11Z",
+      "actor": {
+        "kind": "pipeline",
+        "name": "sdrf-agentic-annotator",
+        "version": "0.1.0dev",
+        "role": "maintainer"
+      },
+      "sha256_before": "ad99701837e8fbca4917903c42915b248eb36dcf61da3792ecb4330faf07f794",
+      "sha256_after": "797c7097d68a75172e186ddc2c8e8f4aacf8916b6bf1985809e13fa32df7e3bc",
+      "evidence_sha256": "9db1cb67f628962be3235cdaccc60b8be0dab0f47f8d3407f1715f1e6fe0dcc7",
+      "changes": {
+        "columns": [
+          "source name",
+          "comment[sdrf annotation tool]"
+        ],
+        "cells_changed": 8,
+        "runs": [
+          "00502_dimer.raw",
+          "00502_monomer.raw",
+          "00502_dimer-hPRSS2_complex.raw",
+          "00502_monomer-hPRSS2_complex.raw"
+        ],
+        "reason": {
+          "rule": "stamp"
+        }
+      }
+    },
+    {
+      "index": 3,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-30T12:06:41Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-fix",
+        "version": "0.3.0+g00dd872",
+        "model": "claude-opus-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "797c7097d68a75172e186ddc2c8e8f4aacf8916b6bf1985809e13fa32df7e3bc",
+      "sha256_after": "4e9c1302b841472705bf01d87766a9dc50827f2ef46caa92cf1d353a3f7a22ee",
+      "evidence_sha256": "089a02ea32772f55174243525e08b2f3216eec2856d0e7188dc19d3d2aa57a61",
+      "changes": {
+        "columns": [
+          "comment[protein band]",
+          "characteristics[protein band]"
+        ],
+        "cells_changed": 8,
+        "runs": [
+          "00502_dimer.raw",
+          "00502_monomer.raw",
+          "00502_dimer-hPRSS2_complex.raw",
+          "00502_monomer-hPRSS2_complex.raw"
+        ],
+        "reason": {
+          "note": "The gel band differs between runs of one sample, so it is a comment column"
+        },
+        "values": [
+          {
+            "column": "comment[protein band]",
+            "header": true,
+            "from": null,
+            "to": "comment[protein band]",
+            "cells": 0
+          },
+          {
+            "column": "comment[protein band]",
+            "from": null,
+            "to": "monomer band",
+            "cells": 2,
+            "runs": [
+              "00502_monomer.raw",
+              "00502_monomer-hPRSS2_complex.raw"
+            ]
+          },
+          {
+            "column": "comment[protein band]",
+            "from": null,
+            "to": "oligomer (dimer) band",
+            "cells": 2,
+            "runs": [
+              "00502_dimer.raw",
+              "00502_dimer-hPRSS2_complex.raw"
+            ]
+          },
+          {
+            "column": "characteristics[protein band]",
+            "header": true,
+            "from": "characteristics[protein band]",
+            "to": null,
+            "cells": 0
+          },
+          {
+            "column": "characteristics[protein band]",
+            "from": "monomer band",
+            "to": null,
+            "cells": 2,
+            "runs": [
+              "00502_monomer.raw",
+              "00502_monomer-hPRSS2_complex.raw"
+            ]
+          },
+          {
+            "column": "characteristics[protein band]",
+            "from": "oligomer (dimer) band",
+            "to": null,
+            "cells": 2,
+            "runs": [
+              "00502_dimer.raw",
+              "00502_dimer-hPRSS2_complex.raw"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-30T12:49:38Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g00dd872",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "4e9c1302b841472705bf01d87766a9dc50827f2ef46caa92cf1d353a3f7a22ee",
+      "sha256_after": "4e9c1302b841472705bf01d87766a9dc50827f2ef46caa92cf1d353a3f7a22ee",
+      "evidence_sha256": "089a02ea32772f55174243525e08b2f3216eec2856d0e7188dc19d3d2aa57a61",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "0fb3a6c54b03251c18ad944e7a617b80f8cc0d133e0261d1ec1d359e8801f8aa",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "organism",
+            "location": "characteristics[organism], rows 3-4",
+            "error_class": "omission",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "fraction_structure",
+            "location": "comment[fraction identifier] 1/2",
+            "error_class": "design-structure",
+            "resolution": "open"
+          }
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "entry_version": 2,
+      "step": "revise",
+      "recorded_at": "2026-12-30T19:07:33Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-fix",
+        "version": "0.3.0+g00dd872",
+        "model": "claude-opus-5-6",
+        "role": "producer"
+      },
+      "sha256_before": "4e9c1302b841472705bf01d87766a9dc50827f2ef46caa92cf1d353a3f7a22ee",
+      "sha256_after": "3affda9255346cf1169816dea34478737c4a36fab66010a2f2c653e4b2e18978",
+      "evidence_sha256": "c475bdecf4cdbde26ec80b0f35c42088b375cd30db563bc6e285af794b816d14",
+      "changes": {
+        "columns": [
+          "characteristics[organism]",
+          "characteristics[recombinant protein]"
+        ],
+        "cells_changed": 8,
+        "runs": [
+          "00502_dimer.raw",
+          "00502_monomer.raw",
+          "00502_dimer-hPRSS2_complex.raw",
+          "00502_monomer-hPRSS2_complex.raw"
+        ],
+        "values": [
+          {
+            "column": "characteristics[organism]",
+            "occurrence": 1,
+            "header": true,
+            "from": null,
+            "to": "characteristics[organism]",
+            "cells": 0
+          },
+          {
+            "column": "characteristics[organism]",
+            "occurrence": 1,
+            "from": null,
+            "to": "Homo sapiens",
+            "cells": 2,
+            "runs": [
+              "00502_dimer-hPRSS2_complex.raw",
+              "00502_monomer-hPRSS2_complex.raw"
+            ]
+          },
+          {
+            "column": "characteristics[organism]",
+            "occurrence": 1,
+            "from": null,
+            "to": "not applicable",
+            "cells": 2,
+            "runs": [
+              "00502_dimer.raw",
+              "00502_monomer.raw"
+            ]
+          },
+          {
+            "column": "characteristics[recombinant protein]",
+            "header": true,
+            "from": null,
+            "to": "characteristics[recombinant protein]",
+            "cells": 0
+          },
+          {
+            "column": "characteristics[recombinant protein]",
+            "from": null,
+            "to": "His-tagged P. clara 00502",
+            "cells": 2,
+            "runs": [
+              "00502_dimer.raw",
+              "00502_monomer.raw"
+            ]
+          },
+          {
+            "column": "characteristics[recombinant protein]",
+            "from": null,
+            "to": "His-tagged P. clara 00502 and human PRSS2",
+            "cells": 2,
+            "runs": [
+              "00502_dimer-hPRSS2_complex.raw",
+              "00502_monomer-hPRSS2_complex.raw"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "entry_version": 2,
+      "step": "review",
+      "recorded_at": "2026-12-30T20:24:06Z",
+      "actor": {
+        "kind": "agent",
+        "name": "sdrf-adversarial-review",
+        "version": "0.3.0+g00dd872",
+        "model": "claude-sonnet-5-6",
+        "role": "reviewer"
+      },
+      "sha256_before": "3affda9255346cf1169816dea34478737c4a36fab66010a2f2c653e4b2e18978",
+      "sha256_after": "3affda9255346cf1169816dea34478737c4a36fab66010a2f2c653e4b2e18978",
+      "evidence_sha256": "c475bdecf4cdbde26ec80b0f35c42088b375cd30db563bc6e285af794b816d14",
+      "review": {
+        "verdict": "PASS",
+        "independent": true,
+        "report_sha256": "f3ddf150dbeb51d86f4a5a50c77f889359a728758009501ab91de14090527c33",
+        "findings": [
+          {
+            "severity": "minor",
+            "category": "omission",
+            "location": "characteristics[organism] / sample metadata",
+            "resolution": "open"
+          },
+          {
+            "severity": "minor",
+            "category": "omission",
+            "location": "rows 3-4 (PRSS2 mixtures)",
+            "resolution": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

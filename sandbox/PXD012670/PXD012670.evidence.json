@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD012670/PXD012670.sdrf.tsv",
+  "dataset": "PXD012670",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD012670"
+    },
+    {
+      "id": "md5",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/03/PXD012670/Rawdata.md5"
+    },
+    {
+      "id": "listing",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/03/PXD012670/"
+    },
+    {
+      "id": "members",
+      "kind": "repository",
+      "location": "evidence/archive_members.txt"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1186/s12870-019-1739-5"
+    }
+  ],
+  "claims": [
+    {
+      "location": "comment[label] with source name (channel map; no SDRF built)",
+      "value": "113 SCd_1; 114 SCd_2; 119 SCK_1; 121 SCK_2; 117 FCd_1; 118 FCd_2; 115 FCK_1; 116 FCK_2",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "The PRIDE sample processing protocol and the paper's Methods give the same tag for each of the eight samples."
+    },
+    {
+      "location": "comment[instrument] (no SDRF built)",
+      "value": "Q Exactive",
+      "source_ids": [
+        "members",
+        "pride",
+        "paper"
+      ],
+      "evidence": "The six raw headers read and the PRIDE record give Q Exactive; the paper states TripleTOF 5600.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "members",
+            "value": "Q Exactive"
+          },
+          {
+            "source_id": "pride",
+            "value": "Q Exactive"
+          },
+          {
+            "source_id": "paper",
+            "value": "TripleTOF 5600"
+          }
+        ],
+        "chosen": "Q Exactive",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "TripleTOF 5600"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Raw headers are the record of acquisition."
+      }
+    }
+  ],
+  "blockers": [
+    {
+      "reason": "files-missing",
+      "detail": "The deposit's checksum file Rawdata.md5 lists five archives (Rawdata_1 to Rawdata_5), but only Rawdata_2, Rawdata_4 and Rawdata_5 are in the PRIDE file list and FTP directory. Rawdata_1.tar.gz and Rawdata_3.tar.gz are absent, so part of the fractionated iTRAQ 8-plex set cannot be listed.",
+      "unblock": "Deposit Rawdata_1.tar.gz and Rawdata_3.tar.gz (or their raw files).",
+      "unblock_by": "submitter",
+      "source_ids": [
+        "md5",
+        "listing",
+        "pride"
+      ]
+    },
+    {
+      "reason": "spec-limitation",
+      "detail": "Each deposited tar.gz holds several Thermo raw runs (at least two members seen in each: P170470_13 and _14, P170470_20 and _3, P170470_6 and _7). comment[data file] can only name a deposited file, so one row per run and channel cannot be written; a row per archive would merge several fractions into one run.",
+      "unblock": "Deposit the raw files individually, not bundled in archives.",
+      "unblock_by": "submitter",
+      "source_ids": [
+        "members",
+        "listing"
+      ]
+    }
+  ],
+  "limitations": [
+    "No SDRF was built. The channel map stated in the PRIDE sample processing protocol and the paper is kept in channel_map.tsv.",
+    "The archives were only partly listed; the full run list and fraction count are not established.",
+    "The paper states that data were acquired on a TripleTOF 5600, while the PRIDE record and the raw headers read show a Thermo Q Exactive; the headers should be followed.",
+    "The artifact path names the SDRF this manifest would describe; the file does not exist."
+  ]
+}

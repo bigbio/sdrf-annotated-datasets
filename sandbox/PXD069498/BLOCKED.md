@@ -1,17 +1,24 @@
-# PXD069498 — BLOCKED
+# PXD069498: Extracellular Vesicles from the Probiotic Yeast Pichia kudriavzevii: Proteomic Characterization and Modulation of Immune and Defense Responses in an Induced Inflammation Model of Intestinal Epithelial Cells
 
-`PXD069498` is held in `sandbox/PXD069498/` (CI-exempt) because independent review found a corpus-rule blocker caused by conflicting PRIDE metadata, so the draft is not ready for contribution to `datasets/`.
+Reason: PRIDE structured metadata registers TMT quantification (PRIDE:0000314) and TMT6plex-126 (MOD:01720), which contradicts the primary evidence: PMC13029604 Methods, the PRIDE protocol prose, the deposited Proteome Discoverer search (Pichia_UNIPROT.msf workflow.xml — no reporter-ion quantifier or TMT modification), and 74,739 raw MS2 spectra (PK1_8.raw, PK1_BIS8.raw) prove a label-free analysis. Because sdrf-tools rules --record currently hard-blocks label-free SDRFs whenever PRIDE metadata lists TMT, this validated 32-row label-free draft is staged in sandbox/ pending PRIDE record correction or an evidence-backed rule waiver.
 
-## Reason
+Unblock: Correct PRIDE PXD069498 quantificationMethods/identifiedPTMStrings metadata (remove erroneous TMT tags) or add an evidence-backed label-waiver mechanism in sdrf-tools rules.
 
-- **Status:** draft SDRF **32 rows × 32 columns** (`ms-proteomics@2.0.0`), label-free; independent adversarial review returned **FAIL** (`important`, `label` / corpus rules blocker).
-- **PRIDE structured label conflict:** PRIDE `quantificationMethods` reports TMT (`PRIDE:0000314`) and `identifiedPTMStrings` includes TMT6plex-126, so `sdrf-tools rules` exits 1 with a BLOCKER and `sdrf-tools reconcile` exits 1 with `labelled_annotated_as_label_free`. However, the deposited Mascot/Proteome Discoverer search configuration contains no TMT/reporter method, observed PSM modifications contain no TMT, and the paper Methods describe unlabelled analysis. The truthful SDRF is label-free (`NT=label free sample;AC=MS:2038`) with a resolved search conflict, but downstream corpus rules read the PRIDE structured fields and reject it. Reviewer correction: correct PRIDE metadata, obtain a curator exception, or route to sandbox/manual curation (do not change the label to TMT).
-- **Other documented issues:** `comment[chromatography duration]` is `not available` (observed RT span not computed from raw; msf has only MS2 RTs); PD `AnalysisDefinition.xml` lists one sample S1 with 32 fractions while paper/filenames indicate two biological samples PK1/PK1_BIS with 16 fractions each; gel lanes/pools 15 vs 16 raw files discrepancy unresolved; no supplementary files available; reduction reagent `not available`; no technical replicate/design factors.
-- **Needed to unblock:** correction of PRIDE structured quantification/PTM metadata (or curator-approved exception) and resolution of the 15-vs-16 fraction/pool discrepancy; then recompute chromatography duration/align fraction metadata and revalidate/re-review.
+## Checked
 
-## Files
-
-- `sandbox/PXD069498/BLOCKED.md` — this note
-- `sandbox/PXD069498/PXD069498.sdrf.tsv` — local draft artifact, preserved for reference only
-- `sandbox/PXD069498/PXD069498.evidence.json` — local draft evidence manifest, preserved for reference only
-- `sandbox/PXD069498/PXD069498.provenance.json` — local provenance record (annotate + FAIL review entries), preserved for reference only
+- `https://www.ebi.ac.uk/pride/archive/projects/PXD069498` (repository)
+- `https://pmc.ncbi.nlm.nih.gov/articles/PMC13029604/` (publication)
+- `https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD069498/Pichia_UNIPROT.msf` (search-output)
+- `https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD069498/PK1_1.raw` (raw-file)
+- `https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD069498/PK1_2.raw` (raw-file)
+- `https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD069498/PK1_5.raw` (raw-file)
+- `https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD069498/PK1_8.raw` (raw-file)
+- `https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD069498/PK1_16.raw` (raw-file)
+- `https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD069498/PK1_BIS1.raw` (raw-file)
+- `https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD069498/PK1_BIS2.raw` (raw-file)
+- `https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD069498/PK1_BIS5.raw` (raw-file)
+- `https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD069498/PK1_BIS8.raw` (raw-file)
+- `https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD069498/PK1_BIS16.raw` (raw-file)
+- `https://pmc.ncbi.nlm.nih.gov/articles/PMC11011881/` (publication)
+- `https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=4909` (ontology)
+- `https://github.com/bigbio/proteomics-metadata-standard` (specification)

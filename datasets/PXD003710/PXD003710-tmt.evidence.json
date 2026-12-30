@@ -7,6 +7,26 @@
       "id": "sdrf-templates-ms-proteomics-2.0.0",
       "kind": "specification",
       "location": "https://github.com/bigbio/sdrf-templates/tree/main/ms-proteomics/2.0.0"
+    },
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD003710"
+    },
+    {
+      "id": "supp-methods",
+      "kind": "publication supplement",
+      "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5061044.1/NIHMS820356-supplement-supp_methods.pdf (Lereim RR et al., J Proteomics Bioinform 2016;9(9):209-219, PMID 27746629, PMC5061044; sha256 6e8a32c2e3d4da76dcc5ea783973baa32d90fff9c57bc3b4a22aca2b94a9eee2)"
+    },
+    {
+      "id": "stats-xlsx",
+      "kind": "deposited result file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/09/PXD003710/ProteinexportandandstatisticsofTMTandLFdatasets_Peli1.xlsx"
+    },
+    {
+      "id": "raw-headers",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/09/PXD003710/TMT10_<B|Y><n>.raw (HTTP range 0-400000; re-read 2026-12-29 for TMT10_B4, TMT10_B58-60, TMT10_Y1-3, TMT10_Y4)"
     }
   ],
   "claims": [
@@ -18,7 +38,41 @@
         "sdrf-templates-ms-proteomics-2.0.0"
       ],
       "evidence": "The current add-on templates extend sample-metadata and ms-proteomics 2.0.0; the SDRF declares spec version v2.0.0 and ms-proteomics v2.0.0. Other templates keep their declared versions."
+    },
+    {
+      "id": "plex-by-file-prefix",
+      "location": "comment[sample preparation batch] (all 1120 rows)",
+      "value": "TMT10_Y* = plex 1 (experiment 1, white); TMT10_B* = plex 2 (experiment 2, grey)",
+      "source_ids": [
+        "raw-headers",
+        "stats-xlsx",
+        "supp-methods"
+      ],
+      "evidence": "Supplementary Methods: 'One TMT 10-plex kit was split into two subsets, experiment 1 (white background, 9 samples and 1 reference) and experiment 2 (grey background, 9 samples and 1 reference)'. Every TMT10_B raw header was acquired into folder '2014-03-17_OrbitrapElite_TMT10-RRL-mousebrain-blue' and every TMT10_Y into '2014-03-23_OrbitrapElite_TMT10-RRL-mousebrain-yellow' (re-confirmed today for B4, B58-60, Y1-3, Y4). In the workbook sheet 'TMT Grey and White' the 'TMT Blue experiment' block equals TMT_exp2_Grey (6262 proteins) and 'TMT Yellow experiment' equals TMT_exp1_White (6290). This Y=1/B=2 assignment is the one the published channel map already uses; the column only makes it explicit."
+    },
+    {
+      "id": "reference-two-samples",
+      "location": "source name, TMT131 rows",
+      "value": "TMT reference pool of all 38 mice, plex 1 (TMT10_Y*) | TMT reference pool of all 38 mice, plex 2 (TMT10_B*)",
+      "source_ids": [
+        "supp-methods"
+      ],
+      "evidence": "Supplementary Methods: 'One TMT 10-plex was split in two and used to tag 20 samples, i.e 18 pools and two reference samples (9 pools and 1 reference each 10-plex experiment)'; 'Each vial was used to label two samples, one sample in each of the two 10-plex experiments'; 'The two references consisted of an equal portion of all the 38 samples and were identical for the two 10-plex subsets'. Table 1 lists TMT131 = reference (38 samples) in both experiments. So two separately labelled reference samples, one per plex, each measured in its own 56 fraction runs: one source name per plex, characteristics identical."
+    },
+    {
+      "id": "techrep-one-per-run",
+      "location": "comment[technical replicate] (all 1120 rows)",
+      "value": "1",
+      "source_ids": [
+        "supp-methods",
+        "raw-headers"
+      ],
+      "evidence": "All ten channels of a plex were mixed into one tube ('The 10 samples tagged by one half of the TMT-10 plex were mixed in one tube ... giving two 10-plex samples'), fractionated into 60 mixed-mode fractions (1-3 and 58-60 merged) and each fraction injected once (56 raw files per plex, one header per file). No fraction was re-injected, so every channel of every file is injection 1. The published value 2 on the plex-2 TMT131 rows was a counter distinguishing the second reference sample from the first, not a re-injection."
     }
   ],
-  "artifact_sha256": "18f5254c209195bd647e56a86a67e9a5bfad487b6605fa5f6145d6fcbea98ff2"
+  "artifact_sha256": "bff47457dc78d8844790e27ebeacef663ef3ceb84e16552900ee0f5555a0b644",
+  "limitations": [
+    "The Y=plex 1 / B=plex 2 link rests on the raw acquisition folder names (blue/yellow) matching the workbook's 'TMT Blue/Yellow experiment' blocks, cross-checked numerically against the white/grey sheets; it is not stated in one document. The published channel map already depends on it.",
+    "Individual-mouse membership of the TMT pools is not deposited; pools are not linked to individual mice."
+  ]
 }

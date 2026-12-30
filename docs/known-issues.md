@@ -125,11 +125,13 @@ pipeline should skip only these runs.
 | Dataset | Runs without spectra | Intact runs of the project | What is lost | Evidence |
 |---|---|---|---|---|
 | PXD019357 | 7: `sajict_L140618_SW_T1.wiff` to `_T3.wiff`, `sajict_L140618_SW_Fp1.wiff` to `_Fp3.wiff` (`PXD019357-DIA.sdrf.tsv`), `sajict_L140618_IDA_mix.wiff` (`PXD019357-DDA.sdrf.tsv`) | 89 (`.zip` files) | The complete intratumor test: three total and three depleted extracts of one tumor, and their mix | The PRIDE file list has no `.wiff.scan` file. The seven `.wiff` files have 6.9 to 8.6 MB. The `.zip` files of the other runs hold a `.wiff` and a `.wiff.scan` file |
+| PXD008464 | 24, all runs: `<tissue>_<n>_2ug_002_SWATH_3rd.wiff` (`PXD008464-DIA.sdrf.tsv`) and `<tissue>_<n>_8ug_002_DDA_3rd.wiff` (`PXD008464-DDA.sdrf.tsv`) | 0 | The spectra of the complete project: ear, tassel, embryo and root of maize, three replicates each. The deposited ProteinPilot `.group.xml` files and the Skyline reports `Peptides.csv` and `Transitions.csv` stay usable | The PRIDE file list and the FTP folder have no `.wiff.scan` file. The 12 SWATH `.wiff` files have 7.4 MB each, and the 12 library `.wiff` files have 16.9 to 18.0 MB |
 
 How this was checked: the complete PRIDE file list was read. All 96 `.wiff` files were read
-over HTTP from the PRIDE FTP mirror. The spectra files of the other runs were not read in full.
+over HTTP from the PRIDE FTP mirror. The spectra files of the other runs were not read in full. For PXD008464, the
+PRIDE file list and the FTP folder were read, and all 24 `.wiff` files were opened.
 
-Resolution: the submitters deposit the seven `.wiff.scan` files.
+Resolution: the submitters deposit the missing `.wiff.scan` files.
 
 ## Critical: run without MS2 spectra
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "refined/PXD074106.sdrf.tsv",
-  "artifact_sha256": "e557c39b6e07da0502ed7657f117efcf82ae75e2353097eb8b4cf71751dc19f6",
+  "artifact_sha256": "249715f5ca0fd1ed3e3c205d932befd76dae4a6228c807aba4f5624b8ee02ad4",
   "dataset": "PXD074106",
   "sources": [
     {
@@ -66,6 +66,17 @@
       "id": "han2022",
       "kind": "publication",
       "location": "https://europepmc.org/articles/PMC9398312"
+    },
+    {
+      "id": "deposit-parquet",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/08/PXD074106/report.parquet (Modified.Sequence column, all rows)",
+      "sha256": "d0265af80170d675da9b4d63008bfe0b7290b88b79c8ef21c7a79349182dfe9e"
+    },
+    {
+      "id": "deposit-library",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/08/PXD074106/report-lib.predicted.speclib (complete scan of all 2,528,754,926 bytes by ranged requests, by the independent reviewer)"
     }
   ],
   "claims": [
@@ -665,14 +676,55 @@
       }
     },
     {
-      "location": "comment[modification parameters] column 3 (rows 1-19)",
-      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "location": "comment[modification parameters], N-terminal acetylation (not declared), rows 1-19",
+      "value": "N-terminal acetylation not in the search",
       "source_ids": [
-        "methods-s1"
+        "deposit-library",
+        "deposit-parquet",
+        "methods-s1",
+        "pride"
       ],
-      "evidence": "Methods S1, DIA data processing: 'N term acetylation' listed among the variable modifications; DIA-NN applies it to the protein N-terminus (PP=Protein N-term).",
+      "evidence": "The complete predicted library has UniMod:4 3,191,191 times, UniMod:35 2,760,935 times and UniMod:1 0 times (independent reviewer's scan); report.parquet (814,592 rows, 19 runs) has no UniMod:1 either. Methods S1 and the PRIDE data processing protocol list 'N term acetylation' as a variable modification; the deposited search space does not contain it, so no column declares it.",
       "locators": {
-        "methods-s1": "Methods S1, DIA data processing, sentence 4"
+        "deposit-library": "all precursor names",
+        "deposit-parquet": "column Modified.Sequence",
+        "methods-s1": "Methods S1, Data Processing and Statistical Analysis",
+        "pride": "project.dataProcessingProtocol"
+      },
+      "id": "comment-modification-parameters-acetyl",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "deposit-library",
+            "value": "N-terminal acetylation not in the search"
+          },
+          {
+            "source_id": "deposit-parquet",
+            "value": "N-terminal acetylation not in the search"
+          },
+          {
+            "source_id": "methods-s1",
+            "value": "variable N-terminal acetylation"
+          },
+          {
+            "source_id": "pride",
+            "value": "variable N-terminal acetylation"
+          }
+        ],
+        "chosen": "N-terminal acetylation not in the search",
+        "rejected": [
+          {
+            "source_id": "methods-s1",
+            "value": "variable N-terminal acetylation"
+          },
+          {
+            "source_id": "pride",
+            "value": "variable N-terminal acetylation"
+          }
+        ],
+        "status": "resolved",
+        "rule": "search",
+        "note": "The deposited predicted library shows what was searched and outranks the written description. The maintainer first asked on pull request 12703 to keep the modification, arguing from the report alone, and later wrote there that leaving it out is fine with the further check. No DIA-NN log or parameter file is deposited."
       }
     },
     {
@@ -826,7 +878,8 @@
     "comment[precursor mass tolerance] and comment[fragment mass tolerance] stay 'not available': DIA-NN 2.2.0 was run with the default 0.0 ('automatic mass and RT correction'), and no numeric tolerance is stated anywhere.",
     "comment[technical replicate] is deliberately absent. SDRF 2.0.0 forbids the placeholder '1' and no source reports technical re-injections; Data S2 has exactly one intensity column per sample. parse_sdrf therefore still warns about the missing recommended column.",
     "The mixture composition of each sample is only known at genotype level; the deposit gives no plant-by-plant or batch identifiers beyond the sample numbers in Data S2 and Figure S6.",
-    "Figure S1-S9 were read as slide text only (the pptx images were not inspected), and Data S1 (TMT, PXD074097) was opened only to confirm which supplementary workbook belongs to this DIA deposit."
+    "Figure S1-S9 were read as slide text only (the pptx images were not inspected), and Data S1 (TMT, PXD074097) was opened only to confirm which supplementary workbook belongs to this DIA deposit.",
+    "Methods S1 and PRIDE list variable N-terminal acetylation, but it is not annotated: neither the complete deposited predicted library nor report.parquet has any UniMod:1. No DIA-NN log or parameter file is deposited."
   ],
   "uncertainties": [
     {

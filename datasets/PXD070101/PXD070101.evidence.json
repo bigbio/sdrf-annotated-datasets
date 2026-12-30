@@ -9,20 +9,35 @@
       "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD070101/qc/runs"
     },
     {
+      "id": "dia-template",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/sdrf-templates/blob/main/dia-acquisition/1.1.0/dia-acquisition.yaml"
+    },
+    {
       "id": "pride-record",
       "kind": "repository",
       "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD070101"
     },
     {
-      "id": "dia-template",
-      "kind": "specification",
-      "location": "https://github.com/bigbio/sdrf-templates/blob/main/dia-acquisition/1.1.0/dia-acquisition.yaml"
+      "id": "deposited-key",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/05/PXD070101/DRAVET_CTRL_SDRF.tsv"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "PMC13126102"
+    },
+    {
+      "id": "raw-header",
+      "kind": "raw-file",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD070101 (instrument model in the header of a deposited raw file)"
     }
   ],
   "claims": [
     {
       "id": "acquisition-method",
-      "location": "comment[proteomics data acquisition method] rows 1-10",
+      "location": "comment[proteomics data acquisition method], all rows",
       "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
       "source_ids": [
         "pride-qc",
@@ -62,10 +77,68 @@
         "pride-qc"
       ],
       "evidence": "The dia-acquisition template accepts only DIA values, so it cannot be declared on a file with data-dependent runs. The other template declarations are unchanged."
+    },
+    {
+      "id": "channel-map",
+      "location": "comment[label], source name, assay name and one row per channel, all rows",
+      "value": "one row per raw file and channel. patient1: 126, 128N, 129C; patient2: 127N, 128C, 130N; patient3: 127C, 129N, 130C; pool: 131",
+      "source_ids": [
+        "deposited-key"
+      ],
+      "evidence": "Deposited sample table DRAVET_CTRL_SDRF.tsv, for example \"DRAVET 1_TMT126_rep1\" and \"Pool_TMT131_rep2\"."
+    },
+    {
+      "id": "channel-samples",
+      "location": "characteristics[biological replicate], characteristics[disease], characteristics[individual], factor value[individual], all rows",
+      "value": "the sample labelled with each channel",
+      "source_ids": [
+        "deposited-key",
+        "paper"
+      ],
+      "evidence": "Deposited sample table DRAVET_CTRL_SDRF.tsv, for example \"DRAVET 1_TMT126_rep1\" and \"Pool_TMT131_rep2\". Table 1 of the paper gives sex and age of the patients. Channels that hold a mixture have biological replicate \"pooled\"."
+    },
+    {
+      "id": "runs",
+      "location": "comment[fraction identifier], comment[technical replicate], all rows",
+      "value": "numbers derived from the data file names and the design",
+      "source_ids": [
+        "pride-record",
+        "deposited-key"
+      ],
+      "evidence": "The deposited table gives the raw file of each fraction (F1 to F5) and technical replicate (1 and 2). Each patient line has three channels, numbered as replicates 1 to 3 in channel order; the paper describes them as separate differentiation batches."
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters], all rows",
+      "value": "label and search modifications",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "The label modification follows from the reagent and the other entries from the search settings and sample preparation in the PRIDE record."
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument], all rows",
+      "value": "NT=Q Exactive Plus;AC=MS:1002634 (was NT=Q Exactive HF;AC=MS:1002523)",
+      "source_ids": [
+        "raw-header"
+      ],
+      "evidence": "The headers of the deposited raw files read name this instrument model."
+    },
+    {
+      "id": "sample-values",
+      "location": "characteristics[organism part], characteristics[age], characteristics[sex], characteristics[cell type], all rows",
+      "value": "organism part: urine (was Cell suspension culture); age: 14Y, 15Y, 30Y, not available (was not available); sex: female, male, not available (was not available); cell type: iPSC-derived neurosphere (new)",
+      "source_ids": [
+        "pride-record",
+        "paper"
+      ],
+      "evidence": "The record describes neurospheres made from induced pluripotent stem cells of patients. The stem cells were reprogrammed from urine epithelial cells, so urine is given as the source of the cells. Table 1 of the paper gives sex and age of the three patients (DRVT1 to DRVT3)."
     }
   ],
   "limitations": [
-    "This manifest covers only the values changed for issue #7932, not the rest of the SDRF."
+    "This manifest covers only the values changed for issue #7932, not the rest of the SDRF.",
+    "The assignment of samples to channels rests on the authors' statement. No reporter ion summary was available for these raw files. The sources disagree about the replicates. Section 2.7 of the paper says that three independent biological replicates per cell line (separate differentiation batches) were distributed across two TMT 10-plex labelling batches with a common pool; section 2.5 describes one plex with nine sample channels and the pool in 131. The deposited table gives the two sets of raw files as technical replicates 1 and 2 of the same samples in the same channels, and it is followed here. If the two sets are two labelling batches with different samples, the replicate numbers of the second set do not hold. The record lists Q Exactive HF as the instrument, while the raw headers and the text say Q Exactive Plus."
   ],
-  "artifact_sha256": "38654fa969a4f9a7c66617da1eb657e44ee7c86238607c7374e91feefe474a42"
+  "artifact_sha256": "186e69dcedb775aa7732f3c239143c49dc1e49cd2c3363055a14cf2649398005"
 }

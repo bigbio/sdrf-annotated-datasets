@@ -1,0 +1,843 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD040077.sdrf.tsv",
+  "artifact_sha256": "ebacbd5700a4564ba161b847ad9d308cfbedb518a7700010191ac76803725970",
+  "dataset": "PXD040077",
+  "sources": [
+    {
+      "id": "pride-record",
+      "kind": "repository",
+      "location": "https://repository.jpostdb.org/xml/JPST001952.0.xml (local evidence/pride.json)"
+    },
+    {
+      "id": "jpost-profiles",
+      "kind": "repository",
+      "location": "https://repository.jpostdb.org/xml/JPST001952.0.xml file profiles (local evidence/jpost_profiles.tsv)"
+    },
+    {
+      "id": "file-list",
+      "kind": "repository",
+      "location": "https://storage.jpostdb.org/JPST001952/ (local evidence/files.json)"
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "location": "PMC10284419 / 10.1371/journal.ppat.1011204 / PMID 37289833 (local evidence/manuscript.txt)"
+    },
+    {
+      "id": "supp-table-s1",
+      "kind": "supplementary",
+      "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10284419/supplementaryFiles -> ppat.1011204.s029.xlsx (S1 Table, MS/MS summary statistics); kept as evidence/PXD040077_europepmc_supplementaryFiles.zip"
+    },
+    {
+      "id": "supp-table-s7",
+      "kind": "supplementary",
+      "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10284419/supplementaryFiles -> ppat.1011204.s035.xlsx (S7 Table, protein N-termini and PTMs); kept as evidence/PXD040077_europepmc_supplementaryFiles.zip"
+    },
+    {
+      "id": "raw-instrument-method",
+      "kind": "raw-file",
+      "location": "https://storage.jpostdb.org/JPST001952/21-123-Jarosinski-phosphoproteome-Mock-2.raw and https://storage.jpostdb.org/JPST001952/21-123-Jarosinski-global-proteome-Mock-1.raw (instrument method embedded in the RAW files, read by the pipeline prefill)"
+    },
+    {
+      "id": "result-mzid",
+      "kind": "search-output",
+      "location": "https://storage.jpostdb.org/JPST001952/21-123-Jarosinski-phospho%20Mock%202.mzid (header and tail read by HTTP range request)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/ (NCIT:C84884 Marek Disease, MeSH D008380 Marek Disease, UBERON:0011807 epidermis of feather follicle, UBERON:0011782 feather follicle, CL:0000066 epithelial cell, NCBITaxon:9031 Gallus gallus, PATO:0000461 normal, MS:1002038 label free sample, PRIDE:0000627 data-dependent acquisition, EFO:0010806 enrichment of phosphorylated protein, EFO:0009090 enrichment process, MS:1002877 Q Exactive HF-X)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (README.adoc :spec-version: 2.0.0, TERMS.tsv, sdrf-templates/templates.yaml)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-12",
+      "value": "study sample",
+      "source_ids": [
+        "publication",
+        "pride-record"
+      ],
+      "evidence": "Every run is an experimental sample of the study: feather follicle epithelium collected from MDV-infected and mock-infected chickens (Methods, Animal experiments: \"Chickens with heavily fluoresced feathers, along with age-matched mock-infected birds, were euthanized to collect wing feathers for RNA and protein extractions\"). No calibration, blank, pooling or reference-sample role is stated anywhere in the record, the paper or S1 Table.",
+      "note": "Neither source names a control, calibration or pooled role; 'study sample' is the default for the study's own biological samples, including the mock-infected arm (an in vivo comparison group, not a technical control sample)."
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] (first column) rows 1-12",
+      "value": "Gallus gallus",
+      "source_ids": [
+        "publication",
+        "jpost-profiles",
+        "result-mzid",
+        "pride-record",
+        "ols"
+      ],
+      "evidence": "The material analysed is chicken tissue: Methods \"differentiated chicken epithelial skin cells called the feather follicle epithelium\"; the submitter's own digest profile says \"Feather follicles from chicken (Gallus gallus), infected with MDV\"; every protein in the deposited mzid carries the chicken description (e.g. \"FABP domain-containing protein OS=Gallus gallus OX=9031\"). OLS: NCBITaxon:9031 = Gallus gallus.",
+      "locators": {
+        "publication": "Materials and methods > Protein extraction, proteomics and phosphopeptide analyses",
+        "jpost-profiles": "digest_note column of every file row",
+        "result-mzid": "SequenceCollection > DBSequence cvParam MS:1001088 protein description"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride-record",
+            "locator": "organisms[] (and jpost_profiles.tsv column 'species')",
+            "value": "Gallid alphaherpesvirus 2"
+          },
+          {
+            "source_id": "publication",
+            "locator": "Materials and methods > Protein extraction, proteomics and phosphopeptide analyses",
+            "value": "Gallus gallus (feather follicles from chicken)"
+          },
+          {
+            "source_id": "jpost-profiles",
+            "locator": "digest_note of every file row",
+            "value": "Gallus gallus"
+          }
+        ],
+        "chosen": "Gallus gallus",
+        "rule": "sample",
+        "status": "resolved",
+        "rejected": [
+          {
+            "source_id": "pride-record",
+            "value": "Gallid alphaherpesvirus 2"
+          }
+        ],
+        "note": "The PRIDE/jPOST organism field is the submitter dropdown and names the virus studied, not the organism the samples were taken from. The record's own prose, the mzid protein descriptions (OX=9031) and the paper all make the sample chicken tissue. The virus is written in the second organism column of the infected rows."
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-12",
+      "value": "epidermis of feather follicle",
+      "source_ids": [
+        "jpost-profiles",
+        "publication",
+        "pride-record",
+        "ols"
+      ],
+      "evidence": "The deposit states the structure as 'feather follicle epithelium': jPOST sample profile field tissue 'feather follicle epithelium' and PRIDE organismParts[] 'feather follicle epithelium'; Methods: 'the only site where infectious cell-free MD virions are efficiently produced is in epithelial skin cells' and 'differentiated chicken epithelial skin cells called the feather follicle epithelium'. UBERON:0011807 'epidermis of feather follicle' is the exact anatomical term for that structure (OLS4 lookup, exact label match); UBERON:0011782 'feather follicle' is one level coarser. The epithelium is additionally carried by characteristics[cell type] = epithelial cell (CL:0000066).",
+      "locators": {
+        "jpost-profiles": "tissue column, all 12 rows",
+        "publication": "Abstract; Materials and methods > Animal experiments",
+        "pride-record": "sampleProcessingProtocol sample profile and organismParts[]",
+        "ols": "UBERON:0011807 epidermis of feather follicle; UBERON:0011782 feather follicle"
+      },
+      "note": "Refined from UBERON:0011782 'feather follicle' to UBERON:0011807 'epidermis of feather follicle' after the external review (finding 3): the deposit and the manuscript name the epithelium, not the whole follicle, and the exact term exists. `sdrf-tools rules` accepts both."
+    },
+    {
+      "id": "cell-type",
+      "location": "characteristics[cell type] rows 1-12",
+      "value": "epithelial cell",
+      "source_ids": [
+        "pride-record",
+        "publication",
+        "ols"
+      ],
+      "evidence": "Submitter's sample profile: \"cell type: epithelial cell\"; Methods: \"differentiated chicken epithelial skin cells called the feather follicle epithelium\". OLS: CL:0000066 = epithelial cell."
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-12",
+      "value": "tissue",
+      "source_ids": [
+        "publication",
+        "pride-record"
+      ],
+      "evidence": "The sample is a tissue biopsy of the feather follicle calamus: \"The calamus of the feather tips collected were clipped with sterile scissors\" (Methods); submitter's sample profile: \"tissue: feather follicle epithelium\". No cultured cell line, whole organism or synthetic material is involved."
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-12",
+      "value": "1-3 within each infection group",
+      "source_ids": [
+        "publication",
+        "supp-table-s1"
+      ],
+      "evidence": "Methods: \"three replicates of each group were used for LC/MS-MS in experiment 1\"; S1 Table ('MS/MS summary statistics for unenriched and phospho-enriched protein extracts of three mock- and three MDV-infected samples') labels them WT-1..WT-3 and Mock-1..Mock-3. The replicate number of the S1 Table label is written back: WT-1, WT-1_phospho and Mock-1, Mock-1_phospho carry replicate 1, and so on."
+    },
+    {
+      "id": "disease-infected",
+      "location": "characteristics[disease] and factor value[disease] rows 1-6 (WT-1 .. WT-3_phospho)",
+      "value": "Marek Disease",
+      "source_ids": [
+        "pride-record",
+        "publication",
+        "jpost-profiles",
+        "ols"
+      ],
+      "evidence": "Submitter's sample profile: \"disease: Marek's disease; note: WT samples represent those that were infected with wild type MDV\". Methods: fifteen chicks were infected with wild-type MDV (vCHPKwt/10HA) by intra-abdominal inoculation and the heavily fluoresced (infected) birds were sampled. The value is written as the ontology label of NCIT:C84884 'Marek Disease' (also MeSH:D008380 'Marek Disease', a.k.a. avian neurolymphomatosis), the disease term the column's validator accepts; the possessive colloquial spelling \"Marek's disease\" is not a label or synonym of any term in mondo/efo/doid/ncit/pato. The accession is not written as NT=/AC= because characteristics[] carry the bare value. PRIDE's disease field is used only for the infected arm; the six mock rows carry 'normal' (PATO:0000461).",
+      "locators": {
+        "pride-record": "diseases[] and sampleProcessingProtocol sample profile",
+        "publication": "Title (Marek disease virus) and Materials and methods > Animal experiments",
+        "jpost-profiles": "sample_note column (WT infected with wild-type MDV, Mock not infected)",
+        "ols": "NCIT:C84884 Marek Disease; MeSH D008380 Marek Disease"
+      },
+      "observations": [
+        {
+          "source_id": "pride-record",
+          "locator": "diseases[] and sample profile",
+          "value": "Marek's disease"
+        },
+        {
+          "source_id": "publication",
+          "locator": "Title ('Marek's disease virus') and Methods > Animal experiments",
+          "value": "Marek's disease"
+        }
+      ],
+      "note": "The ontology lookup (NCIT:C84884 'Marek Disease', identical to MeSH D008380) is a normalisation of the same disease name the two narrative sources give in the possessive colloquial spelling; it is not a third, different value, so no conflict is recorded. The bare ontology label is written because the column takes a bare value and the possessive form resolves in no accepted ontology."
+    },
+    {
+      "id": "disease-mock",
+      "location": "characteristics[disease] and factor value[disease] rows 7-12 (Mock-1 .. Mock-3_phospho)",
+      "value": "normal",
+      "source_ids": [
+        "pride-record",
+        "publication"
+      ],
+      "evidence": "Submitter's sample profile: \"Mock samples were not infected with MDV\"; Methods: \"Another fifteen age-matched, mock-infected chicks were housed in a separate room\". The mock arm carries no disease, so characteristics[disease] is PATO 'normal' (the value TERMS.tsv prescribes for healthy samples) rather than the project-level diagnosis.",
+      "locators": {
+        "pride-record": "sampleProcessingProtocol sample profile (note)"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride-record",
+            "locator": "diseases[] (project level)",
+            "value": "Marek's disease"
+          },
+          {
+            "source_id": "pride-record",
+            "locator": "sampleProcessingProtocol sample profile note",
+            "value": "Mock samples were not infected with MDV"
+          }
+        ],
+        "chosen": "normal",
+        "rule": "sample",
+        "status": "resolved",
+        "rejected": [
+          {
+            "source_id": "pride-record",
+            "value": "Marek's disease"
+          }
+        ],
+        "note": "The disease field is project level and holds for the infected arm only. Note that `sdrf-tools reconcile` reports disease_on_control_runs here because its run-name pattern reads the token 'WT' (wild-type MDV strain) and 'Mock' as control arms; the 'WT' runs are the infected arm in this study (see disease-infected claim and the limitations entry)."
+      }
+    },
+    {
+      "id": "strain-or-breed",
+      "location": "characteristics[strain or breed] rows 1-12",
+      "value": "Pure Columbian",
+      "source_ids": [
+        "publication"
+      ],
+      "evidence": "Methods: \"For both experiments, Pure Columbian (PC) chickens were obtained from the UIUC Poultry Farm (Urbana, IL) and were from MD-vaccinated parents (Mab+).\" Free-text breed; no breed ontology term is available."
+    },
+    {
+      "id": "enrichment-phospho",
+      "location": "characteristics[enrichment process] rows 2,4,6,8,10,12 (the *_phospho rows)",
+      "value": "enrichment of phosphorylated protein",
+      "source_ids": [
+        "publication",
+        "pride-record",
+        "supp-table-s1",
+        "ols"
+      ],
+      "evidence": "Methods: \"For phosphorylation analysis, phosphopeptides were enriched by iron-immobilized metal ion affinity chromatography (Fe-IMAC) in a microtip format\"; submitter's digest note: \"... with and without Fe-IMAC enrichment\"; S1 Table separates 'total protein (unenriched)' from 'phospho-enriched'. EFO:0010806 'enrichment of phosphorylated protein' is the EFO term used (plain 'phosphopeptide enrichment' has no EFO/PRIDE term and failed the ontology check)."
+    },
+    {
+      "id": "enrichment-none",
+      "location": "characteristics[enrichment process] rows 1,3,5,7,9,11 (the global-proteome rows)",
+      "value": "not applicable",
+      "source_ids": [
+        "publication",
+        "supp-table-s1"
+      ],
+      "evidence": "The un-enriched ('global proteome') runs were measured without any enrichment step: Methods describe the Fe-IMAC step as done \"for phosphorylation analysis\" only, and S1 Table calls these samples 'total protein (unenriched)'. No enrichment strategy applies, hence the reserved word 'not applicable'."
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-12",
+      "value": "the 12 deposited .raw run names",
+      "source_ids": [
+        "file-list",
+        "supp-table-s1"
+      ],
+      "evidence": "Each row names one deposited RAW file exactly as the jPOST/PRIDE file list gives it: 21-123-Jarosinski-global-proteome-{WT,Mock}-{1,2,3}.raw (rows 1,3,5,7,9,11) and 21-123-Jarosinski-phosphoproteome-{WT,Mock}-{1,2,3}.raw (rows 2,4,6,8,10,12). One row per run, 12 rows for the 12 deposited RAW files; the mzML/mzid files in the deposit are not runs and are not listed. Mapping to the S1 Table labels ('WT-1' = global, 'WT-1_phospho' = phospho-enriched) follows the protein/run naming of the deposit.",
+      "locators": {
+        "file-list": "files[] (12 entries)",
+        "supp-table-s1": "sheet msms_summary_merged, replicate column"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-12",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The specification version of spec/sdrf-proteomics (:spec-version: 2.0.0) is declared for a new SDRF, as the task requires."
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-12",
+      "value": "NT=ms-proteomics;VV=v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Templates applied: ms-proteomics v2.0.0 (its latest in templates.yaml, and a core template, so 2.0.0), which pulls in base v2.0.0 and sample-metadata v2.0.0. Chosen because the study is bottom-up LC-MS/MS proteomics; the sample-level organism template 'vertebrates' exists in the spec (v1.1.0) but is not bundled with the installed sdrf-pipelines, so only ms-proteomics was passed to `sdrf-tools build` and `parse_sdrf validate-sdrf`. No dia-acquisition, cell-lines, single-cell or clinical template applies (DDA, in vivo tissue, no cell line, no patient data)."
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-12",
+      "value": "NT=sdrf-agentic-annotator;VV=v0.1.0dev",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Name and version of the tool that wrote the table, as recorded in the column."
+    },
+    {
+      "id": "acquisition",
+      "location": "comment[proteomics data acquisition method] rows 1-12",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "publication",
+        "pride-record",
+        "jpost-profiles",
+        "ols"
+      ],
+      "evidence": "Methods: \"The MS was operated in a data-dependent manner in which precursor scans from 350 to 1500 m/z (120,000 resolution) were followed by higher-energy collisional dissociation (HCD) of the 15 most abundant ions.\"; submitter's MS profile: \"acquisition: DDA-high res.\". OLS: PRIDE:0000627 = Data-dependent acquisition.",
+      "scope": {
+        "column": "comment[proteomics data acquisition method]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-12",
+      "value": "NT=Q Exactive HF-X;AC=MS:1002877",
+      "source_ids": [
+        "publication",
+        "pride-record",
+        "spec"
+      ],
+      "evidence": "Methods: \"Peptide digests were analyzed using a Thermo UltiMate 3000 UHPLC system coupled to a high resolution Thermo Q Exactive HF-X mass spectrometer.\"; the record's MS profile and instruments[] say \"Q Exactive HF-X\" (MS:1002877). The two sources agree, so the PRIDE dropdown (the lowest-ranked source for this column) is not contradicted. The instrument model string could not be read from the RAW header by HTTP range request (see limitations), so the RAW header did not add a third check.",
+      "scope": {
+        "column": "comment[instrument]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] (two repeated columns) rows 1-12",
+      "value": "NT=Lys-C;AC=MS:1001309 and NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "publication",
+        "pride-record"
+      ],
+      "evidence": "Methods: \"sequential proteolytic digestion by LysC (1:100 w/w enzyme: substrate; Wako Chemicals, Richmond, VA) for 4 h at 30°C and trypsin (1:50 w/w; Pierce) overnight at 37°C\"; submitter's digest profile: \"Digested with Lys-C and Trypsin/P\". A co-digestion gets one comment[cleavage agent details] column per enzyme.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "publication",
+            "locator": "Materials and methods > Protein extraction, proteomics and phosphopeptide analyses",
+            "value": "LysC and trypsin"
+          },
+          {
+            "source_id": "pride-record",
+            "locator": "sampleProcessingProtocol, digest profile",
+            "value": "Lys-C, Trypsin/P"
+          }
+        ],
+        "chosen": "NT=Lys-C;AC=MS:1001309 and NT=Trypsin;AC=MS:1001251",
+        "rule": "preparation",
+        "status": "resolved",
+        "rejected": [
+          {
+            "source_id": "pride-record",
+            "value": "Lys-C, Trypsin/P"
+          }
+        ],
+        "note": "Trypsin/P is the Byonic search-engine specificity (cleavage at K/R followed by P allowed); the SDRF enzyme term is the protease actually used, trypsin (MS:1001251). The manuscript names trypsin. Specificity is a search setting, which no deposited parameter file states for this dataset."
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-12",
+      "value": "label free sample",
+      "source_ids": [
+        "pride-record",
+        "publication",
+        "jpost-profiles",
+        "ols"
+      ],
+      "evidence": "Submitter's MS profile: \"quantification: Precursor ion label free; plex: -\" and quantificationMethods[] = 'Precursor ion label free'. The Methods mention no labelling reagent (no TMT/iTRAQ/SILAC), and the protocol is a plain Lys-C/trypsin digest, so the study is label free. OLS: MS:1002038 = label free sample (the term name is written; `sdrf-tools check` resolves it)."
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-12",
+      "value": "1",
+      "source_ids": [
+        "file-list",
+        "publication"
+      ],
+      "evidence": "Each sample was measured as one injection: the deposit holds exactly one RAW file per sample (12 RAW files for 12 samples) and neither the paper nor the record describes peptide fractionation or a second injection, so every row is fraction 1 (`build` writes the position in 'files')."
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-12",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "publication",
+        "raw-instrument-method"
+      ],
+      "evidence": "Methods: \"... followed by higher-energy collisional dissociation (HCD) of the 15 most abundant ions\". The instrument method embedded in the deposited RAW files states the same fragmentation, with a normalised collision energy of 30: \"<Fragmentation_HCD FullInternalName=\\\"decimal?\\\" EnergyType=\\\"normalized\\\">30</Fragmentation_HCD>\" in 21-123-Jarosinski-phosphoproteome-Mock-2.raw and 21-123-Jarosinski-global-proteome-Mock-1.raw (read by the pipeline prefill; not ambiguous: one activation type only). HCD is PSI-MS MS:1000422, beam-type collision-induced dissociation.",
+      "locators": {
+        "raw-instrument-method": "instrument method XML, Fragmentation_HCD element"
+      },
+      "scope": {
+        "column": "comment[dissociation method]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-12",
+      "value": "30 NCE",
+      "source_ids": [
+        "raw-instrument-method"
+      ],
+      "evidence": "The instrument method embedded in the RAW files sets EnergyType=\"normalized\" with value 30 for Fragmentation_HCD, i.e. 30 NCE: \"<Fragmentation_HCD FullInternalName=\\\"decimal?\\\" EnergyType=\\\"normalized\\\">30</Fragmentation_HCD>\" (21-123-Jarosinski-phosphoproteome-Mock-2.raw and 21-123-Jarosinski-global-proteome-Mock-1.raw). The same value is written for every run because all 12 files are one acquisition batch with one method; the two files read are from the two run groups (global and phospho)."
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-12",
+      "value": "8 ppm",
+      "source_ids": [
+        "publication",
+        "pride-record"
+      ],
+      "evidence": "Methods (Byonic main search): \"Optimal main search settings were initially determined with Byonic Preview (Protein Metrics) and included a peptide precursor mass tolerance of 8 ppm with fragment mass tolerance of 20 ppm.\"; the record's search settings: \"software Byonic; ... precursor tolerance 8 ppm; fragment tolerance 20 ppm\". The deposited mzid files are Byonic output, so the Byonic main-search value is the one that applies.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "publication",
+            "locator": "Materials and methods > Protein extraction, proteomics and phosphopeptide analyses (Byonic paragraph)",
+            "value": "8 ppm"
+          },
+          {
+            "source_id": "publication",
+            "locator": "Materials and methods > Additional proteogenomic analysis (Comet/MS-GF+ paragraph)",
+            "value": "7 ppm"
+          }
+        ],
+        "chosen": "8 ppm",
+        "rule": "search",
+        "status": "resolved",
+        "rejected": [
+          {
+            "source_id": "publication",
+            "value": "7 ppm"
+          }
+        ],
+        "note": "The manuscript gives two search settings: the Byonic main search (8 ppm precursor / 20 ppm fragment) that produced the deposited mzid result files, and a later proteogenomic re-search with Comet/MS-GF+ (7 ppm precursor, high-resolution MS2). The SDRF describes the deposited search, so the Byonic value is taken; the Comet/MS-GF+ run is noted in limitations."
+      },
+      "scope": {
+        "column": "comment[precursor mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-12",
+      "value": "20 ppm",
+      "source_ids": [
+        "publication",
+        "pride-record"
+      ],
+      "evidence": "Methods (Byonic main search): \"... a peptide precursor mass tolerance of 8 ppm with fragment mass tolerance of 20 ppm\"; record search settings: \"fragment tolerance 20 ppm\". Precursor (8 ppm) and fragment (20 ppm) are kept apart as the sentence gives them.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "publication",
+            "locator": "Materials and methods > Protein extraction, proteomics and phosphopeptide analyses (Byonic paragraph)",
+            "value": "20 ppm"
+          },
+          {
+            "source_id": "publication",
+            "locator": "Materials and methods > Additional proteogenomic analysis (Comet/MS-GF+ paragraph)",
+            "value": "high-resolution MS2 mass tolerance (Comet fragment_bin_tol = 0.02 + fragment_bin_offset = 0.0)"
+          }
+        ],
+        "chosen": "20 ppm",
+        "rule": "search",
+        "status": "resolved",
+        "rejected": [
+          {
+            "source_id": "publication",
+            "value": "high-resolution MS2 mass tolerance (Comet fragment_bin_tol = 0.02 + fragment_bin_offset = 0.0)"
+          }
+        ],
+        "note": "Taken from the Byonic main search that produced the deposited mzid files; the 0.02 Da bin tolerance belongs to the secondary Comet proteogenomic search."
+      },
+      "scope": {
+        "column": "comment[fragment mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "modification-1",
+      "location": "comment[modification parameters] column 1 of 9, rows 1-12",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "publication",
+        "pride-record"
+      ],
+      "evidence": "Fixed cysteine carbamidomethylation. Methods: \"A static modification to account for cysteine carbamidomethylation was also added to the search\"; record fixed modification \"Carbamidomethyl (C)\" (MOD:01060)."
+    },
+    {
+      "id": "modification-2",
+      "location": "comment[modification parameters] column 2 of 9, rows 1-12",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "publication",
+        "pride-record",
+        "supp-table-s7"
+      ],
+      "evidence": "Variable methionine oxidation. Methods: \"Variable modifications included oxidation/dioxidation of methionine\"; record variable modification \"Oxidation (M)\" (MOD:00719). S7 Table annotates the same M[+16] in peptide sequences."
+    },
+    {
+      "id": "modification-3",
+      "location": "comment[modification parameters] column 4 of 9, rows 1-12",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "publication",
+        "pride-record",
+        "supp-table-s7"
+      ],
+      "evidence": "Variable acetylation of the protein N-terminus. Methods: \"... acetylation of protein N-termini ...\"; record variable modification \"Acetyl (N-term)\" (MOD:01458). S7 Table lists N-terminal acetylation with the [+42] annotation. The position is written in PP (Protein N-term), not TA."
+    },
+    {
+      "id": "modification-4",
+      "location": "comment[modification parameters] column 5 of 9, rows 1-12",
+      "value": "NT=Phospho;AC=UNIMOD:21;TA=S,T,Y;MT=Variable",
+      "source_ids": [
+        "publication",
+        "pride-record",
+        "supp-table-s7"
+      ],
+      "evidence": "Variable phosphorylation of S, T and Y. Methods: \"... and phosphorylation of serine, threonine, and tyrosine\"; record variable modifications \"Phospho (S)\", \"Phospho (T)\", \"Phospho (Y)\" (MOD:00046/00047/00048). S7 Table annotates the [+80] phospho residues."
+    },
+    {
+      "id": "modification-5",
+      "location": "comment[modification parameters] column 6 of 9, rows 1-12",
+      "value": "NT=Deamidated;AC=UNIMOD:7;TA=N;MT=Variable",
+      "source_ids": [
+        "publication",
+        "pride-record"
+      ],
+      "evidence": "Variable deamidation of asparagine. Methods: \"... deamidation of asparagine ...\"; record variable modification \"Deamidated (N)\" (MOD:00684)."
+    },
+    {
+      "id": "modification-6",
+      "location": "comment[modification parameters] column 7 of 9, rows 1-12",
+      "value": "NT=Deamidated;AC=UNIMOD:7;TA=Q;MT=Variable",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "Variable deamidation of glutamine. Record variable modification \"Deamidated (Q)\" (MOD:00685); the search settings of the record list N and Q deamidation separately, so the two residues are written as two modification parameters."
+    },
+    {
+      "id": "modification-7",
+      "location": "comment[modification parameters] column 8 of 9, rows 1-12",
+      "value": "NT=Gln->pyro-Glu;AC=UNIMOD:28;PP=Any N-term;TA=Q;MT=Variable",
+      "source_ids": [
+        "publication"
+      ],
+      "evidence": "Variable conversion of peptide N-terminal glutamine to pyroglutamate. Methods (Byonic main-search settings): \"Variable modifications included ... conversion of peptide N-terminal glutamic acid/glutamine to pyroglutamate ...\". Not listed in the record's search-settings summary, but the paper states it for the Byonic search that produced the deposited mzid files."
+    },
+    {
+      "id": "modification-8",
+      "location": "comment[modification parameters] column 9 of 9, rows 1-12",
+      "value": "NT=Glu->pyro-Glu;AC=UNIMOD:27;PP=Any N-term;TA=E;MT=Variable",
+      "source_ids": [
+        "publication"
+      ],
+      "evidence": "Variable conversion of peptide N-terminal glutamic acid to pyroglutamate. Methods (Byonic main-search settings): \"... conversion of peptide N-terminal glutamic acid/glutamine to pyroglutamate ...\" (covers both Glu and Gln N-termini; written as two UNIMOD terms with PP=Any N-term)."
+    },
+    {
+      "id": "ms1-spectra",
+      "location": "comment[number of MS1 spectra] rows 1-12",
+      "value": "21-123-Jarosinski-global-proteome-WT-1.raw=12700; 21-123-Jarosinski-global-proteome-WT-2.raw=12231; 21-123-Jarosinski-global-proteome-WT-3.raw=12937; 21-123-Jarosinski-global-proteome-Mock-1.raw=14080; 21-123-Jarosinski-global-proteome-Mock-2.raw=12481; 21-123-Jarosinski-global-proteome-Mock-3.raw=12638; 21-123-Jarosinski-phosphoproteome-WT-1.raw=15919; 21-123-Jarosinski-phosphoproteome-WT-2.raw=15808; 21-123-Jarosinski-phosphoproteome-WT-3.raw=18128; 21-123-Jarosinski-phosphoproteome-Mock-1.raw=14678; 21-123-Jarosinski-phosphoproteome-Mock-2.raw=17157; 21-123-Jarosinski-phosphoproteome-Mock-3.raw=14573",
+      "source_ids": [
+        "supp-table-s1"
+      ],
+      "evidence": "S1 Table (sheet msms_summary_merged, blocks 'total protein (unenriched)' and 'phospho-enriched', column '# MS1 spectra') gives, per replicate: WT-1 unenriched 12700, WT-2 unenriched 12231, WT-3 unenriched 12937, Mock-1 unenriched 14080, Mock-2 unenriched 12481, Mock-3 unenriched 12638 and phospho-enriched WT-1 15919, WT-2 15808, WT-3 18128, Mock-1 14678, Mock-2 17157, Mock-3 14573. 'unenriched' is the global-proteome run, 'phospho-enriched' the phosphoproteome run of the same replicate; the values are written per data file in runs.tsv.",
+      "locators": {
+        "supp-table-s1": "sheet msms_summary_merged, '# MS1 spectra' column, both blocks"
+      }
+    },
+    {
+      "id": "ms2-spectra",
+      "location": "comment[number of MS2 spectra] rows 1-12",
+      "value": "21-123-Jarosinski-global-proteome-WT-1.raw=118100; 21-123-Jarosinski-global-proteome-WT-2.raw=121876; 21-123-Jarosinski-global-proteome-WT-3.raw=115936; 21-123-Jarosinski-global-proteome-Mock-1.raw=105499; 21-123-Jarosinski-global-proteome-Mock-2.raw=118581; 21-123-Jarosinski-global-proteome-Mock-3.raw=118008; 21-123-Jarosinski-phosphoproteome-WT-1.raw=87006; 21-123-Jarosinski-phosphoproteome-WT-2.raw=87886; 21-123-Jarosinski-phosphoproteome-WT-3.raw=68168; 21-123-Jarosinski-phosphoproteome-Mock-1.raw=97268; 21-123-Jarosinski-phosphoproteome-Mock-2.raw=77925; 21-123-Jarosinski-phosphoproteome-Mock-3.raw=99360",
+      "source_ids": [
+        "supp-table-s1",
+        "publication"
+      ],
+      "evidence": "S1 Table (same sheet, column '# MS2 spectra'): unenriched WT-1 118100, WT-2 121876, WT-3 115936, Mock-1 105499, Mock-2 118581, Mock-3 118008 and phospho-enriched WT-1 87006, WT-2 87886, WT-3 68168, Mock-1 97268, Mock-2 77925, Mock-3 99360.",
+      "locators": {
+        "supp-table-s1": "sheet msms_summary_merged, '# MS2 spectra' column, both blocks",
+        "publication": "Results, first paragraph of the LC-MS/MS section"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "supp-table-s1",
+            "locator": "sheet msms_summary_merged, column '# MS2 spectra'",
+            "value": "phospho-enriched: WT-1 87006, WT-2 87886, WT-3 68168, Mock-1 97268, Mock-2 77925, Mock-3 99360"
+          },
+          {
+            "source_id": "publication",
+            "locator": "Results, LC-MS/MS paragraph",
+            "value": "68k-88k MS2 spectra from the phospho-enriched fractions"
+          }
+        ],
+        "chosen": "21-123-Jarosinski-global-proteome-WT-1.raw=118100; 21-123-Jarosinski-global-proteome-WT-2.raw=121876; 21-123-Jarosinski-global-proteome-WT-3.raw=115936; 21-123-Jarosinski-global-proteome-Mock-1.raw=105499; 21-123-Jarosinski-global-proteome-Mock-2.raw=118581; 21-123-Jarosinski-global-proteome-Mock-3.raw=118008; 21-123-Jarosinski-phosphoproteome-WT-1.raw=87006; 21-123-Jarosinski-phosphoproteome-WT-2.raw=87886; 21-123-Jarosinski-phosphoproteome-WT-3.raw=68168; 21-123-Jarosinski-phosphoproteome-Mock-1.raw=97268; 21-123-Jarosinski-phosphoproteome-Mock-2.raw=77925; 21-123-Jarosinski-phosphoproteome-Mock-3.raw=99360",
+        "rejected": [
+          {
+            "source_id": "publication",
+            "value": "68k-88k MS2 spectra from the phospho-enriched fractions"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The per-run supplementary table is the more specific source and the SDRF follows it file by file, so the two mock phospho runs keep 97268 and 99360 even though the Results text's 68k-88k range excludes them. The unenriched range in the same sentence (105k-122k) does match the table, so only the phospho range is affected; the numbers must not later be 'corrected' toward the paper text."
+      }
+    },
+    {
+      "id": "factor-disease",
+      "location": "factor value[disease] rows 1-12",
+      "value": "Marek Disease (rows 1-6) / normal (rows 7-12)",
+      "source_ids": [
+        "publication",
+        "pride-record"
+      ],
+      "evidence": "The studied variable is infection with wild-type MDV versus mock infection: Methods (Animal experiments) infected fifteen chicks with 2,000 PFU of cell-associated virus and housed fifteen age-matched mock-infected chicks separately, and three replicates of each group were used for LC/MS-MS. The factor value repeats characteristics[disease] row by row, so the contrast is explicit rather than hidden in the source names.",
+      "locators": {
+        "publication": "Materials and methods > Animal experiments"
+      }
+    },
+    {
+      "id": "organism-virus",
+      "location": "characteristics[organism] (second column) rows 1-6 (WT-1 .. WT-3_phospho)",
+      "value": "Gallid alphaherpesvirus 2",
+      "source_ids": [
+        "pride-record",
+        "publication",
+        "ols"
+      ],
+      "evidence": "The WT samples come from birds infected with wild-type Marek's disease virus, and the search database holds the virus next to chicken ('Gallid alphaherpesvirus 2 (MDV) plus Gallus gallus (chicken host)'). The virus is written in a second organism column on the infected rows. OLS: NCBITaxon:10390 = Gallid alphaherpesvirus 2.",
+      "locators": {
+        "pride-record": "sample profile note and search settings",
+        "publication": "Materials and methods > Animal experiments"
+      }
+    },
+    {
+      "id": "organism-virus-mock",
+      "location": "characteristics[organism] (second column) rows 7-12 (Mock-1 .. Mock-3_phospho)",
+      "value": "not applicable",
+      "source_ids": [
+        "pride-record",
+        "publication"
+      ],
+      "evidence": "Sample profile: 'Mock samples were not infected with MDV'.",
+      "locators": {
+        "pride-record": "sample profile note"
+      }
+    },
+    {
+      "id": "infection-strain",
+      "location": "characteristics[infection strain] rows 1-6 (WT-1 .. WT-3_phospho)",
+      "value": "vCHPKwt/10HA",
+      "source_ids": [
+        "publication"
+      ],
+      "evidence": "Methods: 'For short-read and MS data, vCHPKwt/10HA was used in which a 3×Flag and 2×HA epitopes were inserted in-frame of MDV UL13 (CHPK) and US10 at their C-termini, respectively, in addition to expressing pUL47eGFP'.",
+      "locators": {
+        "publication": "Materials and methods > Animal experiments"
+      }
+    },
+    {
+      "id": "infection-strain-mock",
+      "location": "characteristics[infection strain] rows 7-12 (Mock-1 .. Mock-3_phospho)",
+      "value": "not applicable",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "Sample profile: 'Mock samples were not infected with MDV'.",
+      "locators": {
+        "pride-record": "sample profile note"
+      }
+    },
+    {
+      "id": "reduction",
+      "location": "comment[reduction reagent] rows 1-12",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+      "source_ids": [
+        "publication"
+      ],
+      "evidence": "Methods: 'lysed in a buffer containing 6 M guanidine HCl, ten mM tris(2-carboxyethyl)phosphine HCL, 40 mM 2-chloroacetamide, and 0.1% sodium deoxycholate and then boiled to promote reduction and alkylation of disulfide bonds'.",
+      "locators": {
+        "publication": "Materials and methods > Protein extraction, proteomics and phosphopeptide analyses"
+      }
+    },
+    {
+      "id": "alkylation",
+      "location": "comment[alkylation reagent] rows 1-12",
+      "value": "NT=Chloroacetamide (ClAA);AC=PRIDE:0000600",
+      "source_ids": [
+        "publication"
+      ],
+      "evidence": "Methods: 'lysed in a buffer containing 6 M guanidine HCl, ten mM tris(2-carboxyethyl)phosphine HCL, 40 mM 2-chloroacetamide, and 0.1% sodium deoxycholate and then boiled to promote reduction and alkylation of disulfide bonds'.",
+      "locators": {
+        "publication": "Materials and methods > Protein extraction, proteomics and phosphopeptide analyses"
+      }
+    },
+    {
+      "id": "modification-dioxidation",
+      "location": "comment[modification parameters] column 3 of 9, rows 1-12",
+      "value": "NT=Dioxidation;AC=UNIMOD:425;TA=M;MT=Variable",
+      "source_ids": [
+        "publication",
+        "pride-record"
+      ],
+      "evidence": "Methods, Byonic main search: 'Variable modifications included oxidation/dioxidation of methionine'. The settings summary of the record lists only 'Oxidation (M)'; the paper describes the search in more detail and is followed.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "publication",
+            "value": "oxidation/dioxidation of methionine"
+          },
+          {
+            "source_id": "pride-record",
+            "value": "Oxidation (M) only"
+          }
+        ],
+        "chosen": "NT=Dioxidation;AC=UNIMOD:425;TA=M;MT=Variable",
+        "rejected": [
+          {
+            "source_id": "pride-record",
+            "value": "Oxidation (M) only"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "The record summary is shorter, not contradictory."
+      }
+    }
+  ],
+  "limitations": [
+    "comment[instrument]: the PRIDE dropdown value Q Exactive HF-X agrees with the Methods, but the RAW header could not confirm it independently - the instrument model string was not found in the HTTP range-read prefix (first 3 MB, and the file is 2.5 GB) of 21-123-Jarosinski-global-proteome-WT-1.raw, and downloading whole RAW files was out of scope. The instrument therefore rests on two agreeing sources, not three.",
+    "comment[collision energy] 30 NCE and comment[dissociation method] come from the instrument method of two RAW files only (21-123-Jarosinski-phosphoproteome-Mock-2.raw and 21-123-Jarosinski-global-proteome-Mock-1.raw, read by the pipeline prefill). All 12 runs are assumed to use that one method; the other 10 RAW headers were not read.",
+    "The manuscript describes a second, additional proteogenomic search (Comet v2019.01 rev.5, MS-GF+, Percolator; 7 ppm precursor, Comet fragment_bin_tol 0.02, N-terminal methionine excision). It is not represented in comment[precursor/fragment mass tolerance] or comment[modification parameters], which follow the Byonic main search that produced the deposited mzid files. Cutoff/missed-cleavage settings are not SDRF columns for this template.",
+    "No deposited search-parameter export exists for this dataset (the jPOST record holds only a prose search-settings summary, and the deposited mzIdentML files carry no AnalysisProtocolCollection - checked at three byte offsets in 21-123-Jarosinski-phospho Mock 2.mzid), so modification and tolerance values rest on the record's search-settings summary plus the manuscript.",
+    "characteristics[disease]/factor value[disease]: the value is the ontology label NCIT:C84884 'Marek Disease' (MeSH:D008380), not the possessive colloquial \"Marek's disease\" which resolves in no accepted ontology. OLS4 lookup 2026-10-26 (https://www.ebi.ac.uk/ols4/api/search?q=Marek%20Disease&ontology=ncit) returns NCIT:C84884 'Marek Disease', an exact label; the earlier manifest statement that NCIT holds no such term was wrong (that query had been restricted to mondo,efo,mesh) and is corrected here. After the change `sdrf-tools check` is CLEAN (18 of 18 terms verified, exit=0) and `parse_sdrf validate-sdrf` no longer warns about the term. The value is written bare, without AC=NCIT:C84884, because TERMS.tsv's ontology list for disease is MONDO/EFO/DOID/PATO (no NCIT) and `sdrf-tools check` reports NT=Marek Disease;AC=NCIT:C84884 as 'Wrong ontology' even though the sample-metadata 2.0.0 template validator does accept ncit - a tool/spec inconsistency, not a defect of the value.",
+    "`sdrf-tools reconcile` reports BLOCKER disease_on_control_runs: \"12 of 12 run names mark a control arm, but every row asserts 'Marek Disease' [21-123-Jarosinski-global-proteome-WT-1]\" (exit=1). This is a false positive: the run-name pattern reads the token 'WT' (and 'Mock') as a control arm, but here 'WT' is the wild-type MDV strain vCHPKwt/10HA, i.e. the infected arm, and only 'Mock' is the uninfected arm. characteristics[disease] is 'normal' on the six mock rows and 'Marek Disease' only on the six WT rows, so no project-level diagnosis is broadcast onto controls; S1 Table and the paper both have three infected and three mock replicates.",
+    "The organism template 'vertebrates' (v1.1.0) is available to `sdrf-tools contract/build` but was not applied: it makes characteristics[developmental stage] required and expects per-sample sex and age, none of which the deposit or the paper gives per sample (the chickens are described only as an infected and a mock-infected cohort). ms-proteomics@2.0.0 (which pulls base and sample-metadata at 2.0.0) carries every sample property that is evidenced.",
+    "Global-proteome and phosphoproteome runs of the same chicken are given distinct source names (e.g. WT-1 and WT-1_phospho, the labels of S1 Table) because SDRF row identity cannot hold two sample preparations of one source. characteristics[biological replicate] keeps the animal identity: WT-1 and WT-1_phospho are both replicate 1.",
+    "comment[technical replicate] is not written: no source describes reinjections or repeated injections of the same peptide mixture, and a placeholder 1 is not allowed.",
+    "The community-repository check of an existing annotation (Step 0.5) could not be completed: the GitHub API answered 403 (rate limit) and no existing SDRF for PXD040077 was available locally; the request already decides 'reannotate'.",
+    "Bird age is not written: the paper gives the age at infection (three days) and feather sampling from 14 days after infection, but not the age at which the skin used for proteomics was taken."
+  ],
+  "unavailable": [
+    {
+      "location": "https://api.github.com/repos/bigbio/sdrf-annotated-datasets (existing-annotation audit, Step 0.5)",
+      "reason": "rate-limited",
+      "http_status": 403,
+      "attempts": 1,
+      "columns": [
+        "comment[sdrf version]"
+      ],
+      "fallback": "none - request states 'reannotate'"
+    },
+    {
+      "location": "sdrf-tools curated PXD040077 (prefetched evidence/curated.txt)",
+      "reason": "rate-limited",
+      "http_status": 403,
+      "attempts": 1,
+      "fallback": "PRIDE/jPOST record, manuscript and S1/S7 Tables read instead"
+    },
+    {
+      "location": "https://journals.plos.org/plospathogens/article/file?id=10.1371/journal.ppat.1011204&type=supplementary",
+      "reason": "not-found",
+      "http_status": 404,
+      "attempts": 1,
+      "columns": [
+        "comment[number of MS1 spectra]",
+        "comment[number of MS2 spectra]"
+      ],
+      "fallback": "supp-table-s1",
+      "note": "The PLOS supplementary link returned 404; the same supplementary package was obtained from the Europe PMC supplementaryFiles endpoint of PMC10284419."
+    },
+    {
+      "location": "openpyxl (xlsx reader) in the task image",
+      "reason": "other",
+      "attempts": 1,
+      "columns": [
+        "comment[number of MS1 spectra]",
+        "comment[number of MS2 spectra]"
+      ],
+      "fallback": "a minimal stdlib zipfile/XML dump of the two xlsx sheets",
+      "note": "openpyxl is not installed and pip is unavailable; the S1 Table cells were read with a small read-only xlsx dumper (scratchpad/PXD040077/xlsx_dump.py)."
+    }
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[collision energy]",
+      "reason": "30 NCE is read from the instrument method of two of the 12 RAW files (21-123-Jarosinski-phosphoproteome-Mock-2.raw and 21-123-Jarosinski-global-proteome-Mock-1.raw); whether every run used exactly that energy was not verified, and the remaining ten RAW files are ~1.8 GB each, above the 524288000-byte download limit of this task.",
+      "candidate_sources": [
+        "the instrument method of the remaining 10 deposited RAW files (https://storage.jpostdb.org/JPST001952/)"
+      ],
+      "status": "open"
+    },
+    {
+      "column": "characteristics[enrichment process]",
+      "reason": "The phospho-enriched runs carry EFO:0010806 'enrichment of phosphorylated protein', a child of EFO:0009090 'enrichment process' that the template accepts; EFO has no 'phosphopeptide enrichment' label, and the Fe-IMAC chemistry is a protocol detail with no dedicated column. The deposition states the same process ('with and without Fe-IMAC enrichment').",
+      "candidate_sources": [
+        "pride-record",
+        "publication"
+      ],
+      "status": "resolved",
+      "resolution": "Settled as annotated: the EFO term names the compared preparation on all 12 rows and `sdrf-tools rules` finds no organism-part or label problem. No value changed."
+    },
+    {
+      "column": "factor value[disease]",
+      "reason": "The mock arm is 'normal' (PATO:0000461) and the infected arm 'Marek Disease' (NCIT:C84884); the variable compared is MDV infection versus mock infection.",
+      "candidate_sources": [
+        "publication",
+        "pride-record"
+      ],
+      "status": "resolved",
+      "resolution": "Confirmed by the external review's design check (6 rows per arm, factor mirrors the characteristic row by row, enrichment balanced across arms). An infection/pathogen factor instead of disease is possible but the deposit's own disease field names MDV infection, so the column was kept."
+    }
+  ]
+}

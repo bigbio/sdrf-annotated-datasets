@@ -1,0 +1,645 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD052135.sdrf.tsv",
+  "artifact_sha256": "08b318dd7be2b6c9022115f322f6886ed44960f9761f9143c4e50433c898841c",
+  "dataset": "PXD052135",
+  "sources": [
+    {
+      "id": "jpost_record",
+      "kind": "repository",
+      "location": "https://repository.jpostdb.org/xml/JPST003102.1.xml (local copy evidence/pride.json)"
+    },
+    {
+      "id": "jpost_profiles",
+      "kind": "repository",
+      "location": "evidence/jpost_profiles.tsv (per-file profiles of the same jPOST record, sampleProcessingProtocol/dataProcessingProtocol)"
+    },
+    {
+      "id": "files_json",
+      "kind": "repository",
+      "location": "evidence/files.json (deposited file list of JPST003102/PXD052135)"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "https://europepmc.org/article/MED/40246839 (PMC12006300, DOI 10.1038/s41467-025-58538-3; local text evidence/manuscript.txt)"
+    },
+    {
+      "id": "supp_info",
+      "kind": "supplementary",
+      "location": "evidence/supplement/41467_2025_58538_MOESM1_ESM.pdf (Supplementary Information, Nature Communications 16:3401)"
+    },
+    {
+      "id": "supp_data",
+      "kind": "supplementary",
+      "location": "evidence/supplement/41467_2025_58538_MOESM3_ESM.xlsx (Supplementary Data 1-5; sheet 'Supplementary Data 2' = TurboID-MS protein table)"
+    },
+    {
+      "id": "deposited_result",
+      "kind": "search-output",
+      "location": "evidence/220423_Hirabayashi_PDZD8_TurboID_Tama_FusionIT.xlsx (Proteome Discoverer 2.5 protein export deposited with the record; sheet 'Proteins', 998 data rows)"
+    },
+    {
+      "id": "raw_header",
+      "kind": "raw-file",
+      "location": "https://storage.jpostdb.org/JPST003102/164_Hirabayashi_1_H1_WT1_PDZD8_B_6hr_Tamavidin_FusionIT.raw (range read of the first 8,000,001 bytes + prefill raw-header read of 164_*.raw and 174_*.raw; see evidence/raw_header_notes.txt)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "https://www.cellosaurus.org/CVCL_0030 (read with `sdrf-tools cellline lookup HeLa`)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics/README.adoc and spec/sdrf-proteomics/sdrf-templates/templates.yaml (SDRF-Proteomics 2.0.0)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "EBI OLS4 via `sdrf-tools ols` (NCBITaxon:9606, UBERON:0000002, CL:0000066, DOID:2893, MS:1002416, MS:1001251, MS:1000422, MS:1000291, MS:1002038, PRIDE:0000627, PRIDE:0000609, PRIDE:0000600, UNIMOD:1/3/4/35)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-6",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "jpost_record",
+        "cellosaurus",
+        "manuscript"
+      ],
+      "evidence": "The jPOST record lists organisms 'Homo sapiens (Human)' (NEWT:9606); Cellosaurus gives HeLa organism Homo sapiens; the manuscript Methods use HeLa cells throughout.",
+      "locators": {
+        "jpost_record": "pride.json:organisms[0]",
+        "cellosaurus": "Cellosaurus CVCL_0030: Species Homo sapiens",
+        "manuscript": "Methods > Sample preparation and LC-MS/MS for PDZD8-TurboID KI HeLa cells, evidence/manuscript.txt line 173"
+      }
+    },
+    {
+      "id": "organism_part",
+      "location": "characteristics[organism part] rows 1-6",
+      "value": "uterine cervix",
+      "source_ids": [
+        "cellosaurus",
+        "jpost_record",
+        "ols"
+      ],
+      "evidence": "The sample is a HeLa cell line, so the organism part is its tissue of origin: Cellosaurus records the derived-from site as 'Cervix' (UBERON:0000002, uterine cervix). The deposit's organismParts field says 'HeLa cell' (BTO:0000567), which is a cell-line name, not an organ part; it was rejected.",
+      "locators": {
+        "cellosaurus": "Cellosaurus CVCL_0030: Derived from site -> Cervix (UBERON:0000002)",
+        "jpost_record": "pride.json:organismParts[0] = HeLa cell (BTO:0000567)",
+        "ols": "UBERON:0000002 uterine cervix"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "cellosaurus",
+            "value": "uterine cervix",
+            "locator": "Cellosaurus CVCL_0030, derived from site: Cervix"
+          },
+          {
+            "source_id": "jpost_record",
+            "value": "HeLa cell",
+            "locator": "pride.json:organismParts[0]"
+          }
+        ],
+        "chosen": "uterine cervix",
+        "rejected": [
+          {
+            "source_id": "jpost_record",
+            "value": "HeLa cell"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The PRIDE/jPOST organismParts dropdown holds the cell-line name 'HeLa cell' (BTO:0000567). For a cell line the organism part is the tissue of origin, which Cellosaurus (CVCL_0030) gives as Cervix (UBERON:0000002)."
+      }
+    },
+    {
+      "id": "cell_type",
+      "location": "characteristics[cell type] rows 1-6",
+      "value": "epithelial cell",
+      "source_ids": [
+        "jpost_record",
+        "cellosaurus",
+        "ols"
+      ],
+      "evidence": "The jPOST sample profile states 'cell type: epithelial cell'; Cellosaurus records cell type 'epithelial'.",
+      "locators": {
+        "jpost_record": "pride.json:sampleProcessingProtocol sample profiles (HeLa cells / PDZD8-TurboID knock-in HeLa cells): 'cell type: epithelial cell'",
+        "cellosaurus": "Cellosaurus CVCL_0030: Cell type epithelial",
+        "ols": "CL:0000066 epithelial cell"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-6",
+      "value": "cervix carcinoma",
+      "source_ids": [
+        "jpost_record",
+        "cellosaurus",
+        "ols"
+      ],
+      "evidence": "The jPOST record lists the disease 'cervix carcinoma' (DOID:2893) for both sample profiles; Cellosaurus gives the same donor disease as Human papillomavirus-related cervical adenocarcinoma.",
+      "locators": {
+        "jpost_record": "pride.json:diseases[0] = cervix carcinoma (DOID:2893)",
+        "cellosaurus": "Cellosaurus CVCL_0030: Disease Human papillomavirus-related cervical adenocarcinoma",
+        "ols": "DOID:2893 cervix carcinoma"
+      }
+    },
+    {
+      "id": "material_type",
+      "location": "characteristics[material type] rows 1-6",
+      "value": "cell line",
+      "source_ids": [
+        "jpost_record",
+        "manuscript"
+      ],
+      "evidence": "Both sample profiles are HeLa cell lines ('HeLa cells' and 'PDZD8-TurboID knock-in HeLa cells'); the manuscript describes a CRISPR-Cas9 knock-in HeLa cell line.",
+      "locators": {
+        "jpost_record": "pride.json:sampleProcessingProtocol sample profile titles",
+        "manuscript": "Results > Identification of FKBP8 as a binding partner of PDZD8 (evidence/manuscript.txt line 193)"
+      }
+    },
+    {
+      "id": "cell_line",
+      "location": "characteristics[cell line] rows 1-6",
+      "value": "HeLa",
+      "source_ids": [
+        "jpost_record",
+        "manuscript",
+        "cellosaurus"
+      ],
+      "evidence": "Both deposited sample profiles are HeLa cells; the manuscript states 'we established a PDZD8-TurboID KI HeLa cell line using CRISPR-Cas9 knock-in technology'.",
+      "locators": {
+        "jpost_record": "pride.json:sampleProcessingProtocol sample profiles: 'HeLa cells', 'PDZD8-TurboID knock-in HeLa cells'",
+        "manuscript": "evidence/manuscript.txt line 193",
+        "cellosaurus": "Cellosaurus CVCL_0030 HeLa"
+      }
+    },
+    {
+      "id": "cellosaurus_identity",
+      "location": "characteristics[cellosaurus accession] and characteristics[cellosaurus name] rows 1-6",
+      "value": "CVCL_0030 / HeLa",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "`sdrf-tools cellline lookup HeLa` returns 'Cellosaurus: HeLa (CVCL_0030)' (exact match, confidence 1.00).",
+      "locators": {
+        "cellosaurus": "https://www.cellosaurus.org/CVCL_0030"
+      }
+    },
+    {
+      "id": "age",
+      "location": "characteristics[age] rows 1-6",
+      "value": "30Y",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus gives the HeLa donor age as 30Y6M (female). The column pattern is {Number}{Unit} with one unit, so the donor age is written as 30Y (year precision); the exact Cellosaurus value is 30Y6M.",
+      "locators": {
+        "cellosaurus": "Cellosaurus CVCL_0030: Age 30Y6M"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-6",
+      "value": "female",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus gives the HeLa donor sex as Female.",
+      "locators": {
+        "cellosaurus": "Cellosaurus CVCL_0030: Sex Female"
+      }
+    },
+    {
+      "id": "culture_medium",
+      "location": "characteristics[culture medium] rows 1-6",
+      "value": "Dulbecco's Modified Eagle Medium",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "Manuscript Methods: 'NIH3T3 cells, Neuro2a cells, HeLa cells, and MEFs were maintained with Dulbecco's Modified Eagle Medium (DMEM, Sigma-Aldrich, catalog No.'. parse_sdrf asked for the NCIT label (DMEM is an exact synonym of NCIT:C185409).",
+      "locators": {
+        "manuscript": "Methods > Cell culture and plasmid transfection, evidence/manuscript.txt line 106"
+      }
+    },
+    {
+      "id": "sample_type",
+      "location": "characteristics[sample type] rows 1-6",
+      "value": "study sample",
+      "source_ids": [
+        "jpost_record"
+      ],
+      "evidence": "The deposit declares two study sample profiles (HeLa cells; PDZD8-TurboID knock-in HeLa cells) and designates no control, calibration, blank, single-cell, multiplex or environmental sample class, so the default 'study sample' applies.",
+      "locators": {
+        "jpost_record": "pride.json:sampleProcessingProtocol sample profiles"
+      }
+    },
+    {
+      "id": "biological_replicate",
+      "location": "characteristics[biological replicate] rows 1-6",
+      "value": "1, 2, 3 (per genotype)",
+      "source_ids": [
+        "supp_data",
+        "manuscript",
+        "deposited_result"
+      ],
+      "evidence": "Supplementary Data 2 lists three KI (F2, F6, F10) and three WT (F1, F5, F9) normalized abundances per protein and a log2 fold change KI/WT, i.e. three biological replicates per genotype; the manuscript figure legend states 'The volcano plot represents three biological replicates'. The deposited Proteome Discoverer export shows the same three-plus-three design (columns 'Abundances (Normalized): F2/F6/F10: Sample, KI' and 'F1/F5/F9: Sample, WT'). Replicate numbers were assigned in run-number order within each genotype (129/164/172 for WT, 131/166/174 for KI) because no file-level replicate map is deposited.",
+      "locators": {
+        "supp_data": "sheet 'Supplementary Data 2', row 2 header columns F..K",
+        "manuscript": "Fig. 2 legend, evidence/manuscript.txt line 192",
+        "deposited_result": "sheet 'Proteins', row 1, columns T..AC"
+      }
+    },
+    {
+      "id": "genotype_wt",
+      "location": "characteristics[genotype] and factor value[genotype] rows 1-3",
+      "value": "wild type",
+      "source_ids": [
+        "jpost_profiles",
+        "files_json",
+        "deposited_result",
+        "supp_data"
+      ],
+      "evidence": "The three WT runs carry the name token '1_H1_WT1' and the jPOST profile assigns them sample S0000003935 'HeLa cells'; the deposited result labels the matching abundance columns 'Sample, WT' and computes the ratio (KI)/(WT); Supplementary Data 2 computes log2 fold change (KI/WT) over the WT columns F1, F5, F9.",
+      "locators": {
+        "jpost_profiles": "rows for 129_/164_/172_Hirabayashi_1_H1_WT1_*.raw, column sample = HeLa cells",
+        "files_json": "files[] entries 129_, 164_, 172_",
+        "deposited_result": "sheet 'Proteins' row 1: 'Abundance Ratio: (KI) / (WT)' and 'Abundances (Normalized): F1/F5/F9: Sample, WT'",
+        "supp_data": "sheet 'Supplementary Data 2' row 2: 'Log2 (fold change(KI/WT))'"
+      }
+    },
+    {
+      "id": "genotype_ki",
+      "location": "characteristics[genotype] and factor value[genotype] rows 4-6",
+      "value": "PDZD8-TurboID knock-in",
+      "source_ids": [
+        "jpost_profiles",
+        "manuscript",
+        "deposited_result"
+      ],
+      "evidence": "The three KI runs carry the name token '2_KI1_PDZD8_TurboID' and the jPOST profile assigns them sample S0000006494 'PDZD8-TurboID knock-in HeLa cells'; the manuscript describes this CRISPR-Cas9 knock-in line treated with 50 uM biotin for 6 h; the deposited result labels the matching columns 'Sample, KI'.",
+      "locators": {
+        "jpost_profiles": "rows for 131_/166_/174_Hirabayashi_2_KI1_PDZD8_TurboID_*.raw, column sample = PDZD8-TurboID knock-in HeLa cells",
+        "manuscript": "Methods, evidence/manuscript.txt line 173",
+        "deposited_result": "sheet 'Proteins' row 1: 'Abundances (Normalized): F2/F6/F10: Sample, KI'"
+      }
+    },
+    {
+      "id": "data_file",
+      "location": "comment[data file] and assay name rows 1-6",
+      "value": "the six deposited .raw names",
+      "source_ids": [
+        "files_json",
+        "jpost_record"
+      ],
+      "evidence": "The SDRF names exactly the six raw files of the deposit (three WT, three KI) as listed in the file list; the assay name is the file stem assigned by `sdrf-tools build`.",
+      "locators": {
+        "files_json": "files[] (6 .raw entries)",
+        "jpost_record": "the same names in the jPOST file profiles"
+      }
+    },
+    {
+      "id": "technology_type",
+      "location": "technology type rows 1-6",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "manuscript",
+        "spec"
+      ],
+      "evidence": "The study analysed the peptides by LC-MS/MS on an Orbitrap Fusion; `sdrf-tools build` writes the technology type of the ms-proteomics template.",
+      "locators": {
+        "manuscript": "Methods, evidence/manuscript.txt line 173",
+        "spec": "templates.yaml ms-proteomics@2.0.0"
+      }
+    },
+    {
+      "id": "sdrf_version",
+      "location": "comment[sdrf version] rows 1-6",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "SDRF-Proteomics specification 2.0.0 (`:spec-version:` of spec/sdrf-proteomics/README.adoc); the core templates base, sample-metadata and ms-proteomics are pinned to their latest version 2.0.0, human and cell-lines keep their released versions 1.1.0.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc; spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+      }
+    },
+    {
+      "id": "sdrf_template",
+      "location": "comment[sdrf template] rows 1-6",
+      "value": "base v2.0.0; sample-metadata v2.0.0; ms-proteomics v2.0.0; human v1.1.0; cell-lines v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The templates were passed to `sdrf-tools build` and are written by it: base@2.0.0, sample-metadata@2.0.0, ms-proteomics@2.0.0 (DDA MS proteomics), human@1.1.0 (Homo sapiens) and cell-lines@1.1.0 (HeLa).",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml (latest versions)"
+      }
+    },
+    {
+      "id": "annotation_tool",
+      "location": "comment[sdrf annotation tool] rows 1-6",
+      "value": "NT=sdrf-agentic-annotator;VV=v0.1.0dev",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Name and version of the tool that wrote the table, as recorded in the column.",
+      "locators": {
+        "spec": "installed package metadata: sdrf-skills-tools 0.1.0"
+      }
+    },
+    {
+      "id": "acquisition_method",
+      "location": "comment[proteomics data acquisition method] rows 1-6",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "manuscript",
+        "jpost_record"
+      ],
+      "evidence": "Manuscript Methods: 'The mass spectrometer was operated in data-dependent acquisition mode with a maximum duty cycle of 3 s'; the record's MS profile states 'acquisition: DDA-high res.' for all 6 file profiles.",
+      "locators": {
+        "manuscript": "Methods, evidence/manuscript.txt line 173",
+        "jpost_record": "pride.json:dataProcessingProtocol 'MS profile: title: Fusion-LFQ ... acquisition: DDA-high res. [6 file profiles]'"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-6",
+      "value": "NT=Orbitrap Fusion;AC=MS:1002416",
+      "source_ids": [
+        "jpost_record",
+        "manuscript",
+        "raw_header"
+      ],
+      "evidence": "All three sources agree: the jPOST record lists instrument 'Orbitrap Fusion' (MS:1002416); the Methods say 'LC-MS/MS analysis of the resultant peptides was performed on an EASY-nLC 1200 UHPLC connected to an Orbitrap Fusion mass spectrometer'; the deposited RAW file embeds the XCalibur method 'Orbitrap HCD - Low Load (less than 500 ng)' and the run names carry the token 'FusionIT'. No disagreement to record.",
+      "locators": {
+        "jpost_record": "pride.json:instruments[0]; dataProcessingProtocol 'MS profile: ... instrument: Orbitrap Fusion'",
+        "manuscript": "Methods, evidence/manuscript.txt line 173",
+        "raw_header": "164_Hirabayashi_1_H1_WT1_PDZD8_B_6hr_Tamavidin_FusionIT.raw, bytes 0-8,000,000: embedded method name; evidence/raw_header_notes.txt"
+      }
+    },
+    {
+      "id": "cleavage_agent",
+      "location": "comment[cleavage agent details] rows 1-6",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "jpost_record",
+        "manuscript"
+      ],
+      "evidence": "The record's project description: 'the protein solutions were diluted 5-fold ... and digested with 13 ug of trypsin (Pierce) at 37 C overnight'; the digest profile names 'Trypsin-Thermo' with enzyme 'Trypsin' for all 6 file profiles. Single enzyme, no co-digestion. The Methods repeat: 'digested with 13 ug of trypsin (Pierce) at 37 C overnight'.",
+      "locators": {
+        "jpost_record": "pride.json:projectDescription; sampleProcessingProtocol 'Digested with Trypsin. Digest profile: title: Trypsin-Thermo'",
+        "manuscript": "Methods, evidence/manuscript.txt line 173"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-6",
+      "value": "NT=label free sample;AC=MS:1002038",
+      "source_ids": [
+        "jpost_record",
+        "manuscript",
+        "deposited_result"
+      ],
+      "evidence": "The record's quantification method is 'Precursor ion label free' with plex '-'; the MS profile states 'purpose: Relative quantification; quantification: Precursor ion label free'; no TMT/iTRAQ/SILAC reagent is named anywhere in the record, the Methods or the deposited result file, and the deposited result quantifies each sample separately (three WT and three KI abundance columns).",
+      "locators": {
+        "jpost_record": "pride.json:quantificationMethods[0]; dataProcessingProtocol 'MS profile: Fusion-LFQ ... plex: -'",
+        "manuscript": "Methods: 'label-free precursor ion quantification'",
+        "deposited_result": "sheet 'Proteins' row 1: separate abundance columns F1/F5/F9 and F2/F6/F10"
+      }
+    },
+    {
+      "id": "fraction_identifier",
+      "location": "comment[fraction identifier] rows 1-6",
+      "value": "1",
+      "source_ids": [
+        "jpost_record"
+      ],
+      "evidence": "Each of the six raw files is one unfractionated injection of one sample: the record's 'Fractionation profile: title: Tamavidin 2-REV purificaion; subcellular: Whole; peptide: Tamavidin 2-REV purification' describes an enrichment, not peptide fractionation, and no file set repeats a sample over fractions.",
+      "locators": {
+        "jpost_record": "pride.json:sampleProcessingProtocol fractionation profile [6 file profiles]"
+      }
+    },
+    {
+      "id": "dissociation_method",
+      "location": "comment[dissociation method] rows 1-6",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw_header",
+        "manuscript",
+        "jpost_record"
+      ],
+      "evidence": "The instrument method embedded in the deposited RAW files 164_Hirabayashi_1_H1_WT1_PDZD8_B_6hr_Tamavidin_FusionIT.raw and 174_Hirabayashi_2_KI1_PDZD8_TurboID_B_6hr_Tamavidin_FusionIT.raw gives 'ActivationType = HCD' (prefill basis 'raw', confidence high, ambiguous false) -> beam-type collision-induced dissociation MS:1000422. The Methods agree: 'HCD MS/MS spectra were acquired in the linear ion trap ... normalized collision energy of 30'. The publication names no other activation method.",
+      "locators": {
+        "raw_header": "PXD052135.prefill.json dissociation_method (basis raw, files 164 and 174); evidence/raw_header_notes.txt",
+        "manuscript": "Methods, evidence/manuscript.txt line 173",
+        "jpost_record": "pride.json:dataProcessingProtocol 'MS profile: Fusion-LFQ'"
+      }
+    },
+    {
+      "id": "collision_energy",
+      "location": "comment[collision energy] rows 1-6",
+      "value": "30 NCE",
+      "source_ids": [
+        "manuscript",
+        "jpost_record"
+      ],
+      "evidence": "Methods: 'HCD MS/MS spectra were acquired in the linear ion trap with an AGC target of 1e4, an isolation window of 1.6 m/z, a maximum injection time of 200 ms, and a normalized collision energy of 30'; the record's project description repeats the same sentence.",
+      "locators": {
+        "manuscript": "Methods, evidence/manuscript.txt line 173",
+        "jpost_record": "pride.json:projectDescription"
+      }
+    },
+    {
+      "id": "precursor_tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-6",
+      "value": "10 ppm",
+      "source_ids": [
+        "jpost_record",
+        "manuscript"
+      ],
+      "evidence": "The submitter's data processing protocol states the Sequest HT search used '(ii) precursor mass tolerance of 10 ppm'; the Methods sentence is identical: 'precursor mass tolerance of 10 ppm'.",
+      "locators": {
+        "jpost_record": "pride.json:projectDescription, search parameters (ii)",
+        "manuscript": "Methods, evidence/manuscript.txt line 173"
+      }
+    },
+    {
+      "id": "fragment_tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-6",
+      "value": "0.6 Da",
+      "source_ids": [
+        "jpost_record",
+        "manuscript"
+      ],
+      "evidence": "The submitter's data processing protocol states the Sequest HT search used '(iii) fragment mass tolerance of 0.6 Da'; the Methods sentence is identical: 'fragment mass tolerance of 0.6 Da'. Kept separate from the precursor tolerance (10 ppm).",
+      "locators": {
+        "jpost_record": "pride.json:projectDescription, search parameters (iii)",
+        "manuscript": "Methods, evidence/manuscript.txt line 173"
+      }
+    },
+    {
+      "id": "reduction_reagent",
+      "location": "comment[reduction reagent] rows 1-6",
+      "value": "NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609",
+      "source_ids": [
+        "jpost_record",
+        "manuscript"
+      ],
+      "evidence": "The record's project description: cells were 'lysed in 6 M guanidine-HCl containing 100 mM HEPES-NaOH (pH7.5), 10 mM TCEP, and 40 mM chloroacetamide'; the Methods repeat '10 mM TCEP'.",
+      "locators": {
+        "jpost_record": "pride.json:projectDescription",
+        "manuscript": "Methods, evidence/manuscript.txt line 173"
+      }
+    },
+    {
+      "id": "alkylation_reagent",
+      "location": "comment[alkylation reagent] rows 1-6",
+      "value": "NT=Chloroacetamide (ClAA);AC=PRIDE:0000600",
+      "source_ids": [
+        "jpost_record",
+        "manuscript"
+      ],
+      "evidence": "The record's project description and the Methods both state lysis/alkylation with '40 mM chloroacetamide'; the resulting cysteine modification searched by the submitter is carbamidomethyl (fixed).",
+      "locators": {
+        "jpost_record": "pride.json:projectDescription",
+        "manuscript": "Methods, evidence/manuscript.txt line 173"
+      }
+    },
+    {
+      "id": "mod_carbamidomethyl",
+      "location": "comment[modification parameters] (fixed, Cys) rows 1-6",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "jpost_record",
+        "manuscript"
+      ],
+      "evidence": "Record: 'carbamidomethylation of cysteine as a fixed modification' and digest profile 'fixed: Carbamidomethyl (C)'; Methods: '(iv) carbamidomethylation of cysteine as a fixed modification'.",
+      "locators": {
+        "jpost_record": "pride.json:projectDescription (iv); identifiedPTMStrings[0]; sampleProcessingProtocol digest profile",
+        "manuscript": "Methods, evidence/manuscript.txt line 173"
+      }
+    },
+    {
+      "id": "mod_acetyl",
+      "location": "comment[modification parameters] (variable, protein N-term) rows 1-6",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "jpost_record",
+        "manuscript"
+      ],
+      "evidence": "Record: '(v) acetylation of the protein N-terminus, oxidation of methionine, and biotinylation of lysine as variable modifications' and digest profile 'variable: Acetyl (Protein N-term), Biotin (K), Oxidation (M)'; Methods give the same list. Acetylation is a protein N-terminal position, so it is written in PP, not TA.",
+      "locators": {
+        "jpost_record": "pride.json:projectDescription (v); identifiedPTMStrings[1]; digest profile",
+        "manuscript": "Methods, evidence/manuscript.txt line 173"
+      }
+    },
+    {
+      "id": "mod_oxidation",
+      "location": "comment[modification parameters] (variable, Met) rows 1-6",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "jpost_record",
+        "manuscript"
+      ],
+      "evidence": "Record: 'oxidation of methionine ... as variable modifications'; digest profile 'variable: ... Oxidation (M)'; Methods: same sentence.",
+      "locators": {
+        "jpost_record": "pride.json:projectDescription (v); identifiedPTMStrings[3]; digest profile",
+        "manuscript": "Methods, evidence/manuscript.txt line 173"
+      }
+    },
+    {
+      "id": "mod_biotin",
+      "location": "comment[modification parameters] (variable, Lys) rows 1-6",
+      "value": "NT=Biotin;AC=UNIMOD:3;TA=K;MT=Variable",
+      "source_ids": [
+        "jpost_record",
+        "manuscript",
+        "deposited_result"
+      ],
+      "evidence": "Record: 'biotinylation of lysine as variable modification' (identifiedPTMStrings 'Biotin (K)'); digest profile 'variable: ... Biotin (K)'; Methods give the same list. The modification is Unimod Biotin (UNIMOD:3), the biotin-lysine adduct left by TurboID proximity labelling; the deposited PD export lists e.g. 'Biotin [K161; K711]' in its Modifications column.",
+      "locators": {
+        "jpost_record": "pride.json:projectDescription (v); identifiedPTMStrings[2]; digest profile",
+        "manuscript": "Methods, evidence/manuscript.txt line 173",
+        "deposited_result": "sheet 'Proteins', column 'Modifications' (e.g. row 2: 'Biotin [K161; K711]')"
+      }
+    },
+    {
+      "id": "ms2_mass_analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-6",
+      "value": "NT=linear ion trap;AC=MS:1000291",
+      "source_ids": [
+        "manuscript",
+        "jpost_record"
+      ],
+      "evidence": "Methods: 'HCD MS/MS spectra were acquired in the linear ion trap with an AGC target of 1e4, an isolation window of 1.6 m/z, a maximum injection time of 200 ms'; the record's project description repeats the sentence, and the run names carry the token 'FusionIT' (Fusion ion trap).",
+      "locators": {
+        "manuscript": "Methods, evidence/manuscript.txt line 173",
+        "jpost_record": "pride.json:projectDescription"
+      }
+    },
+    {
+      "id": "enrichment-process",
+      "location": "characteristics[enrichment process] rows 1-6",
+      "value": "proximity-dependent biotin identification",
+      "source_ids": [
+        "jpost_record",
+        "jpost_profiles"
+      ],
+      "evidence": "Title: 'Proximity biotinylation of PDZD8-TurboID KI HeLa cells'; fractionation profile: 'Tamavidin 2-REV purification'."
+    }
+  ],
+  "limitations": [
+    "comment[technical replicate] is omitted: the three runs per genotype are biological replicates (Supplementary Data 2, PD export), and no re-injection/technical replicate is documented.",
+    "The deposit maps raw files only to two samples (S0000003935 HeLa cells, S0000006494 PDZD8-TurboID knock-in HeLa cells) and neither the record nor the supplement gives a file-level replicate index; biological replicate numbers 1-3 were assigned in run-number order within each genotype (WT 129/164/172, KI 131/166/174).",
+    "The RAW header was read only by range reads (first 8,000,001 bytes and two 5,000,001-byte windows) because each deposited raw file is 428-589 MB; the instrument is confirmed by the embedded XCalibur method name 'Orbitrap HCD - Low Load', the run-name token 'FusionIT', the Methods and the record, but the scan-event text 'ActivationType = HCD' recorded by the prefetch (basis raw) was not re-read in those windows.",
+    "The submitter's processing paragraph states the search database was 'restricted to Mus musculus' although the samples are human HeLa cells; this is an inconsistency in the deposit that no SDRF column records.",
+    "characteristics[age] is written as 30Y because the column pattern takes a single unit; Cellosaurus gives the HeLa donor age as 30Y6M.",
+    "`sdrf-tools curated PXD052135` could not be run again (prefetch output evidence/curated.txt: 'curated lookup failed: HTTP Error 403: rate limit exceeded'), and the GitHub API rate limit prevented the Step 0.5 audit of an existing community SDRF; the request already decided 'reannotate'.",
+    "The manuscript's TurboID HeLa Methods paragraph does not mention the wild-type arm, so the control arm was taken from the deposit itself (file-name tokens H1_WT1 vs KI1, the two jPOST sample profiles and the (KI)/(WT) ratio in the deposited Proteome Discoverer export)."
+  ],
+  "unavailable": [
+    {
+      "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12006300/curated (sdrf-tools curated output)",
+      "reason": "rate-limited",
+      "http_status": 403,
+      "attempts": 1,
+      "columns": [],
+      "fallback": "jpost_record",
+      "note": "Prefetch recorded 'curated lookup failed: HTTP Error 403: rate limit exceeded' in evidence/curated.txt; the record and the publication were read directly instead."
+    },
+    {
+      "location": "https://api.github.com/search/code?q=PXD052135+repo:bigbio/sdrf-annotated-datasets",
+      "reason": "rate-limited",
+      "http_status": 403,
+      "attempts": 2,
+      "columns": [],
+      "fallback": "files_json",
+      "note": "Step 0.5 audit of a possible existing community SDRF could not be completed (GitHub API rate limit); the request states 'Existing annotation: reannotate', so the annotation was rebuilt from the deposit."
+    }
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "Which raw file is replicate 1, 2 or 3 of its genotype is not stated by the deposit; the replicate index was assigned in run-number order (WT 129/164/172, KI 131/166/174).",
+      "candidate_sources": [
+        "deposited_result (Proteome Discoverer export file-id to raw-file map, not exported)",
+        "jpost_profiles",
+        "supp_data"
+      ]
+    },
+    {
+      "column": "characteristics[cell type]",
+      "reason": "Both sources describe the HeLa line generically as epithelial; the epithelial cell term is the line's Cellosaurus cell type, not a per-sample measurement.",
+      "candidate_sources": [
+        "cellosaurus",
+        "jpost_record"
+      ]
+    }
+  ]
+}

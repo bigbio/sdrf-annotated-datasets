@@ -12,6 +12,23 @@
       "id": "uberon-UBERON_0000014",
       "kind": "ontology",
       "location": "http://purl.obolibrary.org/obo/UBERON_0000014"
+    },
+    {
+      "id": "pride-summary",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/11/PXD013923/summary.txt",
+      "sha256": "f20d49066968df4cec724fb037673c3a5db9d442cad02dbd8be26d5002cf40a4"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "PMC6659682 (doi:10.1038/s41598-019-47245-x; Santini et al. Sci Rep 2019, cited by PRIDE PXD013923)",
+      "sha256": "9612f0a521d240cf3693a7a931b8785c3a1264439ab3546c0c972a1f2c0fa6cf"
+    },
+    {
+      "id": "pride-project",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD013923"
     }
   ],
   "claims": [
@@ -24,7 +41,71 @@
         "uberon-UBERON_0000014"
       ],
       "evidence": "Tissue of origin skin (UBERON:0000014) of the cell line of these rows. A-375 (CVCL_0132): database value; Cellosaurus in situ site is the term or below it."
+    },
+    {
+      "id": "silac-experiment-map",
+      "location": "source name, all 372 rows",
+      "value": "<MaxQuant experiment>_<light|medium|heavy>_<phospho|proteome>",
+      "source_ids": [
+        "pride-summary",
+        "paper"
+      ],
+      "evidence": "summary.txt assigns every one of the 124 raw files to one of 10 MaxQuant experiments (RAF1, RAF3, RAF4, MEK1, MEK3, MEK4, ERK1, ERK1b, ERK3, ERK5; P files fractions 1-6, S files fractions 7-13). Each experiment is one 1:1:1 SILAC mix: light = DMSO vehicle, medium = super-SILAC mix, heavy = drug. So each label of each experiment is a distinct cell population and gets its own source; the published 'Sample N' sources each covered all three labels (DMSO, super-SILAC and drug) of one run set. Proteome and phospho keep separate sources as in the published file (characteristics[enrichment process] differs).",
+      "locators": {
+        "pride-summary": "columns 'Raw file', 'Experiment', 'Fraction'",
+        "paper": "Results, global phosphoproteomic analysis: ‘light’-labeled cells ... treated with a vehicle control (DMSO), ‘medium’ ... a ‘super-SILAC’ mix ..., ‘heavy’-labeled ... drug treated cells; mixed in a 1:1:1 ratio for each SILAC experiment"
+      }
+    },
+    {
+      "id": "biolrep-triplicate",
+      "location": "characteristics[biological replicate], all rows",
+      "value": "heavy: 1..3 within each inhibitor (RAF1/3/4, MEK1/3/4, ERK1/3/5 -> 1/2/3); light DMSO: 1..9 (one control per experiment, in the order RAF1, RAF3, RAF4, MEK1, MEK3, MEK4, ERK1, ERK3, ERK5)",
+      "source_ids": [
+        "paper",
+        "pride-summary"
+      ],
+      "evidence": "Paper: samples analysed 'in biological triplicate' and 'Each treatment condition was repeated in triplicate with an associated DMSO control'. summary.txt shows exactly three experiments per inhibitor. Each experiment has its own DMSO control culture, so the nine light channels are independent samples of the one DMSO group. (SILAC medium rows are encoded as pooled; see the separate claim.)",
+      "locators": {
+        "paper": "Results ('in biological triplicate'); Methods, Cell culture ('Each treatment condition was repeated in triplicate with an associated DMSO control')",
+        "pride-summary": "Experiment column"
+      }
+    },
+    {
+      "id": "techrep-erk1b",
+      "location": "comment[technical replicate], rows of the 7 files 20131116_CCs_EV_A375_ERKi_30min_S*_1311*.raw",
+      "value": "2 (all other rows 1)",
+      "source_ids": [
+        "pride-summary"
+      ],
+      "evidence": "summary.txt puts the 7 timestamp-suffixed ERKi phospho files in experiment ERK1b with the same fractions 7-13 as the 7 ERK1 phospho files of the same name stem: a second injection of the same ERK1 phospho fractions, i.e. technical replicate 2 of the ERK1 sources. Removes the 21 duplicate (source, biorep, techrep, fraction, label) coordinates.",
+      "locators": {
+        "pride-summary": "rows 20131116_CCs_EV_A375_ERKi_30min_S01_131121210011 ... S015_131123012154, Experiment = ERK1b"
+      }
+    },
+    {
+      "id": "treatment-erk3-proteome",
+      "location": "characteristics[treatment] / factor value[treatment], SILAC light and SILAC medium rows of 20140214_KMJ_CCS_ERKi_V3_30min_P02..P06.raw",
+      "value": "light: none / control; medium: control / ERK inhibitor SCH772984",
+      "source_ids": [
+        "paper",
+        "pride-summary"
+      ],
+      "evidence": "The label scheme is fixed for every SILAC experiment (light = DMSO, medium = super-SILAC, heavy = drug). The published file gave light and medium of ERK3 P02-P06 the drug treatment (none / ERK inhibitor), unlike P01 and the seven S files of the same experiment ERK3 and every other experiment; restored to the encoding used everywhere else.",
+      "locators": {
+        "paper": "Results, SILAC label description",
+        "pride-summary": "20140214_KMJ_CCS_ERKi_V3_30min_P01..P06 all Experiment = ERK3"
+      }
+    },
+    {
+      "location": "characteristics[biological replicate] rows 2,5,8,11,14,17,20,23,26,29,32,35,38,41,44,47,50,53,56,59,62,65,68,71,74,77,80,83,86,89,92,95,98,101,104,107,110,113,116,119,122,125,128,131,134,137,140,143,146,149,152,155,158,161,164,167,170,173,176,179,182,185,188,191,194,197,200,203,206,209,212,215,218,221,224,227,230,233,236,239,242,245,248,251,254,257,260,263,266,269,272,275,278,281,284,287,290,293,296,299,302,305,308,311,314,317,320,323,326,329,332,335,338,341,344,347,350,353,356,359,362,365,368,371",
+      "value": "pooled",
+      "source_ids": [
+        "paper",
+        "pride-summary"
+      ],
+      "evidence": "The SILAC medium channel is a reference: the paper describes it as \"a 'super-SILAC' mix of cells from all treatment conditions\", and PRIDE says this channel \"was not utilized for further analysis\". It is not a drug-specific condition grown in triplicate, so biological replicate is pooled (allowed by the spec) rather than 1-3 per inhibitor.",
+      "id": "biolrep-medium-pooled"
     }
   ],
-  "artifact_sha256": "5d558fc55de0fe0e3c149da89aa5fb1c5b4a17df2c1873e2529d46c23dadabc6"
+  "artifact_sha256": "c9df45f6993c6343f29930ef8573ee7890b176cbfc71a040438894ff6d5e4003"
 }

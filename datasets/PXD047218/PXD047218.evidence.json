@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD047218.sdrf.tsv",
+  "artifact_sha256": "213b3781cd022aa5c878f1490f3b15f588b8dda7869d224ff5daa7a320a42d4b",
+  "dataset": "PXD047218",
+  "sources": [
+    {"id": "pride", "kind": "repository", "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD047218 (title 'Uncovering the mechanisms responsible for intravenous paracetamol-induced hypotension'; doi:10.1016/J.PHRS.2024.107540)"},
+    {"id": "files", "kind": "repository", "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD047218/files/all (one RAW archive AllRawFiles.zip, 11945920328 bytes; DIA-NN reports; Sample_overview.xlsx; community SDRF)"},
+    {"id": "published", "kind": "data-repository", "location": "https://github.com/bigbio/sdrf-annotated-datasets/blob/main/datasets/PXD047218/PXD047218.sdrf.tsv", "sha256": "56edd80089df3c824397c7dbf7ae3906ff6c2c2868083c839f62fb190bf89641"},
+    {"id": "community-sdrf", "kind": "data-repository", "location": "ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2025/05/PXD047218/PXD047218_community_annotated.sdrf.tsv", "sha256": "56edd80089df3c824397c7dbf7ae3906ff6c2c2868083c839f62fb190bf89641"},
+    {"id": "zip-cd", "kind": "raw-file", "location": "ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2025/05/PXD047218/AllRawFiles.zip, last 200000 bytes (HTTP range 11945720328-11945920327) holding the ZIP64 end record and central directory", "sha256": "ee21b242f7fc1af562cbd76c217ba7170370dd1804e79b864c9c1479f635d527"},
+    {"id": "overview", "kind": "supplementary", "location": "ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2025/05/PXD047218/Sample_overview.xlsx", "sha256": "9257d7c89e9706a2e7f8fcf50e4e7e9a2c296a15ee43487cc1381babf6adbbd8"},
+    {"id": "diann-log", "kind": "search-output", "location": "ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2025/05/PXD047218/report.log.txt", "sha256": "7ccb5f60a4560bfd6d9de2619ab52c28dea212666df19a238187e2384ae75e2c"},
+    {"id": "precedent", "kind": "data-repository", "location": "BigBio main datasets/PXD040205/PXD040205.sdrf.tsv and datasets/PXD052902/PXD052902-DIA.sdrf.tsv: timsTOF runs deposited inside one bundle zip are encoded as comment[data file] = <run>.d with comment[file uri] = the bundle zip URL"}
+  ],
+  "claims": [
+    {
+      "id": "data-file-per-run",
+      "location": "comment[data file], all 24 rows",
+      "value": "<assay name>.d (e.g. J31_GD1_1_13803.d), one distinct Bruker .d run per row",
+      "source_ids": ["zip-cd", "overview", "diann-log", "files"],
+      "evidence": "The published file gave every row comment[data file] = AllRawFiles.zip, so 24 distinct label-free injections (technical replicate 1 and 2 of 12 samples) shared one data file. AllRawFiles.zip is the only RAW deposit; its central directory (616 entries) has exactly 24 top-level folders J31_GD1_1_13803.d ... J312_GE4_1_13832.d, identical to the 24 published assay names + '.d'. Sample_overview.xlsx column 'raw file name' lists the same 24 .d names, and the DIA-NN command line in report.log.txt searches the same 24 --f <name>.d inputs. The set of new data-file values equals both lists exactly."
+    },
+    {
+      "id": "file-uri-bundle",
+      "location": "comment[file uri] (new column after comment[data file]), all 24 rows",
+      "value": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/05/PXD047218/AllRawFiles.zip",
+      "source_ids": ["files", "zip-cd", "precedent"],
+      "evidence": "PRIDE lists AllRawFiles.zip (fileCategory RAW) under ftp.pride.ebi.ac.uk/pride/data/archive/2025/05/PXD047218/; every .d run named in comment[data file] is inside it. Keeps the download location the published file carried in comment[data file], as in merged BigBio PXD040205 and PXD052902-DIA."
+    },
+    {
+      "id": "treatment-characteristic",
+      "location": "characteristics[paracetamol treatment] (new column before assay name), all 24 rows",
+      "value": "0 mM or 10 mM, equal to factor value[paracetamol treatment] on each row",
+      "source_ids": ["overview", "pride"],
+      "evidence": "Sample_overview.xlsx column 'Paracetamol treatment mM (24h)' gives 0 mM or 10 mM for each raw file; all 24 rows match the published factor value. PRIDE sample protocol: 'Protein was isolated from 0 and 10 mM APAP treated (24 h) HCAEC'. Added so the factor mirrors a sample property (audit finding factor_without_matching_column)."
+    },
+    {
+      "id": "unchanged-design",
+      "location": "source name, characteristics[biological replicate], comment[technical replicate], factor value[paracetamol treatment]",
+      "value": "unchanged from the published file",
+      "source_ids": ["overview", "published"],
+      "evidence": "Sample_overview.xlsx 'Dublicate' numbers 1-12 pair the two injections of each sample; published PXD047218-Sample-N covers exactly the two raw files with Dublicate N (no shifted rows), and technical replicate 1/2 is the duplicate injection of one label-free sample. Each .d run is a single label-free injection, so the technical-replicate rule for multiplexed RAWs does not apply once data files are per run."
+    },
+    {
+      "id": "mods-searched",
+      "location": "comment[modification parameters]",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed only (unchanged)",
+      "source_ids": ["diann-log", "pride"],
+      "evidence": "DIA-NN command uses --unimod4 only; log: 'Cysteine carbamidomethylation enabled as a fixed modification'; PRIDE data protocol: 'max number of variable modifications = 0'. --met-excision is an in-silico digest option, not a modification."
+    }
+  ],
+  "limitations": [
+    "Only the ZIP central directory was read (no .d payloads downloaded); run identity rests on folder names inside the archive, matching Sample_overview.xlsx and the DIA-NN log.",
+    "Source names remain generic PXD047218-Sample-N; no deposited sample labels other than raw-file names and 'Dublicate' numbers exist, so they were not renamed.",
+    "The 24 h exposure time is not encoded as a separate column; it was not part of the flagged defect.",
+    "The paper (Pharmacol Res 2024) was not opened; design claims rest on PRIDE protocol text and the deposited workbook."
+  ]
+}

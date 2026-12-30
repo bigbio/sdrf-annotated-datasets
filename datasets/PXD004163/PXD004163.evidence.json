@@ -7,6 +7,41 @@
       "id": "sdrf-templates-ms-proteomics-2.0.0",
       "kind": "specification",
       "location": "https://github.com/bigbio/sdrf-templates/tree/main/ms-proteomics/2.0.0"
+    },
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD004163 (local scratchpad/PXD004163/src/pride_project.json and scratchpad/PXD004163/evidence/pride.json; accession PXD004163, title 'Proteomics of U1810 cells upon treatment with microRNAs with an AAGUGC seed motif.')"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD004163/files/all (local scratchpad/PXD004163/src/pride_files.json; 144 .raw = 72 IPG3-10 fr01..fr72 + 72 IPG37-49 fr01..fr72, plus 144 .mzid Yan_miR_IPG3-10_frNN / Yan_miR_IPG37-49_frNN and 144 mzML)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "Zhou Y et al. 2016 Oncogene, doi:10.1038/onc.2016.242, PMID 27477696, PMC5311252 (Europe PMC full text; local scratchpad/PXD004163/evidence/manuscript.txt). Data availability names PXD004163."
+    },
+    {
+      "id": "raw-header",
+      "kind": "raw-file",
+      "location": "sdrf-tools raw-header on https://ftp.pride.ebi.ac.uk/pride/data/archive/2016/06/PXD004163/Yan_miR_FASP_20140828_TMT10_200ugIPG3-10_7of15ul_fr01.raw (local scratchpad/PXD004163/src/raw_header.txt)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "database",
+      "location": "https://api.cellosaurus.org/search/cell-line?q=id:U-1810 (local scratchpad/PXD004163/src/cvcl.json): CVCL_D054 U-1810, synonym U1810"
+    },
+    {
+      "id": "published-sdrf",
+      "kind": "repository",
+      "location": "bigbio/sdrf-annotated-datasets main datasets/PXD004163/PXD004163.sdrf.tsv sha256 4c7bd4baea796b41cbc93de333c91cb477243d80c79153817856e20d83b51193 (local scratchpad/PXD004163/published/PXD004163.sdrf.tsv)"
+    },
+    {
+      "id": "pride-terms",
+      "kind": "ontology",
+      "location": "OLS: PRIDE:0000566 'High-resolution isoelectric focusing (HiRIEF)'; MS:1000422 'beam-type collision-induced dissociation' (synonym HCD); UNIMOD:737 TMT6plex; MS:1002010 'TMT quantitation analysis'"
     }
   ],
   "claims": [
@@ -18,7 +53,121 @@
         "sdrf-templates-ms-proteomics-2.0.0"
       ],
       "evidence": "The current add-on templates extend sample-metadata and ms-proteomics 2.0.0; the SDRF declares spec version v2.0.0 and ms-proteomics v2.0.0. Other templates keep their declared versions."
+    },
+    {
+      "id": "runs-144",
+      "location": "comment[data file], assay name, all 1440 rows",
+      "value": "144 runs x 10 TMT channels",
+      "source_ids": [
+        "pride-files",
+        "pride",
+        "paper"
+      ],
+      "evidence": "files/all lists 144 .raw files: Yan_miR_FASP_20140828_TMT10_200ugIPG3-10_7of15ul_fr01..fr72.raw and Yan_miR_FASP_20140828_TMT10_200ugIPG37-49_7of15ul_fr01..fr72.raw, each with a matching .mzid. PRIDE sampleProcessingProtocol: 'two sample aliquots were subjected to HiRIEF separation ... resulting in 2x72 fractions'. The published SDRF annotated only 34 of them. One TMT10 pool -> every run carries all 10 channels. Assay name = run file stem (multiplexed channels of one run share an assay name)."
+    },
+    {
+      "id": "channel-map",
+      "location": "source name, characteristics[biological replicate], characteristics[treatment], factor value[treatment], comment[label], all rows",
+      "value": "126 siCtrl 1; 127N miR-191-5p 2; 127C miR-372-3p 1; 128N miR-519c-3p 1; 128C siCtrl 2; 129N miR-372-3p 2; 129C miR-519c-3p 2; 130N siCtrl 3; 130C miR-191-5p 1; 131 miR-372-3p 3",
+      "source_ids": [
+        "pride",
+        "published-sdrf"
+      ],
+      "evidence": "PRIDE sampleProcessingProtocol: 'TMT channel to sample map as follows: 126 - siCtrl A, 127N - miR 191 B, 127C - miR 372 A, 128N - miR 519c A, 128C - siCtrl B, 129N - miR372 B, 129C - miR 519c B, 130N - siCtrl C, 130C - miR 191 A, 131 - miR 372 C'; replicate letters A/B/C = biological replicate 1/2/3. Treatment names from the same record: 'non-targeting control siRNA, or (ii) miR-372-3p mimic, or (iii) miR-191-5p mimic, or (iv) miR-519c-3p mimic'. The published SDRF already used exactly this map (source names and values kept unchanged; build script asserts the match). Both strips were run with aliquots of the same pool, so the map is identical for every run."
+    },
+    {
+      "id": "label-1",
+      "location": "comment[label], all rows",
+      "value": "TMT126 ... TMT131",
+      "source_ids": [
+        "pride",
+        "paper",
+        "pride-terms"
+      ],
+      "evidence": "TMT-10plex (paper: 'individually labeled with tandem mass tag (TMT)-10plex isobaric label reagents'). The published value 'NT=TMT 10-plex;AC=MS:1002010;CN=<ch>' pairs a plex name with MS:1002010, which OLS labels 'TMT quantitation analysis' (sdrf-tools check: label mismatch on all 340 rows), and is not a single-channel label; replaced by the spec single-channel form TMT<channel>, channel unchanged."
+    },
+    {
+      "id": "fraction-identifier-1",
+      "location": "comment[fraction identifier], all rows",
+      "value": "pH 3-10 strip: well NN (1-72); pH 3.7-4.9 strip: 72+NN (73-144)",
+      "source_ids": [
+        "paper",
+        "pride",
+        "pride-files"
+      ],
+      "evidence": "Paper Methods: each 200 ug labeled peptide pool aliquot was focused on a pH 3-10 strip and a pH 3.7-4.9 strip; 'a well-former with 72 wells was applied onto each strip ... transferred the 72 fractions into a microtiter plate'. File names carry the well as frNN and the strip as IPG3-10 / IPG37-49. The two strips are separate IEF fractionations of the same TMT-labelled peptides, so well numbers repeat across strips (published file: fractions 38, 47, 57 on both strips -> 30 duplicate (source, biological replicate, technical replicate, fraction, label) coordinates). Offsetting the narrow strip by 72 keeps fraction identifiers distinct within the experiment; the well remains recoverable from the identifier (id-72) and from the file name. Same convention as BigBio PXD061758."
+    },
+    {
+      "id": "fractionation-1",
+      "location": "comment[fractionation method], comment[fractionation ph range], all rows",
+      "value": "NT=High-resolution isoelectric focusing (HiRIEF);AC=PRIDE:0000566; 3-10 / 3.7-4.9",
+      "source_ids": [
+        "pride",
+        "paper",
+        "pride-files",
+        "pride-terms"
+      ],
+      "evidence": "PRIDE: 'subjected to HiRIEF separation using GE Healthcare IPG strip of pI range 3-10 and an IPG strip of pI range 3.7-4.9'; paper: 'high-resolution isoelectric focusing-liquid chromatography-mass spectrometry (HiRIEF-LC-MS)'. pH range per run from the file name token IPG3-10 -> 3-10, IPG37-49 -> 3.7-4.9 (values identical to the published factor value[HiRIEF pH range]). The pH range is a run-level fractionation property applied to the same pooled sample, not an experimental factor, so it moves from factor value[] to a comment."
+    },
+    {
+      "id": "treatment-factor",
+      "location": "characteristics[treatment], factor value[treatment], all rows",
+      "value": "siCtrl | miR-191-5p mimic | miR-372-3p mimic | miR-519c-3p mimic",
+      "source_ids": [
+        "pride",
+        "paper",
+        "published-sdrf"
+      ],
+      "evidence": "Values unchanged from the published factor value[microRNA treatment]. Paper: transfected with 10 nM miR-372-3p mimic or 10 nM AllStar neg. control siRNA (siCtrl). Column renamed to the spec term treatment (EFO:0000727, lowercase) and mirrored by characteristics[treatment] so the factor reflects a sample property."
+    },
+    {
+      "id": "mods-tmt",
+      "location": "comment[modification parameters], all rows",
+      "value": "Carbamidomethyl C fixed; TMT6plex K fixed; TMT6plex N-term fixed; Oxidation M variable",
+      "source_ids": [
+        "pride",
+        "paper",
+        "pride-terms"
+      ],
+      "evidence": "PRIDE dataProcessingProtocol and paper: 'Fixed modifications were TMT-10plex on lysines and N-termini, and carbamidomethylation on cysteine residues, a variable modification was used for oxidation on methionine residues.' TMT10plex reagents carry the Unimod TMT6plex mass (UNIMOD:737). The published file lacked both TMT modifications."
+    },
+    {
+      "id": "ms-params",
+      "location": "comment[instrument], comment[dissociation method], comment[collision energy], comment[precursor mass tolerance], all rows",
+      "value": "Q Exactive; HCD (MS:1000422); 30% NCE; 10 ppm",
+      "source_ids": [
+        "pride",
+        "raw-header",
+        "pride-terms"
+      ],
+      "evidence": "raw-header of IPG3-10 fr01: instrument 'Q Exactive', collision energy 30, original path D:\\Rui\\Data\\Yan_miR_FASP_20140828_TMT10_200ugIPG3-10_7of15ul_fr01.raw. PRIDE: 'higher energy collision dissociation (HCD) at 30% normalized collision energy'; 'MSGF+ settings included precursor mass tolerance of 10ppm'. Fragment tolerance not stated, column omitted."
+    },
+    {
+      "id": "cell-line-1",
+      "location": "characteristics[cell line], characteristics[organism], characteristics[organism part], characteristics[disease]",
+      "value": "U1810; Homo sapiens; lung; non-small cell lung carcinoma (unchanged)",
+      "source_ids": [
+        "cellosaurus",
+        "paper",
+        "published-sdrf"
+      ],
+      "evidence": "Unchanged from the published SDRF. Cellosaurus CVCL_D054 'U-1810' lists U1810 as a synonym (human, lung large cell carcinoma, a non-small cell lung cancer; derived from a metastatic pleural effusion). Paper: 'NSCLC cell lines U1810 ...'. sdrf-tools check flags U1810 only because the bundled curated cell-line table lacks it."
+    },
+    {
+      "id": "protocol-1",
+      "location": "comment[technical replicate], comment[proteomics data acquisition method], comment[cleavage agent details], all rows",
+      "value": "1; NT=Data-dependent acquisition;AC=PRIDE:0000627; NT=Trypsin;AC=MS:1001251 (unchanged)",
+      "source_ids": [
+        "pride",
+        "paper",
+        "published-sdrf"
+      ],
+      "evidence": "Unchanged from the published SDRF. PRIDE: 'data-dependent MS/MS (35,000 resolution) on the top 5 ions'; paper: 'Protein extracts were digested using trypsin ... filter-aided sample preparation'. Each HiRIEF fraction was injected once ('For each LC-MS run of a HiRIEF fraction ... injected 7 ul'), one file per fraction, so technical replicate 1 throughout."
     }
   ],
-  "artifact_sha256": "4c7bd4baea796b41cbc93de333c91cb477243d80c79153817856e20d83b51193"
+  "artifact_sha256": "d5a413f5c62814bb4db44e446fce70eb1cc22aaf6e26810eea29ee675c2ebfb0",
+  "limitations": [
+    "Only one RAW header (IPG3-10 fr01) could be read; the IPG37-49 fr72 fetch was refused by the FTP host. Instrument for the narrow strip rests on PRIDE (Q-Exactive for the whole project) and the shared file naming/method.",
+    "Published characteristics (organism part 'lung', disease 'non-small cell lung carcinoma', source names) were kept as published; Cellosaurus gives the more specific 'lung large cell carcinoma' and a pleural-effusion origin, not applied in this update."
+  ]
 }

@@ -60,6 +60,7 @@ that is not complete and cannot be unpacked in the normal way.
 | PXD012794 | 1: `P3536_CIS24hrG_1_2_1_1_01_9811.d.zip` (`PXD012794-Sample-26`) | 29 | Nothing, if the archive is unpacked from its local headers. Usual zip programs refuse it, and then one of three replicates of the CIS-/-, G-CSF, 24 h group is lost | The file ends after the last member, and the zip central directory is missing. All members that were unpacked have a correct CRC. The size of `analysis.baf` in its data descriptor agrees with `BAFSize` in `analysis.sqlite` (5,922,294,315 bytes, modulo 2^32); the CRC of this member was not checked. The deposited MaxQuant search used the run |
 | PXD041595 | 1: `esf4_0486_siHUWE1-969_Slot1-10_1_672.d.zip` (`PXD041595-Sample-10`) | 20 | One of three runs with the HUWE1 siRNA 969 | The archive is cut off. It has the size of 2,893,708,928 bytes that PRIDE lists, but no zip central directory. `analysis.tdf` is complete. The method folder and the end of `analysis.tdf_bin` are missing. The deposited DIA-NN table has 88,299 precursors for this run, so the search used an intact file |
 | PXD065294 (`PXD065294-SILAC.sdrf.tsv`) | 1: `Dejauwne_JSRe0254_19_D-9hr_LysC_Prot_rep2_5-8-2025_16-00-14_6108.mzML` (`PXD065294-SILAC-Sample-3`) | 34 | The first 586 spectra (index 0 to 585) of one of three runs of this sample. The later spectra are present, but a normal mzML reader stops at the start | Bytes 0 to 5,349 hold an mzML header with an empty spectrum list and closing tags. After that, all parts that were read hold only zero bytes, up to byte 59,492,699, where the data start with spectrum index 586. The file has 5,360,891,752 bytes and a complete index at the end |
+| PXD009910 | 43: all `180201_MD_HDAC_HDDDDA_*.raw.zip` except `..._0min_C.raw.zip` and `..._QC_1b.raw.zip`. `..._QC_1b` opens, but the run is empty (lock mass data only) | 1 (`180201_MD_HDAC_HDDDDA_0min_C.raw.zip`, `PXD009910-Sample-11`) | The peak data of the full time series and of the QC runs. The three deposited Mascot peak lists (`F007775.mgf` to `F007777.mgf`) still have selected MS/MS spectra of most runs | 34 archives are cut off: they have the size that PRIDE lists, but no zip central directory. In 9 archives (`0min_B`, `15min_C`, `15min_D`, `30min_A`, `30min_D`, `1h_D`, `2h_C`, `4h_D`, `QC_8`) the central directory is present, but some peak data members do not start at their listed position; 5 of them have 4.6 to 5.8 MB of surplus bytes |
 
 How this was checked: the first 4 kB and eight 16 kB blocks spread over each `.raw` file
 were read over HTTP from the PRIDE FTP mirror, for all 48 runs of PXD054693 and all 9 runs
@@ -83,6 +84,8 @@ directories of the other 20 archives were read and are complete. The other archi
 For PXD065294, the first 3 MB and other parts of the damaged file were read over HTTP, and the start of
 the data was found with a binary search. For all 35 files, blocks at 2, 25, 50, 75 and 95 % of the file hold
 normal data, and the end of the file is complete. The files were not read in full.
+For PXD009910, the last 70 kB of all 45 archives and the start of the members listed in the 11 zip
+directories were read over HTTP. The peak data were not unpacked and no CRC was calculated.
 
 Resolution: the submitters re-deposit the damaged files. Until then these runs cannot be
 reprocessed.
@@ -122,11 +125,13 @@ pipeline should skip only these runs.
 | Dataset | Runs without spectra | Intact runs of the project | What is lost | Evidence |
 |---|---|---|---|---|
 | PXD019357 | 7: `sajict_L140618_SW_T1.wiff` to `_T3.wiff`, `sajict_L140618_SW_Fp1.wiff` to `_Fp3.wiff` (`PXD019357-DIA.sdrf.tsv`), `sajict_L140618_IDA_mix.wiff` (`PXD019357-DDA.sdrf.tsv`) | 89 (`.zip` files) | The complete intratumor test: three total and three depleted extracts of one tumor, and their mix | The PRIDE file list has no `.wiff.scan` file. The seven `.wiff` files have 6.9 to 8.6 MB. The `.zip` files of the other runs hold a `.wiff` and a `.wiff.scan` file |
+| PXD008464 | 24, all runs: `<tissue>_<n>_2ug_002_SWATH_3rd.wiff` (`PXD008464-DIA.sdrf.tsv`) and `<tissue>_<n>_8ug_002_DDA_3rd.wiff` (`PXD008464-DDA.sdrf.tsv`) | 0 | The spectra of the complete project: ear, tassel, embryo and root of maize, three replicates each. The deposited ProteinPilot `.group.xml` files and the Skyline reports `Peptides.csv` and `Transitions.csv` stay usable | The PRIDE file list and the FTP folder have no `.wiff.scan` file. The 12 SWATH `.wiff` files have 7.4 MB each, and the 12 library `.wiff` files have 16.9 to 18.0 MB |
 
 How this was checked: the complete PRIDE file list was read. All 96 `.wiff` files were read
-over HTTP from the PRIDE FTP mirror. The spectra files of the other runs were not read in full.
+over HTTP from the PRIDE FTP mirror. The spectra files of the other runs were not read in full. For PXD008464, the
+PRIDE file list and the FTP folder were read, and all 24 `.wiff` files were opened.
 
-Resolution: the submitters deposit the seven `.wiff.scan` files.
+Resolution: the submitters deposit the missing `.wiff.scan` files.
 
 ## Critical: run without MS2 spectra
 

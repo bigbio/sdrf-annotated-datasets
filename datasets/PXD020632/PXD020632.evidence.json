@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "artifact": "PXD020632.sdrf.tsv",
+  "artifact": "datasets/PXD020632/PXD020632.sdrf.tsv",
   "artifact_sha256": "07b0ec5933f0175eba9d5d623e6ae111aebdb311ebca118c43f27116db984b6e",
   "dataset": "PXD020632",
   "sources": [
@@ -411,16 +411,17 @@
           }
         ],
         "chosen": "10 ppm",
+        "rule": "search",
+        "status": "unresolved",
+        "note": "The value goes against the source order (deposited search output first). Fact against the higher source: the identifications in the same mzid files do not fit a 5 ppm window. |experimental - calculated|/calculated m/z over all 4321 SpectrumIdentificationItems exceeds 5 ppm for 70 of them, in each of the six files (7, 12, 18, 9, 11 and 13), maximum 9.89 ppm, none above 10 ppm. The mzid files are Scaffold exports of Mascot searches; no Mascot parameter file is deposited, so the question stays open.",
         "rejected": [
           {
             "source_id": "mzid1",
             "value": "5 ppm"
           }
-        ],
-        "rule": "search",
-        "status": "resolved",
-        "note": "Departs from the search-output-first order: A 5 ppm window could not have returned these matches. Computed (experimental - calculated)/calculated m/z over all SpectrumIdentificationItems of the six mzid files: 70 of 4321 exceed 5 ppm, maximum 9.9 ppm, none above 10 ppm."
-      }
+        ]
+      },
+      "id": "precursor-tolerance"
     },
     {
       "location": "comment[fragment mass tolerance] rows 1-6",
@@ -435,7 +436,7 @@
         "mzid5",
         "mzid6"
       ],
-      "evidence": "Methods and PRIDE data processing protocol state 0.02 Da; the mzid tolerance block states 0.01 Da. The 0.01 Da comes from the same mzid tolerance block whose precursor value is refuted by its own identifications, so it is not trusted. Fragment errors were not independently checked.",
+      "evidence": "Methods and PRIDE data processing protocol state 0.02 Da; the mzid tolerance block states 0.01 Da. The precursor value of the same block (5 ppm) is contradicted by the identifications in the same files (70 of 4321 beyond 5 ppm, maximum 9.89 ppm), so the block is not taken as proof of the settings used. The fragment errors themselves were not checked.",
       "conflict": {
         "observations": [
           {
@@ -459,9 +460,10 @@
           }
         ],
         "rule": "search",
-        "status": "resolved",
-        "note": "Departs from the search-output-first order: The 0.01 Da comes from the same mzid tolerance block whose precursor value is refuted by its own identifications, so it is not trusted. Fragment errors were not independently checked."
-      }
+        "status": "unresolved",
+        "note": "The value goes against the source order (deposited search output first). Fact against the higher source: the 0.01 Da stands in the same mzid tolerance block as the 5 ppm precursor window, which the identifications of all six files contradict (see the precursor tolerance claim). This does not prove 0.02 Da; the Mascot parameters would settle it."
+      },
+      "id": "fragment-tolerance"
     },
     {
       "location": "comment[modification parameters] rows 1-6",
@@ -483,9 +485,54 @@
       "source_ids": [
         "mzid4",
         "mzid5",
-        "mzid6"
+        "mzid6",
+        "paper",
+        "pride"
       ],
-      "evidence": "The three size-exclusion mzid files also searched Biotin (K; peptide N-term, MS:1001189). The paper does not mention it. Rows 1-3 hold not applicable in these two positions."
+      "evidence": "The three size-exclusion mzid files also searched Biotin (K; peptide N-term, MS:1001189). The paper does not mention it. Rows 1-3 hold not applicable in these two positions.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "mzid4",
+            "locator": "ModificationParams",
+            "value": "Biotin (K; peptide N-term) variable"
+          },
+          {
+            "source_id": "mzid5",
+            "locator": "ModificationParams",
+            "value": "Biotin (K; peptide N-term) variable"
+          },
+          {
+            "source_id": "mzid6",
+            "locator": "ModificationParams",
+            "value": "Biotin (K; peptide N-term) variable"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, database search",
+            "value": "variable: deamidation (N, Q) and oxidation (M) only"
+          },
+          {
+            "source_id": "pride",
+            "locator": "dataProcessingProtocol",
+            "value": "variable: deamidation (N, Q) and oxidation (M) only"
+          }
+        ],
+        "chosen": "Biotin K and peptide N-term variable",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "variable: deamidation (N, Q) and oxidation (M) only"
+          },
+          {
+            "source_id": "pride",
+            "value": "variable: deamidation (N, Q) and oxidation (M) only"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved",
+        "note": "The deposited search output of the three size-exclusion runs outranks the paper for search settings."
+      }
     },
     {
       "location": "comment[acquisition date] rows 1-6",
@@ -498,7 +545,7 @@
         "raw5",
         "raw6"
       ],
-      "evidence": "File-creation timestamp in each Thermo raw header. File-name date prefixes (20181128, 20190625) differ and are not used."
+      "evidence": "Acquisition start timestamp in each Thermo raw header. File-name date prefixes (20181128, 20190625) differ and are not used. For row 4 (SizeexclusionProteomic13.5mL.raw) the header also holds an earlier file-information stamp on another day (2019-08-15 23:56:14); the acquisition started 2019-08-16 00:33:42. In the other five files both stamps fall on the same date."
     },
     {
       "location": "comment[sdrf version] rows 1-6",
@@ -527,7 +574,7 @@
   ],
   "limitations": [
     "Biological replicate is 1 per fraction: the paper does not say how many purifications were analyzed by MS, and no technical replicate column is given.",
-    "Tolerances are 10 ppm and 0.02 Da from the paper and PRIDE, not the 5 ppm and 0.01 Da of the mzid tolerance block: 70 of 4321 identifications exceed 5 ppm (maximum 9.9 ppm). The fragment tolerance was not independently checked.",
+    "comment[precursor mass tolerance] and comment[fragment mass tolerance] are open questions: 10 ppm and 0.02 Da come from the paper and PRIDE, while the tolerance block of the deposited mzid files says 5 ppm and 0.01 Da. 70 of 4321 identifications exceed 5 ppm (maximum 9.89 ppm), which speaks against that block; the fragment tolerance was not independently checked.",
     "No technical replicate column: one run per fraction is deposited and re-injection is not reported.",
     "The protein-level anion-exchange and size-exclusion steps are described in characteristics columns; comment[fractionation method] is not used because no peptide fractionation was done.",
     "Missed cleavages differ by search (1 in the anion-exchange mzid files, 2 in the size-exclusion ones; paper states 1); SDRF has no column for it.",
@@ -535,21 +582,22 @@
     "PRIDE lists Q Exactive; Q Exactive Plus taken from the raw headers and the paper.",
     "The installed sdrf-tools package lacks its organism-kinds table, so the curation rules were run from the sdrf-skills source checkout."
   ],
-  "blockers": [
+  "uncertainties": [
     {
-      "reason": "failed-review",
-      "detail": "Second independent review FAILED with one important finding in the evidence manifest: the fragment tolerance 0.02 Da goes against the 0.01 Da of the deposited mzIdentML but its conflict is marked resolved. No finding on the SDRF cells is blocking.",
-      "unblock": "Mark that conflict unresolved in the evidence manifest, then run a new independent review.",
-      "unblock_by": "curator"
+      "column": "comment[precursor mass tolerance]",
+      "reason": "Paper and PRIDE say 10 ppm, the mzid tolerance block says 5 ppm but its own identifications reach 9.89 ppm.",
+      "candidate_sources": [
+        "Mascot parameter section of the original searches",
+        "the authors"
+      ]
+    },
+    {
+      "column": "comment[fragment mass tolerance]",
+      "reason": "Paper and PRIDE say 0.02 Da, the mzid tolerance block says 0.01 Da; fragment errors were not checked.",
+      "candidate_sources": [
+        "Mascot parameter section of the original searches",
+        "the authors"
+      ]
     }
-  ],
-  "blocked_note": [
-    "# PXD020632: BLOCKED",
-    "",
-    "Reason: failed-review. The second independent review failed on one important finding in the evidence manifest (fragment tolerance conflict marked resolved; it should be unresolved). No blocking finding on the SDRF cells.",
-    "Unblock: mark the conflict unresolved in the evidence manifest and run a new independent review; then move the files to datasets/.",
-    "",
-    "The SDRF here is a draft. The review history is in PXD020632.provenance.json.",
-    ""
   ]
 }

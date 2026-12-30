@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "artifact": "sandbox/PXD049421/PXD049421.sdrf.tsv",
-  "artifact_sha256": "2184d63cc9f22de284bc4326d7d80bdf421b26c8d201b3b4db19aa8ff4ce5c54",
+  "artifact": "datasets/PXD049421/PXD049421.sdrf.tsv",
+  "artifact_sha256": "6004d7522cc2b9bc697f4bef7d7b22329cd16b8ac7e83c0d28c736a972aa5d3c",
   "dataset": "PXD049421",
   "sources": [
     {
@@ -70,6 +70,16 @@
       "id": "spec",
       "kind": "specification",
       "location": "https://github.com/bigbio/proteomics-sample-metadata"
+    },
+    {
+      "id": "wiff-350A",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/08/PXD049421/350A.wiff"
+    },
+    {
+      "id": "ref16",
+      "kind": "publication",
+      "location": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10279583/ (reference 16 of the paper, cited for the detailed MS method; another dataset)"
     }
   ],
   "claims": [
@@ -241,7 +251,7 @@
       "source_ids": [
         "paper"
       ],
-      "evidence": "High-fat diet from 8 weeks of age for 16 weeks, then euthanised: 8 + 16 = 24 weeks (derived)."
+      "evidence": "High-fat diet from 8 weeks of age for 16 weeks, then euthanised: 8 + 16 = 24 weeks (derived). The same paragraph says that the mice were injected with fraxiparine \"at the age of 6 months\" and then euthanised, which is slightly more (about 26 weeks)."
     },
     {
       "id": "c18",
@@ -347,9 +357,10 @@
         "pride",
         "paper",
         "wiff",
-        "sne_tre"
+        "sne_tre",
+        "wiff-350A"
       ],
-      "evidence": "SWATH acquisition; method Nano_SWATH_100VW_100min_280720.dam."
+      "evidence": "SWATH acquisition; method Nano_SWATH_100VW_100min_280720.dam. Both .wiff files that were read (327T, 350A) name this method and hold a table of 100 SWATH windows."
     },
     {
       "id": "c26",
@@ -430,9 +441,12 @@
   ],
   "limitations": [
     "The 12 spectral-library DDA runs (Lib_01-12, HpH fractions of a pool of all groups) are not included, because one SDRF cannot mix DDA and DIA runs.",
-    "Precursor and fragment tolerances (Spectronaut dynamic defaults) and collision energy are not stated and are omitted.",
+    "Precursor and fragment tolerances are omitted: neither the paper, PRIDE nor a deposited parameter file states them for this search. Reference 16, which the paper cites for its method, gives the Pulsar defaults as 40 ppm on MS1 and MS2, but for another dataset and Spectronaut 16.",
     "The agmatine arm is not described in the cited paper: its strain, sex, age and dose are recorded as not available. PMC8509476 describes a matching female agmatine experiment that could not be tied to these animals.",
-    "Supplements of the cited paper: MOESM1 (Table S1, differential proteins, TRE vs CTRL, no sample sheet) was read; MOESM2 (TIF, CSAD western blot, legend C - control, T - trehalose) was read."
+    "Supplements of the cited paper: MOESM1 (Table S1, differential proteins, TRE vs CTRL, no sample sheet) was read; MOESM2 (TIF, CSAD western blot, legend C - control, T - trehalose) was read.",
+    "comment[collision energy] is not available: no source gives a value. The acquisition method in 327T.wiff and 350A.wiff lists 100 SWATH windows of variable width (399.5 to 1249.5 m/z, 7 to 50 m/z wide) with a collision energy spread of 0.000; the energy itself is set per window and is not in the readable text. comment[isolation window width] is omitted because the widths vary.",
+    "The paper and PRIDE name Spectronaut 18; the deposited .sne projects were written by an earlier version (15.6 in the trehalose project). No SDRF column holds the software version.",
+    "comment[scan window lower limit] and comment[scan window upper limit] are not given in the SDRF; the window table in 327T.wiff and 350A.wiff runs from 399.5 to 1249.5 m/z."
   ],
   "uncertainties": [
     {
@@ -451,44 +465,5 @@
         "confirmation from the submitter"
       ]
     }
-  ],
-  "blockers": [
-    {
-      "reason": "review-pending",
-      "detail": "Two review rounds failed; the second-round findings were fixed but the current file has not been re-reviewed.",
-      "unblock": "A passing independent review of the current file.",
-      "unblock_by": "curator"
-    }
-  ],
-  "blocked_note": [
-    "# PXD049421 - BLOCKED (two failed review rounds)",
-    "",
-    "ApoE-knockout mouse liver on high-fat diet, control / trehalose / agmatine (7 + 7 + 7), SWATH on a TripleTOF 6600+.",
-    "The SDRF, evidence manifest and provenance record are in this folder. No review has passed the current file.",
-    "",
-    "## Review history",
-    "1. FAIL: sex of the agmatine animals was `not available` although the same group's agmatine study (PMC8509476) reports females.",
-    "   The producer rejected this (see below), listed the extra sources and added `characteristics[dose]` for trehalose.",
-    "2. FAIL: strain `C57BL/6J` was stated for the agmatine animals without a source tied to them (important);",
-    "   the group assignment was described as an inference although sources state it, and `comment[technical replicate]` was missing (minor).",
-    "",
-    "## Fixed after the second review, not re-reviewed",
-    "- `characteristics[strain or breed]` is `not available` on the 7 agmatine rows.",
-    "- The manifest cites the condition assignment of both deposited `.sne` projects (all 21 runs; the 7 control runs are shared)",
-    "  and the MOESM2 legend (C - control, T - trehalose).",
-    "- `comment[technical replicate]` 1 added (one SWATH run per animal).",
-    "",
-    "## For a maintainer to decide",
-    "- Agmatine animals: whether sex (female), strain (C57BL/6J), age and dose (20 mg/kg/day) may be taken from PMC8509476.",
-    "  It matches diet, duration and group size, but cites no accession, animal IDs or proteomics, and was run under",
-    "  ethics approval 67/2014 with its own 7 controls, while this deposit has one control set for both treatments",
-    "  (the trehalose study cites approval 73/2011). Confirmation from the submitter would settle it.",
-    "- The 12 spectral-library DDA runs (`Lib_01.wiff` - `Lib_12.wiff`, high-pH fractions of a pool of all groups) are not",
-    "  included: one SDRF cannot mix DDA and DIA runs. They would need a second SDRF.",
-    "- PRIDE lists the instrument as TripleTOF 6600; the run metadata and the paper say 6600+, which is used.",
-    "",
-    "## What would unblock it",
-    "A passing independent review of the current file, then a move to `datasets/PXD049421/`.",
-    ""
   ]
 }

@@ -12,42 +12,52 @@
       "id": "pride-record",
       "kind": "repository",
       "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD018736"
+    },
+    {
+      "id": "peaks-cohort1",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/07/PXD018736/protein-peptides_individual_C1_PTM.csv",
+      "sha256": "41f925d6df9af5430722c93143437b246f937e5bdce5d432e8f510a3cc877002"
+    },
+    {
+      "id": "peaks-cohort2",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/07/PXD018736/protein-peptides_C2_PTM_yvAvPD.csv",
+      "sha256": "7a302a6044c68e317eca6b81565ca0969872d6046b57b0e3f5dd5870502031d2"
+    },
+    {
+      "id": "peaks-cohort2-aged-pd",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/07/PXD018736/protein-peptides_C2_PTM_AvPD.csv",
+      "sha256": "4034581eb272b64ee267e115b6a7d9296b871d834455fe8e3192705a702637f6"
+    },
+    {
+      "id": "mzid",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/07/PXD018736/peptides_individual_C1_1_1_0.mzid; https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/07/PXD018736/peptides_C2_YvAvPD_1_1_0.mzid; https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/07/PXD018736/peptides_C2_AvPD_1_1_0.mzid"
+    },
+    {
+      "id": "raw-method",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/07/PXD018736/ (instrument method and run header inside the raw files)"
+    },
+    {
+      "id": "supplement-s1",
+      "kind": "supplementary",
+      "location": "Supplementary Table S1 of PMC7393382"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "PMC7393382, doi:10.1038/s41598-020-69480-3"
+    },
+    {
+      "id": "sdrf-templates-ms-proteomics-2.0.0",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/sdrf-templates/tree/main/ms-proteomics/2.0.0"
     }
   ],
   "claims": [
-    {
-      "id": "instrument-q-exactive-plus",
-      "location": "comment[instrument], 72 rows (72 raw files)",
-      "value": "NT=Q Exactive Plus;AC=MS:1002634",
-      "source_ids": [
-        "raw-files-prideqc",
-        "pride-record"
-      ],
-      "evidence": "The header of each of these raw files names Q Exactive Plus (for example 20170913_RR_PD4.raw); the SDRF had NT=q exactive hf;AC=MS:1002523, and the PRIDE record lists Q Exactive HF for the whole dataset.",
-      "conflict": {
-        "observations": [
-          {
-            "source_id": "raw-files-prideqc",
-            "locator": "instrument header, for example 20170913_RR_PD4.raw",
-            "value": "Q Exactive Plus"
-          },
-          {
-            "source_id": "pride-record",
-            "locator": "instruments",
-            "value": "Q Exactive HF"
-          }
-        ],
-        "chosen": "NT=Q Exactive Plus;AC=MS:1002634",
-        "rejected": [
-          {
-            "source_id": "pride-record",
-            "value": "Q Exactive HF"
-          }
-        ],
-        "rule": "acquisition",
-        "status": "resolved"
-      }
-    },
     {
       "id": "dissociation-hcd",
       "location": "comment[dissociation method], 198 rows (198 raw files)",
@@ -58,15 +68,6 @@
       "evidence": "Observed in each raw file (field dissociation_ms2): at least 95% of the MS2 scans record beam-type CID (HCD), MS:1000422; for example 20170913_RR_PD4.raw: 22012 of 22012 MS2 scans."
     },
     {
-      "id": "collision-energy-31",
-      "location": "comment[collision energy], 198 rows (198 raw files)",
-      "value": "31 NCE",
-      "source_ids": [
-        "raw-files-prideqc"
-      ],
-      "evidence": "Every MS2 scan of these files records the energy setting 31 (field collision_energy_ms2; for example 20170913_RR_PD4.raw). On these instruments (Q Exactive HF, Q Exactive Plus) the recorded setting is the normalised collision energy; the mzML conversion labels it eV."
-    },
-    {
       "id": "ms2-analyzer-orbitrap",
       "location": "comment[ms2 mass analyzer], 198 rows (198 raw files)",
       "value": "NT=orbitrap;AC=MS:1000484",
@@ -74,7 +75,244 @@
         "raw-files-prideqc"
       ],
       "evidence": "The raw file headers name Q Exactive HF, Q Exactive Plus, which has a single analyzer for MS2 (orbitrap)."
+    },
+    {
+      "id": "donor-of-run",
+      "location": "source name, characteristics[cohort], characteristics[study group], characteristics[biological replicate], comment[technical replicate], all rows",
+      "value": "one source name per donor: 66 donors, three runs each",
+      "source_ids": [
+        "peaks-cohort1",
+        "peaks-cohort2",
+        "peaks-cohort2-aged-pd",
+        "paper"
+      ],
+      "evidence": "Each PEAKS peptide row names its Source File and has a '#Spec <sample>' column per donor. Over all rows with one Source File and one non-zero sample, every run points to exactly one donor (Control 1-12 and PD1-12 in cohort 1; Young1-12, Aged-1-14 and PD1-16 in cohort 2), and every donor has three runs. The paper: 'slides were prepared for three serial sections per brain specimen'. PD<n> in a raw file name is a run number, not a diagnosis. The replicate number is the donor's number within its group; the technical replicate orders the donor's three runs by run number."
+    },
+    {
+      "id": "disease-of-donor",
+      "location": "characteristics[disease], factor value[disease], all rows",
+      "value": "parkinson's disease on 84 rows, normal on 111, not available on 3",
+      "source_ids": [
+        "peaks-cohort1",
+        "peaks-cohort2",
+        "peaks-cohort2-aged-pd",
+        "paper"
+      ],
+      "evidence": "Donors named PD in the PEAKS tables have Parkinson's disease; Control, Young and Aged donors do not. Methods: 'For Cohort 1, two groups were specified: aged (> 60 years, no neurological disease) and PD (> 60 years). For Cohort 2, three groups were specified: young (< 60 years, no neurological disease), aged (> 60 years, no neurological disease) and PD (> 60 years'. The file had parkinson's disease on all 198 rows."
+    },
+    {
+      "id": "study-group",
+      "location": "characteristics[study group], factor value[study group], all rows",
+      "value": "young, aged or Parkinson's disease",
+      "source_ids": [
+        "peaks-cohort1",
+        "peaks-cohort2",
+        "paper"
+      ],
+      "evidence": "The authors' groups, as quoted in disease-of-donor. The cohort 1 'Control' donors are the paper's cohort 1 aged group (Table 1: 12 aged, 12 PD)."
+    },
+    {
+      "id": "organism-part-pfc",
+      "location": "characteristics[organism part], all rows",
+      "value": "prefrontal cortex",
+      "source_ids": [
+        "paper",
+        "pride-record"
+      ],
+      "evidence": "'Two cohorts of male human brain prefrontal cortex biospecimens were analyzed', taken from 'grey matter areas of Brodmann area 9'; the PRIDE description names the prefrontal cortex for both cohorts."
+    },
+    {
+      "id": "organism-human",
+      "location": "characteristics[organism], all rows",
+      "value": "homo sapiens",
+      "source_ids": [
+        "pride-record",
+        "paper"
+      ],
+      "evidence": "PRIDE's organism is Homo sapiens (NCBITaxon 9606); the paper: 'Two cohorts of male human brain prefrontal cortex biospecimens were analyzed'."
+    },
+    {
+      "id": "acquisition-dda",
+      "location": "comment[proteomics data acquisition method], all rows",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "raw-method"
+      ],
+      "evidence": "The instrument method in 197 of the 198 raw files is 'Full MS / dd-MS2 (TopN)' with TopN 20 (20170913_RR_PD3.raw could not be read)."
+    },
+    {
+      "id": "label-free",
+      "location": "comment[label], all rows",
+      "value": "NT=label free sample;AC=MS:1002038",
+      "source_ids": [
+        "paper",
+        "pride-record"
+      ],
+      "evidence": "'Label free proteomics data were acquired as described previously'."
+    },
+    {
+      "id": "one-fraction",
+      "location": "comment[fraction identifier], all rows",
+      "value": "1",
+      "source_ids": [
+        "paper",
+        "pride-record"
+      ],
+      "evidence": "No source describes a fractionation of the peptides; see no-peptide-fractionation."
+    },
+    {
+      "id": "file-list",
+      "location": "comment[data file], comment[file uri], all rows",
+      "value": "198 raw files",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "The PRIDE file list has the same 198 raw files, each at the address given."
+    },
+    {
+      "id": "sex-male",
+      "location": "characteristics[sex], all rows",
+      "value": "male on 195 rows, not available on 3",
+      "source_ids": [
+        "paper",
+        "supplement-s1"
+      ],
+      "evidence": "'our cohorts consisted only of males'. Donor Aged-3 (3 rows) is not among the paper's donors, so the statement does not cover it."
+    },
+    {
+      "id": "cleavage-trypsin",
+      "location": "comment[cleavage agent details], all rows",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "'The tissue slides were then reduced, alkylated, digested using trypsin'."
+    },
+    {
+      "id": "search-modifications",
+      "location": "comment[modification parameters], comment[precursor mass tolerance], comment[fragment mass tolerance], all rows",
+      "value": "Carbamidomethyl (C) fixed; variable modifications, eight on all rows and a ninth on 159; 10 ppm; 0.02 Da",
+      "source_ids": [
+        "mzid",
+        "paper"
+      ],
+      "evidence": "The analysis protocol in the three deposited mzIdentML files (cohort 1; cohort 2 with all groups; cohort 2 aged against Parkinson's disease) lists Carbamidomethyl (C) as fixed and these as variable: deamidation (N), oxidation (M), hydroxylation (P, K), phosphorylation (S, T, Y), HexNAc and Hex-HexNAc (S, T), GlyGly (K), hexosylated hydroxylysine (K, 178.0477, UNIMOD:907) and nitration (Y); the paper's Methods give the same list. The first and third also have a 340.1006 shift on K (UNIMOD:393, glucosylgalactosyl hydroxylysine), which the paper does not name; it is given on the 159 rows whose runs those two searches cover (cohort 1, and the aged and Parkinson's disease donors of cohort 2) and is not applicable on the other 39 (the young donors and Aged-3), which only the second search covers. The files give 10 ppm and 0.02 Da; the paper says 10 ppm and 0.1 Da. The deposited search file is followed.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "mzid",
+            "locator": "analysis protocol",
+            "value": "Carbamidomethyl (C) fixed; variable modifications, eight on all rows and a ninth on 159; 10 ppm; 0.02 Da"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, Proteomics",
+            "value": "10 ppm precursor and 0.1 Da product ion mass tolerance"
+          }
+        ],
+        "chosen": "Carbamidomethyl (C) fixed; variable modifications, eight on all rows and a ninth on 159; 10 ppm; 0.02 Da",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "10 ppm precursor and 0.1 Da product ion mass tolerance"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "instrument-q-exactive-hf",
+      "location": "comment[instrument], all rows",
+      "value": "NT=Q Exactive HF;AC=MS:1002523",
+      "source_ids": [
+        "raw-method",
+        "paper",
+        "pride-record",
+        "raw-files-prideqc"
+      ],
+      "evidence": "The instrument method in 197 of the 198 raw files is a method of a Q Exactive HF (the server gave only the first 4 KB of 20170913_RR_PD3.raw), with resolutions 60,000 and 15,000, which a Q Exactive Plus does not offer. The run header of the 72 cohort 1 files says Q Exactive Plus, but its serial number, 'Exactive Series slot #204', is the one in the cohort 2 headers, which say Q Exactive HF (20170914_RR_PD48.raw and RR_04162018_PD1.raw): one machine. The paper and PRIDE name a Q Exactive HF only.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw-method",
+            "locator": "instrument method, 197 of 198 files",
+            "value": "NT=Q Exactive HF;AC=MS:1002523"
+          },
+          {
+            "source_id": "raw-files-prideqc",
+            "locator": "instrument name in the run header, 72 files of cohort 1",
+            "value": "Q Exactive Plus"
+          }
+        ],
+        "chosen": "NT=Q Exactive HF;AC=MS:1002523",
+        "rejected": [
+          {
+            "source_id": "raw-files-prideqc",
+            "value": "Q Exactive Plus"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "collision-energy-27-35",
+      "location": "comment[collision energy], all rows",
+      "value": "27 NCE;35 NCE",
+      "source_ids": [
+        "raw-method"
+      ],
+      "evidence": "'(N)CE / stepped (N)CE  nce: 27, 35' in the instrument method of 197 of the 198 raw files (20170913_RR_PD3.raw could not be read; its scans record the same mean of 31). The 31 in the file is the mean, which the scan records give."
+    },
+    {
+      "id": "cohort-factor",
+      "location": "factor value[cohort], all rows",
+      "value": "cohort 1 or cohort 2",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "The two cohorts were collected, run and tested separately; replicate numbers restart in each."
+    },
+    {
+      "id": "no-peptide-fractionation",
+      "location": "comment[fractionation method], all rows",
+      "value": "not applicable",
+      "source_ids": [
+        "paper",
+        "pride-record"
+      ],
+      "evidence": "HILIC was the separation of the glycomics part ('Saccharides released ... were analyzed using in-house packed nano-flow HILIC columns interfaced with an Orbitrap XL'); PRIDE: 'Glycan classes were analyzed using nano-HILIC-WAX chromatography while proteomics using label-free liquid chromatography-mass spectrometry'. Each proteomics run is one tissue section, not a fraction."
+    },
+    {
+      "id": "template-2.0.0",
+      "location": "comment[sdrf version], comment[sdrf template]",
+      "value": "v2.0.0",
+      "source_ids": [
+        "sdrf-templates-ms-proteomics-2.0.0"
+      ],
+      "evidence": "The current core template is ms-proteomics 2.0.0; the file declared v1.1.0."
     }
   ],
-  "artifact_sha256": "aa83cc4d6549503872adce8c896182a9d1f09cd3cae9ada287b845bb7961e33e"
+  "artifact_sha256": "4b046f912874b1d54c4ce3e6868141aaa5a7a53df19f3f154b227959fb6a5405",
+  "limitations": [
+    "No table links a run to one person's age, so no age is given. The paper's Table 1 has group ranges only: cohort 1 aged 69-91 and PD 64-88; cohort 2 young 36-60, aged 64-97, PD '65-74 (77.4)', whose mean lies outside its range.",
+    "Supplementary Table S1 of the paper gives each donor's age at death, but under the brain bank's own numbers, with no key to the Control, Aged and PD numbers of the search tables, so it cannot be joined to a run."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[disease]",
+      "reason": "Aged-3 (RR_04162018_PD29, PD59, PD99_3_r) is in the deposit's three-group PEAKS table but not among the paper's 13 aged donors, so its status as a control is not confirmed: not available. Its sex is not available for the same reason.",
+      "candidate_sources": [
+        "the authors"
+      ]
+    },
+    {
+      "column": "source name",
+      "reason": "Five raw files carry a slightly different name from the run in the PEAKS table and were matched by cohort and run number: 20170914_RR_PD12 (PEAKS: PD12-r), 20170914_RR_PD15 (PD15-r-2), 20170914_RR_PD38-r_170923022437 (PD38), 20170914_RR_PD61-r_170923001845 (PD61), RR_04162018_PD98 (PD98_r_180501222737, one peptide only). At least PD15 (and probably PD12 and PD98) is another injection of the same section than the one PEAKS quantified: the deposited PD15 raw was made on 2017-09-15, the quantified PD15-r-2 on 2017-09-24. With them every donor has three runs.",
+      "candidate_sources": [
+        "the authors"
+      ]
+    }
+  ]
 }

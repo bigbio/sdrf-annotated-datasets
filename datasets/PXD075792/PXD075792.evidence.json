@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "artifact": "annotations/PXD075792.sdrf.tsv",
-  "artifact_sha256": "7d142d5da666ddd0214e2a81f96420ed706a7526bd2fa545db3db954faf7e206",
+  "artifact": "datasets/PXD075792/PXD075792.sdrf.tsv",
+  "artifact_sha256": "3ad5c58bd81d29bdc39ac5d707ba1f9ec477d5c50317061f8b0df53a18733cab",
   "dataset": "PXD075792",
   "sources": [
     {
@@ -149,6 +149,11 @@
       "id": "ols_bto_0004732",
       "kind": "ontology",
       "location": "OLS4 lookup https://www.ebi.ac.uk/ols4/api/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FBTO_0004732 (queried 2026-12-25): label 'bone marrow-derived macrophage', BTO:0004732, non-obsolete"
+    },
+    {
+      "id": "kiritsy2021",
+      "kind": "publication",
+      "location": "https://doi.org/10.7554/eLife.65109 (PMC8598164; reference 62 of the PLOS Pathogens paper; Key resources table)"
     }
   ],
   "claims": [
@@ -267,30 +272,56 @@
     {
       "id": "disease",
       "location": "characteristics[disease] rows 1-18",
-      "value": "tuberculosis",
+      "value": "normal",
       "source_ids": [
+        "spec",
+        "kiritsy2021",
         "paper_plos",
         "pride"
       ],
-      "evidence": "Title/abstract/Results: macrophages infected with wild-type Mtb Erdman at MOI 1.5 for 48 h before harvest; PRIDE disease = DOID:399 tuberculosis. The deposit has no uninfected arm, so all rows carry the infected condition."
+      "evidence": "The cell-lines template defines this column as the disease of the donor tissue the line comes from, with normal for lines that do not derive from diseased tissue. The Hoxb8-ER progenitors were made from bone marrow of Cas9-EGFP knock-in mice (Jackson stock 026179); no donor disease is named. PRIDE lists tuberculosis (DOID:399), which refers to the infection in the experiment; that is recorded in characteristics[infection], [multiplicity of infection] and [infection duration].",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "spec",
+            "locator": "cell-lines v1.1.0, characteristics[disease]",
+            "value": "normal"
+          },
+          {
+            "source_id": "pride",
+            "locator": "diseases",
+            "value": "tuberculosis"
+          }
+        ],
+        "chosen": "normal",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "tuberculosis"
+          }
+        ],
+        "rule": "specification",
+        "status": "resolved",
+        "note": "The template fixes the meaning of the column for cell lines; the infection of the culture is no disease of the donor."
+      }
     },
     {
       "id": "material-type",
       "location": "characteristics[material type] rows 1-18",
-      "value": "cell",
+      "value": "cell line",
       "source_ids": [
         "paper_plos"
       ],
-      "evidence": "Methods: differentiated mouse Hoxb8 BMDMhs maintained in culture and harvested for proteomics."
+      "evidence": "Macrophages differentiated in vitro from the conditionally immortalized Hoxb8-ER progenitor line (Methods)."
     },
     {
       "id": "enrichment-process",
       "location": "characteristics[enrichment process] rows 1-18",
-      "value": "not applicable on GLFQ rows; antibody enrichment on UbPTMs rows",
+      "value": "not applicable on GLFQ rows; enrichment of ubiquitinated proteins on UbPTMs rows",
       "source_ids": [
         "paper_plos"
       ],
-      "evidence": "Methods > Trypsin digestion: an aliquot of peptides was used for LFQ proteomics, remainder subjected to diGly immunoaffinity enrichment; Methods > Enrichment of diGly modified peptides: anti-diglycine-lysine antibody-conjugated agarose beads (PTM Biolabs)."
+      "evidence": "Methods > Trypsin digestion: an aliquot of peptides was used for LFQ proteomics, remainder subjected to diGly immunoaffinity enrichment; Methods > Enrichment of diGly modified peptides: anti-diglycine-lysine antibody-conjugated agarose beads (PTM Biolabs). The value names the target (ubiquitin remnant K-epsilon-GG); the enrichment is done on peptides after digestion."
     },
     {
       "id": "genotype-factor",
@@ -392,22 +423,22 @@
     {
       "id": "fraction-identifier",
       "location": "comment[fraction identifier] rows 1-18",
-      "value": "1 on GLFQ rows, 2 on UbPTMs rows",
+      "value": "1",
       "source_ids": [
         "paper_plos",
         "spec"
       ],
-      "evidence": "Methods: one digest per sample split into a global-proteomics aliquot and a diGly-enriched remainder. No chromatographic fractionation is reported (comment[fractionation method]=not applicable), so nominally fraction 1 applies to both. A probe setting fraction identifier=1 on all 18 rows is refused by sdrf-tools build (two rows for each source share biological replicate, technical replicate 1 and fraction 1) and rejected by sdrf-tools structure with duplicate-row-coordinate (9 colliding coordinates): the project 5-tuple (source name, biological replicate, technical replicate, fraction identifier, label) cannot distinguish two non-fractionated preparations sharing one source name. Fraction identifiers 1 on GLFQ rows / 2 on UbPTMs rows are retained as the documented row-identity workaround; see limitations for the recorded tooling conflict."
+      "evidence": "No chromatographic fractionation is described: one digest per sample was split into an aliquot for global proteomics and a remainder for diGly enrichment (Methods, Trypsin digestion). Each run is therefore an unfractionated injection. The two aliquots of a sample are told apart by comment[technical replicate] and characteristics[enrichment process]."
     },
     {
       "id": "collision-energy",
       "location": "comment[collision energy] rows 1-18",
-      "value": "20 eV;59 eV",
+      "value": "not available",
       "source_ids": [
         "paper_plos",
         "raw_tdf"
       ],
-      "evidence": "Methods > Nano LC-MS/MS analysis: collision energy was linearly ramped from 20 eV at 1/K0=0.6 Vs/cm2 to 59 eV at 1/K0=1.6 Vs/cm2. SC_GLFQ_1 analysis.tdf PasefFrameMsMsInfo observed CE spans 24.15-50.72 eV across acquired scans; endpoints are the programmed ramp values."
+      "evidence": "The collision energy is a linear ramp over ion mobility: 20 eV at 1/K0 = 0.6 Vs/cm2 to 59 eV at 1/K0 = 1.6 Vs/cm2 (Methods, Nano LC-MS/MS analysis); PasefFrameMsMsInfo of SC_GLFQ_1 holds 24.15 to 50.72 eV. The column has a notation for single and stepped energies but none for a ramp, so the value is given here only."
     },
     {
       "id": "precursor-tolerance",
@@ -489,11 +520,12 @@
     {
       "id": "developmental-stage",
       "location": "characteristics[developmental stage] rows 1-18",
-      "value": "not applicable",
+      "value": "not available",
       "source_ids": [
-        "paper_plos"
+        "paper_plos",
+        "kiritsy2021"
       ],
-      "evidence": "Samples are in vitro differentiated Hoxb8 BMDMhs; no organism developmental stage applies to these cultured cells."
+      "evidence": "The column asks for the stage of the donor mice of the progenitor line; neither the paper nor its reference 62 gives an age or stage of these mice."
     },
     {
       "id": "sex",
@@ -513,51 +545,91 @@
         "raw_headers"
       ],
       "evidence": "Neither the Methods nor the raw SampleInfo.xml/analysis.tdf metadata states the dissociation method; left as not available rather than guessed."
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate] rows 1-18",
+      "value": "1 on GLFQ rows; 2 on UbPTMs rows",
+      "source_ids": [
+        "paper_plos",
+        "files",
+        "raw_headers",
+        "spec"
+      ],
+      "evidence": "Two aliquots of one digest of the same biological sample were measured, one directly (GLFQ) and one after diGly enrichment (UbPTMs). They share the source name and are numbered 1 and 2; no repeat injection is deposited. The number separates the two aliquots and does not say that they are equivalent preparations: characteristics[enrichment process] and the modification columns differ."
+    },
+    {
+      "id": "infection",
+      "location": "characteristics[infection], characteristics[multiplicity of infection], characteristics[infection duration] rows 1-18",
+      "value": "Mycobacterium tuberculosis Erdman; 1.5; 48 h",
+      "source_ids": [
+        "pride",
+        "paper_plos"
+      ],
+      "evidence": "Sample processing protocol: BMDMhs per biological replicate were infected with Mtb Erdman at an MOI of 1.5 for 48 hours. There is no uninfected arm."
+    },
+    {
+      "id": "cell-line",
+      "location": "characteristics[cell line], characteristics[cellosaurus accession], characteristics[cellosaurus name] rows 1-18",
+      "value": "Hoxb8-ER; not available; not available",
+      "source_ids": [
+        "paper_plos",
+        "kiritsy2021"
+      ],
+      "evidence": "Methods, Maintenance and culture conditions of mammalian cell lines: \"Murine Hoxb8 estrogen responsive (ER), Cas9-expressing eGFP+ conditionally immortalized myeloid progenitor cells\", called \"Hoxb8-ER progenitors\"; macrophages (BMDMhs) were differentiated from them by removing estradiol. Reference 62 lists such progenitors as a cell line. Cellosaurus has no entry that the paper names, so accession and name are not available."
+    },
+    {
+      "id": "strain",
+      "location": "characteristics[strain or breed] rows 1-18",
+      "value": "C57BL/6J",
+      "source_ids": [
+        "paper_plos",
+        "kiritsy2021"
+      ],
+      "evidence": "The paper says the progenitors \"were generated as previously reported [62]\". Reference 62 (Kiritsy et al. 2021), Key resources table: \"Cas9+ C57BL/6J estradiol-inducible HoxB8 progenitors\", made from myeloid progenitors of Jackson stock 026179. The strain is one citation away; the paper itself does not name it."
+    },
+    {
+      "id": "culture-medium",
+      "location": "characteristics[culture medium] rows 1-18",
+      "value": "Dulbecco's Modified Eagle Medium",
+      "source_ids": [
+        "paper_plos"
+      ],
+      "evidence": "Methods: progenitors were transferred to macrophage differentiation medium consisting of DMEM with 10% FBS and 15% L-cell-conditioned medium. (The progenitors were kept in RPMI.)"
+    },
+    {
+      "id": "sdrf-metadata",
+      "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] rows 1-18",
+      "value": "v2.0.0; ms-proteomics v2.0.0, vertebrates v1.1.0, cell-lines v1.1.0; sdrf-tools v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Specification version and released template versions. vertebrates for mouse samples, cell-lines because the cells derive from the immortalized Hoxb8-ER progenitor line."
     }
   ],
   "limitations": [
     "No deposited search parameter file (mqpar.xml, fragger.params, parameters.txt) exists in the PXD075792 archive; search settings (FragPipe v21.1, 20 ppm, modifications) are from the paper Methods / PRIDE dataProcessingProtocol and the deposited result tables.",
     "Ubiquitylomics FragPipe search specified trypsin and Lys-C as proteases; the physical digestion in Methods is trypsin only for all samples, so comment[cleavage agent details] records NT=Trypsin on every row per the preparation precedence rule. The ubiquitylomics search specificity (Trypsin + Lys-C) is recorded here and in the report.",
-    "comment[dissociation method] is not stated in the paper or raw headers and is left not available; parse_sdrf convert-openms emits a generic warning assuming HCD, but no dissociation method is asserted.",
+    "comment[dissociation method] is not available: neither the paper nor the raw headers name it. The collision energy ramp points to collision-induced dissociation in the collision cell, but no source states the term, so it was not inferred.",
     "characteristics[sex] is not available: the sex of the Hoxb8 ER progenitor line/donor mice is not reported.",
-    "Tooling conflict on comment[fraction identifier] (review entry 1 finding 1, rejected with structural counter-evidence): the paper performed no chromatographic fractionation, so nominally fraction 1 applies to both the global LFQ aliquot and the diGly-enriched remainder of each sample. Setting comment[fraction identifier]=1 on all 18 rows (scratchpad/PXD075792/probe_samples_fraction1.tsv) is refused by sdrf-tools build: \"two rows for source 'SC_1' share biological replicate '1', technical replicate 1 and fraction 1\"; the corresponding probe SDRF is rejected by sdrf-tools structure with duplicate-row-coordinate for 9 source coordinates (SC_1..3, GID8_KO_1..3, MAEA_KO_1..3). The project 5-tuple (source name, characteristics[biological replicate], comment[technical replicate], comment[fraction identifier], comment[label]) has no other factual discriminator: both rows share biological replicate and label free sample, comment[technical replicate] is absent (no documented re-injections), and giving the two rows distinct source names would split one biological sample across two source names. comment[fraction identifier] 1 on GLFQ rows / 2 on UbPTMs rows is therefore retained as the documented row-identity convention distinguishing the two preparations until the coordinate can include assay/enrichment; changing it to 1 cannot produce a buildable, structurally valid SDRF.",
-    "Hoxb8 BMDMhs are an engineered conditionally immortalized progenitor-derived macrophage system; no per-sample donor demographics (age, sex, individual) are reported, and no named Cellosaurus cell line is assigned to these differentiated BMDMhs.",
+    "The global and the diGly-enriched run of a sample are two aliquots of one digest. Both have fraction identifier 1 and are numbered as technical replicates 1 (GLFQ) and 2 (UbPTMs) of one source name; they must not be averaged as repeat measurements.",
+    "The macrophages come from the conditionally immortalized Hoxb8-ER, Cas9-eGFP progenitor line; no Cellosaurus entry is named and no donor age, sex or individual is reported.",
     "Raw analysis.tdf was read for SC_GLFQ_1 only (bounded range read); SampleInfo.xml of all 18 raw .d.zip files confirmed the same DDA PASEF-1.1s_10K_1017.m method and acquisition dates.",
     "Supplementary S1 Raw Images PDF contains 14 pages of blot/gel figure labels only; the two Word attachments are reviewer-response documents; no sample/design/search metadata was found in them.",
     "Step 0.5 community lookup with sdrf-tools curated returned a GitHub-truncated listing error; absence of PXD075792 from bigbio/sdrf-annotated-datasets datasets/ and sandbox/ was confirmed by the orchestrator.",
-    "PRIDE structured instruments field says autoflex (MS:1001555), contradicted by the paper, raw analysis.tdf and Bruker .d format; resolved as a conflict with rule acquisition (see instrument claim)."
+    "PRIDE structured instruments field says autoflex (MS:1001555), contradicted by the paper, raw analysis.tdf and Bruker .d format; resolved as a conflict with rule acquisition (see instrument claim).",
+    "comment[collision energy] is not available because the method uses a mobility-dependent ramp (20 to 59 eV over 1/K0 0.6 to 1.6 Vs/cm2), for which the column has no notation.",
+    "Hoxb8-ER is the name the paper uses for a laboratory-made progenitor line. It is in neither CLO, BTO, EFO nor Cellosaurus, so sdrf-tools check and parse_sdrf cannot verify it; the value rests on the paper.",
+    "characteristics[developmental stage] is not available: the stage of the donor mice is not reported in the paper."
   ],
-  "uncertainties": [],
-  "blockers": [
+  "uncertainties": [
     {
-      "reason": "review-pending",
-      "detail": "Review round 1 failures were repaired and the draft awaits re-review.",
-      "unblock": "Complete an independent (re-)review of the draft.",
-      "unblock_by": "curator"
+      "column": "characteristics[strain or breed]",
+      "reason": "C57BL/6J comes from the cited study that made the progenitor line (reference 62), not from the paper itself.",
+      "candidate_sources": [
+        "kiritsy2021",
+        "the authors"
+      ]
     }
-  ],
-  "blocked_note": [
-    "# PXD075792 — BLOCKED",
-    "",
-    "`PXD075792` is held in `sandbox/PXD075792/` (CI-exempt) because its annotation is blocked or did not complete independent review, and is not ready for contribution to `datasets/`.",
-    "",
-    "## Reason",
-    "",
-    "## Review status",
-    "",
-    "Round 1 FAIL repaired and recorded; **re-review pending** in the maintainer review. The evidence manifest passes `schema-check --schema evidence-manifest` and `manifest-coverage`; the provenance record contains `annotate`, `review` and `revise` entries. No review-gate tracking, new reviewer dispatch, approval, commit or PR was performed by this producer.",
-    "",
-    "## Uncertainties / inferred values / limitations (open items)",
-    "",
-    "- `comment[ms2 mass analyzer] = time-of-flight` is inferred from the Bruker timsTOF Pro 2 instrument ); the Methods do not state the analyzer separately.",
-    "- **Tooling conflict on `comment[fraction identifier]` (review finding 1:0, rejected with structural counter-evidence).** The paper performed no chromatographic fractionation (one digest per sample split into a global LFQ aliquot and a diGly-enriched remainder), so nominally fraction 1 applies to both. Setting `comment[fraction identifier]` = 1 on all 18 rows was probed in `scratchpad/PXD075792/probe_samples_fraction1.tsv`: `sdrf-tools build` refuses it (`two rows for source 'SC_1' share biological replicate '1', technical replicate 1 and fraction 1`), and the corresponding probe SDRF is rejected by `sdrf-tools structure` with `duplicate-row-coordinate` for 9 source coordina",
-    "",
-    "## Files",
-    "",
-    "- `sandbox/PXD075792/BLOCKED.md` — this note",
-    "- `sandbox/PXD075792/PXD075792.sdrf.tsv` — local draft artifact, preserved for reference only",
-    "- `sandbox/PXD075792/PXD075792.evidence.json` — local draft artifact, preserved for reference only",
-    "- `sandbox/PXD075792/PXD075792.provenance.json` — local draft artifact, preserved for reference only",
-    ""
   ]
 }

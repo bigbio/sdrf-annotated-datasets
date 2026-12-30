@@ -1,0 +1,620 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD005925.sdrf.tsv",
+  "artifact_sha256": "f8cad46a2144e87c811e440dc137b0df170a5f0d2202a815756fef170618c64c",
+  "dataset": "PXD005925",
+  "sources": [
+    {
+      "id": "jpost-record",
+      "kind": "repository",
+      "location": "https://repository.jpostdb.org/xml/JPST000234.0.xml",
+      "sha256": "6d61f59bc3b88863f9286b43926c4f3c7b6c4618aa5d30633cfa9e675ba92eb7"
+    },
+    {
+      "id": "pride-record",
+      "kind": "repository",
+      "location": "evidence/pride.json (the jPOST JPST000234 record in the shape of a PRIDE project record)"
+    },
+    {
+      "id": "jpost-profiles",
+      "kind": "repository",
+      "location": "evidence/jpost_profiles.tsv (profile of every file and channel of JPST000234)",
+      "sha256": "8c28ca549662c182f32c68b65097802a81461dc0361dd07c1ac51890b3f4ef19"
+    },
+    {
+      "id": "jpost-files",
+      "kind": "repository",
+      "location": "evidence/files.json (deposited file list with sizes and URLs)",
+      "sha256": "4373b62c4cc732edec0af71c7d39ace7b6e3b2f82fa72ab5f566fcc18d7c3274"
+    },
+    {
+      "id": "mzid-F036413",
+      "kind": "search-output",
+      "location": "https://storage.jpostdb.org/JPST000234/F036413.mzid",
+      "sha256": "c26ebd9176c3a7afb4a065ad9fe2afcd1f6eef3827591632c50fbf18c17a54fb"
+    },
+    {
+      "id": "prefill",
+      "kind": "repository",
+      "location": "PXD005925.prefill.json"
+    },
+    {
+      "id": "raw-161206TN_1-1",
+      "kind": "raw-file",
+      "location": "https://storage.jpostdb.org/JPST000234/161206TN_1-1.raw (instrument method block; the file is binary/compressed, read by the pipeline prefill, not readable by range sampling here)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "Cellosaurus CVCL_0030, via `sdrf-tools cellline lookup HeLa` (Cellosaurus release shipped with sdrf-tools)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4 (PRIDE, UBERON, MONDO, CL, PSI-MS) and https://www.unimod.org/obo/unimod.obo (UNIMOD)"
+    },
+    {
+      "id": "publication",
+      "kind": "publication",
+      "location": "doi:10.1021/acs.jproteome.7b00087 (PMID 28287266, Europe PMC MED record; abstract only, evidence/manuscript.txt)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (SDRF-Proteomics v2.0.0 and its templates)"
+    },
+    {
+      "id": "raw-methods",
+      "kind": "raw-file",
+      "location": "https://storage.jpostdb.org/JPST000234/<file name> : instrument method in the header of each deposited RAW file, read by range request"
+    },
+    {
+      "id": "mgf",
+      "kind": "raw-file",
+      "location": "https://storage.jpostdb.org/JPST000234/<run>.maxq.mgf : deposited peak lists of runs 161206TN_1-1, 161206TN_1-2, 161206TN_2-1 to 161206TN_6-1 and 161207TN_7-1"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-168 (every data row)",
+      "value": "study sample",
+      "source_ids": [
+        "jpost-profiles",
+        "jpost-record"
+      ],
+      "evidence": "The record holds exactly two sample profiles, both the experiment's own samples: 'HeLa cell_control' (S0000000479) and 'HeLa cell_H-89' (S0000000477). Neither the record nor the publication names a control, calibration, blank, single-cell, multiplex or environmental sample type, so the default child of PRIDE:0000895 (study sample) applies.",
+      "locators": {
+        "jpost-profiles": "columns sample_id, sample",
+        "jpost-record": "FileList/Profile/Sample"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-168 (every data row)",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "jpost-record",
+        "jpost-profiles"
+      ],
+      "evidence": "Every sample profile gives species '<species id=\"9606\">Homo sapiens (Human)</species>'; the record's organisms entry is NEWT:9606.",
+      "locators": {
+        "jpost-record": "FileList/Profile/Sample/species",
+        "jpost-profiles": "column species"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-168 (every data row)",
+      "value": "uterine cervix",
+      "source_ids": [
+        "cellosaurus",
+        "jpost-record"
+      ],
+      "evidence": "The samples are the HeLa cell line. `sdrf-tools cellline lookup HeLa` resolves CVCL_0030 to 'Organism part: uterine cervix (UBERON:0000002), table: Cervix'; UBERON:0000002 is verified as 'uterine cervix' in OLS. The archive's dropdown gives 'HeLa cell' (BTO:0000567), a cell line and not an organism part, so it is replaced by the tissue of origin.",
+      "locators": {
+        "cellosaurus": "Cellosaurus CVCL_0030 fields 'Organism part', 'Sampling site'; OLS UBERON:0000002",
+        "jpost-record": "<tissue id=\"BTO:0000567\">HeLa cell</tissue>"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "cellosaurus",
+            "value": "uterine cervix",
+            "locator": "cellline lookup HeLa: Organism part UBERON:0000002"
+          },
+          {
+            "source_id": "jpost-record",
+            "value": "HeLa cell",
+            "locator": "presetSummary/organismParts BTO:0000567"
+          }
+        ],
+        "chosen": "uterine cervix",
+        "rejected": [
+          {
+            "source_id": "jpost-record",
+            "value": "HeLa cell"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The archive field is a submitter dropdown that names the cell line, not a tissue; for a cell line the sample-metadata rule takes the tissue of origin (Cellosaurus), and the curation rules of sdrf-annotated-datasets reject a cell-line value as an organism part."
+      }
+    },
+    {
+      "id": "cell-type",
+      "location": "characteristics[cell type] rows 1-168 (every data row)",
+      "value": "epithelial cell",
+      "source_ids": [
+        "cellosaurus",
+        "ols"
+      ],
+      "evidence": "`sdrf-tools cellline lookup HeLa` gives 'Cell type: epithelial'; OLS resolves CL:0000066 'epithelial cell'.",
+      "locators": {
+        "cellosaurus": "cellline lookup: Cell type: epithelial",
+        "ols": "OLS CL:0000066"
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-168 (every data row)",
+      "value": "cervical adenocarcinoma",
+      "source_ids": [
+        "cellosaurus",
+        "ols"
+      ],
+      "evidence": "Cellosaurus gives the disease of CVCL_0030 as 'Human papillomavirus-related cervical adenocarcinoma'. The contract allows MONDO/EFO/DOID/PATO; the matching term is MONDO:0005153 'cervical adenocarcinoma' ('An adenocarcinoma arising from the cervical epithelium'), verified in OLS. It is the disease of the cell line, not a project-level diagnosis broadcast over patient groups.",
+      "locators": {
+        "cellosaurus": "cellline lookup: Disease: Human papillomavirus-related cervical adenocarcinoma",
+        "ols": "OLS MONDO:0005153"
+      }
+    },
+    {
+      "id": "treatment",
+      "location": "characteristics[treatment] + factor value[treatment] rows 1-168 (every data row)",
+      "value": "control (vehicle) / H-89",
+      "source_ids": [
+        "jpost-profiles",
+        "jpost-record",
+        "publication"
+      ],
+      "evidence": "The deposit's two samples are named 'HeLa cell_control' and 'HeLa cell_H-89'; the record's keywords are H-89, HeLa, TMT, PKA and the title says '(H-89)'. The abstract describes perturbing PKA activity with the inhibitor of PKA, i.e. H-89. The 3 control channels and 3 H-89 channels of every run are mapped from the deposit's own profile table (see the channel-map claim). H-89 is not in NCIT/EFO, so the validator warns that the free-text value is unresolvable.",
+      "locators": {
+        "jpost-profiles": "column sample: 'HeLa cell_control', 'HeLa cell_H-89'",
+        "jpost-record": "Relation/Keywords; Title",
+        "publication": "Abstract: 'PKA activity was perturbed by drug stimulations'"
+      }
+    },
+    {
+      "id": "age",
+      "location": "characteristics[age] rows 1-168 (every data row)",
+      "value": "30Y6M",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "`sdrf-tools cellline lookup HeLa` gives donor 'Age: 30Y6M, Sex: Female' from Cellosaurus.",
+      "locators": {
+        "cellosaurus": "cellline lookup: Age: 30Y6M"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-168 (every data row)",
+      "value": "female",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus donor of CVCL_0030 (Henrietta Lacks) is female; given by the same lookup.",
+      "locators": {
+        "cellosaurus": "cellline lookup: Sex: Female"
+      }
+    },
+    {
+      "id": "cell-line",
+      "location": "characteristics[cell line] + characteristics[cellosaurus name] rows 1-168 (every data row)",
+      "value": "HeLa",
+      "source_ids": [
+        "cellosaurus",
+        "jpost-record"
+      ],
+      "evidence": "The archive names the sample material 'HeLa cell' and `sdrf-tools cellline lookup HeLa` returns an exact match (confidence 1.00) to Cellosaurus 'HeLa'.",
+      "locators": {
+        "cellosaurus": "cellline lookup: Cellosaurus: HeLa (CVCL_0030)",
+        "jpost-record": "<tissue id=\"BTO:0000567\">HeLa cell</tissue>, title 'HeLa cell_control'"
+      }
+    },
+    {
+      "id": "cellosaurus-accession",
+      "location": "characteristics[cellosaurus accession] rows 1-168 (every data row)",
+      "value": "CVCL_0030",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "`sdrf-tools cellline lookup HeLa`: Cellosaurus: HeLa (CVCL_0030).",
+      "locators": {
+        "cellosaurus": "cellline lookup"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-168 (every data row)",
+      "value": "1-3 within each condition",
+      "source_ids": [
+        "mgf",
+        "jpost-profiles"
+      ],
+      "evidence": "The profile gives three channels to each condition (control 126, 128C, 130C; H-89 127N, 129N, 131). The reporter ions show that they hold different samples: for 1,398 to 7,195 peptides measured in two run groups, the log ratio of two channels of one condition repeats between the groups (Pearson r 0.42 to 0.75), as the ratio of a control to an H-89 channel does (0.37 to 0.64). The three are numbered in channel order."
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate] rows 1-168 (every data row)",
+      "value": "1-7, the run group in the file name (161206TN_<group>-<part>, 161207TN_7-<part>)",
+      "source_ids": [
+        "mgf",
+        "jpost-files"
+      ],
+      "evidence": "The seven run groups are repeat analyses of one TMT mixture: 39 to 64% of the precursors of run 1-1 are found again in runs 2-1 to 7-1 at the same mass and charge (none at a shifted mass), and the reporter-ion ratios repeat between the groups."
+    },
+    {
+      "id": "channel-map",
+      "location": "comment[label] + source name rows 1-168 (every data row)",
+      "value": "TMT126/128C/130C = HeLa cell_control; TMT127N/129N/131 = HeLa cell_H-89",
+      "source_ids": [
+        "jpost-profiles",
+        "ols"
+      ],
+      "evidence": "The deposited profile table maps every channel of every run: TMT126=sample S0000000479 'HeLa cell_control', TMT127N=S0000000477 'HeLa cell_H-89', TMT128C=S0000000479, TMT129N=S0000000477, TMT130C=S0000000479, TMT131=S0000000477, identically in all 28 runs. Channel accessions were looked up in OLS (PRIDE): TMT126 PRIDE:0000516, TMT127N PRIDE:0000519, TMT128C PRIDE:0000521, TMT129N PRIDE:0000525, TMT130C PRIDE:0000527, TMT131 PRIDE:0000529. The label column carries the bare channel name because `sdrf-tools build` requires a bare channel to recognise a multiplexed file (a file claimed by several sources), and the PRIDE label CV term of each channel is recorded here instead.",
+      "locators": {
+        "jpost-profiles": "columns file, channel, sample_id, sample",
+        "ols": "OLS4 PRIDE ontology, exact label search"
+      }
+    },
+    {
+      "id": "fraction-identifier",
+      "location": "comment[fraction identifier] rows 1-168 (every data row)",
+      "value": "1-4, the part number in the file name",
+      "source_ids": [
+        "raw-methods",
+        "mgf"
+      ],
+      "evidence": "The four runs of a group use four instrument methods (161017monolith_8hg_2400V_1 to _4.meth) with consecutive gradient windows (5-17.5, 17.5-25, 25-32.5 and 32.5-40% B), so each run covers its own part of the elution. Runs 1-1 and 1-2 share 1% of their precursors."
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-168 (every data row)",
+      "value": "file stem (161206TN_1-1 …)",
+      "source_ids": [
+        "jpost-files",
+        "spec"
+      ],
+      "evidence": "One assay per data file: the six channels of a run share the assay name, which is the deposited file stem without the .raw extension; the channels are told apart by comment[label]. This is the row-identity rule of the template union.",
+      "locators": {
+        "jpost-files": "files[]",
+        "spec": "format-rules: row identity (source name, assay name, comment[label])"
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-168 (every data row)",
+      "value": "28 deposited .raw files",
+      "source_ids": [
+        "jpost-files",
+        "jpost-record"
+      ],
+      "evidence": "All 28 run files of evidence/files.json (161206TN_1-1.raw … 161207TN_7-4.raw) appear, each claimed by the six channel rows of its run; no other file of the deposit (mgf peak lists, mzid results) is written to comment[data file]. The deposit packs no zip: the runs are individual .raw files.",
+      "locators": {
+        "jpost-files": "files[]",
+        "jpost-record": "FileList/File[Type=raw]"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-168 (every data row)",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "jpost-record",
+        "ols"
+      ],
+      "evidence": "The MS profile states '<instrumentMode>DDA-high res.</instrumentMode>' for all 168 file profiles; PRIDE:0000627 'Data-dependent acquisition' is a child of PRIDE:0000659 and was verified in OLS.",
+      "locators": {
+        "jpost-record": "FileList/Profile/MS_mode/instrumentMode",
+        "ols": "OLS PRIDE:0000627, PRIDE:0000659"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-168 (every data row)",
+      "value": "NT=Q Exactive;AC=MS:1001911",
+      "source_ids": [
+        "jpost-record",
+        "jpost-profiles",
+        "mzid-F036413",
+        "ols",
+        "prefill"
+      ],
+      "evidence": "The archive's instrument dropdown (<instrument id=\"MS:1001911\">Q Exactive</instrument>) and every file profile ('instrument: Q Exactive') name the Q Exactive. The RAW header could not be read here (the .raw is binary/compressed and range samples of 0-3 MB, 30 MB, 700 MB and the tail hold no ASCII instrument block), so the RAW-header rank of the source order was not exercised; the manuscript is abstract-only and names no instrument. The deposited Mascot mzid carries 'Mascot Instrument Name: ESI-FTICR', which is Mascot's search-parameter preset for the fragment-ion series, not an instrument model.",
+      "locators": {
+        "jpost-record": "presetSummary/Instrument; FileList/Profile/MS_mode/instrument",
+        "jpost-profiles": "column instrument",
+        "mzid-F036413": "AnalysisProtocolCollection/SpectrumIdentificationProtocol/AdditionalSearchParams userParam name=\"Mascot Instrument Name\"",
+        "ols": "OLS MS:1001911"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "jpost-record",
+            "value": "Q Exactive",
+            "locator": "FileList/Profile/MS_mode/instrument id=MS:1001911"
+          },
+          {
+            "source_id": "mzid-F036413",
+            "value": "ESI-FTICR",
+            "locator": "AnalysisProtocolCollection: userParam name=\"Mascot Instrument Name\""
+          }
+        ],
+        "chosen": "NT=Q Exactive;AC=MS:1001911",
+        "rejected": [
+          {
+            "source_id": "mzid-F036413",
+            "value": "ESI-FTICR"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The mzid value is the Mascot instrument preset chosen for the search (it selects the fragment-ion series), not a measurement of the instrument; the archive's dropdown and all 168 file profiles agree on Q Exactive. The RAW header, which outranks both, could not be read in this environment."
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] rows 1-168 (every data row)",
+      "value": "NT=Trypsin/P;AC=MS:1001313",
+      "source_ids": [
+        "mzid-F036413",
+        "jpost-record",
+        "ols"
+      ],
+      "evidence": "The deposited Mascot result declares one enzyme, '<EnzymeName><cvParam accession=\"MS:1001313\" name=\"Trypsin/P\"/></EnzymeName>' with missedCleavages=2 and semiSpecific=0; the record's sample protocol says 'Digested with Trypsin/P.' and every profile gives enzyme 'Trypsin/P'. One enzyme only, so one column. `sdrf-tools reconcile` flags a contradiction here because it normalises 'Trypsin/P' to 'Trypsin'; the deposit's own text and the deposited search both name Trypsin/P, so the annotation keeps the more specific enzyme (see limitations).",
+      "locators": {
+        "mzid-F036413": "AnalysisProtocolCollection/SpectrumIdentificationProtocol/Enzymes/Enzyme",
+        "jpost-record": "sampleProcessingProtocol 'Digested with Trypsin/P.'; profiles <enzyme id=\"MS:1001313\">Trypsin/P</enzyme>",
+        "ols": "OLS MS:1001313 Trypsin/P"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-168 (every data row)",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "prefill",
+        "raw-161206TN_1-1",
+        "ols"
+      ],
+      "evidence": "The instrument method embedded in the deposited RAW files (161207TN_7-3.raw, 161206TN_6-1.raw) contains '<Fragmentation_HCD FullInternalName=\"decimal?\">32</Fragmentation_HCD>' in both fragments read, i.e. HCD at NCE 32 and no second activation type (the prefill's dissociation_method entry is basis 'raw', ambiguous=false). The publication states no other method (abstract only). MS:1000422 'beam-type collision-induced dissociation' is the HCD term; verified in OLS.",
+      "locators": {
+        "prefill": "dissociation_method[0].evidence",
+        "raw-161206TN_1-1": "instrument method: <Fragmentation_HCD>32</Fragmentation_HCD>",
+        "ols": "OLS MS:1000422"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-168 (every data row)",
+      "value": "32 NCE",
+      "source_ids": [
+        "prefill",
+        "raw-161206TN_1-1"
+      ],
+      "evidence": "The same RAW instrument-method fragment gives the normalized collision energy: '<Fragmentation_HCD FullInternalName=\"decimal?\">32</Fragmentation_HCD>'.",
+      "locators": {
+        "prefill": "dissociation_method[0].evidence",
+        "raw-161206TN_1-1": "instrument method block"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-168 (every data row)",
+      "value": "5 ppm",
+      "source_ids": [
+        "mzid-F036413"
+      ],
+      "evidence": "The deposited Mascot result states the parent tolerance: '<ParentTolerance><cvParam accession=\"MS:1001412\" name=\"search tolerance plus value\" value=\"5\" unitName=\"parts per million\"/>' (and the minus value 5). No other source states a precursor tolerance.",
+      "locators": {
+        "mzid-F036413": "AnalysisProtocolCollection/SpectrumIdentificationProtocol/ParentTolerance"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-168 (every data row)",
+      "value": "0.02 Da",
+      "source_ids": [
+        "mzid-F036413"
+      ],
+      "evidence": "The same mzid states '<FragmentTolerance><cvParam accession=\"MS:1001412\" name=\"search tolerance plus value\" value=\"0.02\" unitName=\"dalton\"/>' (and the minus value 0.02). Precursor and fragment tolerances are kept apart.",
+      "locators": {
+        "mzid-F036413": "AnalysisProtocolCollection/SpectrumIdentificationProtocol/FragmentTolerance"
+      }
+    },
+    {
+      "id": "mod-tmt-lysine",
+      "location": "comment[modification parameters] (TMT6plex on K) rows 1-168 (every data row)",
+      "value": "NT=TMT6plex;AC=UNIMOD:737;TA=K;MT=Fixed",
+      "source_ids": [
+        "mzid-F036413",
+        "jpost-record",
+        "ols"
+      ],
+      "evidence": "The mzid declares a fixed SearchModification massDelta=229.162932 residues='K' cvParam UNIMOD:TMT6plex; the record lists 'TMT6plex (K)' as fixed in the digest profile.",
+      "locators": {
+        "mzid-F036413": "AnalysisProtocolCollection/SpectrumIdentificationProtocol/ModificationParams",
+        "jpost-record": "sampleProcessingProtocol fixed: TMT6plex (K)",
+        "ols": "UNIMOD:737 TMT6plex"
+      }
+    },
+    {
+      "id": "mod-tmt-nterm",
+      "location": "comment[modification parameters] (TMT6plex on any N-term) rows 1-168 (every data row)",
+      "value": "NT=TMT6plex;AC=UNIMOD:737;PP=Any N-term;MT=Fixed",
+      "source_ids": [
+        "mzid-F036413",
+        "jpost-record",
+        "ols"
+      ],
+      "evidence": "The mzid declares a fixed SearchModification with an empty residues list and SpecificityRules 'modification specificity N-term' for UNIMOD:TMT6plex; the record lists 'TMT6plex (N-term)' as fixed. Written as a second column with PP=Any N-term, not merged with the lysine column.",
+      "locators": {
+        "mzid-F036413": "ModificationParams, SearchModification fixedMod=true residues='' + SpecificityRules MS:1001189",
+        "jpost-record": "fixed: TMT6plex (N-term)"
+      }
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] (Carbamidomethyl on C) rows 1-168 (every data row)",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "mzid-F036413",
+        "jpost-record",
+        "ols"
+      ],
+      "evidence": "Fixed SearchModification massDelta=57.021464 residues='C' UNIMOD:Carbamidomethyl in the search; the record lists 'Carbamidomethyl (C)'.",
+      "locators": {
+        "mzid-F036413": "ModificationParams",
+        "jpost-record": "fixed: Carbamidomethyl (C)",
+        "ols": "UNIMOD:4"
+      }
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] (Oxidation on M) rows 1-168 (every data row)",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "mzid-F036413",
+        "jpost-record",
+        "ols"
+      ],
+      "evidence": "Variable SearchModification massDelta=15.994915 residues='M' UNIMOD:Oxidation; the record lists 'Oxidation (M)' as variable.",
+      "locators": {
+        "mzid-F036413": "ModificationParams",
+        "jpost-record": "variable: Oxidation (M)",
+        "ols": "UNIMOD:35"
+      }
+    },
+    {
+      "id": "mod-phospho",
+      "location": "comment[modification parameters] (Phospho on S, T, Y) rows 1-168 (every data row)",
+      "value": "NT=Phospho;AC=UNIMOD:21;TA=S / TA=T / TA=Y;MT=Variable",
+      "source_ids": [
+        "mzid-F036413",
+        "jpost-record",
+        "ols"
+      ],
+      "evidence": "Two variable SearchModifications carry UNIMOD:Phospho (massDelta=79.966331): one residues='S T' and one residues='Y'; the record lists 'Phospho (S)', 'Phospho (T)' and 'Phospho (Y)' separately. Three columns, one per residue, by the one-value-per-cell rule.",
+      "locators": {
+        "mzid-F036413": "ModificationParams",
+        "jpost-record": "variable: Phospho (S), Phospho (T), Phospho (Y)",
+        "ols": "UNIMOD:21"
+      }
+    },
+    {
+      "id": "sdrf-metadata",
+      "location": "comment[sdrf version] + comment[sdrf template] + comment[sdrf annotation tool] rows 1-168 (every data row)",
+      "value": "v2.0.0; ms-proteomics v2.0.0, human v1.1.0, cell-lines v1.1.0; sdrf-tools v0.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "The specification version is v2.0.0 (spec/sdrf-proteomics/README.adoc :spec-version:). The core templates (base, sample-metadata, ms-proteomics) are taken at their latest, 2.0.0, and the released organism/experiment templates at their latest (human 1.1.0, cell-lines 1.1.0) from templates.yaml. The file was written by `sdrf-tools build` (version 0.1.0), so the tool and its version are named in comment[sdrf annotation tool].",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc; sdrf-templates/templates.yaml"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-168 (every data row)",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Fixed by the ms-proteomics template of the contract (MS_TECHNOLOGY_TYPE), written by `sdrf-tools build`.",
+      "locators": {
+        "spec": "ms-proteomics@2.0.0 template"
+      }
+    },
+    {
+      "location": "characteristics[enrichment process] rows 1-168",
+      "value": "enrichment of phosphorylated protein",
+      "source_ids": [
+        "jpost-profiles"
+      ],
+      "evidence": "Every channel of every run has the fractionation profile 'TiO2-phosphopeptide enrichment'.",
+      "locators": {
+        "jpost-profiles": "fractionation profile"
+      },
+      "id": "enrichment-process"
+    }
+  ],
+  "limitations": [
+    "Organism part is the tissue of origin of the HeLa cell line (uterine cervix, UBERON:0000002) taken from Cellosaurus, because the archive dropdown names the cell line ('HeLa cell', BTO:0000567). Neither the closed-access publication nor an open supplement was readable to confirm the tissue independently.",
+    "The RAW header could not be read in this environment: the deposited .raw files are binary/compressed and range samples of the first 3 MB, of 30 MB, of 700 MB and of the tail contain no ASCII instrument-method block, and no Thermo RAW reader is installed. The instrument (Q Exactive) therefore rests on the archive's instrument dropdown and the 168 file profiles, and comment[dissociation method] and comment[collision energy] rest on the pipeline prefill's extraction of the same instrument-method block (basis 'raw'); they were not re-verified from the file.",
+    "The publication (doi:10.1021/acs.jproteome.7b00087) is closed access: Europe PMC holds only the abstract and pubs.acs.org served a bot challenge, so no Methods section and no supplementary table could be read. Instrument, tolerances, enzyme specificity and the replicate structure could not be confirmed against the paper.",
+    "`sdrf-tools reconcile` reports cleavage_agent_contradicted / cleavage_agent_incomplete (record names 'Trypsin', annotation declares 'Trypsin/P'). The deposit itself says 'Digested with Trypsin/P.' and the deposited Mascot result declares MS:1001313 Trypsin/P with missedCleavages 2; declaring both Trypsin and Trypsin/P would assert a co-digestion that no source states, so Trypsin/P is kept.",
+    "comment[label] carries the bare channel name (TMT126 …) rather than NT=<channel>;AC=PRIDE:<accession>: `sdrf-tools build` recognises a multiplexed file, where one file is claimed by several sources, only from a bare channel label. The PRIDE channel accessions (PRIDE:0000516, 0000519, 0000521, 0000525, 0000527, 0000529) are recorded in the channel-map claim.",
+    "The validator warns that characteristics[treatment] value 'H-89' is not found in NCIT/EFO; H-89 is a specific PKA inhibitor with no term in the ontologies the contract allows for that column, and the value is kept as the deposit gives it rather than replaced by a reserved word.",
+    "The deposit states plex 10 while only six TMT channels are used (TMT126, 127N, 128C, 129N, 130C, 131); the record does not say which channels were unused, and no row is written for a channel the deposit does not map."
+  ],
+  "unavailable": [
+    {
+      "location": "https://pubs.acs.org/doi/suppl/10.1021/acs.jproteome.7b00087",
+      "reason": "captcha",
+      "http_status": 403,
+      "columns": [
+        "comment[instrument]",
+        "comment[precursor mass tolerance]",
+        "comment[fragment mass tolerance]",
+        "characteristics[biological replicate]",
+        "comment[technical replicate]"
+      ],
+      "fallback": "mzid-F036413; jpost-record",
+      "note": "ACS served a Cloudflare bot challenge, so neither the Methods nor the Supporting Information could be read."
+    },
+    {
+      "location": "Europe PMC full text for PMID 28287266 (doi:10.1021/acs.jproteome.7b00087)",
+      "reason": "paywall",
+      "columns": [
+        "comment[instrument]",
+        "characteristics[biological replicate]",
+        "comment[technical replicate]"
+      ],
+      "fallback": "jpost-record",
+      "note": "evidence/manuscript.txt says ABSTRACT ONLY: Europe PMC holds no open full text for this article."
+    },
+    {
+      "location": "sdrf-tools curated PXD005925",
+      "reason": "rate-limited",
+      "http_status": 403,
+      "columns": [],
+      "note": "evidence/curated.txt: 'curated lookup failed: HTTP Error 403: rate limit exceeded'."
+    },
+    {
+      "location": "https://api.github.com/repos/bigbio/sdrf-annotated-datasets/contents/datasets/PXD005925",
+      "reason": "rate-limited",
+      "http_status": 403,
+      "columns": [],
+      "note": "GitHub API rate limit; the community repository could not be enumerated. The task states the existing annotation is to be reannotated."
+    }
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[instrument]",
+      "reason": "The RAW header outranks the archive dropdown but is not readable here; the deposited mzid carries Mascot's 'ESI-FTICR' preset, which names no instrument model.",
+      "candidate_sources": [
+        "RAW header of 161206TN_1-1.raw (Thermo RAW reader)",
+        "Methods of doi:10.1021/acs.jproteome.7b00087"
+      ]
+    },
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "No readable source states the replicate design. Three samples per condition and seven repeat analyses are read from the deposited data; whether the three samples are independent cultures is not stated.",
+      "candidate_sources": [
+        "Methods of doi:10.1021/acs.jproteome.7b00087 (closed access)"
+      ]
+    }
+  ]
+}

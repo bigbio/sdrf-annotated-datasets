@@ -1,0 +1,1149 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD040970.sdrf.tsv",
+  "artifact_sha256": "2883744cbf4ef74704629d31c939558cfc7fb327f316c9ece0d258d685351975",
+  "dataset": "PXD040970",
+  "sources": [
+    {
+      "id": "jpost-record",
+      "kind": "repository",
+      "location": "https://repository.jpostdb.org/xml/JPST002097.0.xml (local copy: evidence/pride.json)"
+    },
+    {
+      "id": "jpost-files",
+      "kind": "repository",
+      "location": "https://storage.jpostdb.org/JPST002097 (raw-file list: evidence/files.json)"
+    },
+    {
+      "id": "jpost-profiles",
+      "kind": "repository",
+      "location": "evidence/jpost_profiles.tsv (per-file sample and MS profile of JPST002097)",
+      "sha256": "1076067f82837acb6efdc1070494bb05a666512f99500346689a91c72a3bfa3b"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "PMC10786298 / doi:10.1073/pnas.2306454120 (local copy: evidence/manuscript.txt)",
+      "sha256": "ab05e64318680a2b859dfc60fa6b6ea44954f70d5bd32439ce1e134186e2ca83"
+    },
+    {
+      "id": "si-appendix",
+      "kind": "supplementary",
+      "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10786298/supplementaryFiles -> pnas.2306454120.sapp.pdf (SI Appendix, local copy: evidence/supplement.zip)",
+      "sha256": "8e96e4fd124a64b136a10ff86b77ccce2c49c85c9d3178ef78bb28b53cfba432"
+    },
+    {
+      "id": "pd-result-xlsx",
+      "kind": "search-output",
+      "location": "https://storage.jpostdb.org/JPST002097/220629_Cui_HKDC1_NeonGreen_Trap_FusionIT_n3_HKDC1_mNG_Normalization.xlsx (local copy: evidence/PD_result.xlsx)",
+      "sha256": "f309c981ff7c0829d9878ed4b788ccbd109e1e714523603175e3f992d28ff589"
+    },
+    {
+      "id": "raw-header",
+      "kind": "raw-file",
+      "location": "https://storage.jpostdb.org/JPST002097/301_Cui_12_ND_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw bytes 0-250000 (UTF-16LE Xcalibur header and method summary)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "Cellosaurus CVCL_0030 (HeLa) via `sdrf-tools cellline lookup HeLa` (https://www.cellosaurus.org/CVCL_0030)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "EBI OLS4 via `sdrf-tools ols` (UBERON:0000002, CL:0000066, DOID:2893, NCIT:C185409, MS:1002416, MS:1001251, MS:1001309, MS:1000422, MS:1000291, PRIDE:0000627)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "${SDRF_SKILLS_ROOT}/spec/sdrf-proteomics (README.adoc :spec-version: 2.0.0; sdrf-templates/templates.yaml; tool: sdrf-tools/sdrf-pipelines 2.0.0)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-12",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "jpost-record",
+        "manuscript"
+      ],
+      "evidence": "The deposit's organisms field gives 'Homo sapiens (Human)' (NEWT:9606); the paper says HeLa cells, a human cell line.",
+      "locators": {
+        "jpost-record": "organisms[0].name = 'Homo sapiens (Human)', accession NEWT:9606",
+        "manuscript": "Materials and Methods > Cell Lines and Cell Culture, sentence 1 ('HeLa Kyoto, A549, plat-E, and RPE1 cells were cultured ...')"
+      },
+      "scope": {
+        "column": "characteristics[organism]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-12",
+      "value": "uterine cervix",
+      "source_ids": [
+        "cellosaurus",
+        "ols",
+        "jpost-record"
+      ],
+      "evidence": "The samples are HeLa cells, so the organism part is the tissue the line was derived from: Cellosaurus CVCL_1922 gives 'Organism part: uterine cervix (UBERON:0000002)' (table: Cervix); UBERON:0000002 = uterine cervix. The deposit's own organismParts field says 'HeLa cell' (BTO:0000567), which is a cell line, not an organism part, and is rejected.",
+      "locators": {
+        "cellosaurus": "Organism part: uterine cervix (UBERON:0000002), table: Cervix",
+        "ols": "UBERON:0000002\tuterine cervix",
+        "jpost-record": "organismParts[0].name = 'HeLa cell' (BTO:0000567)"
+      },
+      "scope": {
+        "column": "characteristics[organism part]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "jpost-record",
+            "locator": "organismParts[0]",
+            "value": "HeLa cell (BTO:0000567)"
+          },
+          {
+            "source_id": "cellosaurus",
+            "locator": "CVCL_0030 Organism part",
+            "value": "uterine cervix (UBERON:0000002)"
+          }
+        ],
+        "chosen": "uterine cervix",
+        "rejected": [
+          {
+            "source_id": "jpost-record",
+            "value": "HeLa cell (BTO:0000567)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The archive structured field names the cell line, not an anatomical part; the cell-line record of the same line (Cellosaurus, looked up with the skill's cellline tool) gives the tissue of origin, which is the value the organism-part rule requires."
+      }
+    },
+    {
+      "id": "cell-type",
+      "location": "characteristics[cell type] rows 1-12",
+      "value": "epithelial cell",
+      "source_ids": [
+        "jpost-profiles",
+        "cellosaurus",
+        "ols"
+      ],
+      "evidence": "The deposit's per-file sample profile gives cell_type 'epithelial cell'; Cellosaurus CVCL_0030 gives 'Cell type: epithelial'; OLS resolves epithelial cell to CL:0000066.",
+      "locators": {
+        "jpost-profiles": "cell_type column, all 12 file rows = 'epithelial cell'",
+        "cellosaurus": "CVCL_0030 Cell type: epithelial",
+        "ols": "CL:0000066\tepithelial cell"
+      },
+      "scope": {
+        "column": "characteristics[cell type]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cell-line",
+      "location": "characteristics[cell line] rows 1-12",
+      "value": "HeLa Kyoto",
+      "source_ids": [
+        "manuscript",
+        "cellosaurus",
+        "jpost-profiles"
+      ],
+      "evidence": "Methods: 'HeLa Kyoto, A549, plat-E, and RPE1 cells were cultured in DMEM'. HeLa Kyoto is the only HeLa line the paper names; the deposit's sample profile and the figure legends shorten it to 'HeLa cells'.",
+      "locators": {
+        "manuscript": "Methods, cell culture",
+        "cellosaurus": "CVCL_1922",
+        "jpost-profiles": "sample column = 'HeLa cells'"
+      },
+      "scope": {
+        "column": "characteristics[cell line]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "manuscript",
+            "value": "HeLa Kyoto"
+          },
+          {
+            "source_id": "jpost-profiles",
+            "value": "HeLa cells"
+          }
+        ],
+        "chosen": "HeLa Kyoto",
+        "rejected": [
+          {
+            "source_id": "jpost-profiles",
+            "value": "HeLa cells"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The deposit gives the general name; the Methods name the subline."
+      }
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-12",
+      "value": "cervix carcinoma",
+      "source_ids": [
+        "jpost-record",
+        "ols"
+      ],
+      "evidence": "The deposit's diseases field gives 'cervix carcinoma' (DOID:2893) for the HeLa samples; OLS resolves DOID:2893 = cervix carcinoma. Cellosaurus describes the same line more specifically as human papillomavirus-related cervical adenocarcinoma.",
+      "locators": {
+        "jpost-record": "diseases[0].name = 'cervix carcinoma', accession DOID:2893",
+        "ols": "DOID:2893\tcervix carcinoma"
+      },
+      "scope": {
+        "column": "characteristics[disease]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "age",
+      "location": "characteristics[age] rows 1-12",
+      "value": "30Y",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus CVCL_1922 gives the HeLa donor age as 30Y6M; the SDRF age pattern takes one number+unit, so the years are written.",
+      "locators": {
+        "cellosaurus": "Age: 30Y6M"
+      },
+      "scope": {
+        "column": "characteristics[age]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-12",
+      "value": "female",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus CVCL_1922: 'Sex: Female' (HeLa donor).",
+      "locators": {
+        "cellosaurus": "Sex: Female"
+      },
+      "scope": {
+        "column": "characteristics[sex]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "culture-medium",
+      "location": "characteristics[culture medium] rows 1-12",
+      "value": "Dulbecco's Modified Eagle Medium",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "Methods: HeLa cells were cultured in Dulbecco's modified Eagle's medium (DMEM, D6046, Sigma) with 10% FBS and 1% penicillin/streptomycin; OLS resolves the medium to NCIT:C185409.",
+      "locators": {
+        "manuscript": "Materials and Methods > Cell Lines and Cell Culture: 'cultured in Dulbecco's modified Eagle's medium (DMEM, D6046, Sigma) supplemented with 10% fetal bovine serum'",
+        "ols": "NCIT:C185409\tDulbecco's Modified Eagle Medium"
+      },
+      "scope": {
+        "column": "characteristics[culture medium]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-12",
+      "value": "cell line",
+      "source_ids": [
+        "jpost-record",
+        "manuscript"
+      ],
+      "evidence": "All samples are lysates of cultured HeLa cells, i.e. a cell line, not a tissue.",
+      "locators": {
+        "jpost-record": "sampleProcessingProtocol 'Sample profile: title: HeLa cells'",
+        "manuscript": "Materials and Methods > Cell Lines and Cell Culture"
+      },
+      "scope": {
+        "column": "characteristics[material type]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-12",
+      "value": "study sample",
+      "source_ids": [
+        "jpost-record",
+        "si-appendix"
+      ],
+      "evidence": "All 12 runs are experimental samples of the HKDC1-mNeonGreen interactome; the deposit designates none of them a control, calibration, blank, single-cell, multiplex or environmental sample.",
+      "locators": {
+        "jpost-record": "title: 'LFQ of mNeonGreen-Trap IP-MS from cells expressing HKDC1-mNeonGreen'; 12 file profiles, all study samples",
+        "si-appendix": "SI Appendix, Immunoprecipitation and mass spectrometry (MS)"
+      },
+      "scope": {
+        "column": "characteristics[sample type]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "enrichment-process",
+      "location": "characteristics[enrichment process] rows 1-12",
+      "value": "immunoprecipitation",
+      "source_ids": [
+        "jpost-record",
+        "si-appendix",
+        "manuscript"
+      ],
+      "evidence": "Every sample is an mNeonGreen-Trap immunoprecipitate: the deposit's fractionation profile says 'protein: mNeonGreen-Trap immunoprecipitation'; the SI says the supernatants were incubated with mNG-Trap magnetic agarose beads; the paper says the mNG-tagged FL or deltaN20 HKDC1 was immunoprecipitated.",
+      "locators": {
+        "jpost-record": "sampleProcessingProtocol 'Fractionation profile: ... protein: mNeonGreen-Trap immunoprecipitation'",
+        "si-appendix": "SI Appendix > Immunoprecipitation and mass spectrometry (MS): 'the supernatants were incubated with mNG-Trap magnetic agarose beads (ntma-20, ChromoTek)'",
+        "manuscript": "Results > HKDC1 Interacts with the PINK1 Import Receptor TOM70 on Mitochondria"
+      },
+      "scope": {
+        "column": "characteristics[enrichment process]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cellosaurus",
+      "location": "characteristics[cellosaurus accession] rows 1-12",
+      "value": "CVCL_1922",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus CVCL_1922 is 'HeLa Kyoto' (parent line HeLa, CVCL_0030).",
+      "locators": {
+        "cellosaurus": "ID HeLa Kyoto; AC CVCL_1922"
+      },
+      "scope": {
+        "column": "characteristics[cellosaurus accession]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-12",
+      "value": "1,2,3 within each of the four groups",
+      "source_ids": [
+        "pd-result-xlsx",
+        "jpost-record",
+        "manuscript"
+      ],
+      "evidence": "The PD export has three sample columns per group (F17/F21/F25 FL-Ctrl, F18/F22/F26 FL-3h, F19/F23/F27 ND-Ctrl, F20/F24/F28 ND-3h), i.e. three biological replicates per group; the deposited result file is named '..._n3_...'; the paper reports N = 3 for this interactome. The replicate index per run follows the run ordering (four-group cycles of consecutive acquisition numbers), which matches the F17-F28 blocks.",
+      "locators": {
+        "pd-result-xlsx": "sheet 'Proteins', columns 'Abundance: F18/F22/F26: Sample, FL-3h', 'F17/F21/F25: Sample, FL-Ctrl', 'F20/F24/F28: Sample, ND-3h', 'F19/F23/F27: Sample, ND-Ctrl'",
+        "jpost-record": "fileName 220629_Cui_HKDC1_NeonGreen_Trap_FusionIT_n3_HKDC1_mNG_Normalization.pdResult",
+        "manuscript": "Fig. 4 legend: 'N = 3'"
+      }
+    },
+    {
+      "id": "genotype",
+      "location": "characteristics[genotype] and factor value[genotype] rows 1-12",
+      "value": "HKDC1-mNeonGreen full-length (files 279,281,287,289,295,297) / HKDC1-mNeonGreen deltaN20 (files 283,285,291,293,299,301)",
+      "source_ids": [
+        "jpost-record",
+        "manuscript",
+        "si-appendix",
+        "jpost-files"
+      ],
+      "evidence": "The deposit states the cells stably express full-length HKDC1-mNeonGreen or deltaN20 HKDC1-mNeonGreen; the paper immunoprecipitated the mNG-tagged FL HKDC1 or deltaN20 HKDC1; the SI says 'Cells stably expressing FL HKDC1-mNG or deltaN20 HKDC1-mNG proteins'. The two levels are also the FL / ND token of every raw-file name.",
+      "locators": {
+        "jpost-record": "projectDescription: 'Cells stably expressing full-length HKDC1-mNeonGreen or △N20 HKDC1-mNeonGreen proteins'",
+        "manuscript": "Results > HKDC1 Interacts with the PINK1 Import Receptor TOM70 on Mitochondria: 'We immunoprecipitated the mNG-tagged FL HKDC1 or ∆N20 HKDC1'",
+        "si-appendix": "SI Appendix > Immunoprecipitation and mass spectrometry (MS), first sentence",
+        "jpost-files": "run names, token 3 = FL or ND"
+      }
+    },
+    {
+      "id": "treatment",
+      "location": "characteristics[treatment] and factor value[treatment] rows 1-12",
+      "value": "antimycin A and oligomycin (files 281,285,289,293,297,301) / untreated (files 279,283,287,291,295,299)",
+      "source_ids": [
+        "jpost-record",
+        "si-appendix",
+        "jpost-files",
+        "manuscript"
+      ],
+      "evidence": "The deposit: cells 'were treated with or without antimycin/oligomycin for 3h'; the SI: 'treated with or without A/O for 3 h'; the paper describes the same A/O treatment of the interactome samples. The treatment is also the Ctrl / AO3h token of every raw-file name.",
+      "locators": {
+        "jpost-record": "projectDescription: 'treated with or without antimycin/oligomycin for 3h'",
+        "si-appendix": "SI Appendix > Immunoprecipitation and mass spectrometry (MS): 'treated with or without A/O for 3 h'",
+        "manuscript": "Results > HKDC1 Interacts with the PINK1 Import Receptor TOM70 on Mitochondria ('with or without A/O treatment')",
+        "jpost-files": "run names, token 4 = Ctrl or AO3h"
+      }
+    },
+    {
+      "id": "source-name-data-file",
+      "location": "source name, assay name and comment[data file] rows 1-12",
+      "value": "PXD040970-Sample-1 to PXD040970-Sample-12 (12 source names)",
+      "source_ids": [
+        "jpost-files",
+        "jpost-profiles",
+        "pd-result-xlsx"
+      ],
+      "evidence": "The source names are running numbers. The samples they stand for were identified as: one row per raw file: 279_Cui_1_FL_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw, 281_Cui_2_FL_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw, 283_Cui_3_ND_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw, 285_Cui_4_ND_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw, 287_Cui_5_FL_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw, 289_Cui_6_FL_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw, 291_Cui_7_ND_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw, 293_Cui_8_ND_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw, 295_Cui_9_FL_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw, 297_Cui_10_FL_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw, 299_Cui_11_ND_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw, 301_Cui_12_ND_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw. The deposit lists exactly these 12 raw files, one file profile each; the PD export quantifies the same 12 samples in four groups of three, so each file is one biological sample and no file is a fraction or a re-injection of another. comment[data file] carries the deposited names verbatim and assay name is the file stem.",
+      "locators": {
+        "jpost-files": "files[] = 12 .raw names",
+        "jpost-profiles": "one row per raw file, fractionation column empty",
+        "pd-result-xlsx": "12 'Abundance:' sample columns"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-12",
+      "value": "NT=Orbitrap Fusion;AC=MS:1002416",
+      "source_ids": [
+        "raw-header",
+        "si-appendix",
+        "jpost-record",
+        "jpost-profiles",
+        "ols"
+      ],
+      "evidence": "The RAW header of 301_Cui_12_ND_AO3h_... (UTF-16LE) names 'Orbitrap Fusion' (Finnigan / 'Orbitrap Fusion Method Summary'); the SI Methods name an Orbitrap Fusion; the deposit's instruments field and its per-file MS profile both say Orbitrap Fusion. No source disagrees. OLS: MS:1002416 = Orbitrap Fusion.",
+      "locators": {
+        "raw-header": "bytes 0-250000, UTF-16LE: 'Proxeon_EASY-nLC ... Orbitrap Fusion'; 'Finnigan ... Orbitrap Fusion'",
+        "si-appendix": "SI Appendix > Immunoprecipitation and mass spectrometry (MS): 'connected to an Orbitrap Fusion mass spectrometer'",
+        "jpost-record": "instruments[0].name = 'Orbitrap Fusion' (MS:1002416)",
+        "jpost-profiles": "instrument column, all 12 rows = 'Orbitrap Fusion'",
+        "ols": "MS:1002416\tOrbitrap Fusion"
+      },
+      "observations": [
+        {
+          "source_id": "raw-header",
+          "value": "Orbitrap Fusion"
+        },
+        {
+          "source_id": "si-appendix",
+          "value": "Orbitrap Fusion"
+        },
+        {
+          "source_id": "jpost-record",
+          "value": "Orbitrap Fusion"
+        }
+      ],
+      "scope": {
+        "column": "comment[instrument]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-12",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "raw-header",
+        "si-appendix",
+        "jpost-record",
+        "ols"
+      ],
+      "evidence": "The RAW method summary reads 'Data Dependent Mode= Cycle Time' with a 3 s cycle time and ddMSn scan events; the SI: 'operated in data-dependent acquisition mode with a maximum duty cycle of 3 s'; the deposit: 'acquisition: DDA-high res.'.",
+      "locators": {
+        "raw-header": "method summary: 'Data Dependent Mode= Cycle Time'; 'Cycle Time (sec) = 3'",
+        "si-appendix": "SI Appendix > Immunoprecipitation and mass spectrometry (MS): 'operated in data-dependent acquisition mode'",
+        "jpost-record": "dataProcessingProtocol 'acquisition: DDA-high res.'",
+        "ols": "PRIDE:0000627\tData-dependent acquisition"
+      },
+      "scope": {
+        "column": "comment[proteomics data acquisition method]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-12",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw-header",
+        "si-appendix",
+        "jpost-record"
+      ],
+      "evidence": "The RAW method summary of the MS2 scan event gives 'ActivationType = HCD' with 'Collision Energy Mode = Fixed'; the SI: 'HCD MS/MS spectra were acquired in the linear ion trap'. HCD is beam-type collision-induced dissociation (MS:1000422). The prefill's raw-based value (basis raw, ActivationType = HCD) is thus confirmed; no source states another activation type, so the value is not ambiguous.",
+      "locators": {
+        "raw-header": "Scan Event 1 / ddMSnScan: 'ActivationType = HCD'",
+        "si-appendix": "SI Appendix > Immunoprecipitation and mass spectrometry (MS): 'HCD MS/MS spectra were acquired in the linear ion trap'",
+        "jpost-record": "identifiedPTM/analysis profile 'Fusion-LFQ' of the 12 file profiles"
+      },
+      "scope": {
+        "column": "comment[dissociation method]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "collision-energy",
+      "location": "comment[collision energy] rows 1-12",
+      "value": "30 NCE",
+      "source_ids": [
+        "raw-header",
+        "si-appendix"
+      ],
+      "evidence": "The RAW method summary: 'Collision Energy Mode = Fixed', 'Collision Energy (%) = 30' for the HCD scan event; the SI: 'a normalized collision energy of 30'.",
+      "locators": {
+        "raw-header": "Scan Event 1: 'Collision Energy (%) = 30'",
+        "si-appendix": "SI Appendix > Immunoprecipitation and mass spectrometry (MS): 'a normalized collision energy of 30'"
+      },
+      "scope": {
+        "column": "comment[collision energy]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "ms2-analyzer",
+      "location": "comment[ms2 mass analyzer] rows 1-12",
+      "value": "NT=linear ion trap;AC=MS:1000291",
+      "source_ids": [
+        "raw-header",
+        "si-appendix",
+        "ols"
+      ],
+      "evidence": "The RAW method summary gives 'Detector Type = IonTrap' and 'Ion Trap Scan Rate = Rapid' for the MS2 scan event of this Fusion method; the SI states the HCD MS/MS spectra were acquired in the linear ion trap. OLS: MS:1000291 = linear ion trap.",
+      "locators": {
+        "raw-header": "Scan Event 1: 'Detector Type = IonTrap'; 'Ion Trap Scan Rate = Rapid'",
+        "si-appendix": "SI Appendix > Immunoprecipitation and mass spectrometry (MS)",
+        "ols": "MS:1000291\tlinear ion trap"
+      },
+      "scope": {
+        "column": "comment[ms2 mass analyzer]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "ms1-scan-range",
+      "location": "comment[ms1 scan range] rows 1-12",
+      "value": "375m/z-1500m/z",
+      "source_ids": [
+        "raw-header",
+        "si-appendix"
+      ],
+      "evidence": "The RAW method summary's master scan gives 'Scan Range (m/z) = 375-1500'; the SI: 'a mass range of 375-1,500 m/z'.",
+      "locators": {
+        "raw-header": "Scan MasterScan: 'Scan Range (m/z) = 375-1500'",
+        "si-appendix": "SI Appendix > Immunoprecipitation and mass spectrometry (MS)"
+      },
+      "scope": {
+        "column": "comment[ms1 scan range]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance] rows 1-12",
+      "value": "10 ppm",
+      "source_ids": [
+        "si-appendix",
+        "jpost-record"
+      ],
+      "evidence": "The search parameters state the precursor mass tolerance: SI '(b) precursor mass tolerance of 10 ppm'; the deposit's data-processing protocol repeats 'precursor mass tolerance of 10 ppm'. The value is the main-search setting, not a first-search value.",
+      "locators": {
+        "si-appendix": "SI Appendix > Immunoprecipitation and mass spectrometry (MS), search parameters (b)",
+        "jpost-record": "projectDescription, search parameters (b)"
+      },
+      "scope": {
+        "column": "comment[precursor mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance] rows 1-12",
+      "value": "0.6 Da",
+      "source_ids": [
+        "si-appendix",
+        "jpost-record"
+      ],
+      "evidence": "The search parameters state the fragment mass tolerance: SI '(c) fragment mass tolerance of 0.6 Da'; the deposit's data-processing protocol repeats 'fragment mass tolerance of 0.6 Da'. The unit is Da, as stated, and is not swapped with the precursor tolerance.",
+      "locators": {
+        "si-appendix": "SI Appendix > Immunoprecipitation and mass spectrometry (MS), search parameters (c)",
+        "jpost-record": "projectDescription, search parameters (c)"
+      },
+      "scope": {
+        "column": "comment[fragment mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cleavage-agent",
+      "location": "comment[cleavage agent details] (both columns) rows 1-12",
+      "value": "NT=Trypsin;AC=MS:1001251 | NT=Lys-C;AC=MS:1001309",
+      "source_ids": [
+        "si-appendix",
+        "jpost-record",
+        "jpost-profiles",
+        "ols"
+      ],
+      "evidence": "The digestion was a co-digestion with a trypsin/Lys-C mixture, so one column per enzyme is written: SI 'Proteins on the beads were digested by adding 200 ng trypsin/Lys-C mix (Promega) at 37C overnight'; the deposit's projectDescription repeats it. The deposit's digest profile and the PD search name trypsin only ('Digested with Trypsin', 'Trypsin-on-bead2'); that is the database-search specificity, not the digestion mixture, and it is recorded here rather than written into the column. OLS: MS:1001251 Trypsin, MS:1001309 Lys-C.",
+      "locators": {
+        "si-appendix": "SI Appendix > Immunoprecipitation and mass spectrometry (MS): 'digested by adding 200 ng trypsin/Lys-C mix (Promega)'",
+        "jpost-record": "projectDescription: 'digested by adding 200 ng trypsin/Lys-C mix (Promega)'; sampleProcessingProtocol: 'Digested with Trypsin. Digest profile: title: Trypsin-on-bead2'",
+        "jpost-profiles": "enzyme column = 'Trypsin' (search enzyme)",
+        "ols": "MS:1001251\tTrypsin ; MS:1001309\tLys-C"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "si-appendix",
+            "locator": "Immunoprecipitation and mass spectrometry (MS)",
+            "value": "trypsin/Lys-C mix (two enzymes)"
+          },
+          {
+            "source_id": "jpost-profiles",
+            "locator": "enzyme column",
+            "value": "Trypsin"
+          }
+        ],
+        "chosen": "NT=Trypsin;AC=MS:1001251 | NT=Lys-C;AC=MS:1001309",
+        "rejected": [
+          {
+            "source_id": "jpost-profiles",
+            "value": "Trypsin"
+          }
+        ],
+        "rule": "preparation",
+        "status": "resolved",
+        "note": "The preparation class orders Methods above the archive protocol and the deposited search parameters, and a deposited search rule is recorded, not written into the column: the digestion mixture is trypsin + Lys-C, while Sequest HT searched with trypsin as the enzyme."
+      }
+    },
+    {
+      "id": "modifications",
+      "location": "comment[modification parameters] (three columns) rows 1-12",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "si-appendix",
+        "jpost-record"
+      ],
+      "evidence": "The search lists exactly these three modifications: SI '(d) carbamidomethylation of cysteine as a fixed modification; and (e) acetylation of the protein N-terminus and oxidation of methionine as variable modifications'; the deposit's identifiedPTMStrings gives Carbamidomethyl (C), Oxidation (M) and Acetyl (Protein N-term). N-terminal acetylation is written with PP=Protein N-term and no TA, per the position rule.",
+      "locators": {
+        "si-appendix": "SI Appendix > Immunoprecipitation and mass spectrometry (MS), search parameters (d) and (e)",
+        "jpost-record": "sampleProcessingProtocol 'fixed: Carbamidomethyl (C); variable: Oxidation (M), Acetyl (Protein N-term)'; identifiedPTMStrings"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-12",
+      "value": "label free sample",
+      "source_ids": [
+        "jpost-record",
+        "si-appendix",
+        "pd-result-xlsx"
+      ],
+      "evidence": "The deposit's quantification method is 'Precursor ion label free' (plex '-'); the SI performs label-free quantification from precursor-ion intensities; the PD export quantifies the samples separately (Abundance columns per sample, no reporter channels). No TMT, iTRAQ or SILAC reagent is named anywhere.",
+      "locators": {
+        "jpost-record": "quantificationMethods[0].name = 'Precursor ion label free'; dataProcessingProtocol 'plex: -'",
+        "si-appendix": "SI Appendix: 'Label free quantification was performed on the basis of the intensities of precursor ions'",
+        "pd-result-xlsx": "per-sample 'Abundance:' columns, no reporter channels"
+      }
+    },
+    {
+      "id": "fraction",
+      "location": "comment[fraction identifier] rows 1-12",
+      "value": "1",
+      "source_ids": [
+        "jpost-files",
+        "jpost-profiles"
+      ],
+      "evidence": "Each sample was analysed in one LC-MS/MS injection: the deposit lists one raw file per sample with an empty fractionation field, and the deposit's fractionation profile describes an mNeonGreen-Trap enrichment, not peptide fractionation.",
+      "locators": {
+        "jpost-files": "12 raw files, one per sample",
+        "jpost-profiles": "fractionation column empty on all 12 rows"
+      },
+      "scope": {
+        "column": "comment[fraction identifier]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-12",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "SDRF-Proteomics specification version 2.0.0 (README.adoc ':spec-version: 2.0.0'); all new SDRFs declare v2.0.0.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc line 12: ':spec-version: 2.0.0'"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-12",
+      "value": "NT=ms-proteomics;VV=v2.0.0 | NT=human;VV=v1.1.0 | NT=cell-lines;VV=v1.1.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Templates released in spec/sdrf-proteomics/sdrf-templates/templates.yaml: ms-proteomics latest 2.0.0 (core template at 2.0.0), human latest 1.1.0, cell-lines latest 1.1.0. MS proteomics of a human cell line with label-free quantification needs exactly these three layers.",
+      "locators": {
+        "spec": "templates.yaml: ms-proteomics.latest 2.0.0; human.latest 1.1.0; cell-lines.latest 1.1.0"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-12",
+      "value": "NT=sdrf-agentic-annotator;VV=v0.1.0dev",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Name and version of the tool that wrote the table, as recorded in the column.",
+      "locators": {
+        "spec": "sdrf-pipelines 2.0.0 installed in /opt/venv (parse_sdrf and sdrf-tools entry points)"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-12",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "jpost-record",
+        "si-appendix",
+        "spec"
+      ],
+      "evidence": "The samples were analysed by LC-MS/MS on an Orbitrap Fusion after trypsin/Lys-C digestion; sdrf-tools build writes the technology type of the ms-proteomics template.",
+      "locators": {
+        "jpost-record": "dataProcessingProtocol 'MS profile: title: Fusion-LFQ; instrument: Orbitrap Fusion'",
+        "si-appendix": "SI Appendix > Immunoprecipitation and mass spectrometry (MS)",
+        "spec": "templates.yaml: ms-proteomics (technology layer)"
+      }
+    },
+    {
+      "id": "genotype-fl",
+      "location": "factor value[genotype] rows of the six full-length runs",
+      "value": "HKDC1-mNeonGreen full-length",
+      "source_ids": [
+        "jpost-record",
+        "manuscript",
+        "si-appendix",
+        "jpost-files"
+      ],
+      "evidence": "The deposit, the paper and the SI state that half of the samples express full-length HKDC1-mNeonGreen; the FL token of these six run names marks them.",
+      "locators": {
+        "jpost-record": "projectDescription: 'Cells stably expressing full-length HKDC1-mNeonGreen or △N20 HKDC1-mNeonGreen proteins'",
+        "jpost-files": "run-name token 3 = FL"
+      },
+      "scope": {
+        "column": "factor value[genotype]",
+        "runs": [
+          {
+            "data_file": "279_Cui_1_FL_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "281_Cui_2_FL_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "287_Cui_5_FL_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "289_Cui_6_FL_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "295_Cui_9_FL_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "297_Cui_10_FL_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "genotype-dn",
+      "location": "factor value[genotype] rows of the six deltaN20 runs",
+      "value": "HKDC1-mNeonGreen deltaN20",
+      "source_ids": [
+        "jpost-record",
+        "manuscript",
+        "si-appendix",
+        "jpost-files"
+      ],
+      "evidence": "The other half of the samples express the N-terminal-deletion mutant (deltaN20) HKDC1-mNeonGreen, marked by the ND token of these six run names.",
+      "locators": {
+        "jpost-record": "projectDescription: 'or △N20 HKDC1-mNeonGreen proteins'",
+        "jpost-files": "run-name token 3 = ND"
+      },
+      "scope": {
+        "column": "factor value[genotype]",
+        "runs": [
+          {
+            "data_file": "283_Cui_3_ND_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "285_Cui_4_ND_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "291_Cui_7_ND_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "293_Cui_8_ND_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "299_Cui_11_ND_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "301_Cui_12_ND_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "treatment-ao",
+      "location": "factor value[treatment] rows of the six A/O runs",
+      "value": "antimycin A and oligomycin",
+      "source_ids": [
+        "jpost-record",
+        "si-appendix",
+        "jpost-files"
+      ],
+      "evidence": "These six samples were treated with antimycin A and oligomycin for 3 h; the AO3h token of their run names marks them.",
+      "locators": {
+        "jpost-record": "projectDescription: 'treated with or without antimycin/oligomycin for 3h'",
+        "si-appendix": "SI Appendix: 'treated with or without A/O for 3 h'",
+        "jpost-files": "run-name token 4 = AO3h"
+      },
+      "scope": {
+        "column": "factor value[treatment]",
+        "runs": [
+          {
+            "data_file": "281_Cui_2_FL_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "285_Cui_4_ND_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "289_Cui_6_FL_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "293_Cui_8_ND_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "297_Cui_10_FL_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "301_Cui_12_ND_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "treatment-untreated",
+      "location": "factor value[treatment] rows of the six untreated runs",
+      "value": "untreated",
+      "source_ids": [
+        "jpost-record",
+        "si-appendix",
+        "jpost-files"
+      ],
+      "evidence": "These six samples were treated without A/O (vehicle only); the Ctrl token of their run names marks them.",
+      "locators": {
+        "jpost-record": "projectDescription: 'treated with or without antimycin/oligomycin for 3h'",
+        "si-appendix": "SI Appendix: 'treated with or without A/O for 3 h'",
+        "jpost-files": "run-name token 4 = Ctrl"
+      },
+      "scope": {
+        "column": "factor value[treatment]",
+        "runs": [
+          {
+            "data_file": "279_Cui_1_FL_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "283_Cui_3_ND_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "287_Cui_5_FL_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "291_Cui_7_ND_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "295_Cui_9_FL_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "299_Cui_11_ND_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "bio-replicate-1",
+      "location": "characteristics[biological replicate] = 1 (four runs of replicate group 1)",
+      "value": "1",
+      "source_ids": [
+        "pd-result-xlsx",
+        "jpost-record"
+      ],
+      "evidence": "The PD export has three sample columns per group (F16/F22/F26 group of columns), i.e. three biological replicates per group; replicate group 1 is the first cycle of four consecutive acquisition numbers, which matches the F17-F20 block of the PD export.",
+      "locators": {
+        "pd-result-xlsx": "sheet 'Proteins', sample columns F17/F21/F25 (FL-Ctrl), F18/F22/F26 (FL-3h), F19/F23/F27 (ND-Ctrl), F20/F24/F28 (ND-3h)",
+        "jpost-record": "result file name '..._n3_...'"
+      },
+      "scope": {
+        "column": "characteristics[biological replicate]",
+        "runs": [
+          {
+            "data_file": "279_Cui_1_FL_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "281_Cui_2_FL_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "283_Cui_3_ND_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "285_Cui_4_ND_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "bio-replicate-2",
+      "location": "characteristics[biological replicate] = 2 (four runs of replicate group 2)",
+      "value": "2",
+      "source_ids": [
+        "pd-result-xlsx",
+        "jpost-record"
+      ],
+      "evidence": "The PD export has three sample columns per group (F17/F23/F27 group of columns), i.e. three biological replicates per group; replicate group 2 is the second cycle of four consecutive acquisition numbers, which matches the F21-F24 block of the PD export.",
+      "locators": {
+        "pd-result-xlsx": "sheet 'Proteins', sample columns F17/F21/F25 (FL-Ctrl), F18/F22/F26 (FL-3h), F19/F23/F27 (ND-Ctrl), F20/F24/F28 (ND-3h)",
+        "jpost-record": "result file name '..._n3_...'"
+      },
+      "scope": {
+        "column": "characteristics[biological replicate]",
+        "runs": [
+          {
+            "data_file": "287_Cui_5_FL_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "289_Cui_6_FL_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "291_Cui_7_ND_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "293_Cui_8_ND_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "bio-replicate-3",
+      "location": "characteristics[biological replicate] = 3 (four runs of replicate group 3)",
+      "value": "3",
+      "source_ids": [
+        "pd-result-xlsx",
+        "jpost-record"
+      ],
+      "evidence": "The PD export has three sample columns per group (F18/F24/F28 group of columns), i.e. three biological replicates per group; replicate group 3 is the third cycle of four consecutive acquisition numbers, which matches the F25-F28 block of the PD export.",
+      "locators": {
+        "pd-result-xlsx": "sheet 'Proteins', sample columns F17/F21/F25 (FL-Ctrl), F18/F22/F26 (FL-3h), F19/F23/F27 (ND-Ctrl), F20/F24/F28 (ND-3h)",
+        "jpost-record": "result file name '..._n3_...'"
+      },
+      "scope": {
+        "column": "characteristics[biological replicate]",
+        "runs": [
+          {
+            "data_file": "295_Cui_9_FL_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "297_Cui_10_FL_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "299_Cui_11_ND_Ctrl_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          },
+          {
+            "data_file": "301_Cui_12_ND_AO3h_HKDC1_mNeonGreen_Trap_FusionIT.raw",
+            "all_labels": true
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cellosaurus-name",
+      "location": "characteristics[cellosaurus name] rows 1-12",
+      "value": "HeLa Kyoto",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Name of the Cellosaurus entry CVCL_1922.",
+      "locators": {
+        "cellosaurus": "ID HeLa Kyoto"
+      },
+      "scope": {
+        "column": "characteristics[cellosaurus name]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "genetic-modification",
+      "location": "characteristics[genetic modification] rows 1-12",
+      "value": "stable expression of c-Myc-Parkin",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "Results: 'We immunoprecipitated the mNG-tagged FL HKDC1 or ∆N20 HKDC1 in HeLa cells stably expressing c-Myc–Parkin with or without A/O treatment, and performed mass spectrometry and label-free quantification'. The HKDC1-mNeonGreen construct of each sample is in characteristics[genotype].",
+      "locators": {
+        "manuscript": "Results > HKDC1 Interacts with the PINK1 Import Receptor TOM70 on Mitochondria"
+      }
+    },
+    {
+      "id": "treatment-duration",
+      "location": "characteristics[treatment duration] rows 2, 4, 6, 8, 10, 12",
+      "value": "3 h",
+      "source_ids": [
+        "jpost-record"
+      ],
+      "evidence": "The deposit: 'treated with or without antimycin/oligomycin for 3h, and then cross-linked with 0.1% formaldehyde for 10min at room temperature'.",
+      "locators": {
+        "jpost-record": "projectDescription"
+      }
+    },
+    {
+      "id": "treatment-duration-untreated",
+      "location": "characteristics[treatment duration] rows 1, 3, 5, 7, 9, 11",
+      "value": "not applicable",
+      "source_ids": [
+        "jpost-record",
+        "jpost-files"
+      ],
+      "evidence": "These samples were not treated (Ctrl token of the run name).",
+      "locators": {
+        "jpost-files": "run-name token 4 = Ctrl"
+      }
+    },
+    {
+      "id": "cross-linking",
+      "location": "characteristics[cross-linking] rows 1-12",
+      "value": "0.1% formaldehyde",
+      "source_ids": [
+        "jpost-record"
+      ],
+      "evidence": "The deposit: 'treated with or without antimycin/oligomycin for 3h, and then cross-linked with 0.1% formaldehyde for 10min at room temperature'.",
+      "locators": {
+        "jpost-record": "projectDescription"
+      }
+    }
+  ],
+  "limitations": [
+    "The deposited Proteome Discoverer result database (220629_Cui_HKDC1_NeonGreen_Trap_FusionIT_n3_HKDC1_mNG_Normalization.pdResult, 8.8 GB) was not downloaded because of the size limit; the small xlsx export of the same search (evidence/PD_result.xlsx) was read instead, and it supplies the four sample groups and the three replicates per group.",
+    "No small deposited search-parameter file (mqpar.xml, fragger.params, DIA-NN log, .pdStudy) exists in this deposit, so the tolerances and modifications are cited from the SI Appendix search-parameter paragraph and the jPOST data-processing protocol, not from a deposited parameter export.",
+    "characteristics[treatment] values 'antimycin A and oligomycin' and 'untreated' are free text; parse_sdrf validate-sdrf warns that no NCIT/EFO term matches them (no ontology label exists for the A/O combination), and the values are kept because the sources state them in those words.",
+    "comment[technical replicate] is absent on purpose: the deposit describes 12 distinct samples (3 biological replicates in each of 4 groups) and no re-injection, so no replicate index can be given; validate-sdrf reports the recommended column as missing.",
+    "characteristics[age] is written as '30Y': Cellosaurus gives the HeLa donor age as 30Y6M and the SDRF age pattern accepts one number with one unit.",
+    "characteristics[enrichment process] carries the free text 'immunoprecipitation': the template lists PRIDE/EFO children of EFO:0009090, and neither EFO nor an exact-match OLS lookup returns an association for immunoprecipitation, so no accession is written.",
+    "The instrument model, the acquisition method, the activation type, the collision energy, the MS2 analyzer, the scan range and the run duration were read from the UTF-16LE header/method summary of one raw file (301_Cui_12_ND_AO3h_...); the deposit's per-file MS profile reports the same instrument and acquisition for all 12 files, but no other raw file was opened.",
+    "The manuscript's main text carries only the Cell Lines and Cell Culture methods section; the mass-spectrometry methods exist in the SI Appendix (read from Europe PMC supplementaryFiles) and in the jPOST project description, which agree verbatim.",
+    "Run time: the programmed time is 120 min (source: raw-header, si-appendix). comment[chromatography duration] is defined as the observed retention time span, which was not measured, so the column is left out."
+  ],
+  "unavailable": [
+    {
+      "location": "sdrf-tools curated PXD040970",
+      "reason": "rate-limited",
+      "http_status": 403,
+      "fallback": "jpost-record",
+      "note": "the pre-fetched curated.txt records 'curated lookup failed: HTTP Error 403: rate limit exceeded'; the jPOST project record in evidence/pride.json was used instead",
+      "columns": [
+        "characteristics[organism part]",
+        "characteristics[cell line]"
+      ]
+    },
+    {
+      "location": "https://api.github.com (lookup of an existing SDRF in bigbio/sdrf-annotated-datasets)",
+      "reason": "rate-limited",
+      "http_status": 403,
+      "fallback": "direct https://raw.githubusercontent.com and https://github.com tree requests returned 404: no existing annotation for PXD040970",
+      "columns": []
+    }
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "the replicate index of each run is taken from run ordering (cycles of four consecutive acquisition numbers, matching the F17-F28 blocks of the PD export); no deposited table maps raw file names to the PD F-numbers",
+      "candidate_sources": "220629_Cui_HKDC1_NeonGreen_Trap_FusionIT_n3_HKDC1_mNG_Normalization.pdResult (file-to-sample mapping); authors' sample sheet"
+    }
+  ]
+}

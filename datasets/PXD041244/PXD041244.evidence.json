@@ -1,0 +1,664 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD041244.sdrf.tsv",
+  "artifact_sha256": "a655c5c8b4057b35d9989650abbbc0afb379b9790b3c867236433145c4d20c16",
+  "dataset": "PXD041244",
+  "sources": [
+    {
+      "id": "jpost",
+      "kind": "repository",
+      "location": "https://repository.jpostdb.org/xml/JPST002110.0.xml (copy: evidence/pride.json)"
+    },
+    {
+      "id": "jpost_profiles",
+      "kind": "repository",
+      "location": "evidence/jpost_profiles.tsv (file and sample profiles of JPST002110)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "evidence/manuscript_fulltext.txt (Cell Reports 42:112454, doi:10.1016/j.celrep.2023.112454, PMID 37160114; PDF from https://tokushima-u.repo.nii.ac.jp/record/2011626/files/celrep_42_5_112454.pdf)"
+    },
+    {
+      "id": "epmc_abstract",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt (Europe PMC abstract of PMID 37160114)"
+    },
+    {
+      "id": "table_s2_xlsx",
+      "kind": "supplementary",
+      "location": "evidence/230131_Oka_Peptide_Total_Area_Export.xlsx (deposited Skyline peptide total-area export, Table S2 of the paper)"
+    },
+    {
+      "id": "files_json",
+      "kind": "repository",
+      "location": "evidence/files.json (file list of JPST002110 / PXD041244)"
+    },
+    {
+      "id": "raw_header",
+      "kind": "raw-file",
+      "location": "evidence/PXD041244.prefill.json (dissociation_method, basis 'raw': instrument method embedded in 46_Oka_1_HTO_Dox_minus_2_HA_IP_IS_PRM.raw and 54_Oka_5_PINK1_Dox_minus_3_HA_IP_IS_PRM.raw, https://storage.jpostdb.org/JPST002110/)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "sdrf-tools cellline lookup HeLa -> Cellosaurus CVCL_0030"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "OLS / sdrf-tools verify (UBERON, DOID, CL, BTO, MS, PRIDE, UNIMOD)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/opt/sdrf-skills/spec/sdrf-proteomics (TERMS.tsv, sdrf-templates/templates.yaml)"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name rows 1-6",
+      "value": "PXD041244-Sample-1 to PXD041244-Sample-6 (6 source names)",
+      "source_ids": [
+        "jpost_profiles",
+        "files_json"
+      ],
+      "evidence": "The source names are running numbers. The samples they stand for were identified as: HeLa_control_rep2, HeLa_control_rep3, HeLa_control_rep4, HeLa_PINK1-3HA_rep2, HeLa_PINK1-3HA_rep3, HeLa_PINK1-3HA_rep4. One source name per biological sample, built from the two sample profiles of the deposit ('HeLa cells', 'HeLa cells stably expressing PINK1-3HA') plus the replicate index carried in each deposited file name (token 6 = 2/3/4 in both groups).",
+      "locators": {
+        "jpost_profiles": "columns sample and file",
+        "files_json": "files[]"
+      }
+    },
+    {
+      "location": "characteristics[sample type] rows 1-6",
+      "value": "study sample",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "TERMS.tsv: characteristics[sample type] (PRIDE:0000895) defaults to 'study sample'. The deposit describes cultured HeLa cells submitted to HA immunoprecipitation; it says nothing that would make them control samples, blanks, calibration, single-cell, multiplexed or environmental samples.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/TERMS.tsv, row 'sample type'"
+      }
+    },
+    {
+      "location": "characteristics[organism] rows 1-6",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "jpost",
+        "jpost_profiles",
+        "paper"
+      ],
+      "evidence": "jPOST sample profile: 'species: Homo sapiens (Human)'; the paper's key resources table lists HeLa cell lines throughout ('PINK1-3HA HeLa cell line ... This study').",
+      "locators": {
+        "jpost": "sampleProcessingProtocol, Sample profile lines",
+        "jpost_profiles": "column species",
+        "paper": "STAR Methods, key resources table (cell lines)"
+      }
+    },
+    {
+      "location": "characteristics[organism part] rows 1-6",
+      "value": "uterine cervix",
+      "source_ids": [
+        "cellosaurus",
+        "ols",
+        "jpost"
+      ],
+      "evidence": "HeLa is a cervical carcinoma cell line; Cellosaurus (via 'sdrf-tools cellline lookup HeLa') gives 'Organism part: uterine cervix (UBERON:0000002), table: Cervix'. The PRIDE/jPOST field organismParts gives 'HeLa cell' (BTO:0000567), which is a cell line, not an organism part, so it is rejected.",
+      "locators": {
+        "cellosaurus": "sdrf-tools cellline lookup HeLa, line 'Organism part'",
+        "ols": "UBERON:0000002 uterine cervix",
+        "jpost": "organismParts"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "jpost",
+            "locator": "organismParts[0]",
+            "value": "HeLa cell"
+          },
+          {
+            "source_id": "cellosaurus",
+            "locator": "sdrf-tools cellline lookup HeLa, line 'Organism part'",
+            "value": "uterine cervix"
+          }
+        ],
+        "chosen": "uterine cervix",
+        "rejected": [
+          {
+            "source_id": "jpost",
+            "value": "HeLa cell"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The submitter dropdown holds a cell-line term in an organism-part field; the tissue of origin of the cell line (Cellosaurus) is the organism part."
+      }
+    },
+    {
+      "location": "characteristics[cell type] rows 1-6",
+      "value": "epithelial cell",
+      "source_ids": [
+        "jpost_profiles",
+        "cellosaurus"
+      ],
+      "evidence": "jPOST sample profile: 'cell type: epithelial cell'; Cellosaurus lists the HeLa cell type as epithelial (CL:0000066 'epithelial cell' verified in OLS).",
+      "locators": {
+        "jpost_profiles": "column cell_type",
+        "cellosaurus": "sdrf-tools cellline lookup HeLa, line 'Cell type'"
+      }
+    },
+    {
+      "location": "characteristics[disease] rows 1-6",
+      "value": "cervix carcinoma",
+      "source_ids": [
+        "jpost",
+        "jpost_profiles",
+        "cellosaurus",
+        "ols"
+      ],
+      "evidence": "jPOST sample profile: 'disease: cervix carcinoma' (DOID:2893, verified in OLS). Cellosaurus names the HeLa donor tumour more narrowly as 'Human papillomavirus-related cervical adenocarcinoma'; both describe the same donor tumour and the record's broader, validated DOID term is kept.",
+      "locators": {
+        "jpost": "diseases",
+        "jpost_profiles": "column disease",
+        "cellosaurus": "sdrf-tools cellline lookup HeLa, line 'Disease'",
+        "ols": "DOID:2893 cervix carcinoma"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "jpost",
+            "locator": "diseases[0]",
+            "value": "cervix carcinoma"
+          },
+          {
+            "source_id": "cellosaurus",
+            "locator": "sdrf-tools cellline lookup HeLa, line 'Disease'",
+            "value": "Human papillomavirus-related cervical adenocarcinoma"
+          }
+        ],
+        "chosen": "cervix carcinoma",
+        "rejected": [
+          {
+            "source_id": "cellosaurus",
+            "value": "Human papillomavirus-related cervical adenocarcinoma"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "The value is identical across all six rows because all six samples are the same cell line; no project-level disease is asserted beyond the cell line's own tissue of origin."
+      }
+    },
+    {
+      "location": "characteristics[cell line] rows 1-6",
+      "value": "HeLa",
+      "source_ids": [
+        "jpost_profiles",
+        "paper",
+        "cellosaurus"
+      ],
+      "evidence": "jPOST sample profiles: 'title: HeLa cells' and 'title: HeLa cells stably expressing PINK1-3HA'; the paper uses HeLa cell lines only; Cellosaurus recommended name 'HeLa'.",
+      "locators": {
+        "jpost_profiles": "columns sample and file",
+        "paper": "STAR Methods, cell lines",
+        "cellosaurus": "sdrf-tools cellline lookup HeLa, line 'Cellosaurus'"
+      }
+    },
+    {
+      "location": "characteristics[cellosaurus accession] rows 1-6",
+      "value": "CVCL_0030",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "sdrf-tools cellline lookup HeLa: 'Cellosaurus: HeLa (CVCL_0030)'.",
+      "locators": {
+        "cellosaurus": "line 'Cellosaurus'"
+      }
+    },
+    {
+      "location": "characteristics[cellosaurus name] rows 1-6",
+      "value": "HeLa",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "sdrf-tools cellline lookup HeLa: Cellosaurus recommended name 'HeLa'.",
+      "locators": {
+        "cellosaurus": "line 'Cellosaurus'"
+      }
+    },
+    {
+      "location": "characteristics[age] rows 1-6",
+      "value": "30Y",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus donor age for HeLa is 'AG 30Y6M' (sdrf-tools cellline lookup HeLa: 'Age: 30Y6M'). The SDRF age pattern takes one number and unit, so the donor age is written as 30Y.",
+      "locators": {
+        "cellosaurus": "line 'Age'"
+      }
+    },
+    {
+      "location": "characteristics[sex] rows 1-6",
+      "value": "female",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus donor sex for HeLa is female (sdrf-tools cellline lookup HeLa: 'Sex: Female').",
+      "locators": {
+        "cellosaurus": "line 'Sex'"
+      }
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-6",
+      "value": "2, 3, 4 (each value twice, once per sample group)",
+      "source_ids": [
+        "files_json",
+        "paper"
+      ],
+      "evidence": "The paper states three biological replicates ('Time alignment and quantification of the transitions of three biological replicates were performed using Skyline software'), and the deposited file names carry a replicate index as their seventh token: 46_Oka_1_HTO_Dox_minus_2..., 52_Oka_2_HTO_Dox_minus_3..., 58_Oka_3_HTO_Dox_minus_4... for the control group and 48_Oka_4_PINK1_Dox_minus_2..., 54_Oka_5_PINK1_Dox_minus_3..., 60_Oka_6_PINK1_Dox_minus_4... for the PINK1-3HA group.",
+      "locators": {
+        "files_json": "files[]",
+        "paper": "STAR Methods, 'To quantify TIM23 and PINK1-3HA in the immunoprecipitates' paragraph"
+      }
+    },
+    {
+      "location": "characteristics[treatment] rows 1-6",
+      "value": "CCCP",
+      "source_ids": [
+        "paper",
+        "jpost"
+      ],
+      "evidence": "Paper: 'control or PINK1-3HA-expressing HeLa cells were treated with CCCP and subjected to immunoprecipitation with anti-HA antibody bound to magnetic beads'; jPOST projectDescription: 'control or PINK1-3HA expressing HeLa cells were treated with CCCP'. The dose (7 or 10 microM in the other experiments of the paper) is not stated for these runs and is therefore not written.",
+      "locators": {
+        "paper": "STAR Methods, 'To quantify TIM23 and PINK1-3HA in the immunoprecipitates' sentence 1",
+        "jpost": "projectDescription"
+      }
+    },
+    {
+      "location": "characteristics[spiked compound] columns 1-6 (one per AQUA peptide) rows 1-6",
+      "value": "6 x CT=peptide;QY=200 fmol;PS=<sequence>;AC=<UniProt>;CV=Cosmo Bio Co Ltd",
+      "source_ids": [
+        "paper",
+        "table_s2_xlsx",
+        "jpost"
+      ],
+      "evidence": "Paper: 'After spiking with 200 fmol stable isotope-labeled AQUA peptides (Cosmo Bio Co Ltd) as standards'. The six heavy (stable-isotope-labelled) peptides and their proteins are listed in the deposited Skyline export with their heavy precursors: ETQNMAWSKPR[+10] and GAEDDLNTVAAGTMTGMLYK[+8] (sp|O14925|TIM23_HUMAN), YLVQDTDEFILPTGANK[+8] (sp|Q5SRD1|TI23B_HUMAN), LEEYLIGQSIGK[+8], APGAPAFPLAIK[+8] and AFTSSVPLLPGALVDYPDVLPSR[+10] (sp|Q9BXM7|PINK1_HUMAN). No single injected amount per peptide is stated beyond '200 fmol', which is written for each of the six peptides.",
+      "locators": {
+        "paper": "STAR Methods, 'To quantify TIM23 and PINK1-3HA in the immunoprecipitates' sentence 2",
+        "table_s2_xlsx": "sheet1, columns 'Precursor' and 'Modified Sequence' (rows with '(heavy)')",
+        "jpost": "projectDescription"
+      }
+    },
+    {
+      "location": "characteristics[sample group] rows 1-6",
+      "value": "HeLa control (rows 1-3), HeLa PINK1-3HA (rows 4-6)",
+      "source_ids": [
+        "jpost_profiles",
+        "paper"
+      ],
+      "evidence": "The deposit's two sample profiles are 'HeLa cells' (files 46, 52, 58) and 'HeLa cells stably expressing PINK1-3HA' (files 48, 54, 60); the paper contrasts 'control parental HeLa cells' with 'HeLa cells stably expressing PINK1-3HA'. The file names carry the same split in their fourth token (HTO vs PINK1).",
+      "locators": {
+        "jpost_profiles": "columns sample, file",
+        "paper": "STAR Methods, LC-MS/MS analysis and PRM paragraphs"
+      }
+    },
+    {
+      "location": "factor value[sample group] rows 1-6",
+      "value": "HeLa control (rows 1-3), HeLa PINK1-3HA (rows 4-6)",
+      "source_ids": [
+        "jpost_profiles",
+        "paper"
+      ],
+      "evidence": "The compared variable of the deposit is the presence of the stably expressed PINK1-3HA construct: both groups are HeLa, treated with CCCP and subjected to anti-HA immunoprecipitation, and only the construct differs. It mirrors characteristics[sample group] one to one.",
+      "locators": {
+        "jpost_profiles": "column sample",
+        "paper": "STAR Methods, PRM paragraph"
+      }
+    },
+    {
+      "location": "assay name rows 1-6",
+      "value": "<file stem> (46_Oka_1_HTO_Dox_minus_2_HA_IP_IS_PRM, ...)",
+      "source_ids": [
+        "spec",
+        "files_json"
+      ],
+      "evidence": "sdrf-tools build sets assay name to the deposited file stem; each sample has exactly one injection, so each assay name is unique.",
+      "locators": {
+        "spec": "references/format-rules.md, anchor columns",
+        "files_json": "files[]"
+      }
+    },
+    {
+      "location": "technology type rows 1-6",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Set by sdrf-tools build from the ms-proteomics template; the runs are LC-MS/MS PRM acquisitions.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/sdrf-templates/ms-proteomics"
+      }
+    },
+    {
+      "location": "comment[data file] rows 1-6",
+      "value": "46_Oka_1_HTO_Dox_minus_2_HA_IP_IS_PRM.raw, 48_Oka_4_PINK1_Dox_minus_2_HA_IP_IS_PRM.raw, 52_Oka_2_HTO_Dox_minus_3_HA_IP_IS_PRM.raw, 54_Oka_5_PINK1_Dox_minus_3_HA_IP_IS_PRM.raw, 58_Oka_3_HTO_Dox_minus_4_HA_IP_IS_PRM.raw, 60_Oka_6_PINK1_Dox_minus_4_HA_IP_IS_PRM.raw",
+      "source_ids": [
+        "files_json",
+        "jpost_profiles"
+      ],
+      "evidence": "The six vendor RAW files of the deposit, exactly as named in the file list and in the deposited Skyline export header; every deposited run file is claimed by exactly one row.",
+      "locators": {
+        "files_json": "files[]",
+        "jpost_profiles": "column file"
+      }
+    },
+    {
+      "location": "comment[sdrf version] rows 1-6",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "New SDRF declaring the released specification version v2.0.0 (:spec-version: of spec/sdrf-proteomics/README.adoc); the core templates ms-proteomics/sample-metadata/base are taken at 2.0.0 (templates.yaml).",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/README.adoc, :spec-version:"
+      }
+    },
+    {
+      "location": "comment[sdrf template] rows 1-6",
+      "value": "NT=ms-proteomics;VV=v2.0.0, NT=human;VV=v1.1.0, NT=cell-lines;VV=v1.1.0, NT=targeted-proteomics;VV=v1.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Latest released versions in templates.yaml: ms-proteomics 2.0.0 (core), human 1.1.0, cell-lines 1.1.0, targeted-proteomics 1.0.0. targeted-proteomics is added because labelled AQUA peptides are spiked in as absolute-quantification standards.",
+      "locators": {
+        "spec": "spec/sdrf-proteomics/sdrf-templates/templates.yaml"
+      }
+    },
+    {
+      "location": "comment[sdrf annotation tool] rows 1-6",
+      "value": "NT=sdrf-agentic-annotator;VV=v0.1.0dev",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Name and version of the tool that wrote the table, as recorded in the column.",
+      "locators": {
+        "spec": "sdrf-tools contract/build, comment[sdrf annotation tool] format"
+      }
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-6",
+      "value": "NT=Parallel reaction monitoring;AC=PRIDE:0000629",
+      "source_ids": [
+        "paper",
+        "jpost_profiles",
+        "jpost"
+      ],
+      "evidence": "Paper: 'The absolute amounts of tryptic peptides derived from TIM23 and PINK1-3HA were measured by PRM. Targeted MS/MS scans were acquired by a time-scheduled inclusion list at a resolution of 70,000 ...'; jPOST MS profile: 'title: QE-PRM; acquisition: Target'. PRIDE:0000629 'Parallel reaction monitoring' verified with sdrf-tools verify.",
+      "locators": {
+        "paper": "STAR Methods, PRM paragraph",
+        "jpost_profiles": "columns ms_mode, acquisition",
+        "jpost": "dataProcessingProtocol"
+      }
+    },
+    {
+      "location": "comment[instrument] rows 1-6",
+      "value": "NT=Q Exactive Plus;AC=MS:1002634",
+      "source_ids": [
+        "paper",
+        "jpost_profiles",
+        "raw_header",
+        "jpost"
+      ],
+      "evidence": "Paper: 'LC-MS/MS analysis ... performed on an EASY-nLC 1200 UHPLC connected to a Q Exactive Plus mass spectrometer'; jPOST MS profile: 'instrument: Q Exactive Plus'; the deposited Skyline export was saved from the acquisition run 'QEp'. The PRIDE/jPOST instruments dropdown holds only the placeholder string 'instrument' with an empty accession, so it cannot be used (RAW header outranks Methods outranks the record). The RAW trailer itself could not be re-read here (each .raw is ~1 GB, above the download limit); the RAW instrument method recorded in the prefill is consistent with HCD at normalized collision energy 27.",
+      "locators": {
+        "paper": "STAR Methods, LC-MS/MS analysis",
+        "jpost_profiles": "column instrument",
+        "raw_header": "evidence/PXD041244.prefill.json, dissociation_method",
+        "jpost": "instruments"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "jpost",
+            "locator": "instruments[0]",
+            "value": "instrument"
+          },
+          {
+            "source_id": "paper",
+            "locator": "STAR Methods, LC-MS/MS analysis",
+            "value": "Q Exactive Plus"
+          }
+        ],
+        "chosen": "NT=Q Exactive Plus;AC=MS:1002634",
+        "rejected": [
+          {
+            "source_id": "jpost",
+            "value": "instrument"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The submitter dropdown is a placeholder without accession; the Methods and the submitter's own MS profile both name the Q Exactive Plus."
+      }
+    },
+    {
+      "location": "comment[cleavage agent details] columns 1-2 rows 1-6",
+      "value": "NT=Trypsin;AC=MS:1001251 and NT=Lys-C;AC=MS:1001309",
+      "source_ids": [
+        "paper",
+        "jpost_profiles",
+        "jpost"
+      ],
+      "evidence": "Paper: 'proteins on the beads were digested with 400 ng trypsin/LysC mixture at 37 C overnight'; jPOST digest profile: 'title: Trypsin/LysC mix human'. The co-digestion is written as one column per enzyme.",
+      "locators": {
+        "paper": "STAR Methods, PRM paragraph",
+        "jpost_profiles": "columns digest, enzyme",
+        "jpost": "sampleProcessingProtocol, Digest profile"
+      }
+    },
+    {
+      "location": "comment[label] rows 1-6",
+      "value": "label free sample",
+      "source_ids": [
+        "jpost",
+        "jpost_profiles",
+        "paper"
+      ],
+      "evidence": "jPOST dataProcessingProtocol: 'quantification: Fragment ion (label-free); plex: -'; the deposit defines no multiplex channels and the AQUA standards are separate spiked peptides, not a label of the sample.",
+      "locators": {
+        "jpost": "dataProcessingProtocol, quantificationMethods",
+        "jpost_profiles": "columns quantification, plex, label"
+      }
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-6",
+      "value": "1",
+      "source_ids": [
+        "files_json",
+        "jpost_profiles"
+      ],
+      "evidence": "One RAW file per sample and no off-line fractionation is described (the only separation the deposit names is the reverse-phase LC); each sample is a single injection, so its fraction identifier is 1.",
+      "locators": {
+        "files_json": "files[]",
+        "jpost_profiles": "columns peptide_fractionation, fractionation"
+      }
+    },
+    {
+      "location": "comment[dissociation method] rows 1-6",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw_header",
+        "paper"
+      ],
+      "evidence": "Instrument method embedded in the deposited RAW files: '<Fragmentation_HCD FullInternalName=\"decimal?\" EnergyType=\"normalized\">27</Fragmentation_HCD>' (HCD = beam-type collision-induced dissociation, MS:1000422); the paper reports HCD MS/MS and, for the PRM scans, 'a normalized collision energy of 27'. The prefill marked this value unambiguous.",
+      "locators": {
+        "raw_header": "evidence/PXD041244.prefill.json, dissociation_method.evidence[0]",
+        "paper": "STAR Methods, LC-MS/MS analysis and PRM paragraph"
+      }
+    },
+    {
+      "location": "comment[collision energy] rows 1-6",
+      "value": "27 NCE",
+      "source_ids": [
+        "paper",
+        "raw_header"
+      ],
+      "evidence": "Paper (PRM): 'Targeted MS/MS scans were acquired ... and a normalized collision energy of 27'; the RAW instrument method stores the same value as EnergyType='normalized' 27.",
+      "locators": {
+        "paper": "STAR Methods, PRM paragraph",
+        "raw_header": "evidence/PXD041244.prefill.json, dissociation_method.evidence[0]"
+      }
+    },
+    {
+      "location": "comment[modification parameters] columns 1-3 rows 1-6",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed, NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable, NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "paper",
+        "jpost_profiles",
+        "jpost"
+      ],
+      "evidence": "Paper: 'carbamidomethylation of cysteine as a fixed modification; and (e) acetylation of protein N-terminus and oxidation of methionine as variable modifications'; jPOST digest profile: 'fixed: Carbamidomethyl (C); variable: Oxidation (M), Acetyl (Protein N-term)'. Acetylation of any protein N-terminal residue is written with PP=Protein N-term (no TA).",
+      "locators": {
+        "paper": "STAR Methods, LC-MS/MS analysis, search parameters",
+        "jpost_profiles": "columns fixed_modifications, variable_modifications",
+        "jpost": "sampleProcessingProtocol, Digest profile"
+      }
+    },
+    {
+      "location": "comment[targeted technique] rows 1-6",
+      "value": "AQUA",
+      "source_ids": [
+        "paper",
+        "jpost"
+      ],
+      "evidence": "Paper: 'After spiking with 200 fmol stable isotope-labeled AQUA peptides (Cosmo Bio Co Ltd) as standards'; jPOST title: 'Absolute quantification of peptides from TIM23 or PINK1-3HA using AQUA peptides'.",
+      "locators": {
+        "paper": "STAR Methods, PRM paragraph",
+        "jpost": "title"
+      }
+    },
+    {
+      "location": "comment[panel name] and comment[lot number] rows 1-6",
+      "value": "not available",
+      "source_ids": [
+        "paper",
+        "jpost"
+      ],
+      "evidence": "Neither the paper nor the deposit names a commercial panel or a lot: the AQUA peptides were custom-synthesised by Cosmo Bio Co Ltd (vendor only). The peptide targets themselves are recorded in characteristics[spiked compound].",
+      "locators": {
+        "paper": "STAR Methods, PRM paragraph",
+        "jpost": "title, projectDescription"
+      }
+    },
+    {
+      "location": "comment[instrument], comment[proteomics data acquisition method], comment[dissociation method], comment[collision energy], comment[cleavage agent details], comment[modification parameters] rows 1-6, file by file",
+      "value": "same acquisition and preparation settings for all six data files",
+      "source_ids": [
+        "paper",
+        "jpost_profiles",
+        "raw_header",
+        "files_json",
+        "table_s2_xlsx"
+      ],
+      "evidence": "File-to-setting map (identical for every run): 46_Oka_1_HTO_Dox_minus_2_HA_IP_IS_PRM.raw, 48_Oka_4_PINK1_Dox_minus_2_HA_IP_IS_PRM.raw, 52_Oka_2_HTO_Dox_minus_3_HA_IP_IS_PRM.raw, 54_Oka_5_PINK1_Dox_minus_3_HA_IP_IS_PRM.raw, 58_Oka_3_HTO_Dox_minus_4_HA_IP_IS_PRM.raw and 60_Oka_6_PINK1_Dox_minus_4_HA_IP_IS_PRM.raw -> Q Exactive Plus, PRM (targeted MS/MS from a time-scheduled inclusion list, resolution 70,000, AGC 2e5, isolation window 2.0 m/z, max IT 300 ms, NCE 27), HCD, trypsin/Lys-C digest, carbamidomethyl/oxidation/acetyl modifications. The paper describes one PRM method for the whole set ('Targeted MS/MS scans were acquired by a time-scheduled inclusion list ...' in a single paragraph), the jPOST record stores one MS and one digest profile shared by all six files, and the deposited Skyline export reads all six RAW files with the same transition list. The RAW instrument method was harvested for two of the six files (46 and 54) in the prefill and no per-file method difference is documented.",
+      "locators": {
+        "paper": "STAR Methods, PRM paragraph (one method for the set)",
+        "jpost_profiles": "column profile shared by all six file rows",
+        "raw_header": "evidence/PXD041244.prefill.json, dissociation_method.evidence[0]",
+        "files_json": "files[]",
+        "table_s2_xlsx": "sheet1, header row listing the six .raw file names"
+      }
+    },
+    {
+      "location": "comment[precursor mass tolerance] rows 1-6",
+      "value": "not available",
+      "source_ids": [
+        "paper",
+        "jpost"
+      ],
+      "evidence": "The only tolerance figures in the paper (precursor 10 ppm, fragment 0.02 Da) belong to the Proteome Discoverer/Sequest HT data-dependent search of the other deposit (JPST002109), not to these PRM runs; the PRM analysis was quantified in Skyline and neither the paper nor the deposit states the precursor tolerance of the targeted assay, so none is written.",
+      "locators": {
+        "paper": "STAR Methods, LC-MS/MS analysis (DDA search) vs PRM paragraph",
+        "jpost": "dataProcessingProtocol"
+      }
+    },
+    {
+      "location": "comment[fragment mass tolerance] rows 1-6",
+      "value": "not available",
+      "source_ids": [
+        "paper",
+        "jpost"
+      ],
+      "evidence": "Same as the precursor tolerance: the paper's 0.02 Da comes from the Sequest HT search of JPST002109 and no fragment tolerance is stated for the PRM/Skyline analysis, so none is written.",
+      "locators": {
+        "paper": "STAR Methods, LC-MS/MS analysis vs PRM paragraph",
+        "jpost": "dataProcessingProtocol"
+      }
+    },
+    {
+      "id": "enrichment-process",
+      "location": "characteristics[enrichment process] rows 1-6",
+      "value": "immunoprecipitation",
+      "source_ids": [
+        "jpost",
+        "jpost_profiles"
+      ],
+      "evidence": "Description: 'subjected to immunoprecipitation with anti-HA antibody bound to magnetic beads'; fractionation profile: 'HA-IP'."
+    }
+  ],
+  "limitations": [
+    "comment[precursor mass tolerance] and comment[fragment mass tolerance] are 'not available': no source states the precursor or fragment tolerance of the targeted PRM/Skyline analysis. The 10 ppm / 0.02 Da in the paper belong to the data-dependent Sequest HT search of the separate deposit JPST002109. Because of this, `parse_sdrf convert-openms` stops with 'Cannot read precursor mass tolerance: not available'.",
+    "comment[panel name] and comment[lot number] are 'not available': no named commercial panel and no lot are reported; the AQUA peptides are custom-synthesised (Cosmo Bio Co Ltd) and identified only by sequence in characteristics[spiked compound].",
+    "The deposited file names carry the token 'Dox_minus', which no source explains: neither the paper nor the jPOST record mentions doxycycline (the PINK1-3HA cells are stable transfectants). It is therefore not encoded as a characteristic and the treatment arm is taken from the deposit's sample profiles and the Methods (CCCP only).",
+    "The PRIDE/jPOST 'instruments' dropdown holds the placeholder 'instrument' with an empty accession; the instrument was taken from the Methods and the submitter's MS profile (Q Exactive Plus). The RAW trailer could not be re-read because each deposited .raw is about 1 GB, above the download limit; the RAW instrument method harvested in the prefill (HCD, normalized collision energy 27) is consistent with it.",
+    "characteristics[treatment] is written as 'CCCP'; CCCP (CHEBI:3259) is not a term of NCIT or EFO, the ontologies the treatment column points to, so parse_sdrf reports a warning for it. The depolarisation dose used for these runs (7 or 10 microM in the other experiments of the paper) is not stated for the PRM samples.",
+    "No technical replicates are recorded: each sample was injected once, so comment[technical replicate] is absent rather than filled with a placeholder 1 (parse_sdrf warns about the missing recommended column).",
+    "The paper has no open full text in Europe PMC or PMC; the Methods were read from the publisher PDF copy deposited in the Tokushima University repository (evidence/celrep_42_5_112454.pdf, evidence/manuscript_fulltext.txt).",
+    "`sdrf-tools curated PXD041244` failed with HTTP 403 (rate limit), so no curated-corpus view was available; the annotation rests on the jPOST record, the paper, the deposited Skyline export and ontology lookups."
+  ],
+  "unavailable": [
+    {
+      "location": "sdrf-tools curated PXD041244",
+      "reason": "rate-limited",
+      "http_status": 403,
+      "attempts": 1,
+      "columns": [],
+      "fallback": "jpost",
+      "note": "The prefetched curated.txt holds 'curated lookup failed: HTTP Error 403: rate limit exceeded'."
+    },
+    {
+      "location": "https://www.cell.com/article/S2211124723004655/pdf",
+      "reason": "captcha",
+      "http_status": 403,
+      "attempts": 1,
+      "columns": [],
+      "fallback": "paper",
+      "note": "The publisher PDF is behind a bot check; the same published version was read from the Tokushima University repository copy."
+    },
+    {
+      "location": "Europe PMC full text for PMID 37160114",
+      "reason": "not-found",
+      "attempts": 1,
+      "columns": [],
+      "fallback": "paper",
+      "note": "Europe PMC reports isOpenAccess N and inEPMC N for this record and returned only the abstract (evidence/manuscript.txt)."
+    }
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[biological replicate]",
+      "reason": "The replicate index (2, 3, 4, identical in both groups) is read from the seventh token of the deposited file names; the deposit does not publish a run-to-replicate table, and why the numbering starts at 2 is not explained.",
+      "candidate_sources": [
+        "jPOST record JPST002110",
+        "the authors' Skyline document (not deposited)"
+      ]
+    },
+    {
+      "column": "characteristics[treatment]",
+      "reason": "Both sample profiles say only 'treated with CCCP'; the concentration (7 or 10 microM elsewhere in the paper) and the duration for these PRM samples are not stated, and the file-name token 'Dox_minus' is unexplained.",
+      "candidate_sources": [
+        "paper STAR Methods, PRM paragraph",
+        "the authors"
+      ]
+    }
+  ]
+}

@@ -36,12 +36,12 @@ _Auto-generated from curated `datasets/` on 2026-12-30T05:18:00Z. Sandbox drafts
 | Distinct instruments | 319 |
 | Median runs per accession | 18 |
 | Accessions with modification parameters | 37,680 |
-| ProteomeXchange coverage | 46,202 / 59,650 (77.5%) |
-| PRIDE coverage | 40,076 / 43,509 (92.1%) |
-| MassIVE coverage | 444 / 3,875 (11.5%) |
+| ProteomeXchange coverage | 46,315 / 59,651 (77.6%) |
+| PRIDE coverage | 40,167 / 43,510 (92.3%) |
+| MassIVE coverage | 466 / 3,875 (12.0%) |
 | iProX coverage | 5,560 / 8,872 (62.7%) |
 
-**Highlights:** most common organism is **Homo sapiens**; **471,984** DIA assay rows; **2,222,047** TMT and **2,066,586** LFQ assay rows; **142** single-cell, **10,122** cell-line, and **821** metaproteomics accessions; sample-field completeness (applicable samples): disease 43%, age 14%; all **46,276** accessions are AI-assisted (**50** human contributors, **10** named AI agents); identified fingerprints are mostly **DeepSeek**; **6,226** accessions have no vendor fingerprint (typical of Claude Code committed as the reviewer); **1,502** accessions have Codex evidence (`codex/` PR branches); **13,487** accessions were touched by more than one agent (most common handoff **Cursor → Codex**); **8,179** merged PRs have changed curated datasets — **7,407** (91%) added brand-new datasets and **772** (9%) refined existing annotations; most common instrument is **Q Exactive**; most common modification is **Carbamidomethyl**; **77.5%** of public ProteomeXchange datasets have a curated SDRF here; **92.1%** of PRIDE projects are annotated.
+**Highlights:** most common organism is **Homo sapiens**; **471,984** DIA assay rows; **2,222,047** TMT and **2,066,586** LFQ assay rows; **142** single-cell, **10,122** cell-line, and **821** metaproteomics accessions; sample-field completeness (applicable samples): disease 43%, age 14%; all **46,276** accessions are AI-assisted (**50** human contributors, **10** named AI agents); identified fingerprints are mostly **DeepSeek**; **6,226** accessions have no vendor fingerprint (typical of Claude Code committed as the reviewer); **1,502** accessions have Codex evidence (`codex/` PR branches); **13,487** accessions were touched by more than one agent (most common handoff **Cursor → Codex**); **8,179** merged PRs have changed curated datasets — **7,407** (91%) added brand-new datasets and **772** (9%) refined existing annotations; most common instrument is **Q Exactive**; most common modification is **Carbamidomethyl**; **77.6%** of public ProteomeXchange datasets have a curated SDRF here; **92.3%** of PRIDE projects are annotated.
 
 ![How much of public proteomics is annotated](docs/stats/plots/coverage.png)
 

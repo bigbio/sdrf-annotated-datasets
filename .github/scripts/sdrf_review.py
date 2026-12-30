@@ -180,6 +180,13 @@ VENDOR_EXT = {
     # Waters .raw is a directory, usually deposited as an archive
     "waters": (".raw", ".raw.zip", ".d.raw"),
 }
+# Deposits whose files were opened and hold another vendor's container under a misleading
+# extension. The deposited name stays in comment[data file], so the extension alone would
+# contradict the instrument. List a dataset here only after reading its files.
+VERIFIED_CONTAINERS = {
+    # All 43 .raw files are POSIX tar archives of one Bruker .d folder each.
+    "PXD079851": {"bruker": (".raw",)},
+}
 # Converted formats are vendor-neutral and never contradict an instrument.
 NEUTRAL_EXT = (".mzml", ".mzxml", ".mgf")
 ALL_VENDOR_EXT = tuple(sorted({e for exts in VENDOR_EXT.values() for e in exts} | set(NEUTRAL_EXT),
@@ -194,13 +201,13 @@ def _vendor_of(instrument):
     return None
 
 
-def instrument_vendor_check(instruments, data_files):
+def instrument_vendor_check(instruments, data_files, accession=None):
     """Count files whose format the declared instrument's vendor cannot write.
 
     Silent whenever it cannot judge: an unrecognised model, no data files, or a file
     extension outside the known set. Several declared instruments means a row may
     legitimately match any of them, so a file only counts when NO declared instrument
-    could have written it.
+    could have written it. `accession` applies the dataset's VERIFIED_CONTAINERS entry.
     """
     vendors = {_vendor_of(i) for i in instruments}
     # A model that is not recognised could have written any of the files.
@@ -209,6 +216,7 @@ def instrument_vendor_check(instruments, data_files):
     allowed = set(NEUTRAL_EXT)
     for v in vendors:
         allowed |= set(VENDOR_EXT[v])
+        allowed |= set(VERIFIED_CONTAINERS.get(accession, {}).get(v, ()))
     bad = 0
     for f in data_files:
         low = f.lower()
@@ -339,7 +347,7 @@ def content_check(path):
         instruments = {re.sub(r"^NT=|;.*$", "", cell(r, i)).strip()
                        for i in ii for r in rows if cell(r, i)}
         files = [cell(r, i) for i in fi_data for r in rows if cell(r, i)]
-        bad = instrument_vendor_check(instruments, files)
+        bad = instrument_vendor_check(instruments, files, Path(path).parent.name)
         if bad:
             d["instrument_cannot_write_data_file"] = bad
 

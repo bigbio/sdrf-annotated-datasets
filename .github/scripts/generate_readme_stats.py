@@ -3,6 +3,7 @@
 
 Scans datasets/**/*.sdrf.tsv (sandbox excluded), writes:
   docs/stats/summary.json
+  docs/stats/jpost_datasets.txt
   docs/stats/plots/{coverage,organisms,diseases,methods,analytical,completeness,templates,contributions}.png
   and replaces the README markers <!-- STATS:START --> ... <!-- STATS:END -->.
 
@@ -46,6 +47,8 @@ PROXI_DATASETS_URL = (
 )
 PRIDE_COUNT_URL = "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/count"
 JPOST_RECORD_URL = "https://repository.jpostdb.org/xml/{accession}.{revision}.xml"
+# The jPOST datasets ProteomeCentral last listed, for the runs in which it does not answer
+JPOST_LIST_PATH = STATS_DIR / "jpost_datasets.txt"
 HTTP_UA = (
     "sdrf-annotated-datasets-stats/1.0 "
     "(+https://github.com/bigbio/sdrf-annotated-datasets)"
@@ -796,6 +799,16 @@ def jpost_annotated(local: set[str], catalogue: set[str]) -> int:
     return len(annotated)
 
 
+def jpost_annotated_by_saved_list(local: set[str]) -> int:
+    """Curated jPOST datasets by the last saved jPOST list; 0 when it cannot be told."""
+    try:
+        catalogue = set(JPOST_LIST_PATH.read_text(encoding="utf-8").split())
+        return jpost_annotated(local, catalogue)
+    except (OSError, ValueError) as exc:
+        print(f"  warning: could not count jPOST datasets by the saved list ({exc})")
+        return 0
+
+
 def fetch_repository_coverage(accessions: set[str]) -> dict:
     """Compare curated accessions to live ProteomeXchange and PRIDE catalogues."""
     local = {name.upper() for name in accessions}
@@ -893,12 +906,16 @@ def fetch_repository_coverage(accessions: set[str]) -> dict:
             }
             print(f"  ProteomeCentral {repo} datasets: {len(ids):,}")
             if ids:
+                if key == "jpost":
+                    JPOST_LIST_PATH.write_text("\n".join(sorted(ids)) + "\n", encoding="utf-8")
                 annotated = jpost_annotated(local, ids) if key == "jpost" else len((local & ids) | native)
                 coverage[f"{key}_public"] = len(ids)
                 coverage[f"{key}_annotated"] = annotated
                 coverage["fetched_at"] = fetched_at
         except (OSError, urllib.error.URLError, json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
             print(f"  warning: could not fetch {repo} accessions from ProteomeCentral ({exc})")
+            if key == "jpost":
+                coverage["jpost_annotated"] = jpost_annotated_by_saved_list(local) or coverage["jpost_annotated"]
             if not coverage[f"{key}_annotated"]:
                 coverage[f"{key}_annotated"] = len(native)
 

@@ -22,6 +22,11 @@
    "sha256": "e3088ec785a35019b3df53f1d76d89f606fc2a33cbff57ae1558eed1c47584f1"
   },
   {
+   "id": "msf",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/07/PXD066823/<run>.msf (Proteome Discoverer 2.5 processing workflow, Workflows table, all 20 files; byte-range reads)"
+  },
+  {
    "id": "paper",
    "kind": "publication",
    "location": "https://orbi.uliege.be/bitstream/2268/352753/1/Tilliole%20P.%20Brain%202026.pdf (accepted manuscript, main text)",
@@ -36,7 +41,7 @@
   {
    "id": "raw",
    "kind": "raw-file",
-   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/07/PXD066823/230427_PT_01.raw and 240522_PT_05.raw (headers)"
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/07/PXD066823/<run>.raw (file headers with the embedded LC and MS method, all 20 runs; byte-range reads)"
   },
   {
    "id": "cellosaurus",
@@ -52,6 +57,17 @@
    "id": "spec",
    "kind": "specification",
    "location": "spec/sdrf-proteomics templates ms-proteomics 2.0.0, human 1.1.0, cell-lines 1.1.0"
+  },
+  {
+   "id": "ipsc-nsc",
+   "kind": "publication",
+   "location": "https://doi.org/10.1038/s41380-018-0198-y (PMC7473837)"
+  },
+  {
+   "id": "ipsc-reprog",
+   "kind": "publication",
+   "location": "https://doi.org/10.1038/s41598-018-36993-x (PMC6331634)",
+   "sha256": "72f84cfc36c3279caa67e048084cad56ba36d8ef393919d3c3d3f3846fd51c4e"
   }
  ],
  "claims": [
@@ -170,9 +186,11 @@
    "source_ids": [
     "design",
     "preprint",
-    "cellosaurus"
+    "cellosaurus",
+    "ipsc-nsc",
+    "ipsc-reprog"
    ],
-   "evidence": "Preprint Methods, Cell culture: hNSCs with the genetic background GM01869 (male) from I-Stem; neurons differentiated from them for 19 days. These are derived neural cells; CVCL_4J38 is their parental fibroblast line, not the sampled cells"
+   "evidence": "Preprint Methods, Cell culture: hNSCs with the genetic background GM01869 (male) from I-Stem; neurons differentiated from them for 19 days. These are derived neural cells; CVCL_4J38 is their parental fibroblast line, not the sampled cells. Other publications derive GM01869 neural stem cells from iPSC lines reprogrammed from these fibroblasts (ipsc-nsc, ipsc-reprog); the preprint does not state the derivation route."
   },
   {
    "id": "c13",
@@ -224,6 +242,15 @@
    "evidence": "donor of GM01869; preprint states male"
   },
   {
+   "id": "c37",
+   "location": "characteristics[ancestry category] rows 13-20",
+   "value": "European ancestry",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus CVCL_4J38: Population Caucasian (donor of GM01869); HANCESTRO:0005 label"
+  },
+  {
    "id": "c18",
    "location": "characteristics[material type] rows 1-20",
    "value": "cell line | cell",
@@ -250,7 +277,7 @@
     "files",
     "design"
    ],
-   "evidence": "all deposited raw files"
+   "evidence": "The project file list holds 20 .raw files, 20 .msf files and the sample sheet; each .raw file is one row"
   },
   {
    "id": "c21",
@@ -272,13 +299,53 @@
   },
   {
    "id": "c23",
-   "location": "comment[proteomics data acquisition method] rows 1-20",
+   "location": "comment[proteomics data acquisition method] rows 1-12 (230427 runs)",
    "value": "Data-dependent acquisition",
    "source_ids": [
-    "pride",
-    "raw"
+    "raw",
+    "msf",
+    "pride"
    ],
-   "evidence": "DDA; the 240522 runs add an inclusion mass list"
+   "evidence": "Embedded method of each 230427 run: full MS1 scan and data-dependent MS2 (ddMSnScan), no mass list. PRIDE: DDA."
+  },
+  {
+   "id": "c23b",
+   "location": "comment[proteomics data acquisition method] rows 13-20 (240522 runs)",
+   "value": "Data-dependent acquisition",
+   "source_ids": [
+    "raw",
+    "pride",
+    "preprint"
+   ],
+   "evidence": "Embedded method of each 240522 run: data-dependent MS2 with a targeted inclusion mass list of 7 RBMX/RBMXL1 peptides and dependent scan on the most intense ion if no target is found. PRIDE describes the same. The preprint calls this experiment targeted mass spectrometry (PRM).",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "raw",
+      "locator": "embedded method, Scan ddMSnScan with Filter TargetedInclusionMassList",
+      "value": "Data-dependent acquisition"
+     },
+     {
+      "source_id": "pride",
+      "locator": "dataProcessingProtocol",
+      "value": "Data-dependent acquisition"
+     },
+     {
+      "source_id": "preprint",
+      "locator": "Methods, Immunoprecipitation assay; Supplementary Fig. 5 legend",
+      "value": "Parallel reaction monitoring"
+     }
+    ],
+    "chosen": "Data-dependent acquisition",
+    "rejected": [
+     {
+      "source_id": "preprint",
+      "value": "Parallel reaction monitoring"
+     }
+    ],
+    "rule": "acquisition",
+    "status": "resolved"
+   }
   },
   {
    "id": "c24",
@@ -288,7 +355,7 @@
     "pride",
     "raw"
    ],
-   "evidence": "protocol and raw headers"
+   "evidence": "Raw headers of all 20 runs name Orbitrap Exploris 480; PRIDE and preprint agree"
   },
   {
    "id": "c25",
@@ -298,7 +365,7 @@
     "pride",
     "raw"
    ],
-   "evidence": "HCD"
+   "evidence": "HCD collision energies in the embedded method of all 20 runs; PRIDE: HCD"
   },
   {
    "id": "c26",
@@ -308,43 +375,94 @@
     "pride",
     "raw"
    ],
-   "evidence": "HCD 30% normalized"
+   "evidence": "Embedded method of all 20 runs: Collision Energy Type Normalized, HCD Collision Energies (%) 30 (also for every mass list entry of the 240522 runs)"
   },
   {
    "id": "c27",
    "location": "comment[ms2 mass analyzer] rows 1-20",
    "value": "orbitrap",
    "source_ids": [
+    "raw",
     "pride"
    ],
-   "evidence": "MS2 at 30,000 resolution"
+   "evidence": "Embedded method: ddMS2 scan with Orbitrap Resolution 30000 in all 20 runs"
   },
   {
    "id": "c28",
    "location": "comment[cleavage agent details] rows 1-20",
    "value": "Trypsin",
    "source_ids": [
-    "pride"
+    "pride",
+    "msf"
    ],
-   "evidence": "trypsin digestion"
+   "evidence": "PRIDE sample processing: trypsin digestion; deposited workflows search Trypsin, 2 missed cleavages"
   },
   {
    "id": "c29",
-   "location": "comment[precursor mass tolerance] rows 1-20",
+   "location": "comment[precursor mass tolerance] rows 13-20 (240522 runs)",
    "value": "10 ppm",
    "source_ids": [
-    "pride"
+    "msf",
+    "pride",
+    "preprint"
    ],
-   "evidence": "Proteome Discoverer settings"
+   "evidence": "Sequest HT node of each 240522 .msf: PeptideTolerance 10 ppm; PRIDE and preprint state 10 ppm"
+  },
+  {
+   "id": "c29b",
+   "location": "comment[precursor mass tolerance] rows 1-12 (230427 runs)",
+   "value": "10 ppm",
+   "source_ids": [
+    "msf",
+    "pride",
+    "preprint"
+   ],
+   "evidence": "Each 230427 .msf runs two Sequest HT searches: the first (node 5, all filtered spectra) with PeptideTolerance 7 ppm and Oxidation as the only variable modification; the second (node 10, spectra without a high-confidence match) with 10 ppm and the full list of variable modifications that the rows carry. PRIDE and the preprint state 10 ppm.",
+   "conflict": {
+    "observations": [
+     {
+      "source_id": "msf",
+      "locator": "Workflows table, IseNode 10 PeptideTolerance (second search)",
+      "value": "10 ppm"
+     },
+     {
+      "source_id": "msf",
+      "locator": "Workflows table, IseNode 5 PeptideTolerance (first search)",
+      "value": "7 ppm"
+     },
+     {
+      "source_id": "pride",
+      "locator": "dataProcessingProtocol",
+      "value": "10 ppm"
+     },
+     {
+      "source_id": "preprint",
+      "locator": "Methods, Mass spectrometry",
+      "value": "10 ppm"
+     }
+    ],
+    "chosen": "10 ppm",
+    "rejected": [
+     {
+      "source_id": "msf",
+      "value": "7 ppm"
+     }
+    ],
+    "rule": "search",
+    "status": "resolved",
+    "note": "The row holds one tolerance next to the modification list of the second search, which includes the first search's modifications; the value of that same search is used."
+   }
   },
   {
    "id": "c30",
    "location": "comment[fragment mass tolerance] rows 1-20",
    "value": "0.02 Da",
    "source_ids": [
-    "pride"
+    "msf",
+    "pride",
+    "preprint"
    ],
-   "evidence": "Proteome Discoverer settings"
+   "evidence": "Sequest HT nodes of all 20 .msf files: FragmentTolerance 0.02 Da"
   },
   {
    "id": "c31",
@@ -366,12 +484,31 @@
   },
   {
    "id": "c33",
-   "location": "comment[modification parameters] rows 1-20",
+   "location": "comment[modification parameters] rows 1-20: Carbamidomethyl, Oxidation",
    "value": "Carbamidomethyl C fixed; Oxidation M variable",
    "source_ids": [
+    "msf",
     "pride"
    ],
-   "evidence": "data processing protocol"
+   "evidence": "Static Carbamidomethyl (C) and dynamic Oxidation (M) in the Sequest HT nodes of all 20 .msf files"
+  },
+  {
+   "id": "c35",
+   "location": "comment[modification parameters] rows 1-20: Gln->pyro-Glu, Acetyl, Met-loss, Met-loss+Acetyl",
+   "value": "Gln->pyro-Glu peptide N-term Q; Acetyl, Met-loss, Met-loss+Acetyl protein N-term; all variable",
+   "source_ids": [
+    "msf"
+   ],
+   "evidence": "DynamicModificationNPeptide and DynamicModificationNProtein1-3 of the Sequest HT node in all 240522 .msf files and of the second-search node in all 230427 .msf files (UNIMOD 28, 1, 765, 766). The PRIDE and preprint text name only Oxidation as variable."
+  },
+  {
+   "id": "c36",
+   "location": "comment[modification parameters] rows 1-12: Deamidated",
+   "value": "Deamidated N,Q variable (rows 1-12); not applicable (rows 13-20)",
+   "source_ids": [
+    "msf"
+   ],
+   "evidence": "DynamicModification Deamidated (N, Q; UNIMOD 7) in the second-search node of the 230427 .msf files; absent from the 240522 .msf files"
   },
   {
    "id": "c34",
@@ -384,31 +521,41 @@
   }
  ],
  "limitations": [
+  "The hNSC and neuron samples are neural cells, not GM01869 fibroblasts: published work derives GM01869 neural stem cells through induced pluripotent stem cells reprogrammed from those fibroblasts (doi 10.1038/s41380-018-0198-y, 10.1038/s41598-018-36993-x). The preprint names only the genetic background and I-Stem, so CVCL_4J38 identifies the donor background, not the sampled cells.",
   "Cellosaurus CVCL_4J38 and the donor age refer to the GM01869 fibroblast line, the parental line of the derived neural cells sampled.",
   "characteristics[organism part] brain for the hNSC-derived rows follows the PRIDE record; the cells are in vitro derived.",
-  "Deposited .msf files were not opened (download too slow); search settings come from the PRIDE protocol and the preprint.",
+  "230427 runs: the deposited search has two passes. comment[precursor mass tolerance] (10 ppm) and the full modification list belong to the second pass; the first pass used 7 ppm with only Carbamidomethyl and Oxidation.",
+  "230427 runs were searched against a different human FASTA (221027, 20607 sequences) than the 240522 runs (240403, 20598 sequences; the release the protocol text names).",
+  "The PRIDE and preprint LC-MS text (30 min run, 23 min 7-35% B gradient, 400 nl/min, 2 m/z isolation window) does not match the embedded methods: the 230427 runs have a 35 min method at 0.35 ul/min, the 240522 runs a 30 min method at 0.4 ul/min, and both set a 10 m/z isolation window. No SDRF column carries these values.",
+  "Supplementary tables of the journal article and of the preprint were not read (HTTP 403); the preprint text with supplementary figures and legends and the accepted manuscript main text were.",
   "Existing-annotation lookup failed (HTTP 403)."
  ],
  "unavailable": [
-  {
-   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/07/PXD066823/230427_PT_01.msf",
-   "reason": "timeout",
-   "columns": [
-    "comment[modification parameters]"
-   ],
-   "fallback": "pride"
-  },
   {
    "location": "sdrf-tools curated",
    "reason": "other",
    "http_status": 403,
    "note": "community repository lookup returned HTTP 403; whether an annotation already exists was not checked by the tool (the campaign selection lists only unannotated datasets)"
+  },
+  {
+   "location": "https://doi.org/10.1093/brain/awag218 (supplementary material, academic.oup.com)",
+   "reason": "other",
+   "http_status": 403,
+   "note": "publisher refused the request",
+   "fallback": "preprint"
+  },
+  {
+   "location": "https://www.medrxiv.org/content/10.1101/2025.10.17.25337589v1.supplementary-material",
+   "reason": "other",
+   "http_status": 403,
+   "note": "server refused the request",
+   "fallback": "preprint"
   }
  ],
  "uncertainties": [
   {
    "column": "characteristics[cell line]",
-   "reason": "derived cells recorded under the parental line GM01869",
+   "reason": "derived neural cells recorded under the parental line GM01869",
    "candidate_sources": [
     "authors"
    ]
@@ -421,29 +568,5 @@
    ]
   }
  ],
- "blockers": [
-  {
-   "reason": "other",
-   "detail": "The draft omits variable modifications recorded in the deposited .msf files (Gln->pyro-Glu, Acetyl, Met-loss, Met-loss+Acetyl, Deamidated).",
-   "unblock": "Add the missing modifications from the search files and run a new review.",
-   "unblock_by": "curator"
-  }
- ],
- "blocked_note": [
-  "# PXD066823 - BLOCKED",
-  "",
-  "**Project:** Dual molecular mechanisms and functional compensation by RBMXL1 retrocopy underlie RBMX-associated neurodevelopmental syndrome",
-  "**Publication:** doi:10.1093/brain/awag218 (PMID 42360281)",
-  "**Reason:** `comment[modification parameters]` omits variable modifications recorded in the deposited `.msf` files (Gln->pyro-Glu, Acetyl, Met-loss, Met-loss+Acetyl on all rows; Deamidated on the HEK293T rows). The SDRF in this folder is a draft and must not be used until this is fixed.",
-  "",
-  "## What was checked",
-  "",
-  "- 20 rows, label-free DDA, design from the deposited sample sheet; passes the specification check with warnings",
-  "- The neural cells are recorded under the parental GM01869 line (CVCL_4J38); they are derived cells",
-  "",
-  "## What would unblock it",
-  "",
-  "Add the missing modifications from the search files and run a new review.",
-  ""
- ]
+ "artifact_sha256": "e15d784a3d6741d527610f2fead9e89bc9a9cbd8705ae74d728913f10bdcbbbc"
 }

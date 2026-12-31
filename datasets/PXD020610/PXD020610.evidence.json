@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "artifact": "sandbox/PXD020610/PXD020610.sdrf.tsv",
-  "artifact_sha256": "e2131cd3ce047d1458524367dbbb268793631877001ac796efef0d8c42946162",
+  "artifact": "datasets/PXD020610/PXD020610.sdrf.tsv",
+  "artifact_sha256": "5e4c9fd33a4e6565d028fdf7809f9cf21c53ea70d1d703b5b557d5b206a82d51",
   "dataset": "PXD020610",
   "sources": [
     {
@@ -14,7 +14,7 @@
       "id": "rar",
       "kind": "repository",
       "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/02/PXD020610/Raw-file-histone.rar (member names read from the RAR headers; list in evidence/rar_members.txt)",
-      "sha256": "b9596b442cd1c4423a80ca0af071539a9c5c714265ab06fcad430482f217f7b2"
+      "sha256": "35d2d75f85ec2b2a9a613d4617a8f586382d59c0cc51846a0078be9fb8274d83"
     },
     {
       "id": "paper",
@@ -50,13 +50,13 @@
       "id": "raw_head",
       "kind": "raw-file",
       "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/02/PXD020610/Raw-file-histone.rar: start of each of the 12 members (file header and embedded instrument method); evidence/raw_headers.tsv",
-      "sha256": "eb27d6064ff7f588ec601ae674f3aa739935247060f8bf53d66db1505d151001"
+      "sha256": "e6187e187916570cf2f4ce3a57a051bfe9dcee24d8899b65ed09eaf730683a55"
     },
     {
       "id": "raw_method",
       "kind": "raw-file",
       "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/02/PXD020610/Raw-file-histone.rar, member NT-IL10-3.raw: embedded Q Exactive method (evidence/raw_method_NT-IL10-3.txt) and LC gradient",
-      "sha256": "781ad1fb2bbf65e2596c6f7e3f4e67be41dc979051b9bc0985ab7144c742ec0c"
+      "sha256": "03212e5b87e61c0aae7974232029207924de99ba86579849351f25f97f690b2e"
     },
     {
       "id": "cellosaurus",
@@ -68,17 +68,52 @@
       "id": "ols",
       "kind": "ontology",
       "location": "OLS4 lookups (https://www.ebi.ac.uk/ols4): CLO:0008193 NR8383 cell, UBERON:0002299, CL:0000583, MS:1000422, MS:1001309, MS:1001251, MS:1001911, MS:1000484, PRIDE:0000627, UNIMOD:1, 4, 21, 34, 35"
+    },
+    {
+      "id": "raw_seq",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/02/PXD020610/Raw-file-histone.rar: sequence row in the header of each of the 12 members (autosampler vial position and tray); evidence/raw_sequence_rows.tsv",
+      "sha256": "d58a9857e2dd8210e1c0baf37015701561b19f96b612d8ca58cf91940a70ee36"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata/blob/f499c68b872d3f05579ecdbffa430a783cc8dd59/sdrf-proteomics/README.adoc (SDRF-Proteomics specification, :spec-version: 2.0.0)",
+      "sha256": "ba3122ea044f1f1243542a45eeefd269aeb44e516f98c3abb9fcad594f05182d"
     }
   ],
   "claims": [
     {
       "location": "source name rows 1-12",
-      "value": "PXD020610-{NT,NT-IL10,KD,KD-IL10}-{1,2,3}",
+      "value": "PXD020610-{NT,NT-IL10,KD,KD-IL10}, three rows each",
       "source_ids": [
+        "raw_seq",
+        "raw_head",
         "rar",
         "mq_results"
       ],
-      "evidence": "Source names are the accession plus the raw file name of each run; the deposited MaxQuant output uses the same 12 experiment names. The numeric suffix is the authors' run name and is not asserted to be a biological replicate."
+      "evidence": "The three runs of each condition were injected from one autosampler vial (NT 1:B,1; NT-IL10 1:B,2; KD 1:B,3; KD-IL10 1:B,4), back to back about 118 min apart, so they are repeated injections of one prepared sample per condition. The LFQ values in proteinGroups.txt agree with this (median absolute log2 ratio 0.07-0.11 between runs of one condition, 0.21-0.48 between conditions). The source name is the accession plus the condition part of the raw file names.",
+      "id": "source-1"
+    },
+    {
+      "id": "biorep-1",
+      "location": "characteristics[biological replicate] rows 1-12",
+      "value": "1",
+      "source_ids": [
+        "raw_seq"
+      ],
+      "evidence": "One vial, hence one sample, per condition in the deposited runs. Whether the material in a vial was pooled from several wells or preparations is not reported."
+    },
+    {
+      "id": "techrep-1",
+      "location": "comment[technical replicate] rows 1-12",
+      "value": "1, 2, 3",
+      "source_ids": [
+        "raw_seq",
+        "raw_head",
+        "rar"
+      ],
+      "evidence": "Three injections from the same vial per condition, numbered in acquisition order (header times), which is also the order of the -1/-2/-3 run-name suffixes."
     },
     {
       "location": "assay name rows 1-12",
@@ -116,6 +151,20 @@
         "rar"
       ],
       "evidence": "Cells were treated for 24 h with 20 ng/ml IL-10 in serum-free medium or left untreated; file names carry IL10."
+    },
+    {
+      "id": "enrichment-1",
+      "location": "characteristics[enrichment process] rows 1-12",
+      "value": "histone extraction",
+      "source_ids": [
+        "paper",
+        "pride",
+        "si_xlsx",
+        "mq_results",
+        "rar",
+        "raw_head"
+      ],
+      "evidence": "Paper Methods (section Histone Extraction): NT or PC1/3-KD cells were treated with the EpiQuik total histone extraction kit; Results: histone enrichment extraction before shotgun LC-MS/MS and LFQ. PRIDE sample protocol names the same kit. The deposited runs are that histone set: Table S1-4 (Histone extraction all Protein) lists LFQ intensity columns for the 12 runs, and its nonzero values (9081 of 9081 compared) equal log2 of the LFQ intensities in the deposited proteinGroups.txt. The archive is named Raw-file-histone.rar and each raw file names the instrument method bilge-histAcquity_1H_Top10."
     },
     {
       "location": "factor value[genotype] rows 1-12",
@@ -262,7 +311,7 @@
       "location": "comment[sdrf version] rows 1-12",
       "value": "v2.0.0",
       "source_ids": [
-        "ols"
+        "spec"
       ],
       "evidence": "SDRF-Proteomics specification version used for this file."
     },
@@ -445,6 +494,26 @@
         "paper"
       ],
       "evidence": "dd-MS2 scan range 200 to 2000 m/z."
+    },
+    {
+      "id": "reduction-1",
+      "location": "comment[reduction reagent] rows 1-12",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Paper Methods (Proteomic Analyses) and PRIDE sample protocol: DTT 0.1 M, 40 min at 56 C."
+    },
+    {
+      "id": "alkylation-1",
+      "location": "comment[alkylation reagent] rows 1-12",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Paper Methods (Proteomic Analyses) and PRIDE sample protocol: IAA 0.05 M, 20 min in the dark."
     }
   ],
   "uncertainties": [
@@ -456,21 +525,9 @@
     "parameters.txt names MaxQuant 1.6.1.0; the paper states 1.5.8.3.",
     "A second search of the same runs for alternative proteins (Proteome Discoverer 2.3, 10 ppm and 0.1 Da) is reported in the paper; its outputs are not deposited and its settings are not in the SDRF.",
     "Passage number and sample storage temperature are not reported.",
-    "Independence of the 12 samples named by source name (three runs per condition) is not established: no source states that they are independent cultures or preparations, or gives their replicate structure. characteristics[biological replicate] and comment[technical replicate] are therefore omitted; the -1/-2/-3 suffixes are the authors' run names only."
-  ],
-  "blockers": [
-    {
-      "reason": "failed-review",
-      "detail": "Failed the second independent review: the deposited runs are histone extracts, but neither the SDRF nor the manifest records the histone enrichment (all 12 rows).",
-      "unblock": "Add the enrichment column (for example characteristics[enrichment process]) with a claim citing the histone extraction, then review again.",
-      "unblock_by": "curator"
-    }
-  ],
-  "blocked_note": [
-    "# PXD020610: blocked",
-    "",
-    "- Reason: Failed the second independent review: the deposited runs are histone extracts, but neither the SDRF nor the manifest records the histone enrichment (all 12 rows).",
-    "- Unblock: Add the enrichment column (for example characteristics[enrichment process]) with a claim citing the histone extraction, then review again.",
-    ""
+    "characteristics[enrichment process] 'histone extraction' is the paper's own wording; the extraction chemistry of the EpiQuik kit is not described in the paper or the archive record, so no narrower term (for example acid extraction) is used.",
+    "The paper also reports total-protein (RIPA lysate) results (Tables S1-1 and S1-2); those are not the runs annotated here, which are the histone extracts.",
+    "The deposited runs hold one sample (one autosampler vial) per condition, each injected three times; there is no biological replication in these runs, so differences between conditions are not supported by independent samples. The paper's wording ('two of the three KD-IL-10 cells') treats the three runs as separate but does not state separate preparations; the raw headers are followed.",
+    "Whether the material in each vial was pooled from several wells or preparations is not reported; characteristics[biological replicate] is 1, not pooled."
   ]
 }

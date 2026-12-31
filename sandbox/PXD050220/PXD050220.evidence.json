@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "artifact": "annotations/PXD050220.sdrf.tsv",
+  "artifact": "sandbox/PXD050220/PXD050220.sdrf.tsv",
   "dataset": "PXD050220",
   "sources": [
     {
@@ -82,6 +82,21 @@
       "id": "ols",
       "kind": "ontology",
       "location": "https://www.ebi.ac.uk/ols4/ (queries via sdrf-tools ols)"
+    },
+    {
+      "id": "abstract",
+      "kind": "publication",
+      "location": "PMID:38700387 (PubMed abstract, re-read for this revision)"
+    },
+    {
+      "id": "raw_dia_all",
+      "kind": "raw-file",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/05/PXD050220/ (method diaSettings.diasqlite and SampleInfo.xml of all 64 .d.zip archives, read by HTTP range requests)"
+    },
+    {
+      "id": "pxd050216-output",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/05/PXD050216/combined_modified_peptide.tsv"
     }
   ],
   "claims": [
@@ -129,15 +144,17 @@
     {
       "id": "biological-replicate-1",
       "location": "characteristics[biological replicate] rows 1-64",
-      "value": "1",
+      "value": "pooled",
       "source_ids": [
         "paper",
+        "pride",
         "spec"
       ],
-      "evidence": "Paper Methods 2.2 states all plasma samples in Part 1 were derived from one commercial pool of apheresis-derived human plasma (Innovative Research), so there is one biological sample per depletion condition, not four independent biological samples. The four replicate preparations per condition are encoded as comment[technical replicate] 1-4 sharing one source name per condition; per the SDRF sample-metadata guidance biological-replicate numbering restarts per experimental condition, so every row is biological replicate 1.",
+      "evidence": "All screen samples come from one commercial pool of human plasma (PRIDE sample protocol 2.1; paper Methods 2.2), so no individual biological sample can be numbered. The specification says to use pooled as the biological replicate of pooled samples.",
       "locators": {
-        "paper": "Methods 2.2 Plasma samples (commercial pool of apheresis-derived human plasma, Innovative Research)",
-        "spec": "spec/sdrf-proteomics/README.adoc characteristics[biological replicate]: numbering restarts per experimental condition; sample-metadata template integer starting from 1"
+        "paper": "Methods 2.2 Plasma samples",
+        "pride": "sampleProcessingProtocol 2.1 Plasma Samples",
+        "spec": "README.adoc pooled samples tip and biological replicate reserved words"
       }
     },
     {
@@ -150,7 +167,7 @@
         "depletion_report",
         "spec"
       ],
-      "evidence": "Each of the 16 depletion conditions has four separate sample-preparation/measurement replicates from the same commercial plasma pool, encoded as four rows per condition sharing one source name with comment[technical replicate] 1-4 (biological replicate 1). Replicate order 1-4 follows the four acquisition blocks reconstructed at positions p, p+16, p+32, p+48 in the 64-run series; no author replicate labels were deposited. comment[technical replicate] is contiguous 1..4 per source and each technical replicate has a distinct data file.",
+      "evidence": "Four preparations per depletion method from the same plasma pool, one source name per method, comment[technical replicate] 1-4 in acquisition order. The blocks are acquisitions p, p+16, p+32, p+48 of the 64-run series (run number, SampleInfo position and creation time agree); no author replicate labels are deposited.",
       "locators": {
         "paper": "Methods 2.2 Plasma samples; Methods 2.4 LC-MS Acquisition",
         "raw_metadata": "SampleInfo.xml Position values: four 16-run blocks (Slot2:1-16, Slot2:17-32, Slot2:33-48, Slot2:49-54 + Slot1:45-54)",
@@ -163,12 +180,14 @@
       "value": "not available",
       "source_ids": [
         "pride",
-        "paper"
+        "paper",
+        "abstract"
       ],
-      "evidence": "PXD050220 is the Figure 1 DIA screen of a commercial pooled human plasma sample; the paper does not state donor disease status, and patient samples were used only in the Part 2 verification experiment (PXD050240). PRIDE's project-level disease field lists non-small cell lung carcinoma, which applies to those patient samples, not to this pooled screen; choosing not available per source precedence (paper > archive structured field).",
+      "evidence": "The deposit holds only the screen of commercial pooled plasma; no source states a disease state for the pool. PRIDE's project-level disease field (non-small cell lung carcinoma) belongs to the consented lung cancer patient samples, which PRIDE sample protocol 2.1 and the abstract name as a separate sample set used to verify the methods.",
       "locators": {
-        "paper": "Methods 2.2 Plasma samples; Results 3.2; Figure 4 / PXD050240",
-        "pride": "diseases[0]: Non-small cell lung carcinoma (DOID:3908)"
+        "pride": "diseases[0]; sampleProcessingProtocol 2.1",
+        "paper": "Methods 2.2 and Results 3.2",
+        "abstract": "eight lung cancer patient samples used for verification"
       },
       "conflict": {
         "observations": [
@@ -192,7 +211,7 @@
         ],
         "rule": "sample",
         "status": "resolved",
-        "note": "PRIDE's structured disease field is a project-level dropdown applied to the whole submission, including the Part 2 lung-cancer verification dataset PXD050240; the paper assigns the commercial plasma pool to the Part 1 screen (PXD050220)."
+        "note": "The structured field describes the project's patient samples, not the commercial pool: the archive sample protocol and the paper separate the two sample sets and rank above the structured field. not available records that no source gives the pool a disease state."
       }
     },
     {
@@ -222,7 +241,7 @@
       }
     },
     {
-      "location": "factor value[depletion] rows 1-4",
+      "location": "factor value[depletion method] rows 1-4",
       "value": "perchloric acid 3.5%",
       "source_ids": [
         "paper",
@@ -231,7 +250,7 @@
         "depletion_report",
         "raw_metadata"
       ],
-      "evidence": "Mirrors factor value[depletion] rows 1-4 (perchloric acid 3.5%); the study compares these 16 depletion conditions / levels (including Top 14 immuno-depletion and neat plasma).",
+      "evidence": "perchloric acid 3.5%, rows 1-4. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
       "locators": {
         "paper": "Methods 2.3-2.5; Results 3.1-3.2",
         "depletion_report": "Run/PG.MaxLFQ profiles"
@@ -239,7 +258,7 @@
       "id": "factor-depletion-01"
     },
     {
-      "location": "factor value[depletion] rows 5-8",
+      "location": "factor value[depletion method] rows 5-8",
       "value": "perchloric acid 5%",
       "source_ids": [
         "paper",
@@ -248,7 +267,7 @@
         "depletion_report",
         "raw_metadata"
       ],
-      "evidence": "Mirrors factor value[depletion] rows 5-8 (perchloric acid 5%); the study compares these 16 depletion conditions / levels (including Top 14 immuno-depletion and neat plasma).",
+      "evidence": "perchloric acid 5%, rows 5-8. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
       "locators": {
         "paper": "Methods 2.3-2.5; Results 3.1-3.2",
         "depletion_report": "Run/PG.MaxLFQ profiles"
@@ -256,7 +275,7 @@
       "id": "factor-depletion-02"
     },
     {
-      "location": "factor value[depletion] rows 9-12",
+      "location": "factor value[depletion method] rows 9-12",
       "value": "trichloroacetic acid 3.5%",
       "source_ids": [
         "paper",
@@ -265,7 +284,7 @@
         "depletion_report",
         "raw_metadata"
       ],
-      "evidence": "Mirrors factor value[depletion] rows 9-12 (trichloroacetic acid 3.5%); the study compares these 16 depletion conditions / levels (including Top 14 immuno-depletion and neat plasma).",
+      "evidence": "trichloroacetic acid 3.5%, rows 9-12. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
       "locators": {
         "paper": "Methods 2.3-2.5; Results 3.1-3.2",
         "depletion_report": "Run/PG.MaxLFQ profiles"
@@ -273,7 +292,7 @@
       "id": "factor-depletion-03"
     },
     {
-      "location": "factor value[depletion] rows 13-16",
+      "location": "factor value[depletion method] rows 13-16",
       "value": "trichloroacetic acid 5%",
       "source_ids": [
         "paper",
@@ -282,7 +301,7 @@
         "depletion_report",
         "raw_metadata"
       ],
-      "evidence": "Mirrors factor value[depletion] rows 13-16 (trichloroacetic acid 5%); the study compares these 16 depletion conditions / levels (including Top 14 immuno-depletion and neat plasma).",
+      "evidence": "trichloroacetic acid 5%, rows 13-16. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
       "locators": {
         "paper": "Methods 2.3-2.5; Results 3.1-3.2",
         "depletion_report": "Run/PG.MaxLFQ profiles"
@@ -290,7 +309,7 @@
       "id": "factor-depletion-04"
     },
     {
-      "location": "factor value[depletion] rows 17-20",
+      "location": "factor value[depletion method] rows 17-20",
       "value": "trifluoroacetic acid 10%",
       "source_ids": [
         "paper",
@@ -299,7 +318,7 @@
         "depletion_report",
         "raw_metadata"
       ],
-      "evidence": "Mirrors factor value[depletion] rows 17-20 (trifluoroacetic acid 10%); the study compares these 16 depletion conditions / levels (including Top 14 immuno-depletion and neat plasma).",
+      "evidence": "trifluoroacetic acid 10%, rows 17-20. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
       "locators": {
         "paper": "Methods 2.3-2.5; Results 3.1-3.2",
         "depletion_report": "Run/PG.MaxLFQ profiles"
@@ -307,7 +326,7 @@
       "id": "factor-depletion-05"
     },
     {
-      "location": "factor value[depletion] rows 21-24",
+      "location": "factor value[depletion method] rows 21-24",
       "value": "trifluoroacetic acid 15%",
       "source_ids": [
         "paper",
@@ -316,7 +335,7 @@
         "depletion_report",
         "raw_metadata"
       ],
-      "evidence": "Mirrors factor value[depletion] rows 21-24 (trifluoroacetic acid 15%); the study compares these 16 depletion conditions / levels (including Top 14 immuno-depletion and neat plasma).",
+      "evidence": "trifluoroacetic acid 15%, rows 21-24. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
       "locators": {
         "paper": "Methods 2.3-2.5; Results 3.1-3.2",
         "depletion_report": "Run/PG.MaxLFQ profiles"
@@ -324,7 +343,7 @@
       "id": "factor-depletion-06"
     },
     {
-      "location": "factor value[depletion] rows 25-28",
+      "location": "factor value[depletion method] rows 25-28",
       "value": "acetonitrile 60%",
       "source_ids": [
         "paper",
@@ -334,7 +353,7 @@
         "depletion_report",
         "raw_metadata"
       ],
-      "evidence": "Mirrors factor value[depletion] rows 25-28 (acetonitrile 60%); the study compares these 16 depletion conditions / levels (including Top 14 immuno-depletion and neat plasma).",
+      "evidence": "acetonitrile 60%, rows 25-28. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
       "locators": {
         "paper": "Methods 2.3-2.5; Results 3.1-3.2",
         "depletion_report": "Run/PG.MaxLFQ profiles"
@@ -342,7 +361,7 @@
       "id": "factor-depletion-07"
     },
     {
-      "location": "factor value[depletion] rows 29-32",
+      "location": "factor value[depletion method] rows 29-32",
       "value": "acetonitrile 70%",
       "source_ids": [
         "paper",
@@ -352,7 +371,7 @@
         "depletion_report",
         "raw_metadata"
       ],
-      "evidence": "Mirrors factor value[depletion] rows 29-32 (acetonitrile 70%); the study compares these 16 depletion conditions / levels (including Top 14 immuno-depletion and neat plasma).",
+      "evidence": "acetonitrile 70%, rows 29-32. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
       "locators": {
         "paper": "Methods 2.3-2.5; Results 3.1-3.2",
         "depletion_report": "Run/PG.MaxLFQ profiles"
@@ -360,7 +379,7 @@
       "id": "factor-depletion-08"
     },
     {
-      "location": "factor value[depletion] rows 33-36",
+      "location": "factor value[depletion method] rows 33-36",
       "value": "acetone 60%",
       "source_ids": [
         "paper",
@@ -370,7 +389,7 @@
         "depletion_report",
         "raw_metadata"
       ],
-      "evidence": "Mirrors factor value[depletion] rows 33-36 (acetone 60%); the study compares these 16 depletion conditions / levels (including Top 14 immuno-depletion and neat plasma).",
+      "evidence": "acetone 60%, rows 33-36. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
       "locators": {
         "paper": "Methods 2.3-2.5; Results 3.1-3.2",
         "depletion_report": "Run/PG.MaxLFQ profiles"
@@ -378,7 +397,7 @@
       "id": "factor-depletion-09"
     },
     {
-      "location": "factor value[depletion] rows 37-40",
+      "location": "factor value[depletion method] rows 37-40",
       "value": "acetone 70%",
       "source_ids": [
         "paper",
@@ -388,7 +407,7 @@
         "depletion_report",
         "raw_metadata"
       ],
-      "evidence": "Mirrors factor value[depletion] rows 37-40 (acetone 70%); the study compares these 16 depletion conditions / levels (including Top 14 immuno-depletion and neat plasma).",
+      "evidence": "acetone 70%, rows 37-40. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
       "locators": {
         "paper": "Methods 2.3-2.5; Results 3.1-3.2",
         "depletion_report": "Run/PG.MaxLFQ profiles"
@@ -396,7 +415,7 @@
       "id": "factor-depletion-10"
     },
     {
-      "location": "factor value[depletion] rows 41-44",
+      "location": "factor value[depletion method] rows 41-44",
       "value": "methanol 70%",
       "source_ids": [
         "paper",
@@ -406,7 +425,7 @@
         "depletion_report",
         "raw_metadata"
       ],
-      "evidence": "Mirrors factor value[depletion] rows 41-44 (methanol 70%); the study compares these 16 depletion conditions / levels (including Top 14 immuno-depletion and neat plasma).",
+      "evidence": "methanol 70%, rows 41-44. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
       "locators": {
         "paper": "Methods 2.3-2.5; Results 3.1-3.2",
         "depletion_report": "Run/PG.MaxLFQ profiles"
@@ -414,7 +433,7 @@
       "id": "factor-depletion-11"
     },
     {
-      "location": "factor value[depletion] rows 45-48",
+      "location": "factor value[depletion method] rows 45-48",
       "value": "methanol 80%",
       "source_ids": [
         "paper",
@@ -424,7 +443,7 @@
         "depletion_report",
         "raw_metadata"
       ],
-      "evidence": "Mirrors factor value[depletion] rows 45-48 (methanol 80%); the study compares these 16 depletion conditions / levels (including Top 14 immuno-depletion and neat plasma).",
+      "evidence": "methanol 80%, rows 45-48. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
       "locators": {
         "paper": "Methods 2.3-2.5; Results 3.1-3.2",
         "depletion_report": "Run/PG.MaxLFQ profiles"
@@ -432,7 +451,7 @@
       "id": "factor-depletion-12"
     },
     {
-      "location": "factor value[depletion] rows 49-52",
+      "location": "factor value[depletion method] rows 49-52",
       "value": "acetonitrile:acetone:methanol (1:1:1) 60%",
       "source_ids": [
         "paper",
@@ -442,7 +461,7 @@
         "depletion_report",
         "raw_metadata"
       ],
-      "evidence": "Mirrors factor value[depletion] rows 49-52 (acetonitrile:acetone:methanol (1:1:1) 60%); the study compares these 16 depletion conditions / levels (including Top 14 immuno-depletion and neat plasma).",
+      "evidence": "acetonitrile:acetone:methanol (1:1:1) 60%, rows 49-52. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
       "locators": {
         "paper": "Methods 2.3-2.5; Results 3.1-3.2",
         "depletion_report": "Run/PG.MaxLFQ profiles"
@@ -450,7 +469,7 @@
       "id": "factor-depletion-13"
     },
     {
-      "location": "factor value[depletion] rows 53-56",
+      "location": "factor value[depletion method] rows 53-56",
       "value": "acetonitrile:acetone:methanol (1:1:1) 70%",
       "source_ids": [
         "paper",
@@ -460,7 +479,7 @@
         "depletion_report",
         "raw_metadata"
       ],
-      "evidence": "Mirrors factor value[depletion] rows 53-56 (acetonitrile:acetone:methanol (1:1:1) 70%); the study compares these 16 depletion conditions / levels (including Top 14 immuno-depletion and neat plasma).",
+      "evidence": "acetonitrile:acetone:methanol (1:1:1) 70%, rows 53-56. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
       "locators": {
         "paper": "Methods 2.3-2.5; Results 3.1-3.2",
         "depletion_report": "Run/PG.MaxLFQ profiles"
@@ -468,7 +487,7 @@
       "id": "factor-depletion-14"
     },
     {
-      "location": "factor value[depletion] rows 57-60",
+      "location": "factor value[depletion method] rows 57-60",
       "value": "Top 14 immuno-depletion",
       "source_ids": [
         "paper",
@@ -476,7 +495,7 @@
         "depletion_report",
         "raw_metadata"
       ],
-      "evidence": "Mirrors factor value[depletion] rows 57-60 (Top 14 immuno-depletion); the study compares these 16 depletion conditions / levels (including Top 14 immuno-depletion and neat plasma).",
+      "evidence": "Top 14 immuno-depletion, rows 57-60. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
       "locators": {
         "paper": "Methods 2.3-2.5; Results 3.1-3.2",
         "depletion_report": "Run/PG.MaxLFQ profiles"
@@ -484,15 +503,15 @@
       "id": "factor-depletion-15"
     },
     {
-      "location": "factor value[depletion] rows 61-64",
-      "value": "neat (no depletion)",
+      "location": "factor value[depletion method] rows 61-64",
+      "value": "no depletion",
       "source_ids": [
         "paper",
         "fig1",
         "depletion_report",
         "raw_metadata"
       ],
-      "evidence": "Mirrors factor value[depletion] rows 61-64 (neat (no depletion)); the study compares these 16 depletion conditions / levels (including Top 14 immuno-depletion and neat plasma).",
+      "evidence": "no depletion, rows 61-64. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
       "locators": {
         "paper": "Methods 2.3-2.5; Results 3.1-3.2",
         "depletion_report": "Run/PG.MaxLFQ profiles"
@@ -714,40 +733,50 @@
     {
       "id": "modification-parameters-not-available",
       "location": "comment[modification parameters] rows 1-64",
-      "value": "not available",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
       "source_ids": [
+        "depletion_report",
         "paper",
-        "pride",
-        "depletion_report"
+        "pride"
       ],
-      "evidence": "No deposited DIA-NN parameter file, log or config exists: the PRIDE deposit contains 64 raw .d.zip archives and only depletion.report.tsv as a non-raw file (evidence/PXD050220/files.json other_files). Paper Methods 2.7 and PRIDE dataProcessingProtocol both state searches were conducted with default settings except without C-carbamidomethylation modifications. Observation of C(UniMod:4) in the result report depletion.report.tsv Modified.Sequence (1,844 rows, 1,890 instances; no other UniMod term in 185,807 rows) does not establish the search configuration. The disagreement is unresolved, so the template-permitted sentinel not available is used instead of overriding the stated protocol with observed modification hits (independent review finding search_settings).",
+      "evidence": "The deposited DIA-NN report carries UniMod:4 on every cysteine (2,454 of 2,454 residues, 2,345 rows) and no other modification, which is how a fixed carbamidomethyl setting appears; the column follows the deposited search output. Paper and PRIDE say carbamidomethylation was omitted, and no parameter file or log is deposited, so the disagreement stays open.",
       "locators": {
-        "paper": "Methods 2.7 Data searches: searches with default settings except without C-carbamidomethylation modifications",
-        "pride": "dataProcessingProtocol 2.5 Data Searches: without C-carbamidomethylation modifications",
-        "depletion_report": "Modified.Sequence column (185,807 data rows): C(UniMod:4) in 1,844 rows; not a parameter export"
+        "depletion_report": "Modified.Sequence and Stripped.Sequence columns",
+        "paper": "Methods 2.7",
+        "pride": "dataProcessingProtocol 2.5"
       },
       "conflict": {
         "observations": [
           {
+            "source_id": "depletion_report",
+            "locator": "Modified.Sequence column",
+            "value": "all 2,454 cysteine residues in the reported precursor rows carry UniMod:4; no other UniMod term"
+          },
+          {
             "source_id": "paper",
             "locator": "Methods 2.7 Data searches",
-            "value": "searches conducted with default settings except without C-carbamidomethylation modifications"
+            "value": "default settings except without C-carbamidomethylation modifications"
           },
           {
             "source_id": "pride",
-            "locator": "dataProcessingProtocol 2.5 Data Searches",
+            "locator": "dataProcessingProtocol 2.5",
             "value": "without C-carbamidomethylation modifications"
-          },
-          {
-            "source_id": "depletion_report",
-            "locator": "Modified.Sequence column (185,807 data rows)",
-            "value": "C(UniMod:4) observed in 1,844 rows (1,890 UniMod:4 instances)"
           }
         ],
-        "chosen": "not available",
+        "chosen": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "default settings except without C-carbamidomethylation modifications"
+          },
+          {
+            "source_id": "pride",
+            "value": "without C-carbamidomethylation modifications"
+          }
+        ],
         "rule": "search",
         "status": "unresolved",
-        "note": "Higher search-settings sources (paper Methods and PRIDE protocol) state C-carbamidomethylation was omitted; the only contrary support is observed C(UniMod:4) modification hits in a result report, not a deposited DIA-NN parameter export. No DIA-NN log/config/parameter file is deposited (files.json other_files has only depletion.report.tsv), so the conflict cannot be settled to a positive modification value; template-permitted not available is used. A deposited DIA-NN parameter file/log or author parameter export would resolve it."
+        "note": "The source order covers a deposited parameter file, not a result report, so it does not settle this. A DIA-NN log or an author statement would."
       }
     },
     {
@@ -828,90 +857,104 @@
       "location": "comment[ms min mz] rows 1-64",
       "value": "100m/z",
       "source_ids": [
+        "raw_0684",
+        "raw_0747",
         "paper"
       ],
-      "evidence": "Paper Methods 2.6: diaPASEF m/z range was 100-1700 (precursor MS1 scan range).",
+      "evidence": "analysis.tdf GlobalMetadata of the first and last archives gives MzAcqRangeLower 100; the paper (and PRIDE protocol 2.4) state the same diaPASEF range.",
       "locators": {
-        "paper": "Methods 2.6 LC-MS acquisition"
+        "raw_0684": "GlobalMetadata",
+        "raw_0747": "GlobalMetadata",
+        "paper": "LC-MS acquisition"
       }
     },
     {
       "location": "comment[ms max mz] rows 1-64",
       "value": "1700m/z",
       "source_ids": [
+        "raw_0684",
+        "raw_0747",
         "paper"
       ],
-      "evidence": "Paper Methods 2.6: diaPASEF m/z range was 100-1700 (precursor MS1 scan range).",
+      "evidence": "analysis.tdf GlobalMetadata of the first and last archives gives MzAcqRangeUpper 1700; the paper (and PRIDE protocol 2.4) state the same diaPASEF range.",
       "locators": {
-        "paper": "Methods 2.6 LC-MS acquisition"
+        "raw_0684": "GlobalMetadata",
+        "raw_0747": "GlobalMetadata",
+        "paper": "LC-MS acquisition"
       }
     },
     {
       "location": "comment[ms min im] rows 1-64",
       "value": "0.57",
       "source_ids": [
+        "raw_0684",
+        "raw_0747",
         "paper"
       ],
-      "evidence": "Paper Methods 2.6: diaPASEF mobility range was 0.57-1.65 V.s/cm2.",
+      "evidence": "analysis.tdf GlobalMetadata of the first and last archives gives OneOverK0AcqRangeLower 0.57; the paper (and PRIDE protocol 2.4) state the same diaPASEF range.",
       "locators": {
-        "paper": "Methods 2.6 LC-MS acquisition"
+        "raw_0684": "GlobalMetadata",
+        "raw_0747": "GlobalMetadata",
+        "paper": "LC-MS acquisition"
       }
     },
     {
       "location": "comment[ms max im] rows 1-64",
       "value": "1.65",
       "source_ids": [
+        "raw_0684",
+        "raw_0747",
         "paper"
       ],
-      "evidence": "Paper Methods 2.6: diaPASEF mobility range was 0.57-1.65 V.s/cm2.",
+      "evidence": "analysis.tdf GlobalMetadata of the first and last archives gives OneOverK0AcqRangeUpper 1.65; the paper (and PRIDE protocol 2.4) state the same diaPASEF range.",
       "locators": {
-        "paper": "Methods 2.6 LC-MS acquisition"
+        "raw_0684": "GlobalMetadata",
+        "raw_0747": "GlobalMetadata",
+        "paper": "LC-MS acquisition"
       }
     },
     {
       "location": "comment[scan window lower limit] rows 1-64",
       "value": "300.13",
       "source_ids": [
+        "raw_dia_all",
         "raw_0684",
-        "raw_0747",
-        "raw_metadata",
-        "raw_method_index"
+        "raw_0747"
       ],
-      "evidence": "sdrf-tools bruker-dia on analysis.tdf of representative first (sjr_0684) and last (sjr_0747) raw archives reports DIA 24 variable windows in 12 groups with m/z coverage 300.13-1199.77; evidence/PXD050220/raw_method_all.json records each archive's ZIP central-directory method folder from all 64 deposited .d.zip files, all in the 50SPD.05082023.vwx.set_<n>.m family (64/64). The paper's 100-1700 m/z range is the overall MS scan range and is recorded in comment[ms min mz]/comment[ms max mz], not the DIA isolation-window coverage. Limits are measured directly on 2/64 archives (first and last) and associated with all 64 through the per-file method mapping; residual risk of per-set method edits is recorded in limitations.",
+      "evidence": "The diaSettings window table of all 64 deposited archives is identical: 24 variable windows covering m/z 300.13-1199.77, so the lower limit is 300.13. The 100-1700 m/z acquisition range is in comment[ms min mz] and comment[ms max mz].",
       "locators": {
-        "raw_0684": "analysis.tdf windows table / bruker-dia m/z coverage 300.13 - 1199.77",
-        "raw_0747": "analysis.tdf windows table / bruker-dia m/z coverage 300.13 - 1199.77",
-        "raw_method_index": "evidence/PXD050220/raw_method_all.json: all 64 data_file entries list one 50SPD.05082023.vwx.set_<n>.m method folder"
+        "raw_dia_all": "DiaWindowsSpecification of the .m folder, 64 of 64 files",
+        "raw_0684": "analysis.tdf windows",
+        "raw_0747": "analysis.tdf windows"
       },
       "id": "scan-window-lower-limit",
       "scope": {
         "column": "comment[scan window lower limit]",
         "all_rows": true,
         "expected_rows": 64,
-        "basis": "inferred"
+        "basis": "direct"
       }
     },
     {
       "location": "comment[scan window upper limit] rows 1-64",
       "value": "1199.77",
       "source_ids": [
+        "raw_dia_all",
         "raw_0684",
-        "raw_0747",
-        "raw_metadata",
-        "raw_method_index"
+        "raw_0747"
       ],
-      "evidence": "sdrf-tools bruker-dia on analysis.tdf of representative first (sjr_0684) and last (sjr_0747) raw archives reports DIA 24 variable windows in 12 groups with m/z coverage 300.13-1199.77; evidence/PXD050220/raw_method_all.json records each archive's ZIP central-directory method folder from all 64 deposited .d.zip files, all in the 50SPD.05082023.vwx.set_<n>.m family (64/64). The paper's 100-1700 m/z range is the overall MS scan range and is recorded in comment[ms min mz]/comment[ms max mz], not the DIA isolation-window coverage. Limits are measured directly on 2/64 archives (first and last) and associated with all 64 through the per-file method mapping; residual risk of per-set method edits is recorded in limitations.",
+      "evidence": "The diaSettings window table of all 64 deposited archives is identical: 24 variable windows covering m/z 300.13-1199.77, so the upper limit is 1199.77. The 100-1700 m/z acquisition range is in comment[ms min mz] and comment[ms max mz].",
       "locators": {
-        "raw_0684": "analysis.tdf windows table / bruker-dia m/z coverage 300.13 - 1199.77",
-        "raw_0747": "analysis.tdf windows table / bruker-dia m/z coverage 300.13 - 1199.77",
-        "raw_method_index": "evidence/PXD050220/raw_method_all.json: all 64 data_file entries list one 50SPD.05082023.vwx.set_<n>.m method folder"
+        "raw_dia_all": "DiaWindowsSpecification of the .m folder, 64 of 64 files",
+        "raw_0684": "analysis.tdf windows",
+        "raw_0747": "analysis.tdf windows"
       },
       "id": "scan-window-upper-limit",
       "scope": {
         "column": "comment[scan window upper limit]",
         "all_rows": true,
         "expected_rows": 64,
-        "basis": "inferred"
+        "basis": "direct"
       }
     },
     {
@@ -952,52 +995,356 @@
         "paper": "Methods 2.6 LC-MS acquisition",
         "raw_0684": "analysis.tdf acquisition method"
       }
+    },
+    {
+      "location": "characteristics[age] rows 1-64",
+      "value": "pooled",
+      "source_ids": [
+        "pride",
+        "paper",
+        "spec"
+      ],
+      "evidence": "Commercial pooled plasma (donors of a commercial pool); the specification tip for pooled samples is to use pooled for individual-specific fields.",
+      "locators": {
+        "pride": "sampleProcessingProtocol 2.1",
+        "paper": "Methods 2.2",
+        "spec": "README.adoc pooled samples; TERMS.tsv allow_pooled"
+      }
+    },
+    {
+      "location": "characteristics[sex] rows 1-64",
+      "value": "pooled",
+      "source_ids": [
+        "pride",
+        "paper",
+        "spec"
+      ],
+      "evidence": "Commercial pooled plasma (donors of a commercial pool); the specification tip for pooled samples is to use pooled for individual-specific fields.",
+      "locators": {
+        "pride": "sampleProcessingProtocol 2.1",
+        "paper": "Methods 2.2",
+        "spec": "README.adoc pooled samples; TERMS.tsv allow_pooled"
+      }
+    },
+    {
+      "location": "characteristics[individual] rows 1-64",
+      "value": "pooled",
+      "source_ids": [
+        "pride",
+        "paper",
+        "spec"
+      ],
+      "evidence": "Commercial pooled plasma (donors of a commercial pool); the specification tip for pooled samples is to use pooled for individual-specific fields.",
+      "locators": {
+        "pride": "sampleProcessingProtocol 2.1",
+        "paper": "Methods 2.2",
+        "spec": "README.adoc pooled samples; TERMS.tsv allow_pooled"
+      }
+    },
+    {
+      "location": "characteristics[ancestry category] rows 1-64",
+      "value": "not available",
+      "source_ids": [
+        "pride",
+        "spec"
+      ],
+      "evidence": "No ancestry is reported for the pool; TERMS.tsv does not allow pooled for ancestry category.",
+      "locators": {
+        "pride": "sampleProcessingProtocol 2.1",
+        "spec": "TERMS.tsv ancestry category"
+      }
+    },
+    {
+      "location": "characteristics[depletion method] rows 1-4",
+      "value": "perchloric acid 3.5%",
+      "source_ids": [
+        "paper",
+        "fig1",
+        "fig2",
+        "depletion_report",
+        "raw_metadata"
+      ],
+      "evidence": "Same assignment and basis as factor value[depletion method] for these rows: perchloric acid 3.5%, rows 1-4. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
+      "locators": {
+        "paper": "Methods 2.3-2.5; Results 3.1-3.2",
+        "depletion_report": "Run/PG.MaxLFQ profiles"
+      },
+      "id": "method-depletion-01"
+    },
+    {
+      "location": "characteristics[depletion method] rows 5-8",
+      "value": "perchloric acid 5%",
+      "source_ids": [
+        "paper",
+        "fig1",
+        "fig2",
+        "depletion_report",
+        "raw_metadata"
+      ],
+      "evidence": "Same assignment and basis as factor value[depletion method] for these rows: perchloric acid 5%, rows 5-8. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
+      "locators": {
+        "paper": "Methods 2.3-2.5; Results 3.1-3.2",
+        "depletion_report": "Run/PG.MaxLFQ profiles"
+      },
+      "id": "method-depletion-02"
+    },
+    {
+      "location": "characteristics[depletion method] rows 9-12",
+      "value": "trichloroacetic acid 3.5%",
+      "source_ids": [
+        "paper",
+        "fig1",
+        "fig2",
+        "depletion_report",
+        "raw_metadata"
+      ],
+      "evidence": "Same assignment and basis as factor value[depletion method] for these rows: trichloroacetic acid 3.5%, rows 9-12. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
+      "locators": {
+        "paper": "Methods 2.3-2.5; Results 3.1-3.2",
+        "depletion_report": "Run/PG.MaxLFQ profiles"
+      },
+      "id": "method-depletion-03"
+    },
+    {
+      "location": "characteristics[depletion method] rows 13-16",
+      "value": "trichloroacetic acid 5%",
+      "source_ids": [
+        "paper",
+        "fig1",
+        "fig2",
+        "depletion_report",
+        "raw_metadata"
+      ],
+      "evidence": "Same assignment and basis as factor value[depletion method] for these rows: trichloroacetic acid 5%, rows 13-16. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
+      "locators": {
+        "paper": "Methods 2.3-2.5; Results 3.1-3.2",
+        "depletion_report": "Run/PG.MaxLFQ profiles"
+      },
+      "id": "method-depletion-04"
+    },
+    {
+      "location": "characteristics[depletion method] rows 17-20",
+      "value": "trifluoroacetic acid 10%",
+      "source_ids": [
+        "paper",
+        "fig1",
+        "fig2",
+        "depletion_report",
+        "raw_metadata"
+      ],
+      "evidence": "Same assignment and basis as factor value[depletion method] for these rows: trifluoroacetic acid 10%, rows 17-20. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
+      "locators": {
+        "paper": "Methods 2.3-2.5; Results 3.1-3.2",
+        "depletion_report": "Run/PG.MaxLFQ profiles"
+      },
+      "id": "method-depletion-05"
+    },
+    {
+      "location": "characteristics[depletion method] rows 21-24",
+      "value": "trifluoroacetic acid 15%",
+      "source_ids": [
+        "paper",
+        "fig1",
+        "fig2",
+        "depletion_report",
+        "raw_metadata"
+      ],
+      "evidence": "Same assignment and basis as factor value[depletion method] for these rows: trifluoroacetic acid 15%, rows 21-24. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
+      "locators": {
+        "paper": "Methods 2.3-2.5; Results 3.1-3.2",
+        "depletion_report": "Run/PG.MaxLFQ profiles"
+      },
+      "id": "method-depletion-06"
+    },
+    {
+      "location": "characteristics[depletion method] rows 25-28",
+      "value": "acetonitrile 60%",
+      "source_ids": [
+        "paper",
+        "fig1",
+        "fig2",
+        "fig3",
+        "depletion_report",
+        "raw_metadata"
+      ],
+      "evidence": "Same assignment and basis as factor value[depletion method] for these rows: acetonitrile 60%, rows 25-28. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
+      "locators": {
+        "paper": "Methods 2.3-2.5; Results 3.1-3.2",
+        "depletion_report": "Run/PG.MaxLFQ profiles"
+      },
+      "id": "method-depletion-07"
+    },
+    {
+      "location": "characteristics[depletion method] rows 29-32",
+      "value": "acetonitrile 70%",
+      "source_ids": [
+        "paper",
+        "fig1",
+        "fig2",
+        "fig3",
+        "depletion_report",
+        "raw_metadata"
+      ],
+      "evidence": "Same assignment and basis as factor value[depletion method] for these rows: acetonitrile 70%, rows 29-32. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
+      "locators": {
+        "paper": "Methods 2.3-2.5; Results 3.1-3.2",
+        "depletion_report": "Run/PG.MaxLFQ profiles"
+      },
+      "id": "method-depletion-08"
+    },
+    {
+      "location": "characteristics[depletion method] rows 33-36",
+      "value": "acetone 60%",
+      "source_ids": [
+        "paper",
+        "fig1",
+        "fig2",
+        "fig3",
+        "depletion_report",
+        "raw_metadata"
+      ],
+      "evidence": "Same assignment and basis as factor value[depletion method] for these rows: acetone 60%, rows 33-36. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
+      "locators": {
+        "paper": "Methods 2.3-2.5; Results 3.1-3.2",
+        "depletion_report": "Run/PG.MaxLFQ profiles"
+      },
+      "id": "method-depletion-09"
+    },
+    {
+      "location": "characteristics[depletion method] rows 37-40",
+      "value": "acetone 70%",
+      "source_ids": [
+        "paper",
+        "fig1",
+        "fig2",
+        "fig3",
+        "depletion_report",
+        "raw_metadata"
+      ],
+      "evidence": "Same assignment and basis as factor value[depletion method] for these rows: acetone 70%, rows 37-40. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
+      "locators": {
+        "paper": "Methods 2.3-2.5; Results 3.1-3.2",
+        "depletion_report": "Run/PG.MaxLFQ profiles"
+      },
+      "id": "method-depletion-10"
+    },
+    {
+      "location": "characteristics[depletion method] rows 41-44",
+      "value": "methanol 70%",
+      "source_ids": [
+        "paper",
+        "fig1",
+        "fig2",
+        "fig3",
+        "depletion_report",
+        "raw_metadata"
+      ],
+      "evidence": "Same assignment and basis as factor value[depletion method] for these rows: methanol 70%, rows 41-44. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
+      "locators": {
+        "paper": "Methods 2.3-2.5; Results 3.1-3.2",
+        "depletion_report": "Run/PG.MaxLFQ profiles"
+      },
+      "id": "method-depletion-11"
+    },
+    {
+      "location": "characteristics[depletion method] rows 45-48",
+      "value": "methanol 80%",
+      "source_ids": [
+        "paper",
+        "fig1",
+        "fig2",
+        "fig3",
+        "depletion_report",
+        "raw_metadata"
+      ],
+      "evidence": "Same assignment and basis as factor value[depletion method] for these rows: methanol 80%, rows 45-48. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
+      "locators": {
+        "paper": "Methods 2.3-2.5; Results 3.1-3.2",
+        "depletion_report": "Run/PG.MaxLFQ profiles"
+      },
+      "id": "method-depletion-12"
+    },
+    {
+      "location": "characteristics[depletion method] rows 49-52",
+      "value": "acetonitrile:acetone:methanol (1:1:1) 60%",
+      "source_ids": [
+        "paper",
+        "fig1",
+        "fig2",
+        "fig3",
+        "depletion_report",
+        "raw_metadata"
+      ],
+      "evidence": "Same assignment and basis as factor value[depletion method] for these rows: acetonitrile:acetone:methanol (1:1:1) 60%, rows 49-52. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
+      "locators": {
+        "paper": "Methods 2.3-2.5; Results 3.1-3.2",
+        "depletion_report": "Run/PG.MaxLFQ profiles"
+      },
+      "id": "method-depletion-13"
+    },
+    {
+      "location": "characteristics[depletion method] rows 53-56",
+      "value": "acetonitrile:acetone:methanol (1:1:1) 70%",
+      "source_ids": [
+        "paper",
+        "fig1",
+        "fig2",
+        "fig3",
+        "depletion_report",
+        "raw_metadata"
+      ],
+      "evidence": "Same assignment and basis as factor value[depletion method] for these rows: acetonitrile:acetone:methanol (1:1:1) 70%, rows 53-56. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
+      "locators": {
+        "paper": "Methods 2.3-2.5; Results 3.1-3.2",
+        "depletion_report": "Run/PG.MaxLFQ profiles"
+      },
+      "id": "method-depletion-14"
+    },
+    {
+      "location": "characteristics[depletion method] rows 57-60",
+      "value": "Top 14 immuno-depletion",
+      "source_ids": [
+        "paper",
+        "fig1",
+        "depletion_report",
+        "raw_metadata"
+      ],
+      "evidence": "Same assignment and basis as factor value[depletion method] for these rows: Top 14 immuno-depletion, rows 57-60. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
+      "locators": {
+        "paper": "Methods 2.3-2.5; Results 3.1-3.2",
+        "depletion_report": "Run/PG.MaxLFQ profiles"
+      },
+      "id": "method-depletion-15"
+    },
+    {
+      "location": "characteristics[depletion method] rows 61-64",
+      "value": "no depletion",
+      "source_ids": [
+        "paper",
+        "fig1",
+        "depletion_report",
+        "raw_metadata"
+      ],
+      "evidence": "Same assignment and basis as factor value[depletion method] for these rows: no depletion, rows 61-64. The four runs are acquisitions p, p+16, p+32 and p+48 (raw SampleInfo position and run number). The method name for position p is an inference: paper order of methods and concentrations, matched by an earlier pass to Figure 1C identification counts and CV; the DIA-NN report shows the same-position runs cluster and the acid, Top 14 and neat groups have the expected protein profiles. No run-to-method table is deposited.",
+      "locators": {
+        "paper": "Methods 2.3-2.5; Results 3.1-3.2",
+        "depletion_report": "Run/PG.MaxLFQ profiles"
+      },
+      "id": "method-depletion-16"
     }
   ],
   "limitations": [
     "No supplementary file could be downloaded: Web of Science/Wiley links for pmic13854-sup-0001-SuppMat.pdf (981.1 KB, Supporting Information incl. Figures S1-S4 and Tables S1-S2) and pmic13854-sup-0002-TableS3.xlsx (150.3 KB) returned Cloudflare HTTP 403 via direct curl/webfetch, curl_cffi browser impersonation, cloudscraper, r.jina.ai, api.allorigins.win and Google Translate proxy; no PMC/Europe PMC full text or supplementary files exist (PMID 38700387, no PMCID, not in PMC/EPMC); the Internet Archive Wayback snapshot (2025-01-18) holds the article HTML but not the Supplementary files. Article full text was read from the Wayback HTML snapshot; figures 1-3 were downloaded from the publisher's cms/asset endpoints. Table S1/S2/S3 contents could not be inspected; condition mapping relies on the deposited DIA-NN report and main figures.",
     "PRIDE lists no references (references: []); publication was recovered by title/DOI/author search via Crossref, PubMed (PMID 38700387) and Europe PMC; Europe PMC shows no open-access full text, Unpaywall reports a Wiley hybrid CC-BY PDF whose Cloudflare challenge blocked automated download.",
     "No author sample sheet or run-to-condition mapping was deposited: PRIDE has 64 raw .d.zip archives and one search file (depletion.report.tsv); SampleInfo.xml Description is empty for all 64 archives. Run-to-condition assignment was reconstructed from the DIA-NN report (profiles cluster into 16 condition groups of 4 at positions p, p+16, p+32, p+48) and matched to Figure 1C/1G, Figure 2/3 relationships and biological signatures. See uncertainties.",
-    "No DIA-NN log/parameter export or mqpar.xml was deposited; paper Methods says DIA-NN default settings. Precursor and fragment mass tolerances and the dissociation method are therefore not available; parse_sdrf convert-openms stops on precursor mass tolerance 'not available' (see validation.txt). The modification-parameters conflict is unresolved: paper Methods 2.7 and PRIDE dataProcessingProtocol state searches omitted C-carbamidomethylation, while the result report depletion.report.tsv contains observed C(UniMod:4) hits (1,844 Modified.Sequence rows); no deposited parameter file/log exists, observed hits cannot establish search settings, and comment[modification parameters] is set to template-permitted 'not available' rather than asserting fixed Carbamidomethyl. Reduction/alkylation reagents are likewise not available.",
-    "Per-sample demographics (age, sex, ancestry, individual) are not available for the commercial pooled human plasma; values are 'not available' (cell type 'not applicable' for plasma). Disease is 'not available' because the paper does not state donor disease status for the commercial pool, and PRIDE's NSCLC disease field belongs to the Part 2 lung-cancer verification dataset PXD050240.",
-    "The four replicate preparations per depletion condition are from one commercial pooled plasma lot, not independent biological samples. They are encoded as four rows sharing one source name per condition with characteristics[biological replicate]=1 and comment[technical replicate] 1-4. Replicate indices 1-4 are assigned by acquisition block (p, p+16, p+32, p+48 in the 64-position series), not by author-supplied replicate labels (none deposited); the condition assignment and replicate ordering remain reconstructed from the DIA-NN report as recorded under uncertainties.",
+    "No DIA-NN log, parameter export or mqpar.xml is deposited. Precursor and fragment mass tolerances and the dissociation method are not available, so parse_sdrf convert-openms stops on the precursor mass tolerance. Reduction and alkylation reagents are not available: the protocols describe neither step. comment[modification parameters] follows the deposited report (all cysteines UniMod:4) against the paper and PRIDE text.",
+    "The screen uses a commercial plasma pool: age, sex and individual are pooled; ancestry and disease are not available (no source states them; pooled is not allowed there). PRIDE's lung cancer disease field refers to the patient verification samples.",
     "comment[isolation window width] is 'not available' because the diaPASEF method has 24 variable widths (20.56-143.34 m/z); measured window table (24 windows in 12 groups) is in bruker-dia output and report. comment[collision energy] is 'not available' (window-dependent ramp 23.42-42.90 eV).",
-    "Raw analysis.tdf headers were read directly for the first and last archives (raw_0684 and raw_0747) to measure diaPASEF windows, m/z coverage 300.13-1199.77 and time-of-flight analyzer. Per-file ZIP central-directory method mapping for all 64 archives is persisted in evidence/PXD050220/raw_method_all.json: every data_file has one method folder matching 50SPD.05082023.vwx.set_<n>.m (64 distinct set suffixes). Scan-window limits and acquisition details for the other 62 archives are associated through this method-family mapping rather than reading each analysis.tdf individually; residual risk of per-set method edits cannot be excluded from the mapping alone."
+    "All 64 archives were range-read for SampleInfo.xml and the diaSettings window table (identical in all). analysis.tdf GlobalMetadata was read for the first and last archives only.",
+    "The four preparations per method come from one plasma pool: biological replicate is pooled and they are comment[technical replicate] 1-4, numbered by acquisition order, not by author labels.",
+    "This revision could not re-read the article full text or figures (publisher refuses automated access). Method concentrations and the Figure 1C match rest on the earlier pass; the PRIDE protocol names no concentrations."
   ],
   "uncertainties": [
-    {
-      "column": "factor value[depletion]",
-      "reason": "No deposited/accessible run-to-condition sample sheet. The 16-way depletion condition assignment was reconstructed from DIA-NN report profile clustering into 16 groups of 4 at plate/acquisition positions p mod 16, matched to paper Figure 1C identification counts/CV, Figures 2-3 method relationships, and Top14/Neat protein signatures. Most confident: acids cluster, Top14 (group 15) and Neat (group 16); residual risk is confusion within an agent's two levels or ACN/ATN assignment.",
-      "candidate_sources": [
-        "pride_files",
-        "raw_metadata",
-        "depletion_report",
-        "fig1",
-        "fig2",
-        "fig3",
-        "paper",
-        "author sample sheet / Plate layout"
-      ]
-    },
-    {
-      "column": "characteristics[depletion]",
-      "reason": "Rows 1-60 are depletion and rows 61-64 no depletion (Neat) based on the same reconstructed condition assignment; residual risk follows the factor value[depletion] row mapping uncertainty.",
-      "candidate_sources": [
-        "paper",
-        "fig1",
-        "depletion_report",
-        "author sample sheet / Plate layout"
-      ]
-    },
-    {
-      "column": "characteristics[biological replicate]",
-      "reason": "All rows are biological replicate 1 because the study uses one commercial pooled plasma lot (one biological sample) per depletion condition, not independent donors; the four replicate preparations per condition are encoded in comment[technical replicate].",
-      "candidate_sources": [
-        "paper",
-        "pride",
-        "authors"
-      ]
-    },
     {
       "column": "comment[technical replicate]",
       "reason": "Replicate numbers 1-4 per condition are assigned from the four 16-run acquisition blocks; no author replicate labels are deposited.",
@@ -1036,7 +1383,7 @@
     },
     {
       "column": "comment[modification parameters]",
-      "reason": "Value is 'not available' and the source conflict is unresolved: paper Methods 2.7 and PRIDE dataProcessingProtocol state C-carbamidomethylation was omitted, whereas the deposited result report depletion.report.tsv contains observed C(UniMod:4) hits; no deposited DIA-NN log/config/parameter export exists, and observed hits cannot establish search settings. A DIA-NN parameter file/log or author export would settle it.",
+      "reason": "The column follows the deposited report (every cysteine carries UniMod:4), while paper Methods 2.7 and PRIDE say carbamidomethylation was omitted; no parameter file or log is deposited.",
       "candidate_sources": [
         "DIA-NN log/config",
         "paper Methods",
@@ -1046,7 +1393,7 @@
     },
     {
       "column": "characteristics[disease]",
-      "reason": "PRIDE disease field says NSCLC (project-level, likely from PXD050240 patient verification); paper says PXD050220 screen used a commercial plasma pool with no disease stated; sentinel not available chosen.",
+      "reason": "No source states a disease state for the commercial pool; PRIDE's lung cancer field describes the patient verification samples.",
       "candidate_sources": [
         "pride",
         "paper",
@@ -1056,48 +1403,69 @@
       ]
     },
     {
-      "column": "comment[scan window lower limit]",
-      "reason": "Measured directly from raw analysis.tdf on first and last archives (raw_0684, raw_0747); all 64 archives share the 50SPD.05082023.vwx.set_<n>.m method family per evidence/PXD050220/raw_method_all.json, but the intermediate 62 archives were not individually read.",
+      "column": "factor value[depletion method]",
+      "reason": "No run-to-method sheet is deposited. Grouping by acquisition position mod 16 is well supported; which method each position is rests on the paper's listing order plus Figure 1C and protein profiles. Swapping the two concentrations of one agent would not be detectable from the profiles. PRIDE protocol 2.4 says run order was randomized for each replicate group, but the deposited positions, run numbers and profiles repeat one 16-run order in all four blocks. Acids, Top 14 and neat are the best supported.",
       "candidate_sources": [
-        "raw_0684",
-        "raw_0747",
-        "raw_method_index"
+        "author sample sheet / plate layout",
+        "paper figures",
+        "Table S3",
+        "depletion_report",
+        "raw_metadata"
       ]
     },
     {
-      "column": "comment[scan window upper limit]",
-      "reason": "Measured directly from raw analysis.tdf on first and last archives (raw_0684, raw_0747); all 64 archives share the 50SPD.05082023.vwx.set_<n>.m method family per evidence/PXD050220/raw_method_all.json, but the intermediate 62 archives were not individually read.",
+      "column": "characteristics[depletion method]",
+      "reason": "No run-to-method sheet is deposited. Grouping by acquisition position mod 16 is well supported; which method each position is rests on the paper's listing order plus Figure 1C and protein profiles. Swapping the two concentrations of one agent would not be detectable from the profiles. PRIDE protocol 2.4 says run order was randomized for each replicate group, but the deposited positions, run numbers and profiles repeat one 16-run order in all four blocks. Acids, Top 14 and neat are the best supported.",
       "candidate_sources": [
-        "raw_0684",
-        "raw_0747",
-        "raw_method_index"
+        "author sample sheet / plate layout",
+        "paper figures",
+        "Table S3",
+        "depletion_report",
+        "raw_metadata"
+      ]
+    },
+    {
+      "column": "characteristics[depletion]",
+      "reason": "No run-to-method sheet is deposited. Grouping by acquisition position mod 16 is well supported; which method each position is rests on the paper's listing order plus Figure 1C and protein profiles. Swapping the two concentrations of one agent would not be detectable from the profiles. PRIDE protocol 2.4 says run order was randomized for each replicate group, but the deposited positions, run numbers and profiles repeat one 16-run order in all four blocks. Acids, Top 14 and neat are the best supported.",
+      "candidate_sources": [
+        "author sample sheet / plate layout",
+        "paper figures",
+        "Table S3",
+        "depletion_report",
+        "raw_metadata"
       ]
     }
   ],
-  "artifact_sha256": "d30b83914c17f9565a2d3e3b8346f16f8e4596d6b85dca125f4b3f834f44efde",
+  "artifact_sha256": "e9aa5c577e313c672d5c58ae5efb90c0e1a475b656d119afac189cf7bac9ca02",
+  "unavailable": [
+    {
+      "location": "https://doi.org/10.1002/pmic.202400071",
+      "reason": "other",
+      "note": "Publisher refused automated access and no PMC copy exists; the figures and full text cited by earlier entries were not re-read in this revision.",
+      "columns": [
+        "factor value[depletion method]",
+        "characteristics[depletion method]"
+      ],
+      "fallback": "abstract"
+    }
+  ],
   "blockers": [
     {
-      "reason": "failed-review",
-      "detail": "Second review failed: pooled sample replicate must be pooled, factor value[depletion] lacks a matching characteristics column, plus minor issues.",
-      "unblock": "Repair the open findings and pass a fresh independent review.",
-      "unblock_by": "curator"
+      "reason": "no-sample-map",
+      "detail": "The run-to-method assignment rests on the paper's listing order, Figure 1C and protein profiles; no source states which run is which method. The DDA output of the sister deposit PXD050216 names conditions by sample number 1-64 (consistent with this draft), but no file states that sample number equals acquisition order or plate position, and the PRIDE protocol says run order was randomized.",
+      "unblock": "The authors' sample sheet or plate layout linking sample numbers or raw files to methods.",
+      "unblock_by": "submitter",
+      "source_ids": [
+        "pxd050216-output"
+      ]
     }
   ],
   "blocked_note": [
-    "# PXD050220 — BLOCKED",
+    "# PXD050220 - held in sandbox",
     "",
-    "`PXD050220` is held in `sandbox/PXD050220/` (CI-exempt) because its annotation is blocked or did not complete independent review, and is not ready for contribution to `datasets/`.",
-    "",
-    "## Reason",
-    "",
-    "- Reason: failed second independent review after repair (max 2 rounds): pooled sample biological replicate must be `pooled` not 1; factor value[depletion] lacks matching 16-level characteristics column; minor reserved words/disease conflict/scan-window coverage issues. Held in sandbox.",
-    "",
-    "## Files",
-    "",
-    "- `sandbox/PXD050220/BLOCKED.md` — this note",
-    "- `sandbox/PXD050220/PXD050220.sdrf.tsv` — local draft artifact, preserved for reference only",
-    "- `sandbox/PXD050220/PXD050220.evidence.json` — local draft artifact, preserved for reference only",
-    "- `sandbox/PXD050220/PXD050220.provenance.json` — local draft artifact, preserved for reference only",
+    "- The run-to-method assignment rests on the paper's listing order, Figure 1C and protein profiles; no source states which run is which method. The DDA output of the sister deposit PXD050216 names conditions by sample number 1-64 (consistent with this draft), but no file states that sample number equals acquisition order or plate position, and the PRIDE protocol says run order was randomized.",
+    "- Unblock: The authors' sample sheet or plate layout linking sample numbers or raw files to methods.",
+    "- The SDRF passed independent review; it is held under the maintainer rule that a map resting on measured abundances stays in the sandbox.",
     ""
   ]
 }

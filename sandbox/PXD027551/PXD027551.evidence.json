@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD027551.sdrf.tsv",
-  "artifact_sha256": "61bcf9f69e7aad9997c5feddb89cf32b53e9eb704c1200672f78ebe3b3cdad31",
+  "artifact_sha256": "132e2a6c6aed6a7f92232b5afdabaddf1ce0607f7cd1c936460afa0968b8663f",
   "dataset": "PXD027551",
   "sources": [
     {
@@ -37,6 +37,11 @@
       "id": "raw",
       "kind": "raw-file",
       "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/02/PXD027551/"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata/tree/master/sdrf-proteomics"
     }
   ],
   "claims": [
@@ -49,7 +54,7 @@
         "msf",
         "files"
       ],
-      "evidence": "Channel map reconstructed, not stated by the authors. For every raw file and channel, protein abundances were summed from the reporter-ion heights of PSMs (Percolator q<=0.01, co-isolation <=50%) in the deposited .msf, divided by TMT126, and compared with the 64 per-sample protein value columns of Supplementary Table S3 (452 proteins). One-to-one assignment of 64 columns to 64 of the 65 non-126 channels; each column's best channel is unique and equals the assignment, and is the same with summed, median or geometric-mean roll-up and with or without the co-isolation filter. Median Pearson r of log2 ratios 0.92 (min 0.77) vs median best alternative 0.74; median 51% of proteins per sample agree within 1% (min 32%) vs at most 16% for any other channel; median published/recomputed ratio 0.986-1.000. TMT131 of TMTsix13_cow carries 0.1% of the TMT126 signal and matches no sample.",
+      "evidence": "Channel map reconstructed, not stated by the authors. For every raw file and channel, protein abundances were summed from the reporter-ion heights of PSMs (Percolator q<=0.01, co-isolation <=50%) in the deposited .msf, divided by TMT126, and compared with the 64 per-sample protein value columns of Supplementary Table S3 (452 proteins). One-to-one assignment of 64 columns to 64 of the 65 non-126 channels; each column's best channel is unique and equals the assignment, and is the same with summed, median or geometric-mean roll-up and with or without the co-isolation filter. Median Pearson r of log2 ratios 0.92 (min 0.77) vs median best alternative 0.74; median 51% of proteins per sample agree within 1% (min 32%) vs at most 16% for any other channel; median published/recomputed ratio 0.986-1.000. TMT131 of TMTsix13_cow carries 0.1% of the TMT126 signal and matches no sample. Exactness test on TMTsix1_cow (5 study channels, 284 proteins with Table S3 values, 1420 values), over co-isolation and reporter-height thresholds, all/unique/razor peptide sets, summed and median roll-ups, three normalisations and missing-value handling: at most 39 of 1420 values (2.7%) equal Table S3 to its printed precision, and 600 (42%) agree within 1%. The assignment is therefore a best match, not an exact reproduction.",
       "locators": {
         "supp": "Supplementary Table S3.xlsx, header row 2, columns D-BO",
         "msf": "tables TargetPsms, ReporterQuanResults, TargetProteins, WorkflowInputFiles"
@@ -150,8 +155,8 @@
       "location": "comment[technical replicate]",
       "value": "1",
       "source_ids": [
-        "msf",
-        "paper"
+        "files",
+        "msf"
       ],
       "evidence": "13 raw files, one per TMT set; each sample occupies one channel of one file and was injected once."
     },
@@ -190,13 +195,18 @@
       "location": "comment[instrument]",
       "value": "Q Exactive Plus",
       "source_ids": [
+        "raw",
         "msf",
         "paper",
         "pride"
       ],
-      "evidence": "Raw-file metadata recorded in the .msf names Q Exactive Plus Orbitrap for all 13 files.",
+      "evidence": "The instrument method embedded in all 13 raw files names Q Exactive Plus; the raw-file metadata recorded in the .msf agrees.",
       "conflict": {
         "observations": [
+          {
+            "source_id": "raw",
+            "value": "Q Exactive Plus"
+          },
           {
             "source_id": "msf",
             "value": "Q Exactive Plus"
@@ -262,7 +272,8 @@
       "value": "0.02 Da",
       "source_ids": [
         "msf",
-        "paper"
+        "paper",
+        "pride"
       ],
       "evidence": "Sequest HT FragmentTolerance 0.02 Da.",
       "conflict": {
@@ -274,12 +285,20 @@
           {
             "source_id": "paper",
             "value": "0.5 Da"
+          },
+          {
+            "source_id": "pride",
+            "value": "0.5 Da"
           }
         ],
         "chosen": "0.02 Da",
         "rejected": [
           {
             "source_id": "paper",
+            "value": "0.5 Da"
+          },
+          {
+            "source_id": "pride",
             "value": "0.5 Da"
           }
         ],
@@ -290,39 +309,48 @@
     },
     {
       "id": "mods",
-      "location": "comment[modification parameters] (Carbamidomethyl C fixed; Oxidation M variable; TMT6plex Any N-term variable)",
+      "location": "comment[modification parameters] (all three columns: Carbamidomethyl C fixed; Oxidation M variable; TMT6plex Any N-term variable), all rows",
       "value": "Carbamidomethyl, Oxidation, TMT6plex N-term",
       "source_ids": [
         "msf",
-        "paper"
-      ],
-      "evidence": "Sequest HT node: StaticModification Carbamidomethyl C; DynamicModification Oxidation M; DynamicModificationNPeptide TMT6plex."
-    },
-    {
-      "id": "tmtk",
-      "location": "comment[modification parameters] (TMT6plex K variable)",
-      "value": "TMT6plex K variable",
-      "source_ids": [
         "paper",
-        "msf",
         "pride"
       ],
-      "evidence": "Paper and PRIDE list TMT sixplex on K and N-terminus as dynamic; the .msf Spectrum Files RC (recalibration) node configures TMT6plex on K. The main Sequest HT node omits it: it searches Carbamidomethyl C, Oxidation M and TMT6plex N-terminus only, and sampled PSMs carry no TMT on K.",
+      "evidence": "Deposited processing workflow, Sequest HT node: StaticModification Carbamidomethyl C; DynamicModification Oxidation M; DynamicModificationNPeptide TMT6plex. No lysine TMT modification is set in this node; only the Spectrum Files RC (recalibration) node configures TMT6plex on K. Paper 4.6 and the PRIDE data-processing protocol list TMT sixplex on K and peptide N-terminus as dynamic.",
+      "locators": {
+        "msf": "table Workflows, WorkflowXML, ProcessingNodeNumber 2 (Sequest HT) and 0 (Spectrum Files RC)",
+        "paper": "section 4.6",
+        "pride": "dataProcessingProtocol"
+      },
       "conflict": {
         "observations": [
           {
-            "source_id": "paper",
-            "value": "TMT6plex K variable"
+            "source_id": "msf",
+            "value": "Carbamidomethyl, Oxidation, TMT6plex N-term"
           },
           {
-            "source_id": "msf",
-            "value": "not searched by Sequest HT"
+            "source_id": "paper",
+            "value": "Carbamidomethyl C; Oxidation M; TMT6plex K and peptide N-terminus"
+          },
+          {
+            "source_id": "pride",
+            "value": "Carbamidomethyl C; Oxidation M; TMT6plex K and peptide N-terminus"
           }
         ],
-        "chosen": "TMT6plex K variable",
+        "chosen": "Carbamidomethyl, Oxidation, TMT6plex N-term",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "Carbamidomethyl C; Oxidation M; TMT6plex K and peptide N-terminus"
+          },
+          {
+            "source_id": "pride",
+            "value": "Carbamidomethyl C; Oxidation M; TMT6plex K and peptide N-terminus"
+          }
+        ],
         "rule": "search",
-        "status": "unresolved",
-        "note": "The main Sequest HT search omits TMT on K; only the recalibration node has it. Kept because the TMT reagent labels lysine and the authors and PRIDE declare it. An author statement or the full processing workflow would settle it."
+        "status": "resolved",
+        "note": "The deposited search workflow ranks above the article and the archive protocol for search settings."
       }
     },
     {
@@ -382,18 +410,19 @@
       "location": "comment[acquisition date]",
       "value": "2021-02-25 to 2021-02-27",
       "source_ids": [
+        "raw",
         "msf"
       ],
-      "evidence": "WorkflowInputFiles.CreationDate per raw file."
+      "evidence": "Creation timestamp in each raw file header; WorkflowInputFiles.CreationDate in the .msf gives the same days."
     },
     {
       "id": "meta",
       "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool]",
       "value": "v2.0.0; ms-proteomics v2.0.0; vertebrates v1.1.0; sdrf-skills v0.3.0",
       "source_ids": [
-        "pride"
+        "spec"
       ],
-      "evidence": "Annotation metadata set by the build step."
+      "evidence": "Specification and template versions declared for this file; sdrf-skills is the annotation tool used."
     },
     {
       "id": "tech",
@@ -408,46 +437,37 @@
   "limitations": [
     "The channel-to-sample map is inferred by numerical matching of the deposited search output to Supplementary Table S3; no author-provided labelling scheme was found in the paper, supplement or PRIDE record. See claim 'map'.",
     "The recomputation does not reproduce Proteome Discoverer quantification exactly (no S/N filtering, parsimony or unique-peptide rules), so agreement is high but not exact for every protein.",
-    "Whether equal sample numbers at different time points are the same cow is not stated, so no individual identifier is given.",
+    "TMTsix13_cow has no TMT131 row: that channel carries 0.1% of the TMT126 signal and matches none of the 64 samples.",
+    "The article states that 8 cows per group were sampled at four time points (sections 4.2 and 4.3), so the same cows recur across time points, but it does not say which sample belongs to which cow (equal sample numbers are not stated to be the same animal); no individual identifier is given.",
     "Age is a cohort range (2-7 years), not per animal.",
     "Paper and PRIDE state that the proteomics data are in PXD012289; that accession is an unrelated bovine milk study, taken to be a typing error. PRIDE's description says 64 cows (n=32 per group); the paper says 16 cows and 64 serum samples.",
     "PRIDE lists the experiment type as top-down; the protocol is bottom-up trypsin digestion.",
     "MS scan ranges are not annotated.",
-    "Supplementary files were read from the PMC open-access bucket after the Europe PMC supplementary endpoint failed and the publisher link refused access."
+    "Supplementary files were read from the PMC open-access bucket after the Europe PMC supplementary endpoint failed and the publisher link refused access.",
+    "The article and PRIDE list TMT sixplex on lysine, which the reagent labels, but the deposited Sequest HT search does not include it (only the recalibration node does), so comment[modification parameters] lists TMT6plex on the peptide N-terminus only.",
+    "The article names an NCBInr Bos taurus database; the deposited search workflow names UNIPROT_BOS_TAURUS.fasta. No SDRF column records the database."
   ],
   "uncertainties": [
     {
-      "column": "comment[modification parameters]",
-      "reason": "TMT6plex on K is declared and in the recalibration node but omitted from the main Sequest HT search",
-      "candidate_sources": [
-        "authors processing workflow",
-        "msf"
-      ]
-    },
-    {
       "column": "source name",
-      "reason": "channel assignment is inferred, not author-stated",
+      "reason": "Which sample is in which TMT channel is not stated; the draft assignment is reconstructed from measured abundances and matches Supplementary Table S3 closely but not exactly.",
       "candidate_sources": [
-        "authors labelling scheme"
+        "authors channel-to-sample sheet",
+        "deposited consensus result (.pdResult)"
       ]
     }
   ],
   "blockers": [
     {
-      "reason": "failed-review",
-      "detail": "The second independent review found one important point: comment[modification parameters] lists TMT6plex on lysine for all 77 rows although the deposited identification search does not include it (only the recalibration node does). A minor point: the limitations should say the article indicates the same cows were sampled at four time points and only the sample-to-cow link is unstated. The first review confirmed the channel map by recomputation.",
-      "unblock": "Drop the lysine TMT modification column (marking the conflict resolved in favour of the search file and noting the declared labelling), fix the limitation and pass a new independent review.",
-      "unblock_by": "curator"
+      "reason": "no-channel-map",
+      "detail": "No source states which sample is in which TMT channel. The assignment in the draft rests only on reporter-ion abundances recomputed from the deposited .msf and compared with Supplementary Table S3, and it does not reproduce the table exactly: for TMTsix1_cow at most 39 of 1420 values (2.7%) match to the printed precision and 600 (42%) agree within 1%. The .msf holds the processing workflow and reporter peak heights; the consensus workflow and protein quantification result (.pdResult) that produced Table S3 are not deposited, and the reporter signal-to-noise values are not in the tables used.",
+      "unblock": "A channel-to-sample sheet from the authors for the 13 TMT sets, or the deposited consensus result (.pdResult with its study definition and quantification settings) that reproduces Table S3.",
+      "unblock_by": "submitter",
+      "source_ids": [
+        "msf",
+        "supp",
+        "files"
+      ]
     }
-  ],
-  "blocked_note": [
-    "# PXD027551",
-    "",
-    "Reason: failed-review. The second independent review found one important point: comment[modification parameters] lists TMT6plex on lysine for all 77 rows although the deposited identification search does not include it (only the recalibration node does). A minor point: the limitations should say the article indicates the same cows were sampled at four time points and only the sample-to-cow link is unstated. The first review confirmed the channel map by recomputation.",
-    "",
-    "Unblock: Drop the lysine TMT modification column (marking the conflict resolved in favour of the search file and noting the declared labelling), fix the limitation and pass a new independent review.",
-    "",
-    "The draft SDRF, evidence manifest and provenance record (with the review verdicts) are included.",
-    ""
   ]
 }

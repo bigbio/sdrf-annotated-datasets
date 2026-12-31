@@ -25,7 +25,7 @@ JPOST = {"JPST000010": (0, "PXD000010"), "JPST000011": (3, "PXD000011"), "JPST00
 
 
 @pytest.fixture
-def web(monkeypatch):
+def web(monkeypatch, tmp_path):
     state = {"down": set(), "urls": []}
 
     def get(url, *, timeout):
@@ -48,6 +48,7 @@ def web(monkeypatch):
 
     monkeypatch.setattr(g, "_http_get", get)
     monkeypatch.setattr(g, "_load_previous_coverage", dict)
+    monkeypatch.setattr(g, "JPOST_LIST_PATH", tmp_path / "jpost_datasets.txt")
     return state
 
 
@@ -73,6 +74,27 @@ def test_an_unreachable_repository_keeps_the_last_counts(web, monkeypatch):
     web["down"] = {"jpostdb.org"}
     coverage = g.fetch_repository_coverage({"JPST000010"})
     assert (coverage["jpost_public"], coverage["jpost_annotated"]) == (5, 4)
+
+
+def test_the_jpost_list_is_saved_without_reprocessed_datasets(web):
+    g.fetch_repository_coverage(set())
+    assert g.JPOST_LIST_PATH.read_text(encoding="utf-8") == "PXD000010\nPXD000011\nPXD000012\n"
+
+
+def test_new_jpost_datasets_count_while_proteomecentral_is_down(web, monkeypatch):
+    g.fetch_repository_coverage({"PXD000010"})
+    monkeypatch.setattr(g, "_load_previous_coverage", lambda: {"jpost_public": 3, "jpost_annotated": 1})
+    web["down"] = {"proteomecentral"}
+    coverage = g.fetch_repository_coverage({"PXD000010", "PXD000012", "JPST000011", "PXD000001"})
+    assert (coverage["jpost_public"], coverage["jpost_annotated"]) == (3, 3)
+    assert g.JPOST_LIST_PATH.read_text(encoding="utf-8").split() == ["PXD000010", "PXD000011", "PXD000012"]
+
+
+def test_without_a_saved_list_the_last_jpost_count_stays(web, monkeypatch):
+    monkeypatch.setattr(g, "_load_previous_coverage", lambda: {"jpost_public": 3, "jpost_annotated": 1})
+    web["down"] = {"proteomecentral"}
+    coverage = g.fetch_repository_coverage({"PXD000010", "PXD000012"})
+    assert (coverage["jpost_public"], coverage["jpost_annotated"]) == (3, 1)
 
 
 def test_the_figure_has_a_jpost_panel(web, tmp_path, monkeypatch):

@@ -1,0 +1,1640 @@
+{
+  "schema_version": 1,
+  "artifact": "refined/PXD011168.sdrf.tsv",
+  "artifact_sha256": "00c8951b3394e9366d53fb75cae66510128ed5f908f06023530250f2474a0682",
+  "dataset": "PXD011168",
+  "sources": [
+    {
+      "id": "jpost-record",
+      "kind": "repository",
+      "location": "https://repository.jpostdb.org/xml/JPST000499.0.xml",
+      "sha256": "53af3ec59fd8e1f90bcd8d35e13141d774a01fe6dcad83dc40eb245e443c9826"
+    },
+    {
+      "id": "jpost-file-list",
+      "kind": "repository",
+      "location": "https://repository.jpostdb.org/xml/JPST000499.0.xml (file profiles) / https://storage.jpostdb.org/JPST000499/ listing",
+      "sha256": "55df7080918f3175a0072fe17d016cc156bc9c1e80e261d0772a4c423bfe2820"
+    },
+    {
+      "id": "jpost-profiles",
+      "kind": "repository",
+      "location": "evidence/jpost_profiles.tsv (106 per-file profiles of JPST000499)",
+      "sha256": "683eb2ccaf2b039c507cd459b2b5c3eac691dcf6c7e5ee0f20c53e5ea8b8867d"
+    },
+    {
+      "id": "raw-wiff-headers",
+      "kind": "raw-file",
+      "location": "https://storage.jpostdb.org/JPST000499/<file>.wiff (first 512 KiB of each of the 23 source-level .wiff files; header stream: Analyst TF 1.7 method, Eksigent nanoLC method, original acquisition path)"
+    },
+    {
+      "id": "paper-abstract",
+      "kind": "publication",
+      "location": "Kawashima Y, Ohara O. Anal Chem 2018;90(21):12334-12338, doi:10.1021/acs.analchem.8b03382, PMID:30350605 (abstract only; full text paywalled)",
+      "sha256": "6f2d5efb0a8280d4b6e040525788fdc3ed5bb5ba6ab140f7a4f6548e4c642019"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "ontology",
+      "location": "https://api.cellosaurus.org/cell-line/CVCL_6642?format=txt"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/api/ (PSI-MS, PRIDE, UBERON lookups); UNIMOD: https://www.unimod.org/obo/unimod.obo"
+    },
+    {
+      "id": "sdrf-spec",
+      "kind": "specification",
+      "location": "SDRF 2.0.0 templates: base/sample-metadata/ms-proteomics 2.0.0, human 1.1.0, cell-lines 1.1.0 (sdrf-pipelines 2.0.0)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sample-type",
+      "location": "characteristics[sample type] rows 1-53",
+      "value": "study sample",
+      "source_ids": [
+        "jpost-record",
+        "jpost-profiles"
+      ],
+      "evidence": "All 53 deposited runs are HEK293F sample injections. The deposit has no blank, wash or QC run and no standard: the 106 file-profile entries carry one sample (S0000001126 \"HEK293F cell\", whole proteome) and no fractionation or QC profile.",
+      "locators": {
+        "jpost-record": "sampleProcessingProtocol: \"Sample profile: title: HEK293F cell\" [106 file profiles]",
+        "jpost-profiles": "all 106 rows: sample S0000001126, fractionation \"Whole proteome analysis\""
+      },
+      "scope": {
+        "column": "characteristics[sample type]",
+        "all_rows": true,
+        "expected_rows": 53,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-53",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "jpost-record",
+        "cellosaurus"
+      ],
+      "evidence": "The record lists Homo sapiens (NEWT:9606) and the cell line is human.",
+      "locators": {
+        "jpost-record": "organisms: [{name: \"Homo sapiens (Human)\", accession: NEWT:9606}]",
+        "cellosaurus": "CVCL_6642, human cell line"
+      },
+      "scope": {
+        "column": "characteristics[organism]",
+        "all_rows": true,
+        "expected_rows": 53,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-53",
+      "value": "kidney",
+      "source_ids": [
+        "cellosaurus",
+        "jpost-record"
+      ],
+      "evidence": "Cellosaurus CVCL_6642 (HEK293-F) states the site of origin: \"Derived from site: In situ; Fetal kidney; UBERON=UBERON_0002113\", inherited from its parent HEK293 (CVCL_0045). The record's organismPart \"cell culture\" (BTO:0000214) is a growth format, not a tissue, and is not an organism part.",
+      "locators": {
+        "cellosaurus": "CC   Derived from site: In situ; Fetal kidney; UBERON=UBERON_0002113.",
+        "jpost-record": "organismParts: [{name: \"cell culture\", accession: BTO:0000214}]"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "cellosaurus",
+            "locator": "CC Derived from site",
+            "value": "Fetal kidney (UBERON:0002113)"
+          },
+          {
+            "source_id": "jpost-record",
+            "locator": "organismParts",
+            "value": "cell culture (BTO:0000214)"
+          }
+        ],
+        "chosen": "kidney",
+        "rejected": [
+          {
+            "source_id": "jpost-record",
+            "value": "cell culture (BTO:0000214)"
+          }
+        ],
+        "rule": "sample",
+        "status": "resolved",
+        "note": "For the organism part the sample order applies: the cell-line registry's site of origin outranks the archive's organismPart field, and \"cell culture\" is explicitly a forbidden value for this column (sdrf-tools rules)."
+      },
+      "scope": {
+        "column": "characteristics[organism part]",
+        "all_rows": true,
+        "expected_rows": 53,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate] rows 1-53",
+      "value": "1",
+      "source_ids": [
+        "jpost-profiles",
+        "raw-wiff-headers"
+      ],
+      "evidence": "No independent biological replication is documented: the deposit carries one sample profile (S0000001126) for all 106 files, and each condition (sample amount x gradient x column) exists as one acquisition series whose repeat injections are the _1/_2/_3 technical replicates. Each row is therefore the first (only) biological replicate of its sample.",
+      "locators": {
+        "jpost-profiles": "all rows: sample S0000001126",
+        "raw-wiff-headers": "original acquisition file names carry one instance per condition except the deliberate _1/_2/_3 repeats"
+      },
+      "scope": {
+        "column": "characteristics[biological replicate]",
+        "all_rows": true,
+        "expected_rows": 53,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "material-type",
+      "location": "characteristics[material type] rows 1-53",
+      "value": "cell line",
+      "source_ids": [
+        "cellosaurus",
+        "jpost-record"
+      ],
+      "evidence": "CVCL_6642 is a \"Transformed cell line\"; the record describes the material as cell culture.",
+      "locators": {
+        "cellosaurus": "CA   Transformed cell line",
+        "jpost-record": "sampleProcessingProtocol: tissue: cell culture"
+      },
+      "scope": {
+        "column": "characteristics[material type]",
+        "all_rows": true,
+        "expected_rows": 53,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-53",
+      "value": "female",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Cellosaurus gives SX Female for CVCL_6642 (and for its parent CVCL_0045).",
+      "locators": {
+        "cellosaurus": "SX   Female"
+      },
+      "scope": {
+        "column": "characteristics[sex]",
+        "all_rows": true,
+        "expected_rows": 53,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cell-line",
+      "location": "characteristics[cell line] rows 1-53",
+      "value": "HEK293-F",
+      "source_ids": [
+        "cellosaurus",
+        "jpost-record"
+      ],
+      "evidence": "The deposit names the material \"HEK293F cell\"; Cellosaurus CVCL_6642 has the primary name HEK293-F.",
+      "locators": {
+        "cellosaurus": "ID   HEK293-F",
+        "jpost-record": "sampleProcessingProtocol: title: HEK293F cell"
+      },
+      "scope": {
+        "column": "characteristics[cell line]",
+        "all_rows": true,
+        "expected_rows": 53,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cellosaurus-accession",
+      "location": "characteristics[cellosaurus accession] rows 1-53",
+      "value": "CVCL_6642",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Accession of the HEK293-F entry.",
+      "locators": {
+        "cellosaurus": "AC   CVCL_6642"
+      },
+      "scope": {
+        "column": "characteristics[cellosaurus accession]",
+        "all_rows": true,
+        "expected_rows": 53,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cellosaurus-name",
+      "location": "characteristics[cellosaurus name] rows 1-53",
+      "value": "HEK293-F",
+      "source_ids": [
+        "cellosaurus"
+      ],
+      "evidence": "Primary name under CVCL_6642 (the deposit's spelling \"HEK293F\" is a synonym).",
+      "locators": {
+        "cellosaurus": "ID   HEK293-F"
+      },
+      "scope": {
+        "column": "characteristics[cellosaurus name]",
+        "all_rows": true,
+        "expected_rows": 53,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "lc-gradient-120",
+      "location": "characteristics[LC gradient time] rows 1, 3, 5-13, 32-41, 43, 45-53",
+      "value": "120 min",
+      "source_ids": [
+        "raw-wiff-headers",
+        "jpost-file-list"
+      ],
+      "evidence": "The Eksigent nanoLC method recorded in the .wiff header is 120 min for these runs (T120 inside the method name), and the acquisition method of the same file also carries T120; both agree with the deposited file name.",
+      "locators": {
+        "raw-wiff-headers": "header of each listed .wiff: NanoLC\\settings\\method\\0DI_Ag_T120_S10uL_Q7o5uL_FR250*.ini and ...T120...dam",
+        "jpost-file-list": "file names HEK_*_T120_*.wiff"
+      },
+      "scope": {
+        "column": "characteristics[LC gradient time]",
+        "runs": [
+          {
+            "data_file": "HEK_1000cells_T120_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_100cells_T120_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_npC30_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_npC30_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_npC30_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_pC18_A_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_pC18_A_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_pC18_A_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_pC18_B_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_pC18_B_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_pC18_B_3.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_npC30_1.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_npC30_2.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_npC30_3.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_A_1.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_A_2.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_A_3.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_B_1.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_B_2.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_B_3.wiff"
+          },
+          {
+            "data_file": "HEK_250cells_T120_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_500cells_T120_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_npC30_1.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_npC30_2.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_npC30_3.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_A_1.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_A_2.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_A_3.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_B_1.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_B_2.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_B_3.wiff"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "lc-gradient-180",
+      "location": "characteristics[LC gradient time] rows 14-22",
+      "value": "180 min",
+      "source_ids": [
+        "raw-wiff-headers",
+        "jpost-file-list"
+      ],
+      "evidence": "The Eksigent nanoLC method recorded in the .wiff header is 180 min for these runs (T180 inside the method name), and the acquisition method of the same file also carries T180; both agree with the deposited file name.",
+      "locators": {
+        "raw-wiff-headers": "header of each listed .wiff: NanoLC\\settings\\method\\0DI_Ag_T180_S10uL_Q7o5uL_FR250*.ini and ...T180...dam",
+        "jpost-file-list": "file names HEK_*_T180_*.wiff"
+      },
+      "scope": {
+        "column": "characteristics[LC gradient time]",
+        "runs": [
+          {
+            "data_file": "HEK_100ng_T180_npC30_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_npC30_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_npC30_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_A_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_A_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_A_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_B_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_B_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_B_3.wiff"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "lc-gradient-240",
+      "location": "characteristics[LC gradient time] rows 2, 4, 23-31, 42, 44",
+      "value": "240 min",
+      "source_ids": [
+        "raw-wiff-headers",
+        "jpost-file-list"
+      ],
+      "evidence": "The Eksigent nanoLC method recorded in the .wiff header is 240 min for these runs (T240 inside the method name), and the acquisition method of the same file also carries T240; both agree with the deposited file name.",
+      "locators": {
+        "raw-wiff-headers": "header of each listed .wiff: NanoLC\\settings\\method\\0DI_Ag_T240_S10uL_Q7o5uL_FR250*.ini and ...T240...dam",
+        "jpost-file-list": "file names HEK_*_T240_*.wiff"
+      },
+      "scope": {
+        "column": "characteristics[LC gradient time]",
+        "runs": [
+          {
+            "data_file": "HEK_1000cells_T240_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_100cells_T240_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_npC30_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_npC30_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_npC30_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_A_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_A_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_A_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_B_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_B_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_B_3.wiff"
+          },
+          {
+            "data_file": "HEK_250cells_T240_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_500cells_T240_npC30.wiff"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "column-nonporous-C30",
+      "location": "characteristics[chromatography column] rows 1-7, 14-16, 23-25, 32-34, 41-47",
+      "value": "nonporous C30",
+      "source_ids": [
+        "raw-wiff-headers",
+        "jpost-file-list"
+      ],
+      "evidence": "The LC method of these runs is the nonporous-C30 method (file name ..._FR250_NPC30.ini), and the acquisition folder / original file name carry NPC30.",
+      "locators": {
+        "raw-wiff-headers": "header of each listed .wiff: C:\\Program Files\\Eksigent NanoLC\\settings\\method\\0DI_Ag_T*_S10uL_Q7o5uL_FR250_NPC30.ini; original name 1xxxx*_NPC30.wiff",
+        "jpost-file-list": "file names HEK_*_npC30*.wiff vs HEK_*_pC18_*.wiff"
+      },
+      "scope": {
+        "column": "characteristics[chromatography column]",
+        "runs": [
+          {
+            "data_file": "HEK_1000cells_T120_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_1000cells_T240_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_100cells_T120_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_100cells_T240_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_npC30_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_npC30_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_npC30_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_npC30_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_npC30_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_npC30_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_npC30_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_npC30_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_npC30_3.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_npC30_1.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_npC30_2.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_npC30_3.wiff"
+          },
+          {
+            "data_file": "HEK_250cells_T120_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_250cells_T240_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_500cells_T120_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_500cells_T240_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_npC30_1.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_npC30_2.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_npC30_3.wiff"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "column-porous-C18-A",
+      "location": "characteristics[chromatography column] rows 8-10, 17-19, 26-28, 35-37, 48-50",
+      "value": "porous C18 (A)",
+      "source_ids": [
+        "raw-wiff-headers",
+        "jpost-file-list"
+      ],
+      "evidence": "These runs use the porous-C18 LC method (file name ..._FR250.ini, no NPC30 suffix) and come from the acquisition folder 160902_PC18_Thermo with original names *_PC18t.wiff.",
+      "locators": {
+        "raw-wiff-headers": "header of each listed .wiff: ...\\FR250.ini; D:\\Analyst Data\\Projects\\yKawashima\\Data\\160902_PC18_Thermo\\...PC18t.wiff",
+        "jpost-file-list": "file names HEK_*_npC30*.wiff vs HEK_*_pC18_*.wiff"
+      },
+      "scope": {
+        "column": "characteristics[chromatography column]",
+        "runs": [
+          {
+            "data_file": "HEK_100ng_T120_pC18_A_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_pC18_A_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_pC18_A_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_A_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_A_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_A_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_A_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_A_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_A_3.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_A_1.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_A_2.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_A_3.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_A_1.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_A_2.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_A_3.wiff"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "column-porous-C18-B",
+      "location": "characteristics[chromatography column] rows 11-13, 20-22, 29-31, 38-40, 51-53",
+      "value": "porous C18 (B)",
+      "source_ids": [
+        "raw-wiff-headers",
+        "jpost-file-list"
+      ],
+      "evidence": "These runs use the same porous-C18 LC method as group A (file name ..._FR250.ini) but come from a different acquisition folder, 160914_PC18_Dr, with original names *_PC18.wiff / *_PC18d_*.wiff. The A/B split is the deposit's own grouping: the raw header does not distinguish the two C18 columns further.",
+      "locators": {
+        "raw-wiff-headers": "header of each listed .wiff: ...\\FR250.ini; D:\\Analyst Data\\Projects\\yKawashima\\Data\\160914_PC18_Dr\\...PC18*.wiff",
+        "jpost-file-list": "file names HEK_*_npC30*.wiff vs HEK_*_pC18_*.wiff"
+      },
+      "scope": {
+        "column": "characteristics[chromatography column]",
+        "runs": [
+          {
+            "data_file": "HEK_100ng_T120_pC18_B_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_pC18_B_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_pC18_B_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_B_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_B_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_B_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_B_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_B_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_B_3.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_B_1.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_B_2.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_B_3.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_B_1.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_B_2.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_B_3.wiff"
+          }
+        ],
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "amount-1000-cells",
+      "location": "characteristics[sample amount] rows 1-2",
+      "value": "1000 cells",
+      "source_ids": [
+        "raw-wiff-headers",
+        "jpost-file-list",
+        "paper-abstract"
+      ],
+      "evidence": "The amount is the one encoded in the deposited file name and in the original acquisition name, and it is consistent with the injection volume of the acquisition method (autosampler method 5uL): the cell-count runs use the 5 uL autosampler method, 100 ng the 1 uL method and 50/10 ng the 2.5 uL method, i.e. the loaded amount is the same series of concentrations x volumes. The abstract states the study analysed microscale samples down to hundreds of cells and nanogram amounts.",
+      "locators": {
+        "raw-wiff-headers": "header of each listed .wiff: EKAS3\\0DI_5uL.AS3 and original name containing the amount",
+        "jpost-file-list": "file name HEK_1000cells_*.wiff",
+        "paper-abstract": "manuscript.txt"
+      },
+      "scope": {
+        "column": "characteristics[sample amount]",
+        "runs": [
+          {
+            "data_file": "HEK_1000cells_T120_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_1000cells_T240_npC30.wiff"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "amount-500-cells",
+      "location": "characteristics[sample amount] rows 43-44",
+      "value": "500 cells",
+      "source_ids": [
+        "raw-wiff-headers",
+        "jpost-file-list",
+        "paper-abstract"
+      ],
+      "evidence": "The amount is the one encoded in the deposited file name and in the original acquisition name, and it is consistent with the injection volume of the acquisition method (autosampler method 5uL): the cell-count runs use the 5 uL autosampler method, 100 ng the 1 uL method and 50/10 ng the 2.5 uL method, i.e. the loaded amount is the same series of concentrations x volumes. The abstract states the study analysed microscale samples down to hundreds of cells and nanogram amounts.",
+      "locators": {
+        "raw-wiff-headers": "header of each listed .wiff: EKAS3\\0DI_5uL.AS3 and original name containing the amount",
+        "jpost-file-list": "file name HEK_500cells_*.wiff",
+        "paper-abstract": "manuscript.txt"
+      },
+      "scope": {
+        "column": "characteristics[sample amount]",
+        "runs": [
+          {
+            "data_file": "HEK_500cells_T120_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_500cells_T240_npC30.wiff"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "amount-250-cells",
+      "location": "characteristics[sample amount] rows 41-42",
+      "value": "250 cells",
+      "source_ids": [
+        "raw-wiff-headers",
+        "jpost-file-list",
+        "paper-abstract"
+      ],
+      "evidence": "The amount is the one encoded in the deposited file name and in the original acquisition name, and it is consistent with the injection volume of the acquisition method (autosampler method 5uL): the cell-count runs use the 5 uL autosampler method, 100 ng the 1 uL method and 50/10 ng the 2.5 uL method, i.e. the loaded amount is the same series of concentrations x volumes. The abstract states the study analysed microscale samples down to hundreds of cells and nanogram amounts.",
+      "locators": {
+        "raw-wiff-headers": "header of each listed .wiff: EKAS3\\0DI_5uL.AS3 and original name containing the amount",
+        "jpost-file-list": "file name HEK_250cells_*.wiff",
+        "paper-abstract": "manuscript.txt"
+      },
+      "scope": {
+        "column": "characteristics[sample amount]",
+        "runs": [
+          {
+            "data_file": "HEK_250cells_T120_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_250cells_T240_npC30.wiff"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "amount-100-cells",
+      "location": "characteristics[sample amount] rows 3-4",
+      "value": "100 cells",
+      "source_ids": [
+        "raw-wiff-headers",
+        "jpost-file-list",
+        "paper-abstract"
+      ],
+      "evidence": "The amount is the one encoded in the deposited file name and in the original acquisition name, and it is consistent with the injection volume of the acquisition method (autosampler method 5uL): the cell-count runs use the 5 uL autosampler method, 100 ng the 1 uL method and 50/10 ng the 2.5 uL method, i.e. the loaded amount is the same series of concentrations x volumes. The abstract states the study analysed microscale samples down to hundreds of cells and nanogram amounts.",
+      "locators": {
+        "raw-wiff-headers": "header of each listed .wiff: EKAS3\\0DI_5uL.AS3 and original name containing the amount",
+        "jpost-file-list": "file name HEK_100cells_*.wiff",
+        "paper-abstract": "manuscript.txt"
+      },
+      "scope": {
+        "column": "characteristics[sample amount]",
+        "runs": [
+          {
+            "data_file": "HEK_100cells_T120_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_100cells_T240_npC30.wiff"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "amount-100-ng",
+      "location": "characteristics[sample amount] rows 5-31",
+      "value": "100 ng",
+      "source_ids": [
+        "raw-wiff-headers",
+        "jpost-file-list",
+        "paper-abstract"
+      ],
+      "evidence": "The amount is the one encoded in the deposited file name and in the original acquisition name, and it is consistent with the injection volume of the acquisition method (autosampler method 1uL): the cell-count runs use the 5 uL autosampler method, 100 ng the 1 uL method and 50/10 ng the 2.5 uL method, i.e. the loaded amount is the same series of concentrations x volumes. The abstract states the study analysed microscale samples down to hundreds of cells and nanogram amounts.",
+      "locators": {
+        "raw-wiff-headers": "header of each listed .wiff: EKAS3\\0DI_1uL.AS3 and original name containing the amount",
+        "jpost-file-list": "file name HEK_100ng_*.wiff",
+        "paper-abstract": "manuscript.txt"
+      },
+      "scope": {
+        "column": "characteristics[sample amount]",
+        "runs": [
+          {
+            "data_file": "HEK_100ng_T120_npC30_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_npC30_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_npC30_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_pC18_A_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_pC18_A_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_pC18_A_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_pC18_B_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_pC18_B_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_pC18_B_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_npC30_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_npC30_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_npC30_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_A_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_A_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_A_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_B_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_B_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_B_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_npC30_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_npC30_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_npC30_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_A_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_A_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_A_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_B_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_B_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_B_3.wiff"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "amount-50-ng",
+      "location": "characteristics[sample amount] rows 45-53",
+      "value": "50 ng",
+      "source_ids": [
+        "raw-wiff-headers",
+        "jpost-file-list",
+        "paper-abstract"
+      ],
+      "evidence": "The amount is the one encoded in the deposited file name and in the original acquisition name, and it is consistent with the injection volume of the acquisition method (autosampler method 2o5uL): the cell-count runs use the 5 uL autosampler method, 100 ng the 1 uL method and 50/10 ng the 2.5 uL method, i.e. the loaded amount is the same series of concentrations x volumes. The abstract states the study analysed microscale samples down to hundreds of cells and nanogram amounts.",
+      "locators": {
+        "raw-wiff-headers": "header of each listed .wiff: EKAS3\\0DI_2o5uL.AS3 and original name containing the amount",
+        "jpost-file-list": "file name HEK_50ng_*.wiff",
+        "paper-abstract": "manuscript.txt"
+      },
+      "scope": {
+        "column": "characteristics[sample amount]",
+        "runs": [
+          {
+            "data_file": "HEK_50ng_T120_npC30_1.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_npC30_2.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_npC30_3.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_A_1.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_A_2.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_A_3.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_B_1.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_B_2.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_B_3.wiff"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "amount-10-ng",
+      "location": "characteristics[sample amount] rows 32-40",
+      "value": "10 ng",
+      "source_ids": [
+        "raw-wiff-headers",
+        "jpost-file-list",
+        "paper-abstract"
+      ],
+      "evidence": "The amount is the one encoded in the deposited file name and in the original acquisition name, and it is consistent with the injection volume of the acquisition method (autosampler method 2o5uL): the cell-count runs use the 5 uL autosampler method, 100 ng the 1 uL method and 50/10 ng the 2.5 uL method, i.e. the loaded amount is the same series of concentrations x volumes. The abstract states the study analysed microscale samples down to hundreds of cells and nanogram amounts.",
+      "locators": {
+        "raw-wiff-headers": "header of each listed .wiff: EKAS3\\0DI_2o5uL.AS3 and original name containing the amount",
+        "jpost-file-list": "file name HEK_10ng_*.wiff",
+        "paper-abstract": "manuscript.txt"
+      },
+      "scope": {
+        "column": "characteristics[sample amount]",
+        "runs": [
+          {
+            "data_file": "HEK_10ng_T120_npC30_1.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_npC30_2.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_npC30_3.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_A_1.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_A_2.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_A_3.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_B_1.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_B_2.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_B_3.wiff"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "tech-rep-1",
+      "location": "comment[technical replicate] rows 1-5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38, 41-45, 48, 51",
+      "value": "1",
+      "source_ids": [
+        "jpost-file-list"
+      ],
+      "evidence": "Single-injection samples carry technical replicate 1 (their only injection); the first injection of each triplicate series also carries 1.",
+      "locators": {
+        "jpost-file-list": "file names HEK_*_1/_2/_3.wiff"
+      },
+      "scope": {
+        "column": "comment[technical replicate]",
+        "runs": [
+          {
+            "data_file": "HEK_1000cells_T120_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_1000cells_T240_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_100cells_T120_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_100cells_T240_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_npC30_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_pC18_A_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_pC18_B_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_npC30_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_A_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_B_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_npC30_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_A_1.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_B_1.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_npC30_1.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_A_1.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_B_1.wiff"
+          },
+          {
+            "data_file": "HEK_250cells_T120_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_250cells_T240_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_500cells_T120_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_500cells_T240_npC30.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_npC30_1.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_A_1.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_B_1.wiff"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "tech-rep-2",
+      "location": "comment[technical replicate] rows 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 46, 49, 52",
+      "value": "2",
+      "source_ids": [
+        "jpost-file-list"
+      ],
+      "evidence": "The three injections of each of the seven samples measured in triplicate are named _1/_2/_3; they are repeat injections of one sample, so they are technical replicates.",
+      "locators": {
+        "jpost-file-list": "file names HEK_*_1/_2/_3.wiff"
+      },
+      "scope": {
+        "column": "comment[technical replicate]",
+        "runs": [
+          {
+            "data_file": "HEK_100ng_T120_npC30_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_pC18_A_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_pC18_B_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_npC30_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_A_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_B_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_npC30_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_A_2.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_B_2.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_npC30_2.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_A_2.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_B_2.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_npC30_2.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_A_2.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_B_2.wiff"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "tech-rep-3",
+      "location": "comment[technical replicate] rows 7, 10, 13, 16, 19, 22, 25, 28, 31, 34, 37, 40, 47, 50, 53",
+      "value": "3",
+      "source_ids": [
+        "jpost-file-list"
+      ],
+      "evidence": "The three injections of each of the seven samples measured in triplicate are named _1/_2/_3; they are repeat injections of one sample, so they are technical replicates.",
+      "locators": {
+        "jpost-file-list": "file names HEK_*_1/_2/_3.wiff"
+      },
+      "scope": {
+        "column": "comment[technical replicate]",
+        "runs": [
+          {
+            "data_file": "HEK_100ng_T120_npC30_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_pC18_A_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T120_pC18_B_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_npC30_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_A_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T180_pC18_B_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_npC30_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_A_3.wiff"
+          },
+          {
+            "data_file": "HEK_100ng_T240_pC18_B_3.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_npC30_3.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_A_3.wiff"
+          },
+          {
+            "data_file": "HEK_10ng_T120_pC18_B_3.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_npC30_3.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_A_3.wiff"
+          },
+          {
+            "data_file": "HEK_50ng_T120_pC18_B_3.wiff"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "assay-name",
+      "location": "assay name rows 1-53",
+      "value": "one assay per data file, named after the file stem",
+      "source_ids": [
+        "sdrf-spec",
+        "jpost-file-list"
+      ],
+      "evidence": "Each .wiff is one acquisition (one sample, one label), so one assay per file. assay name is set to the file stem as sdrf-tools build derives it.",
+      "locators": {
+        "sdrf-spec": "ms-proteomics 2.0.0: assay name identifies the run"
+      }
+    },
+    {
+      "id": "technology-type",
+      "location": "technology type rows 1-53",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "sdrf-spec",
+        "jpost-record"
+      ],
+      "evidence": "The deposit is a bottom-up DDA nanoLC-MS/MS proteomics experiment (MS profile in the record).",
+      "locators": {
+        "jpost-record": "dataProcessingProtocol: \"MS profile: title: DDA by TripleTOF 5600+\""
+      }
+    },
+    {
+      "id": "data-file",
+      "location": "comment[data file] rows 1-53",
+      "value": "the 53 deposited .wiff file names",
+      "source_ids": [
+        "jpost-file-list"
+      ],
+      "evidence": "Every .wiff in the deposit is annotated with its own row and its exact stored name; the 53 .wiff.scan companions and the ProteinPilot .group files are not data files.",
+      "locators": {
+        "jpost-file-list": "evidence/files.json: 53 .wiff run files"
+      }
+    },
+    {
+      "id": "sdrf-version",
+      "location": "comment[sdrf version] rows 1-53",
+      "value": "v2.0.0",
+      "source_ids": [
+        "sdrf-spec"
+      ],
+      "evidence": "Written to the 2.0.0 specification by sdrf-tools build (the baseline was already 2.0.0).",
+      "locators": {
+        "sdrf-spec": "SDRF 2.0.0"
+      }
+    },
+    {
+      "id": "sdrf-template",
+      "location": "comment[sdrf template] rows 1-53",
+      "value": "NT=ms-proteomics;VV=v2.0.0 + NT=human;VV=v1.1.0 + NT=cell-lines;VV=v1.1.0",
+      "source_ids": [
+        "sdrf-spec"
+      ],
+      "evidence": "Cell-line sample of a human organism measured by DDA MS/MS: ms-proteomics 2.0.0 with the human 1.1.0 and cell-lines 1.1.0 extensions.",
+      "locators": {
+        "sdrf-spec": "template registry (sdrf-pipelines 2.0.0)"
+      }
+    },
+    {
+      "id": "annotation-tool",
+      "location": "comment[sdrf annotation tool] rows 1-53",
+      "value": "NT=sdrf-tools;VV=v0.1.0",
+      "source_ids": [
+        "sdrf-spec"
+      ],
+      "evidence": "The table was written by sdrf-tools v0.1.0 (build) from evidence-based input tables.",
+      "locators": {
+        "sdrf-spec": "sdrf-tools 0.1.0"
+      }
+    },
+    {
+      "id": "acquisition-method",
+      "location": "comment[proteomics data acquisition method] rows 1-53",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "jpost-record",
+        "ols"
+      ],
+      "evidence": "The record's MS profile states DDA (\"acquisition: DDA-high res.\"), and the acquisition method is an information-dependent (IDA) TripleTOF method. PRIDE:0000627 is \"Data-dependent acquisition\".",
+      "locators": {
+        "jpost-record": "dataProcessingProtocol: acquisition: DDA-high res.",
+        "ols": "PRIDE:0000627 = Data-dependent acquisition"
+      },
+      "scope": {
+        "column": "comment[proteomics data acquisition method]",
+        "all_rows": true,
+        "expected_rows": 53,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-53",
+      "value": "NT=TripleTOF 5600+;AC=MS:1002584",
+      "source_ids": [
+        "jpost-record",
+        "raw-wiff-headers",
+        "ols"
+      ],
+      "evidence": "The submitter's own MS profile names \"TripleTOF 5600+\", while the record's structured instrument field says \"TripleTOF 5600\" (MS:1000932). The raw headers name the instrument TT5600 / computer TT5600-PC, a configuration name that both models use, so they do not arbitrate. Acquisition columns follow raw file > paper > archive protocol prose > archive structured field, and the record's prose protocol says 5600+.",
+      "locators": {
+        "jpost-record": "dataProcessingProtocol: \"MS profile: title: DDA by TripleTOF 5600+\"; instruments: [{name: TripleTOF 5600, accession: MS:1000932}]",
+        "raw-wiff-headers": "each header: \"Computer:  TT5600-PC\", device token TT5600",
+        "ols": "MS:1002584 = TripleTOF 5600+; MS:1000932 = TripleTOF 5600"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "jpost-record",
+            "locator": "dataProcessingProtocol MS profile title",
+            "value": "TripleTOF 5600+"
+          },
+          {
+            "source_id": "jpost-record",
+            "locator": "instruments[]",
+            "value": "TripleTOF 5600 (MS:1000932)"
+          },
+          {
+            "source_id": "raw-wiff-headers",
+            "locator": "Computer: TT5600-PC",
+            "value": "TT5600"
+          }
+        ],
+        "chosen": "NT=TripleTOF 5600+;AC=MS:1002584",
+        "rejected": [
+          {
+            "source_id": "jpost-record",
+            "value": "TripleTOF 5600 (MS:1000932)"
+          },
+          {
+            "source_id": "raw-wiff-headers",
+            "value": "TT5600"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The instrument configuration name TT5600 in the raw header is used by both the 5600 and the 5600+ (same Analyst TF 1.7 platform), so it neither confirms nor contradicts. The archive prose (submitter-written protocol) outranks the archive structured dropdown, which carries the coarser default model. If a reader has the instrument serial, the 5600+ label should be re-checked."
+      },
+      "scope": {
+        "column": "comment[instrument]",
+        "all_rows": true,
+        "expected_rows": 53,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cleavage-trypsin",
+      "location": "comment[cleavage agent details] rows 1-53",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "jpost-record",
+        "ols"
+      ],
+      "evidence": "The digest is a Lys-C/Trypsin mix: the record's digest profile says \"Lys-C/Trypsin mix\" and its search enzyme is Trypsin/P, so trypsin is one of the two cleavage agents.",
+      "locators": {
+        "jpost-record": "sampleProcessingProtocol: \"Digested with Trypsin/P. Digest profile: title: Lys-C/Trypsin mix\"",
+        "ols": "MS:1001251 = Trypsin"
+      },
+      "scope": {
+        "column": "comment[cleavage agent details]",
+        "all_rows": true,
+        "expected_rows": 53,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "cleavage-lys-c",
+      "location": "comment[cleavage agent details] rows 1-53",
+      "value": "NT=Lys-C;AC=MS:1001309",
+      "source_ids": [
+        "jpost-record",
+        "ols"
+      ],
+      "evidence": "The same digest profile names the Lys-C/Trypsin mix; Lys-C is the second cleavage agent, recorded in its own repeated column occurrence.",
+      "locators": {
+        "jpost-record": "sampleProcessingProtocol: \"Digested with Trypsin/P. Digest profile: title: Lys-C/Trypsin mix\"",
+        "ols": "MS:1001309 = Lys-C"
+      },
+      "scope": {
+        "column": "comment[cleavage agent details]",
+        "all_rows": true,
+        "expected_rows": 53,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "label",
+      "location": "comment[label] rows 1-53",
+      "value": "label free sample",
+      "source_ids": [
+        "jpost-record",
+        "raw-wiff-headers"
+      ],
+      "evidence": "The record's MS profile has plex \"-\" and no quantification method, and the raw files are plain DDA acquisitions with no isobaric labels or SILAC states (one row per file).",
+      "locators": {
+        "jpost-record": "dataProcessingProtocol: plex: -; quantificationMethods: []",
+        "raw-wiff-headers": "no reporter/SILAC channels in the header"
+      }
+    },
+    {
+      "id": "fraction",
+      "location": "comment[fraction identifier] rows 1-53",
+      "value": "1",
+      "source_ids": [
+        "jpost-profiles",
+        "jpost-file-list"
+      ],
+      "evidence": "No fractionation: one unfractionated injection per file (fractionation profile \"Whole proteome analysis\").",
+      "locators": {
+        "jpost-profiles": "fractionation profile: Whole proteome analysis",
+        "jpost-file-list": "one .wiff per run, no fraction suffix"
+      },
+      "scope": {
+        "column": "comment[fraction identifier]",
+        "all_rows": true,
+        "expected_rows": 53,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "dissociation-method",
+      "location": "comment[dissociation method] rows 1-53",
+      "value": "NT=collision-induced dissociation;AC=MS:1000133",
+      "source_ids": [
+        "raw-wiff-headers",
+        "ols"
+      ],
+      "evidence": "The acquisition method of every run is named XXXX0DI_Ag_T*_S10uL_FR250_AS*uL_rCID_400-1200_CES5.dam; rCID is the rolling collision-energy CID mode of the TripleTOF, so the MS/MS dissociation method is CID.",
+      "locators": {
+        "raw-wiff-headers": "each header: ...\\Acquisition Methods\\XXXX0DI_Ag_T*_..._rCID_400-1200_CES5.dam",
+        "ols": "MS:1000133 = collision-induced dissociation"
+      },
+      "scope": {
+        "column": "comment[dissociation method]",
+        "all_rows": true,
+        "expected_rows": 53,
+        "basis": "inferred"
+      }
+    },
+    {
+      "id": "mod-carbamidomethyl",
+      "location": "comment[modification parameters] rows 1-53",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "jpost-record",
+        "ols"
+      ],
+      "evidence": "The record's digest profile gives fixed Carbamidomethyl (C) and variable Oxidation (M).",
+      "locators": {
+        "jpost-record": "sampleProcessingProtocol: fixed: Carbamidomethyl (C); variable: Oxidation (M)",
+        "ols": "UNIMOD:4 in UNIMOD"
+      },
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 53,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "mod-oxidation",
+      "location": "comment[modification parameters] rows 1-53",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "jpost-record",
+        "ols"
+      ],
+      "evidence": "The record's digest profile gives fixed Carbamidomethyl (C) and variable Oxidation (M).",
+      "locators": {
+        "jpost-record": "sampleProcessingProtocol: fixed: Carbamidomethyl (C); variable: Oxidation (M)",
+        "ols": "UNIMOD:35 in UNIMOD"
+      },
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 53,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "factor-LC-gradient-time",
+      "location": "factor value[LC gradient time] rows 1-53",
+      "value": "120 min; 240 min; 180 min",
+      "source_ids": [
+        "paper-abstract",
+        "raw-wiff-headers",
+        "jpost-record"
+      ],
+      "evidence": "The study compares LC gradient time: the abstract reports the C30 nonporous column against a porous C18 column and microscale sample amounts, and the deposit varies LC gradient time across the runs (120/180/240 min gradients). Each row's factor value repeats its characteristics value.",
+      "locators": {
+        "paper-abstract": "manuscript.txt (abstract)",
+        "jpost-record": "projectDescription and keywords",
+        "raw-wiff-headers": "per-run method and original name"
+      }
+    },
+    {
+      "id": "factor-chromatography-column",
+      "location": "factor value[chromatography column] rows 1-53",
+      "value": "nonporous C30; porous C18 (A); porous C18 (B)",
+      "source_ids": [
+        "paper-abstract",
+        "raw-wiff-headers",
+        "jpost-record"
+      ],
+      "evidence": "The study compares chromatography column: the abstract reports the C30 nonporous column against a porous C18 column and microscale sample amounts, and the deposit varies chromatography column across the runs. Each row's factor value repeats its characteristics value.",
+      "locators": {
+        "paper-abstract": "manuscript.txt (abstract)",
+        "jpost-record": "projectDescription and keywords",
+        "raw-wiff-headers": "per-run method and original name"
+      }
+    },
+    {
+      "id": "factor-sample-amount",
+      "location": "factor value[sample amount] rows 1-53",
+      "value": "1000 cells; 100 cells; 100 ng; 10 ng; 250 cells; 500 cells; 50 ng",
+      "source_ids": [
+        "paper-abstract",
+        "raw-wiff-headers",
+        "jpost-record"
+      ],
+      "evidence": "The study compares sample amount: the abstract reports the C30 nonporous column against a porous C18 column and microscale sample amounts, and the deposit varies sample amount across the runs. Each row's factor value repeats its characteristics value.",
+      "locators": {
+        "paper-abstract": "manuscript.txt (abstract)",
+        "jpost-record": "projectDescription and keywords",
+        "raw-wiff-headers": "per-run method and original name"
+      }
+    }
+  ],
+  "limitations": [
+    "parse_sdrf convert-openms -t2 cannot build an OpenMS/quantms configuration from this SDRF: it needs comment[precursor mass tolerance], which is not available because the deposit has no search-parameter file (the baseline fails the same way). A reanalysis must supply the ProteinPilot tolerance explicitly.",
+    "Full text of the paper (Anal Chem 2018, doi:10.1021/acs.analchem.8b03382, PMID 30350605) is closed access and not in Europe PMC; only the abstract was read. Values the methods section would settle (culture medium, passage number, sample storage temperature, injection/loading details, search parameters) stay not available.",
+    "The deposit has no search-parameter file. The ProteinPilot results are .group files (0.2-2.9 GB, proprietary binary whose strings are obfuscated), so comment[precursor mass tolerance] and comment[fragment mass tolerance] are not available; the .dam method name records \"400-1200\" and \"CES5\" but I did not write them as scan range or collision energy because no source states which parameter they are.",
+    "characteristics[cell type], characteristics[ancestry category] and characteristics[individual] are omitted instead of filled with reserved words: Cellosaurus gives no cell type, ancestry or donor individual for CVCL_6642 beyond \"Derived from site: Fetal kidney\" and \"AG Fetus\". characteristics[age] is therefore not available too: the only age statement is the developmental stage \"Fetus\", which has no {number}{unit} form.",
+    "characteristics[disease] is not available. Cellosaurus records no disease for CVCL_6642 and the archive record lists none, but this is an absence of annotation, not a statement that the donor was healthy, so \"normal\" was not written.",
+    "The A/B split of the two porous C18 columns rests on the deposit's own acquisition folders (160902_PC18_Thermo vs 160914_PC18_Dr) and original file names (*_PC18t vs *_PC18/*_PC18d); the LC method and acquisition method are identical for both, and no source names the two columns.",
+    "53 .wiff.scan companions belong to the .wiff files; nothing in the deposit documents them as separate acquisitions, so they are not annotated as runs."
+  ],
+  "unavailable": [
+    {
+      "location": "https://pubs.acs.org/doi/10.1021/acs.analchem.8b03382 and its Supporting Information",
+      "reason": "paywall",
+      "http_status": 403,
+      "attempts": 2,
+      "columns": [
+        "characteristics[culture medium]",
+        "characteristics[passage number]",
+        "characteristics[sample storage temperature]",
+        "comment[precursor mass tolerance]",
+        "comment[fragment mass tolerance]"
+      ],
+      "fallback": "paper-abstract",
+      "note": "pubs.acs.org returned 403 to both the article and the SI on 2 attempts."
+    },
+    {
+      "location": "Europe PMC fullTextXML (search for PMID 30350605 / doi:10.1021/acs.analchem.8b03382)",
+      "reason": "not-found",
+      "http_status": 200,
+      "attempts": 2,
+      "columns": [
+        "characteristics[culture medium]",
+        "comment[precursor mass tolerance]"
+      ],
+      "fallback": "paper-abstract",
+      "note": "The Europe PMC accession query returned 0 results: the paper has no PMCID."
+    },
+    {
+      "location": "sdrf-tools curated PXD011168",
+      "reason": "other",
+      "attempts": 1,
+      "columns": [],
+      "fallback": "jpost-record",
+      "note": "The command failed with \"GitHub truncated the bigbio/sdrf-annotated-datasets listing\", so no community SDRF was consulted (a community SDRF is not evidence anyway)."
+    },
+    {
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD011168",
+      "reason": "not-found",
+      "http_status": 404,
+      "attempts": 1,
+      "columns": [
+        "comment[precursor mass tolerance]",
+        "comment[fragment mass tolerance]"
+      ],
+      "fallback": "jpost-record",
+      "note": "PXD011168 is a jPOST-issued ProteomeXchange accession; the PRIDE archive API has no project record for it, so the jPOST record is the record of record."
+    },
+    {
+      "location": "JPST000499 ProteinPilot .group result files (search output)",
+      "reason": "other",
+      "attempts": 1,
+      "columns": [
+        "comment[precursor mass tolerance]",
+        "comment[fragment mass tolerance]"
+      ],
+      "fallback": "jpost-record",
+      "note": "Proprietary binary, 0.2-2.9 GB per file; the first 256 KiB of HEK_10ng_T120_pC18_B_2.group decode to obfuscated strings, so no search parameter could be read."
+    }
+  ],
+  "uncertainties": [
+    {
+      "column": "comment[instrument]",
+      "reason": "The archive prose says TripleTOF 5600+ but its structured field and the raw header (TT5600) say/allow 5600; resolved in favour of the submitter-written protocol.",
+      "candidate_sources": [
+        "an instrument serial or a paper methods sentence (paywalled)"
+      ]
+    },
+    {
+      "column": "characteristics[chromatography column]",
+      "reason": "The two porous C18 columns are distinguished only by the deposit's acquisition folder and original file name; the vendor/model is not stated anywhere.",
+      "candidate_sources": [
+        "paper methods (paywalled)",
+        "the .group calibration/result file"
+      ]
+    },
+    {
+      "column": "characteristics[LC gradient time]",
+      "reason": "Gradient length comes from the nanoLC method name (T120/T180/T240), which matches the file name; no source gives the gradient profile or flow rate.",
+      "candidate_sources": [
+        "raw-wiff-headers"
+      ]
+    }
+  ]
+}

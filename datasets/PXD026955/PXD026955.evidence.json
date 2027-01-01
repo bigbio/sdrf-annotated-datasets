@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD026955.sdrf.tsv",
-  "artifact_sha256": "7d9a80e1cff9982c28b9b1a909a517139158c1e4f6e547ddecfb23aef179ab9c",
+  "artifact_sha256": "a4a02e41c09de8fbdb837080a52b82d28390ca069734d9519a11d8afc02e2c58",
   "dataset": "PXD026955",
   "sources": [
     {
@@ -48,6 +48,16 @@
       "id": "spec",
       "kind": "specification",
       "location": "/opt/sdrf-skills/spec/sdrf-proteomics (SDRF-Proteomics v2.0.0; templates ms-proteomics v2.0.0, sample-metadata v2.0.0, vertebrates v1.1.0)"
+    },
+    {
+      "id": "paper-acetylome",
+      "kind": "publication",
+      "location": "Aging Cell 2023, PMC10352558 (follow-up of the same group that names PXD026955), article and supplement ACEL-22-e13852-s003.docx: https://pmc-oa-opendata.s3.amazonaws.com/PMC10352558.1/PMC10352558.1.txt"
+    },
+    {
+      "id": "paper-pca-rat",
+      "kind": "publication",
+      "location": "JCI Insight 2021, \"Metabolic reprogramming during hyperammonemia targets mitochondrial function and postmitotic senescence\", PMID 34935641, PMC8783680: https://pmc-oa-opendata.s3.amazonaws.com/PMC8783680.1/PMC8783680.1.txt"
     }
   ],
   "claims": [
@@ -220,12 +230,18 @@
       }
     },
     {
+      "id": "rat-strain",
       "location": "characteristics[strain or breed] rows 19-38",
-      "value": "not available",
+      "value": "Sprague-Dawley",
       "source_ids": [
-        "pride"
+        "paper-acetylome",
+        "paper-pca-rat"
       ],
-      "evidence": "No source states the rat strain of the PCA/sham animals."
+      "evidence": "Both papers give the strain of the PCA and sham-operated rats. The follow-up paper states 'Cell and tissue proteomics data during hyperammonemia is available at PRIDE under accession number dataset identifier PXD026955'. The JCI Insight paper reports gastrocnemius proteomics of exactly the four deposited rat arms: 'sham-operated, pair-fed control and hyperammonemic PCA rats and following ammonia-lowering therapy with L-ornithine-L-aspartate and rifaximin (LOLA)'. It does not itself cite the accession; the link to these runs rests on the matching design and the follow-up paper.",
+      "locators": {
+        "paper-acetylome": "Supplementary methods, Rat muscle: 'Gastrocnemius muscle from previously reported hyperammonemic portacaval anastomosis (PCA) and sham operated control male Sprague-Dawley rats (Charles River Inc, Danvers, MA)'",
+        "paper-pca-rat": "Methods, In vivo studies: 'Postpubertal male Sprague-Dawley rats aged 9 weeks, with either end-to-side PCA or sham surgery, were obtained from Charles River Inc.' ... 'Rifaximin and LOLA were administered to lower blood ammonia in rats' ... 'Gastrocnemius muscle was harvested ... frozen for proteomics'"
+      }
     },
     {
       "location": "characteristics[sex] rows 1-18",
@@ -239,12 +255,18 @@
       }
     },
     {
+      "id": "rat-sex",
       "location": "characteristics[sex] rows 19-38",
-      "value": "not available",
+      "value": "male",
       "source_ids": [
-        "pride"
+        "paper-acetylome",
+        "paper-pca-rat"
       ],
-      "evidence": "No source states the sex of the rats."
+      "evidence": "Both papers give the sex of the PCA and sham-operated rats. The follow-up paper states 'Cell and tissue proteomics data during hyperammonemia is available at PRIDE under accession number dataset identifier PXD026955'. The JCI Insight paper reports gastrocnemius proteomics of exactly the four deposited rat arms: 'sham-operated, pair-fed control and hyperammonemic PCA rats and following ammonia-lowering therapy with L-ornithine-L-aspartate and rifaximin (LOLA)'. It does not itself cite the accession; the link to these runs rests on the matching design and the follow-up paper.",
+      "locators": {
+        "paper-acetylome": "Supplementary methods, Rat muscle: 'Gastrocnemius muscle from previously reported hyperammonemic portacaval anastomosis (PCA) and sham operated control male Sprague-Dawley rats (Charles River Inc, Danvers, MA)'",
+        "paper-pca-rat": "Methods, In vivo studies: 'Postpubertal male Sprague-Dawley rats aged 9 weeks, with either end-to-side PCA or sham surgery, were obtained from Charles River Inc.' ... 'Rifaximin and LOLA were administered to lower blood ammonia in rats' ... 'Gastrocnemius muscle was harvested ... frozen for proteomics'"
+      }
     },
     {
       "location": "characteristics[biological replicate] rows 1-38",
@@ -709,19 +731,19 @@
   "limitations": [
     "sdrf-tools reconcile reports one BLOCKER, organism_contradicted (characteristics[organism]): 'the record names only Rattus norvegicus and never Mus musculus'. It is a false positive of a text-only check: the check reads only title/projectDescription/sampleProcessingProtocol, and the PRIDE record's own structured field lists both organisms (organisms[] NEWT:10090 Mus musculus (mouse) and NEWT:10116 Rattus norvegicus (rat)), the data processing protocol searches 'the cell and mitochondria samples' against 'the Uniprot mouse protein database', and the publication states 'differentiated murine C2C12 myotubes'. The value Mus musculus is kept for the 18 C2C12 runs. (Lookup: evidence/pride.json organisms[]; paper, Cell culture.)",
     "cell-lines template not applied although 18 of 38 runs are C2C12 myotubes: characteristics[cell line] is required and admits no reserved word (sdrf-tools structure: reserved-word-not-allowed), so the 20 rat tissue rows could not be filled. The line is carried by the source names (C2C12_*), characteristics[cellosaurus accession] = CVCL_0188 and characteristics[material type] = cell line.",
-    "The publication (JBC 2021, PMC8424232) describes only the myotube UnT/3hAm/24hAm and mouse gastrocnemius data. The deposit additionally contains mitochondrial-fraction runs and the whole rat portacaval-anastomosis/ammonia-lowering arm (PF-Sham, PF-PCA, Sham_LOLA, PCA_LOLA), which no source read here describes; their design is taken from the deposited file names only.",
-    "LOLA (in the run names Sham_LOLA / PCA_LOLA) is written verbatim: no source in the record or the paper expands the abbreviation, and the expected expansion L-ornithine L-aspartate (an ammonia-lowering drug) is NOT stated anywhere that was read.",
+    "The JBC 2021 paper of the record (PMC8424232) describes only the myotube UnT/3hAm/24hAm and mouse gastrocnemius data. The rat portacaval-anastomosis/ammonia-lowering arm (PF-Sham, PF-PCA, Sham_LOLA, PCA_LOLA) is described in other papers of the group (PMC8783680, PMC10352558), used here for sex and strain; the other rat and mitochondrial cells were not re-derived from them.",
+    "LOLA (in the run names Sham_LOLA / PCA_LOLA) is written verbatim. PMC8783680 expands it as L-ornithine-L-aspartate and states that the ammonia-lowering therapy also included rifaximin; characteristics[treatment] does not yet name rifaximin.",
     "characteristics[treatment] for the 3 Mito-24_24h-AmAc rows is 'not available': the deposited token '24_24h-AmAc' (Proteome Discoverer export path 'M-24+24h-AmAc1-Lum_20may2303') does not state what the second 24 h is.",
-    "The withdrawal arm (Cell-24h-AmAc-WD) has no deposited documentation other than the run name; the withdrawal duration is not stated in any source.",
+    "The deposit documents the withdrawal arm (Cell-24h-AmAc-WD) by its run name only; PMC8783680 describes myotube ammonia withdrawal as following 24 hours of treatment and gives 24 hours of withdrawal in a figure legend. The treatment value was not changed.",
     "The manuscript's supplementary material could not be downloaded: the Europe PMC endpoint /webservices/rest/PMC8424232/supplementaryFiles stalled after ~1 MB on three attempts (curl exit 28) and never produced a readable archive, so no supplementary table (Table S1-S6 as cited in the text) was read. The partial downloads were deleted; the paper text available (Europe PMC full-text XML, evidence/manuscript.txt) carries the methods, the search settings and the proteomics sample description used here, and the design of the deposited runs was taken from the deposited file names and result files.",
     "comment[technical replicate] is absent: the paper states 'three biological replicates in each treatment group with one technical replicate per sample', i.e. there are no repeated injections of one sample to annotate, and a placeholder 1 is not written under SDRF 2.0.0.",
-    "characteristics[developmental stage], [sex] and [strain or breed] are 'not available' for the 20 rat rows: no source read here states the rat strain, sex or age."
+    "characteristics[developmental stage] is 'not available' for the 20 rat rows. PMC8783680 calls the rats 'Postpubertal ... aged 9 weeks' when obtained with surgery; the age at muscle harvest is not stated, so no age is written."
   ],
   "uncertainties": [
     {
       "column": "characteristics[treatment]",
-      "reason": "The rat arm (PF-Sham, PF-PCA, Sham_LOLA, PCA_LOLA) and the myotube withdrawal/24+24h arms are described only by the deposited run names; no publication in the record describes them, and the expansion of LOLA is unverified.",
-      "candidate_sources": "The follow-up publication(s) of the Dasarathy lab on the rat PCA + ammonia-lowering proteome (not linked from the PRIDE record), or the raw files' sample names; also the paper's cited 'previously described by us' references on the PCA rat model"
+      "reason": "The rat arm and the myotube withdrawal/24+24h arms take their treatment values from the deposited run names; the publications describing them (PMC8783680) were found afterwards and only used to check sex and strain.",
+      "candidate_sources": "PMC8783680 and its supplement; PMC10352558"
     },
     {
       "column": "comment[precursor mass tolerance]",
@@ -730,8 +752,8 @@
     },
     {
       "column": "characteristics[organism part]",
-      "reason": "For the 20 rat runs the record states only 'skeletal muscle'/'skeletal muscle tissue' while the combined result file is named Rat_Gastroc_muscle_LFQ; the more specific gastrocnemius (UBERON:0001388) is not stated for the rat by any source read here.",
-      "candidate_sources": "The rat-model publication of this lab, or the deposited Rat_Gastroc_muscle_LFQ.mzid.gz protein/peptide evidence together with a tissue statement"
+      "reason": "For the 20 rat runs the SDRF keeps the record's 'skeletal muscle tissue'. The result file name (Rat_Gastroc_muscle_LFQ) and PMC8783680/PMC10352558 indicate gastrocnemius (UBERON:0001388); the column was not changed in this revision.",
+      "candidate_sources": "PMC8783680 Methods (In vivo studies)"
     }
   ]
 }

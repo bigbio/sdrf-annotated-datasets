@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "PXD055089.sdrf.tsv",
-  "artifact_sha256": "ee77c88d4b57f438bb007623ac5b14f5e080569dee26688824541ca1ad454c8a",
+  "artifact_sha256": "e2150d740320af480ad7f91fae7d766dd6d3ee9e1d97c2d7d09401cbe5a48336",
   "dataset": "PXD055089",
   "sources": [
     {
@@ -58,6 +58,12 @@
       "id": "spec",
       "kind": "specification",
       "location": "spec/sdrf-proteomics (SDRF 2.0.0; templates ms-proteomics v2.0.0, human v1.1.0, oncology-metadata v1.0.0)"
+    },
+    {
+      "id": "article-xml",
+      "kind": "publication",
+      "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12284558.1/PMC12284558.1.xml (PMC Open Access)",
+      "sha256": "64936f40a397ba58a344f9458e7474fb21b6d3b0b7ea7e6f164c19ce7c6c5dc3"
     }
   ],
   "claims": [
@@ -200,12 +206,12 @@
     },
     {
       "location": "characteristics[sex] rows 1-640",
-      "value": "male (P1); not available (P2, P3); female (P4)",
+      "value": "male (P1-P3); female (P4)",
       "source_ids": [
         "labeling",
         "supp"
       ],
-      "evidence": "Sample_Labeling.sdrf.csv Sex column: P1 Male, P4 Female; the P2 and P3 cells are empty and the paper text gives no sex. Supplementary Table S1 (synoptic pathology) is an image in the supplementary PDF and could not be read here.",
+      "evidence": "Sample_Labeling.sdrf.csv Sex column: P1 Male, P4 Female; the P2 and P3 cells are empty there; the main-text patient table of the paper gives male for both (see fill-sex-1).",
       "locators": {
         "labeling": "column 'Sex'",
         "supp": "Table S1 (page 1), available only as an image"
@@ -503,11 +509,19 @@
       "locators": {
         "spec": "spec/sdrf-proteomics/README.adoc :spec-version: and sdrf-templates/templates.yaml"
       }
+    },
+    {
+      "id": "fill-sex-1",
+      "location": "characteristics[sex], rows 161-480",
+      "value": "male",
+      "source_ids": [
+        "article-xml"
+      ],
+      "evidence": "Main table 'Patient (P) | Sex | Age (years)': 'P1 male 69', 'P2 male 76', 'P3 male 64', 'P4 female 79' (ages agree with the deposit's Sample_Labeling.sdrf.csv)."
     }
   ],
   "limitations": [
     "comment[fragment mass tolerance]: no source states a fragment-ion tolerance - the MSGF+ settings sentence in the manuscript gives only the 10 ppm precursor tolerance, the PRIDE data-processing protocol gives none, and the deposit contains no search-parameter file (only proteins_table.txt, peptides_table.txt, genes_table.txt). The sentinel 'not available' is written, so parse_sdrf convert-openms stops with 'Cannot read fragment mass tolerance: not available' and the SDRF cannot be converted to OpenMS (quantms) as it is.",
-    "characteristics[sex]: the deposit's Sample_Labeling.sdrf.csv leaves Sex empty for P2 and P3 and the paper text never states a sex; supplementary Table S1 (synoptic pathology) exists only as an image inside mmc1.pdf, which could not be read in this environment. P2 and P3 are therefore 'not available'.",
     "The Europe PMC supplementaryFiles endpoint (zip) timed out repeatedly, so the supplement was taken from Elsevier (1-s2.0-S1936523325001998-mmc1.pdf = Tables S1-S2, Figures S1-S15). Datasheet S1 (the dynamic gradient scheme behind the 72->40 fraction concatenation) is not part of that file and was not read.",
     "Only one of the three TMT16plex sets described in the Methods is deposited: all 40 raw files are named 'set1'. Sets 2 and 3 (the other two replicates) are not in PXD055089, so no comment[technical replicate] number can be given and the recommended column is left out.",
     "The protein database version for the search differs between sources (Ensembl 103 in the manuscript Methods, Ensembl 105 in the PRIDE dataProcessingProtocol); no SDRF column carries it.",
@@ -529,13 +543,6 @@
       "candidate_sources": [
         "manuscript Datasheet S1 (dynamic gradient scheme)",
         "files"
-      ]
-    },
-    {
-      "column": "characteristics[sex]",
-      "reason": "P2 and P3 have no sex in the deposit's label sheet or in the paper text; supplementary Table S1 may hold it but is an image.",
-      "candidate_sources": [
-        "supp"
       ]
     }
   ]

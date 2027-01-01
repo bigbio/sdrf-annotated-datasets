@@ -7,6 +7,26 @@
       "id": "sdrf-templates-ms-proteomics-2.0.0",
       "kind": "specification",
       "location": "https://github.com/bigbio/sdrf-templates/tree/main/ms-proteomics/2.0.0"
+    },
+    {
+      "id": "iprox-subproject",
+      "kind": "repository",
+      "location": "https://www.iprox.cn/page/project.html?id=IPX0003080000 (subproject record IPX0003080001, POST https://www.iprox.cn/PMD009Controller/findBySubProjectId.jsonp, subProjectId=IPX0003080001)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8714020/ (PMID 34992424, doi:10.2147/JIR.S346575)"
+    },
+    {
+      "id": "mqpar",
+      "kind": "search-output",
+      "location": "http://download.iprox.org/IPX0003080000/IPX0003080001/mqpar.xml"
+    },
+    {
+      "id": "raw-headers",
+      "kind": "raw-file",
+      "location": "http://download.iprox.org/IPX0003080000/IPX0003080001/ (first 60 kB of each of the 12 raw files named in comment[data file])"
     }
   ],
   "claims": [
@@ -18,7 +38,355 @@
         "sdrf-templates-ms-proteomics-2.0.0"
       ],
       "evidence": "The current add-on templates extend sample-metadata and ms-proteomics 2.0.0; the SDRF declares spec version v2.0.0 and ms-proteomics v2.0.0. Other templates keep their declared versions."
+    },
+    {
+      "id": "fragment-tolerance",
+      "location": "comment[fragment mass tolerance], all 12 rows",
+      "value": "20 ppm",
+      "source_ids": [
+        "mqpar",
+        "paper"
+      ],
+      "evidence": "mqpar.xml, msmsParams Name=\"FTMS\": MatchTolerance 20, MatchToleranceInPpm=\"true\" (MS2 is read in the orbitrap). Paper, Database Search: \"using 20 ppm as the tolerance for precursor or fragment ions\".",
+      "scope": {
+        "column": "comment[fragment mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance], all 12 rows",
+      "value": "4.5 ppm",
+      "source_ids": [
+        "mqpar",
+        "paper"
+      ],
+      "evidence": "mqpar.xml (MaxQuant 1.6.0.16; the 12 raw files are listed in filePaths): mainSearchTol 4.5, firstSearchTol 20, searchTolInPpm true. The paper gives one value for both ion types: \"using 20 ppm as the tolerance for precursor or fragment ions\".",
+      "scope": {
+        "column": "comment[precursor mass tolerance]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "mqpar",
+            "locator": "mainSearchTol (first search: 20 ppm)",
+            "value": "4.5 ppm"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, Database Search",
+            "value": "20 ppm"
+          }
+        ],
+        "chosen": "4.5 ppm",
+        "rule": "search",
+        "status": "resolved",
+        "note": "The deposited parameter file outranks the Methods text; the 20 ppm of the paper equals the first search tolerance in the same file.",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "20 ppm"
+          }
+        ]
+      }
+    },
+    {
+      "id": "disease-controls",
+      "location": "characteristics[disease], 6 rows (P20190701137_A_1.raw, P20190701137_A_1_20191006115308.raw, P20190701137_A_2.raw, P20190701137_A_2_20191006150513.raw, P20190701137_A_3.raw, P20190701137_A_3_20191006173354.raw)",
+      "value": "cholangiocarcinoma",
+      "source_ids": [
+        "iprox-subproject",
+        "paper"
+      ],
+      "evidence": "Subproject record, experimentprotocol: \"Pancreatic tissues collected from other three cholangiocarcinoma patients without pancreas involvements were simultaneously analyzed as the control group (n=3).\" The disease is that of the donors; the sampled pancreas tissue is described as not involved (paper: \"using normal human pancreatic tissues as the control groups\"). The paper says of its larger control group of seven \"cholangiocarcinoma without pancreas involvements or patients with benign pancreatic tumors\"; the repository record is specific for the three proteomics controls.",
+      "scope": {
+        "column": "characteristics[disease]",
+        "runs": [
+          {
+            "data_file": "P20190701137_A_1.raw"
+          },
+          {
+            "data_file": "P20190701137_A_1_20191006115308.raw"
+          },
+          {
+            "data_file": "P20190701137_A_2.raw"
+          },
+          {
+            "data_file": "P20190701137_A_2_20191006150513.raw"
+          },
+          {
+            "data_file": "P20190701137_A_3.raw"
+          },
+          {
+            "data_file": "P20190701137_A_3_20191006173354.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "disease-cp",
+      "location": "characteristics[disease], 6 rows (P20190701137_B_1.raw, P20190701137_B_1_20191006204632.raw, P20190701137_B_2.raw, P20190701137_B_2_20191006231534.raw, P20190701137_B_3.raw, P20190701137_B_3_20191007022842.raw)",
+      "value": "chronic pancreatitis",
+      "source_ids": [
+        "iprox-subproject",
+        "mqpar"
+      ],
+      "evidence": "Subproject record: \"Pancreatic tissues collected from three male patients diagnosed with chronic pancreatitis\". mqpar.xml assigns the files P20190701137_B_* to the experiments \"CP 1\" to \"CP 3\" and P20190701137_A_* to \"Ctrl 1\" to \"Ctrl 3\".",
+      "scope": {
+        "column": "characteristics[disease]",
+        "runs": [
+          {
+            "data_file": "P20190701137_B_1.raw"
+          },
+          {
+            "data_file": "P20190701137_B_1_20191006204632.raw"
+          },
+          {
+            "data_file": "P20190701137_B_2.raw"
+          },
+          {
+            "data_file": "P20190701137_B_2_20191006231534.raw"
+          },
+          {
+            "data_file": "P20190701137_B_3.raw"
+          },
+          {
+            "data_file": "P20190701137_B_3_20191007022842.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument], all 12 rows",
+      "value": "NT=Q Exactive HF-X;AC=MS:1002877",
+      "source_ids": [
+        "raw-headers",
+        "iprox-subproject",
+        "paper"
+      ],
+      "evidence": "The header and embedded method of each of the 12 raw files name \"Q Exactive HF-X - Orbitrap MS\".",
+      "scope": {
+        "column": "comment[instrument]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw-headers",
+            "locator": "instrument name in the header and the embedded method",
+            "value": "Q Exactive HF-X"
+          },
+          {
+            "source_id": "iprox-subproject",
+            "locator": "experimentprotocol and msDetail",
+            "value": "Q Exactive"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, LC-MS/MS",
+            "value": "Q Exactive"
+          }
+        ],
+        "chosen": "NT=Q Exactive HF-X;AC=MS:1002877",
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The raw file header outranks paper and repository fields.",
+        "rejected": [
+          {
+            "source_id": "iprox-subproject",
+            "value": "Q Exactive"
+          },
+          {
+            "source_id": "paper",
+            "value": "Q Exactive"
+          }
+        ]
+      }
+    },
+    {
+      "id": "search-modifications-dimethyl",
+      "location": "comment[modification parameters], all 12 rows",
+      "value": "NT=Dimethyl;AC=UNIMOD:36;TA=R;MT=Variable",
+      "source_ids": [
+        "mqpar",
+        "paper"
+      ],
+      "evidence": "mqpar.xml variableModifications: Oxidation (M), Acetyl (Protein N-term), Dimethyl (R); fixedModifications: Carbamidomethyl (C). Paper: \"arginine dimethylation (28.0313 Da)\".",
+      "scope": {
+        "column": "comment[modification parameters]",
+        "all_rows": true,
+        "expected_rows": 12,
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "dissociation-hcd",
+      "location": "comment[dissociation method], all 12 rows",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "paper",
+        "raw-headers"
+      ],
+      "evidence": "Paper, Mass Spectrometry: \"The fragmentation via HCD (higher-energy C-trap dissociation) ... under the MS2 activation type of HCD\". The raw file headers name a Q Exactive HF-X, which fragments in the HCD cell only.",
+      "scope": {
+        "column": "comment[dissociation method]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 12
+      }
+    },
+    {
+      "id": "collision-energy-27",
+      "location": "comment[collision energy], all 12 rows",
+      "value": "27 NCE",
+      "source_ids": [
+        "raw-headers",
+        "paper"
+      ],
+      "evidence": "Embedded method of each of the 12 raw files: \"(N)CE / stepped (N)CE nce: 27\". The paper says \"a normalized collision energy of 30 eV\".",
+      "scope": {
+        "column": "comment[collision energy]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 12
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw-headers",
+            "locator": "embedded instrument method, 12 of 12 files",
+            "value": "nce: 27"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, Mass Spectrometry",
+            "value": "30"
+          }
+        ],
+        "chosen": "27 NCE",
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "The raw file header outranks the Methods text.",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex], all 12 rows",
+      "value": "male",
+      "source_ids": [
+        "paper",
+        "iprox-subproject"
+      ],
+      "evidence": "Paper: \"Three male CP cases were applied for proteomic analysis of ADMA-containing peptides\" and, for the control group, \"3 male cases were applied as the control for proteomic analysis of ADMA-containing peptides\".",
+      "scope": {
+        "column": "characteristics[sex]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 12
+      }
+    },
+    {
+      "id": "enrichment",
+      "location": "characteristics[enrichment process], all 12 rows",
+      "value": "immunoaffinity purification",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Paper, abstract: \"ADMA-containing peptides were enriched via immunoaffinity purification.\"",
+      "scope": {
+        "column": "characteristics[enrichment process]",
+        "basis": "direct",
+        "all_rows": true,
+        "expected_rows": 12
+      }
+    },
+    {
+      "id": "condition-control",
+      "location": "characteristics[condition] and factor value[condition], 6 rows (raw files listed in scope)",
+      "value": "control",
+      "source_ids": [
+        "mqpar",
+        "iprox-subproject"
+      ],
+      "evidence": "mqpar.xml assigns the files P20190701137_A_* to the experiments \"Ctrl 1\" to \"Ctrl 3\" and P20190701137_B_* to \"CP 1\" to \"CP 3\".",
+      "scope": {
+        "column": "factor value[condition]",
+        "basis": "direct",
+        "runs": [
+          {
+            "data_file": "P20190701137_A_1.raw"
+          },
+          {
+            "data_file": "P20190701137_A_1_20191006115308.raw"
+          },
+          {
+            "data_file": "P20190701137_A_2.raw"
+          },
+          {
+            "data_file": "P20190701137_A_2_20191006150513.raw"
+          },
+          {
+            "data_file": "P20190701137_A_3.raw"
+          },
+          {
+            "data_file": "P20190701137_A_3_20191006173354.raw"
+          }
+        ]
+      }
+    },
+    {
+      "id": "condition-cp",
+      "location": "characteristics[condition] and factor value[condition], 6 rows (raw files listed in scope)",
+      "value": "chronic pancreatitis",
+      "source_ids": [
+        "mqpar",
+        "iprox-subproject"
+      ],
+      "evidence": "mqpar.xml assigns the files P20190701137_A_* to the experiments \"Ctrl 1\" to \"Ctrl 3\" and P20190701137_B_* to \"CP 1\" to \"CP 3\".",
+      "scope": {
+        "column": "factor value[condition]",
+        "basis": "direct",
+        "runs": [
+          {
+            "data_file": "P20190701137_B_1.raw"
+          },
+          {
+            "data_file": "P20190701137_B_1_20191006204632.raw"
+          },
+          {
+            "data_file": "P20190701137_B_2.raw"
+          },
+          {
+            "data_file": "P20190701137_B_2_20191006231534.raw"
+          },
+          {
+            "data_file": "P20190701137_B_3.raw"
+          },
+          {
+            "data_file": "P20190701137_B_3_20191007022842.raw"
+          }
+        ]
+      }
     }
   ],
-  "artifact_sha256": "be4847213366c419accedee69601091110c7a96411065303376d306bb52a2cd9"
+  "artifact_sha256": "d8c3681e77c9db7ef744d81e3e8ec6e32e0eac7b9c85fa6026376c26a9d7a349",
+  "limitations": [
+    "The disease of the controls describes the donors, not the sampled pancreas tissue. Individual ages are not published for the six proteomics donors, so age stays not available."
+  ]
 }

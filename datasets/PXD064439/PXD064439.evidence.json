@@ -12,6 +12,36 @@
       "id": "pride-record",
       "kind": "repository",
       "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD064439"
+    },
+    {
+      "id": "mq-design",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/10/PXD064439/MQ.zip#MQ/experimentalDesignTemplate.txt"
+    },
+    {
+      "id": "mqpar",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/10/PXD064439/MQ.zip#MQ/mqpar.xml"
+    },
+    {
+      "id": "mq-summary",
+      "kind": "search-output",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/10/PXD064439/MQ.zip#MQ/summary.txt"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/10/PXD064439/"
+    },
+    {
+      "id": "sdrf-templates-ms-proteomics-2.0.0",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/sdrf-templates/tree/main/ms-proteomics/2.0.0"
+    },
+    {
+      "id": "sdrf-templates-human-1.1.0",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/sdrf-templates/tree/main/human/1.1.0"
     }
   ],
   "claims": [
@@ -35,14 +65,258 @@
       "evidence": "The headers name a hybrid (Orbitrap Fusion Lumos); the measured MS2 spectra are high-resolution (prideQC resolution regime of the fragment mass error), so MS2 was read in the orbitrap."
     },
     {
+      "id": "disease-normal",
+      "location": "characteristics[disease] and factor value[disease], 60 rows (experiments C01 to C30)",
+      "value": "normal",
+      "source_ids": [
+        "mq-design",
+        "pride-record"
+      ],
+      "evidence": "PRIDE: \"depleted plasma from 29 PDAC patients and 30 healthy controls\". The MaxQuant design has 30 experiments C01 to C30 (files CTL and CT, for example 20230704_28823_Mateus_CTL1_1 = C01, 20230704_34123_Mateus_CT49_1 = C25) and 29 experiments T01 to T29, equal to the numbers of controls and patients. The SDRF had pancreatic adenocarcinoma."
+    },
+    {
+      "id": "disease-pdac",
+      "location": "characteristics[disease] and factor value[disease], 58 rows (experiments T01 to T29)",
+      "value": "pancreatic adenocarcinoma",
+      "source_ids": [
+        "mq-design",
+        "pride-record"
+      ],
+      "evidence": "PRIDE: \"29 PDAC patients\", \"pancreatic adenocarcinomas (PDAC)\"; the 29 experiments T01 to T29 of the MaxQuant design, for example 20230704_34023_Mateus_4052_1 = T01."
+    },
+    {
+      "id": "disease-pools",
+      "location": "characteristics[disease] and factor value[disease], 11 rows (data files with \"pool\" or \"PLASMAPOOL\")",
+      "value": "not available",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "The pools are not in the MaxQuant design and no source states their composition. The SDRF had pancreatic adenocarcinoma."
+    },
+    {
+      "id": "source-name",
+      "location": "source name, 118 rows (59 donors, 2 runs each)",
+      "value": "file name without the run suffix, for example 20230704_28823_Mateus_CTL1",
+      "source_ids": [
+        "mq-design"
+      ],
+      "evidence": "The MaxQuant design gives the two files of each donor the same experiment, for example 20230704_28823_Mateus_CTL1_1 and _2 = C01; runs _2 and _4 = C16 (CTL16); runs _1 and _3 = T03 (4067), T13 (4551) and T29 (7367). Before, each run had its own source name."
+    },
+    {
+      "id": "source-name-plasmapool",
+      "location": "source name, 6 rows (data files with \"PLASMAPOOL\")",
+      "value": "20230704_128723_Mateus_PLASMAPOOL1, 20230704_128823_Mateus_PLASMAPOOL2, 20230704_128923_Mateus_PLASMAPOOL3",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "Inferred from the file names: the files of each PLASMAPOOL share one sample number and end in _1 and _2, the pattern the MaxQuant design shows for two runs of one donor."
+    },
+    {
+      "id": "biological-replicate",
+      "location": "characteristics[biological replicate], 118 donor rows",
+      "value": "1 to 30 (controls), 1 to 29 (patients)",
+      "source_ids": [
+        "mq-design"
+      ],
+      "evidence": "Number of the MaxQuant experiment: C01 to C30 and T01 to T29. Before, the run suffix stood here."
+    },
+    {
+      "id": "biological-replicate-pools",
+      "location": "characteristics[biological replicate], 11 rows (data files with \"pool\" or \"PLASMAPOOL\")",
+      "value": "pooled",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "The files are named pool_1 to pool_5 and PLASMAPOOL1 to PLASMAPOOL3."
+    },
+    {
+      "id": "technical-replicate",
+      "location": "comment[technical replicate], 124 rows (59 donors and PLASMAPOOL1 to 3)",
+      "value": "1 and 2",
+      "source_ids": [
+        "mq-design",
+        "pride-files"
+      ],
+      "evidence": "The two runs of a donor, in the order of their run suffix (CTL16: _2 and _4; 4067, 4551 and 7367: _1 and _3)."
+    },
+    {
+      "id": "precursor-tolerance",
+      "location": "comment[precursor mass tolerance], all 129 rows",
+      "value": "4.5 ppm",
+      "source_ids": [
+        "mqpar",
+        "pride-record"
+      ],
+      "evidence": "mqpar.xml: mainSearchTol 4.5, firstSearchTol 20 (ppm). The PRIDE text gives \"20 ppm for both MS and MSMS\", which is the first search tolerance. The SDRF had 20 ppm.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "mqpar",
+            "locator": "mainSearchTol",
+            "value": "4.5 ppm"
+          },
+          {
+            "source_id": "pride-record",
+            "locator": "data processing protocol",
+            "value": "20 ppm"
+          }
+        ],
+        "chosen": "4.5 ppm",
+        "rejected": [
+          {
+            "source_id": "pride-record",
+            "value": "20 ppm"
+          }
+        ],
+        "rule": "search",
+        "status": "resolved"
+      }
+    },
+    {
       "id": "fragment-tolerance",
       "location": "comment[fragment mass tolerance], all 129 rows",
       "value": "20 ppm",
       "source_ids": [
+        "pride-record",
+        "mqpar"
+      ],
+      "evidence": "Stated by the authors: \"The search tolerance was set to 20 ppm for both MS and MSMS.\"; mqpar.xml has 20 ppm for FTMS MS/MS."
+    },
+    {
+      "id": "modification-carbamidomethyl",
+      "location": "comment[modification parameters], all 129 rows",
+      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed",
+      "source_ids": [
+        "mq-summary",
+        "mqpar"
+      ],
+      "evidence": "Fixed modifications: Carbamidomethyl (C)"
+    },
+    {
+      "id": "modification-oxidation",
+      "location": "comment[modification parameters], all 129 rows",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "mq-summary",
+        "mqpar"
+      ],
+      "evidence": "Variable modifications: Oxidation (M);Acetyl (Protein N-term)"
+    },
+    {
+      "id": "modification-acetyl",
+      "location": "comment[modification parameters], all 129 rows",
+      "value": "NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable",
+      "source_ids": [
+        "mq-summary",
+        "mqpar"
+      ],
+      "evidence": "Variable modifications: Oxidation (M);Acetyl (Protein N-term)"
+    },
+    {
+      "id": "template-2.0.0",
+      "location": "comment[sdrf version], comment[sdrf template]",
+      "value": "v2.0.0",
+      "source_ids": [
+        "sdrf-templates-ms-proteomics-2.0.0",
+        "sdrf-templates-human-1.1.0"
+      ],
+      "evidence": "The SDRF declares spec version v2.0.0 and ms-proteomics v2.0.0 in place of the pre-release v1.1.0. The other templates keep their current version numbers. The human v1.1.0 template is declared because it fits the samples or the acquisition."
+    },
+    {
+      "id": "depletion",
+      "location": "characteristics[depletion], 118 donor rows",
+      "value": "depletion",
+      "source_ids": [
         "pride-record"
       ],
-      "evidence": "Stated by the authors: \"The search tolerance was set to 20 ppm for both MS and MSMS.\""
+      "evidence": "\"a proteomic screening on depleted plasma from 29 PDAC patients and 30 healthy controls\"; \"Digestion of depleted plasma was carried out with 40 µg of proteins\". The 11 pool rows are not available, because no source describes the pools."
+    },
+    {
+      "id": "organism",
+      "location": "characteristics[organism], all 129 rows",
+      "value": "homo sapiens",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "PRIDE organism field: Homo sapiens."
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part], all 129 rows",
+      "value": "Blood plasma",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "PRIDE organism part field: Blood plasma (BTO:0000131)."
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument], all 129 rows",
+      "value": "NT=orbitrap fusion lumos;AC=MS:1002732",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "\"MS/MS on an Orbitrap Fusion Lumos (Thermo Fisher Scientific)\""
+    },
+    {
+      "id": "acquisition",
+      "location": "comment[proteomics data acquisition method], all 129 rows",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "\"MS2 analysis was performed in data-dependent acquisition (DDA) mode\""
+    },
+    {
+      "id": "cleavage",
+      "location": "comment[cleavage agent details], all 129 rows",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "\"digestion with Sequencing Grade Trypsin (Promega)\""
+    },
+    {
+      "id": "dissociation",
+      "location": "comment[dissociation method], all 129 rows",
+      "value": "NT=higher energy beam-type collision-induced dissociation;AC=MS:1002481",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "\"high energy collisional dissociation (HCD) fragmentation at 30% normalized collision energy\""
+    },
+    {
+      "id": "reduction",
+      "location": "comment[reduction reagent], all 129 rows",
+      "value": "dithiothreitol (dtt)",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "\"25 mM DTT for 1h at 37°C\""
+    },
+    {
+      "id": "alkylation",
+      "location": "comment[alkylation reagent], all 129 rows",
+      "value": "iodoacetamide (iaa)",
+      "source_ids": [
+        "pride-record"
+      ],
+      "evidence": "\"alkylation with 60 mM iodoacetamide for 1h\""
     }
   ],
-  "artifact_sha256": "f142dc8d155d1765e73abeaa84d9a19691411ea1cdc4fda8873097b0ec6f2a3d"
+  "artifact_sha256": "11c774605d771c0f3b5d70e4d0c8d49310c2eb0fa2752a63cefc2f26401f42e0",
+  "limitations": [
+    "11 pool runs (pool_1 to 5, PLASMAPOOL1 to 3 with two runs each) are not in the MaxQuant design and their composition is not stated; leave them out of the comparison of patients and controls. The search settings are documented for the other 118 runs and carried over to the pools.",
+    "No source says whether pool_1 to pool_5 are five pools or five runs of one pool; their source names and technical replicate numbers are unchanged.",
+    "characteristics[age] and characteristics[sex], which the human template requires, are not available: neither the PRIDE record nor the deposited files give them per donor."
+  ],
+  "uncertainties": [
+    {
+      "column": "source name",
+      "reason": "The joining of the two runs of each PLASMAPOOL is inferred from the file names.",
+      "candidate_sources": [
+        "pride-files"
+      ]
+    }
+  ]
 }

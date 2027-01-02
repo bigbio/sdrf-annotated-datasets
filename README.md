@@ -14,35 +14,35 @@ The SDRF specification lives in [`bigbio/proteomics-sample-metadata`](https://gi
 <!-- STATS:START -->
 ## Resource at a glance
 
-_Auto-generated from curated `datasets/` on 2027-01-01T13:23:37Z. Sandbox drafts are excluded._
+_Auto-generated from curated `datasets/` on 2027-01-02T09:01:58Z. Sandbox drafts are excluded._
 
 | Metric | Count |
 | --- | ---: |
-| Accessions | 46,989 |
-| SDRF files | 50,068 |
-| Accessions with a declared template | 46,964 |
-| Samples (unique `source name` per file) | 2,012,075 |
-| Runs (unique `comment[data file]` per file) | 2,737,399 |
-| Assay rows | 5,343,432 |
-| Merged PRs that changed curated datasets | 8,506 |
-| ... adding new datasets | 7,546 (89%) |
-| ... modifying existing datasets | 960 (11%) |
+| Accessions | 47,021 |
+| SDRF files | 50,101 |
+| Accessions with a declared template | 46,996 |
+| Samples (unique `source name` per file) | 2,013,247 |
+| Runs (unique `comment[data file]` per file) | 2,739,855 |
+| Assay rows | 5,347,656 |
+| Merged PRs that changed curated datasets | 8,519 |
+| ... adding new datasets | 7,558 (89%) |
+| ... modifying existing datasets | 961 (11%) |
 | Human contributors | 51 |
 | AI agents (named fingerprints) | 10 |
 | Foundation models identified | 25 |
-| AI-assisted accessions | 46,989 |
-| Unidentified agent | 6,348 |
-| Multi-agent accessions | 13,728 |
+| AI-assisted accessions | 47,021 |
+| Unidentified agent | 6,376 |
+| Multi-agent accessions | 13,729 |
 | Distinct instruments | 306 |
 | Median runs per accession | 18 |
-| Accessions with modification parameters | 39,626 |
-| ProteomeXchange coverage | 46,915 / 59,654 (78.6%) |
-| PRIDE coverage | 41,494 / 43,514 (95.4%) |
+| Accessions with modification parameters | 39,655 |
+| ProteomeXchange coverage | 46,947 / 59,654 (78.7%) |
+| PRIDE coverage | 41,524 / 43,514 (95.4%) |
 | MassIVE coverage | 492 / 3,874 (12.7%) |
 | iProX coverage | 5,560 / 8,872 (62.7%) |
 | jPOST coverage | 296 / 2,687 (11.0%) |
 
-**Highlights:** most common organism is **Homo sapiens**; **515,602** DIA assay rows; **2,465,757** TMT and **2,218,450** LFQ assay rows; **166** single-cell, **10,448** cell-line, and **828** metaproteomics accessions; sample-field completeness (applicable samples): disease 46%, age 16%; all **46,989** accessions are AI-assisted (**51** human contributors, **10** named AI agents); identified fingerprints are mostly **DeepSeek**; **6,348** accessions have no vendor fingerprint (typical of Claude Code committed as the reviewer); **1,849** accessions have Codex evidence (`codex/` PR branches); **13,728** accessions were touched by more than one agent (most common handoff **Cursor → Codex**); **8,506** merged PRs have changed curated datasets — **7,546** (89%) added brand-new datasets and **960** (11%) refined existing annotations; most common instrument is **Orbitrap Fusion Lumos**; most common modification is **Carbamidomethyl**; **78.6%** of public ProteomeXchange datasets have a curated SDRF here; **95.4%** of PRIDE projects are annotated.
+**Highlights:** most common organism is **Homo sapiens**; **515,982** DIA assay rows; **2,467,645** TMT and **2,220,492** LFQ assay rows; **166** single-cell, **10,470** cell-line, and **829** metaproteomics accessions; sample-field completeness (applicable samples): disease 46%, age 16%; all **47,021** accessions are AI-assisted (**51** human contributors, **10** named AI agents); identified fingerprints are mostly **DeepSeek**; **6,376** accessions have no vendor fingerprint (typical of Claude Code committed as the reviewer); **1,849** accessions have Codex evidence (`codex/` PR branches); **13,729** accessions were touched by more than one agent (most common handoff **Cursor → Codex**); **8,519** merged PRs have changed curated datasets — **7,558** (89%) added brand-new datasets and **961** (11%) refined existing annotations; most common instrument is **Orbitrap Fusion Lumos**; most common modification is **Carbamidomethyl**; **78.7%** of public ProteomeXchange datasets have a curated SDRF here; **95.4%** of PRIDE projects are annotated.
 
 ![How much of public proteomics is annotated](docs/stats/plots/coverage.png)
 
